@@ -1,0 +1,10 @@
+node .plan/site-own-elements-1/probes/snapshot-forms.ts, on the site built at cef71505a, 2026-12-30.
+
+the group's markup: 1019 characters
+light.html: as written 1191 / 393 / 248, serialized 1237 / 426 / 272 (characters / gzip / brotli); roots: 0
+shadow.html: as written 174 / 140 / 78, serialized 3425 / 1194 / 913 (characters / gzip / brotli); roots: 1
+light.html without what the snapshot adds to the head is the page as written: true
+
+The same build's index.html has 794,137 characters, and 66,967 bytes in gzip.
+The markup of the group is once in each other page read (components/, roadmap/, spec/), in the popover's inert <template>, and twice in index.html.
+Its one chunk with core's element.js, linkable.*.js, is imported by the entry of the chrome, which every page loads.

@@ -1,0 +1,5 @@
+# One core shared with $1 busy processes: bash starved-first-lines.sh <busy> <runs>, in packages/core
+pids=()
+for i in $(seq "${1:?}"); do taskset -c 0 node -e 'for(;;);' & pids+=($!); done
+trap 'kill "${pids[@]}"' EXIT
+for i in $(seq "${2:?}"); do echo "$1 busy, run $i"; taskset -c 0 node "$(dirname "$0")/first-lines.mjs"; done

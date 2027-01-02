@@ -1,0 +1,181 @@
+The readings of the swatch's feature proof, at 8cd380dc3, 2027-01-01.
+before: packages/site/src of main at 123f97c75, with the branch's project page. after: the head. Both builds have the project pages and the snapshot.
+
+== The rows, one engine at a time
+Files: tests/rows/picker.node.test.ts tests/rows/project-colors.node.test.ts tests/rows/home.node.test.ts tests/rows/back-forward-cache.node.test.ts tests/rows/scheme.node.test.ts tests/rows/output.node.test.ts tests/rows/page-change.node.test.ts tests/rows/snapshot.node.test.ts
+chromium  aube exec just test, the suite's own builds:  389 passed (389)
+firefox   swatch-rows.config.mts.txt on those builds:   374 passed, 3 failed, 12 skipped (389)
+webkit    the same:                                     356 passed, 4 failed, 25 skipped (385)
+The 3 failures of both are rows of HM4, HM7 and HM8 on a build that has to fail. They read the output of builds that the configuration skips, so they can't pass with it.
+The fourth of webkit is PC1, below.
+
+== PC1 in webkit, page-change.node.test.ts, "Test timed out in 30000ms"
+dist, in the run of the eight files: failed. dist, the file alone: failed.
+PC1 webkit, before: Tests  1 passed | 3 skipped (4)
+PC1 webkit, after: Tests  1 passed | 3 skipped (4)
+PC1 chromium, dist: Tests  1 passed | 3 skipped (4)
+PC1 webkit whole file, before, run 1: Tests  4 passed (4)
+PC1 webkit whole file, after, run 1: Tests  4 passed (4)
+PC1 webkit whole file, dist, run 1: Tests  4 passed (4)
+PC1 webkit whole file, before, run 2: Tests  4 passed (4)
+PC1 webkit whole file, after, run 2: Tests  4 passed (4)
+PC1 webkit whole file, dist, run 2: Tests  4 passed (4)
+PC1 webkit whole file, before, run 3: × should draw a page whose HTML pauses just before </main> only after the pause 30007ms | Tests  1 failed | 3 passed (4)
+PC1 webkit whole file, after, run 3: Tests  4 passed (4)
+PC1 webkit whole file, dist, run 3: Tests  4 passed (4)
+PC1 webkit whole file, before, run 4: Tests  4 passed (4)
+PC1 webkit whole file, after, run 4: Tests  4 passed (4)
+PC1 webkit whole file, dist, run 4: Tests  4 passed (4)
+
+== Files in _astro that differ between before and after, hashes in names aside
+picker.#.js and index.#.css. The other 39 are equal.
+
+== node .plan/site-own-elements-1/probes/html.ts <before> <after>
+243 pages. --seed became --swatch-color in each swatch, and the hashes of file names differ. Nothing else.
+<packages/site/tests/fixture/dist/swatch-owner> against after: the number of GitHub stars differs, which each build reads or is given. Nothing else.
+
+== node .plan/site-own-elements-1/probes/look.ts <engine> <before> <after>
+equal  401ccf72dcdf  401ccf72dcdf  home, light, bar at 360px
+equal  b183c6c27b06  b183c6c27b06  home, light, bar at 700px
+equal  31463a4fbaa7  31463a4fbaa7  home, light, bar
+equal  d6ed80e7fb6d  d6ed80e7fb6d  home, light, bar after an arrow key
+equal  c4c36a337de1  c4c36a337de1  home, light, popover
+equal  d7114afc9e50  d7114afc9e50  home, light, popover after an arrow key
+equal  c94fa95b17b0  c94fa95b17b0  home, dark, bar at 360px
+equal  a4c957dcd0c3  a4c957dcd0c3  home, dark, bar at 700px
+equal  aad78624ef69  aad78624ef69  home, dark, bar
+equal  304faca041c1  304faca041c1  home, dark, bar after an arrow key
+equal  bcd902cb2317  bcd902cb2317  home, dark, popover
+equal  8dd1222a93d5  8dd1222a93d5  home, dark, popover after an arrow key; after also 8cdf5fe69f86, 1 of 3
+equal  5fa2fa6d1b0a  5fa2fa6d1b0a  material-x, light, popover
+equal  cfdedff9ae72  cfdedff9ae72  material-x, light, popover after an arrow key
+equal  d69d1987da31  d69d1987da31  material-x, dark, popover
+equal  948c668513c0  948c668513c0  material-x, dark, popover after an arrow key
+equal  f37a16abf4b0  f37a16abf4b0  box-quad, light, popover
+equal  8b487452822a  8b487452822a  box-quad, light, popover after an arrow key
+equal  19f9374a149f  19f9374a149f  box-quad, dark, popover
+equal  5a300e4a2441  5a300e4a2441  box-quad, dark, popover after an arrow key
+equal  dfb9e4dfca56  dfb9e4dfca56  drag, light, popover
+equal  a31e72d42a8d  a31e72d42a8d  drag, light, popover after an arrow key
+equal  9579bfe65a28  9579bfe65a28  drag, dark, popover
+equal  d393051c25f3  d393051c25f3  drag, dark, popover after an arrow key
+equal  18e374ce1003  18e374ce1003  core, light, popover
+equal  d3ed6ee44492  d3ed6ee44492  core, light, popover after an arrow key
+equal  b61396337b4d  b61396337b4d  core, dark, popover
+equal  00d9e2473bb4  00d9e2473bb4  core, dark, popover after an arrow key
+chromium: 28 pictures, 0 different
+
+equal  0525d9d118aa  0525d9d118aa  home, light, bar at 360px
+equal  d4dc49591cef  d4dc49591cef  home, light, bar at 700px
+equal  685bad561f32  685bad561f32  home, light, bar
+equal  e7e20834fc62  e7e20834fc62  home, light, bar after an arrow key
+equal  198d3ef0c48d  198d3ef0c48d  home, light, popover
+equal  725625b367e8  725625b367e8  home, light, popover after an arrow key
+equal  0f273d35c3db  0f273d35c3db  home, dark, bar at 360px
+equal  fa9f1c6c2c33  fa9f1c6c2c33  home, dark, bar at 700px
+equal  2fd47ad08c7e  2fd47ad08c7e  home, dark, bar
+equal  61daa48dedd2  61daa48dedd2  home, dark, bar after an arrow key
+equal  2154738c2988  2154738c2988  home, dark, popover
+equal  77e956ac9741  77e956ac9741  home, dark, popover after an arrow key
+equal  3b0bbde03c9d  3b0bbde03c9d  material-x, light, popover
+equal  2325cf8f7401  2325cf8f7401  material-x, light, popover after an arrow key
+equal  934b472ad319  934b472ad319  material-x, dark, popover
+equal  4623ac61cb81  4623ac61cb81  material-x, dark, popover after an arrow key
+equal  5592e9e8f44f  5592e9e8f44f  box-quad, light, popover
+equal  d8b42b9633c8  d8b42b9633c8  box-quad, light, popover after an arrow key
+equal  48583cca4f13  48583cca4f13  box-quad, dark, popover
+equal  c0a56544f386  c0a56544f386  box-quad, dark, popover after an arrow key
+equal  acb42a450da2  acb42a450da2  drag, light, popover
+equal  e1c887f6181b  e1c887f6181b  drag, light, popover after an arrow key
+equal  965f3e6f1296  965f3e6f1296  drag, dark, popover
+equal  72a8f040921c  72a8f040921c  drag, dark, popover after an arrow key
+equal  14fcd6e4e6ed  14fcd6e4e6ed  core, light, popover
+equal  c95b9878768f  c95b9878768f  core, light, popover after an arrow key
+equal  b4d8e2244a9c  b4d8e2244a9c  core, dark, popover
+equal  60bd59cc2e73  60bd59cc2e73  core, dark, popover after an arrow key
+firefox: 28 pictures, 0 different
+
+equal  0d6f915b469d  0d6f915b469d  home, light, bar at 360px
+equal  05f61f65d46e  05f61f65d46e  home, light, bar at 700px
+equal  8ffd8b30c61f  8ffd8b30c61f  home, light, bar
+equal  17a43505f78f  17a43505f78f  home, light, bar after an arrow key
+equal  3ebb3fd3887d  3ebb3fd3887d  home, light, popover
+equal  4c510c9c6201  4c510c9c6201  home, light, popover after an arrow key
+equal  f7e0e70aadf1  f7e0e70aadf1  home, dark, bar at 360px
+equal  b53db4550ab8  b53db4550ab8  home, dark, bar at 700px
+equal  2332e863e89e  2332e863e89e  home, dark, bar
+equal  824e0a873f74  824e0a873f74  home, dark, bar after an arrow key
+equal  bbfcadad9b60  bbfcadad9b60  home, dark, popover
+equal  e11eb54d5383  e11eb54d5383  home, dark, popover after an arrow key
+equal  c2138b727b58  c2138b727b58  material-x, light, popover
+equal  4bd2090bcdd6  4bd2090bcdd6  material-x, light, popover after an arrow key
+equal  2246bfbef549  2246bfbef549  material-x, dark, popover
+equal  19bc50b4feb4  19bc50b4feb4  material-x, dark, popover after an arrow key
+equal  4a2c82d35569  4a2c82d35569  box-quad, light, popover
+equal  0de4b77221cb  0de4b77221cb  box-quad, light, popover after an arrow key
+equal  330ca2e623bf  330ca2e623bf  box-quad, dark, popover
+equal  6c932ea702b4  6c932ea702b4  box-quad, dark, popover after an arrow key
+equal  79e049b1cd89  79e049b1cd89  drag, light, popover
+equal  be2936c3bc4a  be2936c3bc4a  drag, light, popover after an arrow key
+equal  4e189de4f1ff  4e189de4f1ff  drag, dark, popover
+equal  dbf0868a9ff7  dbf0868a9ff7  drag, dark, popover after an arrow key
+equal  56d941f20b1a  56d941f20b1a  core, light, popover
+equal  11aa6f963431  11aa6f963431  core, light, popover after an arrow key
+equal  16444d7a0ca3  16444d7a0ca3  core, dark, popover
+equal  ec4ed801544b  ec4ed801544b  core, dark, popover after an arrow key
+webkit: 28 pictures, 0 different
+
+== node .plan/reviews/site-own-elements-1/probes/parity.ts <engine> <before> <after>
+chromium: 40 readings, 0 different
+firefox: 40 readings, 0 different
+webkit: 40 readings, 0 different
+
+== node .plan/reviews/site-own-elements-1/probes/held-press-boxes.ts <dist> <site-astro>
+dist has the snapshot, and site-astro is the suite's build with MX_SNAPSHOT=off.
+dist, chromium: pressed at y 674.8, after the upgrade at y 674.8, x moved 0.0; under the pointer: input blue; chosen: blue
+dist, firefox: pressed at y 674.9, after the upgrade at y 674.9, x moved 0.0; under the pointer: input blue; chosen: blue
+dist, webkit: pressed at y 674.8, after the upgrade at y 674.8, x moved 0.0; under the pointer: input blue; chosen: blue
+site-astro, chromium: pressed at y 457.7, after the upgrade at y 87.8, x moved -555.3; under the pointer: h2; chosen: green
+site-astro, firefox: pressed at y 458.0, after the upgrade at y -50.9, x moved -555.3; under the pointer: h3; chosen: green
+site-astro, webkit: pressed at y 475.2, after the upgrade at y -33.2, x moved -555.3; under the pointer: h3; chosen: green
+
+== SW-3 and a late schemes.json (PROOF_LATE)
+SW-3 at the head, schemes.json 1500 ms late, chromium: × should pick a seed whose press begins before its elements upgrade and ends after it 2180ms | Tests  1 failed | 94 skipped (95) AssertionError: expected { Object (primary, surface-tint, ...) } to deeply equal { Object (primary, surface-tint, ...) } | ❯ tests/rows/picker.node.test.ts:1791:10 | ❯ tests/rows/picker.node.test.ts:1789:7
+SW-3 at the head, schemes.json 1500 ms late, firefox: × should pick a seed whose press begins before its elements upgrade and ends after it 5209ms | Tests  1 failed | 94 skipped (95) AssertionError: expected { Object (primary, surface-tint, ...) } to deeply equal { Object (primary, surface-tint, ...) } | ❯ tests/rows/picker.node.test.ts:1791:10 | ❯ tests/rows/picker.node.test.ts:1789:7
+SW-3 at the head, schemes.json 1500 ms late, webkit: × should pick a seed whose press begins before its elements upgrade and ends after it 2903ms | Tests  1 failed | 90 skipped (91) AssertionError: expected { Object (primary, surface-tint, ...) } to deeply equal { Object (primary, surface-tint, ...) } | ❯ tests/rows/picker.node.test.ts:1791:10 | ❯ tests/rows/picker.node.test.ts:1789:7
+SW-3 merged with #1360, schemes.json 1500 ms late, chromium: Tests  1 passed | 94 skipped (95) 
+SW-3 merged with #1360, schemes.json 1500 ms late, firefox: Tests  1 passed | 94 skipped (95) 
+SW-3 merged with #1360, schemes.json 1500 ms late, webkit: Tests  1 passed | 90 skipped (91) 
+SW-3 at the head, undelayed, run 1, webkit: Tests  1 passed | 90 skipped (91) 
+SW-3 at the head, undelayed, run 2, webkit: Tests  1 passed | 90 skipped (91) 
+SW-3 at the head, undelayed, run 3, webkit: Tests  1 passed | 90 skipped (91) 
+SW-3 at the head, undelayed, run 4, webkit: Tests  1 passed | 90 skipped (91) 
+SW-3 at the head, undelayed, run 5, webkit: Tests  1 passed | 90 skipped (91) 
+SW-3 at the head, undelayed, run 6, webkit: Tests  1 passed | 90 skipped (91) 
+SW-3 at the head, undelayed, run 7, webkit: Tests  1 passed | 90 skipped (91) 
+SW-3 at the head, undelayed, run 8, webkit: Tests  1 passed | 90 skipped (91) 
+SW-3 with no-autocomplete, run 1, webkit: Tests  1 passed | 90 skipped (91) 
+SW-3 with no-autocomplete, run 2, webkit: Tests  1 passed | 90 skipped (91) 
+SW-3 with no-autocomplete, run 3, webkit: Tests  1 passed | 90 skipped (91) 
+SW-3 with no-autocomplete, run 4, webkit: Tests  1 passed | 90 skipped (91) 
+SW-3 merged with main, schemes.json 10 s late, chromium: Tests  1 passed | 94 skipped (95) 
+SW-3 merged with main, schemes.json 10 s late, firefox: Tests  1 passed | 94 skipped (95) 
+SW-3 merged with main, schemes.json 10 s late, webkit: Tests  1 passed | 90 skipped (91) 
+
+== The picker rows of the merge with #1360 at 0f7275768, on the head's build
+merged with #1360, picker rows, chromium:
+Tests  95 passed (95)
+merged with #1360, picker rows, firefox:
+Tests  94 passed | 1 skipped (95)
+merged with #1360, picker rows, webkit:
+Tests  76 passed | 15 skipped (91)
+
+== The contrast of a swatch's line, as WCAG defines it
+The line is color-mix(in oklab, <color> 90%, white) on #282B24, a dark surface-container-high of material-theme.json. Computed, not drawn.
+color     with white  line with the dark panel
+#4a148c   11.86       1.60
+#333333   12.63       1.49
+#2F6BFF    4.50       3.83
+#8A4DFF    4.58       3.77
+#F0553C    3.46       4.80
+#63A002    3.20       5.14

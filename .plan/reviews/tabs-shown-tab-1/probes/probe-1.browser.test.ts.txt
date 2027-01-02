@@ -1,0 +1,133 @@
+/* Cases that the unit's rows don't have. Each test passes, and its meta.read has the case and the reading. */
+import { it } from 'vitest';
+import { nextFrame, nextPaint, slotChanged } from '../browser.ts';
+import { createWrapper } from '../wrapper.fixtures.ts';
+import { barOf, createPanel, createSlottedBars, createTab, createTabs, cutOf, implOf, indicatorDrawn, indicatorOf, isRendered, select } from './tabs.fixtures.ts';
+
+const wait = async (ms: number) => { await new Promise((r) => { setTimeout(r, ms); }); };
+const anims = (item: HTMLElement) => indicatorOf(item).getAnimations();
+// Where the motion starts, relative to the other indicator; null without a motion.
+const startAt = (item: HTMLElement) => {
+  const [a] = anims(item);
+  if (!a) return null;
+  a.pause(); a.currentTime = 0;
+  return Math.round(indicatorOf(item).getBoundingClientRect().left);
+};
+const leftOf = (item: HTMLElement) => Math.round(indicatorOf(item).getBoundingClientRect().left);
+const on = (i: HTMLElement, v = true) => i.toggleAttribute('selected', v);
+const read = (name: string, run: () => Promise<unknown>) => it(name, async ({ task }) => {
+  let value: unknown;
+  try { value = await run(); } catch (e) { value = 'THROWS ' + String(e); }
+  document.body.replaceChildren();
+  (task.meta as { read?: string }).read = name + ' | ' + JSON.stringify(value);
+}, 60_000);
+const labels = (n: string, c: number) => Array.from({ length: c }, (_, i) => n + ' ' + i);
+
+for (const kind of ['tabs', 'link-tabs'] as const) {
+  const scrolled = async () => {
+    const b = await createSlottedBars({ kind, labels: labels('Tab', 20), others: labels('Other', 10), layout: 'scrollable', width: 400, isLastApart: true });
+    barOf(b.first).scrollLeft = 60; await nextPaint(); return b;
+  };
+  const fixed = async () => await createSlottedBars({ kind, others: ['Papa', 'Quebec', 'Romeo'], isLastApart: true });
+  const apart = (b: { first: HTMLElement }) => b.first.querySelector('slot[name="apart"]')!;
+
+  read(kind + ' 1 the slot goes before the second bar\'s own slot, scrollable, second scrolled to its end', async () => {
+    const b = await scrolled(); barOf(b.second).scrollLeft = 9999; await nextPaint();
+    const m = b.items.at(-1)!; on(b.items[0]!, false); on(b.others[0]!, false);
+    b.second.prepend(apart(b)); on(m); await nextPaint();
+    return { first: barOf(b.first).scrollLeft, second: barOf(b.second).scrollLeft, cut: cutOf(b.second, m) };
+  });
+  read(kind + ' 2 the same in fixed bars: motion start and the drawn tab', async () => {
+    const b = await fixed(); const m = b.items[3]!; on(b.items[0]!, false); on(b.others[0]!, false);
+    b.second.prepend(apart(b)); on(m); await slotChanged();
+    return { start: startAt(m), drawn: leftOf(b.others[0]!) };
+  });
+  read(kind + ' 3 two tabs in the moved slot; the page selects the one, then the other', async () => {
+    const b = await fixed(); const [m2, m] = [b.items[2]!, b.items[3]!]; m2.slot = 'apart'; await nextPaint();
+    on(b.items[0]!, false); on(b.others[0]!, false);
+    b.second.append(apart(b)); on(m); on(m, false); on(m2); await slotChanged();
+    return { start: startAt(m2), drawn: leftOf(b.others[0]!), other: anims(m).length };
+  });
+  read(kind + ' 4 moves, selects, then selects a tab that was in the second bar', async () => {
+    const b = await fixed(); const m = b.items[3]!; on(b.items[0]!, false); on(b.others[0]!, false);
+    b.second.append(apart(b)); on(m); on(m, false); on(b.others[2]!); await slotChanged();
+    return { start: startAt(b.others[2]!), drawn: leftOf(b.others[0]!) };
+  });
+  read(kind + ' 5 the slot goes out of every bar, scrollable, and the page selects the tab', async () => {
+    const b = await createSlottedBars({ kind, labels: labels('Tab', 20), layout: 'scrollable', width: 400, isLastApart: true, isSecondPlain: true });
+    barOf(b.first).scrollLeft = 60; await nextPaint(); b.second.style.marginInlineStart = '900px';
+    const m = b.items.at(-1)!; b.second.append(apart(b)); on(b.items[0]!, false); on(m); await nextPaint();
+    return { first: barOf(b.first).scrollLeft, anims: anims(m).length };
+  });
+  read(kind + ' 6 moves, selects, and moves the slot back in one task', async () => {
+    const b = await fixed(); const m = b.items[3]!; on(b.items[0]!, false); const s = apart(b);
+    b.second.append(s); on(m); b.first.append(s); await slotChanged(); await nextPaint();
+    return { anims: anims(m).length, transform: getComputedStyle(indicatorOf(m)).transform, tabStop: implOf(m).getAttribute('tabindex'), selectedOther: b.others[0]!.hasAttribute('selected') };
+  });
+  read(kind + ' 7 a motion that frames have drawn, then the slot moves in a later task', async () => {
+    const b = await fixed(); const m = b.items[3]!; select(b.items, m); await nextPaint(); await nextPaint();
+    const before = anims(m).length; b.second.append(apart(b)); await slotChanged();
+    return { before, after: anims(m).length, transform: getComputedStyle(indicatorOf(m)).transform };
+  });
+  read(kind + ' 8 the slot attribute of the passing slot changes, in a wrapper in a wrapper', async () => {
+    const t = 'mx-' + kind;
+    const { wrapper: inner, root } = createWrapper('<' + t + ' layout="scrollable" style="inline-size:300px"><slot></slot></' + t + '><' + t + ' layout="scrollable" style="inline-size:300px"><slot name="other"></slot></' + t + '>');
+    const outer = document.createElement('div'); inner.replaceWith(outer); const outerRoot = outer.attachShadow({ mode: 'closed' });
+    outerRoot.append(inner); inner.innerHTML = '<slot></slot><slot name="apart"></slot><slot name="second" slot="other"></slot>';
+    const items = labels('Tab', 12).map((l) => createTab(kind, l)); items.at(-1)!.slot = 'apart';
+    const others = labels('Other', 12).map((l) => { const x = createTab(kind, l); x.slot = 'second'; return x; });
+    on(items[0]!); on(others[0]!); outer.append(...items, ...others);
+    await indicatorDrawn(items[0]!); await indicatorDrawn(others[0]!);
+    const [first, second] = root.querySelectorAll<HTMLElement>(t); barOf(first!).scrollLeft = 60; await nextPaint();
+    const m = items.at(-1)!; on(others[0]!, false); on(items[0]!, false);
+    inner.querySelector('slot[name="apart"]')!.slot = 'other'; on(m); const start = anims(m).length; await nextPaint();
+    return { first: barOf(first!).scrollLeft, second: barOf(second!).scrollLeft, cut: cutOf(second!, m), start };
+  });
+  read(kind + ' 9 a tab that is the slot\'s fallback content, not shown, is selected', async () => {
+    const b = await scrolled(); const f = createTab(kind, 'Fallback'); apart(b).append(f); await nextPaint();
+    const at = barOf(b.first).scrollLeft; on(f); await nextPaint();
+    return { before: at, after: barOf(b.first).scrollLeft, anims: anims(f).length };
+  });
+  read(kind + ' 10 a tab is removed, selected and put back at the end', async () => {
+    const { tabs, items } = await createTabs({ kind, labels: labels('Tab', 20), layout: 'scrollable', width: 400, selected: 0 });
+    await nextPaint(); barOf(tabs).scrollLeft = 60; await nextPaint();
+    const m = items[19]!; const p = m.nextSibling; m.remove(); await nextPaint(); on(items[0]!, false); on(m); tabs.insertBefore(m, p); await nextPaint();
+    return { bar: barOf(tabs).scrollLeft, anims: anims(m).length };
+  });
+  read(kind + ' 11 a tab joins a detached container, is selected, and the container comes back', async () => {
+    const { tabs, items } = await createTabs({ kind, labels: labels('Tab', 20), layout: 'scrollable', width: 400, selected: 0 });
+    await nextPaint(); const m = items[19]!; const p = m.nextSibling; m.remove(); await nextPaint();
+    tabs.remove(); tabs.insertBefore(m, p); on(items[0]!, false); on(m); document.body.append(tabs); await nextPaint(); await nextPaint();
+    return { cut: cutOf(tabs, m), anims: anims(m).length, tabStop: implOf(m).getAttribute('tabindex') };
+  });
+  for (const ms of [30, 100]) read(kind + ' 12 a smooth scroll of the user by 300px goes on for ' + ms + 'ms, and the page selects a tab that is in view', async () => {
+    const { tabs, items } = await createTabs({ kind, labels: labels('Tab', 20), layout: 'scrollable', width: 400, selected: 0 });
+    await nextPaint(); const bar = barOf(tabs); bar.scrollTo({ left: 300, behavior: 'smooth' }); await wait(ms);
+    const box = bar.getBoundingClientRect();
+    const inView = items.find((x) => { const r = implOf(x).getBoundingClientRect(); return r.left > box.left + 60 && r.right < box.right - 60; })!;
+    const during = bar.scrollLeft > 0 && bar.scrollLeft < 300; select(items, inView); await wait(900);
+    return { during, goesOn: Math.round(bar.scrollLeft) === 300 };
+  });
+  read(kind + ' 13 right-to-left: a wide scroll to the last, the first and a middle tab', async () => {
+    const { tabs, items } = await createTabs({ kind, labels: labels('Tab', 20), layout: 'scrollable', width: 400, selected: 0, dir: 'rtl' });
+    await nextPaint(); const out: unknown[] = [];
+    for (const i of [19, 0, 9]) { select(items, items[i]!); await nextPaint(); out.push(cutOf(tabs, items[i]!)); }
+    return out;
+  });
+  read(kind + ' 14 a fraction: the bar at 100.5px keeps its place when a tab in view is selected', async () => {
+    const { tabs, items } = await createTabs({ kind, labels: labels('Tab', 20), layout: 'scrollable', width: 400, selected: 0 });
+    await nextPaint(); const bar = barOf(tabs); bar.scrollLeft = 100.5; await nextPaint(); const at = bar.scrollLeft;
+    const box = bar.getBoundingClientRect();
+    select(items, items.find((x) => implOf(x).getBoundingClientRect().left > box.left + 60)!); await nextPaint();
+    return { at, after: bar.scrollLeft };
+  });
+}
+read('tabs 15 panels of a moved and selected tab, in the same task and a frame later', async () => {
+  const b = await fixedPanels(); const m = b.items[3]!; on(b.others[0]!, false); b.second.append(b.first.querySelector('slot[name="apart"]')!); on(m);
+  const sync = b.panels.map(isRendered); const aria = implOf(m).ariaControlsElements?.[0] === b.panels[3]; await nextPaint();
+  return { sync, aria, later: b.panels.map(isRendered), ariaLater: implOf(m).ariaControlsElements?.[0] === b.panels[3], tabStops: [...b.others, m].map((x) => implOf(x).getAttribute('tabindex')) };
+});
+const fixedPanels = async () => {
+  const b = await createSlottedBars({ others: ['Papa', 'Quebec', 'Romeo'], isLastApart: true });
+  const panels = [1, 2, 3, 4].map((i) => createPanel('Panel ' + i)); b.second.append(...panels); await nextFrame(); return { ...b, panels };
+};

@@ -1,0 +1,87 @@
+/**
+ * Architect's probe, 2026-12-30 (repair-14, part 2): does Chromium move the
+ * months back when snapping is turned on after the browser applied a wheel and
+ * before the page heard of it? The page is held busy while the wheel arrives,
+ * and the end of that busy time turns snapping on, or doesn't.
+ */
+import { it } from 'vitest';
+import { userEvent } from 'vitest/browser';
+import { monthName, openPicker, part, scrolled } from './modal-date-picker.fixtures.ts';
+
+const TRIES = 8;
+const HOLD = 300;
+const busy = (ms: number) => { const end = performance.now() + ms; while (performance.now() < end) { /* busy */ } };
+const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
+const W = 360;
+const ROWS = 3000;
+const START = 1507;
+
+function plainPage() {
+  const sc = document.createElement('div');
+  sc.style.cssText = `width:${W}px;height:200px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;`;
+  const track = document.createElement('div');
+  track.style.cssText = `position:relative;height:100%;width:${ROWS * W}px;`;
+  for (const row of [START - 1, START, START + 1, START + 2]) {
+    const item = document.createElement('div');
+    item.style.cssText = `position:absolute;top:0;left:${row * W}px;width:${W}px;height:100%;scroll-snap-align:start;`;
+    track.append(item);
+  }
+  sc.append(track);
+  document.body.append(sc);
+  return sc;
+}
+
+for (const snapOn of ['at the end of the busy time', 'never', 'throughout'] as const) {
+  it(`B plain page, snapping ${snapOn}`, async () => {
+    const results: string[] = [];
+    for (let t = 0; t < TRIES; t += 1) {
+      const sc = plainPage();
+      sc.scrollTo({ left: START * W, behavior: 'instant' });
+      await sleep(300);
+      if (snapOn !== 'throughout') sc.style.scrollSnapType = 'none';
+      await sleep(200);
+      const from = sc.scrollLeft;
+      let during = NaN;
+      setTimeout(() => {
+        busy(HOLD);
+        during = Math.round(sc.scrollLeft - from);
+        if (snapOn === 'at the end of the busy time') sc.style.scrollSnapType = 'x mandatory';
+      }, 0);
+      await userEvent.wheel(sc, { delta: { x: W } });
+      await sleep(900);
+      results.push(`${during}->${Math.round(sc.scrollLeft - from)}`);
+      sc.remove();
+    }
+    console.log(`READ B snapping ${snapOn}: ` + results.join(' '));
+  }, 120_000);
+}
+
+for (const freeOff of ['at the end of the busy time', 'never'] as const) {
+  it(`A picker, free removed ${freeOff}`, async () => {
+    const results: string[] = [];
+    for (let t = 0; t < TRIES; t += 1) {
+      const picker = await openPicker({ attributes: { value: '2025-08-17' } });
+      const sc = part(picker, '.months');
+      await scrolled(picker);
+      await sleep(250);
+      sc.classList.add('free');
+      await sleep(200);
+      const from = sc.scrollLeft;
+      const calls: string[] = [];
+      const native = sc.scrollTo;
+      (sc as any).scrollTo = (o: any) => { calls.push(String(o.left)); (native as any).call(sc, o); };
+      let during = NaN;
+      setTimeout(() => {
+        busy(HOLD);
+        during = Math.round(sc.scrollLeft - from);
+        if (freeOff === 'at the end of the busy time') sc.classList.remove('free');
+      }, 0);
+      await userEvent.wheel(sc, { delta: { x: sc.clientWidth } });
+      await sleep(900);
+      results.push(`${during}->${Math.round(sc.scrollLeft - from)} ${monthName(picker)}${calls.length ? ' calls ' + calls.join(',') : ''}`);
+      picker.host.remove();
+      picker.opener.remove();
+    }
+    console.log(`READ A free removed ${freeOff}: ` + results.join(' | '));
+  }, 120_000);
+}

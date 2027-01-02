@@ -1,0 +1,198 @@
+The architect's readings for reviewer-15 of the third recheck of #1329, 2027-01-01, on
+fe71120cd, in Playwright's Chromium and Firefox, one engine at a time. The source is
+unchanged: the probe adds each form to the bar's shadow tree, over the sheet's rule. It
+runs from packages/material-x/tests/ with the reporter `default` and `--silent=false`.
+
+The run had a further form, the line in an element after the bar. Its readings are left out,
+because the element had no thickness there, and the saved probe is without that form.
+
+# "page": the page around the tabs. "plain" is without forced colors, the rest with them
+base     a title's top edge less the tabs' top edge, in a flex row with align-items: baseline
+max      how far a page's own 300px box scrolls to tabs of at least 150px; maxY is its block axis.
+         The scrollable bar has overflow: visible there
+fixed    the place of a page's box in a tab with position: fixed and inset 0 0; "hit" says
+         whether a press at 10, 10 would reach it
+abs      the place of a page's box in a tab with position: absolute
+
+# "line": the bar's last row, and the rows of pixels with over 200 dark ones, by what the page
+sets on the part. "bar" is its computed contain, position and will-change. The box around the
+tabs is positioned, and ends at row 127
+
+# "sticky": the bar's top edge in a box that is scrolled by 300px, with sticky from the page
+on the part or on the host. 0 is in view, at the top
+
+chromium page plain | fixed {"base":-3,"max":300,"maxY":0,"fixed":[0,0],"hit":true,"abs":[155,88]}
+chromium page plain | scrollable {"base":-3,"max":304,"maxY":0,"fixed":[0,0],"hit":true,"abs":[215.4,98]}
+chromium page contain | fixed {"base":31,"max":0,"maxY":0,"fixed":[64,84],"hit":false,"abs":[155,88]}
+chromium page contain | scrollable {"base":31,"max":0,"maxY":0,"fixed":[64,84],"hit":false,"abs":[215.4,98]}
+chromium page relative | fixed {"base":-3,"max":300,"maxY":0,"fixed":[0,0],"hit":true,"abs":[155,88]}
+chromium page relative | scrollable {"base":-3,"max":304,"maxY":0,"fixed":[0,0],"hit":true,"abs":[215.4,98]}
+chromium page will-change transform | fixed {"base":-3,"max":300,"maxY":0,"fixed":[64,84],"hit":false,"abs":[155,88]}
+chromium page will-change transform | scrollable {"base":-3,"max":304,"maxY":0,"fixed":[64,84],"hit":false,"abs":[215.4,98]}
+chromium page will-change position | fixed {"base":-3,"max":300,"maxY":0,"fixed":[0,0],"hit":true,"abs":[155,88]}
+chromium page will-change position | scrollable {"base":-3,"max":304,"maxY":0,"fixed":[0,0],"hit":true,"abs":[215.4,98]}
+chromium page relative + will-change position | fixed {"base":-3,"max":300,"maxY":0,"fixed":[0,0],"hit":true,"abs":[155,88]}
+chromium page relative + will-change position | scrollable {"base":-3,"max":304,"maxY":0,"fixed":[0,0],"hit":true,"abs":[215.4,98]}
+chromium line contain | fixed | none {"bar":"layout static auto","lastRowOfBar":67,"rowsOver200px":["67: 20-319/300"],"divider":[20,67,300]}
+chromium line contain | fixed | static {"bar":"layout static auto","lastRowOfBar":67,"rowsOver200px":["67: 20-319/300"],"divider":[20,67,300]}
+chromium line contain | fixed | sticky {"bar":"layout sticky auto","lastRowOfBar":67,"rowsOver200px":["67: 20-319/300"],"divider":[20,67,300]}
+chromium line contain | fixed | will-change scroll-position {"bar":"layout static scroll-position","lastRowOfBar":67,"rowsOver200px":["67: 20-319/300"],"divider":[20,67,300]}
+chromium line contain | fixed | margin {"bar":"layout static auto","lastRowOfBar":67,"rowsOver200px":["67: 32-295/264"],"divider":[32,67,264]}
+chromium line contain | fixed | border {"bar":"layout static auto","lastRowOfBar":70,"rowsOver200px":["67: 20-319/300","68: 20-319/300","69: 20-319/300","70: 20-319/300"],"divider":[20,67,300]}
+chromium line contain | fixed | static + will-change scroll-position {"bar":"layout static scroll-position","lastRowOfBar":67,"rowsOver200px":["67: 20-319/300"],"divider":[20,67,300]}
+chromium line contain | scrollable | none {"bar":"layout static auto","lastRowOfBar":67,"rowsOver200px":["67: 20-319/300"],"divider":[20,67,300]}
+chromium line contain | scrollable | static {"bar":"layout static auto","lastRowOfBar":67,"rowsOver200px":["67: 20-319/300"],"divider":[20,67,300]}
+chromium line contain | scrollable | sticky {"bar":"layout sticky auto","lastRowOfBar":67,"rowsOver200px":["67: 20-319/300"],"divider":[20,67,300]}
+chromium line contain | scrollable | will-change scroll-position {"bar":"layout static scroll-position","lastRowOfBar":67,"rowsOver200px":["67: 20-319/300"],"divider":[20,67,300]}
+chromium line contain | scrollable | margin {"bar":"layout static auto","lastRowOfBar":67,"rowsOver200px":["67: 32-295/264"],"divider":[32,67,264]}
+chromium line contain | scrollable | border {"bar":"layout static auto","lastRowOfBar":70,"rowsOver200px":["67: 20-319/300","68: 20-319/300","69: 20-319/300","70: 20-319/300"],"divider":[20,67,300]}
+chromium line contain | scrollable | static + will-change scroll-position {"bar":"layout static scroll-position","lastRowOfBar":67,"rowsOver200px":["67: 20-319/300"],"divider":[20,67,300]}
+chromium line relative | fixed | none {"bar":"none relative auto","lastRowOfBar":67,"rowsOver200px":["67: 20-319/300"],"divider":[20,67,300]}
+chromium line relative | fixed | static {"bar":"none static auto","lastRowOfBar":67,"rowsOver200px":["127: 0-379/380"],"divider":[0,127,380]}
+chromium line relative | fixed | sticky {"bar":"none sticky auto","lastRowOfBar":67,"rowsOver200px":["67: 20-319/300"],"divider":[20,67,300]}
+chromium line relative | fixed | will-change scroll-position {"bar":"none relative scroll-position","lastRowOfBar":67,"rowsOver200px":["67: 20-319/300"],"divider":[20,67,300]}
+chromium line relative | fixed | margin {"bar":"none relative auto","lastRowOfBar":67,"rowsOver200px":["67: 32-295/264"],"divider":[32,67,264]}
+chromium line relative | fixed | border {"bar":"none relative auto","lastRowOfBar":70,"rowsOver200px":["67: 20-319/300","68: 20-319/300","69: 20-319/300","70: 20-319/300"],"divider":[20,67,300]}
+chromium line relative | fixed | static + will-change scroll-position {"bar":"none static scroll-position","lastRowOfBar":67,"rowsOver200px":["127: 0-379/380"],"divider":[0,127,380]}
+chromium line relative | scrollable | none {"bar":"none relative auto","lastRowOfBar":67,"rowsOver200px":["67: 20-319/300"],"divider":[20,67,300]}
+chromium line relative | scrollable | static {"bar":"none static auto","lastRowOfBar":67,"rowsOver200px":["127: 0-379/380"],"divider":[0,127,380]}
+chromium line relative | scrollable | sticky {"bar":"none sticky auto","lastRowOfBar":67,"rowsOver200px":["67: 20-319/300"],"divider":[20,67,300]}
+chromium line relative | scrollable | will-change scroll-position {"bar":"none relative scroll-position","lastRowOfBar":67,"rowsOver200px":["67: 20-319/300"],"divider":[20,67,300]}
+chromium line relative | scrollable | margin {"bar":"none relative auto","lastRowOfBar":67,"rowsOver200px":["67: 32-295/264"],"divider":[32,67,264]}
+chromium line relative | scrollable | border {"bar":"none relative auto","lastRowOfBar":70,"rowsOver200px":["67: 20-319/300","68: 20-319/300","69: 20-319/300","70: 20-319/300"],"divider":[20,67,300]}
+chromium line relative | scrollable | static + will-change scroll-position {"bar":"none static scroll-position","lastRowOfBar":67,"rowsOver200px":["127: 0-379/380"],"divider":[0,127,380]}
+chromium line will-change transform | fixed | none {"bar":"none static transform","lastRowOfBar":67,"rowsOver200px":["67: 20-319/300"],"divider":[20,67,300]}
+chromium line will-change transform | fixed | static {"bar":"none static transform","lastRowOfBar":67,"rowsOver200px":["67: 20-319/300"],"divider":[20,67,300]}
+chromium line will-change transform | fixed | sticky {"bar":"none sticky transform","lastRowOfBar":67,"rowsOver200px":["67: 20-319/300"],"divider":[20,67,300]}
+chromium line will-change transform | fixed | will-change scroll-position {"bar":"none static scroll-position","lastRowOfBar":67,"rowsOver200px":["127: 0-379/380"],"divider":[0,127,380]}
+chromium line will-change transform | fixed | margin {"bar":"none static transform","lastRowOfBar":67,"rowsOver200px":["67: 32-295/264"],"divider":[32,67,264]}
+chromium line will-change transform | fixed | border {"bar":"none static transform","lastRowOfBar":70,"rowsOver200px":["67: 20-319/300","68: 20-319/300","69: 20-319/300","70: 20-319/300"],"divider":[20,67,300]}
+chromium line will-change transform | fixed | static + will-change scroll-position {"bar":"none static scroll-position","lastRowOfBar":67,"rowsOver200px":["127: 0-379/380"],"divider":[0,127,380]}
+chromium line will-change transform | scrollable | none {"bar":"none static transform","lastRowOfBar":67,"rowsOver200px":["67: 20-319/300"],"divider":[20,67,300]}
+chromium line will-change transform | scrollable | static {"bar":"none static transform","lastRowOfBar":67,"rowsOver200px":["67: 20-319/300"],"divider":[20,67,300]}
+chromium line will-change transform | scrollable | sticky {"bar":"none sticky transform","lastRowOfBar":67,"rowsOver200px":["67: 20-319/300"],"divider":[20,67,300]}
+chromium line will-change transform | scrollable | will-change scroll-position {"bar":"none static scroll-position","lastRowOfBar":67,"rowsOver200px":["127: 0-379/380"],"divider":[0,127,380]}
+chromium line will-change transform | scrollable | margin {"bar":"none static transform","lastRowOfBar":67,"rowsOver200px":["67: 32-295/264"],"divider":[32,67,264]}
+chromium line will-change transform | scrollable | border {"bar":"none static transform","lastRowOfBar":70,"rowsOver200px":["67: 20-319/300","68: 20-319/300","69: 20-319/300","70: 20-319/300"],"divider":[20,67,300]}
+chromium line will-change transform | scrollable | static + will-change scroll-position {"bar":"none static scroll-position","lastRowOfBar":67,"rowsOver200px":["127: 0-379/380"],"divider":[0,127,380]}
+chromium line will-change position | fixed | none {"bar":"none static position","lastRowOfBar":67,"rowsOver200px":["67: 20-319/300"],"divider":[20,67,300]}
+chromium line will-change position | fixed | static {"bar":"none static position","lastRowOfBar":67,"rowsOver200px":["67: 20-319/300"],"divider":[20,67,300]}
+chromium line will-change position | fixed | sticky {"bar":"none sticky position","lastRowOfBar":67,"rowsOver200px":["67: 20-319/300"],"divider":[20,67,300]}
+chromium line will-change position | fixed | will-change scroll-position {"bar":"none static scroll-position","lastRowOfBar":67,"rowsOver200px":["127: 0-379/380"],"divider":[0,127,380]}
+chromium line will-change position | fixed | margin {"bar":"none static position","lastRowOfBar":67,"rowsOver200px":["67: 32-295/264"],"divider":[32,67,264]}
+chromium line will-change position | fixed | border {"bar":"none static position","lastRowOfBar":70,"rowsOver200px":["67: 20-319/300","68: 20-319/300","69: 20-319/300","70: 20-319/300"],"divider":[20,67,300]}
+chromium line will-change position | fixed | static + will-change scroll-position {"bar":"none static scroll-position","lastRowOfBar":67,"rowsOver200px":["127: 0-379/380"],"divider":[0,127,380]}
+chromium line will-change position | scrollable | none {"bar":"none static position","lastRowOfBar":67,"rowsOver200px":["67: 20-319/300"],"divider":[20,67,300]}
+chromium line will-change position | scrollable | static {"bar":"none static position","lastRowOfBar":67,"rowsOver200px":["67: 20-319/300"],"divider":[20,67,300]}
+chromium line will-change position | scrollable | sticky {"bar":"none sticky position","lastRowOfBar":67,"rowsOver200px":["67: 20-319/300"],"divider":[20,67,300]}
+chromium line will-change position | scrollable | will-change scroll-position {"bar":"none static scroll-position","lastRowOfBar":67,"rowsOver200px":["127: 0-379/380"],"divider":[0,127,380]}
+chromium line will-change position | scrollable | margin {"bar":"none static position","lastRowOfBar":67,"rowsOver200px":["67: 32-295/264"],"divider":[32,67,264]}
+chromium line will-change position | scrollable | border {"bar":"none static position","lastRowOfBar":70,"rowsOver200px":["67: 20-319/300","68: 20-319/300","69: 20-319/300","70: 20-319/300"],"divider":[20,67,300]}
+chromium line will-change position | scrollable | static + will-change scroll-position {"bar":"none static scroll-position","lastRowOfBar":67,"rowsOver200px":["127: 0-379/380"],"divider":[0,127,380]}
+chromium line relative + will-change position | fixed | none {"bar":"none relative position","lastRowOfBar":67,"rowsOver200px":["67: 20-319/300"],"divider":[20,67,300]}
+chromium line relative + will-change position | fixed | static {"bar":"none static position","lastRowOfBar":67,"rowsOver200px":["67: 20-319/300"],"divider":[20,67,300]}
+chromium line relative + will-change position | fixed | sticky {"bar":"none sticky position","lastRowOfBar":67,"rowsOver200px":["67: 20-319/300"],"divider":[20,67,300]}
+chromium line relative + will-change position | fixed | will-change scroll-position {"bar":"none relative scroll-position","lastRowOfBar":67,"rowsOver200px":["67: 20-319/300"],"divider":[20,67,300]}
+chromium line relative + will-change position | fixed | margin {"bar":"none relative position","lastRowOfBar":67,"rowsOver200px":["67: 32-295/264"],"divider":[32,67,264]}
+chromium line relative + will-change position | fixed | border {"bar":"none relative position","lastRowOfBar":70,"rowsOver200px":["67: 20-319/300","68: 20-319/300","69: 20-319/300","70: 20-319/300"],"divider":[20,67,300]}
+chromium line relative + will-change position | fixed | static + will-change scroll-position {"bar":"none static scroll-position","lastRowOfBar":67,"rowsOver200px":["127: 0-379/380"],"divider":[0,127,380]}
+chromium line relative + will-change position | scrollable | none {"bar":"none relative position","lastRowOfBar":67,"rowsOver200px":["67: 20-319/300"],"divider":[20,67,300]}
+chromium line relative + will-change position | scrollable | static {"bar":"none static position","lastRowOfBar":67,"rowsOver200px":["67: 20-319/300"],"divider":[20,67,300]}
+chromium line relative + will-change position | scrollable | sticky {"bar":"none sticky position","lastRowOfBar":67,"rowsOver200px":["67: 20-319/300"],"divider":[20,67,300]}
+chromium line relative + will-change position | scrollable | will-change scroll-position {"bar":"none relative scroll-position","lastRowOfBar":67,"rowsOver200px":["67: 20-319/300"],"divider":[20,67,300]}
+chromium line relative + will-change position | scrollable | margin {"bar":"none relative position","lastRowOfBar":67,"rowsOver200px":["67: 32-295/264"],"divider":[32,67,264]}
+chromium line relative + will-change position | scrollable | border {"bar":"none relative position","lastRowOfBar":70,"rowsOver200px":["67: 20-319/300","68: 20-319/300","69: 20-319/300","70: 20-319/300"],"divider":[20,67,300]}
+chromium line relative + will-change position | scrollable | static + will-change scroll-position {"bar":"none static scroll-position","lastRowOfBar":67,"rowsOver200px":["127: 0-379/380"],"divider":[0,127,380]}
+chromium sticky on the part {"barTopInBox":-300}
+chromium sticky on the host {"barTopInBox":0}
+firefox page plain | fixed {"base":-3.5,"max":300,"maxY":0,"fixed":[0,0],"hit":true,"abs":[155,88]}
+firefox page plain | scrollable {"base":-3.5,"max":304,"maxY":0,"fixed":[0,0],"hit":true,"abs":[215.4,98]}
+firefox page contain | fixed {"base":30.5,"max":0,"maxY":0,"fixed":[64,84],"hit":false,"abs":[155,88]}
+firefox page contain | scrollable {"base":30.5,"max":0,"maxY":0,"fixed":[64,84],"hit":false,"abs":[215.4,98]}
+firefox page relative | fixed {"base":-3.5,"max":300,"maxY":0,"fixed":[0,0],"hit":true,"abs":[155,88]}
+firefox page relative | scrollable {"base":-3.5,"max":304,"maxY":0,"fixed":[0,0],"hit":true,"abs":[215.4,98]}
+firefox page will-change transform | fixed {"base":-3.5,"max":300,"maxY":0,"fixed":[64,84],"hit":false,"abs":[155,88]}
+firefox page will-change transform | scrollable {"base":-3.5,"max":304,"maxY":0,"fixed":[64,84],"hit":false,"abs":[215.4,98]}
+firefox page will-change position | fixed {"base":-3.5,"max":300,"maxY":0,"fixed":[0,0],"hit":true,"abs":[155,88]}
+firefox page will-change position | scrollable {"base":-3.5,"max":304,"maxY":0,"fixed":[0,0],"hit":true,"abs":[215.4,98]}
+firefox page relative + will-change position | fixed {"base":-3.5,"max":300,"maxY":0,"fixed":[0,0],"hit":true,"abs":[155,88]}
+firefox page relative + will-change position | scrollable {"base":-3.5,"max":304,"maxY":0,"fixed":[0,0],"hit":true,"abs":[215.4,98]}
+firefox line contain | fixed | none {"bar":"layout static auto","lastRowOfBar":67,"rowsOver200px":["67: 20-319/300"],"divider":[20,67,300]}
+firefox line contain | fixed | static {"bar":"layout static auto","lastRowOfBar":67,"rowsOver200px":["67: 20-319/300"],"divider":[20,67,300]}
+firefox line contain | fixed | sticky {"bar":"layout sticky auto","lastRowOfBar":67,"rowsOver200px":["67: 20-319/300"],"divider":[20,67,300]}
+firefox line contain | fixed | will-change scroll-position {"bar":"layout static scroll-position","lastRowOfBar":67,"rowsOver200px":["67: 20-319/300"],"divider":[20,67,300]}
+firefox line contain | fixed | margin {"bar":"layout static auto","lastRowOfBar":67,"rowsOver200px":["67: 32-295/264"],"divider":[32,67,264]}
+firefox line contain | fixed | border {"bar":"layout static auto","lastRowOfBar":70,"rowsOver200px":["67: 20-319/300","68: 20-319/300","69: 20-319/300","70: 20-319/300"],"divider":[20,67,300]}
+firefox line contain | fixed | static + will-change scroll-position {"bar":"layout static scroll-position","lastRowOfBar":67,"rowsOver200px":["67: 20-319/300"],"divider":[20,67,300]}
+firefox line contain | scrollable | none {"bar":"layout static auto","lastRowOfBar":67,"rowsOver200px":["67: 20-319/300"],"divider":[20,67,300]}
+firefox line contain | scrollable | static {"bar":"layout static auto","lastRowOfBar":67,"rowsOver200px":["67: 20-319/300"],"divider":[20,67,300]}
+firefox line contain | scrollable | sticky {"bar":"layout sticky auto","lastRowOfBar":67,"rowsOver200px":["67: 20-319/300"],"divider":[20,67,300]}
+firefox line contain | scrollable | will-change scroll-position {"bar":"layout static scroll-position","lastRowOfBar":67,"rowsOver200px":["67: 20-319/300"],"divider":[20,67,300]}
+firefox line contain | scrollable | margin {"bar":"layout static auto","lastRowOfBar":67,"rowsOver200px":["67: 32-295/264"],"divider":[32,67,264]}
+firefox line contain | scrollable | border {"bar":"layout static auto","lastRowOfBar":70,"rowsOver200px":["67: 20-319/300","68: 20-319/300","69: 20-319/300","70: 20-319/300"],"divider":[20,67,300]}
+firefox line contain | scrollable | static + will-change scroll-position {"bar":"layout static scroll-position","lastRowOfBar":67,"rowsOver200px":["67: 20-319/300"],"divider":[20,67,300]}
+firefox line relative | fixed | none {"bar":"none relative auto","lastRowOfBar":67,"rowsOver200px":["67: 20-319/300"],"divider":[20,67,300]}
+firefox line relative | fixed | static {"bar":"none static auto","lastRowOfBar":67,"rowsOver200px":["127: 0-379/380"],"divider":[0,127,380]}
+firefox line relative | fixed | sticky {"bar":"none sticky auto","lastRowOfBar":67,"rowsOver200px":["67: 20-319/300"],"divider":[20,67,300]}
+firefox line relative | fixed | will-change scroll-position {"bar":"none relative scroll-position","lastRowOfBar":67,"rowsOver200px":["67: 20-319/300"],"divider":[20,67,300]}
+firefox line relative | fixed | margin {"bar":"none relative auto","lastRowOfBar":67,"rowsOver200px":["67: 32-295/264"],"divider":[32,67,264]}
+firefox line relative | fixed | border {"bar":"none relative auto","lastRowOfBar":70,"rowsOver200px":["67: 20-319/300","68: 20-319/300","69: 20-319/300","70: 20-319/300"],"divider":[20,67,300]}
+firefox line relative | fixed | static + will-change scroll-position {"bar":"none static scroll-position","lastRowOfBar":67,"rowsOver200px":["127: 0-379/380"],"divider":[0,127,380]}
+firefox line relative | scrollable | none {"bar":"none relative auto","lastRowOfBar":67,"rowsOver200px":["67: 20-319/300"],"divider":[20,67,300]}
+firefox line relative | scrollable | static {"bar":"none static auto","lastRowOfBar":67,"rowsOver200px":["127: 0-379/380"],"divider":[0,127,380]}
+firefox line relative | scrollable | sticky {"bar":"none sticky auto","lastRowOfBar":67,"rowsOver200px":["67: 20-319/300"],"divider":[20,67,300]}
+firefox line relative | scrollable | will-change scroll-position {"bar":"none relative scroll-position","lastRowOfBar":67,"rowsOver200px":["67: 20-319/300"],"divider":[20,67,300]}
+firefox line relative | scrollable | margin {"bar":"none relative auto","lastRowOfBar":67,"rowsOver200px":["67: 32-295/264"],"divider":[32,67,264]}
+firefox line relative | scrollable | border {"bar":"none relative auto","lastRowOfBar":70,"rowsOver200px":["67: 20-319/300","68: 20-319/300","69: 20-319/300","70: 20-319/300"],"divider":[20,67,300]}
+firefox line relative | scrollable | static + will-change scroll-position {"bar":"none static scroll-position","lastRowOfBar":67,"rowsOver200px":["127: 0-379/380"],"divider":[0,127,380]}
+firefox line will-change transform | fixed | none {"bar":"none static transform","lastRowOfBar":67,"rowsOver200px":["67: 20-319/300"],"divider":[20,67,300]}
+firefox line will-change transform | fixed | static {"bar":"none static transform","lastRowOfBar":67,"rowsOver200px":["67: 20-319/300"],"divider":[20,67,300]}
+firefox line will-change transform | fixed | sticky {"bar":"none sticky transform","lastRowOfBar":67,"rowsOver200px":["67: 20-319/300"],"divider":[20,67,300]}
+firefox line will-change transform | fixed | will-change scroll-position {"bar":"none static scroll-position","lastRowOfBar":67,"rowsOver200px":["127: 0-379/380"],"divider":[0,127,380]}
+firefox line will-change transform | fixed | margin {"bar":"none static transform","lastRowOfBar":67,"rowsOver200px":["67: 32-295/264"],"divider":[32,67,264]}
+firefox line will-change transform | fixed | border {"bar":"none static transform","lastRowOfBar":70,"rowsOver200px":["67: 20-319/300","68: 20-319/300","69: 20-319/300","70: 20-319/300"],"divider":[20,67,300]}
+firefox line will-change transform | fixed | static + will-change scroll-position {"bar":"none static scroll-position","lastRowOfBar":67,"rowsOver200px":["127: 0-379/380"],"divider":[0,127,380]}
+firefox line will-change transform | scrollable | none {"bar":"none static transform","lastRowOfBar":67,"rowsOver200px":["67: 20-319/300"],"divider":[20,67,300]}
+firefox line will-change transform | scrollable | static {"bar":"none static transform","lastRowOfBar":67,"rowsOver200px":["67: 20-319/300"],"divider":[20,67,300]}
+firefox line will-change transform | scrollable | sticky {"bar":"none sticky transform","lastRowOfBar":67,"rowsOver200px":["67: 20-319/300"],"divider":[20,67,300]}
+firefox line will-change transform | scrollable | will-change scroll-position {"bar":"none static scroll-position","lastRowOfBar":67,"rowsOver200px":["127: 0-379/380"],"divider":[0,127,380]}
+firefox line will-change transform | scrollable | margin {"bar":"none static transform","lastRowOfBar":67,"rowsOver200px":["67: 32-295/264"],"divider":[32,67,264]}
+firefox line will-change transform | scrollable | border {"bar":"none static transform","lastRowOfBar":70,"rowsOver200px":["67: 20-319/300","68: 20-319/300","69: 20-319/300","70: 20-319/300"],"divider":[20,67,300]}
+firefox line will-change transform | scrollable | static + will-change scroll-position {"bar":"none static scroll-position","lastRowOfBar":67,"rowsOver200px":["127: 0-379/380"],"divider":[0,127,380]}
+firefox line will-change position | fixed | none {"bar":"none static position","lastRowOfBar":67,"rowsOver200px":["67: 20-319/300"],"divider":[20,67,300]}
+firefox line will-change position | fixed | static {"bar":"none static position","lastRowOfBar":67,"rowsOver200px":["67: 20-319/300"],"divider":[20,67,300]}
+firefox line will-change position | fixed | sticky {"bar":"none sticky position","lastRowOfBar":67,"rowsOver200px":["67: 20-319/300"],"divider":[20,67,300]}
+firefox line will-change position | fixed | will-change scroll-position {"bar":"none static scroll-position","lastRowOfBar":67,"rowsOver200px":["127: 0-379/380"],"divider":[0,127,380]}
+firefox line will-change position | fixed | margin {"bar":"none static position","lastRowOfBar":67,"rowsOver200px":["67: 32-295/264"],"divider":[32,67,264]}
+firefox line will-change position | fixed | border {"bar":"none static position","lastRowOfBar":70,"rowsOver200px":["67: 20-319/300","68: 20-319/300","69: 20-319/300","70: 20-319/300"],"divider":[20,67,300]}
+firefox line will-change position | fixed | static + will-change scroll-position {"bar":"none static scroll-position","lastRowOfBar":67,"rowsOver200px":["127: 0-379/380"],"divider":[0,127,380]}
+firefox line will-change position | scrollable | none {"bar":"none static position","lastRowOfBar":67,"rowsOver200px":["67: 20-319/300"],"divider":[20,67,300]}
+firefox line will-change position | scrollable | static {"bar":"none static position","lastRowOfBar":67,"rowsOver200px":["67: 20-319/300"],"divider":[20,67,300]}
+firefox line will-change position | scrollable | sticky {"bar":"none sticky position","lastRowOfBar":67,"rowsOver200px":["67: 20-319/300"],"divider":[20,67,300]}
+firefox line will-change position | scrollable | will-change scroll-position {"bar":"none static scroll-position","lastRowOfBar":67,"rowsOver200px":["127: 0-379/380"],"divider":[0,127,380]}
+firefox line will-change position | scrollable | margin {"bar":"none static position","lastRowOfBar":67,"rowsOver200px":["67: 32-295/264"],"divider":[32,67,264]}
+firefox line will-change position | scrollable | border {"bar":"none static position","lastRowOfBar":70,"rowsOver200px":["67: 20-319/300","68: 20-319/300","69: 20-319/300","70: 20-319/300"],"divider":[20,67,300]}
+firefox line will-change position | scrollable | static + will-change scroll-position {"bar":"none static scroll-position","lastRowOfBar":67,"rowsOver200px":["127: 0-379/380"],"divider":[0,127,380]}
+firefox line relative + will-change position | fixed | none {"bar":"none relative position","lastRowOfBar":67,"rowsOver200px":["67: 20-319/300"],"divider":[20,67,300]}
+firefox line relative + will-change position | fixed | static {"bar":"none static position","lastRowOfBar":67,"rowsOver200px":["67: 20-319/300"],"divider":[20,67,300]}
+firefox line relative + will-change position | fixed | sticky {"bar":"none sticky position","lastRowOfBar":67,"rowsOver200px":["67: 20-319/300"],"divider":[20,67,300]}
+firefox line relative + will-change position | fixed | will-change scroll-position {"bar":"none relative scroll-position","lastRowOfBar":67,"rowsOver200px":["67: 20-319/300"],"divider":[20,67,300]}
+firefox line relative + will-change position | fixed | margin {"bar":"none relative position","lastRowOfBar":67,"rowsOver200px":["67: 32-295/264"],"divider":[32,67,264]}
+firefox line relative + will-change position | fixed | border {"bar":"none relative position","lastRowOfBar":70,"rowsOver200px":["67: 20-319/300","68: 20-319/300","69: 20-319/300","70: 20-319/300"],"divider":[20,67,300]}
+firefox line relative + will-change position | fixed | static + will-change scroll-position {"bar":"none static scroll-position","lastRowOfBar":67,"rowsOver200px":["127: 0-379/380"],"divider":[0,127,380]}
+firefox line relative + will-change position | scrollable | none {"bar":"none relative position","lastRowOfBar":67,"rowsOver200px":["67: 20-319/300"],"divider":[20,67,300]}
+firefox line relative + will-change position | scrollable | static {"bar":"none static position","lastRowOfBar":67,"rowsOver200px":["67: 20-319/300"],"divider":[20,67,300]}
+firefox line relative + will-change position | scrollable | sticky {"bar":"none sticky position","lastRowOfBar":67,"rowsOver200px":["67: 20-319/300"],"divider":[20,67,300]}
+firefox line relative + will-change position | scrollable | will-change scroll-position {"bar":"none relative scroll-position","lastRowOfBar":67,"rowsOver200px":["67: 20-319/300"],"divider":[20,67,300]}
+firefox line relative + will-change position | scrollable | margin {"bar":"none relative position","lastRowOfBar":67,"rowsOver200px":["67: 32-295/264"],"divider":[32,67,264]}
+firefox line relative + will-change position | scrollable | border {"bar":"none relative position","lastRowOfBar":70,"rowsOver200px":["67: 20-319/300","68: 20-319/300","69: 20-319/300","70: 20-319/300"],"divider":[20,67,300]}
+firefox line relative + will-change position | scrollable | static + will-change scroll-position {"bar":"none static scroll-position","lastRowOfBar":67,"rowsOver200px":["127: 0-379/380"],"divider":[0,127,380]}
+firefox sticky on the part {"barTopInBox":-300}
+firefox sticky on the host {"barTopInBox":0}
+
+# The tabs' rows, with `position: relative` in the sheet in place of `contain: layout`
+tabs-reduced-motion.browser.test.ts and tabs.browser.test.ts. The sheet was restored after them.
+chromium  1 failed | 247 passed (248)
+firefox   1 failed | 242 passed | 5 skipped (248)
+The failing row, in both: "should keep the bar's background and draw the divider across the
+bar, with a static position on the part (repo:RD-291)"

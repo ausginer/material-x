@@ -1,0 +1,11 @@
+--- a/useScrolling.ts
++++ b/useScrolling.ts
+@@ -299,0 +300,8 @@
++
++    if (
++      destination !== null &&
++      (next - destination) * (destination * rowHeight() - scroller.scrollTop) < 0
++    ) {
++      scroller.scrollTo({ top: scroller.scrollTop, behavior: 'instant' });
++    }
++

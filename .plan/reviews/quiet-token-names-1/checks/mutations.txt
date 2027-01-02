@@ -1,0 +1,120 @@
+The implementer's probe with two more mutations, run with MX_TEST_ENGINES set to each engine in turn.
+"The first table of each page alone" is the first name of that table. Of #851's rows, those at 1280px ran.
+
+== chromium mutations
+no change (0 files)
+   Tests  12 passed | 263 skipped (275)
+   
+no quiet part at all (33 files)
+   Tests  4 failed | 8 passed | 263 skipped (275)
+   The set's part of a token's name (repo:RD-289 property 5) > should be apart in each name of the first column on every component page, as the set of the heading and a dot, and nowhere else
+   The set's part of a token's name (repo:RD-289 property 5) > should have the color that it has on a spec page, and not the color of the name's rest, in the light scheme
+   The set's part of a token's name (repo:RD-289 property 5) > should have the color that it has on a spec page, and not the color of the name's rest, in the dark scheme
+   The set's part of a token's name (repo:RD-289 property 5) > should let a reader select a name whole
+no quiet part in the first table of each page alone (33 files)
+   Tests  1 failed | 11 passed | 263 skipped (275)
+   The set's part of a token's name (repo:RD-289 property 5) > should be apart in each name of the first column on every component page, as the set of the heading and a dot, and nowhere else
+a role in the column Resolved has the part too (27 files)
+   Tests  1 failed | 11 passed | 263 skipped (275)
+   The set's part of a token's name (repo:RD-289 property 5) > should be apart in each name of the first column on every component page, as the set of the heading and a dot, and nowhere else
+the part without its dot (33 files)
+   Tests  1 failed | 11 passed | 263 skipped (275)
+   The set's part of a token's name (repo:RD-289 property 5) > should be apart in each name of the first column on every component page, as the set of the heading and a dot, and nowhere else
+on-surface-variant as the color on the component pages (1 files)
+   Tests  2 failed | 10 passed | 263 skipped (275)
+   The set's part of a token's name (repo:RD-289 property 5) > should have the color that it has on a spec page, and not the color of the name's rest, in the light scheme
+   The set's part of a token's name (repo:RD-289 property 5) > should have the color that it has on a spec page, and not the color of the name's rest, in the dark scheme
+the set's part left out of the text (33 files)
+   Tests  6 failed | 6 passed | 263 skipped (275)
+   CC8: tokens > should hold each set's tokens on every component page as tproc's store gives them: full name, value, and resolved value or color role
+   CC8: tokens > should copy each row's token's full name
+   The set's part of a token's name (repo:RD-289 property 5) > should be apart in each name of the first column on every component page, as the set of the heading and a dot, and nowhere else
+   The set's part of a token's name (repo:RD-289 property 5) > should let a reader select a name whole
+   #851: a component page's tables fit from 600px > should break a cell's line only at a space, after a hyphen, after a dot of a name or a slash of a path at 1280px
+   #851: a component page's tables fit from 600px > should copy each cell's text with no added character at 1280px
+the part not selected (1 files)
+   Tests  2 failed | 10 passed | 263 skipped (275)
+   The set's part of a token's name (repo:RD-289 property 5) > should let a reader select a name whole
+   #851: a component page's tables fit from 600px > should copy each cell's text with no added character at 1280px
+no time limit given to Shiki (1 files)
+   Tests  1 failed | 63 skipped (64)
+   #1367: a slow build > should give a playground's markup the same HTML when each reading of the clock is 600 ms after the last one
+dist is as it was built
+== firefox mutations
+no change (0 files)
+   Tests  12 passed | 263 skipped (275)
+   
+no quiet part at all (33 files)
+   Tests  4 failed | 8 passed | 263 skipped (275)
+   The set's part of a token's name (repo:RD-289 property 5) > should be apart in each name of the first column on every component page, as the set of the heading and a dot, and nowhere else
+   The set's part of a token's name (repo:RD-289 property 5) > should have the color that it has on a spec page, and not the color of the name's rest, in the light scheme
+   The set's part of a token's name (repo:RD-289 property 5) > should have the color that it has on a spec page, and not the color of the name's rest, in the dark scheme
+   The set's part of a token's name (repo:RD-289 property 5) > should let a reader select a name whole
+no quiet part in the first table of each page alone (33 files)
+   Tests  1 failed | 11 passed | 263 skipped (275)
+   The set's part of a token's name (repo:RD-289 property 5) > should be apart in each name of the first column on every component page, as the set of the heading and a dot, and nowhere else
+a role in the column Resolved has the part too (27 files)
+   Tests  1 failed | 11 passed | 263 skipped (275)
+   The set's part of a token's name (repo:RD-289 property 5) > should be apart in each name of the first column on every component page, as the set of the heading and a dot, and nowhere else
+the part without its dot (33 files)
+   Tests  1 failed | 11 passed | 263 skipped (275)
+   The set's part of a token's name (repo:RD-289 property 5) > should be apart in each name of the first column on every component page, as the set of the heading and a dot, and nowhere else
+on-surface-variant as the color on the component pages (1 files)
+   Tests  2 failed | 10 passed | 263 skipped (275)
+   The set's part of a token's name (repo:RD-289 property 5) > should have the color that it has on a spec page, and not the color of the name's rest, in the light scheme
+   The set's part of a token's name (repo:RD-289 property 5) > should have the color that it has on a spec page, and not the color of the name's rest, in the dark scheme
+the set's part left out of the text (33 files)
+   Tests  6 failed | 6 passed | 263 skipped (275)
+   CC8: tokens > should hold each set's tokens on every component page as tproc's store gives them: full name, value, and resolved value or color role
+   CC8: tokens > should copy each row's token's full name
+   The set's part of a token's name (repo:RD-289 property 5) > should be apart in each name of the first column on every component page, as the set of the heading and a dot, and nowhere else
+   The set's part of a token's name (repo:RD-289 property 5) > should let a reader select a name whole
+   #851: a component page's tables fit from 600px > should break a cell's line only at a space, after a hyphen, after a dot of a name or a slash of a path at 1280px
+   #851: a component page's tables fit from 600px > should copy each cell's text with no added character at 1280px
+the part not selected (1 files)
+   Tests  2 failed | 10 passed | 263 skipped (275)
+   The set's part of a token's name (repo:RD-289 property 5) > should let a reader select a name whole
+   #851: a component page's tables fit from 600px > should copy each cell's text with no added character at 1280px
+no time limit given to Shiki (1 files)
+   Tests  1 failed | 63 skipped (64)
+   #1367: a slow build > should give a playground's markup the same HTML when each reading of the clock is 600 ms after the last one
+dist is as it was built
+== webkit mutations
+no change (0 files)
+   Tests  12 passed | 263 skipped (275)
+   
+no quiet part at all (33 files)
+   Tests  4 failed | 8 passed | 263 skipped (275)
+   The set's part of a token's name (repo:RD-289 property 5) > should be apart in each name of the first column on every component page, as the set of the heading and a dot, and nowhere else
+   The set's part of a token's name (repo:RD-289 property 5) > should have the color that it has on a spec page, and not the color of the name's rest, in the light scheme
+   The set's part of a token's name (repo:RD-289 property 5) > should have the color that it has on a spec page, and not the color of the name's rest, in the dark scheme
+   The set's part of a token's name (repo:RD-289 property 5) > should let a reader select a name whole
+no quiet part in the first table of each page alone (33 files)
+   Tests  1 failed | 11 passed | 263 skipped (275)
+   The set's part of a token's name (repo:RD-289 property 5) > should be apart in each name of the first column on every component page, as the set of the heading and a dot, and nowhere else
+a role in the column Resolved has the part too (27 files)
+   Tests  1 failed | 11 passed | 263 skipped (275)
+   The set's part of a token's name (repo:RD-289 property 5) > should be apart in each name of the first column on every component page, as the set of the heading and a dot, and nowhere else
+the part without its dot (33 files)
+   Tests  1 failed | 11 passed | 263 skipped (275)
+   The set's part of a token's name (repo:RD-289 property 5) > should be apart in each name of the first column on every component page, as the set of the heading and a dot, and nowhere else
+on-surface-variant as the color on the component pages (1 files)
+   Tests  2 failed | 10 passed | 263 skipped (275)
+   The set's part of a token's name (repo:RD-289 property 5) > should have the color that it has on a spec page, and not the color of the name's rest, in the light scheme
+   The set's part of a token's name (repo:RD-289 property 5) > should have the color that it has on a spec page, and not the color of the name's rest, in the dark scheme
+the set's part left out of the text (33 files)
+   Tests  6 failed | 6 passed | 263 skipped (275)
+   CC8: tokens > should hold each set's tokens on every component page as tproc's store gives them: full name, value, and resolved value or color role
+   CC8: tokens > should copy each row's token's full name
+   The set's part of a token's name (repo:RD-289 property 5) > should be apart in each name of the first column on every component page, as the set of the heading and a dot, and nowhere else
+   The set's part of a token's name (repo:RD-289 property 5) > should let a reader select a name whole
+   #851: a component page's tables fit from 600px > should break a cell's line only at a space, after a hyphen, after a dot of a name or a slash of a path at 1280px
+   #851: a component page's tables fit from 600px > should copy each cell's text with no added character at 1280px
+the part not selected (1 files)
+   Tests  2 failed | 10 passed | 263 skipped (275)
+   The set's part of a token's name (repo:RD-289 property 5) > should let a reader select a name whole
+   #851: a component page's tables fit from 600px > should copy each cell's text with no added character at 1280px
+no time limit given to Shiki (1 files)
+   Tests  1 failed | 63 skipped (64)
+   #1367: a slow build > should give a playground's markup the same HTML when each reading of the clock is 600 ms after the last one
+dist is as it was built

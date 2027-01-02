@@ -1,0 +1,226 @@
+Read 2027-01-01 by the architect, in Playwright's Chromium and Firefox with emulated forced colors. material-x is main's source at ec2a7c1d3. Playwright
+doesn't emulate forced colors in WebKit.
+
+##### 1. The elements, with ../probes/forced-adjust-elements.ts.txt #####
+Each line is an element with one child of the page. "to B" counts the pixels of a selected element that differ from one that is built selected.
+
+chromium 158.0.8127.18
+ok   mx-list-button-item lead / own background | A-B 21552 | to B 0 | to A 0
+DIFF mx-list-button-item label / own background | A-B 21552 | to B 661 | to A 0
+ok   mx-navigation-item icon / own background | A-B 1724 | to B 0 | to A 0
+DIFF mx-switch-button label / own background | A-B 2154 | to B 490 | to A 0
+DIFF mx-switch-icon-button / own background | A-B 1986 | to B 767 | to A 0
+ok   mx-filter-chip label / own background | A-B 2122 | to B 0 | to A 0
+DIFF mx-option label / own background | A-B 26524 | to B 490 | to A 0
+ok   mx-list-button-item lead / own text color | A-B 21552 | to B 0 | to A 0
+ok   mx-list-button-item label / own text color | A-B 21552 | to B 0 | to A 0
+ok   mx-navigation-item icon / own text color | A-B 1724 | to B 0 | to A 0
+ok   mx-switch-button label / own text color | A-B 2154 | to B 0 | to A 0
+ok   mx-switch-icon-button / own text color | A-B 1986 | to B 0 | to A 0
+ok   mx-filter-chip label / own text color | A-B 2131 | to B 0 | to A 0
+ok   mx-option label / own text color | A-B 26524 | to B 0 | to A 0
+ok   mx-list-button-item lead / system colors | A-B 21516 | to B 0 | to A 0
+ok   mx-list-button-item label / system colors | A-B 20856 | to B 0 | to A 0
+ok   mx-navigation-item icon / system colors | A-B 604 | to B 0 | to A 0
+ok   mx-switch-button label / system colors | A-B 1654 | to B 0 | to A 0
+ok   mx-switch-icon-button / system colors | A-B 1126 | to B 0 | to A 0
+ok   mx-filter-chip label / system colors | A-B 1809 | to B 0 | to A 0
+ok   mx-option label / system colors | A-B 26024 | to B 0 | to A 0
+ok   mx-list-button-item lead / system text color | A-B 21512 | to B 0 | to A 0
+ok   mx-list-button-item label / system text color | A-B 21517 | to B 0 | to A 0
+ok   mx-navigation-item icon / system text color | A-B 1568 | to B 0 | to A 0
+ok   mx-switch-button label / system text color | A-B 2144 | to B 0 | to A 0
+ok   mx-switch-icon-button / system text color | A-B 1893 | to B 0 | to A 0
+ok   mx-filter-chip label / system text color | A-B 2121 | to B 0 | to A 0
+ok   mx-option label / system text color | A-B 26514 | to B 0 | to A 0
+DIFF mx-list-button-item lead / mx-icon, own color | A-B 21552 | to B 134 | to A 0
+DIFF mx-list-button-item label / mx-icon, own color | A-B 21552 | to B 97 | to A 0
+ok   mx-navigation-item icon / mx-icon, own color | A-B 1724 | to B 0 | to A 0
+DIFF mx-switch-button label / mx-icon, own color | A-B 1448 | to B 77 | to A 0
+DIFF mx-switch-icon-button / mx-icon, own color | A-B 1508 | to B 169 | to A 0
+ok   mx-filter-chip label / mx-icon, own color | A-B 1779 | to B 0 | to A 0
+DIFF mx-option label / mx-icon, own color | A-B 26424 | to B 78 | to A 0
+DIFF mx-list-button-item lead / own color one level down | A-B 21552 | to B 371 | to A 0
+DIFF mx-list-button-item label / own color one level down | A-B 21552 | to B 462 | to A 0
+ok   mx-navigation-item icon / own color one level down | A-B 1724 | to B 0 | to A 0
+DIFF mx-switch-button label / own color one level down | A-B 2230 | to B 361 | to A 0
+DIFF mx-switch-icon-button / own color one level down | A-B 2088 | to B 1025 | to A 0
+ok   mx-filter-chip label / own color one level down | A-B 2195 | to B 0 | to A 0
+DIFF mx-option label / own color one level down | A-B 26524 | to B 361 | to A 0
+ok   mx-list-button-item lead / svg with its own fill | A-B 21152 | to B 0 | to A 0
+ok   mx-list-button-item label / svg with its own fill | A-B 21152 | to B 0 | to A 0
+ok   mx-navigation-item icon / svg with its own fill | A-B 1324 | to B 0 | to A 0
+ok   mx-switch-button label / svg with its own fill | A-B 1716 | to B 0 | to A 0
+DIFF mx-switch-icon-button / svg with its own fill | A-B 1508 | to B 400 | to A 0
+ok   mx-filter-chip label / svg with its own fill | A-B 1979 | to B 0 | to A 0
+ok   mx-option label / svg with its own fill | A-B 26560 | to B 0 | to A 0
+
+firefox 159.0
+ok   mx-list-button-item lead / own background | A-B 21716 | to B 0 | to A 0
+ok   mx-list-button-item label / own background | A-B 21716 | to B 0 | to A 0
+ok   mx-navigation-item icon / own background | A-B 1720 | to B 0 | to A 0
+ok   mx-switch-button label / own background | A-B 2068 | to B 0 | to A 0
+ok   mx-switch-icon-button / own background | A-B 1881 | to B 0 | to A 0
+ok   mx-filter-chip label / own background | A-B 2063 | to B 0 | to A 0
+ok   mx-option label / own background | A-B 26495 | to B 0 | to A 0
+ok   mx-list-button-item lead / own text color | A-B 21716 | to B 0 | to A 0
+ok   mx-list-button-item label / own text color | A-B 21716 | to B 0 | to A 0
+ok   mx-navigation-item icon / own text color | A-B 1708 | to B 0 | to A 0
+ok   mx-switch-button label / own text color | A-B 2068 | to B 0 | to A 0
+ok   mx-switch-icon-button / own text color | A-B 1881 | to B 0 | to A 0
+ok   mx-filter-chip label / own text color | A-B 2067 | to B 0 | to A 0
+ok   mx-option label / own text color | A-B 26495 | to B 0 | to A 0
+ok   mx-list-button-item lead / system colors | A-B 21702 | to B 0 | to A 0
+ok   mx-list-button-item label / system colors | A-B 21068 | to B 0 | to A 0
+ok   mx-navigation-item icon / system colors | A-B 440 | to B 0 | to A 0
+ok   mx-switch-button label / system colors | A-B 1608 | to B 0 | to A 0
+ok   mx-switch-icon-button / system colors | A-B 1081 | to B 0 | to A 0
+ok   mx-filter-chip label / system colors | A-B 1777 | to B 0 | to A 0
+ok   mx-option label / system colors | A-B 26035 | to B 0 | to A 0
+ok   mx-list-button-item lead / system text color | A-B 21702 | to B 0 | to A 0
+ok   mx-list-button-item label / system text color | A-B 21691 | to B 0 | to A 0
+ok   mx-navigation-item icon / system text color | A-B 1591 | to B 0 | to A 0
+ok   mx-switch-button label / system text color | A-B 2061 | to B 0 | to A 0
+ok   mx-switch-icon-button / system text color | A-B 1761 | to B 0 | to A 0
+ok   mx-filter-chip label / system text color | A-B 2063 | to B 0 | to A 0
+ok   mx-option label / system text color | A-B 26491 | to B 0 | to A 0
+ok   mx-list-button-item lead / mx-icon, own color | A-B 21716 | to B 0 | to A 0
+ok   mx-list-button-item label / mx-icon, own color | A-B 21716 | to B 0 | to A 0
+ok   mx-navigation-item icon / mx-icon, own color | A-B 1707 | to B 0 | to A 0
+ok   mx-switch-button label / mx-icon, own color | A-B 1448 | to B 0 | to A 0
+ok   mx-switch-icon-button / mx-icon, own color | A-B 1498 | to B 0 | to A 0
+ok   mx-filter-chip label / mx-icon, own color | A-B 1779 | to B 0 | to A 0
+ok   mx-option label / mx-icon, own color | A-B 26407 | to B 0 | to A 0
+ok   mx-list-button-item lead / own color one level down | A-B 21716 | to B 0 | to A 0
+ok   mx-list-button-item label / own color one level down | A-B 21716 | to B 0 | to A 0
+ok   mx-navigation-item icon / own color one level down | A-B 1720 | to B 0 | to A 0
+ok   mx-switch-button label / own color one level down | A-B 2106 | to B 0 | to A 0
+ok   mx-switch-icon-button / own color one level down | A-B 1915 | to B 0 | to A 0
+ok   mx-filter-chip label / own color one level down | A-B 2099 | to B 0 | to A 0
+ok   mx-option label / own color one level down | A-B 26495 | to B 0 | to A 0
+ok   mx-list-button-item lead / svg with its own fill | A-B 21316 | to B 0 | to A 0
+ok   mx-list-button-item label / svg with its own fill | A-B 21316 | to B 0 | to A 0
+ok   mx-navigation-item icon / svg with its own fill | A-B 1308 | to B 0 | to A 0
+ok   mx-switch-button label / svg with its own fill | A-B 1706 | to B 0 | to A 0
+ok   mx-switch-icon-button / svg with its own fill | A-B 1098 | to B 0 | to A 0
+ok   mx-filter-chip label / svg with its own fill | A-B 1979 | to B 0 | to A 0
+ok   mx-option label / svg with its own fill | A-B 26559 | to B 0 | to A 0
+
+##### 2. Without material-x, with ../probes/forced-adjust-forms.ts.txt #####
+The painted background and text of a slotted element whose own colors are 204,0,0 and 255,255,0. "no font" and "with a font" say whether it also sets its
+own font.
+
+chromium 158.0.8127.18
+DIFF no font: state, slot                              change 255,255,255 & 0,0,0 | built 204,0,0 & 255,255,0 | back 255,255,255 & 0,0,0
+DIFF no font: attribute, slot                          change 255,255,255 & 0,0,0 | built 204,0,0 & 255,255,0 | back 255,255,255 & 0,0,0
+DIFF no font: attribute, slot, avatar rule             change 255,255,255 & 0,0,0 | built 204,0,0 & 255,255,0 | back 255,255,255 & 0,0,0
+DIFF no font: attribute, slot, media rule              change 255,255,255 & 0,0,0 | built 204,0,0 & 255,255,0 | back 255,255,255 & 0,0,0
+DIFF no font: state, slot, both rules                  change 255,255,255 & 0,0,0 | built 204,0,0 & 255,255,0 | back 255,255,255 & 0,0,0
+DIFF no font: state, host                              change 255,255,255 & 0,0,0 | built 204,0,0 & 255,255,0 | back 255,255,255 & 0,0,0
+DIFF no font: state, wrapper                           change 255,255,255 & 0,0,0 | built 204,0,0 & 255,255,0 | back 255,255,255 & 0,0,0
+DIFF no font: state, slot as a block                   change 255,255,255 & 0,0,0 | built 204,0,0 & 255,255,0 | back 255,255,255 & 0,0,0
+DIFF no font: state, slot and ::slotted(*)             change 255,255,255 & 0,0,0 | built 204,0,0 & 255,255,0 | back 255,255,255 & 0,0,0
+DIFF no font: state, only ::slotted(*)                 change 255,255,255 & 0,0,0 | built 204,0,0 & 255,255,0 | back 255,255,255 & 0,0,0
+DIFF no font: state, ::slotted(*) inherit always       change 255,255,255 & 0,0,0 | built 204,0,0 & 255,255,0 | back 255,255,255 & 0,0,0
+DIFF no font: class, slot                              change 255,255,255 & 0,0,0 | built 204,0,0 & 255,255,0 | back 255,255,255 & 0,0,0
+DIFF no font: class, wrapper                           change 255,255,255 & 0,0,0 | built 204,0,0 & 255,255,0 | back 255,255,255 & 0,0,0
+DIFF no font: attribute, host                          change 255,255,255 & 0,0,0 | built 204,0,0 & 255,255,0 | back 255,255,255 & 0,0,0
+DIFF no font: state, slot and a custom property        change 255,255,255 & 0,0,0 | built 204,0,0 & 255,255,0 | back 255,255,255 & 0,0,0
+ok   no font: state, slot and color                    change 204,0,0 & 255,255,0 | built 204,0,0 & 255,255,0 | back 255,255,255 & 0,0,0
+DIFF no font: state, slot, ::slotted(*) color          change 255,255,255 & 0,0,0 | built 204,0,0 & 255,255,0 | back 255,255,255 & 0,0,0
+ok   no font: state, no state: slot always             change 204,0,0 & 255,255,0 | built 204,0,0 & 255,255,0 | back 204,0,0 & 255,255,0
+ok   with a font: state, slot                              change 204,0,0 & 255,255,0 | built 204,0,0 & 255,255,0 | back 255,255,255 & 0,0,0
+ok   with a font: attribute, slot                          change 204,0,0 & 255,255,0 | built 204,0,0 & 255,255,0 | back 255,255,255 & 0,0,0
+ok   with a font: attribute, slot, avatar rule             change 204,0,0 & 255,255,0 | built 204,0,0 & 255,255,0 | back 255,255,255 & 0,0,0
+ok   with a font: attribute, slot, media rule              change 204,0,0 & 255,255,0 | built 204,0,0 & 255,255,0 | back 255,255,255 & 0,0,0
+ok   with a font: state, slot, both rules                  change 204,0,0 & 255,255,0 | built 204,0,0 & 255,255,0 | back 255,255,255 & 0,0,0
+ok   with a font: state, host                              change 204,0,0 & 255,255,0 | built 204,0,0 & 255,255,0 | back 255,255,255 & 0,0,0
+ok   with a font: state, wrapper                           change 204,0,0 & 255,255,0 | built 204,0,0 & 255,255,0 | back 255,255,255 & 0,0,0
+ok   with a font: state, slot as a block                   change 204,0,0 & 255,255,0 | built 204,0,0 & 255,255,0 | back 255,255,255 & 0,0,0
+ok   with a font: state, slot and ::slotted(*)             change 204,0,0 & 255,255,0 | built 204,0,0 & 255,255,0 | back 255,255,255 & 0,0,0
+ok   with a font: state, only ::slotted(*)                 change 204,0,0 & 255,255,0 | built 204,0,0 & 255,255,0 | back 255,255,255 & 0,0,0
+ok   with a font: state, ::slotted(*) inherit always       change 204,0,0 & 255,255,0 | built 204,0,0 & 255,255,0 | back 255,255,255 & 0,0,0
+ok   with a font: class, slot                              change 204,0,0 & 255,255,0 | built 204,0,0 & 255,255,0 | back 255,255,255 & 0,0,0
+ok   with a font: class, wrapper                           change 204,0,0 & 255,255,0 | built 204,0,0 & 255,255,0 | back 255,255,255 & 0,0,0
+ok   with a font: attribute, host                          change 204,0,0 & 255,255,0 | built 204,0,0 & 255,255,0 | back 255,255,255 & 0,0,0
+ok   with a font: state, slot and a custom property        change 204,0,0 & 255,255,0 | built 204,0,0 & 255,255,0 | back 255,255,255 & 0,0,0
+ok   with a font: state, slot and color                    change 204,0,0 & 255,255,0 | built 204,0,0 & 255,255,0 | back 255,255,255 & 0,0,0
+ok   with a font: state, slot, ::slotted(*) color          change 204,0,0 & 255,255,0 | built 204,0,0 & 255,255,0 | back 255,255,255 & 0,0,0
+ok   with a font: state, no state: slot always             change 204,0,0 & 255,255,0 | built 204,0,0 & 255,255,0 | back 204,0,0 & 255,255,0
+
+firefox 159.0
+ok   no font: state, slot                              change 204,0,0 & 255,255,0 | built 204,0,0 & 255,255,0 | back 255,255,255 & 0,0,0
+ok   no font: attribute, slot                          change 204,0,0 & 255,255,0 | built 204,0,0 & 255,255,0 | back 255,255,255 & 0,0,0
+ok   no font: attribute, slot, avatar rule             change 204,0,0 & 255,255,0 | built 204,0,0 & 255,255,0 | back 255,255,255 & 0,0,0
+ok   no font: attribute, slot, media rule              change 204,0,0 & 255,255,0 | built 204,0,0 & 255,255,0 | back 255,255,255 & 0,0,0
+ok   no font: state, slot, both rules                  change 204,0,0 & 255,255,0 | built 204,0,0 & 255,255,0 | back 255,255,255 & 0,0,0
+ok   no font: state, host                              change 204,0,0 & 255,255,0 | built 204,0,0 & 255,255,0 | back 255,255,255 & 0,0,0
+ok   no font: state, wrapper                           change 204,0,0 & 255,255,0 | built 204,0,0 & 255,255,0 | back 255,255,255 & 0,0,0
+ok   no font: state, slot as a block                   change 204,0,0 & 255,255,0 | built 204,0,0 & 255,255,0 | back 255,255,255 & 0,0,0
+ok   no font: state, slot and ::slotted(*)             change 204,0,0 & 255,255,0 | built 204,0,0 & 255,255,0 | back 255,255,255 & 0,0,0
+ok   no font: state, only ::slotted(*)                 change 204,0,0 & 255,255,0 | built 204,0,0 & 255,255,0 | back 255,255,255 & 0,0,0
+ok   no font: state, ::slotted(*) inherit always       change 204,0,0 & 255,255,0 | built 204,0,0 & 255,255,0 | back 255,255,255 & 0,0,0
+ok   no font: class, slot                              change 204,0,0 & 255,255,0 | built 204,0,0 & 255,255,0 | back 255,255,255 & 0,0,0
+ok   no font: class, wrapper                           change 204,0,0 & 255,255,0 | built 204,0,0 & 255,255,0 | back 255,255,255 & 0,0,0
+ok   no font: attribute, host                          change 204,0,0 & 255,255,0 | built 204,0,0 & 255,255,0 | back 255,255,255 & 0,0,0
+ok   no font: state, slot and a custom property        change 204,0,0 & 255,255,0 | built 204,0,0 & 255,255,0 | back 255,255,255 & 0,0,0
+ok   no font: state, slot and color                    change 204,0,0 & 255,255,0 | built 204,0,0 & 255,255,0 | back 255,255,255 & 0,0,0
+ok   no font: state, slot, ::slotted(*) color          change 204,0,0 & 255,255,0 | built 204,0,0 & 255,255,0 | back 255,255,255 & 0,0,0
+ok   no font: state, no state: slot always             change 204,0,0 & 255,255,0 | built 204,0,0 & 255,255,0 | back 204,0,0 & 255,255,0
+ok   with a font: state, slot                              change 204,0,0 & 255,255,0 | built 204,0,0 & 255,255,0 | back 255,255,255 & 0,0,0
+ok   with a font: attribute, slot                          change 204,0,0 & 255,255,0 | built 204,0,0 & 255,255,0 | back 255,255,255 & 0,0,0
+ok   with a font: attribute, slot, avatar rule             change 204,0,0 & 255,255,0 | built 204,0,0 & 255,255,0 | back 255,255,255 & 0,0,0
+ok   with a font: attribute, slot, media rule              change 204,0,0 & 255,255,0 | built 204,0,0 & 255,255,0 | back 255,255,255 & 0,0,0
+ok   with a font: state, slot, both rules                  change 204,0,0 & 255,255,0 | built 204,0,0 & 255,255,0 | back 255,255,255 & 0,0,0
+ok   with a font: state, host                              change 204,0,0 & 255,255,0 | built 204,0,0 & 255,255,0 | back 255,255,255 & 0,0,0
+ok   with a font: state, wrapper                           change 204,0,0 & 255,255,0 | built 204,0,0 & 255,255,0 | back 255,255,255 & 0,0,0
+ok   with a font: state, slot as a block                   change 204,0,0 & 255,255,0 | built 204,0,0 & 255,255,0 | back 255,255,255 & 0,0,0
+ok   with a font: state, slot and ::slotted(*)             change 204,0,0 & 255,255,0 | built 204,0,0 & 255,255,0 | back 255,255,255 & 0,0,0
+ok   with a font: state, only ::slotted(*)                 change 204,0,0 & 255,255,0 | built 204,0,0 & 255,255,0 | back 255,255,255 & 0,0,0
+ok   with a font: state, ::slotted(*) inherit always       change 204,0,0 & 255,255,0 | built 204,0,0 & 255,255,0 | back 255,255,255 & 0,0,0
+ok   with a font: class, slot                              change 204,0,0 & 255,255,0 | built 204,0,0 & 255,255,0 | back 255,255,255 & 0,0,0
+ok   with a font: class, wrapper                           change 204,0,0 & 255,255,0 | built 204,0,0 & 255,255,0 | back 255,255,255 & 0,0,0
+ok   with a font: attribute, host                          change 204,0,0 & 255,255,0 | built 204,0,0 & 255,255,0 | back 255,255,255 & 0,0,0
+ok   with a font: state, slot and a custom property        change 204,0,0 & 255,255,0 | built 204,0,0 & 255,255,0 | back 255,255,255 & 0,0,0
+ok   with a font: state, slot and color                    change 204,0,0 & 255,255,0 | built 204,0,0 & 255,255,0 | back 255,255,255 & 0,0,0
+ok   with a font: state, slot, ::slotted(*) color          change 204,0,0 & 255,255,0 | built 204,0,0 & 255,255,0 | back 255,255,255 & 0,0,0
+ok   with a font: state, no state: slot always             change 204,0,0 & 255,255,0 | built 204,0,0 & 255,255,0 | back 204,0,0 & 255,255,0
+
+##### 3. How long it lasts, and what avoids it, in Chromium, with ../probes/forced-adjust-lasts.ts.txt #####
+The number of pixels in the color that the page gives an mx-icon. 0 is the fault. "with" adds one declaration to the component's sheet in the selected state.
+
+list built 37
+list change 0
+list  after 3 s 0
+list  pointer over it 0
+list  pointer away 0
+list  scrolled there and back 0
+list  window narrower 0
+list  off and on again 0
+switchIcon built 65
+switchIcon change 0
+switchIcon  after 3 s 0
+switchIcon  pointer over it 0
+switchIcon  pointer away 0
+switchIcon  scrolled there and back 0
+switchIcon  window narrower 0
+switchIcon  off and on again 0
+switch built 37
+switch change 0
+switch  after 3 s 0
+switch  pointer over it 0
+switch  pointer away 0
+switch  scrolled there and back 0
+switch  window narrower 0
+switch  off and on again 0
+with slot color | list 0, switchIcon 0, switch 0
+with slotted adjust none | list 0, switchIcon 0, switch 0
+with slotted color | list 0, switchIcon 0, switch 0
+with slot orphans | list 37, switchIcon 65, switch 37
+with slot text-rendering | list 0, switchIcon 0, switch 0
+with slot font-kerning | list 37, switchIcon 65, switch 37
+with slotted custom property | list 0, switchIcon 0, switch 0
+with slotted outline-offset | list 0, switchIcon 0, switch 0
+with slot custom property | list 0, switchIcon 0, switch 0
+with slot color-scheme | list 0, switchIcon 0, switch 0
+with slot visibility | list 0, switchIcon 0, switch 0

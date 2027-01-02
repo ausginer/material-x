@@ -128,6 +128,16 @@ async function settled(sheet: Sheet): Promise<unknown> {
 }
 
 describe('mx-bottom-sheet drag (B12)', () => {
+  it('should follow a drag that starts over the content, in the sheet’s top 48px (repo:RD-290)', async () => {
+    const sheet = await createSheet();
+    await open(sheet, true);
+    const { top } = boxOf(sheet);
+    await commands.pointerPress(X, top + 47);
+    await commands.pointerMove(X, top - 53, 4);
+
+    expect(boxOf(sheet).top).toBe(top - 100);
+  });
+
   it('should move the sheet’s top edge with the pointer, with no transition, and keep the page in place', async () => {
     const tall = document.createElement('div');
     tall.style.blockSize = '3000px';

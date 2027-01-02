@@ -1,0 +1,206 @@
+Readings of the feature proof of #1365, at d54b1b25d against 2992e0828, on 2027-01-01.
+The scripts are in ../probes, and <S> is the scratch directory, now deleted.
+
+== The store converted again from the base, then the copy built: git trees of both, here and at the head
+
+Wrote 185 files to <S>/store/packages/tproc/tokens/, with 0 conflicts
+store tree here: 4402f984d7090a2d9bd8c801a36e6c6a92ea1a58 head: 4402f984d7090a2d9bd8c801a36e6c6a92ea1a58
+report equal
+Built the copy: 81 files changed
+copy tree here: e3db9637c71ce6fe3cf35877affc3ddf45113c61 head: e3db9637c71ce6fe3cf35877affc3ddf45113c61
+site: release 2026-12-17_12-20-16
+No page of the copy changed.
+no address
+
+== Material's own table, without the converter: raw-table.mjs
+
+the site serves 2026-12-17_12-20-16
+store 2026-12-17_12-20-16 [{"versionName":"42.1.24","versionId":"361cdfbc51db861b","publishTime":"2026-12-04T15:48:15.312057Z"}] copy pages 2026-12-17_12-20-16 copy store 2026-12-17_12-20-16
+sets of the table md.comp.text-fields (Text fields), md.comp.outlined-text-field (Text field - Outlined), md.comp.filled-text-field (Text field - Filled), md.comp.outlined-select (Text field - Select, outlined), md.comp.filled-select (Text field - Select, filled), md.comp.filled-autocomplete (Text field - Autocomplete, filled), md.comp.outlined-autocomplete (Text field - Autocomplete, outlined)
+same sets and order as the manifest true
+tokens 50 keys name,revisionId,revisionCreateTime,state,tokenName,displayName,displayGroup,orderInDisplayGroup,tokenNameSuffix,tokenValueType,createTime
+names equal true in the same order true
+deprecated upstream 0
+tokens whose upstream values differ from the store 0
+tables 39 database versions 42.1.24 361cdfbc51db861b 2026-12-04T15:48:15.312057Z
+
+== The two stores and the page: store-diff.ts
+
+tokens 6470 6520 sets 182 183
+added 50 all of the new set true removed 0 records changed 0 [] selections changed 0
+tag groups equal true
+order differs md.sys.measurement 
+   space300 space100 space800 space200 space600 space150 space50 space250 space75 space400 space175 space900 space125 space25 space0 space500 
+   space300 space100 space800 space200 space600 space150 space50 space25 space250 space75 space400 space175 space900 space125 space0 space500
+set order without the new set equal true
+manifest files 184 wrong hashes 0 sets on disk not in the manifest 0
+set Text fields 50 deprecated 0 without a selection 0
+token blocks 1 [
+  '{"type":"TOKEN_TABLE","componentId":"60990dd98dea0998","sets":["Text fields"]}'
+] Gap lines 0
+rows 50 names, values and order equal true
+   md.comp.text-fields.error.label-text.color | md.sys.color.error
+   md.comp.text-fields.error.input-text.color | md.sys.color.on-surface
+   md.comp.text-fields.error.leading-icon.color | md.sys.color.on-surface-variant
+   md.comp.text-fields.error.supporting-text.color | md.sys.color.error
+   md.comp.text-fields.error.trailing-icon.color | md.sys.color.error
+   md.comp.text-fields.error.input-text.placeholder.color | md.sys.color.on-surface-variant
+   md.comp.text-fields.error.caret.color | md.sys.color.error
+   md.comp.text-fields.error.state-layer.color | md.sys.color.on-error
+   md.comp.text-fields.error.container.color | md.sys.color.error-container
+   md.comp.text-fields.error.container.outline | md.sys.color.error
+   md.comp.text-fields.focused.indicator.color | md.sys.color.primary
+   md.comp.text-fields.focused.indicator.thickness | md.sys.state.focus-indicator.thickness
+   md.comp.text-fields.focused.indicator.outline.offset | md.sys.state.focus-indicator.inner-offset
+   md.comp.text-fields.focused.state-layer.opacity | md.sys.state.focus.state-layer-opacity
+   md.comp.text-fields.leading-icon.color | md.sys.color.on-surface-variant
+   md.comp.text-fields.input-text.prefix.color | md.sys.color.on-surface
+   md.comp.text-fields.container.shape | md.sys.shape.corner.medium
+   md.comp.text-fields.label-text.color | md.sys.color.on-surface-variant
+   md.comp.text-fields.caret.color | md.sys.color.primary
+   md.comp.text-fields.supporting-text.color | md.sys.color.on-surface-variant
+   md.comp.text-fields.input-text.placeholder.color | md.sys.color.on-surface-variant
+   md.comp.text-fields.input-text.suffix.color | md.sys.color.on-surface
+   md.comp.text-fields.input-text.color | md.sys.color.on-surface
+   md.comp.text-fields.trailing-icon.color | md.sys.color.on-surface-variant
+   md.comp.text-fields.state-layer.color | md.sys.color.on-surface
+   md.comp.text-fields.outline.width | 1px
+   md.comp.text-fields.filled.container.color | md.sys.color.surface-container
+   md.comp.text-fields.outline.color | md.sys.color.outline-variant
+   md.comp.text-fields.with-input-text.padding.vertical | md.sys.measurement.space200
+   md.comp.text-fields.supporting-text.padding.horizontal | md.sys.measurement.space200
+   md.comp.text-fields.gap.container-supporting-text | md.sys.measurement.space25
+   md.comp.text-fields.padding.horizontal | md.sys.measurement.space200
+   md.comp.text-fields.gap.horizontal | md.sys.measurement.space200
+   md.comp.text-fields.supporting-text.gap.horizontal | md.sys.measurement.space200
+   md.comp.text-fields.hovered.state-layer.opacity | md.sys.state.hover.state-layer-opacity
+   md.comp.text-fields.disabled.container.opacity | 0.1
+   md.comp.text-fields.disabled.input-text.opacity | md.sys.state.disabled.state-layer-opacity
+   md.comp.text-fields.disabled.active-indicator.opacity | md.sys.state.disabled.state-layer-opacity
+   md.comp.text-fields.disabled.leading-icon.opacity | md.sys.state.disabled.state-layer-opacity
+   md.comp.text-fields.disabled.supporting-text.opacity | md.sys.state.disabled.state-layer-opacity
+   md.comp.text-fields.disabled.label-text.opacity | md.sys.state.disabled.state-layer-opacity
+   md.comp.text-fields.disabled.trailing-icon.opacity | md.sys.state.disabled.state-layer-opacity
+   md.comp.text-fields.trailing-icon.size | 24px
+   md.comp.text-fields.container.min-height | 56px
+   md.comp.text-fields.label-text.without-placeholder.type | md.sys.typescale.body-large
+   md.comp.text-fields.label-text.type | md.sys.typescale.label-small
+   md.comp.text-fields.supporting-text.type | md.sys.typescale.label-small
+   md.comp.text-fields.input-text.type | md.sys.typescale.body-large
+   md.comp.text-fields.leading-icon.size | 24px
+   md.comp.text-fields.padding.vertical | md.sys.measurement.space100
+
+== The copy's diff: copy-diff.mjs
+
+changed files 81 statuses M
+files of the copy 82 unchanged: m3-spec/NOTICE
+manifest: pages 83 83 hashes changed 79 other page fields changed 0 store {"release":"2026-12-01_23-50-07"} -> {"release":"2026-12-17_12-20-16"} page releases [["2026-12-17_12-20-16",83]]
+manifest hashes recomputed 79 wrong 0
+not only the release: m3-spec/pages/components/text-fields.md 
+  base lines 81-81 ["Gap: \"Text fields\", which matches 0 sets of the store."] 
+  head lines 81-134 54 lines: ["**Text fields** (`md.comp.text-fields`)","","| Token | Value |","| --- | --- |","| `md.comp.text-fields.error.label-text.color` | md.sys.color.error |"] … "| `md.comp.text-fields.padding.vertical` | md.sys.measurement.space100 |"
+equal to the base with the release replaced: 79 of 81
+the old release in the base, by context [
+  [ '…store at release ', 48 ],
+  [ '…"release": "', 1 ],
+  [ '…at its release ⟨', 79 ],
+  [ '…⟨store ', 22 ]
+]
+the old release left in the head: none
+
+== The builds: build-compare.sh, files that git doesn't track
+
+base: 1137 files, material-x 849
+head: 1137 files, material-x 849
+control: 1137 files, material-x 849
+main: 1124 files, material-x 836
+merge: 1124 files, material-x 836
+base against head: 0 files differ
+head against head-again: 0 files differ
+base against control: 26 files differ
+main against merge: 0 files differ
+the control's files:
+packages/material-x/button-group/styles/standard/main.css.js
+packages/material-x/button-group/styles/standard/main.css.js.map
+packages/material-x/button/styles/default/main.css.js
+packages/material-x/button/styles/default/main.css.js.map
+packages/material-x/button/styles/icon/main.css.js
+packages/material-x/button/styles/icon/main.css.js.map
+packages/material-x/chip/styles/assist/main.css.js
+packages/material-x/chip/styles/assist/main.css.js.map
+packages/material-x/chip/styles/filter/main.css.js
+packages/material-x/chip/styles/filter/main.css.js.map
+packages/material-x/chip/styles/input/main.css.js
+packages/material-x/chip/styles/input/main.css.js.map
+packages/material-x/chip/styles/suggestion/main.css.js
+packages/material-x/chip/styles/suggestion/main.css.js.map
+packages/material-x/fab-menu/styles/default/main.css.js
+packages/material-x/fab-menu/styles/default/main.css.js.map
+packages/material-x/fab/styles/extended/main.css.js
+packages/material-x/fab/styles/extended/main.css.js.map
+packages/material-x/menu/styles/default/main.css.js
+packages/material-x/menu/styles/default/main.css.js.map
+packages/material-x/navigation/styles/rail/main.css.js
+packages/material-x/navigation/styles/rail/main.css.js.map
+packages/material-x/toolbar/styles/floating/main.css.js
+packages/material-x/toolbar/styles/floating/main.css.js.map
+packages/material-x/tooltip/styles/plain/main.css.js
+packages/material-x/tooltip/styles/plain/main.css.js.map
+
+== The built site's page: site-table.mjs
+
+rows 50 names and order equal true gap text false
+
+== The merge with main
+
+b45776b88: git merge-tree exits 0, tree 8e9b976f564a7ce46ede42a88ce022dc6d26f69c. The copy matches the store.
+55b8f56d5: git merge-tree exits 0, tree a1c9ec970e0840ab190a30bea8f351e993925e0f. The copy matches the store.
+Files changed on both sides: 0 and 0.
+
+== The old store under the new copy: build.ts --check
+
+Refused: "The copy differs from what the build writes from the store: index.md, manifest.json, pages/components.md, …"
+
+== Tests at the head
+
+tproc: 15 files, 379 pass. .scripts/m3-spec: 3 files, 111 pass.
+A first Chromium run, which also had the whole components file, was stopped by the reviewer after about 27 minutes. In it, spec-page had 1 failed row of 74, the search row.
+
+d54b1b25d repo: the report of the token store's update to Material's database 42.1.24 (#1287)
+spec files, chromium: exit 0, 580 s
+      Tests  139 passed (139)
+ Test Files  3 passed (3)
+components' store rows, chromium: exit 0
+      Tests  2 passed | 268 skipped (270)
+ Test Files  1 passed (1)
+spec files, firefox: exit 1, 1275 s
+      Tests  2 failed | 136 passed | 1 skipped (139)
+     × should draw each label's line under its image or video and as wide as it, with its colors' contrast, in the dark scheme and a window of 1440px 30045ms
+     × should find navigation-rail by a word of its article alone, in the section Spec 8942ms
+ FAIL  |rows/firefox| tests/rows/spec-page.node.test.ts:1011 > SP13: search > should find navigation-rail by a word of its article alone, in the section Spec
+ FAIL  |rows/firefox| tests/rows/spec-rendering.node.test.ts:1326 > Rows, images, videos and labels in the browser (repo:RD-283) > should draw each label's line under its image or video and as wide as it, with its colors' contrast, in the dark scheme and a window of 1440px
+ Test Files  2 failed | 1 passed (3)
+AssertionError: promise rejected "AssertionError: expected '' to match /res… { …(4) }" instead of resolving
+Error: Test timed out in 30000ms.
+components' store rows, firefox: exit 0
+      Tests  2 passed | 268 skipped (270)
+ Test Files  1 passed (1)
+spec files, webkit: exit 0, 914 s
+      Tests  138 passed | 1 skipped (139)
+ Test Files  3 passed (3)
+components' store rows, webkit: exit 0
+      Tests  2 passed | 268 skipped (270)
+ Test Files  1 passed (1)
+done
+
+== The two rows that failed in Firefox, new store and old in turn: two-rows.sh
+
+1 firefox d54b1b25d exit 0 load 9.18
+      Tests  5 passed | 122 skipped (127)
+2 firefox 2992e0828 exit 0 load 10.13
+      Tests  5 passed | 122 skipped (127)
+3 firefox d54b1b25d exit 0 load 10.36
+      Tests  5 passed | 122 skipped (127)
+4 firefox 2992e0828 exit 0 load 4.30
+      Tests  5 passed | 122 skipped (127)
+done

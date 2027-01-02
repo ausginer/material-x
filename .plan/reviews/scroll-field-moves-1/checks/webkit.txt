@@ -1,0 +1,218 @@
+# webkit 27.2, head, glide
+a plain scroll container, 1 notch: not moved
+    x5 2.3 rows
+a plain scroll container, 1 notch: moved by 7 rows at each row
+    x5 1.0 rows
+a plain scroll container, 1 notch: moved once
+    x3 1.5 rows
+    x2 1.6 rows
+a plain scroll container, 3 quick notches: not moved
+    x5 6.9 rows
+a plain scroll container, 3 quick notches: moved by 7 rows at each row
+    x2 3.0 rows
+    x3 2.9 rows
+a plain scroll container, 3 quick notches: moved once
+    x2 4.2 rows
+    x3 4.3 rows
+
+# webkit 27.2, head, once
+1 notch: no act
+    x5 43, change 43
+1 notch: max once
+    x5 43, change 43
+1 notch: min once, 7 for 0
+    x5 43, change 43
+1 notch: loop once
+    x5 43, change 43
+5 notches, 120ms apart: no act
+    x5 54, change 54
+5 notches, 120ms apart: max once
+    x5 54, change 54
+5 notches, 120ms apart: min once, 7 for 0
+    x5 54, change 54
+5 notches, 120ms apart: loop once
+    x5 54, change 54
+
+# webkit 27.2, head, back
+5 notches, 120ms apart: no act
+    x1 54, change 54, back 46 to 45
+    x11 54, change 54
+5 notches, 120ms apart: another max
+    x4 54, change 54
+    x4 53, change 53
+    x4 54, change 54, back 46 to 45
+
+# webkit 27.2, head, height
+a plain scroll container, 5 notches 120ms apart: the same height
+    x20 11.5 rows
+a plain scroll container, 5 notches 120ms apart: another height at each row
+    x20 11.5 rows
+
+# webkit 27.2, head, back
+5 notches, 120ms apart: no act
+    x3 54, change 54, back 46 to 45
+    x14 54, change 54
+    x6 53, change 53
+    x1 54, change 54, back 51 to 50
+5 notches, 120ms apart: another max
+    x16 53, change 53
+    x4 54, change 54, back 46 to 45
+    x3 54, change 54
+    x1 54, change 54, back 49 to 48
+
+# webkit 27.2, before, back
+5 notches, 120ms apart: no act
+    x23 54, change 54
+    x1 53, change 53
+5 notches, 120ms apart: another max
+    x24 45, no change
+
+# webkit 27.2, head, after-rest
+a notch down 20ms after min 5 became 5
+    x3 43, change 43
+a notch down 60ms after min 5 became 5
+    x3 43, change 43
+a notch down 120ms after min 5 became 5
+    x3 43, change 43
+a notch down 20ms after min 5 became 4
+    x3 43, change 43
+a notch down 60ms after min 5 became 4
+    x3 43, change 43
+a notch down 120ms after min 5 became 4
+    x3 43, change 43
+a notch down 20ms after min 5 became 3
+    x3 41, change 41
+a notch down 60ms after min 5 became 3
+    x2 43, change 43
+    x1 41, change 41
+a notch down 120ms after min 5 became 3
+    x1 41, change 41
+    x2 43, change 43
+a notch down 20ms after min 5 became 6
+    x3 43, change 43
+a notch down 60ms after min 5 became 6
+    x3 43, change 43
+a notch down 120ms after min 5 became 6
+    x3 43, change 43
+a notch down 20ms after min 5 became 7
+    x3 43, change 43
+a notch down 60ms after min 5 became 7
+    x3 43, change 43
+a notch down 120ms after min 5 became 7
+    x3 43, change 43
+a notch up 20ms after min 5 became 5
+    x3 37, change 37, back 39 to 38,38 to 37
+a notch up 60ms after min 5 became 5
+    x3 37, change 37, back 39 to 38,38 to 37
+a notch up 120ms after min 5 became 5
+    x3 37, change 37, back 39 to 38,38 to 37
+a notch up 20ms after min 5 became 4
+    x3 37, change 37, back 39 to 38,38 to 37
+a notch up 60ms after min 5 became 4
+    x3 37, change 37, back 39 to 38,38 to 37
+a notch up 120ms after min 5 became 4
+    x3 37, change 37, back 39 to 38,38 to 37
+a notch up 20ms after min 5 became 3
+    x3 37, change 37, back 39 to 38,38 to 37
+a notch up 60ms after min 5 became 3
+    x3 37, change 37, back 39 to 38,38 to 37
+a notch up 120ms after min 5 became 3
+    x3 37, change 37, back 39 to 38,38 to 37
+a notch up 20ms after min 5 became 6
+    x3 37, change 37, back 39 to 38,38 to 37
+a notch up 60ms after min 5 became 6
+    x3 37, change 37, back 39 to 38,38 to 37
+a notch up 120ms after min 5 became 6
+    x3 37, change 37, back 39 to 38,38 to 37
+a notch up 20ms after min 5 became 7
+    x2 37, change 37, back 39 to 38,38 to 37
+    x1 39, change 39
+a notch up 60ms after min 5 became 7
+    x1 37, change 37, back 39 to 38,38 to 37
+    x2 39, change 39
+a notch up 120ms after min 5 became 7
+    x2 39, change 39
+    x1 37, change 37, back 39 to 38,38 to 37
+
+# webkit 27.2, head, each
+1 notch: no act
+    x5 43, change 43
+1 notch: another min
+    x5 41, change 41
+1 notch: loop, set and removed
+    x5 41, change 41
+3 quick notches: no act
+    x5 47, change 47
+3 quick notches: another min
+    x4 43, change 43
+    x1 42, change 42
+3 quick notches: loop, set and removed
+    x5 43, change 43
+5 notches, 120ms apart: no act
+    x5 54, change 54
+5 notches, 120ms apart: another min
+    x5 45, change 45
+5 notches, 120ms apart: loop, set and removed
+    x5 45, change 45
+
+# webkit 27.2, before, after-rest
+a notch down 20ms after min 5 became 5
+    x3 43, change 43
+a notch down 60ms after min 5 became 5
+    x3 43, change 43
+a notch down 120ms after min 5 became 5
+    x3 43, change 43
+a notch down 20ms after min 5 became 4
+    x3 43, change 43
+a notch down 60ms after min 5 became 4
+    x3 43, change 43
+a notch down 120ms after min 5 became 4
+    x3 43, change 43
+a notch down 20ms after min 5 became 3
+    x3 43, change 43
+a notch down 60ms after min 5 became 3
+    x3 43, change 43
+a notch down 120ms after min 5 became 3
+    x3 43, change 43
+a notch down 20ms after min 5 became 6
+    x3 43, change 43
+a notch down 60ms after min 5 became 6
+    x3 43, change 43
+a notch down 120ms after min 5 became 6
+    x3 43, change 43
+a notch down 20ms after min 5 became 7
+    x3 43, change 43
+a notch down 60ms after min 5 became 7
+    x3 43, change 43
+a notch down 120ms after min 5 became 7
+    x3 43, change 43
+a notch up 20ms after min 5 became 5
+    x3 37, change 37, back 39 to 38,38 to 37
+a notch up 60ms after min 5 became 5
+    x3 37, change 37, back 39 to 38,38 to 37
+a notch up 120ms after min 5 became 5
+    x3 37, change 37, back 39 to 38,38 to 37
+a notch up 20ms after min 5 became 4
+    x3 37, change 37, back 39 to 38,38 to 37
+a notch up 60ms after min 5 became 4
+    x3 37, change 37, back 39 to 38,38 to 37
+a notch up 120ms after min 5 became 4
+    x3 37, change 37, back 39 to 38,38 to 37
+a notch up 20ms after min 5 became 3
+    x3 37, change 37, back 39 to 38,38 to 37
+a notch up 60ms after min 5 became 3
+    x3 37, change 37, back 39 to 38,38 to 37
+a notch up 120ms after min 5 became 3
+    x3 37, change 37, back 39 to 38,38 to 37
+a notch up 20ms after min 5 became 6
+    x3 37, change 37, back 39 to 38,38 to 37
+a notch up 60ms after min 5 became 6
+    x3 37, change 37, back 39 to 38,38 to 37
+a notch up 120ms after min 5 became 6
+    x3 37, change 37, back 39 to 38,38 to 37
+a notch up 20ms after min 5 became 7
+    x3 37, change 37, back 39 to 38,38 to 37
+a notch up 60ms after min 5 became 7
+    x3 37, change 37, back 39 to 38,38 to 37
+a notch up 120ms after min 5 became 7
+    x3 37, change 37, back 39 to 38,38 to 37

@@ -1,0 +1,798 @@
+The runs of the fifth proof, 2026-12-30 and 2026-12-31, over 86def4f64. "load" is the machine's load average at the start, on 12 cores. The probes are in ../probes/, with the ending -5, or are those of the earlier proofs.
+A bad try prints: month in the header, its distance from its place in px, the class "free" if it is on, the months that were in view. In the probes that go on after a bad try, the first two are read after the last step, and the texts "5s later" and "after next" give the earlier ones.
+
+# 1. Test files and rows, unmutated, and M10 and M11 of mutations-5.txt once more
+"own" is the picker's eight behavior and spec files; "shared" is axe, reduced-motion, traits-baseline, core/hidden and default-keywords; "busy rows" are DP-64, DP-15 and DP-68.
+own, chromium, load 73.59: 364 passed, 2 failed, 0 skipped
+  scroll of the user’s own (DP-65) ltr should end at a month after a wheel across and one downward 2 frames later, try 1
+  scroll of the user’s own (DP-65) ltr should end at a month after a wheel across and one downward 5 frames later, try 3
+  > AssertionError: expected [ Array(3) ] to deeply equal [ [ 'August 2025' ], true, false ]
+  > AssertionError: expected [ Array(3) ] to deeply equal [ [ 'August 2025' ], true, false ]
+shared, chromium, load 54.06: 743 passed, 0 failed, 0 skipped
+own, firefox, load 37.01: 336 passed, 0 failed, 30 skipped
+shared, firefox, load 34.93: 561 passed, 0 failed, 182 skipped
+own, webkit, load 25.57: 332 passed, 0 failed, 34 skipped
+shared, webkit, load 23.40: 561 passed, 0 failed, 182 skipped
+DP-64 row 0, webkit, load 52.28: 2 passed, 0 failed, 97 skipped
+DP-64 row 1, webkit, load 47.68: 2 passed, 0 failed, 97 skipped
+DP-64 row 2, webkit, load 43.03: 2 passed, 0 failed, 97 skipped
+DP-64 row 3, webkit, load 40.50: 2 passed, 0 failed, 97 skipped
+DP-64 row 4, webkit, load 35.55: 2 passed, 0 failed, 97 skipped
+DP-64 row 5, webkit, load 34.12: 2 passed, 0 failed, 97 skipped
+DP-64 row 6, webkit, load 33.72: 2 passed, 0 failed, 97 skipped
+DP-64 row 7, webkit, load 34.68: 2 passed, 0 failed, 97 skipped
+DP-64 row 8, webkit, load 34.38: 2 passed, 0 failed, 97 skipped
+DP-64 row 9, webkit, load 34.31: 2 passed, 0 failed, 97 skipped
+DP-64 row 10, webkit, load 31.12: 2 passed, 0 failed, 97 skipped
+DP-64 row 11, webkit, load 30.19: 2 passed, 0 failed, 97 skipped
+DP-64 row 12, webkit, load 30.75: 2 passed, 0 failed, 97 skipped
+DP-64 row 13, webkit, load 28.70: 2 passed, 0 failed, 97 skipped
+beside two files 0, webkit, load 25.63: 9 passed, 0 failed, 151 skipped
+beside two files 1, webkit, load 24.45: 9 passed, 0 failed, 151 skipped
+beside two files 2, webkit, load 20.35: 9 passed, 0 failed, 151 skipped
+beside two files 3, webkit, load 19.92: 9 passed, 0 failed, 151 skipped
+beside two files 4, webkit, load 26.07: 9 passed, 0 failed, 151 skipped
+beside two files 5, webkit, load 29.23: 9 passed, 0 failed, 151 skipped
+beside two files 6, webkit, load 31.85: 9 passed, 0 failed, 151 skipped
+beside two files 7, webkit, load 27.31: 9 passed, 0 failed, 151 skipped
+beside two files 8, webkit, load 26.21: 9 passed, 0 failed, 151 skipped
+beside two files 9, webkit, load 23.01: 9 passed, 0 failed, 151 skipped
+beside two files 10, webkit, load 25.02: 9 passed, 0 failed, 151 skipped
+beside two files 11, webkit, load 26.62: 9 passed, 0 failed, 151 skipped
+own again, chromium, load 11.74: 366 passed, 0 failed, 0 skipped
+busy rows 0, chromium, load 41.28: 5 passed, 0 failed, 155 skipped
+busy rows 0, firefox, load 39.24: 4 passed, 0 failed, 156 skipped
+busy rows 0, webkit, load 35.34: 3 passed, 0 failed, 157 skipped
+busy rows 1, chromium, load 34.25: 5 passed, 0 failed, 155 skipped
+busy rows 1, firefox, load 36.17: 4 passed, 0 failed, 156 skipped
+busy rows 1, webkit, load 29.30: 3 passed, 0 failed, 157 skipped
+busy rows 2, chromium, load 27.57: 5 passed, 0 failed, 155 skipped
+busy rows 2, firefox, load 28.84: 4 passed, 0 failed, 156 skipped
+busy rows 2, webkit, load 29.04: 2 passed, 1 failed, 157 skipped
+  scroll that something stops on its way (DP-64) rtl should leave the button’s scroll for a wheel that turns the months back
+  > @[native code]
+busy rows 3, chromium, load 28.32: 5 passed, 0 failed, 155 skipped
+busy rows 3, firefox, load 28.79: 4 passed, 0 failed, 156 skipped
+busy rows 3, webkit, load 27.64: 3 passed, 0 failed, 157 skipped
+busy rows 4, chromium, load 32.15: 5 passed, 0 failed, 155 skipped
+busy rows 4, firefox, load 36.65: 4 passed, 0 failed, 156 skipped
+busy rows 4, webkit, load 46.23: 3 passed, 0 failed, 157 skipped
+DP-65 row alone, chromium, load 31.61: 16 passed, 0 failed, 83 skipped
+DP-65 on 2 cores, chromium, load 23.21: 16 passed, 0 failed, 83 skipped
+DP-65 on 1 core, chromium, load 27.54: 16 passed, 0 failed, 83 skipped
+M10 again, webkit, load 44.66: 40 passed, 0 failed, 59 skipped
+M11 again, webkit, load 45.61: 6 passed, 0 failed, 93 skipped
+M10 again, webkit, load 40.14: 39 passed, 1 failed, 59 skipped
+  scroll that something stops on its way (DP-64) rtl should leave the button’s scroll for a wheel that turns the months back
+  > expectTurnedBack@http://127.0.0.1:23320wt/packages/material-x/tests/date-picker/modal-date-picker-scroll.browser.test.ts:123:27
+M11 again, webkit, load 47.95: 6 passed, 0 failed, 93 skipped
+
+# 2. The wide probe of the third proof (ends-3-wide), in two files side by side
+
+### wide, chromium, load 28.95
+wheel 0.8, wheel down after 12 | ltr: 1/4 bad [["BAD","September 2025",72,"",["August 2025+September 2025"]]]
+wheel 0.8, wheel down after 12 | rtl: 2/4 bad [["BAD","September 2025",-72,"",["August 2025+September 2025"]],["BAD","September 2025",-72,"",["August 2025+September 2025"]]]
+wheel 0.8, turn and wheel down after 12 | ltr: 1/4 bad [["BAD","September 2025",72,"",["August 2025+September 2025"]]]
+wheel 0.8, turn and wheel down after 12 | rtl: 2/4 bad [["BAD","September 2025",-72,"",["August 2025+September 2025"]],["BAD","September 2025",-72,"",["August 2025+September 2025"]]]
+wheel 0.4, wheel down after 12 | ltr: 3/4 bad [["BAD","August 2025",-144,"",["August 2025+September 2025"]],["BAD","August 2025",-144,"",["August 2025+September 2025"]],["BAD","August 2025",-144,"",["August 2025+September 2025"]]]
+wheel 0.4, wheel down after 12 | rtl: 3/4 bad [["BAD","August 2025",144,"",["August 2025+September 2025"]],["BAD","August 2025",144,"",["August 2025+September 2025"]],["BAD","August 2025",144,"",["August 2025+September 2025"]]]
+wheel 0.4, turn and wheel down after 12 | ltr: 2/4 bad [["BAD","August 2025",-144,"",["August 2025+September 2025"]],["BAD","August 2025",-144,"",["August 2025+September 2025"]]]
+wheel 0.4, turn and wheel down after 12 | rtl: 1/4 bad [["BAD","August 2025",144,"",["August 2025+September 2025"]]]
+finger 0.6, wheel down after 5 | ltr: 1/4 bad [["BAD","October 2025",0,"",["October 2025+September 2025","October 2025"]]]
+fling 0.35, wheel down after 1 | rtl: 1/4 bad [["BAD","November 2025",0,"",["October 2025+September 2025","October 2025","October 2025+November 2025","November 2025+December 2025","November 2025"]]]
+fling 0.35, wheel down after 5 | ltr: 1/4 bad [["BAD","November 2025",0,"",["October 2025+September 2025","October 2025+November 2025","November 2025"]]]
+fling 0.35, wheel down after 5 | rtl: 2/4 bad [["BAD","December 2025",0,"",["October 2025+November 2025","November 2025","November 2025+December 2025","December 2025"]],["BAD","November 2025",0,"",["October 2025+September 2025","October 2025+November 2025","November 2025"]]]
+fling 0.35, wheel down after 12 | ltr: 2/4 bad [["BAD","November 2025",0,"",["October 2025+November 2025","November 2025+December 2025","November 2025"]],["BAD","November 2025",0,"",["October 2025+September 2025","October 2025+November 2025","November 2025"]]]
+fling 0.35, wheel down after 12 | rtl: 1/4 bad [["BAD","November 2025",0,"",["October 2025+November 2025","November 2025","November 2025+December 2025","November 2025"]]]
+
+### wide, and 5s more, chromium, load 8.37
+fling 0.35, turn and wheel down after 1 | ltr: 1/4 bad [["BAD","November 2025",0,"",["October 2025","October 2025+November 2025","November 2025","November 2025+December 2025","November 2025"]]]
+fling 0.35, turn and wheel down after 1 | rtl: 2/4 bad [["BAD","November 2025",0,"",["October 2025+November 2025","November 2025"]],["BAD","November 2025",0,"",["October 2025","October 2025+November 2025","November 2025"]]]
+fling 0.35, turn and wheel down after 5 | ltr: 1/4 bad [["BAD","November 2025",0,"",["October 2025+November 2025","November 2025","November 2025+December 2025","November 2025"]]]
+fling 0.35, turn and wheel down after 5 | rtl: 1/4 bad [["BAD","November 2025",0,"",["October 2025","October 2025+November 2025","November 2025"]]]
+fling 0.35, wheel down after 12 | ltr: 1/4 bad [["BAD","November 2025",0,"",["October 2025+November 2025","November 2025"]]]
+fling 0.35, turn and wheel down after 12 | ltr: 1/4 bad [["BAD","November 2025",0,"",["October 2025","October 2025+November 2025","November 2025","November 2025+December 2025","November 2025"]]]
+
+### wide, and 5s more, four cores, chromium, load 38.88
+wheel 0.8, turn and wheel down after 1 | rtl: 1/4 bad [["BAD","October 2025",0,"",["August 2025+September 2025"],"5s later: September 2025 -72 snaps August 2025+September 2025","after next: October 2025 0","after OK, value 2025-08-17"]]
+wheel 0.8, turn and wheel down after 5 | ltr: 2/4 bad [["BAD","October 2025",0,"",["August 2025+September 2025"],"5s later: September 2025 72 snaps August 2025+September 2025","after next: October 2025 0","after OK, value 2025-08-17"],["BAD","October 2025",0,"",["August 2025+September 2025"],"5s later: September 2025 72 snaps August 2025+September 2025","after next: October 2025 0","after OK, value 2025-08-17"]]
+wheel 0.8, turn and wheel down after 5 | rtl: 1/4 bad [["BAD","October 2025",0,"",["August 2025+September 2025"],"5s later: September 2025 -72 snaps August 2025+September 2025","after next: October 2025 0","after OK, value 2025-08-17"]]
+wheel 0.8, wheel down after 12 | ltr: 1/4 bad [["BAD","October 2025",0,"",["August 2025+September 2025"],"5s later: September 2025 72 snaps August 2025+September 2025","after next: October 2025 0","after OK, value 2025-08-17"]]
+wheel 0.8, turn and wheel down after 12 | ltr: 3/4 bad [["BAD","October 2025",0,"",["August 2025+September 2025"],"5s later: September 2025 72 snaps August 2025+September 2025","after next: October 2025 0","after OK, value 2025-08-17"],["BAD","October 2025",0,"",["August 2025+September 2025"],"5s later: September 2025 72 snaps August 2025+September 2025","after next: October 2025 0","after OK, value 2025-08-17"],["BAD","October 2025",0,"",["August 2025+September 2025"],"5s later: September 2025 72 snaps August 2025+September 2025","after next: October 2025 0","after OK, value 2025-08-17"]]
+wheel 0.4, wheel down after 12 | ltr: 4/4 bad [["BAD","September 2025",0,"",["August 2025+September 2025"],"5s later: August 2025 -144 snaps August 2025+September 2025","after next: September 2025 0","after OK, value 2025-08-17"],["BAD","September 2025",0,"",["August 2025+September 2025"],"5s later: August 2025 -144 snaps August 2025+September 2025","after next: September 2025 0","after OK, value 2025-08-17"],["BAD","September 2025",0,"",["August 2025+September 2025"],"5s later: August 2025 -144 snaps August 2025+September 2025","after next: September 2025 0","after OK, value 2025-08-17"],["BAD","September 2025",0,"",["August 2025+September 2025"],"5s later: August 2025 -144 snaps August 2025+September 2025","after next: September 2025 0","after OK, value 2025-08-17"]]
+wheel 0.4, wheel down after 12 | rtl: 4/4 bad [["BAD","September 2025",0,"",["August 2025+September 2025"],"5s later: August 2025 144 snaps August 2025+September 2025","after next: September 2025 0","after OK, value 2025-08-17"],["BAD","September 2025",0,"",["August 2025+September 2025"],"5s later: August 2025 144 snaps August 2025+September 2025","after next: September 2025 0","after OK, value 2025-08-17"],["BAD","September 2025",0,"",["August 2025+September 2025"],"5s later: August 2025 144 snaps August 2025+September 2025","after next: September 2025 0","after OK, value 2025-08-17"],["BAD","September 2025",0,"",["August 2025+September 2025"],"5s later: August 2025 144 snaps August 2025+September 2025","after next: September 2025 0","after OK, value 2025-08-17"]]
+wheel 0.4, turn and wheel down after 12 | ltr: 3/4 bad [["BAD","September 2025",0,"",["August 2025+September 2025"],"5s later: August 2025 -144 snaps August 2025+September 2025","after next: September 2025 0","after OK, value 2025-08-17"],["BAD","September 2025",0,"",["August 2025+September 2025"],"5s later: August 2025 -144 snaps August 2025+September 2025","after next: September 2025 0","after OK, value 2025-08-17"],["BAD","September 2025",0,"",["August 2025+September 2025"],"5s later: August 2025 -144 snaps August 2025+September 2025","after next: September 2025 0","after OK, value 2025-08-17"]]
+wheel 0.4, turn and wheel down after 12 | rtl: 1/4 bad [["BAD","September 2025",0,"",["August 2025+September 2025"],"5s later: August 2025 144 snaps August 2025+September 2025","after next: September 2025 0","after OK, value 2025-08-17"]]
+fling 0.35, turn and wheel down after 1 | rtl: 1/4 bad [["BAD","November 2025",0,"",["October 2025+September 2025","October 2025","October 2025+November 2025","November 2025"]]]
+fling 0.35, turn and wheel down after 5 | rtl: 2/4 bad [["BAD","November 2025",0,"",["October 2025+September 2025","October 2025","October 2025+November 2025","November 2025"]],["BAD","November 2025",0,"",["October 2025+September 2025","October 2025","October 2025+November 2025","November 2025"]]]
+fling 0.35, turn and wheel down after 12 | rtl: 1/4 bad [["BAD","November 2025",0,"",["October 2025+November 2025","November 2025"]]]
+
+### traced, all kinds, three cores, chromium, load 16.43
+wheel 0.8, wheel down after 5 | ltr: 1/4 bad [["BAD","October 2025",0,"",["August 2025+September 2025"],[["free before",true],[149,"free off",542520],[152,"wheel 288/0"],[203,"scroll 542808"],[206,"scrollend 542808"],[357,"picker scrollTo 542880 smooth from 542808"],[357,"free on",542808],[489,"wheel 0/60"],[558,"free off",542808]],"5s later","September 2025",72,"snaps","after next","October 2025",0,"after OK, value 2025-08-17"]]
+wheel 0.8, wheel down after 12 | ltr: 4/4 bad [["BAD","October 2025",0,"",["August 2025+September 2025"],[["free before",true],[86,"wheel 288/0"],[108,"scroll 542808"],[109,"scrollend 542808"],[292,"picker scrollTo 542880 smooth from 542808"],[292,"free on",542808],[384,"wheel 0/60"],[492,"free off",542808]],"5s later","September 2025",72,"snaps","after next","October 2025",0,"after OK, value 2025-08-17"],["BAD","October 2025",0,"",["August 2025+September 2025"],[["free before",true],[125,"wheel 288/0"],[148,"scroll 542808"],[149,"scrollend 542808"],[332,"picker scrollTo 542880 smooth from 542808"],[332,"free on",542808],[433,"wheel 0/60"],[532,"free off",542808]],"5s later","September 2025",72,"snaps","after next","October 2025",0,"after OK, value 2025-08-17"],["BAD","October 2025",0,"",["August 2025+September 2025"],[["free before",true],[100,"wheel 288/0"],[114,"scroll 542808"],[114,"scrollend 542808"],[309,"picker scrollTo 542880 smooth from 542808"],[310,"free on",542808],[399,"wheel 0/60"],[511,"free off",542808]],"5s later","September 2025",72,"snaps","after next","October 2025",0,"after OK, value 2025-08-17"],["BAD","October 2025",0,"",["August 2025+September 2025"],[["free before",true],[87,"wheel 288/0"],[98,"scroll 542808"],[98,"scrollend 542808"],[288,"picker scrollTo 542880 smooth from 542808"],[288,"free on",542808],[367,"wheel 0/60"],[488,"free off",542808]],"5s later","September 2025",72,"snaps","after next","October 2025",0,"after OK, value 2025-08-17"]]
+wheel 0.8, wheel down after 12 | rtl: 2/4 bad [["BAD","October 2025",0,"",["August 2025+September 2025"],[["free before",true],[118,"wheel -288/0"],[132,"scroll -542808"],[132,"scrollend -542808"],[327,"picker scrollTo -542880 smooth from -542808"],[328,"free on",-542808],[433,"wheel 0/60"],[528,"free off",-542808]],"5s later","September 2025",-72,"snaps","after next","October 2025",0,"after OK, value 2025-08-17"],["BAD","October 2025",0,"",["August 2025+September 2025"],[["free before",true],[84,"wheel -288/0"],[96,"scroll -542808"],[96,"scrollend -542808"],[301,"picker scrollTo -542880 smooth from -542808"],[310,"free on",-542808],[466,"wheel 0/60"],[502,"free off",-542808]],"5s later","September 2025",-72,"snaps","after next","October 2025",0,"after OK, value 2025-08-17"]]
+wheel 0.8, turn and wheel down after 12 | ltr: 3/4 bad [["BAD","October 2025",0,"",["August 2025+September 2025"],[["free before",true],[119,"wheel 288/0"],[127,"scroll 542808"],[127,"scrollend 542808"],[352,"picker scrollTo 542880 smooth from 542808"],[352,"free on",542808],[467,"wheel 0/60"],[553,"free off",542808]],"5s later","September 2025",72,"snaps","after next","October 2025",0,"after OK, value 2025-08-17"],["BAD","October 2025",0,"",["August 2025+September 2025"],[["free before",true],[134,"wheel 288/0"],[141,"scroll 542808"],[141,"scrollend 542808"],[366,"picker scrollTo 542880 smooth from 542808"],[366,"free on",542808],[452,"wheel 0/60"],[566,"free off",542808]],"5s later","September 2025",72,"snaps","after next","October 2025",0,"after OK, value 2025-08-17"],["BAD","October 2025",0,"",["August 2025+September 2025"],[["free before",true],[119,"wheel 288/0"],[136,"scroll 542808"],[137,"scrollend 542808"],[350,"picker scrollTo 542880 smooth from 542808"],[351,"free on",542808],[469,"wheel 0/60"],[551,"free off",542808]],"5s later","September 2025",72,"snaps","after next","October 2025",0,"after OK, value 2025-08-17"]]
+wheel 0.8, turn and wheel down after 12 | rtl: 4/4 bad [["BAD","October 2025",0,"",["August 2025+September 2025"],[["free before",true],[84,"wheel -288/0"],[103,"scroll -542808"],[103,"scrollend -542808"],[360,"picker scrollTo -542880 smooth from -542808"],[360,"free on",-542808],[503,"wheel 0/60"],[560,"free off",-542808]],"5s later","September 2025",-72,"snaps","after next","October 2025",0,"after OK, value 2025-08-17"],["BAD","October 2025",0,"",["August 2025+September 2025"],[["free before",true],[83,"wheel -288/0"],[90,"scroll -542808"],[90,"scrollend -542808"],[295,"picker scrollTo -542880 smooth from -542808"],[295,"free on",-542808],[384,"wheel 0/60"],[495,"free off",-542808]],"5s later","September 2025",-72,"snaps","after next","October 2025",0,"after OK, value 2025-08-17"],["BAD","October 2025",0,"",["August 2025+September 2025"],[["free before",true],[84,"wheel -288/0"],[91,"scroll -542808"],[91,"scrollend -542808"],[307,"picker scrollTo -542880 smooth from -542808"],[307,"free on",-542808],[400,"wheel 0/60"],[507,"free off",-542808]],"5s later","September 2025",-72,"snaps","after next","October 2025",0,"after OK, value 2025-08-17"],["BAD","October 2025",0,"",["August 2025+September 2025"],[["free before",true],[84,"wheel -288/0"],[97,"scroll -542808"],[97,"scrollend -542808"],[297,"picker scrollTo -542880 smooth from -542808"],[297,"free on",-542808],[402,"wheel 0/60"],[497,"free off",-542808]],"5s later","September 2025",-72,"snaps","after next","October 2025",0,"after OK, value 2025-08-17"]]
+wheel 0.4, wheel down after 12 | ltr: 4/4 bad [["BAD","September 2025",0,"",["August 2025+September 2025"],[["free before",true],[84,"wheel 144/0"],[84,"scroll 542664"],[84,"scrollend 542664"],[289,"picker scrollTo 542520 smooth from 542664"],[290,"free on",542664],[383,"wheel 0/60"],[490,"free off",542664]],"5s later","August 2025",-144,"snaps","after next","September 2025",0,"after OK, value 2025-08-17"],["BAD","September 2025",0,"",["August 2025+September 2025"],[["free before",true],[84,"wheel 144/0"],[84,"scroll 542664"],[84,"scrollend 542664"],[295,"picker scrollTo 542520 smooth from 542664"],[295,"free on",542664],[383,"wheel 0/60"],[495,"free off",542664]],"5s later","August 2025",-144,"snaps","after next","September 2025",0,"after OK, value 2025-08-17"],["BAD","September 2025",0,"",["August 2025+September 2025"],[["free before",true],[84,"wheel 144/0"],[84,"scroll 542664"],[84,"scrollend 542664"],[292,"picker scrollTo 542520 smooth from 542664"],[292,"free on",542664],[384,"wheel 0/60"],[493,"free off",542664]],"5s later","August 2025",-144,"snaps","after next","September 2025",0,"after OK, value 2025-08-17"],["BAD","September 2025",0,"",["August 2025+September 2025"],[["free before",true],[83,"wheel 144/0"],[84,"scroll 542664"],[84,"scrollend 542664"],[287,"picker scrollTo 542520 smooth from 542664"],[287,"free on",542664],[383,"wheel 0/60"],[487,"free off",542664]],"5s later","August 2025",-144,"snaps","after next","September 2025",0,"after OK, value 2025-08-17"]]
+wheel 0.4, wheel down after 12 | rtl: 4/4 bad [["BAD","September 2025",0,"",["August 2025+September 2025"],[["free before",true],[84,"wheel -144/0"],[84,"scroll -542664"],[84,"scrollend -542664"],[292,"picker scrollTo -542520 smooth from -542664"],[293,"free on",-542664],[384,"wheel 0/60"],[494,"free off",-542664]],"5s later","August 2025",144,"snaps","after next","September 2025",0,"after OK, value 2025-08-17"],["BAD","September 2025",0,"",["August 2025+September 2025"],[["free before",true],[85,"wheel -144/0"],[86,"scroll -542664"],[86,"scrollend -542664"],[293,"picker scrollTo -542520 smooth from -542664"],[293,"free on",-542664],[385,"wheel 0/60"],[494,"free off",-542664]],"5s later","August 2025",144,"snaps","after next","September 2025",0,"after OK, value 2025-08-17"],["BAD","September 2025",0,"",["August 2025+September 2025"],[["free before",true],[84,"wheel -144/0"],[85,"scroll -542664"],[85,"scrollend -542664"],[289,"picker scrollTo -542520 smooth from -542664"],[289,"free on",-542664],[368,"wheel 0/60"],[489,"free off",-542664]],"5s later","August 2025",144,"snaps","after next","September 2025",0,"after OK, value 2025-08-17"],["BAD","September 2025",0,"",["August 2025+September 2025"],[["free before",true],[84,"wheel -144/0"],[84,"scroll -542664"],[84,"scrollend -542664"],[308,"picker scrollTo -542520 smooth from -542664"],[309,"free on",-542664],[417,"wheel 0/60"],[509,"free off",-542664]],"5s later","August 2025",144,"snaps","after next","September 2025",0,"after OK, value 2025-08-17"]]
+wheel 0.4, turn and wheel down after 12 | ltr: 3/4 bad [["BAD","September 2025",0,"",["August 2025+September 2025"],[["free before",true],[84,"wheel 144/0"],[84,"scroll 542664"],[84,"scrollend 542664"],[295,"picker scrollTo 542520 smooth from 542664"],[295,"free on",542664],[401,"wheel 0/60"],[495,"free off",542664]],"5s later","August 2025",-144,"snaps","after next","September 2025",0,"after OK, value 2025-08-17"],["BAD","September 2025",0,"",["August 2025+September 2025"],[["free before",true],[84,"wheel 144/0"],[85,"scroll 542664"],[85,"scrollend 542664"],[318,"picker scrollTo 542520 smooth from 542664"],[318,"free on",542664],[419,"wheel 0/60"],[518,"free off",542664]],"5s later","August 2025",-144,"snaps","after next","September 2025",0,"after OK, value 2025-08-17"],["BAD","September 2025",0,"",["August 2025+September 2025"],[["free before",true],[84,"wheel 144/0"],[85,"scroll 542664"],[85,"scrollend 542664"],[299,"picker scrollTo 542520 smooth from 542664"],[299,"free on",542664],[400,"wheel 0/60"],[501,"free off",542664]],"5s later","August 2025",-144,"snaps","after next","September 2025",0,"after OK, value 2025-08-17"]]
+wheel 0.4, turn and wheel down after 12 | rtl: 2/4 bad [["BAD","September 2025",0,"",["August 2025+September 2025"],[["free before",true],[118,"wheel -144/0"],[118,"scroll -542664"],[118,"scrollend -542664"],[352,"picker scrollTo -542520 smooth from -542664"],[355,"free on",-542664],[450,"wheel 0/60"],[555,"free off",-542664]],"5s later","August 2025",144,"snaps","after next","September 2025",0,"after OK, value 2025-08-17"],["BAD","September 2025",0,"",["August 2025+September 2025"],[["free before",true],[83,"wheel -144/0"],[84,"scroll -542664"],[84,"scrollend -542664"],[297,"picker scrollTo -542520 smooth from -542664"],[297,"free on",-542664],[400,"wheel 0/60"],[498,"free off",-542664]],"5s later","August 2025",144,"snaps","after next","September 2025",0,"after OK, value 2025-08-17"]]
+fling 0.35, turn and wheel down after 5 | rtl: 2/4 bad [["BAD","November 2025",0,"",["November 2025+December 2025","November 2025"],[["free before",true],[152,"scroll -542568"],[210,"scroll -542631"],[235,"scroll -542671"],[295,"scroll -542723"],[312,"scroll -542832"],[336,"scroll -542866"],[356,"scroll -542900"],[368,"scroll -542933"],[422,"scroll -542996"],[479,"scroll -543084"],[493,"scroll -543139"],[504,"scroll -543166"],[521,"scroll -543192"],[539,"scroll -543241"],[558,"scroll -543265"],[598,"scroll -543311"],[606,"scroll -543333"],[632,"scroll -543354"],[648,"scroll -543375"],[676,"scroll -543415"],[777,"scroll -543452"],[797,"scroll -543519"],[819,"scroll -543535"],[843,"scroll -543564"],[864,"scroll -543578"],[891,"scroll -543591"],[910,"scroll -543616"],[920,"scroll -543638"],[937,"wheel 0/60"],[939,"scroll -543649"],[954,"scroll -543659"],[970,"scroll -543668"],[1002,"scroll -543677"],[1017,"scroll -543686"],[1034,"scroll -543694"],[1051,"scroll -543701"],[1068,"scroll -543708"],[1084,"scroll -543714"],[1106,"scroll -543720"]]],["BAD","November 2025",0,"",["October 2025+November 2025","November 2025"],[["free before",true],[150,"scroll -542568"],[185,"scroll -542631"],[224,"scroll -542665"],[249,"scroll -542681"],[293,"scroll -542714"],[305,"scroll -542834"],[318,"scroll -542862"],[335,"scroll -542889"],[396,"scroll -542941"],[439,"scroll -542990"],[461,"scroll -543013"],[532,"scroll -543100"],[542,"scroll -543139"],[557,"scroll -543158"],[583,"scroll -543193"],[602,"scroll -543210"],[618,"scroll -543226"],[636,"scroll -543242"],[654,"scroll -543257"],[668,"scroll -543272"],[684,"scroll -543286"],[711,"wheel 0/60"],[711,"scroll -543299"],[724,"scroll -543312"],[734,"scroll -543324"],[754,"scroll -543347"],[768,"scroll -543357"],[787,"scroll -543367"],[805,"scroll -543377"],[824,"scroll -543386"],[835,"scroll -543394"],[852,"scroll -543402"],[867,"scroll -543410"],[886,"scroll -543417"],[924,"scroll -543423"],[936,"scroll -543429"],[952,"scroll -543434"],[972,"scroll -543439"],[991,"scroll -543444"]]]]
+fling 0.35, turn and wheel down after 12 | ltr: 1/4 bad [["BAD","December 2025",0,"",["October 2025+November 2025","November 2025","November 2025+December 2025","December 2025"],[["free before",true],[151,"scroll 542568"],[186,"scroll 542631"],[237,"scroll 542672"],[262,"scroll 542708"],[269,"scroll 542747"],[286,"scroll 542785"],[304,"scroll 542822"],[318,"scroll 542858"],[334,"scroll 542894"],[351,"scroll 542928"],[371,"scroll 542961"],[385,"scroll 542994"],[401,"scroll 543026"],[417,"scroll 543056"],[442,"scroll 543087"],[464,"scroll 543116"],[486,"scroll 543173"],[503,"scroll 543200"],[517,"scroll 543227"],[535,"scroll 543253"],[552,"scroll 543278"],[572,"scroll 543302"],[592,"scroll 543326"],[602,"scroll 543350"],[619,"scroll 543372"],[636,"wheel 0/60"],[637,"scroll 543394"],[651,"scroll 543416"],[679,"scroll 543437"],[688,"scroll 543457"],[704,"scroll 543476"],[717,"scroll 543495"],[734,"scroll 543514"],[751,"scroll 543532"],[767,"scroll 543549"],[784,"scroll 543566"],[801,"scroll 543582"],[818,"scroll 543597"],[834,"scroll 543612"]]]]
+
+### 5s more, all kinds, three cores, the months’ code of d0b64e3ec, chromium, load 35.95
+wheel 0.8, turn and wheel down after 5 | rtl: 2/4 bad [["BAD","October 2025",0,"",["August 2025+September 2025"],"5s later: September 2025 -72 snaps August 2025+September 2025","after next: October 2025 0","after OK, value 2025-08-17"],["BAD","October 2025",0,"",["August 2025+September 2025"],"5s later: September 2025 -72 snaps August 2025+September 2025","after next: October 2025 0","after OK, value 2025-08-17"]]
+wheel 0.8, wheel down after 12 | ltr: 3/4 bad [["BAD","October 2025",0,"",["August 2025+September 2025"],"5s later: September 2025 72 snaps August 2025+September 2025","after next: October 2025 0","after OK, value 2025-08-17"],["BAD","October 2025",0,"",["August 2025+September 2025"],"5s later: September 2025 72 snaps August 2025+September 2025","after next: October 2025 0","after OK, value 2025-08-17"],["BAD","October 2025",0,"",["August 2025+September 2025"],"5s later: September 2025 72 snaps August 2025+September 2025","after next: October 2025 0","after OK, value 2025-08-17"]]
+wheel 0.8, wheel down after 12 | rtl: 4/4 bad [["BAD","October 2025",0,"",["August 2025+September 2025"],"5s later: September 2025 -72 snaps August 2025+September 2025","after next: October 2025 0","after OK, value 2025-08-17"],["BAD","October 2025",0,"",["August 2025+September 2025"],"5s later: September 2025 -72 snaps August 2025+September 2025","after next: October 2025 0","after OK, value 2025-08-17"],["BAD","October 2025",0,"",["August 2025+September 2025"],"5s later: September 2025 -72 snaps August 2025+September 2025","after next: October 2025 0","after OK, value 2025-08-17"],["BAD","October 2025",0,"",["August 2025+September 2025"],"5s later: September 2025 -72 snaps August 2025+September 2025","after next: October 2025 0","after OK, value 2025-08-17"]]
+wheel 0.8, turn and wheel down after 12 | ltr: 3/4 bad [["BAD","October 2025",0,"",["August 2025+September 2025"],"5s later: September 2025 72 snaps August 2025+September 2025","after next: October 2025 0","after OK, value 2025-08-17"],["BAD","October 2025",0,"",["August 2025+September 2025"],"5s later: September 2025 72 snaps August 2025+September 2025","after next: October 2025 0","after OK, value 2025-08-17"],["BAD","October 2025",0,"",["August 2025+September 2025"],"5s later: September 2025 72 snaps August 2025+September 2025","after next: October 2025 0","after OK, value 2025-08-17"]]
+wheel 0.4, turn and wheel down after 5 | ltr: 2/4 bad [["BAD","September 2025",0,"",["August 2025+September 2025"],"5s later: August 2025 -144 snaps August 2025+September 2025","after next: September 2025 0","after OK, value 2025-08-17"],["BAD","September 2025",0,"",["August 2025+September 2025"],"5s later: August 2025 -144 snaps August 2025+September 2025","after next: September 2025 0","after OK, value 2025-08-17"]]
+wheel 0.4, wheel down after 12 | ltr: 4/4 bad [["BAD","September 2025",0,"",["August 2025+September 2025"],"5s later: August 2025 -144 snaps August 2025+September 2025","after next: September 2025 0","after OK, value 2025-08-17"],["BAD","September 2025",0,"",["August 2025+September 2025"],"5s later: August 2025 -144 snaps August 2025+September 2025","after next: September 2025 0","after OK, value 2025-08-17"],["BAD","September 2025",0,"",["August 2025+September 2025"],"5s later: August 2025 -144 snaps August 2025+September 2025","after next: September 2025 0","after OK, value 2025-08-17"],["BAD","September 2025",0,"",["August 2025+September 2025"],"5s later: August 2025 -144 snaps August 2025+September 2025","after next: September 2025 0","after OK, value 2025-08-17"]]
+wheel 0.4, wheel down after 12 | rtl: 3/4 bad [["BAD","September 2025",0,"",["August 2025+September 2025"],"5s later: August 2025 144 snaps August 2025+September 2025","after next: September 2025 0","after OK, value 2025-08-17"],["BAD","September 2025",0,"",["August 2025+September 2025"],"5s later: August 2025 144 snaps August 2025+September 2025","after next: September 2025 0","after OK, value 2025-08-17"],["BAD","September 2025",0,"",["August 2025+September 2025"],"5s later: August 2025 144 snaps August 2025+September 2025","after next: September 2025 0","after OK, value 2025-08-17"]]
+wheel 0.4, turn and wheel down after 12 | ltr: 4/4 bad [["BAD","September 2025",0,"",["August 2025+September 2025"],"5s later: August 2025 -144 snaps August 2025+September 2025","after next: September 2025 0","after OK, value 2025-08-17"],["BAD","September 2025",0,"",["August 2025+September 2025"],"5s later: August 2025 -144 snaps August 2025+September 2025","after next: September 2025 0","after OK, value 2025-08-17"],["BAD","September 2025",0,"",["August 2025+September 2025"],"5s later: August 2025 -144 snaps August 2025+September 2025","after next: September 2025 0","after OK, value 2025-08-17"],["BAD","September 2025",0,"",["August 2025+September 2025"],"5s later: August 2025 -144 snaps August 2025+September 2025","after next: September 2025 0","after OK, value 2025-08-17"]]
+wheel 0.4, turn and wheel down after 12 | rtl: 4/4 bad [["BAD","September 2025",0,"",["August 2025+September 2025"],"5s later: August 2025 144 snaps August 2025+September 2025","after next: September 2025 0","after OK, value 2025-08-17"],["BAD","September 2025",0,"",["August 2025+September 2025"],"5s later: August 2025 144 snaps August 2025+September 2025","after next: September 2025 0","after OK, value 2025-08-17"],["BAD","September 2025",0,"",["August 2025+September 2025"],"5s later: August 2025 144 snaps August 2025+September 2025","after next: September 2025 0","after OK, value 2025-08-17"],["BAD","September 2025",0,"",["August 2025+September 2025"],"5s later: August 2025 144 snaps August 2025+September 2025","after next: September 2025 0","after OK, value 2025-08-17"]]
+fling 0.35, wheel down after 5 | ltr: 1/4 bad [["BAD","November 2025",0,"",["October 2025+September 2025","October 2025","October 2025+November 2025","November 2025"]]]
+fling 0.35, turn and wheel down after 5 | ltr: 1/4 bad [["BAD","November 2025",0,"",["October 2025+November 2025","November 2025","November 2025+December 2025","November 2025"]]]
+fling 0.35, wheel down after 12 | rtl: 2/4 bad [["BAD","November 2025",0,"",["October 2025+November 2025","November 2025"]],["BAD","November 2025",0,"",["October 2025+November 2025","November 2025"]]]
+
+The third run used four of the cores and the last two used three. "traced" records the picker's calls and the page's events. Its first list is the trace: ms, event, scrollLeft.
+
+# 3. The browser's snapping turned off, as DP-65 does (nosnap-5)
+
+### snapping off, chromium, load 14.15
+nothing stops it | ltr: 0/8 bad []
+nothing stops it | rtl: 0/8 bad []
+a wheel downward | ltr: 1/8 bad [["BAD","August 2025",-144,"August 2025+September 2025",{"after6800":["August 2025",-144,"August 2025+September 2025"],"thenNext":["September 2025",0,"September 2025"],"thenOK":"2025-08-17","trace":[[98,"wheel 144/0"],[98,"scroll 542664"],[99,"scrollend 542664"],[299,"picker scrollTo 542520 smooth from 542664"],[381,"wheel 0/60"]]}]]
+a wheel downward | rtl: 1/8 bad [["BAD","August 2025",144,"September 2025+August 2025",{"after6800":["August 2025",144,"September 2025+August 2025"],"thenNext":["September 2025",0,"September 2025"],"thenOK":"2025-08-17","trace":[[157,"wheel -144/0"],[158,"scroll -542664"],[158,"scrollend -542664"],[373,"picker scrollTo -542520 smooth from -542664"],[573,"wheel 0/60"]]}]]
+a script | ltr: 8/8 bad [["BAD","August 2025",-144,"August 2025+September 2025",{"after6800":["August 2025",-144,"August 2025+September 2025"],"thenNext":["September 2025",0,"September 2025"],"thenOK":"2025-08-17","trace":[[250,"wheel 144/0"],[252,"scroll 542664"],[252,"scrollend 542664"],[452,"picker scrollTo 542520 smooth from 542664"]]}],["BAD","August 2025",-144,"August 2025+September 2025",{"after6800":["August 2025",-144,"August 2025+September 2025"],"thenNext":["September 2025",0,"September 2025"],"thenOK":"2025-08-17","trace":[[162,"wheel 144/0"],[162,"scroll 542664"],[162,"scrollend 542664"],[363,"picker scrollTo 542520 smooth from 542664"]]}],["BAD","August 2025",-144,"August 2025+September 2025",{"after6800":["August 2025",-144,"August 2025+September 2025"],"thenNext":["September 2025",0,"September 2025"],"thenOK":"2025-08-17","trace":[[259,"wheel 144/0"],[262,"scroll 542664"],[262,"scrollend 542664"],[466,"picker scrollTo 542520 smooth from 542664"]]}],["BAD","August 2025",-144,"August 2025+September 2025",{"after6800":["August 2025",-144,"August 2025+September 2025"],"thenNext":["September 2025",0,"September 2025"],"thenOK":"2025-08-17","trace":[[168,"wheel 144/0"],[183,"scroll 542664"],[183,"scrollend 542664"],[385,"picker scrollTo 542520 smooth from 542664"]]}],["BAD","August 2025",-144,"August 2025+September 2025",{"after6800":["August 2025",-144,"August 2025+September 2025"],"thenNext":["September 2025",0,"September 2025"],"thenOK":"2025-08-17","trace":[[149,"wheel 144/0"],[150,"scroll 542664"],[150,"scrollend 542664"],[351,"picker scrollTo 542520 smooth from 542664"]]}],["BAD","August 2025",-144,"August 2025+September 2025",{"after6800":["August 2025",-144,"August 2025+September 2025"],"thenNext":["September 2025",0,"September 2025"],"thenOK":"2025-08-17","trace":[[121,"wheel 144/0"],[122,"scroll 542664"],[122,"scrollend 542664"],[323,"picker scrollTo 542520 smooth from 542664"]]}],["BAD","August 2025",-144,"August 2025+September 2025",{"after6800":["August 2025",-144,"August 2025+September 2025"],"thenNext":["September 2025",0,"September 2025"],"thenOK":"2025-08-17","trace":[[217,"wheel 144/0"],[219,"scroll 542664"],[219,"scrollend 542664"],[420,"picker scrollTo 542520 smooth from 542664"]]}],["BAD","August 2025",-144,"August 2025+September 2025",{"after6800":["August 2025",-144,"August 2025+September 2025"],"thenNext":["September 2025",0,"September 2025"],"thenOK":"2025-08-17","trace":[[193,"wheel 144/0"],[194,"scroll 542664"],[194,"scrollend 542664"],[395,"picker scrollTo 542520 smooth from 542664"]]}]]
+a script | rtl: 8/8 bad [["BAD","August 2025",144,"September 2025+August 2025",{"after6800":["August 2025",144,"September 2025+August 2025"],"thenNext":["September 2025",0,"September 2025"],"thenOK":"2025-08-17","trace":[[155,"wheel -144/0"],[156,"scroll -542664"],[156,"scrollend -542664"],[356,"picker scrollTo -542520 smooth from -542664"]]}],["BAD","August 2025",144,"September 2025+August 2025",{"after6800":["August 2025",144,"September 2025+August 2025"],"thenNext":["September 2025",0,"September 2025"],"thenOK":"2025-08-17","trace":[[248,"wheel -144/0"],[249,"scroll -542664"],[249,"scrollend -542664"],[450,"picker scrollTo -542520 smooth from -542664"]]}],["BAD","August 2025",144,"September 2025+August 2025",{"after6800":["August 2025",144,"September 2025+August 2025"],"thenNext":["September 2025",0,"September 2025"],"thenOK":"2025-08-17","trace":[[250,"wheel -144/0"],[251,"scroll -542664"],[251,"scrollend -542664"],[453,"picker scrollTo -542520 smooth from -542664"]]}],["BAD","August 2025",144,"September 2025+August 2025",{"after6800":["August 2025",144,"September 2025+August 2025"],"thenNext":["September 2025",0,"September 2025"],"thenOK":"2025-08-17","trace":[[152,"wheel -144/0"],[153,"scroll -542664"],[153,"scrollend -542664"],[353,"picker scrollTo -542520 smooth from -542664"]]}],["BAD","August 2025",144,"September 2025+August 2025",{"after6800":["August 2025",144,"September 2025+August 2025"],"thenNext":["September 2025",0,"September 2025"],"thenOK":"2025-08-17","trace":[[173,"wheel -144/0"],[178,"scroll -542664"],[178,"scrollend -542664"],[378,"picker scrollTo -542520 smooth from -542664"]]}],["BAD","August 2025",144,"September 2025+August 2025",{"after6800":["August 2025",144,"September 2025+August 2025"],"thenNext":["September 2025",0,"September 2025"],"thenOK":"2025-08-17","trace":[[239,"wheel -144/0"],[240,"scroll -542664"],[240,"scrollend -542664"],[443,"picker scrollTo -542520 smooth from -542664"]]}],["BAD","August 2025",144,"September 2025+August 2025",{"after6800":["August 2025",144,"September 2025+August 2025"],"thenNext":["September 2025",0,"September 2025"],"thenOK":"2025-08-17","trace":[[192,"wheel -144/0"],[193,"scroll -542664"],[193,"scrollend -542664"],[397,"picker scrollTo -542520 smooth from -542664"]]}],["BAD","August 2025",144,"September 2025+August 2025",{"after6800":["August 2025",144,"September 2025+August 2025"],"thenNext":["September 2025",0,"September 2025"],"thenOK":"2025-08-17","trace":[[263,"wheel -144/0"],[264,"scroll -542664"],[264,"scrollend -542664"],[464,"picker scrollTo -542520 smooth from -542664"]]}]]
+
+### snapping off, the months’ code of d0b64e3ec, chromium, load 39.53
+nothing stops it | ltr: 0/8 bad []
+nothing stops it | rtl: 0/8 bad []
+a wheel downward | ltr: 8/8 bad [["BAD","August 2025",-144,"August 2025+September 2025",{"after6800":["August 2025",-144,"August 2025+September 2025"],"thenNext":["September 2025",0,"September 2025"],"thenOK":"2025-08-17","trace":[[88,"wheel 144/0"],[89,"scroll 542664"],[89,"scrollend 542664"],[290,"picker scrollTo 542520 smooth from 542664"],[371,"wheel 0/60"]]}],["BAD","August 2025",-144,"August 2025+September 2025",{"after6800":["August 2025",-144,"August 2025+September 2025"],"thenNext":["September 2025",0,"September 2025"],"thenOK":"2025-08-17","trace":[[101,"wheel 144/0"],[102,"scroll 542664"],[102,"scrollend 542664"],[316,"picker scrollTo 542520 smooth from 542664"],[452,"wheel 0/60"]]}],["BAD","August 2025",-144,"August 2025+September 2025",{"after6800":["August 2025",-144,"August 2025+September 2025"],"thenNext":["September 2025",0,"September 2025"],"thenOK":"2025-08-17","trace":[[91,"wheel 144/0"],[92,"scroll 542664"],[92,"scrollend 542664"],[292,"picker scrollTo 542520 smooth from 542664"],[374,"wheel 0/60"]]}],["BAD","August 2025",-144,"August 2025+September 2025",{"after6800":["August 2025",-144,"August 2025+September 2025"],"thenNext":["September 2025",0,"September 2025"],"thenOK":"2025-08-17","trace":[[84,"wheel 144/0"],[85,"scroll 542664"],[85,"scrollend 542664"],[287,"picker scrollTo 542520 smooth from 542664"],[384,"wheel 0/60"]]}],["BAD","August 2025",-144,"August 2025+September 2025",{"after6800":["August 2025",-144,"August 2025+September 2025"],"thenNext":["September 2025",0,"September 2025"],"thenOK":"2025-08-17","trace":[[75,"wheel 144/0"],[75,"scroll 542664"],[75,"scrollend 542664"],[275,"picker scrollTo 542520 smooth from 542664"],[358,"wheel 0/60"]]}],["BAD","August 2025",-144,"August 2025+September 2025",{"after6800":["August 2025",-144,"August 2025+September 2025"],"thenNext":["September 2025",0,"September 2025"],"thenOK":"2025-08-17","trace":[[81,"wheel 144/0"],[82,"scroll 542664"],[82,"scrollend 542664"],[283,"picker scrollTo 542520 smooth from 542664"],[364,"wheel 0/60"]]}],["BAD","August 2025",-144,"August 2025+September 2025",{"after6800":["August 2025",-144,"August 2025+September 2025"],"thenNext":["September 2025",0,"September 2025"],"thenOK":"2025-08-17","trace":[[71,"wheel 144/0"],[71,"scroll 542664"],[71,"scrollend 542664"],[271,"picker scrollTo 542520 smooth from 542664"],[356,"wheel 0/60"]]}],["BAD","August 2025",-144,"August 2025+September 2025",{"after6800":["August 2025",-144,"August 2025+September 2025"],"thenNext":["September 2025",0,"September 2025"],"thenOK":"2025-08-17","trace":[[83,"wheel 144/0"],[84,"scroll 542664"],[84,"scrollend 542664"],[285,"picker scrollTo 542520 smooth from 542664"],[367,"wheel 0/60"]]}]]
+a wheel downward | rtl: 1/8 bad [["BAD","August 2025",144,"September 2025+August 2025",{"after6800":["August 2025",144,"September 2025+August 2025"],"thenNext":["September 2025",0,"September 2025"],"thenOK":"2025-08-17","trace":[[409,"wheel -144/0"],[410,"scroll -542664"],[410,"scrollend -542664"],[624,"picker scrollTo -542520 smooth from -542664"],[757,"wheel 0/60"]]}]]
+a script | ltr: 8/8 bad [["BAD","August 2025",-144,"August 2025+September 2025",{"after6800":["August 2025",-144,"August 2025+September 2025"],"thenNext":["September 2025",0,"September 2025"],"thenOK":"2025-08-17","trace":[[202,"wheel 144/0"],[203,"scroll 542664"],[203,"scrollend 542664"],[405,"picker scrollTo 542520 smooth from 542664"]]}],["BAD","August 2025",-144,"August 2025+September 2025",{"after6800":["August 2025",-144,"August 2025+September 2025"],"thenNext":["September 2025",0,"September 2025"],"thenOK":"2025-08-17","trace":[[201,"wheel 144/0"],[201,"scroll 542664"],[201,"scrollend 542664"],[402,"picker scrollTo 542520 smooth from 542664"]]}],["BAD","August 2025",-144,"August 2025+September 2025",{"after6800":["August 2025",-144,"August 2025+September 2025"],"thenNext":["September 2025",0,"September 2025"],"thenOK":"2025-08-17","trace":[[269,"wheel 144/0"],[270,"scroll 542664"],[270,"scrollend 542664"],[472,"picker scrollTo 542520 smooth from 542664"]]}],["BAD","August 2025",-144,"August 2025+September 2025",{"after6800":["August 2025",-144,"August 2025+September 2025"],"thenNext":["September 2025",0,"September 2025"],"thenOK":"2025-08-17","trace":[[180,"wheel 144/0"],[181,"scroll 542664"],[181,"scrollend 542664"],[382,"picker scrollTo 542520 smooth from 542664"]]}],["BAD","August 2025",-144,"August 2025+September 2025",{"after6800":["August 2025",-144,"August 2025+September 2025"],"thenNext":["September 2025",0,"September 2025"],"thenOK":"2025-08-17","trace":[[253,"wheel 144/0"],[253,"scroll 542664"],[253,"scrollend 542664"],[454,"picker scrollTo 542520 smooth from 542664"]]}],["BAD","August 2025",-144,"August 2025+September 2025",{"after6800":["August 2025",-144,"August 2025+September 2025"],"thenNext":["September 2025",0,"September 2025"],"thenOK":"2025-08-17","trace":[[196,"wheel 144/0"],[210,"scroll 542664"],[210,"scrollend 542664"],[411,"picker scrollTo 542520 smooth from 542664"]]}],["BAD","August 2025",-144,"August 2025+September 2025",{"after6800":["August 2025",-144,"August 2025+September 2025"],"thenNext":["September 2025",0,"September 2025"],"thenOK":"2025-08-17","trace":[[230,"wheel 144/0"],[246,"scroll 542664"],[246,"scrollend 542664"],[447,"picker scrollTo 542520 smooth from 542664"]]}],["BAD","August 2025",-144,"August 2025+September 2025",{"after6800":["August 2025",-144,"August 2025+September 2025"],"thenNext":["September 2025",0,"September 2025"],"thenOK":"2025-08-17","trace":[[134,"wheel 144/0"],[137,"scroll 542664"],[137,"scrollend 542664"],[337,"picker scrollTo 542520 smooth from 542664"]]}]]
+a script | rtl: 8/8 bad [["BAD","August 2025",144,"September 2025+August 2025",{"after6800":["August 2025",144,"September 2025+August 2025"],"thenNext":["September 2025",0,"September 2025"],"thenOK":"2025-08-17","trace":[[262,"wheel -144/0"],[263,"scroll -542664"],[263,"scrollend -542664"],[464,"picker scrollTo -542520 smooth from -542664"]]}],["BAD","August 2025",144,"September 2025+August 2025",{"after6800":["August 2025",144,"September 2025+August 2025"],"thenNext":["September 2025",0,"September 2025"],"thenOK":"2025-08-17","trace":[[265,"wheel -144/0"],[266,"scroll -542664"],[266,"scrollend -542664"],[471,"picker scrollTo -542520 smooth from -542664"]]}],["BAD","August 2025",144,"September 2025+August 2025",{"after6800":["August 2025",144,"September 2025+August 2025"],"thenNext":["September 2025",0,"September 2025"],"thenOK":"2025-08-17","trace":[[195,"wheel -144/0"],[195,"scroll -542664"],[195,"scrollend -542664"],[396,"picker scrollTo -542520 smooth from -542664"]]}],["BAD","August 2025",144,"September 2025+August 2025",{"after6800":["August 2025",144,"September 2025+August 2025"],"thenNext":["September 2025",0,"September 2025"],"thenOK":"2025-08-17","trace":[[260,"wheel -144/0"],[260,"scroll -542664"],[260,"scrollend -542664"],[464,"picker scrollTo -542520 smooth from -542664"]]}],["BAD","August 2025",144,"September 2025+August 2025",{"after6800":["August 2025",144,"September 2025+August 2025"],"thenNext":["September 2025",0,"September 2025"],"thenOK":"2025-08-17","trace":[[495,"wheel -144/0"],[496,"scroll -542664"],[496,"scrollend -542664"],[696,"picker scrollTo -542520 smooth from -542664"]]}],["BAD","August 2025",144,"September 2025+August 2025",{"after6800":["August 2025",144,"September 2025+August 2025"],"thenNext":["September 2025",0,"September 2025"],"thenOK":"2025-08-17","trace":[[327,"wheel -144/0"],[328,"scroll -542664"],[328,"scrollend -542664"],[529,"picker scrollTo -542520 smooth from -542664"]]}],["BAD","August 2025",144,"September 2025+August 2025",{"after6800":["August 2025",144,"September 2025+August 2025"],"thenNext":["September 2025",0,"September 2025"],"thenOK":"2025-08-17","trace":[[224,"wheel -144/0"],[225,"scroll -542664"],[225,"scrollend -542664"],[425,"picker scrollTo -542520 smooth from -542664"]]}],["BAD","August 2025",144,"September 2025+August 2025",{"after6800":["August 2025",144,"September 2025+August 2025"],"thenNext":["September 2025",0,"September 2025"],"thenOK":"2025-08-17","trace":[[185,"wheel -144/0"],[186,"scroll -542664"],[186,"scrollend -542664"],[387,"picker scrollTo -542520 smooth from -542664"]]}]]
+
+### snapping off, firefox, load 38.93
+nothing stops it | ltr: 0/8 bad []
+nothing stops it | rtl: 0/8 bad []
+a wheel downward | ltr: 0/8 bad []
+a wheel downward | rtl: 0/8 bad []
+a script | ltr: 8/8 bad [["BAD","August 2025",-143.9,"August 2025+September 2025",{"after6800":["August 2025",-143.9,"August 2025+September 2025"],"thenNext":["September 2025",0,"September 2025"],"thenOK":"2025-08-17","trace":[[132,"wheel 144/0"],[151,"scroll 542664"],[354,"picker scrollTo 542520 smooth from 542664"],[367,"scrollend 542664"]]}],["BAD","August 2025",-143.9,"August 2025+September 2025",{"after6800":["August 2025",-143.9,"August 2025+September 2025"],"thenNext":["September 2025",0,"September 2025"],"thenOK":"2025-08-17","trace":[[81,"wheel 144/0"],[110,"scroll 542664"],[311,"picker scrollTo 542520 smooth from 542664"],[346,"scrollend 542664"]]}],["BAD","August 2025",-143.9,"August 2025+September 2025",{"after6800":["August 2025",-143.9,"August 2025+September 2025"],"thenNext":["September 2025",0,"September 2025"],"thenOK":"2025-08-17","trace":[[122,"wheel 144/0"],[150,"scroll 542664"],[350,"picker scrollTo 542520 smooth from 542664"],[365,"scrollend 542664"]]}],["BAD","August 2025",-143.9,"August 2025+September 2025",{"after6800":["August 2025",-143.9,"August 2025+September 2025"],"thenNext":["September 2025",0,"September 2025"],"thenOK":"2025-08-17","trace":[[79,"wheel 144/0"],[113,"scroll 542664"],[314,"picker scrollTo 542520 smooth from 542664"],[326,"scrollend 542664"]]}],["BAD","August 2025",-143.9,"August 2025+September 2025",{"after6800":["August 2025",-143.9,"August 2025+September 2025"],"thenNext":["September 2025",0,"September 2025"],"thenOK":"2025-08-17","trace":[[78,"wheel 144/0"],[110,"scroll 542664"],[310,"picker scrollTo 542520 smooth from 542664"],[326,"scrollend 542664"]]}],["BAD","August 2025",-143.9,"August 2025+September 2025",{"after6800":["August 2025",-143.9,"August 2025+September 2025"],"thenNext":["September 2025",0,"September 2025"],"thenOK":"2025-08-17","trace":[[101,"wheel 144/0"],[127,"scroll 542664"],[327,"picker scrollTo 542520 smooth from 542664"],[343,"scrollend 542664"]]}],["BAD","August 2025",-143.9,"August 2025+September 2025",{"after6800":["August 2025",-143.9,"August 2025+September 2025"],"thenNext":["September 2025",0,"September 2025"],"thenOK":"2025-08-17","trace":[[98,"wheel 144/0"],[127,"scroll 542664"],[329,"picker scrollTo 542520 smooth from 542664"],[358,"scrollend 542664"]]}],["BAD","August 2025",-143.9,"August 2025+September 2025",{"after6800":["August 2025",-143.9,"August 2025+September 2025"],"thenNext":["September 2025",0,"September 2025"],"thenOK":"2025-08-17","trace":[[87,"wheel 144/0"],[119,"scroll 542664"],[320,"picker scrollTo 542520 smooth from 542664"],[335,"scrollend 542664"]]}]]
+a script | rtl: 8/8 bad [["BAD","August 2025",143.9,"September 2025+August 2025",{"after6800":["August 2025",143.9,"September 2025+August 2025"],"thenNext":["September 2025",0,"September 2025"],"thenOK":"2025-08-17","trace":[[76,"wheel -144/0"],[109,"scroll -542664"],[311,"picker scrollTo -542520 smooth from -542664"],[325,"scrollend -542664"]]}],["BAD","August 2025",143.9,"September 2025+August 2025",{"after6800":["August 2025",143.9,"September 2025+August 2025"],"thenNext":["September 2025",0,"September 2025"],"thenOK":"2025-08-17","trace":[[127,"wheel -144/0"],[155,"scroll -542664"],[355,"picker scrollTo -542520 smooth from -542664"],[370,"scrollend -542664"]]}],["BAD","August 2025",143.9,"September 2025+August 2025",{"after6800":["August 2025",143.9,"September 2025+August 2025"],"thenNext":["September 2025",0,"September 2025"],"thenOK":"2025-08-17","trace":[[88,"wheel -144/0"],[117,"scroll -542664"],[319,"picker scrollTo -542520 smooth from -542664"],[335,"scrollend -542664"]]}],["BAD","August 2025",143.9,"September 2025+August 2025",{"after6800":["August 2025",143.9,"September 2025+August 2025"],"thenNext":["September 2025",0,"September 2025"],"thenOK":"2025-08-17","trace":[[74,"wheel -144/0"],[106,"scroll -542664"],[306,"picker scrollTo -542520 smooth from -542664"],[322,"scrollend -542664"]]}],["BAD","August 2025",143.9,"September 2025+August 2025",{"after6800":["August 2025",143.9,"September 2025+August 2025"],"thenNext":["September 2025",0,"September 2025"],"thenOK":"2025-08-17","trace":[[112,"wheel -144/0"],[144,"scroll -542664"],[344,"picker scrollTo -542520 smooth from -542664"],[360,"scrollend -542664"]]}],["BAD","August 2025",143.9,"September 2025+August 2025",{"after6800":["August 2025",143.9,"September 2025+August 2025"],"thenNext":["September 2025",0,"September 2025"],"thenOK":"2025-08-17","trace":[[79,"wheel -144/0"],[112,"scroll -542664"],[312,"picker scrollTo -542520 smooth from -542664"],[328,"scrollend -542664"]]}],["BAD","August 2025",143.9,"September 2025+August 2025",{"after6800":["August 2025",143.9,"September 2025+August 2025"],"thenNext":["September 2025",0,"September 2025"],"thenOK":"2025-08-17","trace":[[86,"wheel -144/0"],[117,"scroll -542664"],[318,"picker scrollTo -542520 smooth from -542664"],[333,"scrollend -542664"]]}],["BAD","August 2025",143.9,"September 2025+August 2025",{"after6800":["August 2025",143.9,"September 2025+August 2025"],"thenNext":["September 2025",0,"September 2025"],"thenOK":"2025-08-17","trace":[[77,"wheel -144/0"],[109,"scroll -542664"],[309,"picker scrollTo -542520 smooth from -542664"],[325,"scrollend -542664"]]}]]
+
+### snapping off, webkit, load 11.74
+nothing stops it | ltr: 0/8 bad []
+nothing stops it | rtl: 0/8 bad []
+a wheel downward | ltr: 0/8 bad []
+a wheel downward | rtl: 0/8 bad []
+a script | ltr: 8/8 bad [["BAD","August 2025",-144,"August 2025+September 2025",{"after6800":["August 2025",-144,"August 2025+September 2025"],"thenNext":["September 2025",0,"September 2025"],"thenOK":"2025-08-17","trace":[[78,"wheel 144/0"],[94,"scroll 542534"],[110,"scroll 542568"],[127,"scroll 542603"],[145,"scroll 542629"],[160,"scroll 542643"],[178,"scroll 542654"],[192,"scroll 542659"],[208,"scroll 542663"],[224,"scroll 542664"],[224,"scrollend 542664"],[425,"picker scrollTo 542520 smooth from 542664"]]}],["BAD","August 2025",-144,"August 2025+September 2025",{"after6800":["August 2025",-144,"August 2025+September 2025"],"thenNext":["September 2025",0,"September 2025"],"thenOK":"2025-08-17","trace":[[90,"wheel 144/0"],[106,"scroll 542534"],[122,"scroll 542568"],[138,"scroll 542601"],[154,"scroll 542626"],[170,"scroll 542642"],[186,"scroll 542652"],[203,"scroll 542659"],[218,"scroll 542662"],[235,"scroll 542664"],[250,"scrollend 542664"],[435,"picker scrollTo 542520 smooth from 542664"]]}],["BAD","August 2025",-144,"August 2025+September 2025",{"after6800":["August 2025",-144,"August 2025+September 2025"],"thenNext":["September 2025",0,"September 2025"],"thenOK":"2025-08-17","trace":[[87,"wheel 144/0"],[103,"scroll 542534"],[119,"scroll 542567"],[137,"scroll 542604"],[158,"scroll 542632"],[170,"scroll 542644"],[189,"scroll 542655"],[208,"scroll 542661"],[216,"scroll 542663"],[236,"scroll 542664"],[236,"scrollend 542664"],[437,"picker scrollTo 542520 smooth from 542664"]]}],["BAD","August 2025",-144,"August 2025+September 2025",{"after6800":["August 2025",-144,"August 2025+September 2025"],"thenNext":["September 2025",0,"September 2025"],"thenOK":"2025-08-17","trace":[[72,"wheel 144/0"],[88,"scroll 542535"],[104,"scroll 542568"],[120,"scroll 542602"],[136,"scroll 542626"],[152,"scroll 542642"],[168,"scroll 542653"],[184,"scroll 542659"],[201,"scroll 542663"],[217,"scroll 542664"],[217,"scrollend 542664"],[418,"picker scrollTo 542520 smooth from 542664"]]}],["BAD","August 2025",-144,"August 2025+September 2025",{"after6800":["August 2025",-144,"August 2025+September 2025"],"thenNext":["September 2025",0,"September 2025"],"thenOK":"2025-08-17","trace":[[74,"wheel 144/0"],[91,"scroll 542535"],[106,"scroll 542568"],[123,"scroll 542601"],[139,"scroll 542626"],[155,"scroll 542642"],[171,"scroll 542653"],[187,"scroll 542659"],[203,"scroll 542662"],[219,"scroll 542664"],[234,"scrollend 542664"],[420,"picker scrollTo 542520 smooth from 542664"]]}],["BAD","August 2025",-144,"August 2025+September 2025",{"after6800":["August 2025",-144,"August 2025+September 2025"],"thenNext":["September 2025",0,"September 2025"],"thenOK":"2025-08-17","trace":[[79,"wheel 144/0"],[95,"scroll 542534"],[111,"scroll 542568"],[127,"scroll 542601"],[143,"scroll 542625"],[159,"scroll 542642"],[175,"scroll 542652"],[191,"scroll 542659"],[207,"scroll 542662"],[223,"scroll 542664"],[239,"scrollend 542664"],[424,"picker scrollTo 542520 smooth from 542664"]]}],["BAD","August 2025",-144,"August 2025+September 2025",{"after6800":["August 2025",-144,"August 2025+September 2025"],"thenNext":["September 2025",0,"September 2025"],"thenOK":"2025-08-17","trace":[[89,"wheel 144/0"],[105,"scroll 542534"],[122,"scroll 542568"],[137,"scroll 542601"],[153,"scroll 542625"],[170,"scroll 542642"],[186,"scroll 542652"],[203,"scroll 542659"],[218,"scroll 542662"],[234,"scroll 542664"],[249,"scrollend 542664"],[435,"picker scrollTo 542520 smooth from 542664"]]}],["BAD","August 2025",-144,"August 2025+September 2025",{"after6800":["August 2025",-144,"August 2025+September 2025"],"thenNext":["September 2025",0,"September 2025"],"thenOK":"2025-08-17","trace":[[85,"wheel 144/0"],[101,"scroll 542534"],[117,"scroll 542567"],[133,"scroll 542601"],[150,"scroll 542626"],[165,"scroll 542642"],[181,"scroll 542652"],[198,"scroll 542659"],[214,"scroll 542662"],[230,"scroll 542664"],[245,"scrollend 542664"],[431,"picker scrollTo 542520 smooth from 542664"]]}]]
+a script | rtl: 8/8 bad [["BAD","August 2025",144,"September 2025+August 2025",{"after6800":["August 2025",144,"September 2025+August 2025"],"thenNext":["September 2025",0,"September 2025"],"thenOK":"2025-08-17","trace":[[86,"wheel -144/0"],[102,"scroll -542534"],[118,"scroll -542567"],[134,"scroll -542601"],[150,"scroll -542625"],[166,"scroll -542642"],[182,"scroll -542652"],[199,"scroll -542659"],[214,"scroll -542662"],[230,"scroll -542664"],[245,"scrollend -542664"],[431,"picker scrollTo -542520 smooth from -542664"]]}],["BAD","August 2025",144,"September 2025+August 2025",{"after6800":["August 2025",144,"September 2025+August 2025"],"thenNext":["September 2025",0,"September 2025"],"thenOK":"2025-08-17","trace":[[94,"wheel -144/0"],[110,"scroll -542534"],[135,"scroll -542586"],[153,"scroll -542618"],[172,"scroll -542640"],[189,"scroll -542651"],[201,"scroll -542657"],[218,"scroll -542662"],[254,"scroll -542664"],[254,"scrollend -542664"],[455,"picker scrollTo -542520 smooth from -542664"]]}],["BAD","August 2025",144,"September 2025+August 2025",{"after6800":["August 2025",144,"September 2025+August 2025"],"thenNext":["September 2025",0,"September 2025"],"thenOK":"2025-08-17","trace":[[83,"wheel -144/0"],[99,"scroll -542534"],[115,"scroll -542567"],[131,"scroll -542601"],[147,"scroll -542625"],[163,"scroll -542642"],[180,"scroll -542653"],[196,"scroll -542659"],[216,"scroll -542663"],[231,"scroll -542664"],[231,"scrollend -542664"],[432,"picker scrollTo -542520 smooth from -542664"]]}],["BAD","August 2025",144,"September 2025+August 2025",{"after6800":["August 2025",144,"September 2025+August 2025"],"thenNext":["September 2025",0,"September 2025"],"thenOK":"2025-08-17","trace":[[222,"wheel -144/0"],[234,"scroll -542527"],[294,"scroll -542633"],[363,"scroll -542663"],[422,"scroll -542664"],[422,"scrollend -542664"],[622,"picker scrollTo -542520 smooth from -542664"]]}],["BAD","August 2025",144,"September 2025+August 2025",{"after6800":["August 2025",144,"September 2025+August 2025"],"thenNext":["September 2025",0,"September 2025"],"thenOK":"2025-08-17","trace":[[573,"wheel -144/0"],[590,"scroll -542534"],[656,"scroll -542643"],[696,"scroll -542661"],[726,"scroll -542664"],[726,"scrollend -542664"],[927,"picker scrollTo -542520 smooth from -542664"]]}],["BAD","August 2025",144,"September 2025+August 2025",{"after6800":["August 2025",144,"September 2025+August 2025"],"thenNext":["September 2025",0,"September 2025"],"thenOK":"2025-08-17","trace":[[453,"wheel -144/0"],[466,"scroll -542523"],[507,"scroll -542608"],[578,"scroll -542662"],[628,"scroll -542664"],[628,"scrollend -542664"],[830,"picker scrollTo -542520 smooth from -542664"]]}],["BAD","August 2025",144,"September 2025+August 2025",{"after6800":["August 2025",144,"September 2025+August 2025"],"thenNext":["September 2025",0,"September 2025"],"thenOK":"2025-08-17","trace":[[206,"wheel -144/0"],[220,"scroll -542530"],[241,"scroll -542571"],[306,"scroll -542654"],[330,"scroll -542662"],[386,"scroll -542664"],[386,"scrollend -542664"],[586,"picker scrollTo -542520 smooth from -542664"]]}],["BAD","August 2025",144,"September 2025+August 2025",{"after6800":["August 2025",144,"September 2025+August 2025"],"thenNext":["September 2025",0,"September 2025"],"thenOK":"2025-08-17","trace":[[377,"wheel -144/0"],[395,"scroll -542535"],[524,"scroll -542664"],[524,"scrollend -542664"],[725,"picker scrollTo -542520 smooth from -542664"]]}]]
+
+# 4. Runs that look for the case of part 2 in another way, and don't find it
+down 0, chromium, load 25.59: 0 bad of 0 tries in 24 rows
+down 1, chromium, load 29.12: 0 bad of 0 tries in 24 rows
+down 2, chromium, load 35.10: 0 bad of 0 tries in 24 rows
+down on 2 cores 0, chromium, load 21.69: 0 bad of 0 tries in 24 rows
+down on 2 cores 1, chromium, load 31.62: 0 bad of 0 tries in 24 rows
+down on 2 cores 2, chromium, load 32.82: 0 bad of 0 tries in 24 rows
+down on 2 cores 3, chromium, load 36.90: 0 bad of 0 tries in 24 rows
+early, 1 busy core 0, chromium, load 52.63: 0 bad of 0 tries in 48 rows
+early, 1 busy core 1, chromium, load 43.77: 0 bad of 0 tries in 48 rows
+early, 1 busy core 2, chromium, load 39.72: 0 bad of 0 tries in 48 rows
+stuck, chromium, load 49.08: 0 bad of 256 tries in 64 rows
+pair, chromium, load 12.83: 0 bad of 160 tries in 40 rows
+pair, the months’ code of d0b64e3ec, chromium, load 25.66: 0 bad of 160 tries in 40 rows
+only, alone, chromium, load 24.64: 0 bad of 120 tries in 20 rows
+only, pair, chromium, load 22.02: 0 bad of 240 tries in 40 rows
+cut, chromium, load 47.87: 0 bad of 120 tries in 20 rows
+wide, after 12, plain, chromium, load 26.51: 1 bad of 272 tries in 68 rows
+wide, after 12, traced, chromium, load 18.90: 0 bad of 272 tries in 68 rows
+sweep, chromium, load 14.91: 0 bad of 330 tries in 66 rows
+traced, four cores, chromium, load 22.46: 0 bad of 96 tries in 24 rows
+5s more, four cores, the months’ code of d0b64e3ec, chromium, load 14.59: 0 bad of 96 tries in 24 rows
+
+# 5. The other probes
+
+### new, chromium, load 51.91
+a click on a day, then dir there and back 50ms later | ltr: 0/? bad []
+a click on a day, then dir there and back 50ms later | rtl: 0/? bad []
+dir there and back, then OK | ltr: 0/? bad []
+dir there and back, then OK | rtl: 0/? bad []
+dir turned and the window turned in one task | ltr: 0/? bad []
+dir turned and the window turned in one task | rtl: 0/? bad []
+dir there and back behind the years | ltr: 0/? bad []
+dir there and back behind the years | rtl: 0/? bad []
+dir turned behind the input view | ltr: 0/? bad []
+dir turned behind the input view | rtl: 0/? bad []
+dir turned while closed | ltr: 0/? bad []
+dir turned while closed | rtl: 0/? bad []
+PageDown, then dir turned one frame later | ltr: 0/? bad []
+PageDown, then dir turned one frame later | rtl: 0/? bad []
+next, dir there and back, three frames later | ltr: 0/? bad []
+next, dir there and back, three frames later | rtl: 0/? bad []
+dir turned, then two wheels of 0.8 | ltr: 0/? bad []
+dir turned, then two wheels of 0.8 | rtl: 0/? bad []
+zoom set on main at rest, then next | ltr: 0/? bad []
+zoom set on main at rest, then next | rtl: 0/? bad []
+html font size and main padding changed at rest | ltr: 0/? bad []
+html font size and main padding changed at rest | rtl: 0/? bad []
+a tap on a day, then dir there and back 400ms later | ltr: 0/? bad []
+a tap on a day, then dir there and back 400ms later | rtl: 0/? bad []
+the label of the input view | ltr: 0/? bad []
+the label of the input view | rtl: 0/? bad []
+
+### new, firefox, load 25.95
+a click on a day, then dir there and back 50ms later | ltr: 0/? bad []
+a click on a day, then dir there and back 50ms later | rtl: 0/? bad []
+dir there and back, then OK | ltr: 0/? bad []
+dir there and back, then OK | rtl: 0/? bad []
+dir turned and the window turned in one task | ltr: 0/? bad []
+dir turned and the window turned in one task | rtl: 0/? bad []
+dir there and back behind the years | ltr: 0/? bad []
+dir there and back behind the years | rtl: 0/? bad []
+dir turned behind the input view | ltr: 0/? bad []
+dir turned behind the input view | rtl: 0/? bad []
+dir turned while closed | ltr: 0/? bad []
+dir turned while closed | rtl: 0/? bad []
+PageDown, then dir turned one frame later | ltr: 0/? bad []
+PageDown, then dir turned one frame later | rtl: 0/? bad []
+next, dir there and back, three frames later | ltr: 0/? bad []
+next, dir there and back, three frames later | rtl: 0/? bad []
+dir turned, then two wheels of 0.8 | ltr: 0/? bad []
+dir turned, then two wheels of 0.8 | rtl: 0/? bad []
+zoom set on main at rest, then next | ltr: 0/? bad []
+zoom set on main at rest, then next | rtl: 0/? bad []
+html font size and main padding changed at rest | ltr: 0/? bad []
+html font size and main padding changed at rest | rtl: 0/? bad []
+the label of the input view | ltr: 0/? bad []
+the label of the input view | rtl: 0/? bad []
+
+### new, webkit, load 33.91
+a click on a day, then dir there and back 50ms later | ltr: 0/? bad []
+a click on a day, then dir there and back 50ms later | rtl: 0/? bad []
+dir there and back, then OK | ltr: 0/? bad []
+dir there and back, then OK | rtl: 0/? bad []
+dir turned and the window turned in one task | ltr: 0/? bad []
+dir turned and the window turned in one task | rtl: 0/? bad []
+dir there and back behind the years | ltr: 0/? bad []
+dir there and back behind the years | rtl: 0/? bad []
+dir turned behind the input view | ltr: 0/? bad []
+dir turned behind the input view | rtl: 0/? bad []
+dir turned while closed | ltr: 0/? bad []
+dir turned while closed | rtl: 0/? bad []
+PageDown, then dir turned one frame later | ltr: 0/? bad []
+PageDown, then dir turned one frame later | rtl: 0/? bad []
+next, dir there and back, three frames later | ltr: 0/? bad []
+next, dir there and back, three frames later | rtl: 0/? bad []
+dir turned, then two wheels of 0.8 | ltr: 0/? bad []
+dir turned, then two wheels of 0.8 | rtl: 0/? bad []
+zoom set on main at rest, then next | ltr: 0/? bad []
+zoom set on main at rest, then next | rtl: 0/? bad []
+html font size and main padding changed at rest | ltr: 0/? bad []
+html font size and main padding changed at rest | rtl: 0/? bad []
+the label of the input view | ltr: 0/? bad []
+the label of the input view | rtl: 0/? bad []
+
+### place-4-chromium, chromium, load 40.96
+control | ltr | rest: 0/3 bad []
+control | ltr | next: 0/3 bad []
+control | ltr | value: 0/3 bad []
+control | rtl | rest: 0/3 bad []
+control | rtl | next: 0/3 bad []
+control | rtl | value: 0/3 bad []
+wrapper block to grid | ltr | rest: 0/3 bad []
+wrapper block to grid | ltr | next: 0/3 bad []
+wrapper block to grid | ltr | value: 0/3 bad []
+wrapper block to grid | rtl | rest: 0/3 bad []
+wrapper block to grid | rtl | next: 0/3 bad []
+wrapper block to grid | rtl | value: 0/3 bad []
+wrapper block to contents | ltr | rest: 0/3 bad []
+wrapper block to contents | ltr | next: 0/3 bad []
+wrapper block to contents | ltr | value: 0/3 bad []
+wrapper block to contents | rtl | rest: 0/3 bad []
+wrapper block to contents | rtl | next: 0/3 bad []
+wrapper block to contents | rtl | value: 0/3 bad []
+wrapper block to flex and back, frames between | ltr | rest: 0/3 bad []
+wrapper block to flex and back, frames between | ltr | next: 0/3 bad []
+wrapper block to flex and back, frames between | ltr | value: 0/3 bad []
+wrapper block to flex and back, frames between | rtl | rest: 0/3 bad []
+wrapper block to flex and back, frames between | rtl | next: 0/3 bad []
+wrapper block to flex and back, frames between | rtl | value: 0/3 bad []
+host contents to block | ltr | rest: 0/3 bad []
+host contents to block | ltr | next: 0/3 bad []
+host contents to block | ltr | value: 0/3 bad []
+host contents to block | rtl | rest: 0/3 bad []
+host contents to block | rtl | next: 0/3 bad []
+host contents to block | rtl | value: 0/3 bad []
+turn, a media query makes the wrapper a grid | ltr | rest: 0/3 bad []
+turn, a media query makes the wrapper a grid | ltr | next: 0/3 bad []
+turn, a media query makes the wrapper a grid | ltr | value: 0/3 bad []
+turn, a media query makes the wrapper a grid | rtl | rest: 0/3 bad []
+turn, a media query makes the wrapper a grid | rtl | next: 0/3 bad []
+turn, a media query makes the wrapper a grid | rtl | value: 0/3 bad []
+turn alone | ltr | rest: 0/3 bad []
+turn alone | ltr | next: 0/3 bad []
+turn alone | ltr | value: 0/3 bad []
+turn alone | rtl | rest: 0/3 bad []
+turn alone | rtl | next: 0/3 bad []
+turn alone | rtl | value: 0/3 bad []
+wrapper position fixed | ltr | rest: 0/3 bad []
+wrapper position fixed | ltr | next: 0/3 bad []
+wrapper position fixed | ltr | value: 0/3 bad []
+wrapper position fixed | rtl | rest: 0/3 bad []
+wrapper position fixed | rtl | next: 0/3 bad []
+wrapper position fixed | rtl | value: 0/3 bad []
+wrapper visibility hidden 300ms | ltr | rest: 0/3 bad []
+wrapper visibility hidden 300ms | ltr | next: 0/3 bad []
+wrapper visibility hidden 300ms | ltr | value: 0/3 bad []
+wrapper visibility hidden 300ms | rtl | rest: 0/3 bad []
+wrapper visibility hidden 300ms | rtl | next: 0/3 bad []
+wrapper visibility hidden 300ms | rtl | value: 0/3 bad []
+wrapper content-visibility hidden 300ms | ltr | rest: 0/3 bad []
+wrapper content-visibility hidden 300ms | ltr | next: 0/3 bad []
+wrapper content-visibility hidden 300ms | ltr | value: 0/3 bad []
+wrapper content-visibility hidden 300ms | rtl | rest: 0/3 bad []
+wrapper content-visibility hidden 300ms | rtl | next: 0/3 bad []
+wrapper content-visibility hidden 300ms | rtl | value: 0/3 bad []
+wrapper zoom 1.25 | ltr | rest: 0/3 bad []
+wrapper zoom 1.25 | ltr | next: 0/3 bad []
+wrapper zoom 1.25 | ltr | value: 0/3 bad []
+wrapper zoom 1.25 | rtl | rest: 0/3 bad []
+wrapper zoom 1.25 | rtl | next: 0/3 bad []
+wrapper zoom 1.25 | rtl | value: 0/3 bad []
+moveBefore | ltr | rest: 0/3 bad []
+moveBefore | ltr | next: 0/3 bad []
+moveBefore | ltr | value: 0/3 bad []
+moveBefore | rtl | rest: 0/3 bad []
+moveBefore | rtl | next: 0/3 bad []
+moveBefore | rtl | value: 0/3 bad []
+wrapper dir turned | ltr | rest: 0/3 bad []
+wrapper dir turned | ltr | next: 0/3 bad []
+wrapper dir turned | ltr | value: 0/3 bad []
+wrapper dir turned | rtl | rest: 0/3 bad []
+wrapper dir turned | rtl | next: 0/3 bad []
+wrapper dir turned | rtl | value: 0/3 bad []
+host dir turned | ltr | rest: 0/3 bad []
+host dir turned | ltr | next: 0/3 bad []
+host dir turned | ltr | value: 0/3 bad []
+host dir turned | rtl | rest: 0/3 bad []
+host dir turned | rtl | next: 0/3 bad []
+host dir turned | rtl | value: 0/3 bad []
+
+### place-4, firefox, load 14.26
+control | ltr | rest: 0/2 bad []
+control | ltr | next: 0/2 bad []
+control | rtl | rest: 0/2 bad []
+control | rtl | next: 0/2 bad []
+host lang and then dir | ltr | rest: 0/2 bad []
+host lang and then dir | ltr | next: 0/2 bad []
+host lang and then dir | rtl | rest: 0/2 bad []
+host lang and then dir | rtl | next: 0/2 bad []
+host dir and then lang | ltr | rest: 0/2 bad []
+host dir and then lang | ltr | next: 0/2 bad []
+host dir and then lang | rtl | rest: 0/2 bad []
+host dir and then lang | rtl | next: 0/2 bad []
+wrapper block to grid | ltr | rest: 0/2 bad []
+wrapper block to grid | ltr | next: 0/2 bad []
+wrapper block to grid | rtl | rest: 0/2 bad []
+wrapper block to grid | rtl | next: 0/2 bad []
+wrapper block to contents | ltr | rest: 0/2 bad []
+wrapper block to contents | ltr | next: 0/2 bad []
+wrapper block to contents | rtl | rest: 0/2 bad []
+wrapper block to contents | rtl | next: 0/2 bad []
+wrapper block to flex and back, frames between | ltr | rest: 0/2 bad []
+wrapper block to flex and back, frames between | ltr | next: 0/2 bad []
+wrapper block to flex and back, frames between | rtl | rest: 0/2 bad []
+wrapper block to flex and back, frames between | rtl | next: 0/2 bad []
+host contents to block | ltr | rest: 0/2 bad []
+host contents to block | ltr | next: 0/2 bad []
+host contents to block | rtl | rest: 0/2 bad []
+host contents to block | rtl | next: 0/2 bad []
+turn, a media query makes the wrapper a grid | ltr | rest: 0/2 bad []
+turn, a media query makes the wrapper a grid | ltr | next: 0/2 bad []
+turn, a media query makes the wrapper a grid | rtl | rest: 0/2 bad []
+turn, a media query makes the wrapper a grid | rtl | next: 0/2 bad []
+turn alone | ltr | rest: 0/2 bad []
+turn alone | ltr | next: 0/2 bad []
+turn alone | rtl | rest: 0/2 bad []
+turn alone | rtl | next: 0/2 bad []
+wrapper content-visibility hidden 300ms | ltr | rest: 0/2 bad []
+wrapper content-visibility hidden 300ms | ltr | next: 0/2 bad []
+wrapper content-visibility hidden 300ms | rtl | rest: 0/2 bad []
+wrapper content-visibility hidden 300ms | rtl | next: 0/2 bad []
+wrapper zoom 1.25 | ltr | rest: 0/2 bad []
+wrapper zoom 1.25 | ltr | next: 0/2 bad []
+wrapper zoom 1.25 | rtl | rest: 0/2 bad []
+wrapper zoom 1.25 | rtl | next: 0/2 bad []
+moveBefore | ltr | rest: 0/2 bad []
+moveBefore | ltr | next: 0/2 bad []
+moveBefore | rtl | rest: 0/2 bad []
+moveBefore | rtl | next: 0/2 bad []
+wrapper dir turned | ltr | rest: 0/2 bad []
+wrapper dir turned | ltr | next: 0/2 bad []
+wrapper dir turned | rtl | rest: 0/2 bad []
+wrapper dir turned | rtl | next: 0/2 bad []
+host dir turned | ltr | rest: 0/2 bad []
+host dir turned | ltr | next: 0/2 bad []
+host dir turned | rtl | rest: 0/2 bad []
+host dir turned | rtl | next: 0/2 bad []
+
+### place-4, webkit, load 18.59
+control | ltr | rest: 0/2 bad []
+control | ltr | next: 0/2 bad []
+control | rtl | rest: 0/2 bad []
+control | rtl | next: 0/2 bad []
+host lang and then dir | ltr | rest: 0/2 bad []
+host lang and then dir | ltr | next: 0/2 bad []
+host lang and then dir | rtl | rest: 0/2 bad []
+host lang and then dir | rtl | next: 0/2 bad []
+host dir and then lang | ltr | rest: 0/2 bad []
+host dir and then lang | ltr | next: 0/2 bad []
+host dir and then lang | rtl | rest: 0/2 bad []
+host dir and then lang | rtl | next: 0/2 bad []
+wrapper block to grid | ltr | rest: 0/2 bad []
+wrapper block to grid | ltr | next: 0/2 bad []
+wrapper block to grid | rtl | rest: 0/2 bad []
+wrapper block to grid | rtl | next: 0/2 bad []
+wrapper block to contents | ltr | rest: 0/2 bad []
+wrapper block to contents | ltr | next: 0/2 bad []
+wrapper block to contents | rtl | rest: 0/2 bad []
+wrapper block to contents | rtl | next: 0/2 bad []
+wrapper block to flex and back, frames between | ltr | rest: 0/2 bad []
+wrapper block to flex and back, frames between | ltr | next: 0/2 bad []
+wrapper block to flex and back, frames between | rtl | rest: 0/2 bad []
+wrapper block to flex and back, frames between | rtl | next: 0/2 bad []
+host contents to block | ltr | rest: 0/2 bad []
+host contents to block | ltr | next: 0/2 bad []
+host contents to block | rtl | rest: 0/2 bad []
+host contents to block | rtl | next: 0/2 bad []
+turn, a media query makes the wrapper a grid | ltr | rest: 0/2 bad []
+turn, a media query makes the wrapper a grid | ltr | next: 0/2 bad []
+turn, a media query makes the wrapper a grid | rtl | rest: 0/2 bad []
+turn, a media query makes the wrapper a grid | rtl | next: 0/2 bad []
+turn alone | ltr | rest: 0/2 bad []
+turn alone | ltr | next: 0/2 bad []
+turn alone | rtl | rest: 0/2 bad []
+turn alone | rtl | next: 0/2 bad []
+wrapper content-visibility hidden 300ms | ltr | rest: 0/2 bad []
+wrapper content-visibility hidden 300ms | ltr | next: 0/2 bad []
+wrapper content-visibility hidden 300ms | rtl | rest: 0/2 bad []
+wrapper content-visibility hidden 300ms | rtl | next: 0/2 bad []
+wrapper zoom 1.25 | ltr | rest: 0/2 bad []
+wrapper zoom 1.25 | ltr | next: 0/2 bad []
+wrapper zoom 1.25 | rtl | rest: 0/2 bad []
+wrapper zoom 1.25 | rtl | next: 0/2 bad []
+moveBefore | ltr | rest: 0/2 bad []
+moveBefore | ltr | next: 0/2 bad []
+moveBefore | rtl | rest: 0/2 bad []
+moveBefore | rtl | next: 0/2 bad []
+wrapper dir turned | ltr | rest: 0/2 bad []
+wrapper dir turned | ltr | next: 0/2 bad []
+wrapper dir turned | rtl | rest: 0/2 bad []
+wrapper dir turned | rtl | next: 0/2 bad []
+host dir turned | ltr | rest: 0/2 bad []
+host dir turned | ltr | next: 0/2 bad []
+host dir turned | rtl | rest: 0/2 bad []
+host dir turned | rtl | next: 0/2 bad []
+
+### more-4, chromium, load 19.60
+1 a phone turns and turns back, main is a grid from 600px, then next and OK | ltr: 0/3 bad []
+2 the same turn with the list of years open | ltr: 0/2 bad []
+3 zoom 1.25 on main before the opening | ltr: 0/2 bad []
+4 html dir turned at rest | ltr: 0/3 bad []
+5 content-visibility hidden during next, 5s later, then next | ltr: 0/2 bad []
+6 two fingers: one holds the months in the scroll of next, one rests on the header; the first leaves, then the second | ltr: 0/3 bad []
+1 a phone turns and turns back, main is a grid from 600px, then next and OK | rtl: 0/3 bad []
+2 the same turn with the list of years open | rtl: 0/2 bad []
+3 zoom 1.25 on main before the opening | rtl: 0/2 bad []
+4 html dir turned at rest | rtl: 0/3 bad []
+5 content-visibility hidden during next, 5s later, then next | rtl: 0/2 bad []
+6 two fingers: one holds the months in the scroll of next, one rests on the header; the first leaves, then the second | rtl: 0/3 bad []
+
+### more-4, firefox, load 14.88
+1 a phone turns and turns back, main is a grid from 600px, then next and OK | ltr: 0/3 bad []
+2 the same turn with the list of years open | ltr: 0/2 bad []
+3 zoom 1.25 on main before the opening | ltr: 0/2 bad []
+4 html dir turned at rest | ltr: 0/3 bad []
+5 content-visibility hidden during next, 5s later, then next | ltr: 0/2 bad []
+1 a phone turns and turns back, main is a grid from 600px, then next and OK | rtl: 0/3 bad []
+2 the same turn with the list of years open | rtl: 0/2 bad []
+3 zoom 1.25 on main before the opening | rtl: 0/2 bad []
+4 html dir turned at rest | rtl: 0/3 bad []
+5 content-visibility hidden during next, 5s later, then next | rtl: 0/2 bad []
+
+### more-4, webkit, load 11.18
+1 a phone turns and turns back, main is a grid from 600px, then next and OK | ltr: 0/3 bad []
+2 the same turn with the list of years open | ltr: 0/2 bad []
+3 zoom 1.25 on main before the opening | ltr: 0/2 bad []
+4 html dir turned at rest | ltr: 0/3 bad []
+5 content-visibility hidden during next, 5s later, then next | ltr: 0/2 bad []
+1 a phone turns and turns back, main is a grid from 600px, then next and OK | rtl: 0/3 bad []
+2 the same turn with the list of years open | rtl: 0/2 bad []
+3 zoom 1.25 on main before the opening | rtl: 0/2 bad []
+4 html dir turned at rest | rtl: 0/3 bad []
+5 content-visibility hidden during next, 5s later, then next | rtl: 0/2 bad []
+
+### ends-3-engines, firefox, load 14.59
+wheel 0.8, alone | ltr: 0/4 bad []
+wheel 0.8, alone | rtl: 0/4 bad []
+wheel 0.8, wheel down after 5 | ltr: 0/4 bad []
+wheel 0.8, wheel down after 5 | rtl: 0/4 bad []
+wheel 0.8, Shift+PageDown after 5 | ltr: 0/4 bad []
+wheel 0.8, Shift+PageDown after 5 | rtl: 0/4 bad []
+wheel 0.8, value written after 1 | ltr: 0/4 bad []
+wheel 0.8, value written after 1 | rtl: 0/4 bad []
+wheel 0.8, value written after 5 | ltr: 0/4 bad []
+wheel 0.8, value written after 5 | rtl: 0/4 bad []
+wheel 0.4, alone | ltr: 0/4 bad []
+wheel 0.4, alone | rtl: 0/4 bad []
+wheel 0.4, wheel down after 5 | ltr: 0/4 bad []
+wheel 0.4, wheel down after 5 | rtl: 0/4 bad []
+wheel 0.4, Shift+PageDown after 5 | ltr: 0/4 bad []
+wheel 0.4, Shift+PageDown after 5 | rtl: 0/4 bad []
+wheel 0.4, value written after 1 | ltr: 0/4 bad []
+wheel 0.4, value written after 1 | rtl: 0/4 bad []
+wheel 0.4, value written after 5 | ltr: 0/4 bad []
+wheel 0.4, value written after 5 | rtl: 0/4 bad []
+trackpad 12 x 30 across, then 6 x 30 down | ltr: 0/4 bad []
+trackpad 12 x 30 across, then 6 x 30 down | rtl: 0/4 bad []
+
+### ends-3-engines, webkit, load 14.89
+wheel 0.8, alone | ltr: 0/4 bad []
+wheel 0.8, alone | rtl: 0/4 bad []
+wheel 0.8, wheel down after 5 | ltr: 0/4 bad []
+wheel 0.8, wheel down after 5 | rtl: 0/4 bad []
+wheel 0.8, Shift+PageDown after 5 | ltr: 0/4 bad []
+wheel 0.8, Shift+PageDown after 5 | rtl: 0/4 bad []
+wheel 0.8, value written after 1 | ltr: 0/4 bad []
+wheel 0.8, value written after 1 | rtl: 0/4 bad []
+wheel 0.8, value written after 5 | ltr: 0/4 bad []
+wheel 0.8, value written after 5 | rtl: 0/4 bad []
+wheel 0.4, alone | ltr: 0/4 bad []
+wheel 0.4, alone | rtl: 0/4 bad []
+wheel 0.4, wheel down after 5 | ltr: 0/4 bad []
+wheel 0.4, wheel down after 5 | rtl: 0/4 bad []
+wheel 0.4, Shift+PageDown after 5 | ltr: 0/4 bad []
+wheel 0.4, Shift+PageDown after 5 | rtl: 0/4 bad []
+wheel 0.4, value written after 1 | ltr: 0/4 bad []
+wheel 0.4, value written after 1 | rtl: 0/4 bad []
+wheel 0.4, value written after 5 | ltr: 0/4 bad []
+wheel 0.4, value written after 5 | rtl: 0/4 bad []
+trackpad 12 x 30 across, then 6 x 30 down | ltr: 2/4 bad [["BAD","December 2025",0,"",["December 2025"]],["BAD","October 2025",0,"",["October 2025"]]]
+trackpad 12 x 30 across, then 6 x 30 down | rtl: 2/4 bad [["BAD","November 2025",0,"",["November 2025"]],["BAD","October 2025",0,"",["October 2025"]]]
+
+# 6. A wheel back during the scroll of next (back-5)
+
+### back 0, webkit, load 16.15
+a wheel back during next | ltr | 0: 0/? bad []
+a wheel back during next | ltr | 1: 0/? bad []
+a wheel back during next | ltr | 2: 0/? bad []
+a wheel back during next | ltr | 3: 0/? bad []
+a wheel back during next | ltr | 4: 0/? bad []
+a wheel back during next | ltr | 5: 0/? bad []
+a wheel back during next | ltr | 6: 0/? bad []
+a wheel back during next | ltr | 7: 0/? bad []
+a wheel back during next | ltr | 8: 0/? bad []
+a wheel back during next | ltr | 9: 0/? bad []
+a wheel back during next | ltr | 10: 0/? bad []
+a wheel back during next | ltr | 11: 0/? bad []
+a wheel back during next | ltr | 12: 0/? bad []
+a wheel back during next | ltr | 13: 0/? bad []
+a wheel back during next | ltr | 14: 0/? bad []
+a wheel back during next | ltr | 15: 0/? bad []
+a wheel back during next | ltr | 16: 0/? bad []
+a wheel back during next | ltr | 17: 0/? bad []
+a wheel back during next | ltr | 18: 0/? bad []
+a wheel back during next | ltr | 19: 0/? bad []
+a wheel back during next | rtl | 0: 0/? bad []
+a wheel back during next | rtl | 1: 0/? bad []
+a wheel back during next | rtl | 2: 0/? bad []
+a wheel back during next | rtl | 3: 0/? bad []
+a wheel back during next | rtl | 4: 0/? bad []
+a wheel back during next | rtl | 5: 0/? bad []
+a wheel back during next | rtl | 6: 0/? bad []
+a wheel back during next | rtl | 7: 0/? bad []
+a wheel back during next | rtl | 8: 0/? bad []
+a wheel back during next | rtl | 9: 0/? bad []
+a wheel back during next | rtl | 10: 0/? bad []
+a wheel back during next | rtl | 11: 0/? bad []
+a wheel back during next | rtl | 12: 0/? bad []
+a wheel back during next | rtl | 13: 0/? bad []
+a wheel back during next | rtl | 14: 0/? bad []
+a wheel back during next | rtl | 15: 0/? bad []
+a wheel back during next | rtl | 16: 0/? bad []
+a wheel back during next | rtl | 17: 0/? bad []
+a wheel back during next | rtl | 18: 0/? bad []
+a wheel back during next | rtl | 19: 0/? bad []
+
+### back 1, webkit, load 36.75
+a wheel back during next | ltr | 0: 0/? bad []
+a wheel back during next | ltr | 1: 0/? bad []
+a wheel back during next | ltr | 2: 0/? bad []
+a wheel back during next | ltr | 3: 0/? bad []
+a wheel back during next | ltr | 4: 0/? bad []
+a wheel back during next | ltr | 5: 0/? bad []
+a wheel back during next | ltr | 6: 0/? bad []
+a wheel back during next | ltr | 7: 0/? bad []
+a wheel back during next | ltr | 8: 0/? bad []
+a wheel back during next | ltr | 9: 0/? bad []
+a wheel back during next | ltr | 10: 0/? bad []
+a wheel back during next | ltr | 11: 0/? bad []
+a wheel back during next | ltr | 12: 0/? bad []
+a wheel back during next | ltr | 13: 0/? bad []
+a wheel back during next | ltr | 14: 0/? bad []
+a wheel back during next | ltr | 15: 0/? bad []
+a wheel back during next | ltr | 16: 0/? bad []
+a wheel back during next | ltr | 17: 0/? bad []
+a wheel back during next | ltr | 18: 0/? bad []
+a wheel back during next | ltr | 19: 0/? bad []
+a wheel back during next | rtl | 0: 0/? bad []
+a wheel back during next | rtl | 1: 0/? bad []
+a wheel back during next | rtl | 2: 0/? bad []
+a wheel back during next | rtl | 3: 0/? bad []
+a wheel back during next | rtl | 4: 0/? bad []
+a wheel back during next | rtl | 5: 0/? bad []
+a wheel back during next | rtl | 6: 0/? bad []
+a wheel back during next | rtl | 7: 0/? bad []
+a wheel back during next | rtl | 8: 0/? bad []
+a wheel back during next | rtl | 9: 0/? bad []
+a wheel back during next | rtl | 10: 0/? bad []
+a wheel back during next | rtl | 11: 0/? bad []
+a wheel back during next | rtl | 12: 0/? bad []
+a wheel back during next | rtl | 13: 0/? bad []
+a wheel back during next | rtl | 14: 0/? bad []
+a wheel back during next | rtl | 15: 0/? bad []
+a wheel back during next | rtl | 16: 0/? bad []
+a wheel back during next | rtl | 17: 0/? bad []
+a wheel back during next | rtl | 18: 0/? bad []
+a wheel back during next | rtl | 19: 0/? bad []
+
+### back 2, firefox, load 26.41
+a wheel back during next | ltr | 0: 0/? bad []
+a wheel back during next | ltr | 1: 0/? bad []
+a wheel back during next | ltr | 2: 0/? bad []
+a wheel back during next | ltr | 3: 0/? bad []
+a wheel back during next | ltr | 4: 0/? bad []
+a wheel back during next | ltr | 5: 0/? bad []
+a wheel back during next | ltr | 6: 0/? bad []
+a wheel back during next | ltr | 7: 0/? bad []
+a wheel back during next | ltr | 8: 0/? bad []
+a wheel back during next | ltr | 9: 0/? bad []
+a wheel back during next | ltr | 10: 0/? bad []
+a wheel back during next | ltr | 11: 0/? bad []
+a wheel back during next | ltr | 12: 0/? bad []
+a wheel back during next | ltr | 13: 0/? bad []
+a wheel back during next | ltr | 14: 0/? bad []
+a wheel back during next | ltr | 15: 0/? bad []
+a wheel back during next | ltr | 16: 0/? bad []
+a wheel back during next | ltr | 17: 0/? bad []
+a wheel back during next | ltr | 18: 0/? bad []
+a wheel back during next | ltr | 19: 0/? bad []
+a wheel back during next | rtl | 0: 0/? bad []
+a wheel back during next | rtl | 1: 0/? bad []
+a wheel back during next | rtl | 2: 0/? bad []
+a wheel back during next | rtl | 3: 0/? bad []
+a wheel back during next | rtl | 4: 0/? bad []
+a wheel back during next | rtl | 5: 0/? bad []
+a wheel back during next | rtl | 6: 0/? bad []
+a wheel back during next | rtl | 7: 0/? bad []
+a wheel back during next | rtl | 8: 0/? bad []
+a wheel back during next | rtl | 9: 0/? bad []
+a wheel back during next | rtl | 10: 0/? bad []
+a wheel back during next | rtl | 11: 0/? bad []
+a wheel back during next | rtl | 12: 0/? bad []
+a wheel back during next | rtl | 13: 0/? bad []
+a wheel back during next | rtl | 14: 0/? bad []
+a wheel back during next | rtl | 15: 0/? bad []
+a wheel back during next | rtl | 16: 0/? bad []
+a wheel back during next | rtl | 17: 0/? bad []
+a wheel back during next | rtl | 18: 0/? bad []
+a wheel back during next | rtl | 19: 0/? bad []
+
+### back 3, chromium, load 33.56
+a wheel back during next | ltr | 0: 1/? bad []
+a wheel back during next | ltr | 1: 0/? bad []
+a wheel back during next | ltr | 2: 0/? bad []
+a wheel back during next | ltr | 3: 1/? bad []
+a wheel back during next | ltr | 4: 0/? bad []
+a wheel back during next | ltr | 5: 0/? bad []
+a wheel back during next | ltr | 6: 0/? bad []
+a wheel back during next | ltr | 7: 0/? bad []
+a wheel back during next | ltr | 8: 0/? bad []
+a wheel back during next | ltr | 9: 0/? bad []
+a wheel back during next | ltr | 10: 0/? bad []
+a wheel back during next | ltr | 11: 0/? bad []
+a wheel back during next | ltr | 12: 0/? bad []
+a wheel back during next | ltr | 13: 0/? bad []
+a wheel back during next | ltr | 14: 0/? bad []
+a wheel back during next | ltr | 15: 0/? bad []
+a wheel back during next | ltr | 16: 0/? bad []
+a wheel back during next | ltr | 17: 0/? bad []
+a wheel back during next | ltr | 18: 0/? bad []
+a wheel back during next | ltr | 19: 0/? bad []
+a wheel back during next | rtl | 0: 0/? bad []
+a wheel back during next | rtl | 1: 0/? bad []
+a wheel back during next | rtl | 2: 0/? bad []
+a wheel back during next | rtl | 3: 0/? bad []
+a wheel back during next | rtl | 4: 0/? bad []
+a wheel back during next | rtl | 5: 0/? bad []
+a wheel back during next | rtl | 6: 0/? bad []
+a wheel back during next | rtl | 7: 0/? bad []
+a wheel back during next | rtl | 8: 0/? bad []
+a wheel back during next | rtl | 9: 0/? bad []
+a wheel back during next | rtl | 10: 0/? bad []
+a wheel back during next | rtl | 11: 0/? bad []
+a wheel back during next | rtl | 12: 0/? bad []
+a wheel back during next | rtl | 13: 0/? bad []
+a wheel back during next | rtl | 14: 0/? bad []
+a wheel back during next | rtl | 15: 0/? bad []
+a wheel back during next | rtl | 16: 0/? bad []
+a wheel back during next | rtl | 17: 0/? bad []
+a wheel back during next | rtl | 18: 0/? bad []
+a wheel back during next | rtl | 19: 0/? bad []
+
+### back, 2 cores, webkit, load 33.85
+a wheel back during next | ltr | 0: 0/? bad []
+a wheel back during next | ltr | 1: 0/? bad []
+a wheel back during next | ltr | 2: 0/? bad []
+a wheel back during next | ltr | 3: 0/? bad []
+a wheel back during next | ltr | 4: 0/? bad []
+a wheel back during next | ltr | 5: 0/? bad []
+a wheel back during next | ltr | 6: 0/? bad []
+a wheel back during next | ltr | 7: 0/? bad []
+a wheel back during next | ltr | 8: 0/? bad []
+a wheel back during next | ltr | 9: 0/? bad []
+a wheel back during next | ltr | 10: 0/? bad []
+a wheel back during next | ltr | 11: 0/? bad []
+a wheel back during next | ltr | 12: 0/? bad []
+a wheel back during next | ltr | 13: 0/? bad []
+a wheel back during next | ltr | 14: 0/? bad []
+a wheel back during next | ltr | 15: 0/? bad []
+a wheel back during next | ltr | 16: 0/? bad []
+a wheel back during next | ltr | 17: 0/? bad []
+a wheel back during next | ltr | 18: 0/? bad []
+a wheel back during next | ltr | 19: 0/? bad []
+a wheel back during next | rtl | 0: 0/? bad []
+a wheel back during next | rtl | 1: 0/? bad []
+a wheel back during next | rtl | 2: 0/? bad []
+a wheel back during next | rtl | 3: 0/? bad []
+a wheel back during next | rtl | 4: 0/? bad []
+a wheel back during next | rtl | 5: 0/? bad []
+a wheel back during next | rtl | 6: 0/? bad []
+a wheel back during next | rtl | 7: 0/? bad []
+a wheel back during next | rtl | 8: 0/? bad []
+a wheel back during next | rtl | 9: 0/? bad []
+a wheel back during next | rtl | 10: 0/? bad []
+a wheel back during next | rtl | 11: 0/? bad []
+a wheel back during next | rtl | 12: 0/? bad []
+a wheel back during next | rtl | 13: 0/? bad []
+a wheel back during next | rtl | 14: 0/? bad []
+a wheel back during next | rtl | 15: 0/? bad []
+a wheel back during next | rtl | 16: 0/? bad []
+a wheel back during next | rtl | 17: 0/? bad []
+a wheel back during next | rtl | 18: 0/? bad []
+a wheel back during next | rtl | 19: 0/? bad []
+
+# 7. Page zoom in WebKit, and the device scale factor in Chromium (page-zoom-4)
+webkit 27.2
+webkit ltr page zoom 1 > 0.8 > 1 at rest: Aug > Aug > Aug, Aug > Aug > Aug, Aug > Aug > Aug, Aug > Aug > Aug
+webkit ltr page zoom 1 > 0.9 > 1 at rest: Aug > Aug > Aug, Aug > Aug > Aug, Aug > Aug > Aug, Aug > Aug > Aug
+webkit ltr page zoom 1 > 1.1 > 1 at rest: Aug > Aug > Aug, Aug > Aug > Aug, Aug > Aug > Aug, Aug > Aug > Aug
+webkit ltr page zoom 1 > 1.25 > 1 at rest: Aug > Aug > Aug, Aug > Aug > Aug, Aug > Aug > Aug, Aug > Aug > Aug
+webkit ltr page zoom 1 > 1.5 > 1 at rest: Aug > Aug > Aug, Aug > Aug > Aug, Aug > Aug > Aug, Aug > Aug > Aug
+webkit rtl page zoom 1 > 0.8 > 1 at rest: Aug > Aug > Aug, Aug > Aug > Aug, Aug > Aug > Aug, Aug > Aug > Aug
+webkit rtl page zoom 1 > 0.9 > 1 at rest: Aug > Aug > Aug, Aug > Aug > Aug, Aug > Aug > Aug, Aug > Aug > Aug
+webkit rtl page zoom 1 > 1.1 > 1 at rest: Aug > Aug > Aug, Aug > Aug > Aug, Aug > Aug > Aug, Aug > Aug > Aug
+webkit rtl page zoom 1 > 1.25 > 1 at rest: Aug > Aug > Aug, Aug > Aug > Aug, Aug > Aug > Aug, Aug > Aug > Aug
+webkit rtl page zoom 1 > 1.5 > 1 at rest: Aug > Aug > Aug, Aug > Aug > Aug, Aug > Aug > Aug, Aug > Aug > Aug
+chromium ltr device scale factor 1 > 0.8 at rest: Aug > Aug dpr 0.800000011920929, Aug > Aug dpr 0.800000011920929, Aug > Aug dpr 0.800000011920929
+chromium ltr device scale factor 1 > 1.1 at rest: Aug > Aug dpr 1.100000023841858, Aug > Aug dpr 1.100000023841858, Aug > Aug dpr 1.100000023841858
+chromium ltr device scale factor 1 > 1.25 at rest: Aug > Aug dpr 1.25, Aug > Aug dpr 1.25, Aug > Aug dpr 1.25
+chromium ltr device scale factor 1 > 1.5 at rest: Aug > Aug dpr 1.5, Aug > Aug dpr 1.5, Aug > Aug dpr 1.5
+chromium rtl device scale factor 1 > 0.8 at rest: Aug > Aug dpr 0.800000011920929, Aug > Aug dpr 0.800000011920929, Aug > Aug dpr 0.800000011920929
+chromium rtl device scale factor 1 > 1.1 at rest: Aug > Aug dpr 1.100000023841858, Aug > Aug dpr 1.100000023841858, Aug > Aug dpr 1.100000023841858
+chromium rtl device scale factor 1 > 1.25 at rest: Aug > Aug dpr 1.25, Aug > Aug dpr 1.25, Aug > Aug dpr 1.25
+chromium rtl device scale factor 1 > 1.5 at rest: Aug > Aug dpr 1.5, Aug > Aug dpr 1.5, Aug > Aug dpr 1.5
+exit 0

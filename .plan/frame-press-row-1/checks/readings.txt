@@ -1,0 +1,57 @@
+The failure, run 53220777100, job webkit 164810771717, at 4bf91a4c5 (2027-01-02T00:08:43Z)
+
+  FAIL tests/side-sheet/side-sheet-change.browser.test.ts > ... at a change to the modal sheet (S22)
+    > should let a person type on in a frame's field that the page focuses right after the change
+  AssertionError: expected [ <iframe>, false ] to deeply equal [ <iframe>, true ]
+    openWithFrame side-sheet-change.browser.test.ts:101:61
+  46 tests | 1 failed | 2 skipped, 5409 ms
+
+The webkit jobs of verify.yml from 2026-12-28T16:15Z to the failure's run (the last 600 runs)
+
+  success 85, failure 4, cancelled 46, skipped 455
+  The other three failures are of other files: modal-date-picker-scroll once, fab-menu twice.
+
+press-states.mjs, WebKit 2388
+
+  a press whose handler blocks 700 ms: down() took 719 {"frameIsActive":true,"focusMatches":true,"fieldIsActive":true,"frameHasFocus":true}
+  a press in the frame that misses the field {"frameIsActive":true,"focusMatches":false,"fieldIsActive":false,"frameHasFocus":true}
+  a press whose default the page prevents {"frameIsActive":false,"focusMatches":false,"fieldIsActive":false,"frameHasFocus":false}
+  the frame focused with no press {"frameIsActive":true,"focusMatches":false,"fieldIsActive":false,"frameHasFocus":true}
+  a hidden field {"frameIsActive":true,"focusMatches":false,"fieldIsActive":false,"frameHasFocus":true}
+
+Attempts to see the failure, WebKit 2388, load 37 to 75 on 12 cores. "bad" is a press after which the frame isn't active or its field doesn't match :focus.
+
+  press-in-sheet.browser.test.ts, in the modal sheet, the standard sheet and a page with no sheet
+    as the rows do it                                       3 x 150   bad 0
+    beside six copies of the rows' file, select and toolbar 3 x 80    bad 0
+    the main thread blocked for 80 ms at the press          3 x 100   bad 0
+    the press with no frame after the opening               3 x 100   bad 0
+    both                                                    3 x 100   bad 0
+  A good press: pointermove@9 mousedown@43 focusout of the close button@43 window blur@47 frame window focus@49 field focusin@49 pressed@65 pointerup@85
+
+  the rows themselves
+    six copies of the file, as it is                        24 of 24 pass
+    the four frame rows, 120 times each in one file, beside 60 short files that press and focus a field
+                                                            480 of 480 pass
+    the whole file 100 times beside other files, on two CPUs
+                                                            stopped after 41 minutes: no failure of a frame row was recorded,
+                                                            and how many ran isn't known, so it isn't counted
+
+  press-beside-a-page.mjs, a frame in a frame, with a second page in the same browser
+    alone                                                   400       bad 0
+    the second page is clicked                              400       bad 0
+    the second page closes and a new one opens              400       bad 0
+    the second page comes to the front and is clicked       400       bad 0
+    the second page lays out and animates 1500 elements in each frame, both on two CPUs
+                                                            1200      bad 0
+
+  press-after-hidden.mjs, a frame in a closed dialog, pressed 0 to 15 ms after the call that opens it
+    show()                                                  1500      bad 0
+    showModal()                                             1200      bad 0
+
+The row on the page's call with no press: the helper calls field.focus() in place of clickCentre(frame). Chromium, Firefox, WebKit.
+
+  both variants                                             passes in the three engines
+  with setTimeout(() => dialog.focus()) at the end of a change in useDialogLayer.ts
+                                                            fails in the three engines, both variants:
+                                                            expected 'abcdef' to be 'abcXdef'

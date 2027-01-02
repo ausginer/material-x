@@ -1,0 +1,64 @@
+// What does the repair of #1347 do to a raised label that is higher than its line, to a page's align-content, and to a row aligned to the baseline?
+// And where does a text field that is higher than its text needs draw its value? Four trials say what each way costs.
+// <scratch>/before.js is a bundle of the built field entries at 1d0c92426, and head.js at 8920584b1. Run: ENG=<engine> node <this file>.
+import { createRequire } from 'node:module';
+import { readFile } from 'node:fs/promises';
+const require=createRequire('<material-x>/package.json');
+const pw=require('playwright');
+const S='<scratch>';
+const font=(await readFile('<material-x>/tests/support/fonts/material-symbols-subset.ttf')).toString('base64');
+const rob=(await readFile('<repository>/node_modules/@fontsource/roboto/files/roboto-latin-400-normal.woff2')).toString('base64');
+const T=['mx-text-field','mx-multiline-text-field','mx-select'];
+const O='<mx-option value="Text">Text</mx-option>';
+const SU='<span slot="support">Support</span>',IC='<mx-icon slot="lead">archive</mx-icon>',PX='<span slot="prefix">$</span>';
+const f=(t:string,o:string,st:string,inner:string,v='Text')=>'<'+t+' '+o+' '+(v?'value="'+v+'"':'')+' style="inline-size:260px;'+st+'">'+inner+(t==='mx-select'?O:'')+'</'+t+'>';
+const lab=(x:string)=>'<span slot="label">'+x+'</span>';
+const all=lab('Name')+IC+SU+PX;
+const cases:[string,string][]=[];
+for(const t of T)for(const o of ['','outlined']){const n=t.slice(3)+' '+(o||'filled')+' ';
+ for(const [k,x] of [['plain','Name'],['sup','Name<sup>*</sup>'],['icon of 24px','Name <mx-icon style="font-size:24px">archive</mx-icon>'],['of 2 lines','Name<br>two']])cases.push([n+'label '+k,f(t,o,'',lab(x!)+IC)]);
+ for(const st of ['','block-size:100px','block-size:100px;align-content:center','block-size:100px;align-content:end','block-size:120px;align-content:space-between','min-block-size:100px;align-content:center','block-size:40px','--md-text-field-container-height:40px','--md-text-field-container-height:72px'])
+  for(const v of ['Text',''])cases.push([n+'['+st+']'+(v?'':' rest'),f(t,o,st,all,v)]);
+ cases.push([n+'beside a field with a support of more lines','<div style="display:flex;gap:8px">'+f(t,o,'',all)+'<mx-text-field style="inline-size:120px" value="x"><span slot="label">B</span><span slot="support">A long supporting text of three lines or so in here</span></mx-text-field></div>']);
+ if(t==='mx-multiline-text-field')for(const st of ['','block-size:200px','block-size:200px;align-content:center','block-size:60px'])cases.push([n+'3 lines ['+st+']',f(t,o,st,all,'One&#10;Two&#10;Three')]);
+}
+for(const o of ['','outlined'])cases.push(['baseline: '+(o||'filled')+' select after a filled text field','<div style="display:flex;align-items:baseline;gap:8px"><mx-text-field style="inline-size:120px" value="x">'+lab('A')+'</mx-text-field>'+f('mx-select',o,'',lab('Name')+SU)+'</div>']);
+const MID='.mid{grid-area:a/a;visibility:hidden;white-space:pre;inline-size:0}:host(:not(mx-select))::after{content:none}:host(mx-select) .input{grid-area:I / I / r / I;align-self:start}:host(mx-select) .lead,:host(mx-select)::after{grid-row:r;align-self:start;margin-block:var(--tm)}';
+const TRIALS:Record<string,string>={
+ // The rest's row is auto, so that free height is left to align, and a hidden line in the row a alone places the icons.
+ 'rows':':host{grid-template-rows:minmax(min-content,0px) minmax(min-content,0px) minmax(min-content,auto) min-content !important}'+MID,
+ // The same, with rows that don't take the whole content of a textarea.
+ 'rows, automatic':':host{grid-template-rows:minmax(min-content,0px) minmax(auto,0px) auto min-content !important}'+MID,
+ 'control at the start':'input.input{align-self:start}',
+ 'band line after the container':':host(mx-select)::before{order:1}',
+};
+const engine=process.env.ENG??'chromium';
+const b=await pw[engine].launch();
+type Row=Record<string,string>;
+const read=async(build:string,trial:string,pct:number):Promise<Row>=>{
+ const ctx=await b.newContext({viewport:{width:600,height:900},reducedMotion:'reduce',...(engine==='chromium'?{isMobile:true,hasTouch:true}:{})});const p=await ctx.newPage();p.on('pageerror',(e:Error)=>console.log('ERR',e.message));
+ await p.setContent('<!doctype html><meta name=viewport content="width=device-width"><style>html{-webkit-text-size-adjust:'+pct+'%;text-size-adjust:'+pct+'%}@font-face{font-family:"Material Symbols Outlined";src:url(data:font/ttf;base64,'+font+')}@font-face{font-family:Roboto;src:url(data:font/woff2;base64,'+rob+')}:root{--md-ref-typeface-plain:Roboto;--md-ref-typeface-brand:Roboto}body{font-family:Roboto;margin:16px}.c{margin-block-end:16px;padding-block-start:24px;display:flow-root}</style><body>'+cases.map(c=>'<div class=c>'+c[1]+'</div>').join(''));
+ await p.addScriptTag({type:'module',content:await readFile(S+'/'+build+'.js','utf8')});
+ await p.evaluate(async()=>{await document.fonts.load('24px "Material Symbols Outlined"');await document.fonts.load('16px Roboto')});
+ await p.waitForTimeout(500);
+ if(trial)await p.evaluate(([css,rows]:any)=>{for(const h of document.querySelectorAll<any>('mx-text-field,mx-multiline-text-field,mx-select')){const s=new CSSStyleSheet();s.replaceSync(css);h.shadowRoot.adoptedStyleSheets=[...h.shadowRoot.adoptedStyleSheets,s];if(!rows)continue;
+  const P=parseFloat(h.style.getPropertyValue('--md-text-field-container-height'))||56,band=h.hasAttribute('outlined')?0:16;h.style.setProperty('--tm',(P-band-48)/2+'px '+(P-24)/2+'px');const d=document.createElement('div');d.className='mid';d.textContent=' ';d.style.lineHeight=(24-band)/2+'px';if(css.includes('minmax(auto'))d.style.minBlockSize='min-content';h.shadowRoot.append(d)}},[TRIALS[trial],trial.startsWith('rows')]);
+ await p.waitForTimeout(300);
+ const R:string[]=await p.evaluate(()=>[...document.querySelectorAll('.c')].map((c:any)=>{const h=c.querySelector('mx-select')??c.querySelector('mx-text-field,mx-multiline-text-field'),r=h.shadowRoot,H=h.getBoundingClientRect();const q=(x:DOMRect)=>[x.top-H.top,x.bottom-H.top].map(v=>Math.round(v*10)/10).join('..');const y=(e:any)=>e?q(e.getBoundingClientRect()):'-';const g=document.createRange();g.selectNodeContents(h.querySelector('[slot=label]').firstChild);
+  return 'from '+Math.round((H.top-c.getBoundingClientRect().top)*10)/10+' high '+Math.round(H.height*10)/10+' container '+y(r.querySelector('.notched-outline'))+' label '+y(r.querySelector('.label slot'))+' its text '+q(g.getBoundingClientRect())+' value '+y(r.querySelector('.input'))+' icon '+y(h.querySelector('[slot=lead]'))+(h.localName==='mx-select'?'':' prefix '+y(h.querySelector('[slot=prefix]')))}));
+ if(pct===100&&(trial===''||trial==='control at the start')){const h=p.locator('.c').nth(cases.findIndex(c=>c[0]==='text-field filled [block-size:100px]')).locator('mx-text-field');await h.scrollIntoViewIfNeeded();const bx=(await h.boundingBox())!;const out=[];for(const y of [4,40,76]){await p.evaluate(()=>(document.activeElement as HTMLElement)?.blur());await p.mouse.click(bx.x+120,bx.y+y);out.push(y+'px: '+await p.evaluate(()=>document.activeElement!.localName))}console.log('\n'+engine,build,trial,'| what has the focus after a press in a filled text field 100px high, at',out.join(', '))}
+ await ctx.close();return Object.fromEntries(cases.map((c,i)=>[c[0],R[i]!]));
+};
+const drawn=(k:string,s:string)=>k.startsWith('select')||k.startsWith('baseline')?s.replace(/ value \S+/,''):s;
+const differ=(title:string,x:Row,y:Row,keys=Object.keys(x))=>{const d=keys.filter(k=>drawn(k,x[k]!)!==drawn(k,y[k]!));console.log('\n## '+engine+', '+title+': '+d.length+' of '+keys.length+' cases differ (the undrawn box of a select\'s value is left out)');for(const k of d)console.log(k+'\n    '+x[k]+'\n    '+y[k])};
+const before=await read('before','',100),head=await read('head','',100);
+differ('100%, 1d0c92426, then 8920584b1',before,head);
+const same=Object.keys(before).filter(k=>!/label (sup|icon|of)|baseline/.test(k));
+differ('100%, 1d0c92426, then the trial "rows"',before,await read('head','rows',100),same);
+differ('100%, 1d0c92426, then the trial "rows, automatic"',before,await read('head','rows, automatic',100),same.filter(k=>/ \[\]| 3 lines/.test(k)));
+differ('100%, 1d0c92426, then the trial "band line after the container"',before,await read('head','band line after the container',100),Object.keys(before).filter(k=>k.startsWith('baseline')));
+differ('100%, 8920584b1, then the trial "control at the start"',head,await read('head','control at the start',100));
+if(engine==='chromium'){const h2=await read('head','',200);
+ differ('200%, 8920584b1, then the trial "control at the start"',h2,await read('head','control at the start',200));
+ differ('200%, 8920584b1, then the trial "rows"',h2,await read('head','rows',200),same.filter(k=>!k.includes('align-content')));}
+await b.close();

@@ -11,10 +11,17 @@ export interface SlottedItemsOptions<T extends HTMLElement> {
   readonly isItem?: (element: Element) => element is T;
   /**
    * Takes the items from the slot's elements and their light-DOM descendants,
-   * in tree order, rather than from the slot's elements alone. A `<slot>` of a
-   * shadow tree among the descendants stands for the elements that reach it, and
-   * their descendants. Give `isItem` with it: without it, every HTML element is
-   * an item. Shadow trees are not searched.
+   * in tree order, rather than from the slot's elements alone. Use it for items
+   * that a page puts inside other elements, such as the items of a list in the
+   * slot. Give `isItem` with it: without it, every HTML element is an item.
+   *
+   * Shadow trees are not searched. A `<slot>` of a shadow tree among the
+   * descendants stands for the elements that reach it, and their descendants.
+   *
+   * `onChange` then also runs when an element is added to or removed from the
+   * subtrees of the slot's elements, when a `<slot>` in them passes other
+   * elements on, when `hidden` or `disabled` changes on any element in them,
+   * and when an element in them is defined later.
    */
   readonly nested?: boolean;
 }
@@ -32,29 +39,44 @@ function isForwardedSlot(element: Element): element is HTMLSlotElement {
 }
 
 /**
- * Finds a component's items among the elements that reach `slot`, and follows
- * their changes. An element reaches `slot` when it is assigned to it, or when a
- * `<slot>` of another shadow tree that is assigned to it passes the element on,
- * as in a page's own element that wraps the component. That `<slot>` is no
- * item. The function is for a component that has no other way to know its
- * items, and gives `useRovingTabindex` the function that returns them.
+ * Finds a component's items among the elements that a page puts in its slot,
+ * and tells the component when they change. Use it when the component has no
+ * other way to know its items, such as when they are plain buttons. A
+ * `slotchange` event alone doesn't tell of an item that is hidden, disabled or
+ * defined later.
  *
- * `onChange` runs after each of these changes: the slot's content; an item's
- * `hidden` or `disabled` attribute; the `hidden` attribute of a `<slot>` that
- * passes elements on; and the definition of a slotted element
- * that is defined later. With `options.nested`, it also runs when an element is
- * added to or removed from those elements' subtrees, when a `<slot>` in them
- * passes other elements on, when `hidden` or `disabled` changes on any element
- * in them, and when an element in them is defined later. A custom element name's definition is awaited at most once at a
- * time, and a wait keeps no element reachable.
+ * In this example, the constructor of a button bar moves focus between the
+ * buttons in its slot. `host` is the button bar, and `slot` is in its shadow
+ * root:
  *
- * @remarks Call it while the component is constructed, before `slot` has its
- * first `slotchange`. The items are followed for the slot's whole life, also
- * while the component is out of the document.
+ * ```ts given host: import('@ydinjs/core/element.js').ControlledElement, slot: HTMLSlotElement
+ * import {
+ *   type RovingTabStopUpdate,
+ *   useRovingTabindex,
+ * } from '@ydinjs/core/controllers/useRovingTabindex.js';
+ *
+ * const getButtons = trackSlottedItems(slot, () => updateTabStop(), {
+ *   isItem: (element) => element instanceof HTMLButtonElement,
+ * });
+ *
+ * const updateTabStop: RovingTabStopUpdate = useRovingTabindex(host, getButtons);
+ * ```
+ *
+ * An element reaches `slot` when it is assigned to it, or when a `<slot>` of
+ * another shadow tree that is assigned to it passes the element on, as in a
+ * page's own element that wraps the component. That `<slot>` is no item.
+ *
+ * Call the function while the component is constructed, before `slot` has its
+ * first `slotchange`, which is when the items are first read. They are followed
+ * for the slot's whole life, also while the component is out of the document.
  *
  * @typeParam T - The items.
  * @param slot - The slot, in the component's shadow root.
- * @param onChange - Runs after each change, once the items are read.
+ * @param onChange - Runs once the items are read, after each change of the
+ *   slot's content, of an item's `hidden` or `disabled` attribute, or of the
+ *   `hidden` attribute of a `<slot>` that passes elements on, and when a
+ *   slotted element is defined later. {@link SlottedItemsOptions.nested} adds
+ *   more changes.
  * @param options - Which elements are items.
  * @returns The function that returns the items of the last read, in tree order.
  */

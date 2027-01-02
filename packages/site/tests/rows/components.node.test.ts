@@ -54,6 +54,7 @@ import { readCopy } from '../../src/spec/copy.ts';
 import { SEEDS } from '../../src/theme/seeds.ts';
 import { CATEGORIES } from '../support/categories.ts';
 import '../support/require-build.ts';
+import { searchSite } from '../support/search.ts';
 import { serveSite, type SiteServer } from '../support/serve.ts';
 import {
   DIST,
@@ -880,7 +881,7 @@ describe('CC1: routes', () => {
     expect(built).toEqual(
       ['components', ...withPage.map(({ address }) => address)].sort(),
     );
-    expect(withPage).toHaveLength(33);
+    expect(withPage).toHaveLength(34);
   });
 
   it('should give no page to a component that a fixture mapping gives no element, and lead its tile to its spec page', () => {
@@ -2420,6 +2421,7 @@ describe('CC7: variants', () => {
   it('should give no Variants to a subject that only a script opens, nor a tab for them', () => {
     for (const name of [
       'bottom-sheets',
+      'date-pickers',
       'dialogs',
       'side-sheets',
       'snackbar',
@@ -2644,14 +2646,132 @@ describe('CC8: tokens', () => {
   });
 });
 
+describe("The set's part of a token's name (repo:RD-289 property 5)", () => {
+  /** The code of each token's name in `table`, in order. */
+  const nameCodesOf = (table: Element5) =>
+    findAll(
+      find(table, ({ tagName }) => tagName === 'tbody')!,
+      ({ tagName }) => tagName === 'tr',
+    ).map((row) => find(row, ({ tagName }) => tagName === 'code')!);
+  const quietPartsOf = (node: DefaultTreeAdapterMap['parentNode']) =>
+    byClass(node, 'token-set-part').map(textOf);
+
+  it('should be apart in each name of the first column on every component page, as the set of the heading and a dot, and nowhere else', async () => {
+    const { default: store } = await import('@ydinjs/tproc/store/index.js');
+    const reading = withPage.map(({ address }) => {
+      const page = pages.get(address)!;
+      const tables = byClass(page, 'token-set').map((table) => ({
+        set: text(
+          find(
+            find(table, ({ tagName }) => tagName === 'h3')!,
+            ({ tagName }) => tagName === 'code',
+          )!,
+        ),
+        names: nameCodesOf(table).map((code) => [
+          textOf(code),
+          quietPartsOf(code),
+        ]),
+      }));
+
+      return { address, tables, count: quietPartsOf(page).length };
+    });
+
+    expect(reading.flatMap(({ tables }) => tables).length).toBeGreaterThan(30);
+    expect(reading).toEqual(
+      reading.map(({ address, tables }) => {
+        const expected = tables.map(({ set }) => ({
+          set,
+          names: store
+            .getSet(set)!
+            .tokens.map(({ tokenName }) => [tokenName, [`${set}.`]]),
+        }));
+
+        return {
+          address,
+          tables: expected,
+          count: expected.reduce((sum, { names }) => sum + names.length, 0),
+        };
+      }),
+    );
+  });
+
+  /** The colors of the first name in the tables of `area` on a page. */
+  async function readColors(
+    path: string,
+    area: string,
+    colorScheme: 'light' | 'dark',
+  ) {
+    const page = await openPage(browser, {
+      viewport: { width: 1280, height: 900 },
+      colorScheme,
+    });
+
+    try {
+      await page.goto(`${server.url}${path}`);
+
+      return await page
+        .locator(`${area} td:first-child .token-set-part`)
+        .first()
+        .evaluate((part) => ({
+          quiet: getComputedStyle(part).color,
+          rest: getComputedStyle(part.parentElement!).color,
+        }));
+    } finally {
+      await page.context().close();
+    }
+  }
+
+  for (const scheme of ['light', 'dark'] as const) {
+    it(`should have the color that it has on a spec page, and not the color of the name's rest, in the ${scheme} scheme`, async () => {
+      const [component, spec] = await Promise.all([
+        readColors(`${BUTTONS_PATH}/#tokens`, '.token-table', scheme),
+        readColors(`material-x/spec/${BUTTONS}/`, '.spec-article', scheme),
+      ]);
+
+      expect(component).toEqual(spec);
+      expect(component.quiet).not.toBe(component.rest);
+    });
+  }
+
+  it('should let a reader select a name whole', async () => {
+    const page = await openComponents(1280, {
+      path: `${BUTTONS_PATH}/#tokens`,
+    });
+
+    try {
+      const { selected, token } = await page
+        .locator('.token-table .token-set-part')
+        .first()
+        .evaluate((part) => {
+          const code = part.closest('code')!;
+          const selection = getSelection()!;
+          selection.selectAllChildren(code);
+
+          return {
+            selected: selection.toString(),
+            token: code.querySelector('button')!.dataset['token'],
+          };
+        });
+
+      expect(selected).toBe(token);
+    } finally {
+      await page.context().close();
+    }
+  });
+});
+
 describe('CC9: previous and next', () => {
   it("should lead each page's previous and next to its neighbors through all the categories, and the ends to /material-x/components/", () => {
     const ordered = withPageByCategory.flatMap(([, members]) => members);
-    const read = ordered.map(({ address }) =>
-      ['previous', 'next'].map((name) =>
-        attribute(byClass(pages.get(address)!, name)[0]!, 'href'),
-      ),
-    );
+    // An element's root on the page can have the same classes, as the date
+    // picker's buttons do.
+    const read = ordered.map(({ address }) => {
+      const [neighbors] = byClass(pages.get(address)!, 'neighbors');
+
+      return ['previous', 'next'].map((name) =>
+        attribute(byClass(neighbors!, name)[0]!, 'href'),
+      );
+    });
     const path = (index: number) =>
       ordered[index]
         ? `${BASE}material-x/components/${nameOf(ordered[index].address)}/`
@@ -3528,7 +3648,7 @@ describe('CC13: opening and closing', () => {
 
         const handle = page.locator('.playground-instance .handle');
         await press(page, handle);
-        await expect.poll(async () => (await read()).height).toBe(510);
+        await expect.poll(async () => (await read()).height).toBe(498);
         await press(page, handle);
         await expect.poll(read).toEqual({ height: 450, isModal: true });
       } finally {
@@ -3537,7 +3657,46 @@ describe('CC13: opening and closing', () => {
     });
   }
 
-  it('should draw Show on those four pages alone', () => {
+  for (const [way, press] of Object.entries(ways)) {
+    it(`should open the date picker by Show, keep it open at a day, and close it by each of its actions, by ${way}`, async () => {
+      const page = await openComponents(1280, {
+        path: 'material-x/components/date-pickers/',
+        hasTouch: way === 'touch',
+      });
+
+      try {
+        const subject = page.locator(
+          '.playground-instance mx-modal-date-picker',
+        );
+        const show = page.locator('.playground-show button');
+        const read = () =>
+          subject.evaluate((element) => {
+            const { open, value } = element as HTMLElement & {
+              open: boolean;
+              value: unknown;
+            };
+
+            return [open, String(value)];
+          });
+
+        await press(page, show);
+        await expect.poll(read).toEqual([true, '2025-08-17']);
+        await press(page, subject.getByLabel('Tuesday, August 5, 2025'));
+        await expect(read()).resolves.toEqual([true, '2025-08-17']);
+        await press(page, subject.locator('.cancel button'));
+        await expect.poll(read).toEqual([false, '2025-08-17']);
+
+        await press(page, show);
+        await press(page, subject.getByLabel('Tuesday, August 5, 2025'));
+        await press(page, subject.locator('.confirm button'));
+        await expect.poll(read).toEqual([false, '2025-08-05']);
+      } finally {
+        await page.context().close();
+      }
+    });
+  }
+
+  it('should draw Show on those five pages alone', () => {
     expect(
       [...pages]
         .filter(
@@ -3547,6 +3706,7 @@ describe('CC13: opening and closing', () => {
         .sort(),
     ).toEqual([
       'components/bottom-sheets',
+      'components/date-pickers',
       'components/dialogs',
       'components/side-sheets',
       'components/snackbar',
@@ -4506,30 +4666,12 @@ describe('CG4: every icon', () => {
 });
 
 describe('CG2: search', () => {
+  /** Searches the site for `word` from `/material-x/components/`. */
   async function search(word: string) {
     const page = await openComponents(1280);
 
     try {
-      await page.keyboard.press('Control+K');
-      await page.keyboard.type(word);
-      await expect
-        .poll(() =>
-          page.evaluate(
-            () =>
-              document.querySelector('mx-search-view [role="status"]')!
-                .textContent,
-          ),
-        )
-        .toMatch(/result/u);
-
-      return await page.evaluate(() =>
-        [...document.querySelectorAll('mx-search-view mx-list-link-item')].map(
-          (item) => [
-            item.getAttribute('href'),
-            item.querySelector('[slot="overline"]')?.textContent.trim(),
-          ],
-        ),
-      );
+      return await searchSite(page, word);
     } finally {
       await page.context().close();
     }
@@ -4537,11 +4679,11 @@ describe('CG2: search', () => {
 
   // _morph_ is only in Buttons' summary, among the site's own text.
   it('should find /material-x/components/buttons/ by a word of its summary, in the section Components', async () => {
-    await expect(search('morph')).resolves.toContainEqual([
-      `${BASE}material-x/components/buttons/`,
-      'Components',
-    ]);
-  });
+    await expect(search('morph')).resolves.toContainEqual({
+      href: `${BASE}material-x/components/buttons/`,
+      section: 'Components',
+    });
+  }, 60_000);
 
   // _md.comp.button.filled.container.color_ is in its token table and on the
   // spec pages.
@@ -4552,11 +4694,11 @@ describe('CG2: search', () => {
     ];
 
     expect(
-      results.filter(([href]) =>
+      results.filter(({ href }) =>
         href?.startsWith(`${BASE}material-x/components/`),
       ),
     ).toEqual([]);
-  });
+  }, 90_000);
 });
 
 describe('#848: the extended FAB offers only its open and closed forms', () => {

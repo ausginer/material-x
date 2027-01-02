@@ -1,0 +1,41 @@
+/* The previous and the next page, after a component page and a spec page. */
+
+.neighbors {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-block-start: 24px;
+
+  mx-link-card {
+    display: grid;
+    gap: 4px;
+    --md-card-container-color: var(--md-sys-color-surface-container);
+  }
+
+  .next {
+    text-align: end;
+  }
+}
+
+.neighbor-label,
+.neighbor-title {
+  display: block;
+}
+
+.neighbor-label {
+  color: var(--md-sys-color-on-surface-variant);
+  font-size: var(--md-sys-typescale-label-medium-size);
+}
+
+.neighbor-title {
+  font-size: var(--md-sys-typescale-title-large-size);
+  line-height: var(--md-sys-typescale-title-large-line-height);
+}
+
+/* At the large size, a word of a title is wider than its card's content at 360px. */
+@media (width < 600px) {
+  .neighbor-title {
+    font-size: var(--md-sys-typescale-title-medium-size);
+    line-height: var(--md-sys-typescale-title-medium-line-height);
+  }
+}

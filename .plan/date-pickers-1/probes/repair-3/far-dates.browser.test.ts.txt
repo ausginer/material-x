@@ -1,0 +1,33 @@
+import { it } from 'vitest';
+import { commands, server, userEvent } from 'vitest/browser';
+import { nextFrame } from '../browser.ts';
+import { LOW, PHONE, monthName, nativeButton, openPicker, part, shownMonth } from './modal-date-picker.fixtures.ts';
+const wait = async (ms: number) => { await new Promise((r) => setTimeout(r, ms)); };
+const frames = async (n: number) => { for (let i = 0; i < n; i += 1) await nextFrame(); };
+const off = (p: any) => Math.round(shownMonth(p).getBoundingClientRect().left - part(p, '.months').getBoundingClientRect().left);
+const frame = () => window.frameElement as HTMLElement; const css0 = frame().style.cssText;
+const setSize = (w: number, h: number) => { frame().style.width = w + 'px'; frame().style.height = h + 'px'; };
+const inView = (p: any) => { const s = part(p, '.months').getBoundingClientRect(); return [...part(p, '.months').querySelectorAll('.month')].filter((m) => { const b = m.getBoundingClientRect(); return b.width && b.right > s.left + 1 && b.left < s.right - 1; }).map((m) => m.ariaLabel).join('+') || 'none'; };
+const NAMES = ['July 2025', 'August 2025', 'September 2025', 'October 2025', 'November 2025', 'December 2025'];
+const V = { value: '2025-08-17' };
+const watch = async (p: any, ms: number) => { const seen: string[] = []; const t = performance.now(); while (performance.now() - t < ms) { await nextFrame(); const v = inView(p); if (seen.at(-1) !== v) seen.push(v); } return seen; };
+const short = (s: string[]) => (s.length > 6 ? [...s.slice(0, 3), '…', ...s.slice(-2)] : s);
+type Act = (p: any, sg: number) => Promise<void>;
+const go = (name: string, want: string[], act: Act, { dir = 'ltr', from = PHONE, to = null, reps = 4, ms = 1800, width = '' }: any = {}) => {
+  it(name, async ({ task }) => { const out: unknown[] = []; let bad = 0; const st = document.createElement('style'); st.textContent = width && 'mx-modal-date-picker::part(impl){inline-size:' + width + '}'; document.head.append(st);
+    for (let r = 0; r < reps; r += 1) { const p = await openPicker({ attributes: { ...V, dir }, window: from as any }); await frames(4);
+      let ends = 0; part(p, '.months').addEventListener('scrollend', () => { ends += 1; });
+      await act(p, dir === 'rtl' ? -1 : 1); if (to) setSize(to[0], to[1]); const s = await watch(p, ms);
+      const isBad = !want.includes(monthName(p)) || off(p) !== 0 || inView(p) !== monthName(p) || part(p, '.months').classList.contains('free') || s.some((x) => x === 'none' || x.split('+').some((y) => !NAMES.includes(y)));
+      if (isBad) { bad += 1; out.push([monthName(p), off(p), part(p, '.months').className, 'ends ' + ends, short(s)]); } else if (!r) out.push(['ok', monthName(p), short(s)]);
+      frame().style.cssText = css0; p.host.remove(); p.opener.remove(); }
+    st.remove(); (task.meta as any).probe = bad + '/' + reps + ' bad ' + JSON.stringify(out.slice(0, 2)); }, 60000); };
+const press = (p: any, n = 1) => { for (let i = 0; i < n; i += 1) nativeButton(p, '.next').click(); };
+const wheel = (q: number): Act => async (p, sg) => { const sc = part(p, '.months'); await userEvent.wheel(sc, { delta: { x: sg * sc.clientWidth * q } }); };
+const [A, S, O, N] = ['August 2025', 'September 2025', 'October 2025', 'November 2025'] as const;
+for (const value of ['2060-06-15', '2099-11-15', '1900-02-10']) for (const width of ['319.9167px', '341.5px', '360px']) for (const dir of ['ltr', 'rtl']) it(['far', value, width, dir].join(' '), async ({ task }) => {
+  const st = document.createElement('style'); st.textContent = 'mx-modal-date-picker::part(impl){inline-size:' + width + '}'; document.head.append(st);
+  const nm = (n: number) => { const [y, m] = value.split('-').map(Number); return new Date(y!, m! - 1 + n, 1).toLocaleDateString('en-US', { month: 'long', year: 'numeric' }); };
+  const p = await openPicker({ attributes: { value, dir }, window: PHONE }); const s = await watch(p, 800); const a = [monthName(p), off(p), inView(p)]; press(p); const u = await watch(p, 1200); const b = [monthName(p), off(p), inView(p)];
+  const ok = a[0] === nm(0) && a[1] === 0 && a[2] === nm(0) && b[0] === nm(1) && b[1] === 0 && b[2] === nm(1); st.remove();
+  (task.meta as any).probe = (ok ? 0 : 1) + '/1 bad ' + JSON.stringify([a, short(s), b, short(u)]); }, 20000);

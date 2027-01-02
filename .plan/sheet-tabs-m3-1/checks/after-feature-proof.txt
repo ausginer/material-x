@@ -1,0 +1,110 @@
+The repairs after the feature proof of #1329, 2026-12-30, on ec126313b with the
+repairs applied. Playwright's engines, one at a time.
+
+## The nine behavior and spec files of tests/bottom-sheet and tests/tabs, unmutated
+chromium  518 rows passed
+firefox   506 rows passed, 12 skipped
+webkit    486 rows passed, 32 skipped
+
+## The page's advice (RD-290 property 5)
+(advice.browser.test.ts.txt: a sticky button of 24px, first in the content, with
+a margin of 12px above it, pressed 1px below its top edge. The same in the three
+engines. With top: 0, the last line is the case of reviewer-4.)
+top 12px, scrollTop 0    button 48px below the sheet's top edge, 1 click, the sheet stays collapsed
+top 12px, scrollTop 100  button 48px below it, 1 click, the sheet stays collapsed
+top 0, scrollTop 0       button 48px below it, 1 click, the sheet stays collapsed
+top 0, scrollTop 100     button 36px below it, 0 clicks, the sheet expands
+
+## #1336: V4's reading of the bar's color, in Chromium
+now                          the reading passes; the image then differs, as it is recorded on GitHub's runner
+with the fixture of 8d5735707  expected 'rgb(249, 250, 239)' to be 'rgb(225, 228, 213)'
+
+# The witnesses, in Chromium, one mutation of the source at a time, restored after
+# its run, on the rows that a title filter selects in tabs.browser.test.ts,
+# tabs-reduced-motion.browser.test.ts and tabs.spec.browser.test.ts.
+# A small badge is as tall as the overlap, 6px, so the old place put its top level
+# with the icon's too, and only the large badge's rows fail for #1337.
+
+## unmutated
+ Test Files  3 passed (3)
+      Tests  27 passed | 253 skipped (280)
+## T4: no area over the divider
+ FAIL  |browser (chromium)| tests/tabs/tabs-reduced-motion.browser.test.ts:992 > mx-tabs forced colors > mx-tabs > should click the tab above the divider, and none below the bar, variant undefined, layout undefined (repo:RD-291)
+ FAIL  |browser (chromium)| tests/tabs/tabs-reduced-motion.browser.test.ts:992 > mx-tabs forced colors > mx-tabs > should click the tab above the divider, and none below the bar, variant undefined, layout scrollable (repo:RD-291)
+ FAIL  |browser (chromium)| tests/tabs/tabs-reduced-motion.browser.test.ts:992 > mx-tabs forced colors > mx-tabs > should click the tab above the divider, and none below the bar, variant secondary, layout undefined (repo:RD-291)
+ FAIL  |browser (chromium)| tests/tabs/tabs-reduced-motion.browser.test.ts:992 > mx-tabs forced colors > mx-tabs > should click the tab above the divider, and none below the bar, variant secondary, layout scrollable (repo:RD-291)
+ FAIL  |browser (chromium)| tests/tabs/tabs-reduced-motion.browser.test.ts:992 > mx-tabs forced colors > mx-link-tabs > should click the tab above the divider, and none below the bar, variant undefined, layout undefined (repo:RD-291)
+ FAIL  |browser (chromium)| tests/tabs/tabs-reduced-motion.browser.test.ts:992 > mx-tabs forced colors > mx-link-tabs > should click the tab above the divider, and none below the bar, variant undefined, layout scrollable (repo:RD-291)
+ FAIL  |browser (chromium)| tests/tabs/tabs-reduced-motion.browser.test.ts:992 > mx-tabs forced colors > mx-link-tabs > should click the tab above the divider, and none below the bar, variant secondary, layout undefined (repo:RD-291)
+ FAIL  |browser (chromium)| tests/tabs/tabs-reduced-motion.browser.test.ts:992 > mx-tabs forced colors > mx-link-tabs > should click the tab above the divider, and none below the bar, variant secondary, layout scrollable (repo:RD-291)
+AssertionError: expected { onDivider: +0, belowBar: +0, …(1) } to deeply equal { onDivider: 1, belowBar: +0, …(1) }
+ FAIL  |browser (chromium)| tests/tabs/tabs.browser.test.ts:786 > mx-tabs presses on the divider (repo:RD-291) > should click the tab above the divider, and none below the bar, variant undefined, layout undefined
+ FAIL  |browser (chromium)| tests/tabs/tabs.browser.test.ts:786 > mx-tabs presses on the divider (repo:RD-291) > should click the tab above the divider, and none below the bar, variant undefined, layout scrollable
+ FAIL  |browser (chromium)| tests/tabs/tabs.browser.test.ts:786 > mx-tabs presses on the divider (repo:RD-291) > should click the tab above the divider, and none below the bar, variant secondary, layout undefined
+ FAIL  |browser (chromium)| tests/tabs/tabs.browser.test.ts:786 > mx-tabs presses on the divider (repo:RD-291) > should click the tab above the divider, and none below the bar, variant secondary, layout scrollable
+ FAIL  |browser (chromium)| tests/tabs/tabs.browser.test.ts:786 > mx-link-tabs presses on the divider (repo:RD-291) > should click the tab above the divider, and none below the bar, variant undefined, layout undefined
+ FAIL  |browser (chromium)| tests/tabs/tabs.browser.test.ts:786 > mx-link-tabs presses on the divider (repo:RD-291) > should click the tab above the divider, and none below the bar, variant undefined, layout scrollable
+ FAIL  |browser (chromium)| tests/tabs/tabs.browser.test.ts:786 > mx-link-tabs presses on the divider (repo:RD-291) > should click the tab above the divider, and none below the bar, variant secondary, layout undefined
+ FAIL  |browser (chromium)| tests/tabs/tabs.browser.test.ts:786 > mx-link-tabs presses on the divider (repo:RD-291) > should click the tab above the divider, and none below the bar, variant secondary, layout scrollable
+AssertionError: expected { onDivider: +0, belowBar: +0, …(1) } to deeply equal { onDivider: 1, belowBar: +0, …(1) }
+ Test Files  2 failed | 1 passed (3)
+      Tests  16 failed | 11 passed | 253 skipped (280)
+## T4: the area 1px taller
+ FAIL  |browser (chromium)| tests/tabs/tabs-reduced-motion.browser.test.ts:992 > mx-tabs forced colors > mx-tabs > should click the tab above the divider, and none below the bar, variant undefined, layout undefined (repo:RD-291)
+ FAIL  |browser (chromium)| tests/tabs/tabs-reduced-motion.browser.test.ts:992 > mx-tabs forced colors > mx-tabs > should click the tab above the divider, and none below the bar, variant secondary, layout undefined (repo:RD-291)
+ FAIL  |browser (chromium)| tests/tabs/tabs-reduced-motion.browser.test.ts:992 > mx-tabs forced colors > mx-link-tabs > should click the tab above the divider, and none below the bar, variant undefined, layout undefined (repo:RD-291)
+ FAIL  |browser (chromium)| tests/tabs/tabs-reduced-motion.browser.test.ts:992 > mx-tabs forced colors > mx-link-tabs > should click the tab above the divider, and none below the bar, variant secondary, layout undefined (repo:RD-291)
+AssertionError: expected { onDivider: 1, belowBar: 1, …(1) } to deeply equal { onDivider: 1, belowBar: +0, …(1) }
+ FAIL  |browser (chromium)| tests/tabs/tabs-reduced-motion.browser.test.ts:992 > mx-tabs forced colors > mx-tabs > should click the tab above the divider, and none below the bar, variant undefined, layout scrollable (repo:RD-291)
+ FAIL  |browser (chromium)| tests/tabs/tabs-reduced-motion.browser.test.ts:992 > mx-tabs forced colors > mx-tabs > should cli
+ FAIL  |browser (chromium)| tests/tabs/tabs.browser.test.ts:786 > mx-tabs presses on the divider (repo:RD-291) > should click the tab above the divider, and none below the bar, variant undefined, layout undefined
+ FAIL  |browser (chromium)| tests/tabs/tabs.browser.test.ts:786 > mx-tabs presses on the divider (repo:RD-291) > should click the tab above the divider, and none below the bar, variant secondary, layout undefined
+ FAIL  |browser (chromium)| tests/tabs/tabs.browser.test.ts:786 > mx-link-tabs presses on the divider (repo:RD-291) > should click the tab above the divider, and none below the bar, variant undefined, layout undefined
+ FAIL  |browser (chromium)| tests/tabs/tabs.browser.test.ts:786 > mx-link-tabs presses on the divider (repo:RD-291) > should click the tab above the divider, and none below the bar, variant secondary, layout undefined
+AssertionError: expected { onDivider: 1, belowBar: 1, …(1) } to deeply equal { onDivider: 1, belowBar: +0, …(1) }
+ FAIL  |browser (chromium)| tests/tabs/tabs.browser.test.ts:786 > mx-tabs presses on the divider (repo:RD-291) > should click the tab above the divider, and none below the bar, variant undefined, layout scrollable
+ FAIL  |browser (chromium)| tests/tabs/tabs.browser.test.ts:786 > mx-tabs presses on the divider (repo:RD-291) > should click the tab above the divider, and none below the bar, variant secondary, layout scrollable
+ FAIL  |browser (chromium)| tests/tabs/tabs.browser.test.ts:786 > mx-link-tabs presses on the divider (repo:RD-291) > should click the tab above the divider, and none below the bar, variant undefined, layout scrollable
+ FAIL  |browser (chromium)| tests/tabs/tabs.browser.test.ts:786 > mx-link-tabs presses on the divider (repo:RD-291) > should click the tab above the divider, and none below the bar, variant secondary, layout scrollable
+AssertionError: expected { onDivider: 1, belowBar: +0, …(1) } to deeply equal { onDivider: 1, belowBar: +0, …(1) }
+ Test Files  2 failed | 1 passed (3)
+      Tests  16 failed | 11 passed | 253 skipped (280)
+## T5: the content centred in the tab's box
+ FAIL  |spec (chromium)| tests/tabs/tabs.spec.browser.test.ts:296 > mx-tabs content (repo:RD-291) > should center each part of a primary tab in the bar's whole height, icon undefined
+ FAIL  |spec (chromium)| tests/tabs/tabs.spec.browser.test.ts:296 > mx-tabs content (repo:RD-291) > should center each part of a secondary tab in the bar's whole height, icon undefined
+AssertionError: expected [ 13.5, 15.5 ] to deeply equal [ 14, 16 ]
+ FAIL  |spec (chromium)| tests/tabs/tabs.spec.browser.test.ts:296 > mx-tabs content (repo:RD-291) > should center each part of a secondary tab in the bar's whole height, icon flight
+AssertionError: expected [ 11.5, 11.5, 15.5 ] to deeply equal [ 12, 12, 16 ]
+ FAIL  |spec (chromium)| tests/tabs/tabs.spec.browser.test.ts:320 > mx-tabs content (repo:RD-291) > should center a primary tab's stacked icon and label in the bar's whole height
+AssertionError: expected [ 9.5, 33.5 ] to deeply equal [ 10, 34 ]
+ Test Files  1 failed | 2 passed (3)
+      Tests  4 failed | 23 passed | 253 skipped (280)
+## #1337: the badge's place at 8d5735707
+ FAIL  |spec (chromium)| tests/tabs/tabs.spec.browser.test.ts:442 > mx-tabs primary drawing > ltr > should place a large badge level with the icon's top, over its trailing edge by the overlap (#1337)
+ FAIL  |spec (chromium)| tests/tabs/tabs.spec.browser.test.ts:442 > mx-tabs primary drawing > rtl > should place a large badge level with the icon's top, over its trailing edge by the overlap (#1337)
+AssertionError: expected [ true, false ] to deeply equal [ true, true ]
+ Test Files  1 failed | 2 passed (3)
+      Tests  2 failed | 25 passed | 253 skipped (280)
+## T4: the border of 8d5735707 in forced colors
+ FAIL  |browser (chromium)| tests/tabs/tabs-reduced-motion.browser.test.ts:992 > mx-tabs forced colors > mx-tabs > should click the tab above the divider, and none below the bar, variant undefined, layout undefined (repo:RD-291)
+ FAIL  |browser (chromium)| tests/tabs/tabs-reduced-motion.browser.test.ts:992 > mx-tabs forced colors > mx-tabs > should click the tab above the divider, and none below the bar, variant secondary, layout undefined (repo:RD-291)
+ FAIL  |browser (chromium)| tests/tabs/tabs-reduced-motion.browser.test.ts:992 > mx-tabs forced colors > mx-link-tabs > should click the tab above the divider, and none below the bar, variant undefined, layout undefined (repo:RD-291)
+ FAIL  |browser (chromium)| tests/tabs/tabs-reduced-motion.browser.test.ts:992 > mx-tabs forced colors > mx-link-tabs > should click the tab above the divider, and none below the bar, variant secondary, layout undefined (repo:RD-291)
+AssertionError: expected { onDivider: 1, belowBar: +0, …(1) } to deeply equal { onDivider: 1, belowBar: +0, …(1) }
+ FAIL  |browser (chromium)| tests/tabs/tabs-reduced-motion.browser.test.ts:992 > mx-tabs forced colors > mx-tabs > should click the tab above the divider, and none below the bar, variant undefined, layout scrollable (repo:RD-291)
+ FAIL  |browser (chromium)| tests/tabs/tabs-reduced-motion.browser.test.ts:992 > mx-tabs forced colors > mx-tabs > should click the tab above the divider, and none below the bar, variant secondary, layout scrollable (repo:RD-291)
+ FAIL  |browser (chromium)| tests/tabs/tabs-reduced-motion.browser.test.ts:992 > mx-tabs forced colors > mx-link-tabs > should click the tab above the divider, and none below the bar, variant undefined, layout scrollable (repo:RD-291)
+ FAIL  |browser (chromium)| tests/tabs/tabs-reduced-motion.browser.test.ts:992 > mx-tabs forced colors > mx-link-tabs > should click the tab above the divider, and none below the bar, variant secondary, layout scrollable (repo:RD-291)
+AssertionError: expected { onDivider: +0, belowBar: +0, …(1) } to deeply equal { onDivider: 1, belowBar: +0, …(1) }
+ Test Files  1 failed | 2 passed (3)
+      Tests  8 failed | 19 passed | 253 skipped (280)
+## forced colors: the page's part styles win
+ FAIL  |browser (chromium)| tests/tabs/tabs-reduced-motion.browser.test.ts:1005 > mx-tabs forced colors > should draw the selected indicator and the divider in CanvasText, whatever the page sets on the bar
+AssertionError: expected { indicator: 'rgb(0, 0, 0)', …(2) } to deeply equal { indicator: 'rgb(0, 0, 0)', …(2) }
+ Test Files  1 failed | 2 passed (3)
+      Tests  1 failed | 26 passed | 253 skipped (280)
+## forced colors: the bar is forced
+ FAIL  |browser (chromium)| tests/tabs/tabs-reduced-motion.browser.test.ts:1005 > mx-tabs forced colors > should draw the selected indicator and the divider in CanvasText, whatever the page sets on the bar
+AssertionError: expected { indicator: 'rgb(0, 0, 0)', …(2) } to deeply equal { indicator: 'rgb(0, 0, 0)', …(2) }
+ Test Files  1 failed | 2 passed (3)
+      Tests  1 failed | 26 passed | 253 skipped (280)

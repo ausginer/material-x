@@ -1,0 +1,8 @@
+# webkit 27.2
+first opening, docked, script/first frame in ms: 18/35, 12/26, 30/52
+first opening, modal, script/first frame in ms: 81/113, 38/54, 67/84
+time to make and connect 20, in ms, three runs: {
+  'mx-text-field': '6, 5, 5',
+  'mx-date-picker': '38, 49, 45',
+  'mx-modal-date-picker': '10, 14, 17'
+}

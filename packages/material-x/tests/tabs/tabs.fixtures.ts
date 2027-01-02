@@ -6,6 +6,7 @@ import '../../src/tabs/tab-panel.ts';
 import '../../src/tabs/tab.ts';
 import '../../src/tabs/tabs.ts';
 import { type ControlledElement, internals } from '@ydinjs/core/element.js';
+import { commands } from 'vitest/browser';
 import {
   capture,
   nextFrame,
@@ -161,6 +162,59 @@ export async function createTabs({
   return { tabs, items, panels };
 }
 
+/** What {@link pressDivider} reads of a bar. */
+export type DividerPresses = Readonly<{
+  /** The clicks that the tab took from a press on the bar's last pixel. */
+  onDivider: number;
+  /** The clicks that the tab took from a press on the pixel below the bar. */
+  belowBar: number;
+  /** How far the bar can scroll in its block axis. */
+  blockScroll: number;
+}>;
+
+/**
+ * Presses at the inline center of the second tab of a new container, on the
+ * last pixel of its bar and on the pixel below it.
+ */
+export async function pressDivider(
+  options: TabsOptions,
+): Promise<DividerPresses> {
+  const { tabs, items } = await createTabs({
+    ...options,
+    selected: 0,
+    width: 300,
+  });
+  let clicks = 0;
+  items[1]!.addEventListener('click', (event) => {
+    // A link tab would change the page's address.
+    event.preventDefault();
+    clicks += 1;
+  });
+  const bar = barOf(tabs);
+  const { bottom } = bar.getBoundingClientRect();
+  const { left, width } = implOf(items[1]!).getBoundingClientRect();
+  const press = async (y: number) => {
+    clicks = 0;
+    await commands.pointerPress(left + width / 2, y);
+    await commands.pointerRelease();
+    await nextFrame();
+    return clicks;
+  };
+
+  return {
+    onDivider: await press(bottom - 0.5),
+    belowBar: await press(bottom + 0.5),
+    blockScroll: bar.scrollHeight - bar.clientHeight,
+  };
+}
+
+/** Each variant and layout, whose tabs {@link pressDivider} presses. */
+export const DIVIDER_OPTIONS: readonly TabsOptions[] = (
+  [undefined, 'secondary'] as const
+).flatMap((variant) =>
+  ([undefined, 'scrollable'] as const).map((layout) => ({ variant, layout })),
+);
+
 /** What {@link createSlottedBars} returns. */
 export type SlottedBars = Readonly<{
   /** The container of the wrapper's default slot, and its tabs. */
@@ -175,7 +229,9 @@ export type SlottedBars = Readonly<{
  * A page's own element with two containers in its shadow tree, each with a slot
  * of the element, so a tab's `slot` attribute says which one has it. The first
  * tab of each is selected, and a frame has drawn it. With `isSecondPlain`, a
- * `<div>` has the slot `other` in place of a container.
+ * `<div>` has the slot `other` in place of a container. With `isLastApart`, the
+ * last tab of the first container has a slot of its own there, which
+ * {@link SLOT_MOVES} take to the second.
  */
 export async function createSlottedBars({
   kind = 'tabs',
@@ -184,21 +240,28 @@ export async function createSlottedBars({
   layout,
   width = 800,
   isSecondPlain = false,
+  isLastApart = false,
 }: Pick<TabsOptions, 'kind' | 'labels' | 'layout' | 'width'> &
   Readonly<{
     others?: readonly string[];
     isSecondPlain?: boolean;
+    isLastApart?: boolean;
   }> = {}): Promise<SlottedBars> {
   const container = (tag: string, slot: string) =>
     `<${tag} ${layout ? `layout="${layout}"` : ''} style="inline-size: ${width}px">${slot}</${tag}>`;
   const { wrapper, root } = createWrapper(
-    container(`mx-${kind}`, '<slot></slot>') +
+    container(`mx-${kind}`, '<slot></slot><slot name="apart"></slot>') +
       container(
         isSecondPlain ? 'div' : `mx-${kind}`,
-        '<slot name="other"></slot>',
+        '<slot name="other"></slot><slot name="unused"></slot>',
       ),
   );
   const items = labels.map((label) => createTab(kind, label));
+
+  if (isLastApart) {
+    items.at(-1)!.slot = 'apart';
+  }
+
   const others = otherLabels.map((label) => {
     const item = createTab(kind, label);
     item.slot = 'other';
@@ -216,6 +279,30 @@ export async function createSlottedBars({
 
   return { first: first!, items, second: second!, others };
 }
+
+/**
+ * The ways in which a page's own element moves the slot `apart` of
+ * {@link createSlottedBars} to the second container. The tab in it keeps its
+ * `slot`.
+ */
+export const SLOT_MOVES: ReadonlyArray<
+  readonly [name: string, move: (bars: SlottedBars) => void]
+> = [
+  [
+    'the page moves the <slot> element that passes the tab on',
+    ({ first, second }) => {
+      second.append(first.querySelector('slot[name="apart"]')!);
+    },
+  ],
+  [
+    'the page renames the slots that pass the tab on',
+    ({ first, second }) => {
+      first.querySelector<HTMLSlotElement>('slot[name="apart"]')!.name = 'left';
+      second.querySelector<HTMLSlotElement>('slot[name="unused"]')!.name =
+        'apart';
+    },
+  ],
+];
 
 /** What {@link openPrerenderedTabs} returns. */
 export type PrerenderedTabs = Omit<TabsFixture, 'panels'> &

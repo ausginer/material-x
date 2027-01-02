@@ -1,0 +1,228 @@
+# chromium 158.0.8127.18, a real wheel
+ArrowDown
+  no act
+    x3 41, drawn 41, 1 input, change 41
+  another max
+    x3 41, drawn 41, 1 input, change 41
+  another min
+    x3 41, drawn 41, 1 input, change 41
+  loop, set and removed
+    x3 41, drawn 41, 1 input, change 41
+  a repeating list, no act
+    x3 41, drawn 41, 1 input, change 41
+  a repeating list, another max
+    x3 41, drawn 41, 1 input, change 41
+4 quick ArrowDown
+  no act
+    x3 44, drawn 44, 4 input, change 41 + change 42 + change 43 + change 44
+  another max
+    x3 44, drawn 44, 4 input, change 41 + change 42 + change 43 + change 44
+  another min
+    x3 44, drawn 44, 4 input, change 41 + change 42 + change 43 + change 44
+  loop, set and removed
+    x3 44, drawn 44, 4 input, change 41 + change 42 + change 43 + change 44
+  a repeating list, no act
+    x3 44, drawn 44, 4 input, change 41 + change 42 + change 43 + change 44
+  a repeating list, another max
+    x3 44, drawn 44, 4 input, change 41 + change 42 + change 43 + change 44
+1 notch
+  no act
+    x3 43, drawn 43, 3 input, change 43
+  another max
+    x3 43, drawn 43, 3 input, change 43
+  another min
+    x3 43, drawn 43, 3 input, change 43
+  loop, set and removed
+    x3 43, drawn 43, 3 input, change 43
+  a repeating list, no act
+    x3 43, drawn 43, 3 input, change 43
+  a repeating list, another max
+    x3 43, drawn 43, 3 input, change 43
+3 quick notches
+  no act
+    x3 47, drawn 47, 6 input, change 47
+  another max
+    x1 47, drawn 47, 6 input, change 47
+    x2 47, drawn 47, 7 input, change 47
+  another min
+    x1 46, drawn 46, 8 input, change 46, back 47 to 46
+    x1 47, drawn 47, 6 input, change 47
+    x1 47, drawn 47, 7 input, change 47
+  loop, set and removed
+    x2 46, drawn 46, 8 input, change 46, back 47 to 46
+    x1 47, drawn 47, 7 input, change 47
+  a repeating list, no act
+    x3 47, drawn 47, 6 input, change 47
+  a repeating list, another max
+    x2 47, drawn 47, 7 input, change 47
+    x1 47, drawn 47, 6 input, change 47
+5 notches, 120ms apart
+  no act
+    x3 52, drawn 52, 12 input, change 52
+  another max
+    x3 52, drawn 52, 12 input, change 52
+  another min
+    x3 52, drawn 52, 14 input, change 52, back 45 to 44
+  loop, set and removed
+    x3 52, drawn 52, 14 input, change 52, back 45 to 44
+  a repeating list, no act
+    x3 52, drawn 52, 12 input, change 52
+  a repeating list, another max
+    x3 52, drawn 52, 12 input, change 52
+a fling
+  no act
+    x3 50, drawn 50, 10 input, change 50
+  another max
+    x3 50, drawn 50, 10 input, change 50
+  another min
+    x3 48, drawn 48, 8 input, change 48
+  loop, set and removed
+    x3 48, drawn 48, 8 input, change 48
+  a repeating list, no act
+    x3 50, drawn 50, 10 input, change 50
+  a repeating list, another max
+    x3 50, drawn 50, 10 input, change 50
+# firefox 159.0, a real wheel
+ArrowDown
+  no act
+    x3 41, drawn 41, 1 input, change 41
+  another max
+    x3 41, drawn 41, 1 input, change 41
+  another min
+    x3 41, drawn 41, 1 input, change 41
+  loop, set and removed
+    x3 41, drawn 41, 1 input, change 41
+  a repeating list, no act
+    x3 41, drawn 41, 1 input, change 41
+  a repeating list, another max
+    x3 41, drawn 41, 1 input, change 41
+4 quick ArrowDown
+  no act
+    x3 44, drawn 44, 4 input, change 41 + change 42 + change 43 + change 44
+  another max
+    x3 44, drawn 44, 4 input, change 41 + change 42 + change 43 + change 44
+  another min
+    x3 44, drawn 44, 4 input, change 41 + change 42 + change 43 + change 44
+  loop, set and removed
+    x3 44, drawn 44, 4 input, change 41 + change 42 + change 43 + change 44
+  a repeating list, no act
+    x3 44, drawn 44, 4 input, change 41 + change 42 + change 43 + change 44
+  a repeating list, another max
+    x3 44, drawn 44, 4 input, change 41 + change 42 + change 43 + change 44
+1 notch
+  no act
+    x3 43, drawn 43, 3 input, change 43
+  another max
+    x3 43, drawn 43, 3 input, change 43
+  another min
+    x3 43, drawn 43, 3 input, change 43
+  loop, set and removed
+    x3 43, drawn 43, 3 input, change 43
+  a repeating list, no act
+    x3 43, drawn 43, 3 input, change 43
+  a repeating list, another max
+    x3 43, drawn 43, 3 input, change 43
+3 quick notches
+  no act
+    x1 48, drawn 48, 4 input, change 48
+    x2 48, drawn 48, 5 input, change 48
+  another max
+    x1 48, drawn 48, 6 input, change 48
+    x2 48, drawn 48, 5 input, change 48
+  another min
+    x2 48, drawn 48, 6 input, change 48
+    x1 48, drawn 48, 5 input, change 48
+  loop, set and removed
+    x3 48, drawn 48, 6 input, change 48
+  a repeating list, no act
+    x1 48, drawn 48, 5 input, change 48
+    x2 48, drawn 48, 6 input, change 48
+  a repeating list, another max
+    x1 48, drawn 48, 5 input, change 48
+    x2 48, drawn 48, 6 input, change 48
+5 notches, 120ms apart
+  no act
+    x3 53, drawn 53, 13 input, change 53
+  another max
+    x3 53, drawn 53, 13 input, change 53
+  another min
+    x1 53, drawn 53, 13 input, change 53
+    x1 53, drawn 53, 13 input, change 53, back 48 to 47
+    x1 53, drawn 53, 12 input, change 53, back 45 to 44
+  loop, set and removed
+    x1 53, drawn 53, 12 input, change 53
+    x1 53, drawn 53, 14 input, change 53, back 50 to 49
+    x1 53, drawn 53, 13 input, change 53
+  a repeating list, no act
+    x3 53, drawn 53, 13 input, change 53
+  a repeating list, another max
+    x3 53, drawn 53, 13 input, change 53
+# webkit 27.2
+ArrowDown
+  no act
+    x3 41, drawn 41, 1 input, change 41
+  another max
+    x3 41, drawn 41, 1 input, change 41
+  another min
+    x3 41, drawn 41, 1 input, change 41
+  loop, set and removed
+    x3 41, drawn 41, 1 input, change 41
+  a repeating list, no act
+    x3 41, drawn 41, 1 input, change 41
+  a repeating list, another max
+    x3 41, drawn 41, 1 input, change 41
+4 quick ArrowDown
+  no act
+    x3 44, drawn 44, 4 input, change 41 + change 42 + change 43 + change 44
+  another max
+    x3 44, drawn 44, 4 input, change 41 + change 42 + change 43 + change 44
+  another min
+    x3 44, drawn 44, 4 input, change 41 + change 42 + change 43 + change 44
+  loop, set and removed
+    x3 44, drawn 44, 4 input, change 41 + change 42 + change 43 + change 44
+  a repeating list, no act
+    x3 44, drawn 44, 4 input, change 41 + change 42 + change 43 + change 44
+  a repeating list, another max
+    x3 44, drawn 44, 4 input, change 41 + change 42 + change 43 + change 44
+1 notch
+  no act
+    x3 43, drawn 43, 3 input, change 43
+  another max
+    x3 43, drawn 43, 3 input, change 43
+  another min
+    x3 41, drawn 41, 1 input, change 41
+  loop, set and removed
+    x3 41, drawn 41, 1 input, change 41
+  a repeating list, no act
+    x3 43, drawn 43, 3 input, change 43
+  a repeating list, another max
+    x3 43, drawn 43, 3 input, change 43
+3 quick notches
+  no act
+    x3 47, drawn 47, 7 input, change 47
+  another max
+    x3 47, drawn 47, 7 input, change 47
+  another min
+    x3 43, drawn 43, 3 input, change 43
+  loop, set and removed
+    x2 43, drawn 43, 3 input, change 43
+    x1 44, drawn 44, 4 input, change 44
+  a repeating list, no act
+    x3 47, drawn 47, 7 input, change 47
+  a repeating list, another max
+    x3 47, drawn 47, 7 input, change 47
+5 notches, 120ms apart
+  no act
+    x3 54, drawn 54, 14 input, change 54
+  another max
+    x2 54, drawn 54, 16 input, change 54, back 46 to 45
+    x1 53, drawn 53, 13 input, change 53
+  another min
+    x3 45, drawn 45, 5 input, change 45
+  loop, set and removed
+    x3 45, drawn 45, 5 input, change 45
+  a repeating list, no act
+    x3 54, drawn 54, 14 input, change 54
+  a repeating list, another max
+    x2 54, drawn 54, 14 input, change 54
+    x1 53, drawn 53, 13 input, change 53

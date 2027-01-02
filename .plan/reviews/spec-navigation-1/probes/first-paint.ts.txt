@@ -1,0 +1,10 @@
+
+import { chromium, webkit } from 'playwright'; import { serveSite } from './tests/support/serve.ts';
+const sites = { head: await serveSite(new URL('./dist', import.meta.url).pathname), base: await serveSite('BASE_DIST') } as any;
+const block = (c: any) => c.route(({ hostname, protocol }: any) => protocol.startsWith('http') && hostname !== '127.0.0.1', (r: any) => r.abort());
+let b = await webkit.launch(); const t: any = { head: [], base: [] };
+for (let i = 0; i < 10; i++) for (const k of ['head', 'base']) { const c = await b.newContext({ javaScriptEnabled: false }); await block(c); const p = await c.newPage(); await p.goto(sites[k].url + 'material-x/spec/components/navigation-rail/'); await p.waitForTimeout(300); t[k].push(Math.round(await p.evaluate(() => performance.getEntriesByName('first-contentful-paint')[0]?.startTime ?? -1))); await c.close(); }
+console.log('webkit FCP, no scripts', JSON.stringify(t)); await b.close();
+b = await chromium.launch({ channel: 'chromium' });
+for (const [w, h] of [[1440, 900], [1280, 800], [1024, 600], [844, 390]]) { const c = await b.newContext({ viewport: { width: w!, height: h! } }); await block(c); const p = await c.newPage(); await p.goto(sites.head.url + 'material-x/spec/components/buttons/'); await p.waitForFunction(() => customElements.get('mx-link-card') && !document.documentElement.hasAttribute('data-fonts')); await p.evaluate(() => scrollTo(0, 1e9)); await p.waitForTimeout(300); console.log('field at the end', w, h, await p.evaluate(() => { const f = document.querySelector('.tree-filter')!.getBoundingClientRect(); return JSON.stringify({ top: f.top, bottom: f.bottom, barBottom: document.querySelector('body > mx-top-app-bar')!.getBoundingClientRect().bottom }); })); await c.close(); }
+await b.close(); await sites.head.close(); await sites.base.close(); process.exit(0);

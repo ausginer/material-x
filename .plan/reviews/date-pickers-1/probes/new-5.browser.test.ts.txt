@@ -1,0 +1,48 @@
+import { it } from 'vitest';
+import { commands, server, userEvent } from 'vitest/browser';
+import { nextFrame } from '../browser.ts';
+import { dayOf, frames, LOW, PHONE, createPicker, finish, monthName, monthsInView, nativeButton, nativeInput, offsetOfMonth, open, part, selectedDays, shownMonth, turnAcross, valueOf, wait } from './modal-date-picker.fixtures.ts';
+type P = Awaited<ReturnType<typeof createPicker>>;
+type Case = Readonly<{ picker: P; parent: HTMLElement; dir: string; other: string; notes: unknown[] }>;
+const [A, S] = ['August 2025', 'September 2025'];
+const resize = ([w, h]: readonly [number, number]) => { Object.assign((window.frameElement as HTMLElement).style, { width: w + 'px', height: h + 'px' }); };
+const twice = ({ picker, parent, dir, other }: Case) => { parent.dir = other; void part(picker, '.months').scrollLeft; parent.dir = dir; };
+const go = (name: string, ends: string[], act: (c: Case) => Promise<void>, reps = 4) => { for (const [dir, other] of [['ltr', 'rtl'], ['rtl', 'ltr']] as const) it(name + ' | ' + dir, async ({ task }) => {
+  const tries: unknown[] = []; let bad = 0;
+  for (let i = 0; i < reps; i += 1) {
+    const parent = document.createElement('main'); parent.dir = dir; document.body.append(parent);
+    const picker = await createPicker({ attributes: { value: '2025-08-17' }, parent }); const css = (window.frameElement as HTMLElement).style.cssText;
+    await open(picker); await wait(500); const notes: unknown[] = [];
+    await act({ picker, parent, dir, other, notes }); await wait(1500);
+    const isGood = ends.includes(monthName(picker)) && Math.abs(offsetOfMonth(picker)) < 1 && monthsInView(picker).join() === monthName(picker) && !part(picker, '.months').classList.contains('free');
+    if (!isGood) bad += 1;
+    tries.push([isGood ? 'ok' : 'BAD', monthName(picker), Math.round(offsetOfMonth(picker) * 10) / 10, 'headline ' + part(picker, '.date').textContent, 'value ' + valueOf(picker), ...notes]);
+    (window.frameElement as HTMLElement).style.cssText = css; parent.remove(); picker.opener.remove(); await commands.touch('touchCancel').catch(() => {});
+  }
+  (task.meta as any).probe = { bad, reps, tries };
+}, 90000); };
+go('a click on a day, then dir there and back 50ms later', [A], async (c) => { await userEvent.click(dayOf(c.picker, 20)); await wait(50); twice(c); });
+go('dir there and back, then OK', [A], async (c) => { await userEvent.click(dayOf(c.picker, 20)); twice(c); await wait(300); nativeButton(c.picker, '.confirm').click(); await nextFrame(); c.notes.push('value after OK ' + valueOf(c.picker)); await finish(c.picker); await open(c.picker); });
+go('dir turned and the window turned in one task', [A], async (c) => { c.parent.dir = c.other; resize(LOW); await wait(600); });
+go('dir there and back behind the years', [A], async (c) => { part(c.picker, '.year-button').click(); await wait(300); twice(c); await wait(100); part(c.picker, '.year-button').click(); });
+go('dir turned behind the input view', [A], async (c) => { nativeButton(c.picker, '.switch').click(); await wait(300); c.parent.dir = c.other; await wait(300); nativeButton(c.picker, '.switch').click(); });
+go('dir turned while closed', [A], async (c) => { c.picker.host.close(); await finish(c.picker); await wait(300); c.parent.dir = c.other; await wait(300); await open(c.picker); });
+go('PageDown, then dir turned one frame later', [S], async (c) => { dayOf(c.picker, 17).focus(); await userEvent.keyboard('{PageDown}'); await nextFrame(); c.parent.dir = c.other; });
+go('next, dir there and back, three frames later', [S], async (c) => { nativeButton(c.picker, '.next').click(); await frames(3); twice(c); });
+go('dir turned, then two wheels of 0.8', [S, 'October 2025'], async (c) => { c.parent.dir = c.other; await wait(600); await turnAcross(c.picker, c.other, 0.8); await wait(900); c.notes.push(monthName(c.picker)); await turnAcross(c.picker, c.other, 0.8); });
+go('zoom set on main at rest, then next', [S], async (c) => { c.parent.style.zoom = '1.25'; await wait(600); c.notes.push(monthName(c.picker)); nativeButton(c.picker, '.next').click(); });
+go('html font size and main padding changed at rest', [A], async (c) => { c.parent.style.padding = '40px'; c.parent.style.fontSize = '30px'; });
+if (server.browser === 'chromium') go('a tap on a day, then dir there and back 400ms later', [A], async (c) => { const b = dayOf(c.picker, 20).getBoundingClientRect(); await commands.touch('touchStart', [b.left + 20, b.top + 20]); await commands.touch('touchEnd'); await wait(400); twice(c); });
+for (const dir of ['ltr', 'rtl']) it('the label of the input view | ' + dir, async ({ task }) => {
+  const parent = document.createElement('main'); parent.dir = dir; document.body.append(parent);
+  const picker = await createPicker({ parent }); await open(picker); const out: unknown[] = [];
+  const read = (name: string) => { const field = part(picker, 'mx-text-field'); const label = field.querySelector('[slot="label"], [slot=""], slot[name="label"]') ?? field.firstElementChild!; const shown = label instanceof HTMLSlotElement ? label.assignedElements()[0] ?? label : label; const l = shown.getBoundingClientRect(), i = nativeInput(picker).getBoundingClientRect(); out.push([name, 'text "' + nativeInput(picker).value + '"', 'label center minus input center', Math.round((l.top + l.bottom - i.top - i.bottom) / 2), 'label height', Math.round(l.height)]); };
+  const toInput = async () => { nativeButton(picker, '.switch').click(); await wait(500); };
+  const blur = async () => { nativeButton(picker, '.cancel').focus(); await wait(400); };
+  await toInput(); read('empty, focused'); await blur(); read('empty, not focused');
+  await userEvent.fill(nativeInput(picker), '08/21/2025'); await wait(300); await blur(); read('typed, not focused');
+  await toInput(); out.push(['calendar', monthName(picker), selectedDays(picker)]); await toInput(); await blur(); read('back, not focused');
+  picker.host.close(); await finish(picker); await wait(300); await open(picker); await toInput(); await blur(); read('opened again without a date, not focused');
+  picker.host.value = Temporal.PlainDate.from('2025-08-17') as any; await wait(300); await blur(); read('value written, not focused');
+  (task.meta as any).probe = { bad: 0, tries: out }; void shownMonth;
+}, 60000);

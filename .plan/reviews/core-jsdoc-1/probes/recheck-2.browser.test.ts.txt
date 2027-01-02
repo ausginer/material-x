@@ -1,0 +1,136 @@
+import { expect, it } from 'vitest';
+import { setOwnARIA, useARIA } from '../src/controllers/useARIA.ts';
+import { useConnected } from '../src/controllers/useConnected.ts';
+import { ControlledElement } from '../src/element.ts';
+
+const out: string[] = [];
+const task = () =>
+  new Promise((done) => {
+    setTimeout(done, 20);
+  });
+const parts = new WeakMap<Element, { button: HTMLElement; note: HTMLElement }>();
+const write = (host: Element) => {
+  const { button, note } = parts.get(host)!;
+  button.ariaDescribedByElements = [note];
+};
+const read = (host: Element) => {
+  const { button } = parts.get(host)!;
+  return JSON.stringify([
+    button.getAttribute('aria-describedby'),
+    button.ariaDescribedByElements?.map(({ id }) => id) ?? null,
+  ]);
+};
+
+class Plain extends ControlledElement {
+  constructor() {
+    super();
+    const button = document.createElement('button');
+    const note = document.createElement('span');
+    note.id = 'note';
+    this.attachShadow({ mode: 'open' }).append(button, note);
+    parts.set(this, { button, note });
+    useARIA(this, button);
+  }
+}
+customElements.define('zz-plain', Plain);
+
+// Follows the text: writes again after each connect and each change.
+class Follows extends Plain {
+  constructor() {
+    super();
+    useConnected(this, () => write(this));
+    new MutationObserver(() => write(this)).observe(this, { attributes: true });
+  }
+}
+customElements.define('zz-follows', Follows);
+
+it('element references, written once', async () => {
+  const host = document.createElement('zz-plain');
+  document.body.append(host);
+  write(host);
+  await task();
+  out.push('once, host without the attribute: ' + read(host));
+  host.remove();
+  document.body.append(host);
+  out.push('once, reconnect, host without the attribute: ' + read(host));
+  host.setAttribute('aria-describedby', 'x');
+  await task();
+  out.push('once, after a change of the host: ' + read(host));
+  write(host);
+  await task();
+  out.push('written again after the change: ' + read(host));
+  host.remove();
+  document.body.append(host);
+  out.push('after a reconnect with no change: ' + read(host));
+  host.setAttribute('aria-describedby', 'y');
+  write(host);
+  out.push('written in the task of the change: ' + read(host));
+  await task();
+  out.push('the same, after the microtask: ' + read(host));
+});
+
+it('element references, written as the text says', async () => {
+  const host = document.createElement('zz-follows');
+  host.setAttribute('aria-describedby', 'x');
+  document.body.append(host);
+  out.push('follows, connect: ' + read(host));
+  await task();
+  host.setAttribute('aria-describedby', 'y');
+  await task();
+  out.push('follows, change: ' + read(host));
+  host.remove();
+  host.setAttribute('aria-describedby', 'z');
+  await task();
+  out.push('follows, change while disconnected: ' + read(host));
+  document.body.append(host);
+  out.push('follows, reconnect: ' + read(host));
+  host.removeAttribute('aria-describedby');
+  await task();
+  out.push('follows, the host loses it: ' + read(host));
+});
+
+// The same, with the connect's callback registered before `useARIA`.
+class Before extends ControlledElement {
+  constructor() {
+    super();
+    const button = document.createElement('button');
+    const note = document.createElement('span');
+    note.id = 'note';
+    this.attachShadow({ mode: 'open' }).append(button, note);
+    parts.set(this, { button, note });
+    useConnected(this, () => write(this));
+    useARIA(this, button);
+  }
+}
+customElements.define('zz-before', Before);
+
+it('element references, written in a callback that runs before the connect of useARIA', async () => {
+  const host = document.createElement('zz-before');
+  host.setAttribute('aria-describedby', 'x');
+  document.body.append(host);
+  out.push('callback registered before useARIA, connect: ' + read(host));
+});
+
+it('a later change, connected or not, and the own value', async () => {
+  for (const connected of [true, false]) {
+    const host = document.createElement('zz-plain');
+    const { button } = parts.get(host)!;
+    if (connected) document.body.append(host);
+    setOwnARIA(button, 'aria-pressed', 'false');
+    host.setAttribute('aria-pressed', 'true');
+    const sync = button.getAttribute('aria-pressed');
+    await Promise.resolve();
+    out.push(['connected', connected, 'at once', sync, 'after a microtask', button.getAttribute('aria-pressed')].join(' '));
+    host.remove();
+    document.body.append(host);
+    out.push('own value after a reconnect, host has one: ' + button.getAttribute('aria-pressed'));
+    host.removeAttribute('aria-pressed');
+    host.remove();
+    document.body.append(host);
+    out.push('own value after the loss and a reconnect: ' + button.getAttribute('aria-pressed'));
+  }
+});
+
+it('print', () => {
+  expect(out).toEqual([]);
+});

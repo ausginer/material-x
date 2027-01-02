@@ -1,0 +1,68 @@
+What the two rows on a page's --md-fab-level in navigation-rail.spec.browser.test.ts
+read. At 778bfb415, whose files of the rail and of the FAB, and whose rows, are
+those of main at 9266b44ec. The level moves for 348 ms.
+
+# level-rows.browser.test.ts.txt: each reading in a test of its own, on mx-fab
+
+## Chromium
+
+8 of 150 runs read no shadow. In 8 runs the frame after the change has the timeline time of the change.
+The transition's time at the first read, of 150 runs: 0.0 ms at least, 33.3 ms at most.
+
+run 21: the page sets the level at timeline 14323.832
+  frame 1: timeline 14323.832, level 0, lengths 0 0 0 0, transition at 0 ms
+  frame 2: timeline 14340.5, level 0.273916, lengths 0 0.205437 0.205437 0, transition at 16.668000000001015 ms
+  frame 3: timeline 14357.2, level 0.885296, lengths 0 0.663972 0.663972 0, transition at 33.368000000001174 ms
+run 33: the page sets the level at timeline 18157.032
+  frame 1: timeline 18157.032, level 0, lengths 0 0 0 0, transition at 0 ms
+  frame 2: timeline 18173.7, level 0.273916, lengths 0 0.205437 0.205437 0, transition at 16.66799999999924 ms
+  frame 3: timeline 18190.4, level 0.885296, lengths 0 0.663972 0.663972 0, transition at 33.3679999999994 ms
+run 38: the page sets the level at timeline 19840.332
+  frame 1: timeline 19840.332, level 0, lengths 0 0 0 0, transition at 0 ms
+  frame 2: timeline 19856.9, level 0.270859, lengths 0 0.203144 0.203144 0, transition at 16.567999999999472 ms
+  frame 3: timeline 19873.6, level 0.881097, lengths 0 0.660823 0.660823 0, transition at 33.26799999999963 ms
+run 46: the page sets the level at timeline 22456.832
+  frame 1: timeline 22456.832, level 0, lengths 0 0 0 0, transition at 0 ms
+  frame 2: timeline 22473.5, level 0.273916, lengths 0 0.205437 0.205437 0, transition at 16.66800000000279 ms
+  frame 3: timeline 22490.2, level 0.885296, lengths 0 0.663972 0.663972 0, transition at 33.36800000000295 ms
+run 47: the page sets the level at timeline 22840.132
+  frame 1: timeline 22840.132, level 0, lengths 0 0 0 0, transition at 0 ms
+  frame 2: timeline 22856.9, level 0.276974, lengths 0 0.207731 0.207731 0, transition at 16.767999999999006 ms
+  frame 3: timeline 22873.5, level 0.885296, lengths 0 0.663972 0.663972 0, transition at 33.3679999999994 ms
+run 51: the page sets the level at timeline 24290.132
+  frame 1: timeline 24290.132, level 0, lengths 0 0 0 0, transition at 0 ms
+  frame 2: timeline 24323.4, level 0.881097, lengths 0 0.660823 0.660823 0, transition at 33.26799999999963 ms
+  frame 3: timeline 24340.1, level 1.58019, lengths 0 1.18514 1.18514 0, transition at 49.96799999999979 ms
+run 64: the page sets the level at timeline 28656.662
+  frame 1: timeline 28656.662, level 0, lengths 0 0 0 0, transition at 0 ms
+  frame 2: timeline 28673.3, level 0.272999, lengths 0 0.204749 0.204749 0, transition at 16.638000000000375 ms
+  frame 3: timeline 28689.9, level 0.879838, lengths 0 0.659878 0.659878 0, transition at 33.23800000000077 ms
+run 67: the page sets the level at timeline 30023.262
+  frame 1: timeline 30023.262, level 0, lengths 0 0 0 0, transition at 0 ms
+  frame 2: timeline 30039.9, level 0.272999, lengths 0 0.204749 0.204749 0, transition at 16.638000000000375 ms
+  frame 3: timeline 30056.5, level 0.879838, lengths 0 0.659878 0.659878 0, transition at 33.23800000000077 ms
+
+## Firefox
+
+0 of 150 runs read no shadow. In 0 runs the frame after the change has the timeline time of the change.
+The transition's time at the first read, of 150 runs: 1.1 ms at least, 41.5 ms at most.
+
+## WebKit
+
+0 of 150 runs read no shadow. In 0 runs the frame after the change has the timeline time of the change.
+The transition's time at the first read, of 150 runs: 9.0 ms at least, 75.0 ms at most.
+
+# level-loop.browser.test.ts.txt: 60 readings in one test, in Chromium
+
+mx-fab: 60 runs, 0 read no shadow. At the end of the transition: level 3, lengths 0 2.25 2.25 0
+mx-link-fab: 60 runs, 0 read no shadow. At the end of the transition: level 3, lengths 0 2.25 2.25 0
+
+# The rows themselves, with a change of their own or of the rail's sheet, in
+# Chromium: the six rows of `mx-navigation-rail FAB` and `mx-navigation-rail link FAB`
+
+without their wait for a frame                                    the two rows fail, 4 pass
+they end the transition first, with settleAnimations              6 pass
+the same, without their wait for a frame                          6 pass
+the same, and the rail's --md-fab-level is !important             the two rows fail, 4 pass
+as they are, and the rail's --md-fab-level is !important          the two rows fail, 4 pass
+as they are, mx-fab's two rows alone, 13 runs                     its row fails in 2 of 13

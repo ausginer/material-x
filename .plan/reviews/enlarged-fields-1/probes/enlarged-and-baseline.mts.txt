@@ -1,0 +1,33 @@
+// Where are the parts of a field at 200%, and where does a row aligned to the baseline put it at 100%?
+// A bundle of the field entries before and after the repair is in <scratch> (before.js, after.js). Run: ENG=<engine> node <this file>.
+import { createRequire } from 'node:module';
+const require=createRequire('<material-x>/package.json');
+const { chromium, firefox, webkit } = require('playwright');
+import { readFile, writeFile } from 'node:fs/promises';
+const S='<scratch>';
+const engine=process.env.ENG??'chromium';
+const font=(await readFile('<material-x>/tests/support/fonts/material-symbols-subset.ttf')).toString('base64');
+const rob=(await readFile('<repository>/node_modules/@fontsource/roboto/files/roboto-latin-400-normal.woff2')).toString('base64');
+const L='<span slot="label">Name</span>',SU='<span slot="support">Support</span>',C='<span slot="counter">4/20</span>';
+const I=(s:string)=>'<mx-icon slot="'+s+'">archive</mx-icon>';
+const O='<mx-option value="Text">Text</mx-option>';
+
+const tags=['mx-text-field','mx-multiline-text-field','mx-select'];
+const f=(tag:string,o:string,style:string,inner:string,val:string|null,attr='')=>'<'+tag+' '+o+' '+attr+(val?' value="'+val+'"':'')+' style="inline-size:260px;'+style+'">'+inner+(tag==='mx-select'?O:'')+'</'+tag+'>';
+const full=L+I('lead')+I('trail')+SU+C+'<span slot="prefix">$</span><span slot="suffix">kg</span>';
+const cases:[string,string][]=[];
+for(const t of tags)for(const o of ['','outlined']){const n=t+' '+(o||'filled')+' ';
+ cases.push([n+'plain',f(t,o,'',L+SU,'Text')],[n+'full',f(t,o,'',full,t.includes('multi')?'One&#10;Two':'Text')],[n+'rtl',f(t,o,'',full,'Text','dir=rtl')],[n+'rest',f(t,o,'',full,null)],[n+'h100',f(t,o,'block-size:100px',full,'Text')],[n+'h180',f(t,o,'block-size:180px',full,'Text')],[n+'c40',f(t,o,'--md-text-field-container-height:40px',full,'Text')],[n+'c72',f(t,o,'--md-text-field-container-height:72px',full,'Text')]);}
+const b=await chromium.launch();const ctx=await b.newContext({viewport:{width:600,height:900},isMobile:true,hasTouch:true,reducedMotion:'reduce'});const p=await ctx.newPage();
+await p.setContent('<!doctype html><meta name=viewport content="width=device-width"><style>html{text-size-adjust:200%}@font-face{font-family:"Material Symbols Outlined";src:url(data:font/ttf;base64,'+font+')}@font-face{font-family:Roboto;src:url(data:font/woff2;base64,'+rob+')}:root{--md-ref-typeface-plain:Roboto;--md-ref-typeface-brand:Roboto}body{font-family:Roboto;margin:16px}#g{display:grid;grid-template-columns:260px 260px;gap:28px 24px;align-items:start;padding-top:20px}</style><body><div id=g>'+cases.map(c=>'<div class=c>'+c[1]+'</div>').join('')+'</div>');
+await p.addScriptTag({type:'module',content:await readFile(S+'/after.js','utf8')});await p.waitForTimeout(1200);
+const r=await p.evaluate(()=>[...document.querySelectorAll('.c')].map((c:any)=>{const h=c.firstElementChild,s=h.shadowRoot,H=h.getBoundingClientRect();const y=(e:any)=>{if(!e)return null;const q=e.getBoundingClientRect();return [q.top-H.top,q.bottom-H.top,q.left-H.left,q.right-H.left].map((v:number)=>Math.round(v*10)/10).join(' ')};
+ return ['host '+H.height,'box '+y(s.querySelector('.notched-outline')),'label '+y(s.querySelector('.label slot')),'input '+y(s.querySelector('.input')),'lead '+y(h.querySelector('[slot=lead]')),'trail '+y(h.localName==='mx-select'?null:h.querySelector('[slot=trail]')),'notch '+[...s.querySelector('.notched-outline').children].map((e:any)=>e.className+' '+y(e)).join(' / '),'support '+y(h.querySelector('[slot=support]'))].join('; ')}));
+r.forEach((v:string,i:number)=>console.log(cases[i][0]+': '+v));
+await p.locator('#g').screenshot({path:S+'/big.png'});
+await ctx.close();
+for(const build of ['before','after']){const c2=await b.newContext({viewport:{width:760,height:260},reducedMotion:'reduce'});const q=await c2.newPage();
+await q.setContent('<!doctype html><style>@font-face{font-family:Roboto;src:url(data:font/woff2;base64,'+rob+')}:root{--md-ref-typeface-plain:Roboto;--md-ref-typeface-brand:Roboto}body{font-family:Roboto;margin:16px}</style><body><div id=r style="display:flex;align-items:baseline;gap:12px;padding:24px 8px"><span>From</span>'+f('mx-text-field','','inline-size:200px',L,'Text')+f('mx-select','','inline-size:200px',L,'Text')+f('mx-select','outlined','inline-size:200px',L,'Text')+'</div>');
+await q.addScriptTag({type:'module',content:await readFile(S+'/'+build+'.js','utf8')});await q.waitForTimeout(800);
+console.log(build,await q.evaluate(()=>[...document.querySelector('#r')!.children].map(e=>e.localName+' '+e.getBoundingClientRect().top+'..'+e.getBoundingClientRect().bottom).join(', ')));await q.locator('#r').screenshot({path:S+'/base-'+build+'.png'});await c2.close()}
+await b.close();

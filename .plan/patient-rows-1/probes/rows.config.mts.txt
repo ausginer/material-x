@@ -1,0 +1,83 @@
+/*
+ * Runs rows of the site against the build that is in `packages/site/dist`,
+ * without the tests' own builds, and puts a delay or a mutation into the
+ * files as they are loaded. Copy it to a scratch directory as
+ * `rows.config.mts`, beside `no-build.ts` of
+ * `.plan/picker-held-page-1/probes/`, and run it in `packages/site`:
+ *
+ *   CASES=late aube exec vitest run -c <this file> tests/rows/search.node.test.ts -t <name>
+ *
+ * - late: each file under `pagefind/` is LATE ms late, 1500 by default
+ * - never: the files under `pagefind/` never come
+ * - cut: PC1's server never sends what follows `</main>`
+ * - base: the rows as they are in the directory that BASE names
+ */
+import { readFileSync } from 'node:fs';
+import { basename, join } from 'node:path';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+
+const root = pathToFileURL(`${process.cwd()}/`);
+const { createSiteTestConfig } = await import(
+  new URL('../../.scripts/vitest/vitest-config.ts', root).href
+);
+const cases = new Set((process.env['CASES'] ?? '').split(','));
+const late = Number(process.env['LATE'] ?? 1500);
+
+function replace(code: string, from: string, to: string): string {
+  if (code.split(from).length !== 2) {
+    throw new Error(`not found once: ${from}`);
+  }
+
+  return code.replace(from, () => to);
+}
+
+const plugin = {
+  name: 'cases',
+  enforce: 'pre',
+  transform(source: string, idWithQuery: string) {
+    const id = idWithQuery.split('?')[0]!;
+
+    if (
+      id.endsWith('support/serve.ts') &&
+      (cases.has('late') || cases.has('never'))
+    ) {
+      return replace(
+        source,
+        'await hold?.(path);',
+        `await hold?.(path);
+        if (path.startsWith('pagefind/')) {
+          console.log('case ${cases.has('never') ? 'never' : `${late} ms late`}:', path);
+          await ${cases.has('never') ? 'new Promise(() => {})' : `setTimeout(${late})`};
+        }`,
+      );
+    }
+
+    if (!id.includes('/tests/rows/')) {
+      return undefined;
+    }
+
+    const code = cases.has('base')
+      ? readFileSync(join(process.env['BASE']!, basename(id)), 'utf8')
+      : source;
+
+    console.log('case', process.env['CASES'] || 'nothing', 'for', basename(id));
+
+    return cases.has('cut') && id.endsWith('page-change.node.test.ts')
+      ? replace(code, 'pause: PAUSE,', 'pause: () => new Promise(() => {}),')
+      : code;
+  },
+};
+
+const config = createSiteTestConfig(root);
+// The disk cache would give a run the files as an earlier run loaded them.
+config.test.fsModuleCache = false;
+
+for (const project of config.test.projects) {
+  project.test.globalSetup = [
+    fileURLToPath(new URL('./no-build.ts', import.meta.url)),
+  ];
+  project.test.fsModuleCache = false;
+  project.plugins = [...(project.plugins ?? []), plugin];
+}
+
+export default config;

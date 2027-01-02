@@ -1,9 +1,9 @@
 /*
  * The bar holds the tabs in a row, on the container's colour, with the
- * divider across its whole inline size at its bottom, inside its block size
- * and under the tabs' indicators. Fixed tabs share its inline size equally,
- * and scrollable ones keep their own, which the bar scrolls along with no
- * scrollbar.
+ * divider across its whole inline size at its bottom. The divider is inside
+ * the bar's block size and below the tabs, in the bar's padding. Fixed tabs
+ * share its inline size equally, and scrollable ones keep their own, which the
+ * bar scrolls along with no scrollbar.
  */
 :host {
   display: block;
@@ -11,6 +11,7 @@
 
 .bar {
   display: flex;
+  padding-block-end: var(--_divider-thickness);
   background-color: var(--md-tabs-container-color, var(--_container-color));
   background-image: linear-gradient(var(--_divider-color) 0 0);
   background-position: bottom;
@@ -32,10 +33,45 @@
   --_flex: none;
 }
 
-/* Forced colors remove the divider's image, so it is a border. */
+.divider {
+  display: none;
+}
+
+/*
+ * Forced colors remove the divider's image, so the divider is a box of its own
+ * in a system color, and the bar's background is forced as any element's. A
+ * border of the bar would be outside its padding box, where a scrollable bar
+ * clips the tabs' targets. The box is an element, because a page can style a
+ * pseudo-element of the part `bar`, and its styles would mix with the
+ * divider's.
+ */
 @media (forced-colors: active) {
   .bar {
-    border-block-end: var(--_divider-thickness) solid CanvasText;
+    position: relative;
+  }
+
+  /* The size covers the room that the bar leaves for the divider. The border
+   * is inside it, and keeps the box at least one pixel of the screen thick
+   * under a CSS `zoom` below 1. The image fills both. It is a border image,
+   * because one can reach beyond its box and gives the bar nothing to scroll.
+   * Firefox draws one only outside forced colors. The box takes no press from
+   * the tabs' targets. */
+  .divider {
+    display: block;
+    position: absolute;
+    inset: auto 0 0;
+    box-sizing: border-box;
+    block-size: var(--_divider-thickness);
+    border-block-end: var(--_divider-thickness) solid;
+    border-image: linear-gradient(CanvasText 0 0) fill 0 / 0;
+    forced-color-adjust: none;
+    pointer-events: none;
+  }
+
+  /* The box scrolls with the tabs, so its image reaches past any scroll
+   * position at both ends. The bar clips it. */
+  :host([layout='scrollable']) .divider {
+    border-image-outset: 0 100000px;
   }
 }
 

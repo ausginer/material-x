@@ -1,0 +1,68 @@
+
+import { afterEach, it } from 'vitest';
+import { commands, server, userEvent } from 'vitest/browser';
+import { nextFrame } from '../browser.ts';
+import { createPicker, frames, monthName, nativeButton, offsetOfMonth, open, part, type Picker } from './modal-date-picker.fixtures.ts';
+const TRIES = 3;
+const SHARD = 0; // the runs had a copy of the file for each part
+let count = 0;
+const wait = async (ms: number) => { await new Promise((r) => { setTimeout(r, ms); }); };
+let main: HTMLElement;
+afterEach(async () => { await commands.touch('touchCancel').catch(() => {}); document.documentElement.removeAttribute('dir'); document.body.replaceChildren(); });
+const other = (d: string) => (d === 'rtl' ? 'ltr' : 'rtl');
+const sign = (d: string) => (d === 'rtl' ? -1 : 1);
+const s = (p: Picker) => part(p, '.months');
+const read = (p: Picker) => { void s(p).scrollLeft; };
+const wheel = async (p: Picker, dir: string, x: number) => { await userEvent.wheel(s(p), { delta: { x: sign(dir) * x } }); };
+type Act = (p: Picker, dir: string) => Promise<void> | void;
+const swipe = async (p: Picker, dir: string, total: number, steps: number, hold: number) => { const b = s(p).getBoundingClientRect(); const x = dir === 'rtl' ? b.left + 15 : b.right - 15; const y = b.top + 150; await commands.touch('touchStart', [x, y]); for (let k = 1; k <= steps; k += 1) { await commands.touch('touchMove', [x - sign(dir) * total * k / steps, y]); await nextFrame(); } if (hold) await wait(hold); await commands.touch('touchEnd'); };
+const REST: Record<string, Act> = {
+  'dir there and back, one task, read': (p, d) => { main.dir = other(d); read(p); main.dir = d; },
+  'the same on the host': (p, d) => { p.host.dir = other(d); read(p); p.host.dir = d; },
+  'the same, twice in one task': (p, d) => { for (const _ of [1, 2]) { main.dir = other(d); read(p); main.dir = d; read(p); } },
+  'the same, twice, 500ms apart': async (p, d) => { for (const _ of [1, 2]) { main.dir = other(d); read(p); main.dir = d; await wait(500); } },
+  'dir there and back, next frame': async (p, d) => { main.dir = other(d); await frames(1); main.dir = d; },
+  'dir there and back, 300ms': async (p, d) => { main.dir = other(d); await wait(300); main.dir = d; },
+  'dir once': (p, d) => { main.dir = other(d); },
+  'dir once on the host': (p, d) => { p.host.dir = other(d); },
+  'hidden and shown, one task, read': (p) => { p.host.style.display = 'none'; void document.body.offsetHeight; p.host.style.display = ''; },
+  'hidden, dir changed, shown, one task': (p, d) => { p.host.style.display = 'none'; read(p); main.dir = other(d); p.host.style.display = ''; read(p); main.dir = d; },
+  'block to grid': () => { main.style.display = 'grid'; },
+  'to flex and back': async () => { main.style.display = 'flex'; await frames(2); main.style.display = ''; },
+};
+const USER: Record<string, Act> = {
+  'one wheel of 0.8': (p, d) => wheel(p, d, 288),
+  'one wheel of 120px': (p, d) => wheel(p, d, 120),
+  'one wheel of 240px': (p, d) => wheel(p, d, 240),
+  'three wheels of 120px, 60ms apart': async (p, d) => { for (let k = 0; k < 3; k += 1) { await wheel(p, d, 120); await wait(60); } },
+  'fourteen wheels of 18px, one a frame': async (p, d) => { for (let k = 0; k < 14; k += 1) { await wheel(p, d, 18); await nextFrame(); } },
+  'one wheel of 0.8 back': (p, d) => wheel(p, d, -288),
+  'dir once, 500ms, one wheel of 0.8': async (p, d) => { main.dir = other(d); await wait(500); await wheel(p, other(d), 288); },
+  'next': (p) => { nativeButton(p, '.next').click(); },
+  'dir there and back during next': async (p, d) => { nativeButton(p, '.next').click(); await frames(4); main.dir = other(d); read(p); main.dir = d; },
+  'dir there and back 100ms after a wheel downward': async (p, d) => { await userEvent.wheel(s(p), { delta: { y: 60 } }); await wait(100); main.dir = other(d); read(p); main.dir = d; },
+  ...(server.browser === 'chromium' ? {
+    'a finger by 0.6, held': (p: Picker, d: string) => swipe(p, d, 216, 12, 100),
+    'a finger by 0.3, held': (p: Picker, d: string) => swipe(p, d, 108, 12, 100),
+    'a fast finger by 0.35, 4 moves': (p: Picker, d: string) => swipe(p, d, 126, 4, 0),
+    'a fast finger by 0.35, 2 moves': (p: Picker, d: string) => swipe(p, d, 126, 2, 0),
+  } : {}),
+};
+const SCRIPT: Record<string, Act> = {
+  'scrollBy 360px, smooth': (p, d) => { s(p).scrollBy({ left: sign(d) * 360, behavior: 'smooth' }); },
+  'scrollBy 360px, instant': (p, d) => { s(p).scrollBy({ left: sign(d) * 360, behavior: 'instant' }); },
+  'scrollBy 320px, smooth': (p, d) => { s(p).scrollBy({ left: sign(d) * 320, behavior: 'smooth' }); },
+  'scrollBy 40px, smooth, ten times': async (p, d) => { for (let k = 0; k < 10; k += 1) { s(p).scrollBy({ left: sign(d) * 40, behavior: 'smooth' }); await frames(3); } },
+  'scrollIntoView of the next month': (p, d) => { const own = s(p).getBoundingClientRect().left; [...s(p).querySelectorAll('.month')].find((m) => sign(d) * (m.getBoundingClientRect().left - own) > 100)!.scrollIntoView({ inline: 'start' }); },
+};
+for (const [group, acts] of Object.entries({ REST, USER, SCRIPT })) for (const [name, act] of Object.entries(acts)) for (const dir of ['ltr', 'rtl']) if ((count++ >> 1) % 6 === SHARD) it(group + ' ' + name + ' ' + dir, async ({ task }) => {
+  const line: string[] = [];
+  for (const form of ['three', 'one', 'back']) { const ends: Record<string, number> = {};
+    for (let k = 0; k < TRIES; k += 1) { document.documentElement.dataset['form'] = form; main = document.createElement('main'); main.dir = dir; document.body.append(main);
+      const p = await createPicker({ attributes: { value: '2025-08-17' }, parent: main }); await open(p); await wait(450);
+      await act(p, dir); await wait(1300); const off = offsetOfMonth(p);
+      const key = monthName(p).slice(0, 3) + (monthName(p).endsWith('2025') ? '' : monthName(p).slice(-5)) + (Math.abs(off) < 1 ? '' : ' OFF ' + off.toFixed(0)) + (s(p).classList.contains('free') ? ' free' : '');
+      ends[key] = (ends[key] ?? 0) + 1; document.body.replaceChildren(); }
+    line.push(form + ': ' + Object.entries(ends).map(([m, n]) => m + ' ' + n).join(', ')); }
+  (task.meta as any).probe = (server.browser + ' | ' + group + ' | ' + name + ' | ' + dir + ' | ' + line.join(' | '));
+}, 120000);

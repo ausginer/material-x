@@ -1,0 +1,6 @@
+# chromium 158.0.8127.18, {"width":412,"height":839}
+A5 tap on the field: mx-docked-date-picker > input.input.txt
+A5 boxes: {"open":true,"field":[352,376],"calendar":{"top":392,"bottom":804,"left":46,"right":406},"window":[412,839],"aboveKeyboard":539}
+A6 mx-docked-date-picker, first opening, script/first frame in ms: 34/41, 16/19, 29/36
+A6 mx-modal-date-picker, first opening, script/first frame in ms: 29/32, 20/22, 29/31
+A6 mx-modal-date-range-picker, first opening, script/first frame in ms: 58/65, 57/61, 32/36

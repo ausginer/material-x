@@ -1,0 +1,134 @@
+Each mutation is an edit of the built files, and the rows then read them. The first four are at 5f87811cd, before the element.
+
+## cookie-9-sided not in what the picker loads
+chromium: 3 pass, 1 fail, 59 skipped
+  - #1279: the shapes that the picker brings should draw the swatches of material-x in the project's shape on a page that has none of the shapes itself
+      AssertionError: expected false to be true // Object.is equality
+
+## square not in what the picker loads
+chromium: 3 pass, 1 fail, 59 skipped
+  - #1279: the shapes that the picker brings should draw the swatches of box-quad in the project's shape on a page that has none of the shapes itself
+      AssertionError: expected false to be true // Object.is equality
+
+## cookie-4-sided not in what the picker loads
+chromium: 3 pass, 1 fail, 59 skipped
+  - #1279: the shapes that the picker brings should draw the swatches of drag in the project's shape on a page that has none of the shapes itself
+      AssertionError: expected false to be true // Object.is equality
+
+## circle not in what the picker loads
+chromium: 3 pass, 1 fail, 59 skipped
+  - #1279: the shapes that the picker brings should draw the swatches of core in the project's shape on a page that has none of the shapes itself
+      AssertionError: expected false to be true // Object.is equality
+
+## SE-2: the element's module imported by the chrome's entry
+chromium: 4 pass, 1 fail, 88 skipped
+  - PK2: nothing before use should leave the picker's elements undefined before a press on a page that draws none
+      Error: expected [ 'mx-connected-button-group', …(3) ] to deeply equal []
+
+## SE-3: an element that builds its content anew as it upgrades
+chromium: 8 pass, 6 fail, 79 skipped
+  - PK12: Home's bar should show a stored theme's selection and the dark scheme before its elements are defined, as it draws them once defined
+      Error: expected { seed: 'green', …(3) } to deeply equal { seed: 'violet', …(3) }
+  - PK12: Home's bar should show them in each frame that draws a control, with no transition, while its elements upgrade
+      Error: expected [ { isDefined: false, …(5) }, …(3) ] to deeply equal [ { isDefined: false, …(5) }, …(1) ]
+  - PK12: Home's bar should take a seed pressed before its elements upgrade as a pick, and mark no other from the press on
+      Error: expected { primary: 'rgb(138, 220, 0)', …(48) } to deeply equal { Object (primary, surface-tint, ...) }
+  - PK12: Home's bar should mark the page's seed alone after a step back when another seed was picked elsewhere, and pick the earlier one with one press
+      Error: expected [ { isDefined: false, …(1) }, …(1) ] to deeply equal [ { isDefined: false, …(1) }, …(1) ]
+  - PK12: Home's bar should mark the page's seed alone after a reload when another seed was picked elsewhere, and pick the earlier one with one press
+      Error: expected [ { isDefined: false, …(1) }, …(1) ] to deeply equal [ { isDefined: false, …(1) }, …(1) ]
+  - PK12: Home's bar should show the page's selection and scheme when another tab stores its own while Home loads with a stored theme, keep the theme on a press on Dark, and pick that tab's seed with one press
+      Error: expected [ { isDefined: false, …(5) }, …(3) ] to deeply equal [ { isDefined: false, …(5) }, …(1) ]
+
+## SE-4: one name for the radios of both groups
+chromium: 11 pass, 3 fail, 79 skipped
+  - PK12: Home's bar should show a change in the bar in the popover and in the page's colors
+      Error: expected { seed: undefined, …(3) } to deeply equal { seed: 'coral', …(3) }
+  - PK12: Home's bar should show a change in the popover in the bar
+      Error: expected { seed: undefined, …(3) } to deeply equal { seed: 'violet', …(3) }
+  - PK12: Home's bar should take a seed pressed before its elements upgrade as a pick, and mark no other from the press on
+      Error: expected [ { isDefined: false, …(1) }, …(3) ] to deeply equal [ { isDefined: false, …(1) }, …(2) ]
+
+## SE-2: `site-seeds` alone defined by the chrome's entry
+chromium: 0 pass, 0 fail, 93 skipped
+
+## SE-5: no note of an arrow key
+webkit: 4 pass, 2 fail, 83 skipped
+  - PK10: swatches should draw a focus ring on an element that is not clipped
+      AssertionError: expected { Object (focused, label, ...) } to deeply equal { Object (focused, label, ...) }
+  - PK10: swatches should keep the ring of an arrow key that comes before the opening's toggle
+      Error: expected [ true, 'none' ] to deeply equal [ true, 'solid' ]
+
+## SE-5: the note kept when the popover closes and opens again
+webkit: 5 pass, 1 fail, 83 skipped
+  - PK10: swatches should draw a ring on a swatch that a reopening after a press focuses only where it matches :focus-visible
+      AssertionError: expected { focused: true, …(2) } to deeply equal { focused: true, …(2) }
+
+## SE-5: the note removed after the focus and not before it
+webkit: 5 pass, 1 fail, 83 skipped
+  - PK10: swatches should keep the ring of an arrow key that comes before the opening's toggle
+      Error: expected [ true, 'none' ] to deeply equal [ true, 'solid' ]
+
+## SE-5: the note kept at a press
+webkit: 5 pass, 1 fail, 83 skipped
+  - PK10: swatches should draw no focus ring on a swatch that a pointer chooses after an arrow key
+      Error: expected [ true, 'solid' ] to deeply equal [ true, 'none' ]
+
+## SE-5: no note of an arrow key
+chromium: 5 pass, 1 fail, 87 skipped
+  - PK10: swatches should keep the ring of an arrow key that comes before the opening's toggle
+      Error: expected [ true, 'none' ] to deeply equal [ true, 'solid' ]
+
+## SE-5: the note kept when the popover closes and opens again
+chromium: 5 pass, 1 fail, 87 skipped
+  - PK10: swatches should draw a ring on a swatch that a reopening after a press focuses only where it matches :focus-visible
+      AssertionError: expected { focused: true, …(2) } to deeply equal { focused: true, …(2) }
+
+## SE-5: the note removed after the focus and not before it
+chromium: 5 pass, 1 fail, 87 skipped
+  - PK10: swatches should keep the ring of an arrow key that comes before the opening's toggle
+      Error: expected [ true, 'none' ] to deeply equal [ true, 'solid' ]
+
+## SE-5: the note kept at a press
+chromium: 5 pass, 1 fail, 87 skipped
+  - PK10: swatches should draw no focus ring on a swatch that a pointer chooses after an arrow key
+      Error: expected [ true, 'solid' ] to deeply equal [ true, 'none' ]
+
+## SE-2: `site-seeds` alone defined by the chrome's entry
+chromium: 3 pass, 2 fail, 88 skipped
+  - PK2: nothing before use should leave the picker's elements undefined before a press on a page that draws none
+      Error: expected [ 'site-seeds' ] to deeply equal []
+  - PK2: nothing before use should load the picker's script and the schemes on the first press
+      Error: Test timed out in 30000ms.
+
+## SE-1, with the element: cookie-9-sided not in what the picker loads
+chromium: 3 pass, 1 fail, 59 skipped
+  - #1279: the shapes that the picker brings should draw the swatches of material-x in the project's shape on a page that has none of the shapes itself
+      AssertionError: expected false to be true // Object.is equality
+
+## SE-1, with the element: square not in what the picker loads
+chromium: 3 pass, 1 fail, 59 skipped
+  - #1279: the shapes that the picker brings should draw the swatches of box-quad in the project's shape on a page that has none of the shapes itself
+      AssertionError: expected false to be true // Object.is equality
+
+## SE-1, with the element: cookie-4-sided not in what the picker loads
+chromium: 3 pass, 1 fail, 59 skipped
+  - #1279: the shapes that the picker brings should draw the swatches of drag in the project's shape on a page that has none of the shapes itself
+      AssertionError: expected false to be true // Object.is equality
+
+## SE-1, with the element: circle not in what the picker loads
+chromium: 3 pass, 1 fail, 59 skipped
+  - #1279: the shapes that the picker brings should draw the swatches of core in the project's shape on a page that has none of the shapes itself
+      AssertionError: expected false to be true // Object.is equality
+
+## PL-6: a state written on site-seeds before the elements upgrade
+chromium: 2 pass, 2 fail, 74 skipped
+  - PL-6: the site should write no element's state on /material-x/ at 412px before the elements upgrade
+      Error: expected [ 'site-seeds: null became keyed' ] to deeply equal []
+  - PL-6: the site should write no element's state on /material-x/ at 1280px before the elements upgrade
+      Error: expected [ 'site-seeds: null became keyed' ] to deeply equal []
+
+## #1278: the bar's rule names the class that the group no longer has
+chromium: 15 pass, 1 fail, 109 skipped
+  - #1278: the recolor bar's lines should never have more lines in a wider window
+      AssertionError: expected [ 5, 4, 4, 3, 4, 4, 3, 3, 3, 2, …(3) ] to deeply equal [ 5, 4, 4, 4, 4, 3, 3, 3, 3, 2, …(3) ]

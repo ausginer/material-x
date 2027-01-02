@@ -1,0 +1,11 @@
+/** The HTML that two link cards and an icon link add to a page, and how long the component pages are in a phone's window. */
+import { createRequire } from 'node:module'; import { serve } from './serve.ts'; import { readFileSync, readdirSync, existsSync } from 'node:fs'; import { brotliCompressSync, gzipSync } from 'node:zlib';
+const [,, dir, root]=process.argv; const d=dir+'/material-x/';
+const cut=(h:string,tag:string,from=0)=>{const i=h.indexOf('<'+tag,from),e=h.indexOf('</'+tag+'>',i)+tag.length+3;return h.slice(i,e)};
+const comp=readFileSync(d+'components/buttons/index.html','utf8'),spec=readFileSync(d+'spec/components/buttons/index.html','utf8');
+const n=comp.indexOf('class="neighbors"');const card=cut(comp,'mx-link-card',n);const icon=cut(spec,'mx-link-icon-button');
+console.log('mx-link-card',card.length,'mx-link-icon-button',icon.length);
+const gz=(s:string)=>gzipSync(s).length;const added=spec.replace('<aside',()=>card+card+icon+'<aside');console.log('Buttons spec page',spec.length,'gzip',gz(spec),'with two cards and the button',added.length,'gzip',gz(added));
+const pw=createRequire(root+'/package.json')('playwright');const s=await serve(dir!);const b=await pw.chromium.launch();const p=await b.newPage({viewport:{width:390,height:844}});await p.route((u:URL)=>u.origin!==s.origin,(r:any)=>r.abort());
+const w:any[]=[];for(const c of readdirSync(d+'components')){if(!existsSync(d+'components/'+c+'/index.html'))continue;await p.goto(s.origin+'/material-x/components/'+c+'/');const o=await p.evaluate(()=>[...document.querySelectorAll('.section-bar mx-link-tab')].map(t=>{const h=t.getAttribute('href')!;for(const x of document.querySelectorAll<HTMLElement>('.component-section'))x.style.display='#'+x.id===h?'block':'none';return[h,+(document.documentElement.scrollHeight/innerHeight).toFixed(1)]}));w.push([c,o[0]![1],Math.max(...o.map(x=>x[1] as number))]);}
+const m=(i:number)=>{const v=w.map(x=>x[i]).sort((a,b)=>a-b);return 'median '+v[v.length>>1]+' max '+v.at(-1)};console.log('component pages',w.length,'windows with Playground',m(1),'| with the longest section',m(2));await b.close();s.close();

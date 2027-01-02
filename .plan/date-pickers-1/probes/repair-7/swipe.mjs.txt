@@ -1,0 +1,41 @@
+
+import {bundle,engines,setZoom,WT} from './lib.mjs';
+const code=await bundle(`
+import {draggable} from '${WT}/packages/drag/draggable.js';
+const box=document.querySelector('#s'),t=document.querySelector('#t');const items=[...t.children];
+let row=1507;window.log=[];
+const draw=()=>{items.forEach((it,i)=>{it.textContent=row-1+i;it.style.setProperty('--i',i-1);});};draw();
+window.row=()=>row;
+const rtl=()=>getComputedStyle(box).direction==='rtl';
+draggable(box,{admit:()=>({item:box}),activate(drag){const m=[];const w=box.getBoundingClientRect().width;
+ drag.use(()=>{t.style.removeProperty('--x');});
+ const f=()=>{m.push([drag.x,drag.timeStamp]);while(m.length>2&&drag.timeStamp-m[0][1]>50)m.shift();t.style.setProperty('--x',(drag.x-drag.originX)/w);};
+ return {start:f,move:f,settle(o){if(o.type!=='skipped'){log.push(o.type+' '+(o.origin??''));return;}const d=(drag.x-drag.originX)/w,l=m.at(-1),e=l[1]-m[0][1],v=e>0?(l[0]-m[0][0])/e:0;
+  const go=Math.abs(v)>.5?Math.sign(v):Math.abs(d)>.5?Math.sign(d):0;row+=(rtl()?1:-1)*go;draw();}};}});
+box.addEventListener('click',()=>log.push('click'));
+`);
+import('node:zlib').then(()=>{});
+const html=(dir)=>'<!doctype html><html dir="'+dir+'"><meta name=viewport content="width=device-width"><style>body{margin:0;height:3000px}#s{position:relative;overflow:clip;width:360px;height:300px;touch-action:pan-y pinch-zoom;user-select:none}#t{position:absolute;inset:0;translate:calc(var(--x,0)*100%)}#t>*{position:absolute;inset-block:0;width:100%;inset-inline-start:calc(var(--i)*100%)}</style><main id=w><div id=s><div id=t><b></b><b></b><b></b></div></div></main>';
+const st=()=>{const b=s.getBoundingClientRect();const it=[...t.children].map(e=>[e.textContent,Math.round((e.getBoundingClientRect().left-b.left)*10)/10,Math.round(e.getBoundingClientRect().width/b.width*1000)/1000]).filter(([,x,w])=>Math.abs(x)<b.width);return [row(),JSON.stringify(it),log.splice(0).join('+'),'page '+scrollY].join(' ');};
+const acts={
+ 'nothing':()=>{},'an ancestor from block to grid':()=>{w.style.display='grid';},
+ 'hidden and shown in one task, with a read of the layout':()=>{w.style.display='none';void w.offsetHeight;w.style.display='';void w.offsetHeight;},
+ 'content-visibility: hidden for 300ms':async()=>{w.style.contentVisibility='hidden';await new Promise(r=>setTimeout(r,300));w.style.contentVisibility='';},
+ 'dir turned on an ancestor':()=>{w.dir=getComputedStyle(w).direction==='rtl'?'ltr':'rtl';},'CSS zoom 1.25':()=>{w.style.zoom=1.25;},'page zoom 1.25':null};
+for(const [name,type] of Object.entries(engines)){const b=await type.launch();console.log('## '+name+' '+b.version());
+ for(const dir of ['ltr','rtl']){
+  for(const when of ['at rest','during a swipe of 100px, which then ends'])for(const [act,fn] of Object.entries(acts)){if(!fn&&name!=='webkit')continue;
+   const c=await b.newContext({viewport:{width:600,height:700}});const p=await c.newPage();await p.setContent(html(dir));await p.addScriptTag({content:code});const x0=dir==='rtl'?400:200;
+   if(when!=='at rest'){await p.mouse.move(x0,100);await p.mouse.down();await p.mouse.move(x0-50,100,{steps:5});await p.mouse.move(x0-100,100,{steps:5});}
+   if(fn)await p.evaluate(fn);else await setZoom(p,1.25);await p.waitForTimeout(400);if(when!=='at rest')await p.mouse.up();await p.waitForTimeout(200);
+   console.log(dir,when,'|',act,'|',await p.evaluate(st));await c.close();}
+  const c=await b.newContext({viewport:{width:600,height:700}});const p=await c.newPage();await p.setContent(html(dir));await p.addScriptTag({content:code});const x0=dir==='rtl'?400:200;
+  const sw=async(from,to,steps,pause=0)=>{await p.mouse.move(from,100);await p.mouse.down();for(let i=1;i<=steps;i++){await p.mouse.move(from+(to-from)*i/steps,100);if(pause)await p.waitForTimeout(pause);}await p.mouse.up();await p.waitForTimeout(50);return p.evaluate(st);};
+  console.log(dir,'mouse, slow, past half:',await sw(x0+100,x0-120,10,30));console.log(dir,'mouse, slow, less than half:',await sw(x0+100,x0,10,30));console.log(dir,'mouse, fast and short:',await sw(x0+60,x0-20,3));await p.mouse.click(x0,100);console.log(dir,'press alone:',await p.evaluate(st));await c.close();}
+ if(name==='chromium'){const c=await b.newContext({viewport:{width:412,height:780},hasTouch:true,isMobile:true});const p=await c.newPage();await p.setContent(html('ltr'));await p.addScriptTag({content:code});const d=await c.newCDPSession(p);
+  const T=(type,pts)=>d.send('Input.dispatchTouchEvent',{type,touchPoints:pts.map(([x,y,id=0])=>({x,y,id}))});
+  const go=async(pts,ms)=>{for(const q of pts){await T('touchMove',q);await p.waitForTimeout(ms);}};
+  await T('touchStart',[[300,100]]);await go([[[260,102]],[[200,104]],[[140,104]],[[60,104]]],30);await T('touchEnd',[]);await p.waitForTimeout(100);console.log('touch, a swipe across:',await p.evaluate(st));
+  await T('touchStart',[[200,250]]);await go([[[202,220]],[[204,150]],[[204,80]]],30);await T('touchEnd',[]);await p.waitForTimeout(600);console.log('touch, a pan down over the months:',await p.evaluate(st));await p.evaluate(()=>scrollTo(0,0));
+  await T('touchStart',[[300,100]]);await go([[[260,102]],[[200,104]]],30);await T('touchStart',[[200,104,0],[200,500,1]]);await p.waitForTimeout(100);await T('touchEnd',[[200,500,1]]);await p.waitForTimeout(100);await T('touchEnd',[]);await p.waitForTimeout(400);console.log('touch, a second finger elsewhere, the first leaves and then the second:',await p.evaluate(st));await c.close();}
+ await b.close();}

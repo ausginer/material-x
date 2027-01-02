@@ -115,9 +115,15 @@
 }
 
 /* The handle: a button as wide as the sheet, whose visible part is centered
- * with the set's padding above and below it. Without `handle`, it isn't
- * drawn and takes no focus. */
+ * with its padding above and below it. Without `handle`, it isn't drawn and
+ * takes no focus.
+ *
+ * Its target is taller than its box and reaches over the content's start. The
+ * shared `press-target` would center it on the box, so a part would be above
+ * the sheet. */
 .handle {
+  position: relative;
+  z-index: 1;
   display: none;
   flex: none;
   box-sizing: content-box;
@@ -143,6 +149,14 @@
     background-color: var(--_drag-handle-color);
   }
 
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0 0 auto;
+    block-size: var(--_drag-handle-target-height);
+    border-radius: inherit;
+  }
+
   &:focus-visible {
     outline: none;
   }
@@ -164,8 +178,11 @@
 }
 
 /* The content's scrolling doesn't reach the page. The scroller isn't the slot,
- * which Chromium doesn't make a Tab stop for the keyboard to scroll. */
+ * which Chromium doesn't make a Tab stop for the keyboard to scroll. It is a
+ * stacking context, so that no `z-index` in the content covers the handle's
+ * target. */
 .content {
+  isolation: isolate;
   flex: 1 1 auto;
   min-block-size: 0;
   overflow: auto;

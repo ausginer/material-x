@@ -1,0 +1,36 @@
+import { expect, it } from 'vitest';
+import { commands, server } from 'vitest/browser';
+import { capture, nextFrame, whenFontsReady } from './browser.ts';
+import { barOf, createTabs, implOf, indicatorOf } from './tabs/tabs.fixtures.ts';
+const out = (k: string, v: unknown) => console.log('PROBE ' + server.browser + ' ' + k + ' ' + JSON.stringify(v));
+const LAB = ['First destination', 'Second destination', 'Third destination', 'Fourth destination'];
+const px = (im: ImageData, x: number, y: number) => [...im.data.slice((y * im.width + x) * 4, (y * im.width + x) * 4 + 3)].join(' ');
+const hash = (d: Uint8ClampedArray) => { let h = 5381; for (const v of d) h = ((h * 33) ^ v) >>> 0; return h.toString(16); };
+it.skipIf(server.browser === 'webkit').each([0.5, 0.67, 0.8, 0.9, 1, 1.1, 1.25, 1.5, 1.75])('gap %s', { tags: ['playwright'] }, async (zoom) => {
+  for (const forced of [true, false]) { await commands.emulateForcedColors(forced);
+  for (const layout of [undefined, 'scrollable'] as const) {
+    const seen: string[] = [];
+    for (let i = 0; i < 10; i++) {
+      const wrap = document.createElement('div'); wrap.style.cssText = 'padding: 20px; inline-size: 440px; background: Canvas'; document.body.append(wrap);
+      const { tabs, items } = await createTabs({ layout, width: 200, labels: LAB, selected: 0, panels: 0, parent: wrap });
+      tabs.style.zoom = String(zoom); tabs.style.marginTop = i / 10 / zoom + 'px'; await nextFrame();
+      const im = await capture(wrap); const h = 20 + 48 * zoom; const w = wrap.getBoundingClientRect();
+      const ind = indicatorOf(items[0]!).getBoundingClientRect(); const b = barOf(tabs).getBoundingClientRect();
+      const xi = Math.round((ind.left + ind.right) / 2 - w.left); const xe = Math.round(b.right - w.left) - 5;
+      const bar = px(im, xe, Math.round(h) - 6);
+      let line = 0; let top = -1; for (let y = Math.round(h) - 4; y < h + 4 && y < im.height; y++) if (px(im, xe, y) !== bar && px(im, xe, y) !== px(im, 2, y)) { line++; if (top < 0) top = y; }
+      let gap = 0; if (top > 0) for (let y = top - 1; y > top - 4 && px(im, xi, y) === bar; y--) gap++;
+      seen.push(line + (gap ? 'g' + gap : ''));
+      wrap.remove();
+    }
+    out('gap ' + zoom + (forced ? ' forced ' : ' plain ') + (layout ?? 'fixed'), seen.join(' '));
+  } }
+  await commands.emulateForcedColors(false); expect(true).toBe(true);
+});
+it.skipIf(server.browser === 'webkit')('hash', { tags: ['playwright'] }, async () => {
+  const res: string[] = [];
+  for (const forced of [true, false]) { await commands.emulateForcedColors(forced);
+  for (const variant of [undefined, 'secondary'] as const) for (const layout of [undefined, 'scrollable'] as const) for (const icon of [undefined, 'flight']) {
+    const { tabs } = await createTabs({ variant, layout, icon, width: 400, selected: 1 }); await whenFontsReady(); await nextFrame(); res.push(hash((await capture(tabs)).data)); tabs.remove(); } }
+  await commands.emulateForcedColors(false); out('hash', res.join(' ')); expect(true).toBe(true);
+});

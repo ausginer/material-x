@@ -1,0 +1,411 @@
+The architect's probes for reviewer-12 and reviewer-13 of the second recheck of
+#1329, 2026-12-31, on 6edd32abc, in Playwright's Chromium and Firefox, one run at
+a time. The source is unchanged: each form below replaced the bar's sheet for its
+runs, and the sheet was restored after them. The two probes run from
+packages/material-x/tests/, with the reporter `default` and `--silent=false`.
+
+# The forms
+current      the sheet of 6edd32abc
+border       the line's box has a border of the divider's thickness and no size of its own
+box+border   the line's box has the divider's thickness as its size, with a border of that thickness inside it
+own element  box+border, on an element of the bar's template that only forced colors display, in a bar with `contain: layout` in place of `position: relative`
+gradient     outside forced colors, a gradient over the whole bar with a hard stop at the divider's thickness
+main         the bar's sheet of origin/main at 8259bc0b1, with the branch's tab
+
+# line-zoom.browser.test.ts.txt: ten positions, 0.1px apart, for each zoom
+The number is the count of the line's pixel rows, and 0 is no line. g1 is one row of the
+bar's background between the indicator and the line. "plain" is without forced colors.
+
+## firefox, current
+gap 0.5 forced fixed "0 0 0 0 0 1 1 1 1 1"
+gap 0.5 forced scrollable "0 0 0 0 0 1 1 1 1 1"
+gap 0.5 plain fixed "0 0 0 0 0 1 1 1 1 1"
+gap 0.5 plain scrollable "0 0 0 0 0 1 1 1 1 1"
+gap 0.67 forced fixed "0 0 0 0 1 1 1 1 1 1"
+gap 0.67 forced scrollable "0 0 0 0 1 1 1 1 1 1"
+gap 0.67 plain fixed "0 0 0 0 1 1 1 1 1 1"
+gap 0.67 plain scrollable "0 0 0 0 1 1 1 1 1 1"
+gap 0.8 forced fixed "0 1 1 1 1 1 1 1 1 0"
+gap 0.8 forced scrollable "0 1 1 1 1 1 1 1 1 0"
+gap 0.8 plain fixed "0 1 1 1 1 1 1 1 1 0"
+gap 0.8 plain scrollable "0 1 1 1 1 1 1 1 1 0"
+gap 0.9 forced fixed "1 1 0 1 1 1 1 1 1 1"
+gap 0.9 forced scrollable "1 1 0 1 1 1 1 1 1 1"
+gap 0.9 plain fixed "1 1 0 1 1 1 1 1 1 1"
+gap 0.9 plain scrollable "1 1 0 1 1 1 1 1 1 1"
+gap 1 forced fixed "1 1 1 1 1 1 1 1 1 1"
+gap 1 forced scrollable "1 1 1 1 1 1 1 1 1 1"
+gap 1 plain fixed "1 1 1 1 1 1 1 1 1 1"
+gap 1 plain scrollable "1 1 1 1 1 1 1 1 1 1"
+gap 1.1 forced fixed "1 1 1 1 1 1 1 2 1 1"
+gap 1.1 forced scrollable "1 1 1 1 1 1 1 2 1 1"
+gap 1.1 plain fixed "1 1 1 1 1 1 1 2 1 1"
+gap 1.1 plain scrollable "1 1 1 1 1 1 1 2 1 1"
+gap 1.25 forced fixed "1 1 1 1 1 2 2 2 1 1"
+gap 1.25 forced scrollable "1 1 1 1 1 2 2 2 1 1"
+gap 1.25 plain fixed "1 1 1 1 1 2 2 2 1 1"
+gap 1.25 plain scrollable "1 1 1 1 1 2 2 2 1 1"
+gap 1.5 forced fixed "1 1 1 1 1 2 2 2 2 2"
+gap 1.5 forced scrollable "1 1 1 1 1 2 2 2 2 2"
+gap 1.5 plain fixed "1 1 1 1 1 2 2 2 2 2"
+gap 1.5 plain scrollable "1 1 1 1 1 2 2 2 2 2"
+gap 1.75 forced fixed "2 2 2 1 1 2 2 2 2 2"
+gap 1.75 forced scrollable "2 2 2 1 1 2 2 2 2 2"
+gap 1.75 plain fixed "2 2 2 1 1 2 2 2 2 2"
+gap 1.75 plain scrollable "2 2 2 1 1 2 2 2 2 2"
+Tests  10 passed (10)
+
+## firefox, border, forced colors
+gap 0.5 forced fixed "1 1 1 1 1 1 1 1 1 1"
+gap 0.5 forced scrollable "1 1 1 1 1 1 1 1 1 1"
+gap 0.67 forced fixed "1 1 1 1 1 1 1 1 1 1"
+gap 0.67 forced scrollable "1 1 1 1 1 1 1 1 1 1"
+gap 0.8 forced fixed "1 1 1 1 1 1 1 1 1 1"
+gap 0.8 forced scrollable "1 1 1 1 1 1 1 1 1 1"
+gap 0.9 forced fixed "1 1 1 1 1 1 1 1 1 1"
+gap 0.9 forced scrollable "1 1 1 1 1 1 1 1 1 1"
+gap 1 forced fixed "1 1 1 1 1 1 1 1 1 1"
+gap 1 forced scrollable "1 1 1 1 1 1 1 1 1 1"
+gap 1.1 forced fixed "1 1 1 1 1 1 1 1g1 1 1"
+gap 1.1 forced scrollable "1 1 1 1 1 1 1 1g1 1 1"
+gap 1.25 forced fixed "1 1 1 1 1 1g1 1g1 1g1 1 1"
+gap 1.25 forced scrollable "1 1 1 1 1 1g1 1g1 1g1 1 1"
+gap 1.5 forced fixed "1 1 1 1 1 1g1 1g1 1g1 1g1 1g1"
+gap 1.5 forced scrollable "1 1 1 1 1 1g1 1g1 1g1 1g1 1g1"
+gap 1.75 forced fixed "1g1 1g1 1g1 1 1 1g1 1g1 1g1 1g1 1g1"
+gap 1.75 forced scrollable "1g1 1g1 1g1 1 1 1g1 1g1 1g1 1g1 1g1"
+
+## firefox, box+border, forced colors
+gap 0.5 forced fixed "1 1 1 1 1 1 1 1 1 1"
+gap 0.5 forced scrollable "1 1 1 1 1 1 1 1 1 1"
+gap 0.67 forced fixed "1 1 1 1 1 1 1 1 1 1"
+gap 0.67 forced scrollable "1 1 1 1 1 1 1 1 1 1"
+gap 0.8 forced fixed "1 1 1 1 1 1 1 1 1 1"
+gap 0.8 forced scrollable "1 1 1 1 1 1 1 1 1 1"
+gap 0.9 forced fixed "1 1 1 1 1 1 1 1 1 1"
+gap 0.9 forced scrollable "1 1 1 1 1 1 1 1 1 1"
+gap 1 forced fixed "1 1 1 1 1 1 1 1 1 1"
+gap 1 forced scrollable "1 1 1 1 1 1 1 1 1 1"
+gap 1.1 forced fixed "1 1 1 1 1 1 1 2 1 1"
+gap 1.1 forced scrollable "1 1 1 1 1 1 1 2 1 1"
+gap 1.25 forced fixed "1 1 1 1 1 2 2 2 1 1"
+gap 1.25 forced scrollable "1 1 1 1 1 2 2 2 1 1"
+gap 1.5 forced fixed "1 1 1 1 1 2 2 2 2 2"
+gap 1.5 forced scrollable "1 1 1 1 1 2 2 2 2 2"
+gap 1.75 forced fixed "2 2 2 1 1 2 2 2 2 2"
+gap 1.75 forced scrollable "2 2 2 1 1 2 2 2 2 2"
+
+## firefox, own element, forced colors
+gap 0.5 forced fixed "1 1 1 1 1 1 1 1 1 1"
+gap 0.5 forced scrollable "1 1 1 1 1 1 1 1 1 1"
+gap 0.67 forced fixed "1 1 1 1 1 1 1 1 1 1"
+gap 0.67 forced scrollable "1 1 1 1 1 1 1 1 1 1"
+gap 0.8 forced fixed "1 1 1 1 1 1 1 1 1 1"
+gap 0.8 forced scrollable "1 1 1 1 1 1 1 1 1 1"
+gap 0.9 forced fixed "1 1 1 1 1 1 1 1 1 1"
+gap 0.9 forced scrollable "1 1 1 1 1 1 1 1 1 1"
+gap 1 forced fixed "1 1 1 1 1 1 1 1 1 1"
+gap 1 forced scrollable "1 1 1 1 1 1 1 1 1 1"
+gap 1.1 forced fixed "1 1 1 1 1 1 1 2 1 1"
+gap 1.1 forced scrollable "1 1 1 1 1 1 1 2 1 1"
+gap 1.25 forced fixed "1 1 1 1 1 2 2 2 1 1"
+gap 1.25 forced scrollable "1 1 1 1 1 2 2 2 1 1"
+gap 1.5 forced fixed "1 1 1 1 1 2 2 2 2 2"
+gap 1.5 forced scrollable "1 1 1 1 1 2 2 2 2 2"
+gap 1.75 forced fixed "2 2 2 1 1 2 2 2 2 2"
+gap 1.75 forced scrollable "2 2 2 1 1 2 2 2 2 2"
+
+## firefox, main
+gap 0.5 forced fixed "1 1 1 1 1 1 1 1 1 1"
+gap 0.5 forced scrollable "1 1 1 1 1 1 1 1 1 1"
+gap 0.5 plain fixed "1 1 1 1 1 0 0 0 0 0"
+gap 0.5 plain scrollable "1 1 1 1 1 0 0 0 0 0"
+gap 0.67 forced fixed "1 1 1 1 1 1 1 1 1 1"
+gap 0.67 forced scrollable "1 1 1 1 1 1 1 1 1 1"
+gap 0.67 plain fixed "1 1 1 1 1 1 1 0 0 0"
+gap 0.67 plain scrollable "1 1 1 1 1 1 1 0 0 0"
+gap 0.8 forced fixed "1 1 1 1 1 1 1 1 1 1"
+gap 0.8 forced scrollable "1 1 1 1 1 1 1 1 1 1"
+gap 0.8 plain fixed "1 1 1 1 1 1 1 0 0 1"
+gap 0.8 plain scrollable "1 1 1 1 1 1 1 0 0 1"
+gap 0.9 forced fixed "1 1 1 1 1 1 1 1 1 1"
+gap 0.9 forced scrollable "1 1 1 1 1 1 1 1 1 1"
+gap 0.9 plain fixed "1 0 1 1 1 1 1 1 1 1"
+gap 0.9 plain scrollable "1 0 1 1 1 1 1 1 1 1"
+gap 1 forced fixed "1 1 1 1 1 1 1 1 1 1"
+gap 1 forced scrollable "1 1 1 1 1 1 1 1 1 1"
+gap 1 plain fixed "1 1 1 1 1 1 1 1 1 1"
+gap 1 plain scrollable "1 1 1 1 1 1 1 1 1 1"
+gap 1.1 forced fixed "1 1 1 1 1 1 1 1 1 1"
+gap 1.1 forced scrollable "1 1 1 1 1 1 1 1 1 1"
+gap 1.1 plain fixed "1 1 1 1 1 1 1 1 2 1"
+gap 1.1 plain scrollable "1 1 1 1 1 1 1 1 2 1"
+gap 1.25 forced fixed "1 1 1 1 1 1 1 1 1 1"
+gap 1.25 forced scrollable "1 1 1 1 1 1 1 1 1 1"
+gap 1.25 plain fixed "1 1 1 1 1 1 1 1 2 2"
+gap 1.25 plain scrollable "1 1 1 1 1 1 1 1 2 2"
+gap 1.5 forced fixed "1 1 1 1 1 1 1 1 1 1"
+gap 1.5 forced scrollable "1 1 1 1 1 1 1 1 1 1"
+gap 1.5 plain fixed "2 2 2 2 2 1 1 1 1 1"
+gap 1.5 plain scrollable "2 2 2 2 2 1 1 1 1 1"
+gap 1.75 forced fixed "1 1 1 1 1 1 1 1 1 1"
+gap 1.75 forced scrollable "1 1 1 1 1 1 1 1 1 1"
+gap 1.75 plain fixed "1 1 1 2 2 2 2 2 2 2"
+gap 1.75 plain scrollable "1 1 1 2 2 2 2 2 2 2"
+Tests  10 passed (10)
+
+## chromium, current
+gap 0.5 forced fixed "1 1 1 1 1 1 1 1 1 1"
+gap 0.5 forced scrollable "0 0 0 0 0 1 1 1 1 1"
+gap 0.5 plain fixed "0 1 1 1 1 1 1 1 1 1"
+gap 0.5 plain scrollable "0 1 1 1 1 1 1 1 1 1"
+gap 0.67 forced fixed "1 1 1 1 1 1 1 1 1 1"
+gap 0.67 forced scrollable "1 0 0 0 1 1 1 1 1 1"
+gap 0.67 plain fixed "1 1 1 1 1 1 1 1 1 1"
+gap 0.67 plain scrollable "1 1 1 1 1 1 1 1 1 1"
+gap 0.8 forced fixed "1 1 1 1 1 1 1 1 1 1"
+gap 0.8 forced scrollable "0 0 1 1 1 1 1 1 1 1"
+gap 0.8 plain fixed "1 1 1 1 1 1 1 1 1 1"
+gap 0.8 plain scrollable "1 1 1 1 1 1 1 1 1 1"
+gap 0.9 forced fixed "1 1 1 1 1 1 1 1 1 1"
+gap 0.9 forced scrollable "1 1 1 0 1 1 1 1 1 1"
+gap 0.9 plain fixed "1 1 1 1 1 1 1 1 1 1"
+gap 0.9 plain scrollable "1 1 1 1 1 1 1 1 1 1"
+gap 1 forced fixed "1 1 1 1 1 1 1 1 1 1"
+gap 1 forced scrollable "1 1 1 1 1 1 1 1 1 1"
+gap 1 plain fixed "1 1 1 1 1 1 1 1 1 1"
+gap 1 plain scrollable "1 1 1 1 1 1 1 1 1 1"
+gap 1.1 forced fixed "1 1 1 1 1 1 1 1 2 1"
+gap 1.1 forced scrollable "1 1 1 1 1 1 1 1 2 1"
+gap 1.1 plain fixed "1 1 1 1 1 1 1 1 1 1"
+gap 1.1 plain scrollable "1 1 1 1 1 1 1 1 1 1"
+gap 1.25 forced fixed "1 1 1 1 1 2 2 2 1 1"
+gap 1.25 forced scrollable "1 1 1 1 1 2 2 2 1 1"
+gap 1.25 plain fixed "1 1 1 1 1 1 1 1 1 1"
+gap 1.25 plain scrollable "1 1 1 1 1 1 1 1 1 1"
+gap 1.5 forced fixed "1 1 1 1 1 1 2 2 2 2"
+gap 1.5 forced scrollable "1 1 1 1 1 1 2 2 2 2"
+gap 1.5 plain fixed "1 1 1 1 1 1 2 2 2 2"
+gap 1.5 plain scrollable "1 1 1 1 1 1 2 2 2 2"
+gap 1.75 forced fixed "2 2 2 1 1 1 2 2 2 2"
+gap 1.75 forced scrollable "2 2 2 1 1 1 2 2 2 2"
+gap 1.75 plain fixed "2 2 2 1 1 1 2 2 2 2"
+gap 1.75 plain scrollable "2 2 2 1 1 1 2 2 2 2"
+Tests  10 passed (10)
+
+## chromium, border, forced colors
+gap 0.5 forced fixed "1 1 1 1 1 1 1 1 1 1"
+gap 0.5 forced scrollable "1 1 1 1 1 1 1 1 1 1"
+gap 0.67 forced fixed "1 1 1 1 1 1 1 1 1 1"
+gap 0.67 forced scrollable "1 1 1 1 1 1 1 1 1 1"
+gap 0.8 forced fixed "1 1 1 1 1 1 1 1 1 1"
+gap 0.8 forced scrollable "1 1 1 1 1 1 1 1 1 1"
+gap 0.9 forced fixed "1 1 1 1 1 1 1 1 1 1"
+gap 0.9 forced scrollable "1 1 1 1 1 1 1 1 1 1"
+gap 1 forced fixed "1 1 1 1 1 1 1 1 1 1"
+gap 1 forced scrollable "1 1 1 1 1 1 1 1 1 1"
+gap 1.1 forced fixed "1 1 1 1 1 1 1 1 1g1 1"
+gap 1.1 forced scrollable "1 1 1 1 1 1 1 1 1g1 1"
+gap 1.25 forced fixed "1 1 1 1 1 1g1 1g1 1g1 1 1"
+gap 1.25 forced scrollable "1 1 1 1 1 1g1 1g1 1g1 1 1"
+gap 1.5 forced fixed "1 1 1 1 1 1 1g1 1g1 1g1 1g1"
+gap 1.5 forced scrollable "1 1 1 1 1 1 1g1 1g1 1g1 1g1"
+gap 1.75 forced fixed "1g1 1g1 1g1 1 1 1 1g1 1g1 1g1 1g1"
+gap 1.75 forced scrollable "1g1 1g1 1g1 1 1 1 1g1 1g1 1g1 1g1"
+
+## chromium, box+border, forced colors
+gap 0.5 forced fixed "1 1 1 1 1 1 1 1 1 1"
+gap 0.5 forced scrollable "1 1 1 1 1 1 1 1 1 1"
+gap 0.67 forced fixed "1 1 1 1 1 1 1 1 1 1"
+gap 0.67 forced scrollable "1 1 1 1 1 1 1 1 1 1"
+gap 0.8 forced fixed "1 1 1 1 1 1 1 1 1 1"
+gap 0.8 forced scrollable "1 1 1 1 1 1 1 1 1 1"
+gap 0.9 forced fixed "1 1 1 1 1 1 1 1 1 1"
+gap 0.9 forced scrollable "1 1 1 1 1 1 1 1 1 1"
+gap 1 forced fixed "1 1 1 1 1 1 1 1 1 1"
+gap 1 forced scrollable "1 1 1 1 1 1 1 1 1 1"
+gap 1.1 forced fixed "1 1 1 1 1 1 1 1 2 1"
+gap 1.1 forced scrollable "1 1 1 1 1 1 1 1 2 1"
+gap 1.25 forced fixed "1 1 1 1 1 2 2 2 1 1"
+gap 1.25 forced scrollable "1 1 1 1 1 2 2 2 1 1"
+gap 1.5 forced fixed "1 1 1 1 1 1 2 2 2 2"
+gap 1.5 forced scrollable "1 1 1 1 1 1 2 2 2 2"
+gap 1.75 forced fixed "2 2 2 1 1 1 2 2 2 2"
+gap 1.75 forced scrollable "2 2 2 1 1 1 2 2 2 2"
+
+## chromium, own element, forced colors
+gap 0.5 forced fixed "1 1 1 1 1 1 1 1 1 1"
+gap 0.5 forced scrollable "1 1 1 1 1 1 1 1 1 1"
+gap 0.67 forced fixed "1 1 1 1 1 1 1 1 1 1"
+gap 0.67 forced scrollable "1 1 1 1 1 1 1 1 1 1"
+gap 0.8 forced fixed "1 1 1 1 1 1 1 1 1 1"
+gap 0.8 forced scrollable "1 1 1 1 1 1 1 1 1 1"
+gap 0.9 forced fixed "1 1 1 1 1 1 1 1 1 1"
+gap 0.9 forced scrollable "1 1 1 1 1 1 1 1 1 1"
+gap 1 forced fixed "1 1 1 1 1 1 1 1 1 1"
+gap 1 forced scrollable "1 1 1 1 1 1 1 1 1 1"
+gap 1.1 forced fixed "1 1 1 1 1 1 1 1 2 1"
+gap 1.1 forced scrollable "1 1 1 1 1 1 1 1 2 1"
+gap 1.25 forced fixed "1 1 1 1 1 2 2 2 1 1"
+gap 1.25 forced scrollable "1 1 1 1 1 2 2 2 1 1"
+gap 1.5 forced fixed "1 1 1 1 1 1 2 2 2 2"
+gap 1.5 forced scrollable "1 1 1 1 1 1 2 2 2 2"
+gap 1.75 forced fixed "2 2 2 1 1 1 2 2 2 2"
+gap 1.75 forced scrollable "2 2 2 1 1 1 2 2 2 2"
+
+## firefox, gradient, plain
+gap 0.5 plain fixed "0 0 0 0 0 1 1 1 1 1"
+gap 0.5 plain scrollable "0 0 0 0 0 1 1 1 1 1"
+gap 0.67 plain fixed "1 1 1 1 1 1 1 1 1 1"
+gap 0.67 plain scrollable "1 1 1 1 1 1 1 1 1 1"
+gap 0.8 plain fixed "0 0 0 0 0 0 0 0 0 0"
+gap 0.8 plain scrollable "0 0 0 0 0 0 0 0 0 0"
+gap 0.9 plain fixed "1 1 1 1 1 1 1 1 1 1"
+gap 0.9 plain scrollable "1 1 1 1 1 1 1 1 1 1"
+gap 1 plain fixed "1 1 1 1 1 1 1 1 1 1"
+gap 1 plain scrollable "1 1 1 1 1 1 1 1 1 1"
+gap 1.1 plain fixed "1 1 1 1 1 1 1 1g1 1 1"
+gap 1.1 plain scrollable "1 1 1 1 1 1 1 1g1 1 1"
+gap 1.25 plain fixed "1 1 1 1 1 1g1 1g1 1g1 1 1"
+gap 1.25 plain scrollable "1 1 1 1 1 1g1 1g1 1g1 1 1"
+gap 1.5 plain fixed "1 1 1 1 1 2 2 2 2 2"
+gap 1.5 plain scrollable "1 1 1 1 1 2 2 2 2 2"
+gap 1.75 plain fixed "2 2 2 2 2 2 2 2 2 2"
+gap 1.75 plain scrollable "2 2 2 2 2 2 2 2 2 2"
+
+## chromium, gradient, plain
+gap 0.5 plain fixed "0 0 0 0 0 1 1 1 1 1"
+gap 0.5 plain scrollable "0 0 0 0 0 1 1 1 1 1"
+gap 0.67 plain fixed "1 1 1 1 2 2 1 1 1 1"
+gap 0.67 plain scrollable "1 1 1 1 2 2 1 1 1 1"
+gap 0.8 plain fixed "1 1 1 1 1 1 1 1 1 1"
+gap 0.8 plain scrollable "1 1 1 1 1 1 1 1 1 1"
+gap 0.9 plain fixed "1 1 1 1 2 2 1 1 1 1"
+gap 0.9 plain scrollable "1 1 1 1 2 2 1 1 1 1"
+gap 1 plain fixed "1 1 1 1 1 1 1 1 1 1"
+gap 1 plain scrollable "1 1 1 1 1 1 1 1 1 1"
+gap 1.1 plain fixed "1 1 1 1 1 1 1 1 1g1 1"
+gap 1.1 plain scrollable "1 1 1 1 1 1 1 1 1g1 1"
+gap 1.25 plain fixed "1 1 1 1 1 1g1 1g1 1g1 1 1"
+gap 1.25 plain scrollable "1 1 1 1 1 1g1 1g1 1g1 1 1"
+gap 1.5 plain fixed "1 1 1 1 1 1 2 2 2 2"
+gap 1.5 plain scrollable "1 1 1 1 1 1 2 2 2 2"
+gap 1.75 plain fixed "2 2 2 2 2 2 2 2 2 2"
+gap 1.75 plain scrollable "2 2 2 2 2 2 2 2 2 2"
+
+# The pictures at a zoom of 1
+A hash of each: forced colors, then plain; for each, primary and secondary, fixed and
+scrollable, with a label, and with an icon and a label.
+firefox, current: "9defc191 8dfa4091 54353acf cde51a53 6cf167ac 96032cb6 55399d72 1af59c83 d622cde3 2e0bece2 2188fddf 74204f5e befa88fa d80e56e8 3d769073 600cb850"
+firefox, own element: "9defc191 8dfa4091 54353acf cde51a53 6cf167ac 96032cb6 55399d72 1af59c83 d622cde3 2e0bece2 2188fddf 74204f5e befa88fa d80e56e8 3d769073 600cb850"
+chromium, current: "e5ac97ef e56c53ef 92273f8 447b7b5a 2b8528ef e67f919a 4d2983f8 1d762d9d df2770f1 36b3a376 b9623173 d7607d16 73a95fcc 5f070e38 df9fd6b7 dc4e3717"
+chromium, own element: "e5ac97ef e56c53ef 92273f8 447b7b5a 2b8528ef e67f919a 4d2983f8 1d762d9d df2770f1 36b3a376 b9623173 d7607d16 73a95fcc 5f070e38 df9fd6b7 dc4e3717"
+
+# line-page-styles.browser.test.ts.txt: a page's style on the part, in forced colors
+The bar is 300px wide in a page of 340px with 20px of padding. Dark pixels in the rows 3, 24
+and 44 of the bar, in its last row, and in the row below it. A line has 300. More than 300 is
+drawn outside the bar.
+
+## chromium, current
+none fixed {"h":48,"over":0,"dark at 3,24,44":"0,0,37","last":300,"below":0}
+none scrollable {"h":48,"over":278,"dark at 3,24,44":"0,101,102","last":300,"below":0}
+static fixed {"h":48,"over":0,"dark at 3,24,44":"0,0,37","last":0,"below":0}
+static scrollable {"h":48,"over":278,"dark at 3,24,44":"0,101,102","last":0,"below":0}
+sticky fixed {"h":48,"over":0,"dark at 3,24,44":"0,0,37","last":300,"below":0}
+sticky scrollable {"h":48,"over":278,"dark at 3,24,44":"0,101,102","last":300,"below":0}
+visible fixed {"h":48,"over":0,"dark at 3,24,44":"0,0,37","last":300,"below":0}
+visible scrollable {"h":48,"over":278,"dark at 3,24,44":"0,119,51","last":380,"below":0}
+after small fixed {"h":48,"over":0,"dark at 3,24,44":"24,0,37","last":0,"below":0}
+after small scrollable {"h":48,"over":278,"dark at 3,24,44":"300,101,102","last":0,"below":0}
+after fade fixed {"h":48,"over":0,"dark at 3,24,44":"0,0,37","last":0,"below":0}
+after fade scrollable {"h":48,"over":278,"dark at 3,24,44":"0,101,102","last":0,"below":0}
+after sticky fade fixed {"h":48,"over":0,"dark at 3,24,44":"0,0,37","last":0,"below":0}
+after sticky fade scrollable {"h":48,"over":278,"dark at 3,24,44":"0,101,102","last":0,"below":0}
+before fade fixed {"h":48,"over":0,"dark at 3,24,44":"0,0,37","last":300,"below":0}
+before fade scrollable {"h":48,"over":278,"dark at 3,24,44":"0,101,102","last":300,"below":0}
+Tests  16 passed (16)
+
+## chromium, current, the styles read later
+after full height fixed {"h":48,"over":0,"dark at 3,24,44":"24,24,61","last":24,"below":0}
+after full height scrollable {"h":48,"over":278,"dark at 3,24,44":"300,300,300","last":300,"below":0}
+wrap fixed {"h":48,"over":0,"dark at 3,24,44":"0,0,37","last":300,"below":0}
+wrap scrollable {"h":95,"over":0,"dark at 3,24,44":"0,95,0","last":300,"below":0}
+
+## chromium, own element
+none fixed {"h":48,"over":0,"dark at 3,24,44":"0,0,37","last":300,"below":0}
+none scrollable {"h":48,"over":278,"dark at 3,24,44":"0,101,102","last":300,"below":0}
+static fixed {"h":48,"over":0,"dark at 3,24,44":"0,0,37","last":300,"below":0}
+static scrollable {"h":48,"over":278,"dark at 3,24,44":"0,101,102","last":300,"below":0}
+sticky fixed {"h":48,"over":0,"dark at 3,24,44":"0,0,37","last":300,"below":0}
+sticky scrollable {"h":48,"over":278,"dark at 3,24,44":"0,101,102","last":300,"below":0}
+visible fixed {"h":48,"over":0,"dark at 3,24,44":"0,0,37","last":300,"below":0}
+visible scrollable {"h":48,"over":278,"dark at 3,24,44":"0,119,51","last":380,"below":0}
+after small fixed {"h":48,"over":0,"dark at 3,24,44":"24,0,37","last":300,"below":0}
+after small scrollable {"h":48,"over":278,"dark at 3,24,44":"24,101,102","last":300,"below":0}
+after fade fixed {"h":48,"over":0,"dark at 3,24,44":"0,0,37","last":300,"below":0}
+after fade scrollable {"h":48,"over":278,"dark at 3,24,44":"0,101,102","last":300,"below":0}
+after sticky fade fixed {"h":48,"over":0,"dark at 3,24,44":"0,0,37","last":300,"below":0}
+after sticky fade scrollable {"h":48,"over":278,"dark at 3,24,44":"0,101,102","last":300,"below":0}
+before fade fixed {"h":48,"over":0,"dark at 3,24,44":"0,0,37","last":300,"below":0}
+before fade scrollable {"h":48,"over":278,"dark at 3,24,44":"0,101,102","last":300,"below":0}
+Tests  16 passed (16)
+
+## chromium, own element, the styles read later
+after full height fixed {"h":48,"over":0,"dark at 3,24,44":"0,0,37","last":300,"below":0}
+after full height scrollable {"h":48,"over":278,"dark at 3,24,44":"0,101,102","last":300,"below":0}
+wrap fixed {"h":48,"over":0,"dark at 3,24,44":"0,0,37","last":300,"below":0}
+wrap scrollable {"h":95,"over":0,"dark at 3,24,44":"0,95,0","last":300,"below":0}
+
+## firefox, current
+none fixed {"h":48,"over":0,"dark at 3,24,44":"0,0,36","last":300,"below":0}
+none scrollable {"h":48,"over":278,"dark at 3,24,44":"0,101,101","last":300,"below":0}
+static fixed {"h":48,"over":0,"dark at 3,24,44":"0,0,36","last":0,"below":0}
+static scrollable {"h":48,"over":278,"dark at 3,24,44":"0,101,101","last":0,"below":0}
+sticky fixed {"h":48,"over":0,"dark at 3,24,44":"0,0,36","last":300,"below":0}
+sticky scrollable {"h":48,"over":278,"dark at 3,24,44":"0,101,101","last":300,"below":0}
+visible fixed {"h":48,"over":0,"dark at 3,24,44":"0,0,36","last":300,"below":0}
+visible scrollable {"h":48,"over":278,"dark at 3,24,44":"0,122,51","last":380,"below":0}
+after small fixed {"h":48,"over":0,"dark at 3,24,44":"24,0,36","last":0,"below":0}
+after small scrollable {"h":48,"over":278,"dark at 3,24,44":"300,101,101","last":0,"below":0}
+after fade fixed {"h":48,"over":0,"dark at 3,24,44":"0,0,36","last":0,"below":0}
+after fade scrollable {"h":48,"over":278,"dark at 3,24,44":"0,101,101","last":0,"below":0}
+after sticky fade fixed {"h":48,"over":0,"dark at 3,24,44":"0,0,36","last":0,"below":0}
+after sticky fade scrollable {"h":48,"over":278,"dark at 3,24,44":"0,101,101","last":0,"below":0}
+before fade fixed {"h":48,"over":0,"dark at 3,24,44":"0,0,36","last":300,"below":0}
+before fade scrollable {"h":48,"over":278,"dark at 3,24,44":"0,101,101","last":300,"below":0}
+Tests  16 passed (16)
+
+## firefox, current, the styles read later
+after full height fixed {"h":48,"over":0,"dark at 3,24,44":"24,24,60","last":24,"below":0}
+after full height scrollable {"h":48,"over":278,"dark at 3,24,44":"300,300,300","last":300,"below":0}
+wrap fixed {"h":48,"over":0,"dark at 3,24,44":"0,0,36","last":300,"below":0}
+wrap scrollable {"h":95,"over":0,"dark at 3,24,44":"0,98,0","last":300,"below":0}
+
+## firefox, own element
+none fixed {"h":48,"over":0,"dark at 3,24,44":"0,0,36","last":300,"below":0}
+none scrollable {"h":48,"over":278,"dark at 3,24,44":"0,101,101","last":300,"below":0}
+static fixed {"h":48,"over":0,"dark at 3,24,44":"0,0,36","last":300,"below":0}
+static scrollable {"h":48,"over":278,"dark at 3,24,44":"0,101,101","last":300,"below":0}
+sticky fixed {"h":48,"over":0,"dark at 3,24,44":"0,0,36","last":300,"below":0}
+sticky scrollable {"h":48,"over":278,"dark at 3,24,44":"0,101,101","last":300,"below":0}
+visible fixed {"h":48,"over":0,"dark at 3,24,44":"0,0,36","last":300,"below":0}
+visible scrollable {"h":48,"over":278,"dark at 3,24,44":"0,122,51","last":380,"below":0}
+after small fixed {"h":48,"over":0,"dark at 3,24,44":"24,0,36","last":300,"below":0}
+after small scrollable {"h":48,"over":278,"dark at 3,24,44":"24,101,101","last":300,"below":0}
+after fade fixed {"h":48,"over":0,"dark at 3,24,44":"0,0,36","last":300,"below":0}
+after fade scrollable {"h":48,"over":278,"dark at 3,24,44":"0,101,101","last":300,"below":0}
+after sticky fade fixed {"h":48,"over":0,"dark at 3,24,44":"0,0,36","last":300,"below":0}
+after sticky fade scrollable {"h":48,"over":278,"dark at 3,24,44":"0,101,101","last":300,"below":0}
+before fade fixed {"h":48,"over":0,"dark at 3,24,44":"0,0,36","last":300,"below":0}
+before fade scrollable {"h":48,"over":278,"dark at 3,24,44":"0,101,101","last":300,"below":0}
+Tests  16 passed (16)
+
+## firefox, own element, the styles read later
+after full height fixed {"h":48,"over":0,"dark at 3,24,44":"0,0,36","last":300,"below":0}
+after full height scrollable {"h":48,"over":278,"dark at 3,24,44":"0,101,101","last":300,"below":0}
+wrap fixed {"h":48,"over":0,"dark at 3,24,44":"0,0,36","last":300,"below":0}
+wrap scrollable {"h":95,"over":0,"dark at 3,24,44":"0,98,0","last":300,"below":0}
+
+# The 24 rows "forced colors" of tabs-reduced-motion.browser.test.ts, own element
+chromium: Tests  24 passed | 78 skipped (102)
+firefox: Tests  24 passed | 78 skipped (102)

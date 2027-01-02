@@ -1,0 +1,16 @@
+The plan's mutations, repeated 2026-12-31 on 3a951cbec in Chromium, Firefox and WebKit. The numbers are those of
+.plan/spec-navigation-1/checks/mutations.txt. Rows: spec-page and spec-rendering, -t 'Navigation|Token names|SP10'.
+Several mutations that different rows catch were built into one site:
+
+A: 1a, 3a, 5, 7a, 10, 11a, 12a, 15, 16a, #1325    B: 2, 3b, 6, 7b, 11b    C: 1b, 11c, 12b, 17    D: 13, with the snapshot
+
+A, B and C were built without the snapshot, so two rows that need it fail in each of them and say nothing: #778 of the filter,
+and the button without scripts, which D reads.
+
+caught in the three engines: 1a 1b 3a 3b 5 6 7a 7b 10 11a 11b 11c 12a 12b 13 15 16a 17 #1325
+caught in Firefox alone:     2 (the list without its scroll padding)
+
+11c here also leaves the page 24px from its top, which the row sees in Chromium too. What the next Tab reaches with a link to
+the tree itself was read apart (probes.txt).
+12b fails at 320 and 390px, and 12a at 390 and 800px, as in the implementer's record.
+17 fails the text and the selection, and not the search, as his report says.

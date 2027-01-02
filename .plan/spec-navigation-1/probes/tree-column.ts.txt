@@ -1,0 +1,21 @@
+/**
+ * Does a sticky tree whose field stays outside the scrolling list keep its
+ * place from the page's top to its end, in the three engines, and does moving
+ * the list alone show the current page's link without moving the page?
+ */
+import { createRequire } from 'node:module'; import { serve } from './serve.ts';
+const [,, dir, root]=process.argv; const pw=createRequire(root+'/package.json')('playwright');const s=await serve(dir!);
+const css='@media (width >= 840px){.spec-tree{position:sticky;top:88px;margin:0}.spec-tree>nav{display:flex;flex-direction:column;max-height:calc(100dvh - 88px)}.list{overflow-y:auto;min-height:0;overscroll-behavior:contain}.tree-filter{margin-block-start:0;flex:none}}';
+for(const name of ['chromium','firefox','webkit']){const b=await pw[name].launch();
+ for(const [path,w,h] of [['spec/styles/typography',1440,900],['spec/components/tooltips',1440,900],['spec/components/buttons',1024,600],['components/tooltips',1440,900],['components/tooltips',1024,500]] as const){
+  const p=await b.newPage({viewport:{width:w,height:h}});await p.route((u:URL)=>u.origin!==s.origin,(r:any)=>r.abort());await p.goto(s.origin+'/material-x/'+path+'/',{waitUntil:'load'});await p.waitForTimeout(700);
+  const r=await p.evaluate(async(css:string)=>{const st=document.createElement('style');st.textContent=css;document.head.append(st);
+   const nav=document.querySelector('.spec-tree>nav')!;const list=document.createElement('div');list.className='list';list.append(...[...nav.children].filter(x=>!x.matches('.tree-filter,.tree-status')));nav.append(list);
+   const cur=list.querySelector('[aria-current=page]')!;const before=cur.getBoundingClientRect().top;
+   const c=cur.getBoundingClientRect(),l=list.getBoundingClientRect();list.scrollTop+=c.top-l.top-l.height/3;
+   const at=async(y:number)=>{scrollTo(0,y);await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));const t=document.querySelector('.spec-tree')!.getBoundingClientRect(),c=cur.getBoundingClientRect(),l=list.getBoundingClientRect();return [Math.round(t.top),Math.round(t.bottom),'link '+Math.round(c.top),c.top>=l.top&&c.bottom<=l.bottom?'in view':'OUT'].join(' ')};
+   const y0=scrollY;const o={linkBefore:Math.round(before),pageMoved:y0,listScrolls:list.scrollHeight>list.clientHeight,top:await at(0),mid:await at(document.documentElement.scrollHeight/2),end:await at(1e9),footer:Math.round(document.querySelector('footer')!.getBoundingClientRect().height)};scrollTo(0,300);return o},css);
+  await p.waitForTimeout(100);await p.mouse.move(200,h-150);const y=await p.evaluate(()=>scrollY);for(let i=0;i<12;i++){await p.mouse.wheel(0,600);await p.waitForTimeout(40);}await p.waitForTimeout(400);
+  console.log(name,path,w+'x'+h,JSON.stringify(r),'wheel over the list moves the page by',Math.round(await p.evaluate(()=>scrollY)-y));await p.close();}
+ await b.close();}
+s.close();
