@@ -82,17 +82,19 @@ type Places = Readonly<{
   value: number;
 }>;
 
+/** The box of an element. An `mx-icon-button` has no box of its own. */
+function boxOf(element: Element): DOMRect {
+  return (
+    element.shadowRoot?.querySelector('button') ?? element
+  ).getBoundingClientRect();
+}
+
 /** The places of the slot's content, from the container's top edge. */
-function placesOf(field: Field): Places {
-  const boxOf = (element: Element) => element.getBoundingClientRect();
+function placesOf(field: Field, content = field.children[1]!): Places {
   const partOf = (selector: string) =>
     boxOf(field.shadowRoot!.querySelector(selector)!);
-  const content = field.children[1]!;
   const container = partOf('.notched-outline');
-  // An `mx-icon-button` has no box of its own.
-  const { top, bottom } = boxOf(
-    content.shadowRoot?.querySelector('button') ?? content,
-  );
+  const { top, bottom } = boxOf(content);
 
   return {
     height: container.height,
@@ -150,6 +152,38 @@ describe.each(SLOTS)('$variant $tag with content in $slot (#1400)', (init) => {
     const own = placesOf(await renderField(init, ICON));
 
     expect(field.value).toBe(own.value);
+  });
+
+  it('should hold a box higher than its container above its supporting text at a fixed height', async () => {
+    const field = await renderField(
+      { ...init, style: 'block-size: 56px' },
+      BOX,
+    );
+    const support = document.createElement('span');
+    support.slot = 'support';
+    support.textContent = 'Support';
+    field.append(support);
+    await nextPaint();
+    const { height, top, bottom } = placesOf(field);
+
+    expect([height, top, bottom]).toEqual([72, 0, 72]);
+    expect(placesOf(field, support).top).toBeGreaterThanOrEqual(height);
+  });
+
+  it('should have two icon buttons side by side where an icon is, and be as high as with it', async () => {
+    const field = await renderField(init, BUTTON);
+    const first = field.children[1]!;
+    const second = first.cloneNode(true) as Element;
+    first.after(second);
+    await nextPaint();
+    const icon = placesOf(await renderField(init, ICON));
+
+    for (const button of [first, second]) {
+      const { middle, height } = placesOf(field, button);
+
+      expect([middle, height]).toEqual([icon.middle, icon.height]);
+    }
+    expect(boxOf(second).left).toBe(boxOf(first).right);
   });
 });
 

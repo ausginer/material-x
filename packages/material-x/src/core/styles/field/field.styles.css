@@ -72,6 +72,8 @@
   * ├───┬───┬───┬───┬─────────┬─────────┬───┬───┬───┤
   * │ a │ L │ P │ I │    I    │    I    │ S │ T │ z │
   * ├───┴───┴───┴───┴─────────┴─────────┴───┴───┴───┤
+  * │                       h                       │
+  * ├───────────────────────────────────────────────┤
   * │                       r                       │
   * ├───────────────────────────────────────────────┤
   * │                       s                       │
@@ -82,9 +84,12 @@
   * - a — the inline-start padding, and the row of the value's line. In a select
   *   it is the line with the paddings around the band and the line. In a text
   *   field it has no height, because the line's cell spans r too
+  * - h — what the slots L and T need beyond b and a. A field whose height the
+  *   page fixes gives an item no room from the flexible row r, so the slots end
+  *   at h
   * - r — the rest of the height
-  * - I, P and S also span r, and L and T span b, a and r. A select's I and its
-  *   arrow, which is in T, don't span r
+  * - I, P and S span a, h and r, and L and T span b, a and h. A select's I and
+  *   its arrow, which is in T, end at a
   * - L — leading icon (optional)
   * - P — prefix (optional)
   * - I — Input field. Its first column has no width once the field is laid out,
@@ -96,8 +101,8 @@
   * - s — the supporting text and the counter, which share the row in a grid of
   *   their own
   *
-  * Additionally, there is background element that covers the first three
-  * rows of the grid and displays container/active indicator for the field.
+  * Additionally, there is a background element that covers the rows from
+  * b to r of the grid and displays container/active indicator for the field.
   *
   * A phone's browser can enlarge every text, and enlarges a line's height after
   * the styles are computed, so no length in this sheet has the enlarged height.
@@ -155,12 +160,14 @@
   position: relative;
   display: grid;
   /*
-   * An item can span the rows b and a. The fixed largest size of b keeps it the
-   * band's height, and leaves to a what a higher item needs.
+   * An item can span the rows b, a and h. The fixed largest sizes of b and a
+   * keep them at the heights of their lines, and leave to h what a higher item
+   * needs.
    */
   grid-template:
     'b b b b b b b b b' minmax(min-content, 0px)
-    'a L P I I I S T z' minmax(min-content, auto)
+    'a L P I I I S T z' minmax(min-content, 0px)
+    'h h h h h h h h h' minmax(min-content, auto)
     'r r r r r r r r r' 1fr
     's s s s s s s s s' 0 /
     var(--_padding-inline-start) /* a */
@@ -266,6 +273,7 @@ slot:has-slotted {
   --_input-column-size: 1fr;
 
   grid-template-rows:
+    minmax(min-content, 0px)
     minmax(min-content, 0px)
     minmax(min-content, auto)
     1fr
@@ -453,13 +461,14 @@ slot:has-slotted {
 /*
  * A slot centers its content, of any size, in the band and the input's first
  * line with their paddings. The hidden line gives the slot that height, also
- * when it is enlarged. Higher content starts at the container's top edge and
- * makes the container higher. The slot spans the flexible row r, which takes
- * that height, so no other part moves.
+ * when it is enlarged. Higher content starts at the container's top edge. The
+ * container is at least as high as the content, also in a field whose height the
+ * page fixes. The row h takes the height that the content needs, so the label,
+ * the value and the other slot stay in place.
  */
 .trail,
 .lead {
-  grid-row: b / r;
+  grid-row: b / h;
   align-self: start;
   align-items: center;
   line-height: 0;
