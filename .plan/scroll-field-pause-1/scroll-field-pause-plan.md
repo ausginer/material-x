@@ -1,6 +1,6 @@
 # Plan: four rows of the scroll field that fail when the page pauses (#1387)
 
-**Decided 2027-01-01 by the architect,** on the coordinator's task for #1387, from `main` at `6f0d77d17`. The finding at revision 3 is the contract: it has the cause, the properties and the witnesses, and this plan restates none of them. The decision is `repo:RD-225`, property 11, as amended for the second and the third time on 2027-01-01 on the branch of #1379. **Amended 2027-01-01 by the architect:** #1397 and #1404 are in the unit, and the row of the 40 notches needs more than a stopped clock.
+**Decided 2027-01-01 by the architect,** on the coordinator's task for #1387, from `main` at `6f0d77d17`. The finding at revision 3 is the contract: it has the cause, the properties and the witnesses, and this plan restates none of them. The decision is `repo:RD-225`, property 11, as amended for the second and the third time on 2027-01-01 on the branch of #1379. **Amended 2027-01-01 by the architect:** #1397 and #1404 are in the unit, and the row of the 40 notches needs more than a stopped clock. **Amended 2027-01-02 by the architect:** #1404 has three rows more, which #1379 adds, and the text of their fixture.
 
 ## Two pull requests
 
@@ -12,6 +12,8 @@
 **This unit also repairs #1397,** three rows of the wheel that #1354 adds to the same file. The architect added it on 2027-01-01, on `recheck-5` of the second recheck of #1354. It is small, and needs the same file and the same fixture.
 
 **And it repairs #1404,** four older rows that failed at random in that recheck. Two of them need the same fixture. The fifth older row, the keys that turn back, is #1272's: with the field of #1379 it was right in 20 of 20 runs on a blocked page, and in 12 of 16 before.
+
+**#1404 also has the three rows with which #1379 pauses the page,** and the JSDoc of `pausePage`, since its revision 2. They are `recheck-1` and `recheck-2` of the recheck of #1379. The cause is that of the first two rows of #1404, and neither holds #1379, whose field is right.
 
 **The field's repair is in #1379** because the `proof-1` of its feature proof has the same cause, and is that unit's own property. The [ruling](#the-ruling) is there, with the approach, the readings and the list for its implementer. This unit changes no source of the field.
 
@@ -41,6 +43,18 @@
 | _should leave the scrolling alone when a page writes the value back_ | It reads which scroll the field asks for, and not how many frames the browser draws |
 | _should follow it back from a number that the page keeps_ | Another way back, so that the finger leaves near a number. Today it leaves 0.21 to 0.58 rows after 34 |
 
+**The three rows that pause the page** can't stop the clock: they read in which order a timer that is due and the events that wait for the page come, and a stopped clock has no such order. Recommended: `pausePage` keeps the field's movement alive while it waits for the browser's events of the last move, and the pause begins after that. The wait for the events stays, because one that comes after the pause hides the fault.
+
+[A trial](probes/paused-rows.patch.txt) gives the field a `scroll` event every 50ms during that wait, 20 runs of each row ([runs](checks/paused-rows.txt)):
+
+|  | Firefox, its main process stopped | The three engines, not stopped |
+| --- | --- | --- |
+| As at `f47715251` | 49 of 60 pass | Not read here. The recheck of #1379 has 160 of 160 |
+| The trial | 60 of 60 | 160 of 160 |
+| The trial, and a field with one timer of 200ms | 0 of 60 | 0 of 160 |
+
+With the trial, the rows also pass in 160 of 160 runs on a page that is blocked for 260ms in every 600ms. The rows themselves don't change, and only the fixture does.
+
 **The readings** are of `holdMovement` at `5af64a08e` on the field of `6f0d77d17` ([runs](checks/readings.txt), [probe](probes/pauses.browser.test.ts), and the [command](probes/wheel-command.patch.txt) whose wheel doesn't wait for the page).
 
 **Rejected:**
@@ -63,7 +77,7 @@ Both can still change. Read these before the work, and return to the architect w
 1. `packages/material-x/tests/scroll-field/scroll-field-scrolling.browser.test.ts`: the four rows. The fixtures change only when two of the rows need the same new thing.
 2. The witnesses of properties 1 and 2, in Chromium. The review runs the other engines. The finger's rows run in Chromium alone. The row of the 40 notches runs in WebKit too, where its late notch shows.
 3. In the same file, the three rows of #1397, with its mutations. WebKit is where they pass wrongly today, so the implementer runs them there too.
-4. The four rows of #1404, one of them in `scroll-field.browser.test.ts`, with its witnesses in the engines that they name. The [script](probes/stall.sh.txt) stops the browser's process.
+4. The seven rows of #1404, with its witnesses in the engines that they name. One of the older four is in `scroll-field.browser.test.ts`. The three that pause the page change through `pausePage` in `scroll-field.fixtures.ts` alone, and its comments change with it. The [script](probes/stall.sh.txt) stops the browser's process.
 5. The links of #1387, #1397 and #1404 that lead to a merged branch go to `main`. That is the architect's.
 
 **One session can do the whole unit,** as [`agent-workflow.md`](../../.agents/docs/agent-workflow.md#one-architect-session-for-a-whole-unit) allows, when the coordinator gives it: two files of rows change, and the fixture that most of them need is there.
