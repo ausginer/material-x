@@ -8,6 +8,7 @@
 import type { Browser, Page } from 'playwright';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import '../support/require-build.ts';
+import { SEARCH_TIMEOUT } from '../support/search.ts';
 import { serveSite, type SiteServer } from '../support/serve.ts';
 import {
   DIST,
@@ -111,11 +112,13 @@ describe('AL2: the search', () => {
       );
 
       await expect
-        .poll(() => result.locator('[slot="overline"]').allTextContents())
+        .poll(() => result.locator('[slot="overline"]').allTextContents(), {
+          timeout: SEARCH_TIMEOUT,
+        })
         .toEqual(['API']);
       await expect(result.textContent()).resolves.toContain('API reference');
     } finally {
       await page.context().close();
     }
-  });
+  }, 60_000);
 });

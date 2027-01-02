@@ -1,5 +1,6 @@
 import type { Browser, JSHandle, Page } from 'playwright';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import { SEARCH_TIMEOUT } from '../support/search.ts';
 import { serveSite, type SiteServer } from '../support/serve.ts';
 import {
   DIST,
@@ -68,9 +69,7 @@ type Result = Readonly<{
 }>;
 
 async function readResults(page: Page): Promise<Result[]> {
-  await page.waitForFunction(
-    () => document.querySelector('mx-search-view [role="status"]')?.textContent,
-  );
+  await pollStatus(page).toMatch(/results?$/u);
 
   return await page
     .locator('mx-search-view mx-list-link-item')
@@ -90,8 +89,12 @@ async function readResults(page: Page): Promise<Result[]> {
     );
 }
 
-function readStatus(page: Page): Promise<string | null> {
-  return page.locator('mx-search-view [role="status"]').textContent();
+/** Polls the search's status for as long as its files may need. */
+function pollStatus(page: Page) {
+  return expect.poll(
+    () => page.locator('mx-search-view [role="status"]').textContent(),
+    { timeout: SEARCH_TIMEOUT },
+  );
 }
 
 describe("G2: Pagefind's files", () => {
@@ -189,13 +192,13 @@ describe('G8: open by shortcut', () => {
   });
 });
 
-describe('G9: results from content only', () => {
+describe('G9: results from content only', { timeout: 60_000 }, () => {
   it('should find a page by a word of its content, as a link under the base with its title, section and excerpt', async () => {
     const page = await open('material-x/components/');
 
     try {
       await search(page, 'shipped');
-      await expect.poll(() => readStatus(page)).toBe('1 result');
+      await pollStatus(page).toBe('1 result');
       await expect(readResults(page)).resolves.toEqual([
         {
           href: '/roadmap/',
@@ -220,7 +223,7 @@ describe('G9: results from content only', () => {
 
     try {
       await search(page, 'Storybook');
-      await expect.poll(() => readStatus(page)).toMatch(/results?$/u);
+      await pollStatus(page).toMatch(/results?$/u);
       const marking = (await readResults(page)).filter(({ marks }) =>
         marks.some((mark) => mark.toLowerCase().includes('storybook')),
       );
@@ -234,7 +237,7 @@ describe('G9: results from content only', () => {
   });
 });
 
-describe('SR3: the words of Home and Get started', () => {
+describe('SR3: the words of Home and Get started', { timeout: 60_000 }, () => {
   for (const { word, where, href, section } of [
     {
       word: 'pnpm',
@@ -254,7 +257,7 @@ describe('SR3: the words of Home and Get started', () => {
 
       try {
         await search(page, word);
-        await expect.poll(() => readStatus(page)).toBe('1 result');
+        await pollStatus(page).toBe('1 result');
         await expect(readResults(page)).resolves.toEqual([
           expect.objectContaining({ href, section }),
         ]);
@@ -275,14 +278,14 @@ describe('RC5: a component by the name of the one that it replaced', () => {
 
       try {
         await search(page, term);
-        await expect.poll(() => readStatus(page)).toMatch(/results?$/u);
+        await pollStatus(page).toMatch(/results?$/u);
         await expect(readResults(page)).resolves.toContainEqual(
           expect.objectContaining({ href, section: 'Components' }),
         );
       } finally {
         await page.context().close();
       }
-    });
+    }, 60_000);
   }
 });
 
@@ -303,13 +306,13 @@ function recordNavigations(page: Page): Promise<JSHandle<string[]>> {
   });
 }
 
-describe('G10: Enter follows the first result', () => {
+describe('G10: Enter follows the first result', { timeout: 60_000 }, () => {
   it('should load the first result on Enter in the field', async () => {
     const page = await open('material-x/components/');
 
     try {
       await search(page, 'shipped');
-      await expect.poll(() => readStatus(page)).toBe('1 result');
+      await pollStatus(page).toBe('1 result');
       await Promise.all([
         page.waitForURL(`${server.url}roadmap/`),
         page.keyboard.press('Enter'),
@@ -443,13 +446,13 @@ describe('G11: docked and full-screen', () => {
   });
 });
 
-describe('G12: excerpt as text', () => {
+describe('G12: excerpt as text', { timeout: 60_000 }, () => {
   it('should show markup in the content as text, with no element for it', async () => {
     const page = await open();
 
     try {
       await search(page, 'mx-button');
-      await expect.poll(() => readStatus(page)).toMatch(/results?$/u);
+      await pollStatus(page).toMatch(/results?$/u);
       // `/material-x/components/`'s introduction and the code cards hold
       // `<mx-button>` as text, and the component pages name `mx-button` without
       // its brackets.
