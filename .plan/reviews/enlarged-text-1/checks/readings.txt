@@ -442,6 +442,7 @@ run 53206198061, another branch: 83.8 s of 1145 s, 7.3%
 run 53206086619, the merge queue: 72.0 s of 975 s, 7.4%
 
 8. PC2: a press on Spec from Components, in Chromium, 25 times for each line (probes/cross-fade.ts.txt)
+Note of the recheck: "base" and "main" here are 5c538454f with the titles' rule, which makes the shared sheet a file. main itself is in recheck-readings.txt §1.
 "left" is what the page that was left knew at its pageswap event.
 
 base pressed once the page has loaded | 25 presses, 0 left with no paint recorded | no transition: 11 (with no paint 0, painted 11) {"transition":true,"painted":1,"revealed":true}

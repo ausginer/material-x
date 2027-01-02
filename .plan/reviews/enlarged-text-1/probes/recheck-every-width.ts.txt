@@ -1,0 +1,9 @@
+// Is a page of the build wider than its window? Every section and list open.
+// Run in packages/site after a build, from a copy of this file there: SITE_ENGINE=<engine> node every-width.ts
+import { serveSite } from './tests/support/serve.ts'; import { DIST, ENGINE, launchBrowser, listPages, openPage, waitForChrome } from './tests/support/site.ts';
+const server = await serveSite(DIST), browser = await launchBrowser(); const paths = (await listPages()).map((p) => p.replace(/index\.html$/u, '')); const wide: string[] = []; let read = 0;
+for (const [name, width, css, phone] of [['240px', 240, '', false], ...(ENGINE === 'chromium' ? [['320px, text at 200%', 320, 'html{text-size-adjust:200% !important}', true]] : [['320px, root at 200%', 320, 'html{font-size:200%}', false]])] as Array<[string, number, string, boolean]>) { const queue = [...paths];
+ await Promise.all([1, 2, 3].map(async () => { for (let path = queue.shift(); path !== undefined; path = queue.shift()) { const page = await openPage(browser, { viewport: { width, height: 800 }, reducedMotion: 'reduce', ...(phone && { isMobile: true, hasTouch: true }) }); page.setDefaultTimeout(60000);
+  await page.goto(server.url + path); await waitForChrome(page); await page.addStyleTag({ content: css + '.component-section{display:block !important}' }); await page.evaluate(() => { for (const d of document.querySelectorAll('details')) d.open = true; }); await page.waitForTimeout(250);
+  const by = await page.evaluate((w) => document.documentElement.scrollWidth - w, width); read++; if (by > 0) wide.push(name + ' /' + path + ' by ' + by); await page.context().close(); } })); }
+console.log(ENGINE, read, 'readings of', paths.length, 'pages | wider than the window:', wide.join('; ') || 'none'); await browser.close(); await server.close();

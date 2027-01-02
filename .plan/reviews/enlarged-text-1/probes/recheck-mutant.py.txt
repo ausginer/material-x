@@ -1,0 +1,8 @@
+
+import glob,re,shutil
+S='<scratch directory>'; shutil.copytree(S+'/head',S+'/mutant',dirs_exist_ok=True); n=0
+for f in glob.glob(S+'/mutant/_astro/*.css'):
+    t=open(f).read(); k=re.sub(r'(size-chart\{[^}]*?\}?[^}]*\}&? ?code\{)',r'\1margin-inline:-4px;padding-inline:min(4px,100%);',t)
+    k=k.replace('.home-packages tbody tr{border-block-start','.home-packages tbody tr{display:grid!important;grid-template-columns:minmax(0,1fr) auto}.home-packages tbody tr :is(th,td:nth-of-type(2)){order:0!important}.home-packages tbody tr td:nth-of-type(1){grid-column:1/-1;grid-row:2}.home-packages tbody tr{border-block-start')
+    if k!=t: n+=1; open(f,'w').write(k)
+print('mutated',n)

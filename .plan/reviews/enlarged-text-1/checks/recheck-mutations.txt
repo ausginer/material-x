@@ -1,0 +1,72 @@
+The mutations of the third part on the built site at 33ce26c31, 2027-01-02 (probes/recheck-mutate.ts.txt).
+Three of them fail rows at 200% alone, so they ran in Chromium alone.
+
+CAUGHT chromium | the size chart's names do not widen their columns (1 files; ET5)
+   Tests  5 failed | 16 passed | 72 skipped (93)
+   ET5: nothing is cut off or covered > should keep the content of .home-band out of its padding on /material-x/ at 240px
+   ET5: nothing is cut off or covered > should keep the content of .home-band out of its padding on /material-x/ at 320px with every text at 200%
+   ET5: nothing is cut off or covered > should keep two names of Home's size chart at least 7px apart at 240px
+   ET5: nothing is cut off or covered > should keep two names of Home's size chart at least 7px apart at 320px with every text at 200%
+   ET5: nothing is cut off or covered > should keep two names of Home's size chart at least 7px apart at 340px with every text at 200%
+CAUGHT chromium | the closing band's column is as wide as its content (1 files; ET5)
+   Tests  1 failed | 20 passed | 72 skipped (93)
+   ET5: nothing is cut off or covered > should keep the content of .home-band out of its padding on /material-x/ at 320px with every text at 200%
+CAUGHT chromium | the spec band's column is as wide as its content (1 files; ET5)
+   Tests  1 failed | 20 passed | 72 skipped (93)
+   ET5: nothing is cut off or covered > should keep the content of .home-band out of its padding on /material-x/ at 320px with every text at 200%
+CAUGHT chromium | the facts card's column is as wide as its content (1 files; ET5)
+   Tests  2 failed | 19 passed | 72 skipped (93)
+   ET5: nothing is cut off or covered > should keep the content of .component-header out of its padding on /material-x/components/navigation-bar/ at 240px
+   ET5: nothing is cut off or covered > should keep the content of .component-header out of its padding on /material-x/components/navigation-bar/ at 320px with every text at 200%
+CAUGHT chromium | main hides what does not fit, in place of the title, count and variants repairs (1 files; ET[125])
+   Tests  6 failed | 35 passed | 52 skipped (93)
+   ET5: nothing is cut off or covered > should keep the content of .home-band out of its padding on /material-x/ at 240px
+   ET5: nothing is cut off or covered > should not clip a part of a section or a card on /material-x/ at 320px with every text at 200%
+   ET5: nothing is cut off or covered > should not clip a part of a section or a card on /material-x/components/ at 320px with every text at 200%
+   ET5: nothing is cut off or covered > should not clip a part of a section or a card on /material-x/components/navigation-bar/ at 320px with every text at 200%
+   ET5: nothing is cut off or covered > should not clip a part of a section or a card on /material-x/components/buttons/ at 320px with every text at 200%
+   ET5: nothing is cut off or covered > should keep the content of .home-band out of its padding on /material-x/ at 320px with every text at 200%
+CAUGHT chromium | the size chart's names have a margin and a padding (1 files; ET5)
+   Tests  3 failed | 18 passed | 72 skipped (93)
+   ET5: nothing is cut off or covered > should keep the content of .home-band out of its padding on /material-x/ at 320px with every text at 200%
+   ET5: nothing is cut off or covered > should keep two names of Home's size chart at least 7px apart at 320px with every text at 200%
+   ET5: nothing is cut off or covered > should keep two names of Home's size chart at least 7px apart at 340px with every text at 200%
+CAUGHT chromium | the table's rows are a grid of two columns (1 files; ET11)
+   Tests  2 failed | 91 skipped (93)
+   ET11: Home's table of packages > should have no badge over a package's name, and each link on one line, at 240px
+   ET11: Home's table of packages > should have no badge over a package's name, and each link on one line, at 320px with every text at 200%
+CAUGHT chromium | the fade's rule is in the shared sheet alone (120 files; PC3)
+   Tests  1 failed | 92 skipped (93)
+   PC3: the cross-fade's rule > should be in each page's own HTML
+CAUGHT firefox | the size chart's names do not widen their columns (1 files; ET5)
+   Tests  2 failed | 8 passed | 60 skipped (70)
+   ET5: nothing is cut off or covered > should keep the content of .home-band out of its padding on /material-x/ at 240px
+   ET5: nothing is cut off or covered > should keep two names of Home's size chart at least 7px apart at 240px
+CAUGHT firefox | the facts card's column is as wide as its content (1 files; ET5)
+   Tests  1 failed | 9 passed | 60 skipped (70)
+   ET5: nothing is cut off or covered > should keep the content of .component-header out of its padding on /material-x/components/navigation-bar/ at 240px
+MISSED firefox | the size chart's names have a margin and a padding (1 files; ET5)
+   Tests  10 passed | 60 skipped (70)
+   
+MISSED firefox | the table's rows are a grid of two columns (1 files; ET11)
+   Tests  1 passed | 69 skipped (70)
+   
+CAUGHT firefox | the fade's rule is in the shared sheet alone (120 files; PC3)
+   Tests  1 failed | 69 skipped (70)
+   PC3: the cross-fade's rule > should be in each page's own HTML
+CAUGHT webkit | the size chart's names do not widen their columns (1 files; ET5)
+   Tests  2 failed | 8 passed | 60 skipped (70)
+   ET5: nothing is cut off or covered > should keep the content of .home-band out of its padding on /material-x/ at 240px
+   ET5: nothing is cut off or covered > should keep two names of Home's size chart at least 7px apart at 240px
+CAUGHT webkit | the facts card's column is as wide as its content (1 files; ET5)
+   Tests  1 failed | 9 passed | 60 skipped (70)
+   ET5: nothing is cut off or covered > should keep the content of .component-header out of its padding on /material-x/components/navigation-bar/ at 240px
+MISSED webkit | the size chart's names have a margin and a padding (1 files; ET5)
+   Tests  10 passed | 60 skipped (70)
+   
+CAUGHT webkit | the table's rows are a grid of two columns (1 files; ET11)
+   Tests  1 failed | 69 skipped (70)
+   ET11: Home's table of packages > should have no badge over a package's name, and each link on one line, at 240px
+CAUGHT webkit | the fade's rule is in the shared sheet alone (120 files; PC3)
+   Tests  1 failed | 69 skipped (70)
+   PC3: the cross-fade's rule > should be in each page's own HTML

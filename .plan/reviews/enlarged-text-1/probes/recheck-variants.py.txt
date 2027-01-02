@@ -1,0 +1,20 @@
+
+import re,os,shutil,glob,hashlib
+S='<scratch directory>'
+for a,b in (('main','mainfile'),('head','headfile')):
+    shutil.copytree(f'{S}/{a}',f'{S}/{b}',dirs_exist_ok=True)
+n=0;sheets={}
+for f in glob.glob(f'{S}/mainfile/**/*.html',recursive=True):
+    h=open(f).read(); i=h.find('@view-transition')
+    if i<0: continue
+    s=h.rfind('<style>',0,i); e=h.find('</style>',i)
+    c=h[s+7:e]; k='shared-'+hashlib.md5(c.encode()).hexdigest()[:8]+'.css'; sheets[k]=c; open(f,'w').write(h[:s]+'<link rel="stylesheet" href="/_astro/'+k+'">'+h[e+8:]); n+=1
+for k,c in sheets.items(): open(f'{S}/mainfile/_astro/'+k,'w').write(c)
+print('mainfile',n,{k:len(c) for k,c in sheets.items()})
+n=0
+for f in glob.glob(f'{S}/headfile/**/*.html',recursive=True):
+    h=open(f).read()
+    k=re.sub(r'<style>\s*@media \(prefers-reduced-motion: no-preference\) \{\s*@view-transition[\s\S]*?</style>','',h)
+    if k!=h: n+=1; open(f,'w').write(k)
+p=glob.glob(f'{S}/headfile/_astro/Page.*.css')[0]
+open(p,'a').write('@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}'); print('headfile',n,os.path.getsize(p))

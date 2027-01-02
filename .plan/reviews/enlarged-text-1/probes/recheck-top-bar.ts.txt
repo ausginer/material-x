@@ -1,0 +1,6 @@
+// At 240px, is the search button over the site's name in the top bar, on main and on the head?
+import { serveSite } from './tests/support/serve.ts'; import { ENGINE, launchBrowser, openPage, waitForChrome } from './tests/support/site.ts';
+const browser = await launchBrowser();
+for (const b of ['main', 'head']) { const server = await serveSite(process.env['S'] + '/' + b); for (const width of [240, 260, 280, 300, 320]) { const page = await openPage(browser, { viewport: { width, height: 800 }, reducedMotion: 'reduce' }); await page.goto(server.url + 'material-x/'); await waitForChrome(page);
+ console.log(ENGINE, b, width, await page.evaluate(() => { const bar = document.querySelector('mx-top-app-bar')!; const logo = Math.max(...[...bar.querySelectorAll('a *')].map((e) => e.getBoundingClientRect().right)); const icons = [...bar.querySelectorAll('mx-icon')].filter((e) => e.checkVisibility()).map((e) => e.getBoundingClientRect().left); return 'logo ends ' + logo.toFixed(1) + ', first icon starts ' + Math.min(...icons).toFixed(1); })); await page.context().close(); } await server.close(); }
+await browser.close();
