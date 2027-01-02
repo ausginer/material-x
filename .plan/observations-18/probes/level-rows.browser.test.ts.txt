@@ -1,0 +1,34 @@
+// The same reading in tests of their own, as the rows are, 150 times, with the
+// clock of the level's transition at each of three frames. Copy it to
+// `packages/material-x/tests/navigation/` without `.txt`. Its last row fails on
+// purpose, because its failure prints the reading.
+import { describe, expect, it } from 'vitest';
+import { commands } from 'vitest/browser';
+import { nextFrame } from '../browser.ts';
+import { createRail } from './navigation.fixtures.ts';
+
+const rows: unknown[] = [];
+describe.each(Array.from({ length: 150 }, (_, i) => i))('%i', () => {
+  it('rest', async () => {
+    await commands.resolveMaterialTokens({ tokens: ['md.sys.elevation.level0'] });
+    await createRail({ fab: true });
+  });
+  it('wins', async () => {
+    const started = performance.now();
+    const { fab } = await createRail({ fab: true });
+    const box = fab!.shadowRoot!.querySelector('.host')!;
+    const set = [document.timeline.currentTime, performance.now()];
+    fab!.style.setProperty('--md-fab-level', '3');
+    const reads = [];
+    for (let frame = 0; frame < 3; frame += 1) {
+      await nextFrame();
+      const shadow = getComputedStyle(box).boxShadow;
+      const moves = box.getAnimations().filter((a) => a instanceof CSSTransition);
+      reads.push({ at: document.timeline.currentTime, now: performance.now(), level: getComputedStyle(box).getPropertyValue('--_level'), lengths: [...shadow.matchAll(/(\S+)px/gu)].map(([, l]) => l).join(' '), moves: moves.map((a) => [a.transitionProperty, a.currentTime, a.startTime, a.pending, a.playState].join('/')) });
+    }
+    rows.push({ started, set, reads });
+  });
+});
+it('print', () => {
+  expect('READING ' + JSON.stringify({ rows }) + ' END').toBe('');
+});
