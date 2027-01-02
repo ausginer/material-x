@@ -1,6 +1,7 @@
 import type IconButton from '../../button/icon-button.ts';
 import { useRipple } from '../../core/animations/ripple/ripple.ts';
 import type { OpenDialogLayer } from '../../core/utils/useDialogLayer.ts';
+import { addViewButtonListeners } from '../addViewButtonListeners.ts';
 import { clampDate, getMonth, getMonthIndex } from '../CalendarState.ts';
 import { useDate } from './useDate.ts';
 import { useDateInput, type DateInputElements } from './useDateInput.ts';
@@ -184,7 +185,7 @@ export function useDateDialog(
   useRipple(host, yearButtonRipple, yearButton, (event) =>
     event.composedPath().includes(yearButton),
   );
-  yearButton.addEventListener('click', () => {
+  addViewButtonListeners(yearButton, () => {
     if (picker.getView() === 'years') {
       picker.showView('calendar');
     } else {

@@ -53,6 +53,17 @@ function textBoxOf(element: Element): DOMRect {
   return range.getBoundingClientRect();
 }
 
+/** Expects the header's texts inside the dialog, one under the other. */
+function expectHeaderApart(picker: Picker | Range): void {
+  const { top } = picker.dialog.getBoundingClientRect();
+  const [label, headline] = headerLines(picker);
+  const end = part(picker, '.headline').getBoundingClientRect().bottom;
+
+  expect(label!.top).toBeGreaterThanOrEqual(top);
+  expect(headline!.top).toBeGreaterThanOrEqual(label!.bottom);
+  expect(end).toBeGreaterThanOrEqual(headline!.bottom);
+}
+
 const middleOf = ({ top, bottom }: DOMRect) => (top + bottom) / 2;
 
 /** How far the text of `element` is from the middle of its box, in px. */
@@ -129,13 +140,23 @@ describe.runIf(server.browser === 'chromium')(
             },
             openPicker,
           );
-          const { top } = picker.dialog.getBoundingClientRect();
-          const [label, headline] = headerLines(picker);
-          const end = part(picker, '.headline').getBoundingClientRect().bottom;
+          expectHeaderApart(picker);
+        },
+      );
 
-          expect(label!.top).toBeGreaterThanOrEqual(top);
-          expect(headline!.top).toBeGreaterThanOrEqual(label!.bottom);
-          expect(end).toBeGreaterThanOrEqual(headline!.bottom);
+      it.each([520, 460, 400])(
+        'should keep the header’s texts apart and the actions below the days in a window of 412 by %d (#1415)',
+        async (height) => {
+          const picker = await openEnlarged(
+            percent,
+            { attributes: VALUE, window: [412, height] },
+            openPicker,
+          );
+          const days = shownDays(picker).at(-1)!.getBoundingClientRect();
+          const actions = part(picker, '.actions').getBoundingClientRect();
+
+          expectHeaderApart(picker);
+          expect(actions.top).toBeGreaterThanOrEqual(days.bottom);
         },
       );
 
@@ -198,13 +219,25 @@ describe.runIf(server.browser === 'chromium')(
             { attributes: { ...RANGE, layout, mode } },
             openRange,
           );
-          const { top } = picker.dialog.getBoundingClientRect();
-          const [label, headline] = headerLines(picker);
-          const end = part(picker, '.headline').getBoundingClientRect().bottom;
+          expectHeaderApart(picker);
+        },
+      );
 
-          expect(label!.top).toBeGreaterThanOrEqual(top);
-          expect(headline!.top).toBeGreaterThanOrEqual(label!.bottom);
-          expect(end).toBeGreaterThanOrEqual(headline!.bottom);
+      it.each([
+        ['full-screen', 300],
+        ['full-screen', 260],
+        ['basic', 300],
+        ['basic', 260],
+      ])(
+        'should keep the header’s texts inside the dialog and apart, with layout %s in a window of 412 by %d',
+        async (layout, height) => {
+          const picker = await openEnlarged(
+            percent,
+            { attributes: { ...RANGE, layout }, window: [412, height] },
+            openRange,
+          );
+
+          expectHeaderApart(picker);
         },
       );
     });

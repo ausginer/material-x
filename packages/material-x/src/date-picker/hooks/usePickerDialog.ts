@@ -4,6 +4,7 @@ import type { ControlledElement } from '@ydinjs/core/element.js';
 import type Button from '../../button/button.ts';
 import type IconButton from '../../button/icon-button.ts';
 import type { OpenDialogLayer } from '../../core/utils/useDialogLayer.ts';
+import { addViewButtonListeners } from '../addViewButtonListeners.ts';
 import {
   clampDate,
   createCalendarState,
@@ -34,7 +35,10 @@ export type PickerDialogElements = Readonly<{
   headline: HTMLElement;
   /** The button that changes between the calendar and the text fields. */
   switcher: IconButton;
-  /** The view with the months. */
+  /**
+   * The view with the months. In the dialog for one date, it is also their
+   * scroll container. The dialog for a range has that inside it.
+   */
   calendar: HTMLElement;
   /** The scroll container of the years, and the elements that it shows. */
   years: HTMLElement;
@@ -280,7 +284,7 @@ export function usePickerDialog(
     }
   };
 
-  switcher.addEventListener('click', () => {
+  addViewButtonListeners(switcher, () => {
     if (view === 'input') {
       // A typed date may be outside the days that the calendar reached.
       Object.assign(state, getReach(host, state));

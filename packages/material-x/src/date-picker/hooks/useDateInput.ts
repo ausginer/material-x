@@ -16,7 +16,12 @@ export type DateInputElements = DateFieldElements &
 
 export type DateInputOptions = Readonly<{
   getState(): CalendarState;
-  /** The user typed, and the text gives this date, or no date to select. */
+  /**
+   * The user typed. One text field gives its date as both ends of the
+   * selection, and two give an end each. An end is `null` while its text gives
+   * no date that can be selected, and the last one also while it is before the
+   * first.
+   */
   select(selection: DateSelection): void;
   /** The user pressed Enter. */
   confirm(): void;

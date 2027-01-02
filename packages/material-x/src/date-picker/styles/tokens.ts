@@ -65,7 +65,8 @@ const RANGE_TOKENS: ReadonlySet<string> = new Set([
  * - the focus indicator, whose offset the sheet gives, because the scroll
  *   containers clip an outward one;
  * - the color of the dividers (`components/date-pickers`, "Specs", the modal
- *   date picker's figures), and the state layer of the month button.
+ *   date picker's figures), and their thickness, `md.comp.divider`'s;
+ * - the state layer of the month button.
  */
 const NAMED_TOKENS: TokenSet = {
   'enter.easing': motionEffects['expressive.default-effects'],
@@ -75,6 +76,7 @@ const NAMED_TOKENS: TokenSet = {
   'focus.indicator.thickness': 'md.sys.state.focus-indicator.thickness',
   'focus.indicator.color': 'md.sys.color.secondary',
   'divider.color': 'md.sys.color.outline-variant',
+  'divider.thickness': 'md.comp.divider.thickness',
   'year-button.hover.state-layer.opacity':
     'md.sys.state.hover.state-layer-opacity',
   'year-button.pressed.state-layer.opacity':

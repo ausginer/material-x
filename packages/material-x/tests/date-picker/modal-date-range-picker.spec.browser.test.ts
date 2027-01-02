@@ -1,7 +1,7 @@
 /**
  * `repo:RD-218`: `mx-modal-date-range-picker`'s visual contract against
- * `md.comp.date-picker.modal`, and its geometry, DP-24 and DP-82 of
- * `.plan/date-pickers-2/date-pickers-2-plan.md`, and DP-35, DP-36 and DP-60 of
+ * `md.comp.date-picker.modal`, and its geometry, DP-24, DP-82 and DP-93 to DP-95
+ * of `.plan/date-pickers-2/date-pickers-2-plan.md`, and DP-35, DP-36 and DP-60 of
  * `.plan/date-pickers-1/date-pickers-plan.md`.
  */
 import { afterEach, describe, expect, it } from 'vitest';
@@ -17,6 +17,7 @@ import {
 import { TAB } from '../focus-indicator.ts';
 import {
   deepActiveElement,
+  frames,
   nativeButton,
   part,
   PHONE,
@@ -29,6 +30,7 @@ import {
   pressButton,
   RANGE,
   typeRange,
+  type Range,
 } from './modal-date-range-picker.fixtures.ts';
 
 const PAGE = 'https://m3.material.io/components/date-pickers';
@@ -60,6 +62,7 @@ const LITERALS = {
   headerStart: inFigure(64, RANGE_FIGURE),
   // A space of 16, the text's 20 and a space of 12.
   monthTitle: inFigure(48, RANGE_FIGURE),
+  titleStart: inFigure(36, `${RANGE_FIGURE}, measured in the drawing`),
   day: inFigure(48, RANGE_FIGURE),
   sides: inFigure(12, RANGE_FIGURE),
   basicSides: inFigure(24, 'the figure of the modal date input’s measurements'),
@@ -67,7 +70,15 @@ const LITERALS = {
     12,
     'the figure of the modal date input’s configurations, measured in the drawing',
   ),
-  bar: inPrototype(56, 'the figure’s bar also holds the phone’s status bar'),
+  // The header's token is 4px lower than the figure's header, and so is the bar
+  // than the figure's 60.
+  bar: {
+    value: 56,
+    source: `md.comp.date-picker.modal.range-selection.header.container.height, 128, without the 72 under the bar in ${PAGE}/specs, ${RANGE_FIGURE}: the small text’s 20, a space of 8, the headline’s 28 and a space of 16`,
+    reviewed: '2027-01-02',
+    reason: 'the set of the date picker has no token for the bar alone',
+  },
+  rowSize: inFigure(52, 'the figure of the year selector’s measurements'),
   weekdays: inPrototype(48, 'the figure draws a row of 44 and a space of 16'),
   calendarWidth: inPrototype(
     412,
@@ -255,6 +266,28 @@ describe('mx-modal-date-range-picker measurements', () => {
         day: LITERALS.day.value,
         side: LITERALS.sides.value,
       });
+    },
+  );
+
+  it.each([
+    ['full-screen', 'ltr'],
+    ['full-screen', 'rtl'],
+    ['basic', 'ltr'],
+    ['basic', 'rtl'],
+  ])(
+    'should start the title of a month at its place in the figure, with the layout %s, %s (DP-93)',
+    async (layout, dir) => {
+      const picker = await openRange({ attributes: { ...RANGE, layout, dir } });
+      const calendar = boxOf(part(picker, '.calendar'));
+      const text = document.createRange();
+      text.selectNodeContents(part(picker, '.title'));
+      const title = text.getBoundingClientRect();
+
+      expect(
+        dir === 'ltr'
+          ? title.left - calendar.left
+          : calendar.right - title.right,
+      ).toBeCloseTo(LITERALS.titleStart.value, 0);
     },
   );
 
@@ -531,18 +564,150 @@ describe('mx-modal-date-range-picker places', () => {
     ]);
   });
 
-  it('should draw the marked year in view, in a list that ends at a divider', async () => {
+  it('should draw the marked year in view, and return to the calendar at a press on another', async () => {
     const picker = await openRange({ attributes: RANGE, window: PHONE });
     await userEvent.keyboard('{Shift>}y{/Shift}');
     const years = part(picker, '.years');
     const marked = boxOf(deepActiveElement()!);
 
-    expect([
+    expect(
       marked.top >= boxOf(years).top && marked.bottom <= boxOf(years).bottom,
-      getComputedStyle(years).borderBottomStyle,
-    ]).toEqual([true, 'solid']);
+    ).toBe(true);
     await clickCentre(deepActiveElement()!.nextElementSibling!);
     expect(part(picker, '.calendar').hidden).toBe(false);
+  });
+});
+
+describe('mx-modal-date-range-picker years (DP-94)', () => {
+  /** How far the drawn rows are from both edges of the list, where they end inside. */
+  const gaps = (list: Element) => {
+    const box = boxOf(list);
+    const tops = [...list.querySelectorAll('.year:not([hidden])')].map(
+      (year) => boxOf(year).top,
+    );
+    // A pill is in the middle of its row.
+    const space = (LITERALS.rowSize.value - 36) / 2;
+
+    return [
+      Math.max(0, Math.min(...tops) - space - box.top),
+      Math.max(
+        0,
+        box.bottom - Math.max(...tops) + space - LITERALS.rowSize.value,
+      ),
+    ];
+  };
+
+  it.each([780, 2200])(
+    'should draw the years down to the end of a window of 412 by %d, with no line, wherever the list is scrolled',
+    async (height) => {
+      const picker = await openRange({
+        attributes: RANGE,
+        window: [412, height],
+      });
+      await userEvent.keyboard('{Shift>}y{/Shift}');
+      const list = part(picker, '.years');
+      const read = [gaps(list)];
+
+      for (const rows of [-10, -0.4, -0.2, -0.3]) {
+        list.scrollTop += rows * LITERALS.rowSize.value;
+        // oxlint-disable-next-line no-await-in-loop -- one scroll after another
+        await frames(3);
+        read.push(gaps(list));
+      }
+
+      list.scrollTop = list.scrollHeight;
+      await frames(3);
+      const last = [...list.querySelectorAll('.year')].find(
+        ({ textContent }) => textContent === '2100',
+      )!;
+
+      expect(read).toEqual(Array.from({ length: 5 }, () => [0, 0]));
+      expect([
+        boxOf(list).bottom,
+        getComputedStyle(list).borderBottomWidth,
+        boxOf(last).bottom <= height && boxOf(last).top > height - 52,
+      ]).toEqual([height, '0px', true]);
+    },
+  );
+
+  it('should end the list at its line, over the actions of the basic dialog', async () => {
+    const picker = await openRange({
+      attributes: { ...RANGE, layout: 'basic' },
+    });
+    await userEvent.keyboard('{Shift>}y{/Shift}');
+    const list = part(picker, '.years');
+    const { borderBottomStyle, borderBottomColor, borderBottomWidth } =
+      getComputedStyle(list);
+    const values = await resolve(
+      ['divider.color', 'divider.thickness'],
+      'date-picker.modal',
+    );
+
+    expect([
+      boxOf(list).bottom,
+      borderBottomStyle,
+      srgb(borderBottomColor),
+      borderBottomWidth,
+    ]).toEqual([
+      boxOf(part(picker, '.actions')).top,
+      'solid',
+      expectedColor(values['divider.color']!),
+      values['divider.thickness'],
+    ]);
+  });
+});
+
+describe('mx-modal-date-range-picker line over the actions (DP-95)', () => {
+  const lineOf = (picker: Range) =>
+    getComputedStyle(part(picker, '.calendar'), '::after');
+
+  it.each([
+    [412, 780, 572],
+    [412, 400, 400],
+    // The dialog scrolls here.
+    [412, 260, 260],
+  ])(
+    'should be between the months and the actions, as wide as the dialog, in a window of %d by %d, whose dialog is %dpx high',
+    async (width, height, size) => {
+      const values = await resolve(
+        ['divider.color', 'divider.thickness'],
+        'date-picker.modal',
+      );
+      const picker = await openRange({
+        attributes: { ...RANGE, layout: 'basic' },
+        window: [width, height],
+      });
+      const line = lineOf(picker);
+      const calendar = boxOf(part(picker, '.calendar'));
+
+      expect({
+        color: srgb(line.backgroundColor),
+        thickness: line.height,
+        width: pixels(line.width),
+        end: calendar.bottom,
+        dialog: boxOf(picker.dialog).height,
+      }).toEqual({
+        color: expectedColor(values['divider.color']!),
+        thickness: values['divider.thickness'],
+        width: picker.dialog.clientWidth,
+        end: boxOf(part(picker, '.actions')).top,
+        dialog: size,
+      });
+    },
+  );
+
+  it('should not be drawn full-screen, or with the text fields in view', async () => {
+    const full = await openRange({ attributes: RANGE });
+    const { content } = lineOf(full);
+    full.host.close();
+    const picker = await openRange({
+      attributes: { ...RANGE, layout: 'basic', mode: 'input' },
+    });
+
+    expect([content, part(picker, '.calendar').checkVisibility()]).toEqual([
+      'none',
+      false,
+    ]);
   });
 });
 

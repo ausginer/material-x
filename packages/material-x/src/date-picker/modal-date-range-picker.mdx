@@ -168,7 +168,7 @@ The page opens the dialog, and reads both dates at `change`:
 
 **The dialog fills the window by default.** Its header has a close button, named by `closelabel`, and the confirm action. That is Material's range picker for a phone.
 
-**Set `layout="basic"` in a larger window,** such as a tablet's or a desktop's. The dialog is then as large as the one for one date, in the middle of the window, with the cancel and the confirm action at the bottom. The picker doesn't choose by the window itself, so a page for both does it:
+**Set `layout="basic"` in a larger window,** such as a tablet's or a desktop's. The dialog is then as wide as the one for one date, in the middle of the window, with the cancel and the confirm action at the bottom. The picker doesn't choose by the window itself, so a page for both does it:
 
 <Source code={layoutSnippet} language="js" />
 
@@ -253,7 +253,7 @@ If a text gives no date that can be chosen, or the last date is before the first
 
 - **Removing an open picker** from the document closes it and fires `close`, and doesn't return focus. Call `close()` first. A picker that `moveBefore()` moves stays open where the browser keeps it above the page, as Chrome does.
 - **A date thousands of years away isn't shown in the calendar,** because a browser limits how high the content of a scroll container can be. The headline still names such a date, and the user can confirm it. A page that wants no such date sets `max`.
-- **The list of months is at most 2184px high.** In a higher window, the dialog that fills it has empty space under the list.
+- **The list of months is at most 2184px high,** and the list of years ends where it does. In a window higher than about 2360px, the dialog that fills it has empty space under both.
 
 ## In React
 

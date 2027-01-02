@@ -125,16 +125,22 @@ export function useDateRangeDialog(
       }
 
       // The user scrolled the day with the tab stop so far away that no element
-      // draws it. The same day of the month at the top takes its place, or that
-      // day a few weeks later, when it has left the view.
-      const position = scroller.scrollTop / MONTH_SIZE;
-      let date = getFirstMonth()
-        .add({ months: Math.floor(row) })
+      // draws it. The same day of the month at the top takes its place, or the
+      // first day in view, when that one is above the view or below it. A day
+      // that the view's upper edge cuts by a pixel counts as in view.
+      const position = (scroller.scrollTop - 1) / MONTH_SIZE;
+      const end = (scroller.scrollTop + scroller.clientHeight) / MONTH_SIZE;
+      const month = getFirstMonth().add({ months: Math.floor(row) });
+      let date = month
         .with({ day: state.cursor.withCalendar(state.locale.calendar).day })
         .withCalendar('iso8601');
 
+      if (getPlace(date) + 1 / MONTH_ROWS > end) {
+        date = month.withCalendar('iso8601');
+      }
+
       while (getPlace(date) < position) {
-        date = date.add({ days: 7 });
+        date = date.add({ days: 1 });
       }
 
       state.cursor = clampDate(date, state);

@@ -82,7 +82,7 @@ function findField(root: ShadowRoot, name: string): DateFieldElements {
  *
  * **Layout.** The dialog fills the window, with a close button and the confirm
  * action in its header. That suits a phone. In a larger window, set `basic`,
- * which draws a dialog as large as the one of `mx-modal-date-picker`, with both
+ * which draws a dialog as wide as the one of `mx-modal-date-picker`, with both
  * actions at the bottom. The picker doesn't choose by the window itself.
  *
  * **The dates are the user's.** `start` and `end` read them as

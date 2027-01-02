@@ -121,7 +121,12 @@ export function useYearList(
 
     if (event.key === 'Enter' || event.key === ' ') {
       event.preventDefault();
-      choose(getFirst() + index);
+
+      // A held key can arrive from the button that opened the years.
+      if (!event.repeat) {
+        choose(getFirst() + index);
+      }
+
       return;
     }
 

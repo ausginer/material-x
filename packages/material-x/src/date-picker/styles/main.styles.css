@@ -15,17 +15,28 @@
    * 228px high. */
   --_dialog-size: calc(var(--_month-size) + 228px);
   --_years-size: var(--_month-size);
+  /* The actions stay below the month in a window that is lower than both. */
+  --_view-size: var(--_month-size);
 
   grid-template:
-    'label label' minmax(36px, auto)
-    'headline switch' minmax(calc(var(--_header-container-height) - 36px), auto)
+    'label label' min-content
+    'headline switch' min-content
     'toolbar toolbar' auto
-    'view view' minmax(0, 1fr)
+    'view view' minmax(var(--_view-size), 1fr)
     'actions actions' auto / minmax(0, 1fr) auto;
+
+  &.input {
+    --_view-size: auto;
+  }
 
   &::before {
     grid-area: 2 / 1 / 3 / -1;
   }
+}
+
+/* The label's row has the rest of the header's height. */
+.headline {
+  min-block-size: calc(var(--_header-container-height) - 36px);
 }
 
 /* The buttons of 40px stand in the middle of the last two columns of days, and
@@ -151,11 +162,12 @@
     grid-area: 1 / 1 / -1 / 2;
     place-self: stretch end;
     block-size: auto;
-    inline-size: 1px;
+    inline-size: var(--_divider-thickness);
   }
 
   .headline {
     align-self: start;
+    min-block-size: 0;
     padding-block: 0 4px;
     white-space: normal;
   }
@@ -186,5 +198,6 @@
   :host {
     --_month-distance: initial;
     --_month-size: initial;
+    --_view-size: initial;
   }
 }

@@ -12,6 +12,11 @@
  * `--_years-size` of the list of years, and `--_dialog-size`, the dialog's
  * height with the calendar.
  *
+ * In a window that is lower than its parts, the dialog scrolls, and no part lies
+ * over another. So the rows of the header are as high as their texts at least,
+ * which a phone's browser can enlarge, and the label and the headline have the
+ * height that the row has otherwise.
+ *
  * The elevation's layers are computed on the host, where the level is set.
  */
 :host {
@@ -58,7 +63,7 @@
   &::before {
     content: '';
     align-self: end;
-    block-size: 1px;
+    block-size: var(--_divider-thickness);
     background-color: var(--_divider-color);
   }
 }
@@ -81,7 +86,8 @@
 
 .label {
   grid-area: label;
-  align-self: end;
+  align-content: end;
+  min-block-size: 36px;
   padding-inline: 24px;
 
   ::slotted(*) {
@@ -92,7 +98,8 @@
 
 .headline {
   grid-area: headline;
-  align-self: end;
+  align-content: end;
+  box-sizing: border-box;
   overflow: hidden;
   padding-block-end: 12px;
   padding-inline-start: 24px;
@@ -139,7 +146,7 @@
   overflow: hidden auto;
   overscroll-behavior: contain;
   padding-inline: 12px;
-  border-block-end: 1px solid var(--_divider-color);
+  border-block-end: var(--_divider-thickness) solid var(--_divider-color);
 
   .track {
     block-size: calc(var(--_rows) * var(--_row-size));

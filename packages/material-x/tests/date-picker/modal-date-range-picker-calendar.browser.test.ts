@@ -1,7 +1,7 @@
 /**
  * `repo:RD-218` properties 10, 11, 17 and 19: the months, the keys, the roles,
- * the fade and the ripple of `mx-modal-date-range-picker`, DP-79 and DP-80 of
- * `.plan/date-pickers-2/date-pickers-2-plan.md`, and DP-16, DP-17, DP-48, DP-67
+ * the fade and the ripple of `mx-modal-date-range-picker`, DP-79, DP-80, DP-96
+ * and DP-97 of `.plan/date-pickers-2/date-pickers-2-plan.md`, and DP-16, DP-17, DP-48, DP-67
  * and DP-68 of `.plan/date-pickers-1/date-pickers-plan.md`.
  */
 import { afterEach, describe, expect, it } from 'vitest';
@@ -42,6 +42,14 @@ const MONTH = 336;
 
 const scrollerOf = (picker: Range) => part(picker, '.months');
 const focusedDay = () => deepActiveElement()?.ariaLabel;
+
+/**
+ * Whether the focused day is in view. After a month of four weeks, a low window
+ * can show no whole day, and any day is right then.
+ */
+const hasFocusInView = (picker: Range) =>
+  isInView(picker, deepActiveElement()!) ||
+  !drawnDays(picker).some((day) => isInView(picker, day, 0));
 
 /** Turns the wheel over the months by `distance` pixels, and waits for it. */
 async function turnBy(picker: Range, distance: number): Promise<void> {
@@ -118,19 +126,68 @@ describe('mx-modal-date-range-picker months (DP-79)', () => {
     ['in an upright window', [412, 780]],
     ['in a low window', LOW],
   ] as const)(
-    'should give the tab stop and the focus to a day in view once their day isn’t drawn, %s',
+    'should give the tab stop and the focus to a day in view at the scroll event that takes their day away, and at no other, %s',
     async (_name, window) => {
       const picker = await openRange({ attributes: RANGE, window });
-      // A part of a month, which hides the same day of the month at the top.
-      const distance = 14 * MONTH + 250;
-      await turnBy(picker, distance);
-      await stopped(picker);
-      const [stop, ...others] = tabStops(picker);
-      const focused = deepActiveElement()!;
+      const scroller = scrollerOf(picker);
+      let stop = focusedDay();
+      let moves = 0;
+      /** What is wrong after each event, whose number depends on the engine. */
+      const faults: unknown[] = [];
 
-      expect([others, focused.ariaLabel]).toEqual([[], stop]);
-      expect(isInView(picker, focused)).toBe(true);
-      expect(scrollerOf(picker).scrollTop % MONTH).toBeGreaterThan(200);
+      // The picker's own listener has run before this one.
+      scroller.addEventListener('scroll', () => {
+        const focused = deepActiveElement()!;
+        const isDrawn = drawnDays(picker).some(
+          ({ ariaLabel }) => ariaLabel === stop,
+        );
+        const isRight = isDrawn
+          ? focused.ariaLabel === stop
+          : hasFocusInView(picker);
+
+        if (!isRight || String(tabStops(picker)) !== focused.ariaLabel) {
+          faults.push([scroller.scrollTop, stop, tabStops(picker)]);
+        }
+
+        moves += isDrawn ? 0 : 1;
+        stop = focusedDay();
+      });
+      // The next month gets to the top, and an element still draws the day.
+      await turnBy(picker, MONTH - (scroller.scrollTop % MONTH) + 20);
+      const movesNearby = moves;
+      // It ends at a part of a month, above which the same day of the month at
+      // the top is.
+      await turnBy(picker, 13 * MONTH + 230);
+
+      expect([movesNearby, moves > 0, faults]).toEqual([0, true, []]);
+      expect(scroller.scrollTop % MONTH).toBeGreaterThan(200);
+    },
+  );
+
+  it.each(['2025-08-17', '2025-08-31'])(
+    'should give the focus from %s to a day in view wherever the list of a low window stops',
+    async (start) => {
+      const picker = await openRange({ attributes: { start }, window: LOW });
+      const scroller = scrollerOf(picker);
+      const faults: unknown[] = [];
+
+      // The view cuts each of a month's seven rows by 1px and by its half. Each
+      // place is so far from the one before that no element draws the day with
+      // the focus.
+      for (let index = 0; index < 14; index += 1) {
+        scroller.scrollTop =
+          (1000 + ((index * 37) % 1400)) * MONTH +
+          Math.floor(index / 2) * 48 +
+          (index % 2 ? 24 : 1);
+        // oxlint-disable-next-line no-await-in-loop -- one scroll after another
+        await frames(2);
+
+        if (!hasFocusInView(picker)) {
+          faults.push([scroller.scrollTop, focusedDay()]);
+        }
+      }
+
+      expect(faults).toEqual([]);
     },
   );
 
@@ -142,6 +199,59 @@ describe('mx-modal-date-range-picker months (DP-79)', () => {
     expect([deepActiveElement(), tabStops(picker).length]).toEqual([
       nativeButton(picker, '.switch'),
       1,
+    ]);
+  });
+});
+
+describe('mx-modal-date-range-picker month titles (DP-96)', () => {
+  it('should draw the name of each grid over it, after scrolls by a month and by ten years', async () => {
+    const picker = await openRange({ attributes: RANGE });
+    const read = () =>
+      [
+        ...picker.host.shadowRoot!.querySelectorAll('.section:not([hidden])'),
+      ].map((section) => [
+        section.querySelector('.title')!.textContent,
+        section.querySelector('.month')!.ariaLabel,
+      ]);
+    const places = [read()];
+
+    for (const months of [1, 120]) {
+      scrollerOf(picker).scrollTop += months * MONTH;
+      // oxlint-disable-next-line no-await-in-loop -- one scroll after another
+      await frames(3);
+      places.push(read());
+    }
+
+    expect(places.flat().filter(([title, name]) => title !== name)).toEqual([]);
+    // Each scroll has brought other months.
+    expect(new Set(places.map(String)).size).toBe(3);
+  });
+});
+
+describe('mx-modal-date-range-picker scrollbar (DP-97)', () => {
+  /*
+   * WebKit alone draws a scrollbar that takes room here, once a sheet styles
+   * `::-webkit-scrollbar`, as the row of the tabs' bar says. A page can't reach
+   * the list's, so the row adopts the sheet into the shadow root.
+   */
+  it('should leave the whole width of the list to the months', async () => {
+    const picker = await openRange({ attributes: RANGE });
+    const { shadowRoot, style } = picker.host;
+    const classicScrollbar = new CSSStyleSheet();
+    classicScrollbar.replaceSync('.months::-webkit-scrollbar { width: 12px }');
+    shadowRoot!.adoptedStyleSheets = [
+      ...shadowRoot!.adoptedStyleSheets,
+      classicScrollbar,
+    ];
+    // WebKit applies a scrollbar's new style when it builds the box again.
+    const list = scrollerOf(picker);
+    style.display = 'none';
+    list.getBoundingClientRect();
+    style.display = '';
+    await nextFrame();
+
+    expect([list.clientWidth, list.getBoundingClientRect().width]).toEqual([
+      412, 412,
     ]);
   });
 });

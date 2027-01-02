@@ -113,12 +113,12 @@ export function monthsInView(picker: Range): Array<string | null> {
     .map(({ section }) => section.querySelector('.month')!.ariaLabel);
 }
 
-/** Whether `day` is wholly in view. */
-export function isInView(picker: Range, day: Element): boolean {
+/** Whether `day` is wholly in view, but for `tolerance` pixels. */
+export function isInView(picker: Range, day: Element, tolerance = 1): boolean {
   const list = part(picker, '.months').getBoundingClientRect();
   const { top, bottom } = day.getBoundingClientRect();
 
-  return top >= list.top - 1 && bottom <= list.bottom + 1;
+  return top >= list.top - tolerance && bottom <= list.bottom + tolerance;
 }
 
 /** Resolves once the months have stood still for 20 frames. */
