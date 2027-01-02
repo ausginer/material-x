@@ -53,17 +53,72 @@ export type PrerenderedBar = Readonly<{
 }>;
 
 /**
+ * Where the visitor scrolled the bar of each container whose items upgrade in
+ * this task, as its `scrollLeft`.
+ */
+const keptPositions = new WeakMap<Element, number>();
+
+/**
+ * Keeps the place to which the visitor scrolled the bar that holds `item`, when
+ * the item upgrades before its container. The item calls it before its own root
+ * replaces the declarative one.
+ *
+ * In a size container, WebKit lays the bar out once without the upgraded items'
+ * boxes, which moves it to its start. It does so when the document has a
+ * listener for a pointer event, and the ripple adds some.
+ *
+ * The first item reads the position for all of them. An item outside a
+ * scrollable declarative bar reads no layout.
+ */
+export function keepPrerenderedBar(item: HTMLElement): void {
+  let slot = item.assignedSlot;
+
+  // An element that composes the container can pass the item on.
+  while (slot?.assignedSlot) {
+    slot = slot.assignedSlot;
+  }
+
+  const bar = slot?.closest('.bar');
+
+  if (!bar) {
+    return;
+  }
+
+  const { host: container } = bar.getRootNode() as ShadowRoot;
+
+  if (
+    !container.matches('[layout="scrollable"]:not(:defined)') ||
+    keptPositions.has(container)
+  ) {
+    return;
+  }
+
+  // The bar can be at its start by the time that the microtask runs.
+  const { scrollLeft } = bar;
+  keptPositions.set(container, scrollLeft);
+
+  // A container that upgrades in this task takes the position before this runs,
+  // and its bar is another one then. Until a later upgrade, the visitor can
+  // scroll this bar on, so its own position counts again.
+  queueMicrotask(() => {
+    keptPositions.delete(container);
+
+    if (scrollLeft !== 0) {
+      bar.scrollTo({ left: scrollLeft, behavior: 'instant' });
+    }
+  });
+}
+
+/**
  * Reads the bar of the container's declarative root. The container calls it
  * before its own root replaces that one. Without a declarative root, it reads
  * no layout, and the bar isn't scrolled and has no selected element.
  */
-export function readPrerenderedBar({
-  shadowRoot,
-}: HTMLElement): PrerenderedBar {
-  const bar = shadowRoot?.querySelector('.bar');
+export function readPrerenderedBar(host: HTMLElement): PrerenderedBar {
+  const bar = host.shadowRoot?.querySelector('.bar');
 
   return {
-    scrolled: bar?.scrollLeft ?? 0,
+    scrolled: keptPositions.get(host) ?? bar?.scrollLeft ?? 0,
     // The tabs can upgrade after the container, so their attribute is read.
     selected: bar
       ?.querySelector('slot')

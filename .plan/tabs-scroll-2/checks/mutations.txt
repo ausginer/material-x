@@ -1,0 +1,51 @@
+node .plan/tabs-scroll-2/probes/mutate.mjs <directory>, 2027-01-01 and 2027-01-02, in Chromium ("rows") and WebKit ("rows/webkit"), on 2a9fae9a7 with the repair.
+In these runs the row of mx-link-tabs "passed on by another element's slot" failed in each run, also with the repair alone: its setup lost the element's margin, so the pointer's move scrolled the page. With the setup repaired, the whole file passes; the last part is that run.
+
+== the repair
+      Tests  2 failed | 30 passed | 146 skipped (178)
+ FAIL  |rows/webkit| tests/rows/snapshot-fixture.node.test.ts:926 > should keep the position of mx-link-tabs and of the page in a size container with the items defined first and passed on by another element's slot
+ FAIL  |rows| tests/rows/snapshot-fixture.node.test.ts:926 > should keep the position of mx-link-tabs and of the page in a size container with the items defined first and passed on by another element's slot
+
+== no item reads the bar, as before the repair
+      Tests  7 failed | 25 passed | 146 skipped (178)
+ FAIL  |rows/webkit| tests/rows/snapshot-fixture.node.test.ts:926 > should keep the position of mx-link-tabs and of the page in a size container with the items defined 30 frames before
+ FAIL  |rows/webkit| tests/rows/snapshot-fixture.node.test.ts:926 > should keep the position of mx-link-tabs and of the page in a size container with the items defined first
+ FAIL  |rows/webkit| tests/rows/snapshot-fixture.node.test.ts:926 > should keep the position of mx-link-tabs and of the page in a size container with the items defined first and passed on by another element's slot
+ FAIL  |rows/webkit| tests/rows/snapshot-fixture.node.test.ts:926 > should keep the position of mx-tabs in right-to-left text and of the page in a size container with the items defined 30 frames before
+ FAIL  |rows/webkit| tests/rows/snapshot-fixture.node.test.ts:926 > should keep the position of mx-tabs in right-to-left text and of the page in a size container with the items defined first
+ FAIL  |rows/webkit| tests/rows/snapshot-fixture.node.test.ts:926 > should keep the position of mx-tabs in right-to-left text and of the page in a size container with the items defined first and passed on by another element's slot
+ FAIL  |rows| tests/rows/snapshot-fixture.node.test.ts:926 > should keep the position of mx-link-tabs and of the page in a size container with the items defined first and passed on by another element's slot
+
+== the container reads only its own bar
+      Tests  5 failed | 27 passed | 146 skipped (178)
+ FAIL  |rows/webkit| tests/rows/snapshot-fixture.node.test.ts:926 > should keep the position of mx-link-tabs and of the page in a size container with the items defined first
+ FAIL  |rows/webkit| tests/rows/snapshot-fixture.node.test.ts:926 > should keep the position of mx-link-tabs and of the page in a size container with the items defined first and passed on by another element's slot
+ FAIL  |rows/webkit| tests/rows/snapshot-fixture.node.test.ts:926 > should keep the position of mx-tabs in right-to-left text and of the page in a size container with the items defined first
+ FAIL  |rows/webkit| tests/rows/snapshot-fixture.node.test.ts:926 > should keep the position of mx-tabs in right-to-left text and of the page in a size container with the items defined first and passed on by another element's slot
+ FAIL  |rows| tests/rows/snapshot-fixture.node.test.ts:926 > should keep the position of mx-link-tabs and of the page in a size container with the items defined first and passed on by another element's slot
+
+== the bar that waits for its container is not put back
+      Tests  4 failed | 28 passed | 146 skipped (178)
+ FAIL  |rows/webkit| tests/rows/snapshot-fixture.node.test.ts:926 > should keep the position of mx-link-tabs and of the page in a size container with the items defined 30 frames before
+ FAIL  |rows/webkit| tests/rows/snapshot-fixture.node.test.ts:926 > should keep the position of mx-link-tabs and of the page in a size container with the items defined first and passed on by another element's slot
+ FAIL  |rows/webkit| tests/rows/snapshot-fixture.node.test.ts:926 > should keep the position of mx-tabs in right-to-left text and of the page in a size container with the items defined 30 frames before
+ FAIL  |rows| tests/rows/snapshot-fixture.node.test.ts:926 > should keep the position of mx-link-tabs and of the page in a size container with the items defined first and passed on by another element's slot
+
+== the kept position outlives its task
+      Tests  6 failed | 26 passed | 146 skipped (178)
+ FAIL  |rows/webkit| tests/rows/snapshot-fixture.node.test.ts:926 > should keep the position of mx-link-tabs and of the page in a size container with the items defined first and passed on by another element's slot
+ FAIL  |rows/webkit| tests/rows/snapshot-fixture.node.test.ts:947 > should leave mx-link-tabs at the start when the visitor scrolls back between the items' definition and the container's
+ FAIL  |rows/webkit| tests/rows/snapshot-fixture.node.test.ts:947 > should leave mx-tabs in right-to-left text at the start when the visitor scrolls back between the items' definition and the container's
+ FAIL  |rows| tests/rows/snapshot-fixture.node.test.ts:926 > should keep the position of mx-link-tabs and of the page in a size container with the items defined first and passed on by another element's slot
+ FAIL  |rows| tests/rows/snapshot-fixture.node.test.ts:947 > should leave mx-link-tabs at the start when the visitor scrolls back between the items' definition and the container's
+ FAIL  |rows| tests/rows/snapshot-fixture.node.test.ts:947 > should leave mx-tabs in right-to-left text at the start when the visitor scrolls back between the items' definition and the container's
+
+== the slot of another element is not followed
+      Tests  3 failed | 29 passed | 146 skipped (178)
+ FAIL  |rows/webkit| tests/rows/snapshot-fixture.node.test.ts:926 > should keep the position of mx-link-tabs and of the page in a size container with the items defined first and passed on by another element's slot
+ FAIL  |rows/webkit| tests/rows/snapshot-fixture.node.test.ts:926 > should keep the position of mx-tabs in right-to-left text and of the page in a size container with the items defined first and passed on by another element's slot
+ FAIL  |rows| tests/rows/snapshot-fixture.node.test.ts:926 > should keep the position of mx-link-tabs and of the page in a size container with the items defined first and passed on by another element's slot
+
+== the repair, the whole file snapshot-fixture.node.test.ts, after the setup's repair
+      Tests  176 passed | 2 skipped (178)
+   Duration  1071.15s (tests 99%, import 1%)

@@ -1,0 +1,13 @@
+node .plan/tabs-scroll-2/probes/page-move.ts <dist> <dist>, 2027-01-02, on the fixture's build of slot c, whose base is 2a9fae9a7, without and with the repair.
+
+webkit 27.2
+without the repair
+  container-type normal, containers first: page 200 -> 200
+  container-type normal, items first: page 200 -> 200
+  container-type inline-size, containers first: page 200 -> 256
+  container-type inline-size, items first: page 200 -> 247
+with the repair
+  container-type normal, containers first: page 200 -> 200
+  container-type normal, items first: page 200 -> 200
+  container-type inline-size, containers first: page 200 -> 256
+  container-type inline-size, items first: page 200 -> 256

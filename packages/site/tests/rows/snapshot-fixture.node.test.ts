@@ -752,78 +752,136 @@ describe('#1173: the scroll position of tabs and of a rail before the upgrade, o
    * and reads the element before, in the first frame, once that frame's resize
    * observers have run, and 30 frames later. `cut` is how much of a bar's
    * selected tab is out of view before.
+   *
+   * With `isInSizeContainer`, a size container is around the element. With
+   * `isComposed` too, that container's shadow root holds the element, and a slot
+   * passes the items on. With `early`, that element is defined 30 frames before
+   * the others, and the readings have the same two frames after it.
    */
   async function scrollAndDefine(
     selector: string,
     wheel: readonly [x: number, y: number],
     order: 'containers' | 'items',
+    {
+      isInSizeContainer = false,
+      isComposed = false,
+      early,
+    }: Readonly<{
+      isInSizeContainer?: boolean;
+      isComposed?: boolean;
+      early?: string;
+    }> = {},
   ): Promise<Readonly<{ cut: number; readings: readonly Reading[] }>> {
     const page = await open('scroll/', 'held');
 
     try {
+      const host = page.locator(selector);
+
+      if (isInSizeContainer) {
+        await host.evaluate((element, hasRoot) => {
+          const container = document.createElement('div');
+          container.style.containerType = 'inline-size';
+          // The page's styles don't reach a shadow root.
+          const { inlineSize, marginBlock } = getComputedStyle(element);
+          element.replaceWith(container);
+
+          if (hasRoot) {
+            container.append(...element.childNodes);
+            Object.assign((element as HTMLElement).style, {
+              inlineSize,
+              marginBlock,
+            });
+            element.append(document.createElement('slot'));
+            container.attachShadow({ mode: 'open' }).append(element);
+          } else {
+            container.append(element);
+          }
+        }, isComposed);
+      }
+
       await page.evaluate(() => {
         scrollTo(0, 60);
       });
-      const host = page.locator(selector);
       await host.hover();
       await page.mouse.wheel(...wheel);
 
-      return await host.evaluate(async (element, chosen) => {
-        // The rail's host scrolls, and the bar in the tabs' root, which the
-        // upgrade replaces.
-        const scroller = () =>
-          element.shadowRoot!.querySelector('.bar') ?? element;
-        const read = () => ({
-          position: scroller().scrollLeft || scroller().scrollTop,
-          page: scrollY,
-        });
-        const frame = () =>
-          new Promise((resolve) => {
-            requestAnimationFrame(resolve);
+      return await host.evaluate(
+        async (element, [chosen, earlyName]) => {
+          // The rail's host scrolls, and the bar in the tabs' root, which the
+          // upgrade replaces.
+          const scroller = () =>
+            element.shadowRoot!.querySelector('.bar') ?? element;
+          const read = () => ({
+            position: scroller().scrollLeft || scroller().scrollTop,
+            page: scrollY,
           });
-
-        // The wheel's scroll has ended once 20 frames read one position.
-        for (let still = 0, last = 0; still < 20; still += 1) {
-          // oxlint-disable-next-line no-await-in-loop -- one frame a turn
-          await frame();
-          const { position } = read();
-
-          if (position === 0 || position !== last) {
-            still = 0;
-            last = position;
-          }
-        }
-
-        const before = read();
-        const tab = element
-          .querySelector('[selected]')
-          ?.shadowRoot!.querySelector('.host')!
-          .getBoundingClientRect();
-        const view = scroller().getBoundingClientRect();
-        const cut = tab
-          ? Math.max(view.left - tab.left, tab.right - view.right)
-          : 0;
-
-        window.__release!(chosen);
-        // The observer is newer than the elements', so its callback comes last
-        // in the frame.
-        const first = await new Promise<ReturnType<typeof read>>((resolve) => {
-          requestAnimationFrame(() => {
-            const observer = new ResizeObserver(() => {
-              observer.disconnect();
-              resolve(read());
+          const frame = () =>
+            new Promise((resolve) => {
+              requestAnimationFrame(resolve);
             });
-            observer.observe(document.documentElement);
-          });
-        });
 
-        for (let turn = 0; turn < 30; turn += 1) {
-          // oxlint-disable-next-line no-await-in-loop -- one frame a turn
-          await frame();
-        }
+          // The wheel's scroll has ended once 20 frames read one position.
+          for (let still = 0, last = 0; still < 20; still += 1) {
+            // oxlint-disable-next-line no-await-in-loop -- one frame a turn
+            await frame();
+            const { position } = read();
 
-        return { cut, readings: [before, first, read()] };
-      }, order);
+            if (position === 0 || position !== last) {
+              still = 0;
+              last = position;
+            }
+          }
+
+          const before = read();
+          const tab = (
+            element.querySelector('slot')?.assignedElements() ?? [
+              ...element.children,
+            ]
+          )
+            .find((child) => child.matches('[selected]'))
+            ?.shadowRoot!.querySelector('.host')!
+            .getBoundingClientRect();
+          const view = scroller().getBoundingClientRect();
+          const cut = tab
+            ? Math.max(view.left - tab.left, tab.right - view.right)
+            : 0;
+
+          const readings = [before];
+          // Reads the first frame after a definition, and 30 frames later.
+          const readAfter = async () => {
+            // The observer is newer than the elements', so its callback comes last
+            // in the frame.
+            await new Promise<void>((resolve) => {
+              requestAnimationFrame(() => {
+                const observer = new ResizeObserver(() => {
+                  observer.disconnect();
+                  readings.push(read());
+                  resolve();
+                });
+                observer.observe(document.documentElement);
+              });
+            });
+
+            for (let turn = 0; turn < 30; turn += 1) {
+              // oxlint-disable-next-line no-await-in-loop -- one frame a turn
+              await frame();
+            }
+
+            readings.push(read());
+          };
+
+          if (earlyName) {
+            window.__defineHeld!(earlyName);
+            await readAfter();
+          }
+
+          window.__release!(chosen);
+          await readAfter();
+
+          return { cut, readings };
+        },
+        [order, early] as const,
+      );
     } finally {
       await page.context().close();
     }
@@ -852,6 +910,80 @@ describe('#1173: the scroll position of tabs and of a rail before the upgrade, o
         }
       });
     }
+  }
+
+  for (const [name, selector, item, wheel] of [
+    ['mx-link-tabs', 'mx-link-tabs', 'mx-link-tab', [150, 0]],
+    ['mx-tabs in right-to-left text', 'mx-tabs', 'mx-tab', [-150, 0]],
+  ] as const) {
+    for (const [when, order, options = {}] of [
+      ['with the containers defined first', 'containers'],
+      ['with the items defined first', 'items'],
+      ['with the items defined 30 frames before', 'items', { early: item }],
+      [
+        "with the items defined first and passed on by another element's slot",
+        'items',
+        { isComposed: true },
+      ],
+    ] as const) {
+      it(`should keep the position of ${name} and of the page in a size container ${when}`, async () => {
+        const {
+          cut,
+          readings: [before, ...after],
+        } = await scrollAndDefine(selector, wheel, order, {
+          isInSizeContainer: true,
+          ...options,
+        });
+
+        expect(Math.abs(before!.position)).toBeGreaterThan(40);
+        expect(before!.page).toBe(60);
+        expect(cut).toBeGreaterThan(20);
+        expect(after).toHaveLength('early' in options ? 4 : 2);
+
+        for (const { position, page } of after) {
+          expect(Math.abs(position - before!.position)).toBeLessThanOrEqual(1);
+          expect(page).toBe(before!.page);
+        }
+      });
+    }
+
+    it(`should leave ${name} at the start when the visitor scrolls back between the items' definition and the container's`, async () => {
+      const page = await open('scroll/', 'held');
+
+      try {
+        const host = page.locator(selector);
+        const readDistance = () =>
+          host.evaluate((element) =>
+            Math.abs(element.shadowRoot!.querySelector('.bar')!.scrollLeft),
+          );
+        const [x, y] = wheel;
+        await host.hover();
+        await page.mouse.wheel(x, y);
+        await expect.poll(readDistance).toBeGreaterThan(40);
+        // The wheel's scroll has ended.
+        await page.waitForTimeout(500);
+        await page.evaluate((itemName) => {
+          window.__defineHeld!(itemName);
+        }, item);
+        await page.mouse.wheel(-3 * x, y);
+        // Chromium ends up to 1px from the start in right-to-left text.
+        await expect.poll(readDistance).toBeLessThanOrEqual(1);
+        await page.evaluate(async () => {
+          window.__release!('items');
+
+          for (let turn = 0; turn < 30; turn += 1) {
+            // oxlint-disable-next-line no-await-in-loop -- one frame a turn
+            await new Promise((resolve) => {
+              requestAnimationFrame(resolve);
+            });
+          }
+        });
+
+        await expect(readDistance()).resolves.toBeLessThanOrEqual(1);
+      } finally {
+        await page.context().close();
+      }
+    });
   }
 });
 
