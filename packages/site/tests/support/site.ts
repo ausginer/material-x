@@ -72,7 +72,11 @@ export function launchBrowser(): Promise<Browser> {
   }
 
   if (ENGINE === 'webkit') {
-    return webkit.launch();
+    // WebKit must not drop a document's styles under memory pressure, as
+    // `createEngineProvider` in `vitest-config.ts` says (#671).
+    return webkit.launch({
+      env: { ...process.env, WEBKIT_DISABLE_MEMORY_PRESSURE_MONITOR: '1' },
+    });
   }
 
   return chromium.launch({ channel: 'chromium' });

@@ -306,7 +306,18 @@ function createEngineProvider(
     });
   }
 
-  return playwright({ contextOptions: { deviceScaleFactor: 1 } });
+  return playwright({
+    contextOptions: { deviceScaleFactor: 1 },
+    launchOptions: {
+      // Under memory pressure, WebKit drops each document's style resolver, and
+      // until the next style computation it misses a change of a media query:
+      // the page then keeps its old style (#671). The variable turns off both of
+      // WebKit's triggers on Linux, the web process's own size and the
+      // machine's memory. `env` replaces the environment, so it also has this
+      // process's variables.
+      env: { ...process.env, WEBKIT_DISABLE_MEMORY_PRESSURE_MONITOR: '1' },
+    },
+  });
 }
 
 /**
