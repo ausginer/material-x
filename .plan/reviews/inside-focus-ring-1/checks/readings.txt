@@ -1,0 +1,604 @@
+Readings for the feature proof of #1195 at 2ac29a436, 2027-01-02, in Playwright's engines at one device pixel per CSS pixel.
+
+An edge is [the changed pixels across its middle, {changed pixels across: how many places along the edge}], without 32px at each end.
+KEYS: Tab to the element, Tab away, Shift+Tab back. "stillRingAfterTab" counts the ring's pixels that stay after Tab, "backDiff" the
+pixels that differ after Shift+Tab from the first picture. Where the next stop is the browser's own, the page keeps its focus and its ring.
+"dialog itself" and "standard divider itself" read 0 where the picture without the ring had the ring of the next stop, the content, in the
+same place: the unit's own rows read the dialog. OVERLAY: what is under the pointer over the header and the actions, with an overlay in the default slot.
+SAME: a hash of the window's picture. In Chromium, a reading in forced colors of more than 4 pixels has a change of the background in it.
+
+##### head, chromium, keys-and-base #####
+@@ chromium KEYS dialog content NO TAB STOP
+@@ chromium KEYS dialog content forced NO TAB STOP
+@@ chromium KEYS KEYS dialog content noinner next=host {"top":[3,{"3":263,"4":3,"5":30}],"right":[3,{"3":520}],"bottom":[3,{"3":296}],"left":[3,{"3":520}]} stillRingAfterTab=0 backDiff=0
+@@ chromium   offVsBlur 2853
+@@ chromium KEYS KEYS dialog content noinner forced next=host {"top":[13,{"13":296}],"right":[8,{"8":520}],"bottom":[8,{"8":296}],"left":[8,{"8":520}]} stillRingAfterTab=0 backDiff=228439
+@@ chromium   offVsBlur 730
+@@ chromium KEYS dialog itself NO TAB STOP
+@@ chromium KEYS dialog itself forced NO TAB STOP
+@@ chromium KEYS sheet content nohead NO TAB STOP
+@@ chromium KEYS sheet content nohead forced NO TAB STOP
+@@ chromium KEYS KEYS sheet content head detached next=button {"top":[3,{"3":236}],"right":[3,{"3":360}],"bottom":[3,{"3":236}],"left":[3,{"3":360}]} stillRingAfterTab=0 backDiff=0
+@@ chromium   offVsBlur 312
+@@ chromium KEYS KEYS sheet content head detached forced next=button {"top":[2,{"2":236}],"right":[2,{"2":360}],"bottom":[2,{"2":236}],"left":[2,{"2":360}]} stillRingAfterTab=0 backDiff=0
+@@ chromium   offVsBlur 204
+@@ chromium KEYS KEYS sheet content head docked next=button {"top":[3,{"3":236}],"right":[3,{"3":392}],"bottom":[3,{"3":236}],"left":[3,{"3":392}]} stillRingAfterTab=0 backDiff=0
+@@ chromium   offVsBlur 312
+@@ chromium KEYS KEYS sheet content head docked forced next=button {"top":[2,{"2":236}],"right":[2,{"2":392}],"bottom":[2,{"2":236}],"left":[2,{"2":392}]} stillRingAfterTab=0 backDiff=1
+@@ chromium   offVsBlur 204
+@@ chromium KEYS sheet itself docked NO TAB STOP
+@@ chromium KEYS sheet itself docked forced NO TAB STOP
+@@ chromium KEYS KEYS standard divider nohead next=mx-test-body {"top":[3,{"3":236}],"right":[3,{"3":536}],"bottom":[3,{"3":236}],"left":[3,{"3":536}]} stillRingAfterTab=0 backDiff=0
+@@ chromium   offVsBlur 0
+@@ chromium KEYS KEYS standard divider nohead forced next=mx-test-body {"top":[2,{"2":236}],"right":[2,{"2":536}],"bottom":[2,{"2":236}],"left":[2,{"2":536}]} stillRingAfterTab=0 backDiff=null
+@@ chromium   offVsBlur 0
+@@ chromium KEYS KEYS standard divider itself next=content {"top":[0,{"0":236}],"right":[0,{"0":536}],"bottom":[0,{"0":236}],"left":[0,{"0":536}]} stillRingAfterTab=0 backDiff=null
+@@ chromium   offVsBlur 5612
+@@ chromium KEYS KEYS standard divider itself forced next=content {"top":[0,{"0":236}],"right":[0,{"0":536}],"bottom":[0,{"0":236}],"left":[0,{"0":536}]} stillRingAfterTab=0 backDiff=null
+@@ chromium   offVsBlur 3828
+@@ chromium KEYS KEYS search itself {"top":[3,{"3":296}],"right":[3,{"3":576}],"bottom":[3,{"3":296}],"left":[3,{"3":576}]}
+@@ chromium KEYS KEYS search itself forced {"top":[8,{"8":296}],"right":[8,{"8":576}],"bottom":[8,{"8":296}],"left":[8,{"8":576}]}
+@@ chromium KEYS picker itself 320x400 NO TAB STOP
+@@ chromium KEYS picker itself 320x400 forced NO TAB STOP
+@@ chromium KEYS KEYS picker itself 320x180 next=host {"top":[3,{"3":256}],"right":[3,{"3":116}],"bottom":[3,{"3":256}],"left":[3,{"3":116}]} stillRingAfterTab=0 backDiff=0
+@@ chromium   offVsBlur 1736
+@@ chromium KEYS KEYS picker itself 320x180 forced next=host {"top":[8,{"8":256}],"right":[8,{"3":1,"8":115}],"bottom":[8,{"5":1,"7":2,"8":253}],"left":[8,{"3":1,"8":115}]} stillRingAfterTab=0 backDiff=56337
+@@ chromium   offVsBlur 592
+@@ chromium KEYS picker months NO TAB STOP
+@@ chromium KEYS picker months forced NO TAB STOP
+@@ chromium KEYS picker years NO TAB STOP
+@@ chromium KEYS picker years forced NO TAB STOP
+@@ chromium SCROLLED SCROLLED picker 0 true {"top":[3,{"3":256}],"right":[3,{"3":116}],"bottom":[3,{"3":256}],"left":[3,{"3":116}]}
+@@ chromium SCROLLED SCROLLED picker 60 true {"top":[3,{"3":256}],"right":[3,{"3":116}],"bottom":[3,{"3":256}],"left":[3,{"3":116}]}
+@@ chromium SCROLLED SCROLLED picker 120 true {"top":[3,{"3":256}],"right":[3,{"3":116}],"bottom":[3,{"3":256}],"left":[3,{"3":116}]}
+@@ chromium SCROLLED SCROLLED picker 180 true {"top":[3,{"3":256}],"right":[3,{"3":116}],"bottom":[3,{"3":256}],"left":[3,{"3":116}]}
+@@ chromium SCROLLED SCROLLED picker 212 true {"top":[3,{"3":256}],"right":[3,{"3":116}],"bottom":[3,{"3":256}],"left":[3,{"3":116}]}
+@@ chromium SCROLLED SCROLLED picker forced 0 true {"top":[8,{"8":256}],"right":[8,{"3":1,"8":115}],"bottom":[8,{"7":3,"8":253}],"left":[8,{"3":1,"8":115}]}
+@@ chromium SCROLLED SCROLLED picker forced 60 true {"top":[4,{"4":256}],"right":[4,{"3":1,"4":115}],"bottom":[4,{"4":256}],"left":[4,{"3":1,"4":115}]}
+@@ chromium SCROLLED SCROLLED picker forced 120 true {"top":[4,{"4":256}],"right":[4,{"4":116}],"bottom":[4,{"4":256}],"left":[4,{"4":116}]}
+@@ chromium SCROLLED SCROLLED picker forced 180 true {"top":[4,{"3":2,"4":254}],"right":[4,{"4":116}],"bottom":[4,{"4":256}],"left":[4,{"4":116}]}
+@@ chromium SCROLLED SCROLLED picker forced 212 true {"top":[4,{"3":1,"4":255}],"right":[4,{"4":116}],"bottom":[4,{"4":256}],"left":[4,{"4":116}]}
+@@ chromium PRESS .months false z=auto hit=day selected=true
+@@ chromium PRESS dialog false z=auto hit=day selected=true
+@@ chromium PRESS .months false z=auto hit=day selected=true
+@@ chromium PRESS dialog false z=auto hit=day selected=true
+@@ chromium OVERLAY abs sheet: over actions = button | over headline = h2
+@@ chromium OVERLAY abs dialog: over headline = h2
+@@ chromium OVERLAY abs search: over header = mx-search-view
+@@ chromium OVERLAY fixed z5 sheet: over actions = button | over headline = h2
+@@ chromium OVERLAY fixed z5 dialog: over headline = h2
+@@ chromium OVERLAY fixed z5 search: over header = mx-search-view
+@@ chromium OVERLAY abs sheet: over actions = button | over headline = h2
+@@ chromium OVERLAY abs dialog: over headline = h2
+@@ chromium OVERLAY abs search: over header = mx-search-view
+@@ chromium OVERLAY fixed z5 sheet: over actions = button | over headline = h2
+@@ chromium OVERLAY fixed z5 dialog: over headline = h2
+@@ chromium OVERLAY fixed z5 search: over header = mx-search-view
+@@ chromium SAME SAME basic:host:true:4568166e blur:58470c95 basic:content:true:97989927 blur:58470c95 docked:host:true:ab523bd7 blur:d6f24b55 docked:results:true:b5ee3ac7 blur:d6f24b55 bottom:host:true:894ddedf blur:8c0b61ae bottom:content:true:894ddedf blur:8c0b61ae detached:host:true:50838e8b blur:6d844856
+@@ chromium SAME SAME forced basic:host:true:a447093a blur:8f42dd3 basic:content:true:4ab30160 blur:8f42dd3 docked:host:true:5e092d4a blur:667f4e7d docked:results:true:64bfa112 blur:667f4e7d bottom:host:true:7573d9a2 blur:42d4e06 bottom:content:true:fa8a296a blur:42d4e06 detached:host:true:d7854be3 blur:14c83d21
+##### head, chromium, SAME with focusVisible #####
+@@ chromium SAME SAME basic:host:true:4568166e blur:58470c95 basic:content:true:97989927 blur:58470c95 docked:host:true:ab523bd7 blur:d6f24b55 docked:results:true:b5ee3ac7 blur:d6f24b55 bottom:host:true:894ddedf blur:8c0b61ae bottom:content:true:894ddedf blur:8c0b61ae detached:host:true:50838e8b blur:6d844856
+@@ chromium SAME SAME forced basic:host:true:a447093a blur:8f42dd3 basic:content:true:4ab30160 blur:8f42dd3 docked:host:true:5e092d4a blur:667f4e7d docked:results:true:64bfa112 blur:667f4e7d bottom:host:true:7573d9a2 blur:42d4e06 bottom:content:true:fa8a296a blur:42d4e06 detached:host:true:d7854be3 blur:14c83d21
+##### the sheets of 6f0d77d17, chromium, keys-and-base #####
+@@ chromium KEYS dialog content NO TAB STOP
+@@ chromium KEYS dialog content forced NO TAB STOP
+@@ chromium KEYS KEYS dialog content noinner next=host {"top":[0,{"0":263,"1":3,"2":30}],"right":[0,{"0":520}],"bottom":[0,{"0":296}],"left":[0,{"0":520}]} stillRingAfterTab=0 backDiff=0
+@@ chromium   offVsBlur 2853
+@@ chromium KEYS KEYS dialog content noinner forced next=host {"top":[13,{"13":296}],"right":[8,{"8":520}],"bottom":[8,{"8":296}],"left":[8,{"8":520}]} stillRingAfterTab=0 backDiff=230299
+@@ chromium   offVsBlur 730
+@@ chromium KEYS dialog itself NO TAB STOP
+@@ chromium KEYS dialog itself forced NO TAB STOP
+@@ chromium KEYS sheet content nohead NO TAB STOP
+@@ chromium KEYS sheet content nohead forced NO TAB STOP
+@@ chromium KEYS KEYS sheet content head detached next=button {"top":[2,{"2":236}],"right":[0,{"0":360}],"bottom":[2,{"2":236}],"left":[0,{"0":360}]} stillRingAfterTab=0 backDiff=0
+@@ chromium   offVsBlur 312
+@@ chromium KEYS KEYS sheet content head detached forced next=button {"top":[1,{"1":236}],"right":[0,{"0":360}],"bottom":[1,{"1":236}],"left":[0,{"0":360}]} stillRingAfterTab=0 backDiff=0
+@@ chromium   offVsBlur 204
+@@ chromium KEYS KEYS sheet content head docked next=button {"top":[2,{"2":236}],"right":[0,{"0":392}],"bottom":[2,{"2":236}],"left":[0,{"0":392}]} stillRingAfterTab=0 backDiff=0
+@@ chromium   offVsBlur 312
+@@ chromium KEYS KEYS sheet content head docked forced next=button {"top":[1,{"1":236}],"right":[0,{"0":392}],"bottom":[1,{"1":236}],"left":[0,{"0":392}]} stillRingAfterTab=0 backDiff=0
+@@ chromium   offVsBlur 204
+@@ chromium KEYS sheet itself docked NO TAB STOP
+@@ chromium KEYS sheet itself docked forced NO TAB STOP
+@@ chromium KEYS KEYS standard divider nohead next=mx-test-body {"top":[1,{"1":236}],"right":[0,{"0":536}],"bottom":[0,{"0":236}],"left":[0,{"0":536}]} stillRingAfterTab=0 backDiff=0
+@@ chromium   offVsBlur 0
+@@ chromium KEYS KEYS standard divider nohead forced next=mx-test-body {"top":[1,{"1":236}],"right":[0,{"0":536}],"bottom":[0,{"0":236}],"left":[0,{"0":536}]} stillRingAfterTab=0 backDiff=null
+@@ chromium   offVsBlur 0
+@@ chromium KEYS KEYS standard divider itself next=content {"top":[0,{"0":236}],"right":[0,{"0":536}],"bottom":[0,{"0":236}],"left":[1,{"1":536}]} stillRingAfterTab=0 backDiff=null
+@@ chromium   offVsBlur 596
+@@ chromium KEYS KEYS standard divider itself forced next=content {"top":[0,{"0":236}],"right":[0,{"0":536}],"bottom":[0,{"0":236}],"left":[1,{"1":536}]} stillRingAfterTab=0 backDiff=null
+@@ chromium   offVsBlur 596
+@@ chromium KEYS KEYS search itself {"top":[1,{"1":296}],"right":[0,{"0":536,"1":40}],"bottom":[0,{"0":296}],"left":[0,{"0":536,"1":40}]}
+@@ chromium KEYS KEYS search itself forced {"top":[8,{"8":296}],"right":[8,{"8":576}],"bottom":[8,{"8":296}],"left":[8,{"8":576}]}
+@@ chromium KEYS picker itself 320x400 NO TAB STOP
+@@ chromium KEYS picker itself 320x400 forced NO TAB STOP
+@@ chromium KEYS KEYS picker itself 320x180 next=host {"top":[1,{"1":256}],"right":[1,{"1":116}],"bottom":[1,{"0":1,"1":255}],"left":[1,{"1":116}]} stillRingAfterTab=0 backDiff=0
+@@ chromium   offVsBlur 1736
+@@ chromium KEYS KEYS picker itself 320x180 forced next=host {"top":[8,{"8":256}],"right":[8,{"1":1,"8":115}],"bottom":[8,{"2":1,"7":2,"8":253}],"left":[8,{"1":1,"8":115}]} stillRingAfterTab=0 backDiff=57131
+@@ chromium   offVsBlur 592
+@@ chromium KEYS picker months NO TAB STOP
+@@ chromium KEYS picker months forced NO TAB STOP
+@@ chromium KEYS picker years NO TAB STOP
+@@ chromium KEYS picker years forced NO TAB STOP
+@@ chromium SCROLLED SCROLLED picker 0 true {"top":[1,{"1":256}],"right":[1,{"1":116}],"bottom":[0,{"0":4,"1":252}],"left":[1,{"1":116}]}
+@@ chromium SCROLLED SCROLLED picker 60 true {"top":[1,{"1":256}],"right":[1,{"1":116}],"bottom":[1,{"1":256}],"left":[1,{"1":116}]}
+@@ chromium SCROLLED SCROLLED picker 120 true {"top":[1,{"1":256}],"right":[1,{"1":116}],"bottom":[1,{"1":256}],"left":[1,{"1":116}]}
+@@ chromium SCROLLED SCROLLED picker 180 true {"top":[1,{"0":2,"1":254}],"right":[1,{"1":116}],"bottom":[1,{"1":256}],"left":[1,{"1":116}]}
+@@ chromium SCROLLED SCROLLED picker 212 true {"top":[1,{"0":1,"1":255}],"right":[1,{"1":116}],"bottom":[1,{"1":256}],"left":[1,{"1":116}]}
+@@ chromium SCROLLED SCROLLED picker forced 0 true {"top":[8,{"8":256}],"right":[8,{"1":1,"8":115}],"bottom":[8,{"6":1,"7":6,"8":249}],"left":[8,{"1":1,"8":115}]}
+@@ chromium SCROLLED SCROLLED picker forced 60 true {"top":[1,{"1":256}],"right":[1,{"1":116}],"bottom":[1,{"1":256}],"left":[1,{"1":116}]}
+@@ chromium SCROLLED SCROLLED picker forced 120 true {"top":[1,{"1":256}],"right":[1,{"1":116}],"bottom":[1,{"1":256}],"left":[1,{"1":116}]}
+@@ chromium SCROLLED SCROLLED picker forced 180 true {"top":[0,{"0":11,"1":245}],"right":[1,{"1":116}],"bottom":[1,{"1":256}],"left":[1,{"1":116}]}
+@@ chromium SCROLLED SCROLLED picker forced 212 true {"top":[1,{"0":3,"1":253}],"right":[1,{"1":116}],"bottom":[1,{"1":256}],"left":[1,{"1":116}]}
+@@ chromium PRESS .months false z=auto hit=day selected=true
+@@ chromium PRESS dialog false z=auto hit=day selected=true
+@@ chromium PRESS .months false z=auto hit=day selected=true
+@@ chromium PRESS dialog false z=auto hit=day selected=true
+@@ chromium OVERLAY abs sheet: over actions = over | over headline = over
+@@ chromium OVERLAY abs dialog: over headline = h2
+@@ chromium OVERLAY abs search: over header = over
+@@ chromium OVERLAY fixed z5 sheet: over actions = over | over headline = over
+@@ chromium OVERLAY fixed z5 dialog: over headline = over
+@@ chromium OVERLAY fixed z5 search: over header = over
+@@ chromium OVERLAY abs sheet: over actions = over | over headline = over
+@@ chromium OVERLAY abs dialog: over headline = h2
+@@ chromium OVERLAY abs search: over header = over
+@@ chromium OVERLAY fixed z5 sheet: over actions = over | over headline = over
+@@ chromium OVERLAY fixed z5 dialog: over headline = over
+@@ chromium OVERLAY fixed z5 search: over header = over
+@@ chromium SAME SAME basic:host:true:4568166e blur:58470c95 basic:content:true:97989927 blur:58470c95 docked:host:true:ab523bd7 blur:d6f24b55 docked:results:true:b5ee3ac7 blur:d6f24b55 bottom:host:true:894ddedf blur:8c0b61ae bottom:content:true:894ddedf blur:8c0b61ae detached:host:true:4f78cd29 blur:8e3be3ba
+@@ chromium SAME SAME forced basic:host:true:a447093a blur:8f42dd3 basic:content:true:4ab30160 blur:8f42dd3 docked:host:true:5e092d4a blur:667f4e7d docked:results:true:64bfa112 blur:667f4e7d bottom:host:true:7573d9a2 blur:42d4e06 bottom:content:true:fa8a296a blur:42d4e06 detached:host:true:1e35c5ab blur:2f135416
+
+##### head, firefox, keys-and-base #####
+@@ firefox KEYS KEYS dialog content next=button {"top":[3,{"3":296}],"right":[3,{"3":520}],"bottom":[3,{"3":292,"4":1,"6":1,"8":2}],"left":[3,{"3":520}]} stillRingAfterTab=0 backDiff=0
+@@ firefox   offVsBlur 190
+@@ firefox KEYS KEYS dialog content forced next=button {"top":[2,{"2":296}],"right":[2,{"2":520}],"bottom":[2,{"2":281,"3":12,"4":1,"6":1,"7":1}],"left":[2,{"2":520}]} stillRingAfterTab=0 backDiff=0
+@@ firefox   offVsBlur 148
+@@ firefox KEYS KEYS dialog content noinner next=host {"top":[3,{"3":263,"4":3,"5":30}],"right":[3,{"3":520}],"bottom":[3,{"3":296}],"left":[3,{"3":520}]} stillRingAfterTab=0 backDiff=0
+@@ firefox   offVsBlur 2842
+@@ firefox KEYS KEYS dialog content noinner forced next=host {"top":[2,{"2":263,"3":3,"4":30}],"right":[2,{"2":520}],"bottom":[2,{"2":296}],"left":[2,{"2":520}]} stillRingAfterTab=0 backDiff=0
+@@ firefox   offVsBlur 723
+@@ firefox KEYS KEYS dialog itself next=content {"top":[0,{"0":296}],"right":[0,{"0":573,"5":2,"8":1}],"bottom":[0,{"0":296}],"left":[0,{"0":573,"5":2,"8":1}]} stillRingAfterTab=0 backDiff=0
+@@ firefox   offVsBlur 5628
+@@ firefox KEYS KEYS dialog itself forced next=content {"top":[0,{"0":296}],"right":[0,{"0":573,"2":1,"5":2}],"bottom":[0,{"0":296}],"left":[0,{"0":573,"2":1,"5":2}]} stillRingAfterTab=0 backDiff=0
+@@ firefox   offVsBlur 3762
+@@ firefox KEYS KEYS sheet content nohead next=button {"top":[3,{"3":296}],"right":[3,{"3":576}],"bottom":[3,{"3":292,"4":1,"6":1,"8":2}],"left":[3,{"3":576}]} stillRingAfterTab=0 backDiff=0
+@@ firefox   offVsBlur 191
+@@ firefox KEYS KEYS sheet content nohead forced next=button {"top":[2,{"2":296}],"right":[2,{"2":576}],"bottom":[2,{"2":281,"3":12,"4":1,"6":1,"7":1}],"left":[2,{"2":576}]} stillRingAfterTab=0 backDiff=0
+@@ firefox   offVsBlur 148
+@@ firefox KEYS KEYS sheet content head detached next=button {"top":[3,{"3":236}],"right":[3,{"3":360}],"bottom":[3,{"3":236}],"left":[3,{"3":360}]} stillRingAfterTab=0 backDiff=0
+@@ firefox   offVsBlur 302
+@@ firefox KEYS KEYS sheet content head detached forced next=button {"top":[2,{"2":236}],"right":[2,{"2":360}],"bottom":[2,{"2":236}],"left":[2,{"2":360}]} stillRingAfterTab=0 backDiff=0
+@@ firefox   offVsBlur 208
+@@ firefox KEYS KEYS sheet content head docked next=button {"top":[3,{"3":236}],"right":[3,{"3":392}],"bottom":[3,{"3":236}],"left":[3,{"3":392}]} stillRingAfterTab=0 backDiff=0
+@@ firefox   offVsBlur 302
+@@ firefox KEYS KEYS sheet content head docked forced next=button {"top":[2,{"2":236}],"right":[2,{"2":392}],"bottom":[2,{"2":236}],"left":[2,{"2":392}]} stillRingAfterTab=0 backDiff=0
+@@ firefox   offVsBlur 208
+@@ firefox KEYS KEYS sheet itself docked next=host {"top":[3,{"3":236}],"right":[3,{"3":536}],"bottom":[3,{"3":236}],"left":[3,{"3":536}]} stillRingAfterTab=0 backDiff=0
+@@ firefox   offVsBlur 1780
+@@ firefox KEYS KEYS sheet itself docked forced next=host {"top":[2,{"2":236}],"right":[0,{"0":536}],"bottom":[2,{"2":236}],"left":[3,{"3":536}]} stillRingAfterTab=0 backDiff=0
+@@ firefox   offVsBlur 585
+@@ firefox KEYS KEYS standard divider nohead next=content {"top":[3,{"3":236}],"right":[3,{"3":536}],"bottom":[3,{"3":236}],"left":[2,{"2":536}]} stillRingAfterTab=4764 backDiff=0
+@@ firefox   offVsBlur 4764
+@@ firefox KEYS KEYS standard divider nohead forced next=content {"top":[2,{"2":236}],"right":[2,{"2":536}],"bottom":[2,{"2":236}],"left":[2,{"2":536}]} stillRingAfterTab=3568 backDiff=0
+@@ firefox   offVsBlur 3568
+@@ firefox KEYS KEYS standard divider itself next=content {"top":[0,{"0":236}],"right":[0,{"0":536}],"bottom":[0,{"0":236}],"left":[0,{"0":536}]} stillRingAfterTab=0 backDiff=0
+@@ firefox   offVsBlur 4764
+@@ firefox KEYS KEYS standard divider itself forced next=content {"top":[0,{"0":236}],"right":[0,{"0":536}],"bottom":[0,{"0":236}],"left":[0,{"0":536}]} stillRingAfterTab=0 backDiff=0
+@@ firefox   offVsBlur 3568
+@@ firefox KEYS KEYS search itself {"top":[3,{"3":296}],"right":[3,{"3":576}],"bottom":[3,{"3":296}],"left":[3,{"3":576}]}
+@@ firefox KEYS KEYS search itself forced {"top":[2,{"2":296}],"right":[2,{"2":576}],"bottom":[2,{"2":296}],"left":[2,{"2":576}]}
+@@ firefox KEYS KEYS picker itself 320x400 next=host {"top":[3,{"3":256}],"right":[3,{"3":336}],"bottom":[3,{"3":256}],"left":[3,{"3":336}]} stillRingAfterTab=0 backDiff=0
+@@ firefox   offVsBlur 1729
+@@ firefox KEYS KEYS picker itself 320x400 forced next=host {"top":[3,{"3":256}],"right":[3,{"3":336}],"bottom":[3,{"3":256}],"left":[3,{"3":336}]} stillRingAfterTab=0 backDiff=0
+@@ firefox   offVsBlur 585
+@@ firefox KEYS KEYS picker itself 320x180 next=host {"top":[3,{"3":256}],"right":[3,{"3":115,"8":1}],"bottom":[4,{"3":189,"4":22,"5":4,"6":9,"7":5,"8":27}],"left":[3,{"3":115,"8":1}]} stillRingAfterTab=0 backDiff=7242
+@@ firefox   offVsBlur 1729
+@@ firefox KEYS KEYS picker itself 320x180 forced next=host {"top":[3,{"3":256}],"right":[3,{"3":115,"8":1}],"bottom":[4,{"2":9,"3":182,"4":20,"5":6,"6":7,"7":8,"8":24}],"left":[3,{"3":115,"8":1}]} stillRingAfterTab=0 backDiff=7242
+@@ firefox   offVsBlur 585
+@@ firefox KEYS KEYS picker months next=day {"top":[3,{"3":256}],"right":[3,{"3":160}],"bottom":[3,{"3":256}],"left":[3,{"3":160}]} stillRingAfterTab=0 backDiff=0
+@@ firefox   offVsBlur 803
+@@ firefox KEYS KEYS picker months forced next=day {"top":[2,{"2":256}],"right":[2,{"2":160}],"bottom":[2,{"2":256}],"left":[2,{"2":160}]} stillRingAfterTab=0 backDiff=0
+@@ firefox   offVsBlur 369
+@@ firefox KEYS KEYS picker years next=year {"top":[3,{"3":256}],"right":[3,{"3":160}],"bottom":[3,{"3":256}],"left":[3,{"3":160}]} stillRingAfterTab=0 backDiff=0
+@@ firefox   offVsBlur 2949
+@@ firefox KEYS KEYS picker years forced next=year {"top":[2,{"2":256}],"right":[2,{"2":160}],"bottom":[3,{"3":256}],"left":[2,{"2":160}]} stillRingAfterTab=0 backDiff=0
+@@ firefox   offVsBlur 727
+@@ firefox SCROLLED SCROLLED picker 0 true {"top":[3,{"3":256}],"right":[3,{"3":116}],"bottom":[3,{"3":256}],"left":[3,{"3":116}]}
+@@ firefox SCROLLED SCROLLED picker 60 true {"top":[3,{"3":256}],"right":[3,{"3":116}],"bottom":[3,{"3":256}],"left":[3,{"3":116}]}
+@@ firefox SCROLLED SCROLLED picker 120 true {"top":[3,{"3":256}],"right":[3,{"3":116}],"bottom":[3,{"3":256}],"left":[3,{"3":116}]}
+@@ firefox SCROLLED SCROLLED picker 180 true {"top":[3,{"3":256}],"right":[3,{"3":116}],"bottom":[3,{"3":256}],"left":[3,{"3":116}]}
+@@ firefox SCROLLED SCROLLED picker 212 true {"top":[3,{"3":256}],"right":[3,{"3":116}],"bottom":[3,{"3":256}],"left":[3,{"3":116}]}
+@@ firefox SCROLLED SCROLLED picker forced 0 true {"top":[3,{"3":256}],"right":[3,{"3":116}],"bottom":[3,{"2":16,"3":240}],"left":[3,{"3":116}]}
+@@ firefox SCROLLED SCROLLED picker forced 60 true {"top":[3,{"3":256}],"right":[3,{"3":116}],"bottom":[2,{"2":63,"3":193}],"left":[3,{"3":116}]}
+@@ firefox SCROLLED SCROLLED picker forced 120 true {"top":[3,{"3":256}],"right":[3,{"3":116}],"bottom":[3,{"3":256}],"left":[3,{"3":116}]}
+@@ firefox SCROLLED SCROLLED picker forced 180 true {"top":[3,{"2":40,"3":216}],"right":[3,{"3":116}],"bottom":[3,{"3":256}],"left":[3,{"3":116}]}
+@@ firefox SCROLLED SCROLLED picker forced 212 true {"top":[3,{"2":9,"3":247}],"right":[3,{"3":116}],"bottom":[3,{"3":256}],"left":[3,{"3":116}]}
+@@ firefox PRESS .months true z=-1 hit=day selected=true
+@@ firefox PRESS dialog true z=-1 hit=day selected=true
+@@ firefox PRESS .months true z=-1 hit=day selected=true
+@@ firefox PRESS dialog true z=-1 hit=day selected=true
+@@ firefox OVERLAY abs sheet: over actions = button | over headline = h2
+@@ firefox OVERLAY abs dialog: over headline = h2
+@@ firefox OVERLAY abs search: over header = mx-search-view
+@@ firefox OVERLAY fixed z5 sheet: over actions = button | over headline = h2
+@@ firefox OVERLAY fixed z5 dialog: over headline = h2
+@@ firefox OVERLAY fixed z5 search: over header = mx-search-view
+@@ firefox OVERLAY abs sheet: over actions = button | over headline = h2
+@@ firefox OVERLAY abs dialog: over headline = h2
+@@ firefox OVERLAY abs search: over header = mx-search-view
+@@ firefox OVERLAY fixed z5 sheet: over actions = button | over headline = h2
+@@ firefox OVERLAY fixed z5 dialog: over headline = h2
+@@ firefox OVERLAY fixed z5 search: over header = mx-search-view
+@@ firefox SAME SAME basic:host:false:62fd8102 blur:62fd8102 basic:content:false:62fd8102 blur:62fd8102 docked:host:true:64cdc340 blur:30223087 docked:results:true:c088415 blur:30223087 bottom:host:true:d5a46c59 blur:9a2069a7 bottom:content:true:d5a46c59 blur:9a2069a7 detached:host:true:1ed75ba blur:a9c7e62b
+@@ firefox SAME SAME forced basic:host:true:d9a81089 blur:1b8ffbf6 basic:content:true:1647384a blur:1b8ffbf6 docked:host:true:334c626c blur:2f1b6a86 docked:results:true:b04b1e7a blur:2f1b6a86 bottom:host:true:f8842b74 blur:ce785291 bottom:content:true:da506fd0 blur:ce785291 detached:host:true:74169ee3 blur:f21061bc
+##### head, firefox, SAME with focusVisible #####
+@@ firefox SAME SAME basic:host:true:16839319 blur:62fd8102 basic:content:true:88090116 blur:62fd8102 docked:host:true:64cdc340 blur:30223087 docked:results:true:c088415 blur:30223087 bottom:host:true:d5a46c59 blur:9a2069a7 bottom:content:true:d5a46c59 blur:9a2069a7 detached:host:true:1ed75ba blur:a9c7e62b
+@@ firefox SAME SAME forced basic:host:true:d9a81089 blur:1b8ffbf6 basic:content:true:1647384a blur:1b8ffbf6 docked:host:true:334c626c blur:2f1b6a86 docked:results:true:b04b1e7a blur:2f1b6a86 bottom:host:true:f8842b74 blur:ce785291 bottom:content:true:da506fd0 blur:ce785291 detached:host:true:74169ee3 blur:f21061bc
+##### the sheets of 6f0d77d17, firefox, keys-and-base #####
+@@ firefox KEYS KEYS dialog content next=button {"top":[0,{"0":296}],"right":[0,{"0":520}],"bottom":[0,{"0":280,"1":10,"2":2,"4":1,"6":1,"8":2}],"left":[0,{"0":520}]} stillRingAfterTab=0 backDiff=0
+@@ firefox   offVsBlur 190
+@@ firefox KEYS KEYS dialog content forced next=button {"top":[0,{"0":296}],"right":[0,{"0":520}],"bottom":[0,{"0":281,"1":10,"2":2,"4":1,"7":1,"8":1}],"left":[0,{"0":520}]} stillRingAfterTab=0 backDiff=0
+@@ firefox   offVsBlur 148
+@@ firefox KEYS KEYS dialog content noinner next=host {"top":[0,{"0":263,"1":3,"2":30}],"right":[0,{"0":520}],"bottom":[0,{"0":296}],"left":[0,{"0":520}]} stillRingAfterTab=0 backDiff=0
+@@ firefox   offVsBlur 2842
+@@ firefox KEYS KEYS dialog content noinner forced next=host {"top":[0,{"0":263,"1":3,"2":30}],"right":[0,{"0":520}],"bottom":[0,{"0":296}],"left":[0,{"0":520}]} stillRingAfterTab=0 backDiff=0
+@@ firefox   offVsBlur 723
+@@ firefox KEYS KEYS dialog itself next=content {"top":[0,{"0":296}],"right":[0,{"0":576}],"bottom":[0,{"0":296}],"left":[0,{"0":576}]} stillRingAfterTab=0 backDiff=0
+@@ firefox   offVsBlur 0
+@@ firefox KEYS KEYS dialog itself forced next=content {"top":[0,{"0":296}],"right":[0,{"0":576}],"bottom":[0,{"0":296}],"left":[0,{"0":576}]} stillRingAfterTab=0 backDiff=0
+@@ firefox   offVsBlur 0
+@@ firefox KEYS KEYS sheet content nohead next=button {"top":[0,{"0":296}],"right":[0,{"0":576}],"bottom":[0,{"0":280,"1":10,"2":2,"4":1,"6":1,"8":2}],"left":[0,{"0":576}]} stillRingAfterTab=0 backDiff=0
+@@ firefox   offVsBlur 191
+@@ firefox KEYS KEYS sheet content nohead forced next=button {"top":[0,{"0":296}],"right":[0,{"0":576}],"bottom":[0,{"0":281,"1":10,"2":2,"4":1,"7":1,"8":1}],"left":[0,{"0":576}]} stillRingAfterTab=0 backDiff=0
+@@ firefox   offVsBlur 148
+@@ firefox KEYS KEYS sheet content head detached next=button {"top":[3,{"3":236}],"right":[0,{"0":360}],"bottom":[3,{"3":236}],"left":[0,{"0":360}]} stillRingAfterTab=0 backDiff=0
+@@ firefox   offVsBlur 302
+@@ firefox KEYS KEYS sheet content head detached forced next=button {"top":[2,{"2":236}],"right":[0,{"0":360}],"bottom":[2,{"2":236}],"left":[0,{"0":360}]} stillRingAfterTab=0 backDiff=0
+@@ firefox   offVsBlur 208
+@@ firefox KEYS KEYS sheet content head docked next=button {"top":[3,{"3":236}],"right":[0,{"0":392}],"bottom":[3,{"3":236}],"left":[0,{"0":392}]} stillRingAfterTab=0 backDiff=0
+@@ firefox   offVsBlur 302
+@@ firefox KEYS KEYS sheet content head docked forced next=button {"top":[2,{"2":236}],"right":[0,{"0":392}],"bottom":[2,{"2":236}],"left":[0,{"0":392}]} stillRingAfterTab=0 backDiff=0
+@@ firefox   offVsBlur 208
+@@ firefox KEYS KEYS sheet itself docked next=host {"top":[0,{"0":236}],"right":[0,{"0":536}],"bottom":[0,{"0":236}],"left":[3,{"3":536}]} stillRingAfterTab=0 backDiff=0
+@@ firefox   offVsBlur 1780
+@@ firefox KEYS KEYS sheet itself docked forced next=host {"top":[0,{"0":236}],"right":[0,{"0":536}],"bottom":[0,{"0":236}],"left":[2,{"2":536}]} stillRingAfterTab=0 backDiff=0
+@@ firefox   offVsBlur 585
+@@ firefox KEYS KEYS standard divider nohead next=content {"top":[0,{"0":236}],"right":[0,{"0":536}],"bottom":[0,{"0":236}],"left":[0,{"0":536}]} stillRingAfterTab=0 backDiff=0
+@@ firefox   offVsBlur 0
+@@ firefox KEYS KEYS standard divider nohead forced next=content {"top":[0,{"0":236}],"right":[0,{"0":536}],"bottom":[0,{"0":236}],"left":[0,{"0":536}]} stillRingAfterTab=0 backDiff=0
+@@ firefox   offVsBlur 0
+@@ firefox KEYS KEYS standard divider itself next=content {"top":[0,{"0":236}],"right":[0,{"0":536}],"bottom":[0,{"0":236}],"left":[2,{"2":536}]} stillRingAfterTab=0 backDiff=0
+@@ firefox   offVsBlur 0
+@@ firefox KEYS KEYS standard divider itself forced next=content {"top":[0,{"0":236}],"right":[0,{"0":536}],"bottom":[0,{"0":236}],"left":[2,{"2":536}]} stillRingAfterTab=0 backDiff=0
+@@ firefox   offVsBlur 0
+@@ firefox KEYS KEYS search itself {"top":[0,{"0":296}],"right":[0,{"0":576}],"bottom":[0,{"0":296}],"left":[0,{"0":576}]}
+@@ firefox KEYS KEYS search itself forced {"top":[0,{"0":296}],"right":[0,{"0":576}],"bottom":[0,{"0":296}],"left":[0,{"0":576}]}
+@@ firefox KEYS KEYS picker itself 320x400 next=host {"top":[0,{"0":256}],"right":[0,{"0":336}],"bottom":[0,{"0":256}],"left":[0,{"0":336}]} stillRingAfterTab=0 backDiff=0
+@@ firefox   offVsBlur 1729
+@@ firefox KEYS KEYS picker itself 320x400 forced next=host {"top":[1,{"1":256}],"right":[1,{"0":1,"1":335}],"bottom":[1,{"1":256}],"left":[1,{"0":1,"1":335}]} stillRingAfterTab=0 backDiff=0
+@@ firefox   offVsBlur 585
+@@ firefox KEYS KEYS picker itself 320x180 next=host {"top":[0,{"0":256}],"right":[0,{"0":115,"8":1}],"bottom":[4,{"0":158,"1":4,"2":24,"3":6,"4":21,"5":7,"6":8,"7":4,"8":24}],"left":[0,{"0":115,"8":1}]} stillRingAfterTab=0 backDiff=7443
+@@ firefox   offVsBlur 1729
+@@ firefox KEYS KEYS picker itself 320x180 forced next=host {"top":[1,{"1":256}],"right":[1,{"1":115,"8":1}],"bottom":[4,{"0":8,"1":154,"2":24,"3":7,"4":21,"5":7,"6":4,"7":8,"8":23}],"left":[1,{"1":115,"8":1}]} stillRingAfterTab=0 backDiff=7444
+@@ firefox   offVsBlur 585
+@@ firefox KEYS KEYS picker months next=day {"top":[3,{"3":256}],"right":[0,{"0":160}],"bottom":[3,{"3":256}],"left":[0,{"0":160}]} stillRingAfterTab=0 backDiff=0
+@@ firefox   offVsBlur 803
+@@ firefox KEYS KEYS picker months forced next=day {"top":[2,{"2":256}],"right":[0,{"0":160}],"bottom":[2,{"2":256}],"left":[0,{"0":160}]} stillRingAfterTab=0 backDiff=0
+@@ firefox   offVsBlur 369
+@@ firefox KEYS KEYS picker years next=year {"top":[3,{"3":172,"4":84}],"right":[0,{"0":160}],"bottom":[3,{"3":256}],"left":[0,{"0":160}]} stillRingAfterTab=0 backDiff=4177
+@@ firefox   offVsBlur 2949
+@@ firefox KEYS KEYS picker years forced next=year {"top":[2,{"2":256}],"right":[0,{"0":160}],"bottom":[2,{"2":256}],"left":[0,{"0":160}]} stillRingAfterTab=0 backDiff=0
+@@ firefox   offVsBlur 727
+@@ firefox SCROLLED SCROLLED picker 0 true {"top":[0,{"0":256}],"right":[0,{"0":116}],"bottom":[0,{"0":256}],"left":[0,{"0":116}]}
+@@ firefox SCROLLED SCROLLED picker 60 true {"top":[0,{"0":256}],"right":[0,{"0":116}],"bottom":[0,{"0":256}],"left":[0,{"0":116}]}
+@@ firefox SCROLLED SCROLLED picker 120 true {"top":[0,{"0":256}],"right":[0,{"0":116}],"bottom":[0,{"0":256}],"left":[0,{"0":116}]}
+@@ firefox SCROLLED SCROLLED picker 180 true {"top":[0,{"0":256}],"right":[0,{"0":116}],"bottom":[0,{"0":256}],"left":[0,{"0":116}]}
+@@ firefox SCROLLED SCROLLED picker 212 true {"top":[0,{"0":256}],"right":[0,{"0":116}],"bottom":[0,{"0":256}],"left":[0,{"0":116}]}
+@@ firefox SCROLLED SCROLLED picker forced 0 true {"top":[1,{"1":256}],"right":[1,{"0":1,"1":115}],"bottom":[0,{"0":70,"1":186}],"left":[1,{"0":1,"1":115}]}
+@@ firefox SCROLLED SCROLLED picker forced 60 true {"top":[1,{"1":256}],"right":[1,{"0":1,"1":115}],"bottom":[0,{"0":63,"1":193}],"left":[1,{"0":1,"1":115}]}
+@@ firefox SCROLLED SCROLLED picker forced 120 true {"top":[1,{"1":256}],"right":[1,{"1":116}],"bottom":[1,{"1":256}],"left":[1,{"1":116}]}
+@@ firefox SCROLLED SCROLLED picker forced 180 true {"top":[0,{"0":70,"1":186}],"right":[1,{"1":116}],"bottom":[1,{"1":256}],"left":[1,{"1":116}]}
+@@ firefox SCROLLED SCROLLED picker forced 212 true {"top":[1,{"0":24,"1":232}],"right":[1,{"1":116}],"bottom":[1,{"1":256}],"left":[1,{"1":116}]}
+@@ firefox PRESS .months true z=auto hit=day selected=true
+@@ firefox PRESS dialog true z=auto hit=day selected=true
+@@ firefox PRESS .months true z=auto hit=day selected=true
+@@ firefox PRESS dialog true z=auto hit=day selected=true
+@@ firefox OVERLAY abs sheet: over actions = over | over headline = over
+@@ firefox OVERLAY abs dialog: over headline = h2
+@@ firefox OVERLAY abs search: over header = over
+@@ firefox OVERLAY fixed z5 sheet: over actions = over | over headline = over
+@@ firefox OVERLAY fixed z5 dialog: over headline = over
+@@ firefox OVERLAY fixed z5 search: over header = over
+@@ firefox OVERLAY abs sheet: over actions = over | over headline = over
+@@ firefox OVERLAY abs dialog: over headline = h2
+@@ firefox OVERLAY abs search: over header = over
+@@ firefox OVERLAY fixed z5 sheet: over actions = over | over headline = over
+@@ firefox OVERLAY fixed z5 dialog: over headline = over
+@@ firefox OVERLAY fixed z5 search: over header = over
+@@ firefox SAME SAME basic:host:true:16839319 blur:62fd8102 basic:content:true:88090116 blur:62fd8102 docked:host:true:64cdc340 blur:30223087 docked:results:true:c088415 blur:30223087 bottom:host:true:d5a46c59 blur:9a2069a7 bottom:content:true:d5a46c59 blur:9a2069a7 detached:host:true:c838a7bf blur:a9c7e62b
+@@ firefox SAME SAME forced basic:host:true:d9a81089 blur:1b8ffbf6 basic:content:true:1647384a blur:1b8ffbf6 docked:host:true:334c626c blur:2f1b6a86 docked:results:true:b04b1e7a blur:2f1b6a86 bottom:host:true:f8842b74 blur:ce785291 bottom:content:true:da506fd0 blur:ce785291 detached:host:true:155e8b46 blur:5d625c2a
+
+##### head, webkit, keys-and-base #####
+@@ webkit KEYS dialog content NO TAB STOP
+@@ webkit KEYS dialog content noinner NO TAB STOP
+@@ webkit KEYS KEYS dialog itself next=button {"top":[0,{"0":296}],"right":[2,{"0":24,"2":552}],"bottom":[2,{"2":293,"3":1,"6":1,"7":1}],"left":[2,{"0":24,"2":552}]} stillRingAfterTab=0 backDiff=0
+@@ webkit   offVsBlur 224
+@@ webkit KEYS sheet content nohead NO TAB STOP
+@@ webkit KEYS sheet content head detached NO TAB STOP
+@@ webkit KEYS sheet content head docked NO TAB STOP
+@@ webkit KEYS KEYS sheet itself docked next=host {"top":[2,{"2":236}],"right":[2,{"2":536}],"bottom":[2,{"2":236}],"left":[2,{"2":536}]} stillRingAfterTab=0 backDiff=0
+@@ webkit   offVsBlur 1785
+@@ webkit KEYS standard divider nohead NO TAB STOP
+@@ webkit KEYS KEYS standard divider itself next=mx-test-body {"top":[2,{"2":236}],"right":[2,{"2":536}],"bottom":[2,{"2":236}],"left":[2,{"2":536}]} stillRingAfterTab=0 backDiff=0
+@@ webkit   offVsBlur 0
+@@ webkit KEYS KEYS search itself {"top":[2,{"2":296}],"right":[2,{"2":576}],"bottom":[2,{"2":296}],"left":[2,{"2":576}]}
+@@ webkit KEYS KEYS picker itself 320x400 next=host {"top":[2,{"2":256}],"right":[2,{"2":336}],"bottom":[2,{"2":256}],"left":[2,{"2":336}]} stillRingAfterTab=0 backDiff=0
+@@ webkit   offVsBlur 1733
+@@ webkit KEYS KEYS picker itself 320x180 next=host {"top":[2,{"2":256}],"right":[2,{"2":116}],"bottom":[2,{"2":256}],"left":[2,{"2":116}]} stillRingAfterTab=0 backDiff=0
+@@ webkit   offVsBlur 1733
+@@ webkit KEYS picker months NO TAB STOP
+@@ webkit KEYS picker years NO TAB STOP
+@@ webkit SCROLLED SCROLLED picker 0 true {"top":[2,{"2":256}],"right":[2,{"2":116}],"bottom":[2,{"2":256}],"left":[2,{"2":116}]}
+@@ webkit SCROLLED SCROLLED picker 60 true {"top":[2,{"2":256}],"right":[2,{"2":116}],"bottom":[2,{"2":256}],"left":[2,{"2":116}]}
+@@ webkit SCROLLED SCROLLED picker 120 true {"top":[2,{"2":256}],"right":[2,{"2":116}],"bottom":[2,{"2":256}],"left":[2,{"2":116}]}
+@@ webkit SCROLLED SCROLLED picker 180 true {"top":[2,{"2":256}],"right":[2,{"2":116}],"bottom":[2,{"2":256}],"left":[2,{"2":116}]}
+@@ webkit SCROLLED SCROLLED picker 212 true {"top":[2,{"2":256}],"right":[2,{"2":116}],"bottom":[2,{"2":256}],"left":[2,{"2":116}]}
+@@ webkit PRESS .months false z=auto hit=day selected=true
+@@ webkit PRESS dialog true z=-1 hit=day selected=true
+@@ webkit OVERLAY abs sheet: over actions = button | over headline = h2
+@@ webkit OVERLAY abs dialog: over headline = h2
+@@ webkit OVERLAY abs search: over header = mx-search-view
+@@ webkit OVERLAY fixed z5 sheet: over actions = button | over headline = h2
+@@ webkit OVERLAY fixed z5 dialog: over headline = h2
+@@ webkit OVERLAY fixed z5 search: over header = mx-search-view
+@@ webkit SAME SAME basic:host:true:f7a7d23b blur:f585a1cc basic:content:true:fff616b9 blur:f585a1cc docked:host:true:41014f38 blur:5de788a docked:results:true:eb3dae2a blur:5de788a bottom:host:true:15d3cbb9 blur:29325965 bottom:content:true:a78f7e7e blur:29325965 detached:host:true:97deab2d blur:c7e0a2fc
+##### head, webkit, SAME with focusVisible #####
+@@ webkit SAME SAME basic:host:true:f7a7d23b blur:f585a1cc basic:content:true:fff616b9 blur:f585a1cc docked:host:true:41014f38 blur:5de788a docked:results:true:eb3dae2a blur:5de788a bottom:host:true:15d3cbb9 blur:29325965 bottom:content:true:a78f7e7e blur:29325965 detached:host:true:97deab2d blur:c7e0a2fc
+##### the sheets of 6f0d77d17, webkit, keys-and-base #####
+@@ webkit KEYS dialog content NO TAB STOP
+@@ webkit KEYS dialog content noinner NO TAB STOP
+@@ webkit KEYS KEYS dialog itself next=button {"top":[0,{"0":296}],"right":[0,{"0":576}],"bottom":[0,{"0":276,"2":16,"3":1,"4":1,"7":1,"8":1}],"left":[0,{"0":576}]} stillRingAfterTab=0 backDiff=0
+@@ webkit   offVsBlur 224
+@@ webkit KEYS sheet content nohead NO TAB STOP
+@@ webkit KEYS sheet content head detached NO TAB STOP
+@@ webkit KEYS sheet content head docked NO TAB STOP
+@@ webkit KEYS KEYS sheet itself docked next=host {"top":[0,{"0":236}],"right":[0,{"0":536}],"bottom":[0,{"0":236}],"left":[2,{"2":536}]} stillRingAfterTab=0 backDiff=0
+@@ webkit   offVsBlur 1785
+@@ webkit KEYS standard divider nohead NO TAB STOP
+@@ webkit KEYS KEYS standard divider itself next=mx-test-body {"top":[0,{"0":236}],"right":[0,{"0":536}],"bottom":[0,{"0":236}],"left":[2,{"2":536}]} stillRingAfterTab=0 backDiff=0
+@@ webkit   offVsBlur 0
+@@ webkit KEYS KEYS search itself {"top":[0,{"0":296}],"right":[0,{"0":576}],"bottom":[0,{"0":296}],"left":[0,{"0":576}]}
+@@ webkit KEYS KEYS picker itself 320x400 next=host {"top":[0,{"0":256}],"right":[0,{"0":336}],"bottom":[0,{"0":256}],"left":[0,{"0":336}]} stillRingAfterTab=0 backDiff=0
+@@ webkit   offVsBlur 1733
+@@ webkit KEYS KEYS picker itself 320x180 next=host {"top":[0,{"0":256}],"right":[0,{"0":116}],"bottom":[0,{"0":256}],"left":[0,{"0":116}]} stillRingAfterTab=0 backDiff=0
+@@ webkit   offVsBlur 1733
+@@ webkit KEYS picker months NO TAB STOP
+@@ webkit KEYS picker years NO TAB STOP
+@@ webkit SCROLLED SCROLLED picker 0 true {"top":[0,{"0":256}],"right":[0,{"0":116}],"bottom":[0,{"0":256}],"left":[0,{"0":116}]}
+@@ webkit SCROLLED SCROLLED picker 60 true {"top":[0,{"0":256}],"right":[0,{"0":116}],"bottom":[0,{"0":256}],"left":[0,{"0":116}]}
+@@ webkit SCROLLED SCROLLED picker 120 true {"top":[0,{"0":256}],"right":[0,{"0":116}],"bottom":[0,{"0":256}],"left":[0,{"0":116}]}
+@@ webkit SCROLLED SCROLLED picker 180 true {"top":[0,{"0":256}],"right":[0,{"0":116}],"bottom":[0,{"0":256}],"left":[0,{"0":116}]}
+@@ webkit SCROLLED SCROLLED picker 212 true {"top":[0,{"0":256}],"right":[0,{"0":116}],"bottom":[0,{"0":256}],"left":[0,{"0":116}]}
+@@ webkit PRESS .months false z=auto hit=day selected=true
+@@ webkit PRESS dialog true z=auto hit=day selected=true
+@@ webkit OVERLAY abs sheet: over actions = over | over headline = over
+@@ webkit OVERLAY abs dialog: over headline = h2
+@@ webkit OVERLAY abs search: over header = over
+@@ webkit OVERLAY fixed z5 sheet: over actions = over | over headline = over
+@@ webkit OVERLAY fixed z5 dialog: over headline = over
+@@ webkit OVERLAY fixed z5 search: over header = over
+@@ webkit SAME SAME basic:host:true:f7a7d23b blur:f585a1cc basic:content:true:fff616b9 blur:f585a1cc docked:host:true:41014f38 blur:5de788a docked:results:true:eb3dae2a blur:5de788a bottom:host:true:15d3cbb9 blur:29325965 bottom:content:true:a78f7e7e blur:29325965 detached:host:true:6166c7eb blur:c7e0a2fc
+
+##### survivors, head-chromium #####
+@@ chromium BASIC BASIC false 97989927 dialog edges {"top":[0,{"0":216}],"right":[0,{"0":424}],"bottom":[0,{"0":216}],"left":[0,{"0":424}]} content edges {"top":[2,{"2":168}],"right":[2,{"2":264}],"bottom":[2,{"2":168}],"left":[2,{"2":264}]}
+@@ chromium BASIC BASIC forced false 4ab30160 dialog edges {"top":[12,{"12":216}],"right":[12,{"12":424}],"bottom":[12,{"12":216}],"left":[12,{"12":424}]} content edges {"top":[13,{"13":168}],"right":[13,{"13":264}],"bottom":[13,{"13":168}],"left":[13,{"13":264}]}
+@@ chromium POINTER dialog div div
+@@ chromium POINTER sheet div
+@@ chromium POINTER dialog div div
+@@ chromium POINTER sheet div
+@@ chromium PLAIN dialog content PLAIN {"top":[3,{"3":296}],"right":[3,{"3":520}],"bottom":[3,{"3":296}],"left":[3,{"3":520}]}
+@@ chromium PLAIN dialog content PLAIN forced {"top":[2,{"2":296}],"right":[2,{"2":520}],"bottom":[2,{"2":296}],"left":[2,{"2":520}]}
+@@ chromium SCROLLED SCROLLED months max 212 covered [[14,"0/0/2/0","mid 3/3/3/3"],[21,"0/0/6/0","mid 3/3/3/3"],[84,"1/0/0/0","mid 3/3/3/3"],[91,"1/0/0/0","mid 3/3/3/3"],[140,"11/0/0/0","mid 3/3/3/3"],[147,"3/0/0/0","mid 3/3/3/3"],[189,"2/0/0/0","mid 3/3/3/3"],[196,"7/0/0/0","mid 3/3/3/3"]]
+@@ chromium SCROLLED SCROLLED years max 212 covered [[14,"0/0/2/0","mid 3/3/3/3"],[21,"0/0/6/0","mid 3/3/3/3"],[84,"1/0/0/0","mid 3/3/3/3"],[91,"1/0/0/0","mid 3/3/3/3"],[140,"8/0/0/0","mid 3/3/3/3"],[147,"1/0/0/0","mid 3/3/3/3"],[189,"2/0/0/0","mid 3/3/3/3"],[196,"7/0/0/0","mid 3/3/3/3"]]
+@@ chromium SCROLLED SCROLLED forced months max 212 covered [[14,"0/0/57/0","mid 3/3/3/3"],[21,"0/0/57/0","mid 3/3/3/3"],[77,"16/0/0/0","mid 4/3/2/3"],[84,"16/0/0/0","mid 4/3/3/3"],[91,"16/0/0/0","mid 4/3/2/3"],[133,"40/0/0/0","mid 3/3/2/3"],[140,"127/0/0/0","mid 3/3/2/3"],[147,"127/0/0/0","mid 3/3/3/3"],[189,"57/0/0/0","mid 2/3/3/3"],[196,"57/0/0/0","mid 3/3/3/3"]]
+@@ chromium SCROLLED SCROLLED forced years max 212 covered [[14,"0/0/57/0","mid 3/3/2/3"],[21,"0/0/57/0","mid 3/3/2/3"],[77,"16/0/0/0","mid 4/3/3/3"],[84,"16/0/0/0","mid 4/3/3/3"],[91,"16/0/0/0","mid 4/3/3/3"],[140,"87/0/0/0","mid 3/3/3/3"],[147,"87/0/0/0","mid 3/3/3/3"],[189,"57/0/0/0","mid 2/3/3/3"],[196,"57/0/0/0","mid 2/3/3/3"]]
+@@ chromium DIVIDER DIVIDER false 255,255,255 | 255,220,120 | 255,255,255 | 16,16,16 | 16,16,16 | 255,220,120
+@@ chromium DIVIDER DIVIDER true 255,255,255 | 117,121,108 | 255,255,255 | 16,16,16 | 16,16,16 | 255,220,120
+@@ chromium DIVIDER DIVIDER forced false 255,255,255 | 255,255,255 | 255,255,255 | 55,51,109 | 55,51,109 | 255,255,255
+@@ chromium DIVIDER DIVIDER forced true 255,255,255 | 0,0,0 | 255,255,255 | 55,51,109 | 55,51,109 | 255,255,255
+
+##### survivors, head-firefox #####
+@@ firefox BASIC BASIC false 88090116 dialog edges {"top":[0,{"0":216}],"right":[0,{"0":424}],"bottom":[0,{"0":216}],"left":[0,{"0":424}]} content edges {"top":[3,{"3":168}],"right":[3,{"3":264}],"bottom":[3,{"3":168}],"left":[3,{"3":264}]}
+@@ firefox BASIC BASIC forced false 1647384a dialog edges {"top":[0,{"0":216}],"right":[0,{"0":424}],"bottom":[0,{"0":216}],"left":[0,{"0":424}]} content edges {"top":[2,{"2":168}],"right":[2,{"2":264}],"bottom":[2,{"2":168}],"left":[2,{"2":264}]}
+@@ firefox POINTER dialog content div
+@@ firefox POINTER sheet div
+@@ firefox POINTER dialog content div
+@@ firefox POINTER sheet div
+@@ firefox PLAIN dialog content PLAIN {"top":[3,{"3":296}],"right":[3,{"3":520}],"bottom":[3,{"3":296}],"left":[3,{"3":520}]}
+@@ firefox PLAIN dialog content PLAIN forced {"top":[2,{"2":296}],"right":[2,{"2":520}],"bottom":[2,{"2":296}],"left":[2,{"2":520}]}
+@@ firefox SCROLLED SCROLLED months max 212 covered [[14,"0/0/4/0","mid 3/3/3/3"],[21,"0/0/5/0","mid 3/3/3/3"],[84,"2/0/0/0","mid 3/3/3/3"],[91,"2/0/0/0","mid 3/3/3/3"],[98,"13/0/0/0","mid 3/3/3/3"],[140,"14/0/0/0","mid 3/3/3/3"],[147,"14/0/0/0","mid 3/3/3/3"],[154,"2/0/0/0","mid 3/3/3/3"],[189,"2/0/0/0","mid 3/3/3/3"],[196,"9/0/0/0","mid 3/3/3/3"]]
+@@ firefox SCROLLED SCROLLED years max 212 covered [[14,"0/0/3/0","mid 3/3/3/3"],[21,"0/0/5/0","mid 3/3/3/3"],[84,"2/0/0/0","mid 3/3/3/3"],[91,"2/0/0/0","mid 3/3/3/3"],[98,"13/0/0/0","mid 3/3/3/3"],[140,"10/0/0/0","mid 3/3/3/3"],[147,"8/0/0/0","mid 3/3/3/3"],[189,"2/0/0/0","mid 3/3/3/3"],[196,"9/0/0/0","mid 3/3/3/3"]]
+@@ firefox SCROLLED SCROLLED forced months max 212 covered [[14,"0/0/58/0","mid 3/3/2/3"],[21,"0/0/58/0","mid 3/3/3/3"],[77,"16/0/0/0","mid 3/3/2/3"],[84,"16/0/0/0","mid 3/3/3/3"],[91,"16/0/11/0","mid 3/3/3/3"],[98,"16/0/10/0","mid 3/3/2/3"],[105,"0/0/14/0","mid 3/3/2/3"],[112,"0/0/12/0","mid 3/3/3/3"],[133,"40/0/0/0","mid 3/3/2/3"],[140,"127/0/0/0","mid 3/3/2/3"],[147,"127/0/0/0","mid 3/3/3/3"],[154,"40/0/0/0","mid 3/3/3/3"],[189,"58/0/0/0","mid 2/3/3/3"],[196,"58/0/0/0","mid 3/3/3/3"],[203,"58/0/0/0","mid 3/3/3/3"]]
+@@ firefox SCROLLED SCROLLED forced years max 212 covered [[14,"0/0/58/0","mid 3/3/2/3"],[21,"0/0/58/0","mid 3/3/2/3"],[77,"16/0/0/0","mid 3/3/3/3"],[84,"16/0/0/0","mid 3/3/3/3"],[91,"16/0/0/0","mid 3/3/3/3"],[98,"16/0/0/0","mid 3/3/3/3"],[105,"0/0/52/0","mid 3/3/1/3"],[112,"0/0/66/0","mid 3/3/1/3"],[119,"0/0/57/0","mid 3/3/1/3"],[126,"0/0/42/0","mid 3/3/2/3"],[133,"0/0/58/0","mid 3/3/1/3"],[140,"87/0/0/0","mid 3/3/3/3"],[147,"87/0/0/0","mid 3/3/3/3"],[189,"58/0/0/0","mid 2/3/3/3"],[196,"58/0/0/0","mid 2/3/3/3"],[203,"58/0/0/0","mid 2/3/3/3"]]
+@@ firefox DIVIDER DIVIDER false 255,255,255 | 255,255,255 | 0,96,223 | 0,96,223 | 255,220,120 | 255,220,120
+@@ firefox DIVIDER DIVIDER true 255,255,255 | 117,121,108 | 0,96,223 | 0,96,223 | 255,220,120 | 255,220,120
+@@ firefox DIVIDER DIVIDER forced false 255,255,255 | 255,255,255 | 51,153,255 | 51,153,255 | 255,255,255 | 255,255,255
+@@ firefox DIVIDER DIVIDER forced true 255,255,255 | 0,0,0 | 51,153,255 | 51,153,255 | 255,255,255 | 255,255,255
+
+##### survivors, head-webkit #####
+@@ webkit BASIC BASIC false fff616b9 dialog edges {"top":[0,{"0":216}],"right":[0,{"0":424}],"bottom":[0,{"0":216}],"left":[0,{"0":424}]} content edges {"top":[2,{"2":168}],"right":[2,{"2":264}],"bottom":[2,{"2":168}],"left":[2,{"2":264}]}
+@@ webkit POINTER dialog div div
+@@ webkit POINTER sheet div
+@@ webkit PLAIN dialog content PLAIN {"top":[2,{"2":296}],"right":[2,{"2":520}],"bottom":[2,{"2":296}],"left":[2,{"2":520}]}
+@@ webkit SCROLLED SCROLLED months max 212 covered [[14,"0/0/9/0","mid 2/2/2/2"],[21,"0/0/15/0","mid 2/2/2/2"],[84,"2/0/0/0","mid 2/2/2/2"],[91,"2/0/0/0","mid 2/2/2/2"],[98,"13/0/0/0","mid 2/2/2/2"],[140,"28/0/0/0","mid 2/2/2/2"],[147,"30/0/0/0","mid 2/2/2/2"],[154,"4/0/0/0","mid 2/2/2/2"],[189,"7/0/0/0","mid 2/2/2/2"],[196,"12/0/0/0","mid 2/2/2/2"]]
+@@ webkit ERR SCROLLED TimeoutError: locator.screenshot: Timeout 5.826999999990221ms exceeded.
+@@ webkit DIVIDER DIVIDER false 255,255,255 | 255,220,120 | 92,149,206 | 92,149,206 | 255,220,120 | 255,220,120
+@@ webkit DIVIDER DIVIDER true 255,255,255 | 117,121,108 | 92,149,206 | 92,149,206 | 255,220,120 | 255,220,120
+
+##### survivors, basicafter-chromium #####
+@@ chromium BASIC BASIC false de3ae041 dialog edges {"top":[3,{"3":216}],"right":[3,{"3":424}],"bottom":[3,{"3":216}],"left":[3,{"3":424}]} content edges {"top":[2,{"2":168}],"right":[2,{"2":264}],"bottom":[2,{"2":168}],"left":[2,{"2":264}]}
+@@ chromium BASIC BASIC forced false e3a208ec dialog edges {"top":[12,{"12":216}],"right":[12,{"12":424}],"bottom":[12,{"12":216}],"left":[12,{"12":424}]} content edges {"top":[13,{"13":168}],"right":[13,{"13":264}],"bottom":[13,{"13":168}],"left":[13,{"13":264}]}
+@@ chromium POINTER dialog div div
+@@ chromium POINTER sheet div
+@@ chromium POINTER dialog div div
+@@ chromium POINTER sheet div
+@@ chromium PLAIN dialog content PLAIN {"top":[3,{"3":296}],"right":[3,{"3":520}],"bottom":[3,{"3":296}],"left":[3,{"3":520}]}
+@@ chromium PLAIN dialog content PLAIN forced {"top":[2,{"2":296}],"right":[2,{"2":520}],"bottom":[2,{"2":296}],"left":[2,{"2":520}]}
+@@ chromium SCROLLED SCROLLED months max 212 covered [[14,"0/0/2/0","mid 3/3/3/3"],[21,"0/0/6/0","mid 3/3/3/3"],[84,"1/0/0/0","mid 3/3/3/3"],[91,"1/0/0/0","mid 3/3/3/3"],[140,"11/0/0/0","mid 3/3/3/3"],[147,"3/0/0/0","mid 3/3/3/3"],[189,"2/0/0/0","mid 3/3/3/3"],[196,"7/0/0/0","mid 3/3/3/3"]]
+@@ chromium SCROLLED SCROLLED years max 212 covered [[14,"0/0/2/0","mid 3/3/3/3"],[21,"0/0/6/0","mid 3/3/3/3"],[84,"1/0/0/0","mid 3/3/3/3"],[91,"1/0/0/0","mid 3/3/3/3"],[140,"8/0/0/0","mid 3/3/3/3"],[147,"1/0/0/0","mid 3/3/3/3"],[189,"2/0/0/0","mid 3/3/3/3"],[196,"7/0/0/0","mid 3/3/3/3"]]
+@@ chromium SCROLLED SCROLLED forced months max 212 covered [[14,"0/0/57/0","mid 3/3/3/3"],[21,"0/0/57/0","mid 3/3/3/3"],[77,"16/0/0/0","mid 4/3/2/3"],[84,"16/0/0/0","mid 4/3/3/3"],[91,"16/0/0/0","mid 4/3/2/3"],[133,"40/0/0/0","mid 3/3/2/3"],[140,"127/0/0/0","mid 3/3/2/3"],[147,"127/0/0/0","mid 3/3/3/3"],[189,"57/0/0/0","mid 2/3/3/3"],[196,"57/0/0/0","mid 3/3/3/3"]]
+@@ chromium SCROLLED SCROLLED forced years max 212 covered [[14,"0/0/57/0","mid 3/3/2/3"],[21,"0/0/57/0","mid 3/3/2/3"],[77,"16/0/0/0","mid 4/3/3/3"],[84,"16/0/0/0","mid 4/3/3/3"],[91,"16/0/0/0","mid 4/3/3/3"],[140,"87/0/0/0","mid 3/3/3/3"],[147,"87/0/0/0","mid 3/3/3/3"],[189,"57/0/0/0","mid 2/3/3/3"],[196,"57/0/0/0","mid 2/3/3/3"]]
+@@ chromium DIVIDER DIVIDER false 255,255,255 | 255,220,120 | 255,255,255 | 16,16,16 | 16,16,16 | 255,220,120
+@@ chromium DIVIDER DIVIDER true 255,255,255 | 117,121,108 | 255,255,255 | 16,16,16 | 16,16,16 | 255,220,120
+@@ chromium DIVIDER DIVIDER forced false 255,255,255 | 255,255,255 | 255,255,255 | 55,51,109 | 55,51,109 | 255,255,255
+@@ chromium DIVIDER DIVIDER forced true 255,255,255 | 0,0,0 | 255,255,255 | 55,51,109 | 55,51,109 | 255,255,255
+
+##### survivors, nopointer-chromium #####
+@@ chromium BASIC BASIC false 97989927 dialog edges {"top":[0,{"0":216}],"right":[0,{"0":424}],"bottom":[0,{"0":216}],"left":[0,{"0":424}]} content edges {"top":[2,{"2":168}],"right":[2,{"2":264}],"bottom":[2,{"2":168}],"left":[2,{"2":264}]}
+@@ chromium BASIC BASIC forced false 4ab30160 dialog edges {"top":[12,{"12":216}],"right":[12,{"12":424}],"bottom":[12,{"12":216}],"left":[12,{"12":424}]} content edges {"top":[13,{"13":168}],"right":[13,{"13":264}],"bottom":[13,{"13":168}],"left":[13,{"13":264}]}
+@@ chromium POINTER dialog host mx-dialog
+@@ chromium POINTER sheet mx-side-sheet
+@@ chromium POINTER dialog host mx-dialog
+@@ chromium POINTER sheet mx-side-sheet
+@@ chromium PLAIN dialog content PLAIN {"top":[3,{"3":296}],"right":[3,{"3":520}],"bottom":[3,{"3":296}],"left":[3,{"3":520}]}
+@@ chromium PLAIN dialog content PLAIN forced {"top":[2,{"2":296}],"right":[2,{"2":520}],"bottom":[2,{"2":296}],"left":[2,{"2":520}]}
+@@ chromium SCROLLED SCROLLED months max 212 covered [[14,"0/0/2/0","mid 3/3/3/3"],[21,"0/0/6/0","mid 3/3/3/3"],[84,"1/0/0/0","mid 3/3/3/3"],[91,"1/0/0/0","mid 3/3/3/3"],[140,"11/0/0/0","mid 3/3/3/3"],[147,"3/0/0/0","mid 3/3/3/3"],[189,"2/0/0/0","mid 3/3/3/3"],[196,"7/0/0/0","mid 3/3/3/3"]]
+@@ chromium SCROLLED SCROLLED years max 212 covered [[14,"0/0/2/0","mid 3/3/3/3"],[21,"0/0/6/0","mid 3/3/3/3"],[84,"1/0/0/0","mid 3/3/3/3"],[91,"1/0/0/0","mid 3/3/3/3"],[140,"8/0/0/0","mid 3/3/3/3"],[147,"1/0/0/0","mid 3/3/3/3"],[189,"2/0/0/0","mid 3/3/3/3"],[196,"7/0/0/0","mid 3/3/3/3"]]
+@@ chromium SCROLLED SCROLLED forced months max 212 covered [[14,"0/0/57/0","mid 3/3/3/3"],[21,"0/0/57/0","mid 3/3/3/3"],[77,"16/0/0/0","mid 4/3/2/3"],[84,"16/0/0/0","mid 4/3/3/3"],[91,"16/0/0/0","mid 4/3/2/3"],[133,"40/0/0/0","mid 3/3/2/3"],[140,"127/0/0/0","mid 3/3/2/3"],[147,"127/0/0/0","mid 3/3/3/3"],[189,"57/0/0/0","mid 2/3/3/3"],[196,"57/0/0/0","mid 3/3/3/3"]]
+@@ chromium SCROLLED SCROLLED forced years max 212 covered [[14,"0/0/57/0","mid 3/3/2/3"],[21,"0/0/57/0","mid 3/3/2/3"],[77,"16/0/0/0","mid 4/3/3/3"],[84,"16/0/0/0","mid 4/3/3/3"],[91,"16/0/0/0","mid 4/3/3/3"],[140,"87/0/0/0","mid 3/3/3/3"],[147,"87/0/0/0","mid 3/3/3/3"],[189,"57/0/0/0","mid 2/3/3/3"],[196,"57/0/0/0","mid 2/3/3/3"]]
+@@ chromium DIVIDER DIVIDER false 255,255,255 | 255,220,120 | 255,255,255 | 16,16,16 | 16,16,16 | 255,220,120
+@@ chromium DIVIDER DIVIDER true 255,255,255 | 117,121,108 | 255,255,255 | 16,16,16 | 16,16,16 | 255,220,120
+@@ chromium DIVIDER DIVIDER forced false 255,255,255 | 255,255,255 | 255,255,255 | 55,51,109 | 55,51,109 | 255,255,255
+@@ chromium DIVIDER DIVIDER forced true 255,255,255 | 0,0,0 | 255,255,255 | 55,51,109 | 55,51,109 | 255,255,255
+
+##### survivors, keepoutline-chromium #####
+@@ chromium BASIC BASIC false 97989927 dialog edges {"top":[0,{"0":216}],"right":[0,{"0":424}],"bottom":[0,{"0":216}],"left":[0,{"0":424}]} content edges {"top":[2,{"2":168}],"right":[2,{"2":264}],"bottom":[2,{"2":168}],"left":[2,{"2":264}]}
+@@ chromium BASIC BASIC forced false 4ab30160 dialog edges {"top":[12,{"12":216}],"right":[12,{"12":424}],"bottom":[12,{"12":216}],"left":[12,{"12":424}]} content edges {"top":[13,{"13":168}],"right":[13,{"13":264}],"bottom":[13,{"13":168}],"left":[13,{"13":264}]}
+@@ chromium POINTER dialog div div
+@@ chromium POINTER sheet div
+@@ chromium POINTER dialog div div
+@@ chromium POINTER sheet div
+@@ chromium PLAIN dialog content PLAIN {"top":[4,{"4":296}],"right":[4,{"4":520}],"bottom":[4,{"4":296}],"left":[4,{"4":520}]}
+@@ chromium PLAIN dialog content PLAIN forced {"top":[3,{"3":296}],"right":[3,{"3":520}],"bottom":[3,{"3":296}],"left":[3,{"3":520}]}
+@@ chromium SCROLLED SCROLLED months max 212 covered [[14,"0/0/2/0","mid 3/3/3/3"],[21,"0/0/6/0","mid 3/3/3/3"],[84,"1/0/0/0","mid 3/3/3/3"],[91,"1/0/0/0","mid 3/3/3/3"],[140,"11/0/0/0","mid 3/3/3/3"],[147,"3/0/0/0","mid 3/3/3/3"],[189,"2/0/0/0","mid 3/3/3/3"],[196,"7/0/0/0","mid 3/3/3/3"]]
+@@ chromium SCROLLED SCROLLED years max 212 covered [[14,"0/0/2/0","mid 3/3/3/3"],[21,"0/0/6/0","mid 3/3/3/3"],[84,"1/0/0/0","mid 3/3/3/3"],[91,"1/0/0/0","mid 3/3/3/3"],[140,"8/0/0/0","mid 3/3/3/3"],[147,"1/0/0/0","mid 3/3/3/3"],[189,"2/0/0/0","mid 3/3/3/3"],[196,"7/0/0/0","mid 3/3/3/3"]]
+@@ chromium SCROLLED SCROLLED forced months max 212 covered [[14,"0/0/57/0","mid 3/3/3/3"],[21,"0/0/57/0","mid 3/3/3/3"],[77,"16/0/0/0","mid 4/3/2/3"],[84,"16/0/0/0","mid 4/3/3/3"],[91,"16/0/0/0","mid 4/3/2/3"],[133,"40/0/0/0","mid 3/3/2/3"],[140,"127/0/0/0","mid 3/3/2/3"],[147,"127/0/0/0","mid 3/3/3/3"],[189,"57/0/0/0","mid 2/3/3/3"],[196,"57/0/0/0","mid 3/3/3/3"]]
+@@ chromium SCROLLED SCROLLED forced years max 212 covered [[14,"0/0/57/0","mid 3/3/2/3"],[21,"0/0/57/0","mid 3/3/2/3"],[77,"16/0/0/0","mid 4/3/3/3"],[84,"16/0/0/0","mid 4/3/3/3"],[91,"16/0/0/0","mid 4/3/3/3"],[140,"87/0/0/0","mid 3/3/3/3"],[147,"87/0/0/0","mid 3/3/3/3"],[189,"57/0/0/0","mid 2/3/3/3"],[196,"57/0/0/0","mid 2/3/3/3"]]
+@@ chromium DIVIDER DIVIDER false 255,255,255 | 255,220,120 | 255,255,255 | 16,16,16 | 16,16,16 | 255,220,120
+@@ chromium DIVIDER DIVIDER true 255,255,255 | 117,121,108 | 255,255,255 | 16,16,16 | 16,16,16 | 255,220,120
+@@ chromium DIVIDER DIVIDER forced false 255,255,255 | 255,255,255 | 255,255,255 | 55,51,109 | 55,51,109 | 255,255,255
+@@ chromium DIVIDER DIVIDER forced true 255,255,255 | 0,0,0 | 255,255,255 | 55,51,109 | 55,51,109 | 255,255,255
+
+##### survivors, nohostview-chromium #####
+@@ chromium BASIC BASIC false 97989927 dialog edges {"top":[0,{"0":216}],"right":[0,{"0":424}],"bottom":[0,{"0":216}],"left":[0,{"0":424}]} content edges {"top":[2,{"2":168}],"right":[2,{"2":264}],"bottom":[2,{"2":168}],"left":[2,{"2":264}]}
+@@ chromium BASIC BASIC forced false 4ab30160 dialog edges {"top":[12,{"12":216}],"right":[12,{"12":424}],"bottom":[12,{"12":216}],"left":[12,{"12":424}]} content edges {"top":[13,{"13":168}],"right":[13,{"13":264}],"bottom":[13,{"13":168}],"left":[13,{"13":264}]}
+@@ chromium POINTER dialog div div
+@@ chromium POINTER sheet div
+@@ chromium POINTER dialog div div
+@@ chromium POINTER sheet div
+@@ chromium PLAIN dialog content PLAIN {"top":[3,{"3":296}],"right":[3,{"3":520}],"bottom":[3,{"3":296}],"left":[3,{"3":520}]}
+@@ chromium PLAIN dialog content PLAIN forced {"top":[2,{"2":296}],"right":[2,{"2":520}],"bottom":[2,{"2":296}],"left":[2,{"2":520}]}
+@@ chromium SCROLLED SCROLLED months max 212 covered [[0,"0/0/4/0","mid 3/3/2/3"],[7,"0/0/3/0","mid 3/3/3/3"],[14,"0/0/2/0","mid 3/3/3/3"],[21,"0/0/6/0","mid 3/3/3/3"],[35,"0/0/1/0","mid 3/3/3/3"],[42,"0/0/1/0","mid 3/3/3/3"],[70,"0/0/1/0","mid 3/3/2/3"],[84,"1/0/0/0","mid 3/3/3/3"],[91,"1/0/11/0","mid 3/3/3/3"],[98,"0/0/20/0","mid 3/3/3/3"],[105,"0/0/20/0","mid 3/3/3/3"],[112,"0/0/13/0","mid 3/3/3/3"],[133,"0/0/4/0","mid 3/3/3/3"],[140,"11/0/0/0","mid 3/3/3/3"],[147,"3/0/0/0","mid 3/3/3/3"],[161,"0/0/1/0","mid 3/3/3/3"],[168,"0/0/5/0","mid 3/3/3/3"],[175,"3/0/0/0","mid 3/3/3/3"],[182,"4/0/0/0","mid 3/3/3/3"],[189,"2/0/0/0","mid 3/3/3/3"],[196,"7/0/0/0","mid 3/3/3/3"],[210,"1/0/0/0","mid 3/3/3/3"]]
+@@ chromium SCROLLED SCROLLED years max 212 covered [[14,"0/0/6/0","mid 3/3/3/3"],[21,"0/0/8/0","mid 3/3/3/3"],[63,"0/0/2/0","mid 3/3/3/3"],[70,"0/0/4/0","mid 3/3/3/3"],[84,"1/0/0/0","mid 3/3/3/3"],[91,"1/0/0/0","mid 3/3/3/3"],[105,"0/0/52/0","mid 3/3/0/3"],[112,"0/0/66/0","mid 3/3/0/3"],[119,"0/0/72/0","mid 3/3/0/3"],[126,"0/0/70/0","mid 3/3/0/3"],[133,"0/0/60/0","mid 3/3/0/3"],[140,"8/0/0/0","mid 3/3/3/3"],[147,"1/0/0/0","mid 3/3/3/3"],[168,"0/0/5/0","mid 3/3/3/3"],[175,"0/0/2/0","mid 3/3/3/3"],[189,"7/0/0/0","mid 3/3/3/3"],[196,"12/0/0/0","mid 3/3/3/3"]]
+@@ chromium SCROLLED SCROLLED forced months max 212 covered [[0,"0/0/66/0","mid 3/3/0/3"],[7,"0/0/66/0","mid 3/3/0/3"],[14,"0/0/108/0","mid 3/3/1/3"],[21,"0/0/57/0","mid 3/3/3/3"],[35,"0/0/23/0","mid 3/3/3/3"],[42,"0/0/23/0","mid 3/3/3/3"],[63,"0/0/59/0","mid 3/3/0/3"],[70,"0/0/59/0","mid 3/3/0/3"],[77,"16/0/59/0","mid 4/3/0/3"],[84,"16/0/0/0","mid 4/3/3/3"],[91,"16/0/0/0","mid 4/3/2/3"],[98,"0/0/101/0","mid 3/3/0/3"],[105,"0/0/101/0","mid 3/3/0/3"],[126,"0/0/110/0","mid 3/3/0/3"],[133,"40/0/110/0","mid 3/3/0/3"],[140,"127/0/110/0","mid 3/3/0/3"],[147,"127/0/0/0","mid 3/3/3/3"],[161,"0/0/110/0","mid 3/3/0/3"],[168,"0/0/110/0","mid 3/3/0/3"],[175,"66/0/110/0","mid 0/3/1/3"],[182,"66/0/0/0","mid 0/3/3/3"],[189,"108/0/0/0","mid 0/3/3/3"],[196,"57/0/0/0","mid 3/3/3/3"],[203,"14/0/0/0","mid 3/3/3/3"],[210,"23/0/0/0","mid 3/3/3/3"]]
+@@ chromium SCROLLED SCROLLED forced years max 212 covered [[7,"0/0/112/0","mid 3/3/1/3"],[14,"0/0/166/0","mid 3/3/0/3"],[21,"0/0/166/0","mid 3/3/0/3"],[63,"0/0/112/0","mid 3/3/0/3"],[70,"0/0/112/0","mid 3/3/0/3"],[77,"16/0/112/0","mid 4/3/1/3"],[84,"16/0/0/0","mid 4/3/3/3"],[91,"16/0/0/0","mid 4/3/3/3"],[112,"0/0/74/0","mid 3/3/3/3"],[119,"0/0/75/0","mid 2/3/3/3"],[126,"0/0/74/0","mid 3/3/3/3"],[140,"87/0/0/0","mid 3/3/3/3"],[147,"87/0/0/0","mid 3/3/3/3"],[168,"0/0/112/0","mid 3/3/0/3"],[175,"0/0/112/0","mid 3/3/0/3"],[182,"112/0/0/0","mid 1/3/2/3"],[189,"166/0/0/0","mid 0/3/3/3"],[196,"166/0/0/0","mid 0/3/3/3"]]
+@@ chromium DIVIDER DIVIDER false 255,255,255 | 255,220,120 | 255,255,255 | 16,16,16 | 16,16,16 | 255,220,120
+@@ chromium DIVIDER DIVIDER true 255,255,255 | 117,121,108 | 255,255,255 | 16,16,16 | 16,16,16 | 255,220,120
+@@ chromium DIVIDER DIVIDER forced false 255,255,255 | 255,255,255 | 255,255,255 | 55,51,109 | 55,51,109 | 255,255,255
+@@ chromium DIVIDER DIVIDER forced true 255,255,255 | 0,0,0 | 255,255,255 | 55,51,109 | 55,51,109 | 255,255,255
+
+##### survivors, nohostview-firefox #####
+@@ firefox BASIC BASIC false 88090116 dialog edges {"top":[0,{"0":216}],"right":[0,{"0":424}],"bottom":[0,{"0":216}],"left":[0,{"0":424}]} content edges {"top":[3,{"3":168}],"right":[3,{"3":264}],"bottom":[3,{"3":168}],"left":[3,{"3":264}]}
+@@ firefox BASIC BASIC forced false 1647384a dialog edges {"top":[0,{"0":216}],"right":[0,{"0":424}],"bottom":[0,{"0":216}],"left":[0,{"0":424}]} content edges {"top":[2,{"2":168}],"right":[2,{"2":264}],"bottom":[2,{"2":168}],"left":[2,{"2":264}]}
+@@ firefox POINTER dialog content div
+@@ firefox POINTER sheet div
+@@ firefox POINTER dialog content div
+@@ firefox POINTER sheet div
+@@ firefox PLAIN dialog content PLAIN {"top":[3,{"3":296}],"right":[3,{"3":520}],"bottom":[3,{"3":296}],"left":[3,{"3":520}]}
+@@ firefox PLAIN dialog content PLAIN forced {"top":[2,{"2":296}],"right":[2,{"2":520}],"bottom":[2,{"2":296}],"left":[2,{"2":520}]}
+@@ firefox SCROLLED SCROLLED months max 212 covered [[0,"0/0/10/0","mid 3/3/1/3"],[7,"0/0/4/0","mid 3/3/3/3"],[14,"0/0/4/0","mid 3/3/3/3"],[21,"0/0/5/0","mid 3/3/3/3"],[35,"0/0/2/0","mid 3/3/3/3"],[42,"0/0/1/0","mid 3/3/3/3"],[70,"0/0/3/0","mid 3/3/2/3"],[84,"2/0/0/0","mid 3/3/3/3"],[91,"2/0/12/0","mid 3/3/3/3"],[98,"13/0/21/0","mid 3/3/3/3"],[105,"0/0/22/0","mid 3/3/3/3"],[112,"0/0/12/0","mid 3/3/3/3"],[133,"0/0/3/0","mid 3/3/3/3"],[140,"14/0/0/0","mid 3/3/3/3"],[147,"14/0/0/0","mid 3/3/3/3"],[154,"2/0/0/0","mid 3/3/3/3"],[161,"0/0/2/0","mid 3/3/3/3"],[168,"0/0/4/0","mid 3/3/3/3"],[182,"5/0/0/0","mid 3/3/3/3"],[189,"2/0/0/0","mid 3/3/3/3"],[196,"9/0/0/0","mid 3/3/3/3"],[210,"2/0/0/0","mid 3/3/3/3"]]
+@@ firefox SCROLLED SCROLLED years max 212 covered [[14,"0/0/8/0","mid 3/3/3/3"],[21,"0/0/7/0","mid 3/3/3/3"],[63,"0/0/4/0","mid 3/3/3/3"],[70,"0/0/4/0","mid 3/3/3/3"],[84,"2/0/0/0","mid 3/3/3/3"],[91,"2/0/0/0","mid 3/3/3/3"],[98,"13/0/0/0","mid 3/3/3/3"],[105,"0/0/56/0","mid 3/3/0/3"],[112,"0/0/68/0","mid 3/3/0/3"],[119,"0/0/73/0","mid 3/3/0/3"],[126,"0/0/68/0","mid 3/3/0/3"],[133,"0/0/58/0","mid 3/3/0/3"],[140,"10/0/0/0","mid 3/3/3/3"],[147,"8/0/0/0","mid 3/3/3/3"],[168,"0/0/10/0","mid 3/3/3/3"],[175,"0/0/1/0","mid 3/3/3/3"],[189,"11/0/0/0","mid 3/3/3/3"],[196,"16/0/0/0","mid 3/3/3/3"]]
+@@ firefox SCROLLED SCROLLED forced months max 212 covered [[0,"0/0/70/0","mid 3/3/0/3"],[7,"0/0/70/0","mid 3/3/0/3"],[14,"0/0/112/0","mid 3/3/0/3"],[21,"0/0/58/0","mid 3/3/3/3"],[35,"0/0/24/0","mid 3/3/3/3"],[42,"0/0/24/0","mid 3/3/3/3"],[63,"0/0/63/0","mid 3/3/0/3"],[70,"0/0/63/0","mid 3/3/0/3"],[77,"16/0/63/0","mid 3/3/0/3"],[84,"16/0/0/0","mid 3/3/3/3"],[91,"16/0/12/0","mid 3/3/3/3"],[98,"16/0/122/0","mid 3/3/0/3"],[105,"0/0/122/0","mid 3/3/0/3"],[112,"0/0/12/0","mid 3/3/2/3"],[126,"0/0/117/0","mid 3/3/0/3"],[133,"40/0/117/0","mid 3/3/0/3"],[140,"127/0/117/0","mid 3/3/0/3"],[147,"127/0/0/0","mid 3/3/3/3"],[154,"40/0/0/0","mid 3/3/3/3"],[161,"0/0/117/0","mid 3/3/0/3"],[168,"0/0/117/0","mid 3/3/0/3"],[175,"70/0/117/0","mid 0/3/1/3"],[182,"70/0/0/0","mid 0/3/3/3"],[189,"112/0/0/0","mid 0/3/3/3"],[196,"58/0/0/0","mid 3/3/3/3"],[203,"58/0/0/0","mid 3/3/3/3"],[210,"24/0/0/0","mid 3/3/3/3"]]
+@@ firefox SCROLLED SCROLLED forced years max 212 covered [[7,"0/0/114/0","mid 3/3/1/3"],[14,"0/0/167/0","mid 3/3/0/3"],[21,"0/0/167/0","mid 3/3/0/3"],[63,"0/0/114/0","mid 3/3/0/3"],[70,"0/0/114/0","mid 3/3/0/3"],[77,"16/0/114/0","mid 3/3/1/3"],[84,"16/0/0/0","mid 3/3/3/3"],[91,"16/0/0/0","mid 3/3/3/3"],[98,"16/0/0/0","mid 3/3/3/3"],[105,"0/0/56/0","mid 3/3/0/3"],[112,"0/0/144/0","mid 3/3/0/3"],[119,"0/0/147/0","mid 3/3/0/3"],[126,"0/0/144/0","mid 3/3/0/3"],[133,"0/0/58/0","mid 3/3/0/3"],[140,"87/0/0/0","mid 3/3/3/3"],[147,"87/0/0/0","mid 3/3/3/3"],[168,"0/0/114/0","mid 3/3/0/3"],[175,"0/0/114/0","mid 3/3/0/3"],[189,"167/0/0/0","mid 0/3/3/3"],[196,"167/0/0/0","mid 0/3/3/3"],[203,"58/0/0/0","mid 2/3/3/3"]]
+@@ firefox DIVIDER DIVIDER false 255,255,255 | 255,255,255 | 0,96,223 | 0,96,223 | 255,220,120 | 255,220,120
+@@ firefox DIVIDER DIVIDER true 255,255,255 | 117,121,108 | 0,96,223 | 0,96,223 | 255,220,120 | 255,220,120
+@@ firefox DIVIDER DIVIDER forced false 255,255,255 | 255,255,255 | 51,153,255 | 51,153,255 | 255,255,255 | 255,255,255
+@@ firefox DIVIDER DIVIDER forced true 255,255,255 | 0,0,0 | 51,153,255 | 51,153,255 | 255,255,255 | 255,255,255
+
+##### survivors, nohostview-webkit #####
+@@ webkit BASIC BASIC false fff616b9 dialog edges {"top":[0,{"0":216}],"right":[0,{"0":424}],"bottom":[0,{"0":216}],"left":[0,{"0":424}]} content edges {"top":[2,{"2":168}],"right":[2,{"2":264}],"bottom":[2,{"2":168}],"left":[2,{"2":264}]}
+@@ webkit POINTER dialog div div
+@@ webkit POINTER sheet div
+@@ webkit PLAIN dialog content PLAIN {"top":[2,{"2":296}],"right":[2,{"2":520}],"bottom":[2,{"2":296}],"left":[2,{"2":520}]}
+@@ webkit SCROLLED SCROLLED months max 212 covered [[0,"0/0/29/0","mid 2/2/1/2"],[7,"0/0/12/0","mid 2/2/2/2"],[14,"0/0/9/0","mid 2/2/2/2"],[21,"0/0/15/0","mid 2/2/2/2"],[35,"0/0/4/0","mid 2/2/2/2"],[42,"0/0/3/0","mid 2/2/2/2"],[70,"0/0/13/0","mid 2/2/1/2"],[84,"2/0/0/0","mid 2/2/2/2"],[91,"2/0/12/0","mid 2/2/2/2"],[98,"13/0/37/0","mid 2/2/2/2"],[105,"0/0/34/0","mid 2/2/2/2"],[112,"0/0/13/0","mid 2/2/2/2"],[133,"0/0/15/0","mid 2/2/2/2"],[140,"28/0/41/0","mid 2/2/2/2"],[147,"30/0/0/0","mid 2/2/2/2"],[154,"4/0/0/0","mid 2/2/2/2"],[161,"0/0/34/0","mid 2/2/2/2"],[168,"0/0/13/0","mid 2/2/2/2"],[182,"15/0/0/0","mid 2/2/2/2"],[189,"7/0/0/0","mid 2/2/2/2"],[196,"12/0/0/0","mid 2/2/2/2"],[210,"6/0/0/0","mid 2/2/2/2"]]
+@@ webkit ERR SCROLLED TimeoutError: locator.screenshot: Timeout 9ms exceeded.
+@@ webkit DIVIDER DIVIDER false 255,255,255 | 255,220,120 | 92,149,206 | 92,149,206 | 255,220,120 | 255,220,120
+@@ webkit DIVIDER DIVIDER true 255,255,255 | 117,121,108 | 92,149,206 | 92,149,206 | 255,220,120 | 255,220,120
+
+##### owner, head, chromium: which element covers the date picker's ring #####
+@@ chromium OWNER OWNER 14 bottom {"cancel":1,"confirm":1}
+@@ chromium OWNER OWNER 21 bottom {"cancel":5,"confirm":1}
+@@ chromium OWNER OWNER 140 top {"month-label":8,"previous":2,"next":1}
+@@ chromium OWNER OWNER 196 top {"cancel":5,"confirm":2}
+@@ chromium OWNER OWNER forced 21 bottom {"cancel":5,"confirm":1}
+@@ chromium OWNER OWNER forced 140 top {"month-label":6}
+@@ chromium OWNER OWNER forced 196 top {"cancel":5,"confirm":1}
+
+##### owner, head, firefox: which element covers the date picker's ring #####
+@@ firefox OWNER OWNER 14 bottom {"cancel":2,"confirm":2}
+@@ firefox OWNER OWNER 21 bottom {"cancel":4,"confirm":1}
+@@ firefox OWNER OWNER 98 top {"switch":13}
+@@ firefox OWNER OWNER 140 top {"month-label":8,"previous":4,"next":2}
+@@ firefox OWNER OWNER 196 top {"cancel":6,"confirm":3}
+@@ firefox OWNER OWNER forced 14 bottom {"cancel":43,"confirm":15}
+@@ firefox OWNER OWNER forced 21 bottom {"cancel":43,"confirm":15}
+@@ firefox OWNER OWNER forced 77 top {"switch":16}
+@@ firefox OWNER OWNER forced 98 top {"switch":16}
+@@ firefox OWNER OWNER forced 98 bottom {"day[selected]":10}
+@@ firefox OWNER OWNER forced 112 bottom {"day[selected]":12}
+@@ firefox OWNER OWNER forced 140 top {"month-label":73,"arrow":14,"previous":24,"next":16}
+@@ firefox OWNER OWNER forced 196 top {"cancel":43,"confirm":15}
+
+##### actions, the sheets of 6f0d77d17, chromium #####
+@@ chromium ACTIONS 320x180 view -44 180 actions -44 16 scrollHeight 392 days hit by another element: 1>cancel 2>cancel 3>confirm
+@@ chromium ACTIONS 320x400 view 168 392 actions 340 400 scrollHeight 400 days hit by another element: 29>cancel 30>cancel 31>confirm
+@@ chromium ACTIONS 360x400 view 168 392 actions 340 400 scrollHeight 400 days hit by another element: 29>cancel 30>cancel 31>confirm
+@@ chromium ACTIONS 412x450 view 168 392 actions 390 450 scrollHeight 450 days hit by another element: 
+@@ chromium ACTIONS 412x460 view 168 400 actions 400 460 scrollHeight 460 days hit by another element:
+
+##### actions, the sheets of 6f0d77d17, firefox #####
+@@ firefox ACTIONS 320x180 view -44 180 actions -44 16 scrollHeight 392 days hit by another element: 1>cancel 2>cancel 3>confirm
+@@ firefox ACTIONS 320x400 view 168 392 actions 340 400 scrollHeight 400 days hit by another element: 29>cancel 30>cancel 31>confirm
+@@ firefox ACTIONS 360x400 view 168 392 actions 340 400 scrollHeight 400 days hit by another element: 29>cancel 30>cancel 31>confirm
+@@ firefox ACTIONS 412x450 view 168 392 actions 390 450 scrollHeight 450 days hit by another element: 
+@@ firefox ACTIONS 412x460 view 168 400 actions 400 460 scrollHeight 460 days hit by another element:
+
+##### actions, the sheets of 6f0d77d17, webkit #####
+@@ webkit ACTIONS 320x180 view -44 180 actions -44 16 scrollHeight 392 days hit by another element: 1>cancel 2>cancel 3>confirm
+@@ webkit ACTIONS 320x400 view 168 392 actions 340 400 scrollHeight 400 days hit by another element: 29>cancel 30>cancel 31>confirm
+@@ webkit ACTIONS 360x400 view 168 392 actions 340 400 scrollHeight 400 days hit by another element: 29>cancel 30>cancel 31>confirm
+@@ webkit ACTIONS 412x450 view 168 392 actions 390 450 scrollHeight 450 days hit by another element: 
+@@ webkit ACTIONS 412x460 view 168 400 actions 400 460 scrollHeight 460 days hit by another element:
+
+##### detached side sheet, head against 6f0d77d17 #####
+chromium-DET-cover-blur.png | head-head 0 px, max 0 | base-base 0 px, max 0 | head-base 4 px, max 1 [754,534,782,554]
+chromium-DET-cover-focus.png | head-head 0 px, max 0 | base-base 0 px, max 0 | head-base 902 px, max 239 [726,20,983,579]
+chromium-DET-forced-cover-blur.png | head-head 0 px, max 0 | base-base 0 px, max 0 | head-base 31 px, max 1 [728,16,984,584]
+chromium-DET-forced-cover-focus.png | head-head 0 px, max 0 | base-base 0 px, max 0 | head-base 892 px, max 204 [727,20,983,579]
+chromium-DET-forced-text-blur.png | head-head 0 px, max 0 | base-base 0 px, max 0 | head-base 0 px, max 0
+chromium-DET-forced-text-focus.png | head-head 0 px, max 0 | base-base 0 px, max 0 | head-base 0 px, max 0
+chromium-DET-text-blur.png | head-head 0 px, max 0 | base-base 0 px, max 0 | head-base 0 px, max 0
+chromium-DET-text-focus.png | head-head 0 px, max 0 | base-base 0 px, max 0 | head-base 0 px, max 0
+firefox-DET-cover-blur.png | head-head 0 px, max 0 | base-base 0 px, max 0 | head-base 0 px, max 0
+firefox-DET-cover-focus.png | head-head 0 px, max 0 | base-base 0 px, max 0 | head-base 0 px, max 0
+firefox-DET-forced-cover-blur.png | head-head 0 px, max 0 | base-base 0 px, max 0 | head-base 0 px, max 0
+firefox-DET-forced-cover-focus.png | head-head 0 px, max 0 | base-base 0 px, max 0 | head-base 0 px, max 0
+firefox-DET-forced-text-blur.png | head-head 0 px, max 0 | base-base 0 px, max 0 | head-base 0 px, max 0
+firefox-DET-forced-text-focus.png | head-head 0 px, max 0 | base-base 0 px, max 0 | head-base 0 px, max 0
+firefox-DET-text-blur.png | head-head 0 px, max 0 | base-base 0 px, max 0 | head-base 0 px, max 0
+firefox-DET-text-focus.png | head-head 0 px, max 0 | base-base 0 px, max 0 | head-base 0 px, max 0
+webkit-DET-cover-blur.png | head-head 0 px, max 0 | base-base 0 px, max 0 | head-base 0 px, max 0
+webkit-DET-cover-focus.png | head-head 0 px, max 0 | base-base 0 px, max 0 | head-base 0 px, max 0
+webkit-DET-text-blur.png | head-head 0 px, max 0 | base-base 0 px, max 0 | head-base 0 px, max 0
+webkit-DET-text-focus.png | head-head 0 px, max 0 | base-base 0 px, max 0 | head-base 0 px, max 0

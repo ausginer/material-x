@@ -1,0 +1,238 @@
+The rows that fail without each part of the sheets, 2027-01-02, on fa3d43701, the repair of proof-1 to proof-5. The file is
+tests/dialog-focus-ring.browser.test.ts, and tests/side-sheet/side-sheet-change.browser.test.ts for the box of the ring that comes with it.
+Made by probes/mutations.mjs.txt. A long name ends with "…", as the test runner cuts it. Unmutated, the first file: chromium 33 pass, 4 skipped;
+firefox 37 pass; webkit 16 pass, 21 skipped. "the content keeps its own outline" fails nothing in Firefox, which draws that outline outside the
+box, where the dialog clips it.
+
+## the four sheets of 6f0d77d17, chromium: 25 fail, 8 pass (exit 1)
+  - should be whole inside the window, over the content, for a full-screen mx-dialog
+  - should be whole inside the window, over the content, for the content of a full-screen mx-dialog
+  - should be whole inside the window, over the content, for a full-screen mx-search-view
+  - should be whole inside the window, over the content, for a modal mx-side-sheet as wide as the wi…
+  - should be whole inside the window, over the content, for the content of an mx-side-sheet without…
+  - should be whole inside the window, over the content, for a standard mx-side-sheet with a divider
+  - should be whole inside the window, over the content, for the content of a standard mx-side-sheet…
+  - should be whole inside the window, over the content, for an mx-modal-date-picker
+  - should be whole inside the window, over the content, for an mx-modal-date-picker with its years …
+  - should be the only ring of a full-screen mx-dialog
+  - should be the only ring of the content of a full-screen mx-dialog
+  - should be the only ring of a full-screen mx-search-view
+  - should be the only ring of a modal mx-side-sheet as wide as the wi…
+  - should be the only ring of the content of an mx-side-sheet without…
+  - should be the only ring of a standard mx-side-sheet with a divider
+  - should be the only ring of the content of a standard mx-side-sheet…
+  - [forced colors] should be whole inside the window, over the content, for a full-screen mx-dialog
+  - [forced colors] should be whole inside the window, over the content, for the content of a full-screen mx-dialog
+  - [forced colors] should be whole inside the window, over the content, for a full-screen mx-search-view
+  - [forced colors] should be whole inside the window, over the content, for a modal mx-side-sheet as wide as the wi…
+  - [forced colors] should be whole inside the window, over the content, for the content of an mx-side-sheet without…
+  - [forced colors] should be whole inside the window, over the content, for a standard mx-side-sheet with a divider
+  - [forced colors] should be whole inside the window, over the content, for the content of a standard mx-side-sheet…
+  - [forced colors] should be whole inside the window, over the content, for an mx-modal-date-picker
+  - [forced colors] should be whole inside the window, over the content, for an mx-modal-date-picker with its years …
+## the four sheets of 6f0d77d17, firefox: 29 fail, 8 pass (exit 1)
+  - should be whole inside the window, over the content, for a full-screen mx-dialog
+  - should be whole inside the window, over the content, for the content of a full-screen mx-dialog
+  - should be whole inside the window, over the content, for a full-screen mx-search-view
+  - should be whole inside the window, over the content, for a modal mx-side-sheet as wide as the wi…
+  - should be whole inside the window, over the content, for the content of an mx-side-sheet without…
+  - should be whole inside the window, over the content, for a standard mx-side-sheet with a divider
+  - should be whole inside the window, over the content, for the content of a standard mx-side-sheet…
+  - should be whole inside the window, over the content, for an mx-modal-date-picker
+  - should be whole inside the window, over the content, for an mx-modal-date-picker with its years …
+  - should be the only ring of a full-screen mx-dialog
+  - should be the only ring of the content of a full-screen mx-dialog
+  - should be the only ring of a full-screen mx-search-view
+  - should be the only ring of a modal mx-side-sheet as wide as the wi…
+  - should be the only ring of the content of an mx-side-sheet without…
+  - should be the only ring of a standard mx-side-sheet with a divider
+  - should be the only ring of the content of a standard mx-side-sheet…
+  - should be whole inside the window for the months of an mx-modal-date-picker
+  - should be whole inside the window for the years of an mx-modal-date-picker
+  - [forced colors] should be whole inside the window, over the content, for a full-screen mx-dialog
+  - [forced colors] should be whole inside the window, over the content, for the content of a full-screen mx-dialog
+  - [forced colors] should be whole inside the window, over the content, for a full-screen mx-search-view
+  - [forced colors] should be whole inside the window, over the content, for a modal mx-side-sheet as wide as the wi…
+  - [forced colors] should be whole inside the window, over the content, for the content of an mx-side-sheet without…
+  - [forced colors] should be whole inside the window, over the content, for a standard mx-side-sheet with a divider
+  - [forced colors] should be whole inside the window, over the content, for the content of a standard mx-side-sheet…
+  - [forced colors] should be whole inside the window, over the content, for an mx-modal-date-picker
+  - [forced colors] should be whole inside the window, over the content, for an mx-modal-date-picker with its years …
+  - [forced colors] should be whole inside the window for the months of an mx-modal-date-picker
+  - [forced colors] should be whole inside the window for the years of an mx-modal-date-picker
+## the four sheets of 6f0d77d17, webkit: 10 fail, 6 pass (exit 1)
+  - should be whole inside the window, over the content, for a full-screen mx-dialog
+  - should be whole inside the window, over the content, for a full-screen mx-search-view
+  - should be whole inside the window, over the content, for a modal mx-side-sheet as wide as the wi…
+  - should be whole inside the window, over the content, for a standard mx-side-sheet with a divider
+  - should be whole inside the window, over the content, for an mx-modal-date-picker
+  - should be whole inside the window, over the content, for an mx-modal-date-picker with its years …
+  - should be the only ring of a full-screen mx-dialog
+  - should be the only ring of a full-screen mx-search-view
+  - should be the only ring of a modal mx-side-sheet as wide as the wi…
+  - should be the only ring of a standard mx-side-sheet with a divider
+## the three sheets of 547affea6, with the content in a layer, chromium: 8 fail, 25 pass (exit 1)
+  - should be whole inside the window, over the content, for a full-screen mx-dialog
+  - should be the only ring of a full-screen mx-dialog
+  - should not keep an overlay in the content from covering the header and the actions of a full-screen mx-dialog
+  - should not keep an overlay in the content from covering the header and the actions of a full-screen mx-search-view
+  - should not keep an overlay in the content from covering the header and the actions of a modal mx-side-sheet
+  - should not keep an overlay in the content from covering the header and the actions of a standard mx-side-sheet
+  - should not change the order of a standard mx-side-sheet and the page without it
+  - [forced colors] should be whole inside the window, over the content, for a full-screen mx-dialog
+## the three sheets of 547affea6, with the content in a layer, firefox: 12 fail, 25 pass (exit 1)
+  - should be whole inside the window, over the content, for a full-screen mx-dialog
+  - should be whole inside the window, over the content, for a standard mx-side-sheet with a divider
+  - should be whole inside the window, over the content, for the content of a standard mx-side-sheet…
+  - should be the only ring of a full-screen mx-dialog
+  - should be the only ring of a standard mx-side-sheet with a divider
+  - should be the only ring of the content of a standard mx-side-sheet…
+  - should not keep an overlay in the content from covering the header and the actions of a full-screen mx-dialog
+  - should not keep an overlay in the content from covering the header and the actions of a full-screen mx-search-view
+  - should not keep an overlay in the content from covering the header and the actions of a modal mx-side-sheet
+  - should not keep an overlay in the content from covering the header and the actions of a standard mx-side-sheet
+  - should not change the order of a standard mx-side-sheet and the page without it
+  - [forced colors] should be whole inside the window, over the content, for a full-screen mx-dialog
+## the three sheets of 547affea6, with the content in a layer, webkit: 7 fail, 9 pass (exit 1)
+  - should be whole inside the window, over the content, for a full-screen mx-dialog
+  - should be the only ring of a full-screen mx-dialog
+  - should not keep an overlay in the content from covering the header and the actions of a full-screen mx-dialog
+  - should not keep an overlay in the content from covering the header and the actions of a full-screen mx-search-view
+  - should not keep an overlay in the content from covering the header and the actions of a modal mx-side-sheet
+  - should not keep an overlay in the content from covering the header and the actions of a standard mx-side-sheet
+  - should not change the order of a standard mx-side-sheet and the page without it
+## no z-index on the drawn rings, chromium: 15 fail, 18 pass (exit 1)
+  - should be whole inside the window, over the content, for a full-screen mx-dialog
+  - should be whole inside the window, over the content, for the content of a full-screen mx-dialog
+  - should be whole inside the window, over the content, for a full-screen mx-search-view
+  - should be whole inside the window, over the content, for a modal mx-side-sheet as wide as the wi…
+  - should be whole inside the window, over the content, for the content of an mx-side-sheet without…
+  - should be whole inside the window, over the content, for a standard mx-side-sheet with a divider
+  - should be whole inside the window, over the content, for the content of a standard mx-side-sheet…
+  - should be the only ring of a full-screen mx-dialog
+  - [forced colors] should be whole inside the window, over the content, for a full-screen mx-dialog
+  - [forced colors] should be whole inside the window, over the content, for the content of a full-screen mx-dialog
+  - [forced colors] should be whole inside the window, over the content, for a full-screen mx-search-view
+  - [forced colors] should be whole inside the window, over the content, for a modal mx-side-sheet as wide as the wi…
+  - [forced colors] should be whole inside the window, over the content, for the content of an mx-side-sheet without…
+  - [forced colors] should be whole inside the window, over the content, for a standard mx-side-sheet with a divider
+  - [forced colors] should be whole inside the window, over the content, for the content of a standard mx-side-sheet…
+## no z-index on the drawn rings, firefox: 17 fail, 20 pass (exit 1)
+  - should be whole inside the window, over the content, for a full-screen mx-dialog
+  - should be whole inside the window, over the content, for the content of a full-screen mx-dialog
+  - should be whole inside the window, over the content, for a full-screen mx-search-view
+  - should be whole inside the window, over the content, for a modal mx-side-sheet as wide as the wi…
+  - should be whole inside the window, over the content, for the content of an mx-side-sheet without…
+  - should be whole inside the window, over the content, for a standard mx-side-sheet with a divider
+  - should be whole inside the window, over the content, for the content of a standard mx-side-sheet…
+  - should be the only ring of a full-screen mx-dialog
+  - should be the only ring of a standard mx-side-sheet with a divider
+  - should be the only ring of the content of a standard mx-side-sheet…
+  - [forced colors] should be whole inside the window, over the content, for a full-screen mx-dialog
+  - [forced colors] should be whole inside the window, over the content, for the content of a full-screen mx-dialog
+  - [forced colors] should be whole inside the window, over the content, for a full-screen mx-search-view
+  - [forced colors] should be whole inside the window, over the content, for a modal mx-side-sheet as wide as the wi…
+  - [forced colors] should be whole inside the window, over the content, for the content of an mx-side-sheet without…
+  - [forced colors] should be whole inside the window, over the content, for a standard mx-side-sheet with a divider
+  - [forced colors] should be whole inside the window, over the content, for the content of a standard mx-side-sheet…
+## no z-index on the drawn rings, webkit: 5 fail, 11 pass (exit 1)
+  - should be whole inside the window, over the content, for a full-screen mx-dialog
+  - should be whole inside the window, over the content, for a full-screen mx-search-view
+  - should be whole inside the window, over the content, for a modal mx-side-sheet as wide as the wi…
+  - should be whole inside the window, over the content, for a standard mx-side-sheet with a divider
+  - should be the only ring of a full-screen mx-dialog
+## no pointer-events: none on the drawn rings, chromium: 5 fail, 28 pass (exit 1)
+  - should not keep an overlay in the content from covering the header and the actions of a full-screen mx-dialog
+  - should not keep an overlay in the content from covering the header and the actions of a full-screen mx-search-view
+  - should not keep an overlay in the content from covering the header and the actions of a modal mx-side-sheet
+  - should not keep an overlay in the content from covering the header and the actions of a standard mx-side-sheet
+  - should let a press through to the content while the content has it
+## no pointer-events: none on the drawn rings, firefox: 5 fail, 32 pass (exit 1)
+  - should not keep an overlay in the content from covering the header and the actions of a full-screen mx-dialog
+  - should not keep an overlay in the content from covering the header and the actions of a full-screen mx-search-view
+  - should not keep an overlay in the content from covering the header and the actions of a modal mx-side-sheet
+  - should not keep an overlay in the content from covering the header and the actions of a standard mx-side-sheet
+  - should let a press through to the content while the content has it
+## no pointer-events: none on the drawn rings, webkit: 4 fail, 12 pass (exit 1)
+  - should not keep an overlay in the content from covering the header and the actions of a full-screen mx-dialog
+  - should not keep an overlay in the content from covering the header and the actions of a full-screen mx-search-view
+  - should not keep an overlay in the content from covering the header and the actions of a modal mx-side-sheet
+  - should not keep an overlay in the content from covering the header and the actions of a standard mx-side-sheet
+## the content keeps its own outline, chromium: 7 fail, 26 pass (exit 1)
+  - should be whole inside the window, over the content, for the content of an mx-side-sheet without…
+  - should be whole inside the window, over the content, for the content of a standard mx-side-sheet…
+  - should be the only ring of the content of a full-screen mx-dialog
+  - should be the only ring of the content of an mx-side-sheet without…
+  - should be the only ring of the content of a standard mx-side-sheet…
+  - [forced colors] should be whole inside the window, over the content, for the content of an mx-side-sheet without…
+  - [forced colors] should be whole inside the window, over the content, for the content of a standard mx-side-sheet…
+## the content keeps its own outline, firefox: 0 fail, 37 pass (exit 0)
+## the dialogs keep their own outline, chromium: 10 fail, 23 pass (exit 1)
+  - should be whole inside the window, over the content, for a full-screen mx-search-view
+  - should be whole inside the window, over the content, for a modal mx-side-sheet as wide as the wi…
+  - should be whole inside the window, over the content, for a standard mx-side-sheet with a divider
+  - should be the only ring of a full-screen mx-dialog
+  - should be the only ring of a full-screen mx-search-view
+  - should be the only ring of a modal mx-side-sheet as wide as the wi…
+  - should be the only ring of a standard mx-side-sheet with a divider
+  - [forced colors] should be whole inside the window, over the content, for a full-screen mx-search-view
+  - [forced colors] should be whole inside the window, over the content, for a modal mx-side-sheet as wide as the wi…
+  - [forced colors] should be whole inside the window, over the content, for a standard mx-side-sheet with a divider
+## the dialogs keep their own outline, firefox: 3 fail, 34 pass (exit 1)
+  - should be whole inside the window, over the content, for a standard mx-side-sheet with a divider
+  - should be the only ring of a standard mx-side-sheet with a divider
+  - [forced colors] should be whole inside the window, over the content, for a standard mx-side-sheet with a divider
+## the dialogs keep their own outline, webkit: 2 fail, 14 pass (exit 1)
+  - should be whole inside the window, over the content, for a standard mx-side-sheet with a divider
+  - should be the only ring of a standard mx-side-sheet with a divider
+## the basic dialog has the box of the ring too, chromium: 1 fail, 32 pass (exit 1)
+  - should not be around a basic mx-dialog whose content has the focus
+## the basic dialog has the box of the ring too, firefox: 1 fail, 36 pass (exit 1)
+  - should not be around a basic mx-dialog whose content has the focus
+## the side sheet has the box of the ring only while it shows, chromium: 0 fail, 46 pass (exit 0)
+## the side sheet has the box of the ring only while it shows, firefox: 2 fail, 44 pass (exit 1)
+  - should move focus to the sheet itself, where a Space presses nothing, when a closed shadow tree takes none
+  - should move focus to the sheet itself, where a Space presses nothing, when a closed shadow tree takes none
+## the side sheet has the box of the ring only while it shows, webkit: 0 fail, 44 pass (exit 0)
+## the side sheet has isolation at all times, chromium: 1 fail, 32 pass (exit 1)
+  - should not change the order of a standard mx-side-sheet and the page without it
+## the side sheet has isolation at all times, firefox: 1 fail, 36 pass (exit 1)
+  - should not change the order of a standard mx-side-sheet and the page without it
+## the side sheet has isolation at all times, webkit: 1 fail, 15 pass (exit 1)
+  - should not change the order of a standard mx-side-sheet and the page without it
+## the side sheet never has isolation, chromium: 1 fail, 32 pass (exit 1)
+  - should be under an element of the page that covers a standard mx-side-sheet
+## the side sheet never has isolation, firefox: 1 fail, 36 pass (exit 1)
+  - should be under an element of the page that covers a standard mx-side-sheet
+## the side sheet never has isolation, webkit: 1 fail, 15 pass (exit 1)
+  - should be under an element of the page that covers a standard mx-side-sheet
+## no .host:focus-visible .view in the date picker, chromium: 2 fail, 31 pass (exit 1)
+  - should be whole inside the window, over the content, for an mx-modal-date-picker with its years …
+  - [forced colors] should be whole inside the window, over the content, for an mx-modal-date-picker with its years …
+## no .host:focus-visible .view in the date picker, firefox: 4 fail, 33 pass (exit 1)
+  - should be whole inside the window, over the content, for an mx-modal-date-picker
+  - should be whole inside the window, over the content, for an mx-modal-date-picker with its years …
+  - [forced colors] should be whole inside the window, over the content, for an mx-modal-date-picker
+  - [forced colors] should be whole inside the window, over the content, for an mx-modal-date-picker with its years …
+## no .host:focus-visible .view in the date picker, webkit: 1 fail, 15 pass (exit 1)
+  - should be whole inside the window, over the content, for an mx-modal-date-picker with its years …
+## no .view:focus-visible .track in the date picker, firefox: 1 fail, 36 pass (exit 1)
+  - should be whole inside the window for the years of an mx-modal-date-picker
+## no Highlight in forced colors, chromium: 7 fail, 26 pass (exit 1)
+  - [forced colors] should be whole inside the window, over the content, for a full-screen mx-dialog
+  - [forced colors] should be whole inside the window, over the content, for the content of a full-screen mx-dialog
+  - [forced colors] should be whole inside the window, over the content, for a full-screen mx-search-view
+  - [forced colors] should be whole inside the window, over the content, for a modal mx-side-sheet as wide as the wi…
+  - [forced colors] should be whole inside the window, over the content, for the content of an mx-side-sheet without…
+  - [forced colors] should be whole inside the window, over the content, for a standard mx-side-sheet with a divider
+  - [forced colors] should be whole inside the window, over the content, for the content of a standard mx-side-sheet…
+## each :has() of the dialog and the sheet after :host(), firefox: 9 fail, 28 pass (exit 1)
+  - should be whole inside the window, over the content, for the content of a full-screen mx-dialog
+  - should be whole inside the window, over the content, for the content of an mx-side-sheet without…
+  - should be whole inside the window, over the content, for the content of a standard mx-side-sheet…
+  - should be the only ring of the content of a full-screen mx-dialog
+  - should be the only ring of the content of an mx-side-sheet without…
+  - should be the only ring of the content of a standard mx-side-sheet…
+  - [forced colors] should be whole inside the window, over the content, for the content of a full-screen mx-dialog
+  - [forced colors] should be whole inside the window, over the content, for the content of an mx-side-sheet without…
+  - [forced colors] should be whole inside the window, over the content, for the content of a standard mx-side-sheet…

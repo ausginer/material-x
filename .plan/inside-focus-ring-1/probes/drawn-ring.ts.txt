@@ -1,0 +1,28 @@
+// The architect's probe for #1195, 2027-01-01: whether a pseudo-element draws the browser's own focus ring.
+// Copy this file to a name without .txt, and run: node drawn-ring.ts <checkout with its packages installed, an absolute path>
+// "ring" is the count of the pixels of the browser's ring. Each other number is how many pixels differ from it / differ by much:
+// w: outline: auto; outline-color: -webkit-focus-ring-color   f: the same with forced-color-adjust: none
+// h: outline: auto; outline-color: Highlight                  i: the browser's ring with outline: inherit over it
+import { createRequire } from 'node:module'; import { pathToFileURL } from 'node:url';
+const require = createRequire(process.argv[2] + '/package.json');
+const pw = await import(pathToFileURL(require.resolve('playwright')).href);
+for (const en of ['chromium','firefox','webkit']) {
+  const b = await (pw.default ?? pw)[en].launch();
+  for (const scheme of ['light','dark']) for (const forced of en==='webkit'?[false]:[false,true]) for (const dpr of [1,2]) {
+    const pg = await b.newPage({viewport:{width:300,height:200}, deviceScaleFactor: dpr, colorScheme: scheme}); if (forced) await pg.emulateMedia({forcedColors:'active'});
+    await pg.setContent(`<style>body{margin:0;color:green;color-scheme:light dark} .b{position:absolute;left:0;top:0;width:200px;height:100px;border-radius:12px}
+     #n:focus-visible{outline-offset:-3px}
+     .o::after{content:'';position:absolute;inset:0;border-radius:inherit;outline-offset:-3px}
+     #a::after{outline:auto} #w::after{outline:auto;outline-color:-webkit-focus-ring-color} #w1::after{outline:auto 1px;outline-color:-webkit-focus-ring-color} #f::after{outline:auto;outline-color:-webkit-focus-ring-color;forced-color-adjust:none} #h::after{outline:auto;outline-color:Highlight;forced-color-adjust:none} #i:focus-visible{outline-offset:-3px} #i::after{outline:inherit;outline-offset:inherit}</style><button id=z>z</button>`);
+    await pg.keyboard.press('Tab');
+    const shot = async (html, focus) => { await pg.evaluate(([h,f])=>{document.querySelector('.b')?.remove(); document.body.insertAdjacentHTML('beforeend',h); document.activeElement.blur(); if(f) document.querySelector('.b').focus({focusVisible:true});},[html,focus]); return (await pg.screenshot()).toString('base64'); };
+    const native = await shot('<div class=b id=n tabindex=0></div>', true);
+    const none = await shot('<div class=b id=n tabindex=0></div>', false);
+    const r = {};
+    for (const id of ['w','f','h']) r[id] = await shot('<div class="b o" id='+id+'></div>', false);
+    r.i = await shot('<div class="b o" id=i tabindex=0></div>', true);
+    const diff = await pg.evaluate(async ([ref, none, r]) => { const rd = async d => { const i = new Image(); i.src='data:image/png;base64,'+d; await i.decode(); const c = new OffscreenCanvas(i.width,i.height).getContext('2d'); c.drawImage(i,0,0); return c.getImageData(0,0,i.width,i.height).data; };
+      const a = await rd(ref), out = {}; const cnt = (x,y,t)=>{let n=0; for(let i=0;i<x.length;i+=4) if(Math.abs(x[i]-y[i])+Math.abs(x[i+1]-y[i+1])+Math.abs(x[i+2]-y[i+2])>t) n++; return n;};
+      out.ring = cnt(a, await rd(none), 0); for (const k in r) { const d = await rd(r[k]); out[k] = cnt(a,d,0)+'/'+cnt(a,d,30); } return out; }, [native, none, r]);
+    console.log(en, scheme, forced?'forced':'', 'dpr'+dpr, JSON.stringify(diff)); await pg.close();
+  } await b.close(); }

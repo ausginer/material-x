@@ -238,6 +238,48 @@
   background-color: var(--_divider-color);
 }
 
+/* The place of the focus ring, above every slotted element, whatever the
+ * element's `z-index`. It is there without a ring too: when a focused dialog gets
+ * a new box, Firefox loses the place that Tab goes on from. */
+.host::after {
+  content: '';
+  position: absolute;
+  z-index: 2147483647;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+/* The browser's focus ring of a docked sheet or of a sheet's content. A docked
+ * sheet is at the window's edges, and the dialog clips what is around the
+ * content, so the ring is inside the box. */
+:host(:not([detached])) .host:focus-visible,
+.content:focus-visible {
+  outline: none;
+}
+
+:host(:not([detached])) .host:focus-visible::after,
+.host:has(> .content:focus-visible)::after {
+  outline: auto;
+  outline-color: -webkit-focus-ring-color;
+  outline-offset: -3px;
+
+  /* The color that the browser's ring has in forced colors. */
+  @media (forced-colors: active) {
+    outline-color: Highlight;
+  }
+}
+
+.host:has(> .content:focus-visible)::after {
+  grid-area: 2 / 1 / 3 / -1;
+}
+
+/* A standard sheet is a part of the page, whose elements the ring isn't above. */
+.host:focus-visible,
+.host:has(> .content:focus-visible) {
+  isolation: isolate;
+}
+
 /* Forced colors replace the container's fill and its elevation, so a sheet that
  * isn't the page's own surface keeps an edge. The edge is outside the box, where
  * content as wide as the sheet doesn't cover it. It would hide the dialog's

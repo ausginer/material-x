@@ -1,0 +1,55 @@
+// The reviewer's probe for #1195, 2027-01-02: pictures of the detached side sheet, for a comparison of two trees.
+import { expect, it } from 'vitest';
+import { commands, page, server, userEvent } from 'vitest/browser';
+import { capture, nextFrame, settleAnimations } from './browser.ts';
+import { openPicker, part as pp, dayOf, valueOf, frames } from './date-picker/modal-date-picker.fixtures.ts';
+import { createDialog, deepActiveElement, part, createTextButton } from './dialog/dialog.fixtures.ts';
+import { TAB, SHIFT_TAB } from './focus-indicator.ts';
+import { createView } from './search/search.fixtures.ts';
+import { createSheet } from './side-sheet/side-sheet.fixtures.ts';
+import '../src/bottom-sheet/bottom-sheet.ts';
+
+const E = server.browser;
+const say = (...a) => console.log('@@ ' + E + ' ' + a.map((x) => typeof x === 'string' ? x : JSON.stringify(x)).join(' '));
+const cover = (m = 0, h = 2000) => { const c = document.createElement('div'); c.style.cssText = 'position:relative;z-index:9;background:rgb(255 220 120);margin-inline:' + m + 'px;block-size:' + h + 'px'; return c; };
+const btn = (t) => { const b = document.createElement('button'); b.textContent = t; return b; };
+async function win() { const f = document.createElement('div'); f.style.cssText = 'position:fixed;inset:0'; document.body.append(f); const i = await capture(f); f.remove(); return i; }
+/** ring width at the middle, and the share of each edge's length with the whole width, clipped to the window */
+function stats(a, b, box) {
+  const at = (img, x, y) => (Math.floor(y) * img.width + Math.floor(x)) * 4;
+  const diff = (x, y) => { if (x < 0 || y < 0 || x >= a.width || y >= a.height) return false; const i = at(a, x, y); return Math.abs(a.data[i]-b.data[i])+Math.abs(a.data[i+1]-b.data[i+1])+Math.abs(a.data[i+2]-b.data[i+2]) > 12; };
+  const W = a.width, H = a.height; const res = {};
+  for (const side of ['top','right','bottom','left']) {
+    const inl = side === 'left' || side === 'right'; const inw = side === 'left' || side === 'top' ? 1 : -1;
+    const [s, e] = inl ? [Math.max(0, box.top), Math.min(H, box.bottom)] : [Math.max(0, box.left), Math.min(W, box.right)];
+    const width = (p) => { let n = 0; for (let d = -5; d < 8; d++) { const q = box[side] + inw * (d + 0.5); if (inl ? diff(q, p) : diff(p, q)) n++; } return n; };
+    const mid = width((s + e) / 2); const hist = {};
+    for (let p = s + 32; p < e - 32; p++) { const w = width(p); hist[w] = (hist[w] ?? 0) + 1; }
+    res[side] = [mid, hist];
+  }
+  return res;
+}
+let any = 0;
+async function shot(name) { await page.screenshot({ path: './zzshots/' + E + '-' + name + '.png' }).catch((e) => say('shot', String(e))); }
+
+/** Tab in and out with real keys */
+async function inOut(name, target) {
+  let n = 0; while (deepActiveElement() !== target && n++ < 14) await userEvent.keyboard(TAB);
+  if (deepActiveElement() !== target) { say(name, 'NO TAB STOP'); return; }
+  const on = await win(); await shot(name.replaceAll(/\W+/g, '-'));
+  await userEvent.keyboard(TAB); const next = deepActiveElement(); await nextFrame();
+  const off = await win(); const box = target.getBoundingClientRect();
+
+  let back = null; target.blur(); await nextFrame(); const clean = await win(); const first = stats(on, clean, box); let gone = 0; for (let i = 0; i < on.data.length; i += 4) { const d = (a, b) => Math.abs(a.data[i]-b.data[i])+Math.abs(a.data[i+1]-b.data[i+1])+Math.abs(a.data[i+2]-b.data[i+2]) > 12; if (d(on, clean) && !d(on, off)) gone++; } target.focus(); await userEvent.keyboard(TAB); await nextFrame();
+  await userEvent.keyboard(SHIFT_TAB);
+  if (deepActiveElement() === target) { await nextFrame(); const again = await win(); let d = 0; for (let i = 0; i < on.data.length; i += 4) if (Math.abs(on.data[i]-again.data[i])+Math.abs(on.data[i+1]-again.data[i+1])+Math.abs(on.data[i+2]-again.data[i+2]) > 12) d++; back = d; }
+  say('KEYS', name, 'next=' + (next?.className || next?.localName), first, 'stillRingAfterTab=' + gone, 'backDiff=' + back);
+  (target).blur(); await nextFrame(); const blurred = await win();
+  let left = 0; for (let i = 0; i < off.data.length; i += 4) if (Math.abs(off.data[i]-blurred.data[i])+Math.abs(off.data[i+1]-blurred.data[i+1])+Math.abs(off.data[i+2]-blurred.data[i+2]) > 12) left++;
+  say('  offVsBlur', left);
+}
+const modes = E === 'webkit' ? [false] : [false, true];
+const t = (name, fn) => { for (const forced of modes) it(name + (forced ? ' forced' : ''), { timeout: 60000, tags: forced ? ['playwright'] : [] }, async () => { if (forced) await commands.emulateForcedColors(true); try { await fn(name + (forced ? ' forced' : '')); } catch (e) { say('ERR', name, String(e).slice(0, 300)); } }); };
+
+
+t('DET', async (n) => { for (const [k, c] of [['cover', () => cover(-24)], ['text', () => { const d = document.createElement('p'); d.textContent = 'Some text of the sheet that is long enough to wrap in it. '.repeat(40); return d; }]]) { const s = await createSheet({ detached: true, content: [c()], actions: ['Ok'] }); await userEvent.keyboard('{Shift}'); s.host.showModal(); await settleAnimations(s.host); await document.fonts.ready; await frames(5); s.dialog.focus({ focusVisible: true }); await frames(3); await shot(n.replaceAll(' ', '-') + '-' + k + '-focus'); s.dialog.blur(); await frames(3); await shot(n.replaceAll(' ', '-') + '-' + k + '-blur'); document.body.replaceChildren(); } });

@@ -1,0 +1,95 @@
+// The reviewer's probe for the recheck of #1195, 2027-01-02. Copy it to packages/material-x/tests/<name>.browser.test.ts and run it there, with
+// MX_TEST_ENGINES=<engine> aube exec just test tests/<name>.browser.test.ts --reporter=default. It writes lines that start with @@.
+import { it } from 'vitest';
+import { page, server, userEvent } from 'vitest/browser';
+import { capture, settleAnimations } from './browser.ts';
+import { frames } from './date-picker/modal-date-picker.fixtures.ts';
+import { createDialog, deepActiveElement } from './dialog/dialog.fixtures.ts';
+import { TAB, SHIFT_TAB } from './focus-indicator.ts';
+import { createView } from './search/search.fixtures.ts';
+import { createSheet, createButton } from './side-sheet/side-sheet.fixtures.ts';
+
+const E = server.browser;
+const say = (...a) => console.log('@@ ' + E + ' ' + a.map((x) => typeof x === 'string' ? x : JSON.stringify(x)).join(' '));
+const para = (id, text) => { const p = document.createElement('p'); p.id = id; p.style.cssText = 'margin:0 0 12px;font:16px/24px monospace'; p.textContent = text; return p; };
+const link = () => { const a = document.createElement('a'); a.href = '#x'; a.id = 'link'; a.textContent = 'a link'; return a; };
+const content = () => [para('one', 'alpha beta gamma'), createButton('in'), para('two', 'delta epsilon zeta'), link()];
+async function win() { const f = document.createElement('div'); f.style.cssText = 'position:fixed;inset:0'; document.body.append(f); const i = await capture(f); f.remove(); return i; }
+const hash = (img) => { let h = 2166136261; for (let i = 0; i < img.data.length; i++) { h ^= img.data[i]; h = Math.imul(h, 16777619); } return (h >>> 0).toString(16); };
+const name = (e) => { if (!e) return 'none'; const root = e.getRootNode(); const h = root instanceof ShadowRoot && !/^mx-(dialog|side-sheet|search-view)$/.test(root.host.localName) ? root.host : e; return h.id || h.getAttribute('aria-label') || (h.localName === 'body' ? 'body' : (h.className || h.textContent.trim().slice(0, 12) || h.localName)); };
+const t = (title, fn) => it(title, { timeout: 90000 }, async () => { try { await fn(title); } catch (e) { say('ERR', title, String(e).slice(0, 300)); } });
+
+const KINDS = {
+  'full-screen dialog': async (c) => { await page.viewport(600, 640); const d = await createDialog({ layout: 'full-screen', close: true, content: c, actions: ['Save'] }); d.host.showModal(); await settleAnimations(d.host); return { host: d.host, dialog: d.dialog, head: d.headline, action: d.actions[0], close: d.close }; },
+  'full-screen search view': async (c) => { await page.viewport(600, 640); const v = await createView({ lead: 'button', trail: 'button' }); v.view.append(...c); v.view.showModal(); await settleAnimations(v.view); return { host: v.view, dialog: v.dialog, head: null, action: null, close: v.view.querySelector('[slot=trail]') }; },
+  'modal sheet': async (c) => { const s = await createSheet({ content: c, actions: ['Save'] }); s.host.showModal(); await settleAnimations(s.host); return { host: s.host, dialog: s.dialog, head: s.host.querySelector('h2'), action: s.host.querySelector('[slot=actions]'), close: s.host.querySelector('[slot=close]') }; },
+  'standard sheet': async (c) => { const s = await createSheet({ content: c, actions: ['Save'] }); s.host.show(); await settleAnimations(s.host); return { host: s.host, dialog: s.dialog, head: s.host.querySelector('h2'), action: s.host.querySelector('[slot=actions]'), close: s.host.querySelector('[slot=close]') }; },
+};
+const ring = async (d) => { await userEvent.keyboard('{Shift}'); d.focus({ focusVisible: true }); await frames(2); return d.matches(':focus-visible'); };
+
+for (const [kind, open] of Object.entries(KINDS)) {
+  t('PRESS ' + kind, async (n) => {
+    const x = await open(content());
+    const out = [];
+    const log = []; document.addEventListener('pointerdown', (e) => log.push(name(e.composedPath()[0])), true);
+    for (const withRing of [true, false]) for (const el of [document.querySelector('#one'), document.querySelector('p + button'), document.querySelector('#link'), x.head, x.action]) {
+      if (!el) continue; log.length = 0;
+      const vis = withRing ? await ring(x.dialog) : (x.dialog.blur(), false);
+      let err = ''; await userEvent.click(el, { timeout: 3000 }).catch((e) => { err = ' FAILED'; });
+      out.push((withRing ? 'ring ' + vis : 'no ring') + ' ' + name(el) + ' -> ' + log.join(',') + err);
+    }
+    say(n, out.join(' | ')); document.body.replaceChildren();
+  });
+  t('SELECT ' + kind, async (n) => {
+    const out = [];
+    for (const withRing of [true, false]) {
+      const x = await open(content());
+      const sel = () => JSON.stringify(getSelection().toString());
+      const one = document.querySelector('#one'), two = document.querySelector('#two'), lnk = document.querySelector('#link');
+      const start = async () => { getSelection().removeAllRanges(); return withRing ? ring(x.dialog) : (x.dialog.blur(), false); };
+      const res = [];
+      res.push('ring ' + await start()); await userEvent.dblClick(one, { position: { x: 60, y: 12 } }); res.push('double ' + sel());
+      await start(); await userEvent.tripleClick(two, { position: { x: 60, y: 12 } }); res.push('triple ' + sel());
+      await start(); await userEvent.dragAndDrop(one, two, { sourcePosition: { x: 50, y: 12 }, targetPosition: { x: 70, y: 12 } }); res.push('drag ' + sel());
+      const r = two.getBoundingClientRect(), box = x.dialog.getBoundingClientRect();
+      await start(); await userEvent.dragAndDrop(one, x.dialog, { sourcePosition: { x: 50, y: 12 }, targetPosition: { x: r.left - box.left + 100, y: r.top - box.top + 130 }, force: true }); res.push('drag past the end ' + sel());
+      if (x.head) { await start(); await userEvent.dragAndDrop(two, x.head, { sourcePosition: { x: 60, y: 12 }, targetPosition: { x: 20, y: 10 } }); res.push('drag to the headline ' + sel()); }
+      out.push(res.join(', ')); document.body.replaceChildren();
+    }
+    say(n, out.join(' || '));
+  });
+  t('TAB ' + kind, async (n) => {
+    const walk = async (key, count) => { const a = []; for (let i = 0; i < count; i++) { await userEvent.keyboard(key); a.push(name(deepActiveElement())); } return a.join(' > '); };
+    for (const inner of ['controls', 'text alone']) {
+      const make = () => inner === 'controls' ? content() : [para('one', 'alpha beta gamma'), (() => { const d = para('two', 'delta epsilon zeta'); d.style.blockSize = '2000px'; return d; })()];
+      let x = await open(make());
+      say(n, inner, 'opened', name(deepActiveElement()), '| Tab', await walk(TAB, 9), '| Shift+Tab', await walk(SHIFT_TAB, 9));
+      document.body.replaceChildren();
+      x = await open(make()); await ring(x.dialog); say(n, inner, 'from the dialog', x.dialog.matches(':focus-visible'), '| Tab', await walk(TAB, 4)); document.body.replaceChildren();
+      x = await open(make()); await ring(x.dialog); say(n, inner, 'from the dialog', '| Shift+Tab', await walk(SHIFT_TAB, 4)); document.body.replaceChildren();
+      for (const key of [TAB, SHIFT_TAB]) for (const target of ['#two', 'head']) {
+        x = await open(make()); const el = target === 'head' ? x.head : document.querySelector(target); if (!el) { document.body.replaceChildren(); continue; }
+        await userEvent.click(el, { position: { x: 20, y: 10 } });
+        say(n, inner, 'press on ' + target + ', focus ' + name(deepActiveElement()), key === TAB ? '| Tab' : '| Shift+Tab', await walk(key, 3)); document.body.replaceChildren();
+      }
+    }
+  });
+  t('SAME ' + kind, async (n) => { const x = await open(content()); document.activeElement?.blur(); deepActiveElement()?.blur?.(); await frames(3); say(n, 'without a ring', hash(await win())); document.body.replaceChildren(); });
+}
+t('LIMIT', async (n) => {
+  for (const [what, css, place] of [['a bar before the sheet, z-index 1', 'position:sticky;top:0;z-index:1;block-size:56px;background:rgb(255 200 200);', 'before'], ['a bar before the sheet, no z-index', 'position:sticky;top:0;block-size:56px;background:rgb(255 200 200);', 'before'], ['a button after the sheet, no z-index', 'position:fixed;left:24px;bottom:24px;inline-size:120px;block-size:56px;background:rgb(200 200 255);', 'after'], ['a button after the sheet, z-index 1', 'position:fixed;left:24px;bottom:24px;z-index:1;inline-size:120px;block-size:56px;background:rgb(200 200 255);', 'after'], ['a button after the sheet, z-index 6', 'position:fixed;left:24px;bottom:24px;z-index:6;inline-size:120px;block-size:56px;background:rgb(200 200 255);', 'after']]) {
+    const over = document.createElement('div'); over.id = 'overlay'; over.style.cssText = 'position:fixed;inset:0;z-index:5;background:rgb(0 0 0 / .5);color:#fff;font:24px sans-serif;display:grid;place-items:center'; over.textContent = 'Saving';
+    const s = await createSheet({ content: [para('one', 'alpha'), over], actions: ['Save'] });
+    const b = document.createElement('button'); b.id = 'of-the-page'; b.textContent = 'of the page'; b.style.cssText = css;
+    if (place === 'before') s.body.prepend(b); else s.row.after(b);
+    s.host.show(); await settleAnimations(s.host);
+    const r = b.getBoundingClientRect(); const top = () => name(document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2));
+    deepActiveElement()?.blur?.(); await frames(2); const off = top(); const offImg = await win();
+    const vis = await ring(s.dialog); const on = top(); const onImg = await win();
+    let d = 0; for (let i = 0; i < onImg.data.length; i += 4) if (Math.abs(onImg.data[i] - offImg.data[i]) + Math.abs(onImg.data[i + 1] - offImg.data[i + 1]) + Math.abs(onImg.data[i + 2] - offImg.data[i + 2]) > 12) d++;
+    await page.screenshot({ path: './zzshots/' + E + '-limit-' + what.replaceAll(/\W+/g, '-') + '.png' });
+    const stops = []; let covered = ''; for (let i = 0; i < 6; i++) { await userEvent.keyboard(TAB); stops.push(name(deepActiveElement()) + ':' + top()); }
+    say('LIMIT', what, 'without the ring:', off, '| ring', vis, ':', on, '| changed pixels', d, '| Tab, and what is on top there:', stops.join(' > '));
+    document.body.replaceChildren();
+  }
+});

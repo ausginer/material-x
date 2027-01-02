@@ -1,0 +1,22 @@
+// The change that turns tests/date-picker/modal-date-picker.visual.browser.test.ts
+// into a probe of the project `browser/material-x`, run with `--silent=false`.
+// It compares style sheets with each other, not with the recorded images.
+//
+// 1. `describe(...)` becomes, for four rounds:
+describe.each([0, 1, 2, 3])('probe %i', { tags: ['playwright'] }, (i) => {
+  beforeAll(() => {
+    round = i;
+  });
+  // the rows, as they are
+});
+
+// 2. `expectWindow` prints the picture in place of the comparison:
+let round = 0;
+async function expectWindow(name: string): Promise<void> {
+  await nextPaint();
+  const data = await page.screenshot({
+    element: page.getByTestId('frame'),
+    save: false,
+  });
+  console.log(`SHOT|${round}|${name}|${data}|`);
+}

@@ -1,0 +1,26 @@
+// The architect's probe for #1195, 2027-01-01: whether Firefox applies a change of :has() on a pseudo-element after :host().
+// Copy this file to a name without .txt, and run: node has-after-host.ts <checkout with its packages installed, an absolute path>
+// Each line has the content and the height of the dialog's ::after while its scroller has the focus. A height of "auto" is a
+// pseudo-element without a box: the style is right, and nothing is drawn.
+import { createRequire } from 'node:module'; import { pathToFileURL } from 'node:url';
+const require = createRequire(process.argv[2] + '/package.json');
+const pw = await import(pathToFileURL(require.resolve('playwright')).href);
+const b = await (pw.default ?? pw).firefox.launch(); 
+const ring = "content:'';position:absolute;inset:0;outline:auto;outline-offset:-3px;";
+const V = {
+  hostHas: ":host([l]) .host:focus-visible::after, :host([l]) .host:has(> .content:focus-visible)::after {"+ring+"}",
+  plainHas: ".host:focus-visible::after, .host:has(> .content:focus-visible)::after {"+ring+"}",
+  hostHasNum: ":host([l]) .host:focus-visible::after, :host([l]) .host:has(> .content:focus-visible)::after {"+ring+"} :host([l]) .host:has(> .content:focus-visible)::after{grid-area:2/1/3/-1}",
+  hostHasNamed: ":host([l]) .host:focus-visible::after, :host([l]) .host:has(> .content:focus-visible)::after {"+ring+"} :host([l]) .host:has(> .content:focus-visible)::after{grid-area:content}",
+  plainHasNamed: ".host:focus-visible::after, .host:has(> .content:focus-visible)::after {"+ring+"} .host:has(> .content:focus-visible)::after{grid-area:content}",
+  hostHasOnly: ":host([l]) .host:has(> .content:focus-visible)::after {"+ring+"}",
+  always: ":host([l]) .host::after {content:'';position:absolute;inset:0;pointer-events:none;outline-offset:-3px} :host([l]) .host:has(> .content:focus-visible)::after{outline:auto;grid-area:content}",
+  within: ":host([l]) .host:focus-visible::after, :host([l]) .host:has(.content:focus-visible)::after {"+ring+"}",
+};
+for (const first of [true,false]) for (const k in V) { const pg = await b.newPage({viewport:{width:300,height:300}});
+  await pg.setContent('<button id=z>z</button><div id=h l></div>'); await pg.keyboard.press('Tab');
+  const r = await pg.evaluate(async ([css, first]) => { const root = h.attachShadow({mode:'open'}); root.innerHTML = '<style>.host{margin:0;padding:0;border:0;display:grid;position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;grid-template:"head" 50px "content" minmax(0,1fr) / 1fr} .content{grid-area:content;overflow:auto;outline:none}'+css+'</style><dialog class=host><div class=content><slot></slot></div></dialog>'; const big = document.createElement('div'); big.style.height='2000px'; h.append(big);
+    const d = root.querySelector('dialog'), c = root.querySelector('.content'); c.tabIndex = 0; const raf = () => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))); d.showModal(); await raf();
+    if (first) { d.focus({focusVisible:true}); await raf(); d.blur(); await raf(); } c.focus({focusVisible:true}); await raf(); const s = getComputedStyle(d,'::after'); return [s.content, s.height, s.top, c.matches(':focus-visible')].join(' '); }, [V[k], first]);
+  console.log(first?'after the dialog':'at once', k, r); await pg.close(); }
+await b.close();

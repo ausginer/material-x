@@ -1,0 +1,54 @@
+// The reviewer's probe for the recheck of #1195, 2027-01-02. Copy it to packages/material-x/tests/<name>.browser.test.ts and run it there, with
+// MX_TEST_ENGINES=<engine> aube exec just test tests/<name>.browser.test.ts --reporter=default. It writes lines that start with @@.
+import { it } from 'vitest';
+import { page, server, userEvent } from 'vitest/browser';
+import { capture, settleAnimations } from './browser.ts';
+import { frames } from './date-picker/modal-date-picker.fixtures.ts';
+import { createDialog, deepActiveElement } from './dialog/dialog.fixtures.ts';
+import { TAB, SHIFT_TAB } from './focus-indicator.ts';
+import { createView } from './search/search.fixtures.ts';
+import { createSheet, createButton } from './side-sheet/side-sheet.fixtures.ts';
+
+const E = server.browser;
+const say = (...a) => console.log('@@ ' + E + ' ' + a.map((x) => typeof x === 'string' ? x : JSON.stringify(x)).join(' '));
+const para = (id, text) => { const p = document.createElement('p'); p.id = id; p.style.cssText = 'margin:0 0 12px;font:16px/24px monospace'; p.textContent = text; return p; };
+const link = () => { const a = document.createElement('a'); a.href = '#x'; a.id = 'link'; a.textContent = 'a link'; return a; };
+const content = () => [para('one', 'alpha beta gamma'), createButton('in'), para('two', 'delta epsilon zeta'), link()];
+async function win() { const f = document.createElement('div'); f.style.cssText = 'position:fixed;inset:0'; document.body.append(f); const i = await capture(f); f.remove(); return i; }
+const hash = (img) => { let h = 2166136261; for (let i = 0; i < img.data.length; i++) { h ^= img.data[i]; h = Math.imul(h, 16777619); } return (h >>> 0).toString(16); };
+const name = (e) => { if (!e) return 'none'; const root = e.getRootNode(); const h = root instanceof ShadowRoot && !/^mx-(dialog|side-sheet|search-view)$/.test(root.host.localName) ? root.host : e; return h.id || h.getAttribute('aria-label') || (h.localName === 'body' ? 'body' : (h.className || h.textContent.trim().slice(0, 12) || h.localName)); };
+const t = (title, fn) => it(title, { timeout: 90000 }, async () => { try { await fn(title); } catch (e) { say('ERR', title, String(e).slice(0, 300)); } });
+
+const KINDS = {
+  'full-screen dialog': async (c) => { await page.viewport(600, 640); const d = await createDialog({ layout: 'full-screen', close: true, content: c, actions: ['Save'] }); d.host.showModal(); await settleAnimations(d.host); return { host: d.host, dialog: d.dialog, head: d.headline, action: d.actions[0], close: d.close }; },
+  'full-screen search view': async (c) => { await page.viewport(600, 640); const v = await createView({ lead: 'button', trail: 'button' }); v.view.append(...c); v.view.showModal(); await settleAnimations(v.view); return { host: v.view, dialog: v.dialog, head: null, action: null, close: v.view.querySelector('[slot=trail]') }; },
+  'modal sheet': async (c) => { const s = await createSheet({ content: c, actions: ['Save'] }); s.host.showModal(); await settleAnimations(s.host); return { host: s.host, dialog: s.dialog, head: s.host.querySelector('h2'), action: s.host.querySelector('[slot=actions]'), close: s.host.querySelector('[slot=close]') }; },
+  'standard sheet': async (c) => { const s = await createSheet({ content: c, actions: ['Save'] }); s.host.show(); await settleAnimations(s.host); return { host: s.host, dialog: s.dialog, head: s.host.querySelector('h2'), action: s.host.querySelector('[slot=actions]'), close: s.host.querySelector('[slot=close]') }; },
+};
+const ring = async (d) => { await userEvent.keyboard('{Shift}'); d.focus({ focusVisible: true }); await frames(2); return d.matches(':focus-visible'); };
+
+
+const sheetOf = (modal, detached) => async (c) => { const s = await createSheet({ detached, content: c, actions: ['Save'] }); if (modal) s.host.showModal(); else s.host.show(); await settleAnimations(s.host); return { host: s.host, dialog: s.dialog, head: s.host.querySelector('h2'), action: s.host.querySelector('[slot=actions]'), close: s.host.querySelector('[slot=close]') }; };
+const ALL = { ...KINDS, 'detached modal sheet': sheetOf(true, true), 'detached standard sheet': sheetOf(false, true) };
+// A real press at the place of the headline, the action and the close button, with an overlay in the default slot.
+for (const [kind, open] of Object.entries(ALL)) t('OVERLAY ' + kind, async (n) => {
+  for (const [what, css] of [['fixed, z-index 5', 'position:fixed;inset:0;z-index:5;background:rgb(0 200 0 / .5)'], ['fixed, the greatest z-index', 'position:fixed;inset:0;z-index:2147483647;background:rgb(0 200 0 / .5)'], ['absolute', 'position:absolute;inset:0;background:rgb(0 200 0 / .5)']]) for (const state of ['none', 'dialog', 'content']) {
+    const over = document.createElement('div'); over.id = 'overlay'; over.style.cssText = css;
+    const x = await open([para('one', 'alpha'), over]);
+    const scroller = x.host.shadowRoot.querySelector('.content, .results');
+    const got = []; const log = []; const on = (e) => log.push(name(e.composedPath()[0])); document.addEventListener('pointerdown', on, true);
+    let vis = '';
+    for (const el of [x.head, x.action, x.close]) {
+      if (!el) continue;
+      deepActiveElement()?.blur?.();
+      if (state !== 'none') { const f = state === 'dialog' ? x.dialog : scroller; if (state === 'content') f.tabIndex = 0; await userEvent.keyboard('{Shift}'); f.focus({ focusVisible: true }); vis = ' ' + f.matches(':focus-visible'); }
+      await frames(2);
+      const r = (getComputedStyle(el).display === 'contents' ? el.shadowRoot.querySelector('.host') : el).getBoundingClientRect(), b = over.getBoundingClientRect(); log.length = 0;
+      const hit = name(document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2));
+      await userEvent.click(over, { position: { x: r.left + r.width / 2 - b.left, y: r.top + r.height / 2 - b.top }, force: true, timeout: 3000 }).catch((e) => log.push('FAILED'));
+      got.push(name(el) + ': hit ' + hit + ', press ' + log.join(','));
+    }
+    document.removeEventListener('pointerdown', on, true);
+    say(n, what, '| ring on', state + vis, '|', got.join(' | ')); document.body.replaceChildren();
+  }
+});
