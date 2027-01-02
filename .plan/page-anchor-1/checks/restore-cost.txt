@@ -1,0 +1,5 @@
+node .plan/page-anchor-1/probes/restore-cost.ts, 2027-01-02
+
+chromium 158.0.8127.18: without the library's scroll, the page is at 3026; with the library's scroll, the page is at 0
+firefox 159.0: without the library's scroll, the page is at 3029; with the library's scroll, the page is at 0
+webkit 27.2: without the library's scroll, the page is at 3029; with the library's scroll, the page is at 0

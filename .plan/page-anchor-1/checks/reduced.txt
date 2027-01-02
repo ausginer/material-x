@@ -1,0 +1,15 @@
+node .plan/page-anchor-1/probes/reduced.ts, 2027-01-02
+
+webkit 27.2
+  the class does nothing: 0/0, 0/0, 0/0, 0/0, 0/0
+  attachShadow, a new tree: 246/246, 41/41, 0/0, 0/0, 0/0
+  attachShadow, the same nodes put back: 246/246, 41/41, 0/0, 0/0, 0/0
+  the root kept, a new tree: 246/246, 41/41, 0/0, 0/0, 0/0
+  the root and its tree kept, its style replaced by an adopted sheet: 0/0, 0/0, 0/0, 0/0, 0/0
+  a new tree, and a layout after each element: 41/41, 41/41, 0/0, 0/0, 0/0
+  a new tree, and a layout in a microtask: 246/246, 41/41, 0/0, 0/0, 0/0
+  a new tree, and the element keeps its height until the next frame: 0/0, 0/0, 0/0, 0/0, 0/0
+  a new tree, with overflow-anchor: none on the element: 246/246, 41/41, 0/0, 0/0, 0/0
+  a new tree, with overflow-anchor: none on the page for two frames: 0/0, 0/0, 0/0, 0/0, 0/0
+  a new tree, with overflow-anchor: none on the page until a microtask has laid it out: 0/0, 0/0, 0/0, 0/0, 0/0
+  Each row: the page moves by, in the first frame and ten later, for 6 elements and for 1, with the listener added in the task of the upgrade; for 6 with it added before the page is scrolled; for 6 without it; for 6 with it and without the size container.

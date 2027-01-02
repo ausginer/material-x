@@ -1,0 +1,21 @@
+node .plan/page-anchor-1/probes/real-bar.ts, 2027-01-02, on the builds of slot d at 56a1ad94c, which has #1214 and not #1410. WebKit 26.0 is that of Playwright 1.57.0.
+
+webkit 27.2 as it is
+  material-x/get-started/ .code-card mx-tabs: 40 -> 0, 40 -> 0, 40 -> 0
+  scroll/ mx-link-tabs: 40 -> 0, 40 -> 0, 40 -> 0
+  scroll/ mx-tabs: -40 -> 0, -40 -> 0, -40 -> 0
+
+webkit 27.2 no-touch
+  material-x/get-started/ .code-card mx-tabs: 40 -> 0, 40 -> 0, 40 -> 0
+  scroll/ mx-link-tabs: 40 -> 0, 40 -> 0, 40 -> 0
+  scroll/ mx-tabs: -40 -> 0, -40 -> 0, -40 -> 0
+
+webkit 26.0 as it is
+  material-x/get-started/ .code-card mx-tabs: 40 -> 0, 40 -> 0, 40 -> 0
+  scroll/ mx-link-tabs: 40 -> 0, 40 -> 0, 40 -> 0
+  scroll/ mx-tabs: -40 -> 0, -40 -> 0, -40 -> 0
+
+webkit 26.0 no-touch
+  material-x/get-started/ .code-card mx-tabs: 40 -> 0, 40 -> 0, 40 -> 0
+  scroll/ mx-link-tabs: 40 -> 0, 40 -> 0, 40 -> 0
+  scroll/ mx-tabs: -40 -> 0, -40 -> 0, -40 -> 0

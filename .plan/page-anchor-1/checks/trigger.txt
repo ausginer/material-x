@@ -1,0 +1,24 @@
+node .plan/page-anchor-1/probes/trigger.ts, 2027-01-02
+
+webkit 27.2
+  before: nothing | with the upgrade: nothing -> page 0, content 0 | without the size container: page 0, content 0
+  before: nothing | with the upgrade: document.createElement('div').addEventListener('pointerdown', () => {}); -> page 246, content -246 | without the size container: page 0, content 0
+  before: document.createElement('div').addEventListener('pointerdown', () => {}); | with the upgrade: document.createElement('div').addEventListener('pointerdown', () => {}); -> page 246, content -246 | without the size container: page 0, content 0
+  before: document.createElement('div').addEventListener('pointerdown', () => {}); | with the upgrade: document.createElement('div').addEventListener('pointerup', () => {}); -> page 246, content -246 | without the size container: page 0, content 0
+  before: document.createElement('div').addEventListener('pointerdown', () => {}); | with the upgrade: document.querySelector('x-item').addEventListener('pointerdown', () => {}); -> page 246, content -246 | without the size container: page 0, content 0
+  before: document.createElement('div').addEventListener('pointerdown', () => {}); | with the upgrade: document.addEventListener('pointerdown', () => {}); -> page 246, content -246 | without the size container: page 0, content 0
+  before: document.addEventListener('pointerdown', () => {}); | with the upgrade: document.querySelector('x-item').addEventListener('pointerdown', () => {}); -> page 246, content -246 | without the size container: page 0, content 0
+  before: nothing | with the upgrade: document.querySelector('x-item').addEventListener('click', () => {}); -> page 0, content 0 | without the size container: page 0, content 0
+  before: nothing | with the upgrade: document.querySelector('x-item').addEventListener('touchstart', () => {}); -> page 246, content -246 | without the size container: page 0, content 0
+  before: nothing | with the upgrade: document.querySelector('x-item').addEventListener('mousedown', () => {}); -> page 0, content 0 | without the size container: page 0, content 0
+  before: nothing | with the upgrade: const s = new CSSStyleSheet(); s.replaceSync('q-q{color:red}'); document.adoptedStyleSheets.push(s); -> page 0, content 0 | without the size container: page 0, content 0
+  before: nothing | with the upgrade: CSS.registerProperty({ name: '--q', syntax: '<number>', inherits: false, initialValue: '0' }); -> page 246, content -246 | without the size container: page 0, content 0
+  before: nothing | with the upgrade: document.documentElement.className = 'q'; -> page 0, content 0 | without the size container: page 0, content 0
+  before: nothing | with the upgrade: document.documentElement.style.setProperty('--q', '1'); -> page 246, content -246 | without the size container: page 0, content 0
+  before: nothing | with the upgrade: document.documentElement.style.color = 'red'; -> page 246, content -246 | without the size container: page 0, content 0
+  before: nothing | with the upgrade: document.querySelector('#box').style.color = 'red'; -> page 246, content -246 | without the size container: page 0, content 0
+  before: nothing | with the upgrade: document.querySelector('#box').className = 'q'; -> page 0, content 0 | without the size container: page 0, content 0
+  before: nothing | with the upgrade: document.querySelector('#box').style.paddingTop = '1px'; -> page 246, content -245 | without the size container: page 1, content 0
+  before: nothing | with the upgrade: document.querySelector('#box').append(document.createElement('b')); -> page 0, content 0 | without the size container: page 0, content 0
+  before: nothing | with the upgrade: document.body.append('text'); -> page 246, content -246 | without the size container: page 0, content 0
+  before: nothing | with the upgrade: document.createElement('div').addEventListener('pointerdown', () => {}); const s = new CSSStyleSheet(); s.replaceSync('q-q{color:red}'); document.adoptedStyleSheets.push(s); document.body.offsetHeight; -> page 0, content 0 | without the size container: page 0, content 0

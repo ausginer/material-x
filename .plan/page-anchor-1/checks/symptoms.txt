@@ -1,0 +1,35 @@
+node .plan/page-anchor-1/probes/symptoms.ts, 2027-01-02, in three builds of WebKit. The engine gives 27.2 as the version of two of them.
+
+Playwright 1.57.0, webkit-2227, before scroll anchoring
+webkit 26.0 
+  inline-size, a pointer listener: page 0, bottom 0, bar 120 -> 120
+  inline-size, a registered property: page 0, bottom 287, bar 120 -> 0
+  inline-size, the root's color: page 0, bottom 287, bar 120 -> 0
+  inline-size, nothing: page 0, bottom 0, bar 120 -> 120
+  normal, a pointer listener: page 0, bottom 0, bar 120 -> 120
+  normal, a registered property: page 0, bottom 0, bar 120 -> 120
+  normal, the root's color: page 0, bottom 0, bar 120 -> 120
+  normal, nothing: page 0, bottom 0, bar 120 -> 120
+
+Playwright 1.65.0, webkit-2388, the repository's
+webkit 27.2 (the repository's)
+  inline-size, a pointer listener: page -287, bottom 0, bar 120 -> 0
+  inline-size, a registered property: page -287, bottom 0, bar 120 -> 0
+  inline-size, the root's color: page -287, bottom 0, bar 120 -> 0
+  inline-size, nothing: page 0, bottom 0, bar 120 -> 120
+  normal, a pointer listener: page 0, bottom 0, bar 120 -> 120
+  normal, a registered property: page 0, bottom 0, bar 120 -> 120
+  normal, the root's color: page 0, bottom 0, bar 120 -> 120
+  normal, nothing: page 0, bottom 0, bar 120 -> 120
+
+Playwright 1.67.0-alpha-2027-01-01, webkit-2420, whose base is WebKit's 1d4a0dfca40a of 2026-12-29, after the repair
+/tmp/claude-1000/s/606264940284/scratchpad/pw-next/node_modules/playwright/index.mjs
+webkit 27.2 
+  inline-size, a pointer listener: page 0, bottom 0, bar 120 -> 120
+  inline-size, a registered property: page 0, bottom 0, bar 120 -> 120
+  inline-size, the root's color: page 0, bottom 0, bar 120 -> 120
+  inline-size, nothing: page 0, bottom 0, bar 120 -> 120
+  normal, a pointer listener: page 0, bottom 0, bar 120 -> 120
+  normal, a registered property: page 0, bottom 0, bar 120 -> 120
+  normal, the root's color: page 0, bottom 0, bar 120 -> 120
+  normal, nothing: page 0, bottom 0, bar 120 -> 120

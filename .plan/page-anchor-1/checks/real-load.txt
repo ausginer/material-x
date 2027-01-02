@@ -1,0 +1,55 @@
+node .plan/page-anchor-1/probes/real-load.ts, 2027-01-02. The site's build is slot c's, with the code of `c164c0f07`. Each value is how far the content in view has moved, in pixels, by the part of the page's height to which it was scrolled.
+Two of the runs, no-container and overflow-anchor, overlapped in time.
+
+webkit 27.2 as it is
+  material-x/get-started/ 1280px: 0.1: 0, 0.2: 0, 0.3: 0, 0.4: 0, 0.5: 0, 0.6: 0, 0.7: -215, 0.8: 6, 0.9: 227, 1: 448
+  material-x/get-started/ 360px: 0.1: 0, 0.2: 0, 0.3: -402, 0.4: 0, 0.5: 0, 0.6: 0, 0.7: 0, 0.8: -806, 0.9: -403, 1: 0
+  material-x/ 1280px: 0.1: 0, 0.2: 0, 0.3: 0, 0.4: 0, 0.5: 0, 0.6: 0, 0.7: 0, 0.8: 0, 0.9: 17, 1: 448
+  material-x/ 360px: 0.1: 0, 0.2: 0, 0.3: 0, 0.4: 0, 0.5: 0, 0.6: 0, 0.7: 0, 0.8: 0, 0.9: 726, 1: 1672
+
+webkit 27.2 no-touch
+  material-x/get-started/ 1280px: 0.1: 0, 0.2: 0, 0.3: 0, 0.4: 0, 0.5: 0, 0.6: 0, 0.7: 0, 0.8: 0, 0.9: 0, 1: 0
+  material-x/get-started/ 360px: 0.1: 0, 0.2: 0, 0.3: 0, 0.4: 0, 0.5: 0, 0.6: 0, 0.7: 0, 0.8: 0, 0.9: 0, 1: 0
+  material-x/ 1280px: 0.1: 0, 0.2: 0, 0.3: 0, 0.4: 0, 0.5: 0, 0.6: 0, 0.7: 0, 0.8: 0, 0.9: 17, 1: 448
+  material-x/ 360px: 0.1: 0, 0.2: 0, 0.3: 0, 0.4: 0, 0.5: 0, 0.6: 0, 0.7: 0, 0.8: 0, 0.9: 726, 1: 1728
+
+webkit 27.2 anchor-off
+  material-x/get-started/ 1280px: 0.1: 0, 0.2: 0, 0.3: 0, 0.4: 0, 0.5: 0, 0.6: 0, 0.7: 72, 0.8: 293, 0.9: 514, 1: 735
+  material-x/get-started/ 360px: 0.1: 0, 0.2: 0, 0.3: 0, 0.4: 0, 0.5: 0, 0.6: 0, 0.7: 0, 0.8: 159, 0.9: 562, 1: 965
+  material-x/ 1280px: 0.1: 0, 0.2: 0, 0.3: 0, 0.4: 0, 0.5: 0, 0.6: 0, 0.7: 0, 0.8: 0, 0.9: 17, 1: 448
+  material-x/ 360px: 0.1: 0, 0.2: 0, 0.3: 0, 0.4: 0, 0.5: 0, 0.6: 0, 0.7: 0, 0.8: 0, 0.9: 726, 1: 1672
+
+webkit 27.2 restore
+  material-x/get-started/ 1280px: 0.1: 0, 0.2: 0, 0.3: 0, 0.4: 0, 0.5: 0, 0.6: 0, 0.7: 0, 0.8: 0, 0.9: 0, 1: 0
+  material-x/get-started/ 360px: 0.1: 0, 0.2: 0, 0.3: 0, 0.4: 0, 0.5: 0, 0.6: 0, 0.7: 0, 0.8: 0, 0.9: 0, 1: 0
+  material-x/ 1280px: 0.1: 0, 0.2: 0, 0.3: 0, 0.4: 0, 0.5: 0, 0.6: 0, 0.7: 0, 0.8: 0, 0.9: 0, 1: 0
+  material-x/ 360px: 0.1: 0, 0.2: 0, 0.3: 0, 0.4: 0, 0.5: 0, 0.6: 0, 0.7: 0, 0.8: 0, 0.9: 0, 1: 0
+
+webkit 27.2 keep-height
+  material-x/get-started/ 1280px: 0.1: 0 [440 ms, 77 reads], 0.2: 0 [437 ms, 77 reads], 0.3: 0 [465 ms, 77 reads], 0.4: 0 [494 ms, 77 reads], 0.5: 0 [460 ms, 77 reads], 0.6: 0 [496 ms, 77 reads], 0.7: 0 [403 ms, 77 reads], 0.8: 0 [540 ms, 77 reads], 0.9: 179 [468 ms, 77 reads], 1: 400 [504 ms, 77 reads]
+  material-x/get-started/ 360px: 0.1: 0 [412 ms, 77 reads], 0.2: 0 [394 ms, 77 reads], 0.3: -354 [427 ms, 77 reads], 0.4: 0 [603 ms, 77 reads], 0.5: 0 [730 ms, 77 reads], 0.6: 0 [622 ms, 77 reads], 0.7: 0 [547 ms, 77 reads], 0.8: 0 [361 ms, 77 reads], 0.9: -403 [454 ms, 77 reads], 1: 0 [434 ms, 77 reads]
+  material-x/ 1280px: 0.1: 0 [1358 ms, 112 reads], 0.2: 0 [1333 ms, 112 reads], 0.3: 0 [1340 ms, 112 reads], 0.4: 0 [1498 ms, 112 reads], 0.5: 0 [1163 ms, 112 reads], 0.6: 0 [1352 ms, 112 reads], 0.7: 0 [1724 ms, 112 reads], 0.8: 0 [1496 ms, 112 reads], 0.9: 0 [1965 ms, 112 reads], 1: 0 [1741 ms, 112 reads]
+  material-x/ 360px: 0.1: 0 [1420 ms, 112 reads], 0.2: 0 [1446 ms, 112 reads], 0.3: 0 [1565 ms, 112 reads], 0.4: 0 [1233 ms, 112 reads], 0.5: 0 [1479 ms, 112 reads], 0.6: -204 [1364 ms, 112 reads], 0.7: 0 [1271 ms, 112 reads], 0.8: 0 [1774 ms, 112 reads], 0.9: 0 [1321 ms, 112 reads], 1: 204 [1615 ms, 112 reads]
+
+chromium 158.0.8127.18 keep-height
+  material-x/components/buttons/ 1280px: 0.1: 0 [321 ms, 94 reads], 0.2: 0 [341 ms, 94 reads], 0.3: 0 [406 ms, 94 reads], 0.4: 0 [273 ms, 94 reads], 0.5: 0 [407 ms, 94 reads], 0.6: 0 [566 ms, 94 reads], 0.7: 0 [399 ms, 94 reads], 0.8: 0 [488 ms, 94 reads], 0.9: 0 [342 ms, 94 reads], 1: 0 [428 ms, 94 reads]
+  material-x/components/buttons/ 360px: 0.1: 0 [354 ms, 94 reads], 0.2: 0 [346 ms, 94 reads], 0.3: 0 [312 ms, 94 reads], 0.4: 0 [304 ms, 94 reads], 0.5: 0 [271 ms, 94 reads], 0.6: 0 [429 ms, 94 reads], 0.7: 0 [392 ms, 94 reads], 0.8: 0 [345 ms, 94 reads], 0.9: NaN [360 ms, 94 reads], 1: NaN [285 ms, 94 reads]
+
+webkit 27.2 site-anchor-off
+  material-x/get-started/ 1280px: 0.1: 0, 0.2: 0, 0.3: 0, 0.4: 0, 0.5: 0, 0.6: 0, 0.7: 72, 0.8: 293, 0.9: 514, 1: 735
+  material-x/get-started/ 360px: 0.1: 0, 0.2: 0, 0.3: 0, 0.4: 0, 0.5: 0, 0.6: 0, 0.7: 0, 0.8: 159, 0.9: 562, 1: 965
+  material-x/ 1280px: 0.1: 0, 0.2: 0, 0.3: 0, 0.4: 0, 0.5: 0, 0.6: 0, 0.7: 0, 0.8: 0, 0.9: 17, 1: 448
+  material-x/ 360px: 0.1: 0, 0.2: 0, 0.3: 0, 0.4: 0, 0.5: 0, 0.6: 0, 0.7: 0, 0.8: 0, 0.9: 726, 1: 1672
+
+webkit 27.2 site-no-container
+  material-x/get-started/ 1280px: 0.1: 0, 0.2: 0, 0.3: 0, 0.4: 0, 0.5: 0, 0.6: 0, 0.7: 0, 0.8: 0, 0.9: 0, 1: 0
+  material-x/get-started/ 360px: 0.1: 0, 0.2: 0, 0.3: 0, 0.4: 0, 0.5: 0, 0.6: 0, 0.7: 0, 0.8: 0, 0.9: 0, 1: 0
+  material-x/ 1280px: 0.1: 0, 0.2: 0, 0.3: 0, 0.4: 0, 0.5: 0, 0.6: 0, 0.7: 0, 0.8: 0, 0.9: 0, 1: 0
+  material-x/ 360px: 0.1: 0, 0.2: 0, 0.3: 0, 0.4: 0, 0.5: 0, 0.6: 0, 0.7: 0, 0.8: 0, 0.9: 0, 1: 0
+
+The same in the WebKit that has the repair (Playwright 1.67.0-alpha-2027-01-01, webkit-2420)
+webkit 27.2 as it is
+  material-x/get-started/ 1280px: 0.1: 0, 0.2: 0, 0.3: 0, 0.4: 0, 0.5: 0, 0.6: 0, 0.7: 0, 0.8: 0, 0.9: 0, 1: 0
+  material-x/get-started/ 360px: 0.1: 0, 0.2: 0, 0.3: 0, 0.4: 0, 0.5: 0, 0.6: 0, 0.7: 0, 0.8: 0, 0.9: 0, 1: 0
+  material-x/ 1280px: 0.1: 0, 0.2: 0, 0.3: 0, 0.4: 0, 0.5: 0, 0.6: 0, 0.7: 0, 0.8: 0, 0.9: 0, 1: 0
+  material-x/ 360px: 0.1: 0, 0.2: 0, 0.3: 0, 0.4: 0, 0.5: 0, 0.6: 0, 0.7: 0, 0.8: 0, 0.9: 0, 1: 0
