@@ -1,0 +1,90 @@
+--- useScrolling.ts
++++ useScrolling.ts
+@@ -136,0 +137,3 @@
++  let first = 0;
++  let isKept = false;
++  let isStill = true;
+@@ -180 +183 @@
+-      place < 0 || place >= places ? null : rows.text(indexAt(place)),
++      place < first || place >= places ? null : rows.text(indexAt(place)),
+@@ -193 +196 @@
+-      0,
++      first,
+@@ -239,0 +243,2 @@
++    first = 0;
++    isKept = false;
+@@ -314,25 +319,7 @@
+-  const relay = (wanted?: number) => {
+-    // Read before the container has another height, which can move it.
+-    const position = scroller.scrollTop;
+-    const ahead = chosen - middle;
+-    const reached = middle;
+-    lay(index - ahead, wanted);
+-    chosen = middle + ahead;
+-    const shift = middle - reached;
+-
+-    if (shift) {
+-      const way = shift * rowHeight();
+-      top += way;
+-      turn &&= {
+-        ...turn,
+-        start: turn.start + shift,
+-        asked: turn.asked + way,
+-      };
+-      step = undefined;
+-      scroller.scrollTo({ top: position + way, behavior: 'instant' });
+-
+-      if (destination !== null) {
+-        destination = chosen;
+-        goOnOwnWay();
+-      }
+-    }
++  const relay = () => {
++    base = index - chosen;
++    places = rows.isLooping ? MAX_PLACES : Math.min(rows.count - base, MAX_PLACES);
++    first = rows.isLooping ? 0 : Math.max(0, -base);
++    isKept = true;
++    scroller.style.setProperty('--_places', String(places));
++    redraw(middle);
+@@ -342,0 +330 @@
++    isStill = false;
+@@ -403 +391 @@
+-      return clamp(next, 0, places - 1);
++      return clamp(next, first, places - 1);
+@@ -408 +396 @@
+-      ? clamp(start + Math.sign(delta), 0, places - 1)
++      ? clamp(start + Math.sign(delta), first, places - 1)
+@@ -437,0 +426 @@
++      isKept ||
+@@ -446,0 +436 @@
++    isStill = true;
+@@ -470 +460,4 @@
+-    if (last !== next - middle) {
++    if (isKept && (next < first || next >= places || next < 0)) {
++      place(indexAt(destination ?? middle));
++      next = middle + delta;
++    } else if (last !== next - middle) {
+@@ -523,0 +517 @@
++    isStill = false;
+@@ -534,0 +529,6 @@
++    if (first && scroller.scrollTop < first * rowHeight() - 1) {
++      take(first);
++      present();
++      return;
++    }
++
+@@ -602,0 +603 @@
++      isStill = false;
+@@ -630 +631 @@
+-        asked: clamp(from + delta, 0, (places - 1) * height),
++        asked: clamp(from + delta, first * height, (places - 1) * height),
+@@ -650,0 +652 @@
++      isStill = false;
+@@ -720,3 +722 @@
+-      const isGoingOn = isKept && isPlaced && !followZoom() && !hold;
+-      // A list that begins or ends to loop has other places.
+-      const wanted = nextRows.isLooping === rows.isLooping ? middle : undefined;
++      const isGoingOn = isKept && isPlaced && !followZoom() && !hold && !isStill;
+@@ -728 +728 @@
+-        relay(wanted);
++        relay();

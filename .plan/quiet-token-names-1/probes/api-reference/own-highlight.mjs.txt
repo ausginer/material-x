@@ -1,0 +1,16 @@
+// A TypeDoc plugin: the option markdownItLoader gives the parser, and its `highlight` is replaced
+// by one that calls the site's Shiki without a time limit.
+import { createRequire } from 'node:module';
+import { pathToFileURL } from 'node:url';
+const require = createRequire(process.cwd() + '/../site/package.json');
+const { createHighlighter } = await import(pathToFileURL(require.resolve('shiki')).href);
+const shiki = await createHighlighter({ themes: ['light-plus'], langs: ['typescript', 'javascript'] });
+export function load(app) {
+  // The options are read again after the plugins load, so the option is set after that.
+  app.on('bootstrapEnd', () => {
+    app.options.setValue('markdownItLoader', (parser) => {
+      parser.options.highlight = (code, lang) =>
+        shiki.codeToHtml(code, { lang, theme: 'light-plus', tokenizeTimeLimit: 0 });
+    });
+  });
+}

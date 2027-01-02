@@ -1,0 +1,428 @@
+At be4333b19, with ../probes/recheck.ts, on 2027-01-01. Other sessions worked at the same time until about 05:30, with a load of 20 to 115. Lines over 700 characters are cut.
+
+== the parts of the ruling, and more
+# webkit 27.2, head, each
+1 notch: no act
+    x4 43, change 43
+1 notch: another min
+    x4 43, change 43
+1 notch: loop, set and removed
+    x4 43, change 43
+3 quick notches: no act
+    x4 47, change 47
+3 quick notches: another min
+    x3 47, change 47
+    x1 48, change 48
+3 quick notches: loop, set and removed
+    x2 48, change 48
+    x2 47, change 47
+5 notches, 120ms apart: no act
+    x3 54, change 54
+    x1 54, change 54, back 43 to 42
+5 notches, 120ms apart: another min
+    x1 55, change 55, back 46 to 45,52 to 51
+    x2 54, change 54
+    x1 54, change 54, back 49 to 48
+5 notches, 120ms apart: loop, set and removed
+    x1 53, change 41 + change 53, back 47 to 46,50 to 49
+    x1 54, change 54, back 51 to 50
+    x1 54, change 54
+    x1 55, change 55, back 52 to 51
+# webkit 27.2, head, far
+5 notches, 120ms apart, min -1000 and 0 in turn, in each input
+    x2 55, change 55
+    x1 54, change 54
+    x1 55, change 55, back 49 to 48
+5 notches, 120ms apart, min -1000, at the 2nd input
+    x1 54, change 51 + change 54
+    x2 55, change 55
+    x1 54, change 54, back 49 to 48
+5 notches, 120ms apart, min 100 less in each input
+    x1 55, change 55, back 46 to 45
+    x3 55, change 55
+# webkit 27.2, head, loop
+5 notches, 120ms apart, loop set and removed in each input
+    x2 55, change 55
+    x1 54, change 54
+    x1 52, change 52
+5 notches, 120ms apart, loop set at the 2nd input
+    x2 55, change 55
+    x2 54, change 54
+5 notches, 120ms apart, loop removed at the 2nd input
+    x1 54, change 54, back 49 to 48
+    x2 54, change 54
+    x1 55, change 55
+# webkit 27.2, head, after-rest
+a notch down 20ms after min 5 became 5
+    x4 43, change 43
+a notch down 60ms after min 5 became 5
+    x4 43, change 43
+a notch down 120ms after min 5 became 5
+    x4 43, change 43
+a notch down 20ms after min 5 became 4
+    x4 43, change 43
+a notch down 60ms after min 5 became 4
+    x4 43, change 43
+a notch down 120ms after min 5 became 4
+    x4 43, change 43
+a notch down 20ms after min 5 became 3
+    x4 43, change 43
+a notch down 60ms after min 5 became 3
+    x4 43, change 43
+a notch down 120ms after min 5 became 3
+    x4 43, change 43
+a notch down 20ms after min 5 became 6
+    x4 43, change 43
+a notch down 60ms after min 5 became 6
+    x4 43, change 43
+a notch down 120ms after min 5 became 6
+    x4 43, change 43
+a notch down 20ms after min 5 became 7
+    x4 43, change 43
+a notch down 60ms after min 5 became 7
+    x4 43, change 43
+a notch down 120ms after min 5 became 7
+    x4 43, change 43
+a notch up 20ms after min 5 became 5
+    x4 37, change 37, back 39 to 38,38 to 37
+a notch up 60ms after min 5 became 5
+    x3 37, change 37, back 39 to 38,38 to 37
+    x1 37, change 37, back 38 to 37
+a notch up 120ms after min 5 became 5
+    x3 37, change 37, back 39 to 38,38 to 37
+    x1 37, change 37, back 38 to 37
+a notch up 20ms after min 5 became 4
+    x2 37, change 37, back 39 to 38,38 to 37
+    x2 37, change 37, back 38 to 37
+a notch up 60ms after min 5 became 4
+    x2 37, change 37, back 38 to 37
+    x2 37, change 37, back 39 to 38,38 to 37
+a notch up 120ms after min 5 became 4
+    x2 37, change 37, back 38 to 37
+    x2 37, change 37, back 39 to 38,38 to 37
+a notch up 20ms after min 5 became 3
+    x3 37, change 37, back 39 to 38,38 to 37
+    x1 37, change 37, back 38 to 37
+a notch up 60ms after min 5 became 3
+    x3 37, change 37, back 39 to 38,38 to 37
+    x1 37, change 37, back 38 to 37
+a notch up 120ms after min 5 became 3
+    x4 37, change 37, back 39 to 38,38 to 37
+a notch up 20ms after min 5 became 6
+    x2 37, change 37, back 39 to 38,38 to 37
+    x2 37, change 37, back 38 to 37
+a notch up 60ms after min 5 became 6
+    x2 37, change 37, back 39 to 38,38 to 37
+    x2 37, change 37, back 38 to 37
+a notch up 120ms after min 5 became 6
+    x4 37, change 37, back 39 to 38,38 to 37
+a notch up 20ms after min 5 became 7
+    x3 37, change 37, back 39 to 38,38 to 37
+    x1 37, change 37, back 38 to 37
+a notch up 60ms after min 5 became 7
+    x1 37, change 37, back 38 to 37
+    x3 37, change 37, back 39 to 38,38 to 37
+a notch up 120ms after min 5 became 7
+    x2 37, change 37, back 39 to 38,38 to 37
+    x2 37, change 37, back 38 to 37
+# webkit 27.2, head, at-change
+a notch, min 5 for 5 in its change, and a notch 20ms after that
+    x4 46, change 43 + change 46
+a notch, min 5 for 5 in its change, and a notch 60ms after that
+    x4 46, change 43 + change 46
+a notch, min 5 for 5 in its change, and a notch 120ms after that
+    x4 46, change 43 + change 46
+a notch, min 4 for 5 in its change, and a notch 20ms after that
+    x4 46, change 43 + change 46
+a notch, min 4 for 5 in its change, and a notch 60ms after that
+    x4 46, change 43 + change 46
+a notch, min 4 for 5 in its change, and a notch 120ms after that
+    x4 46, change 43 + change 46
+a notch, min 3 for 5 in its change, and a notch 20ms after that
+    x4 46, change 43 + change 46
+a notch, min 3 for 5 in its change, and a notch 60ms after that
+    x4 46, change 43 + change 46
+a notch, min 3 for 5 in its change, and a notch 120ms after that
+    x4 46, change 43 + change 46
+# webkit 27.2, head, edges
+5 notches up, 120ms apart: min 38
+    x4 38, change 38
+5 notches up, 1s, and one more: min 38
+    x4 38, change 38
+5 quick ArrowUp: min 38
+    x4 38, change 39 + change 38
+5 notches up, 120ms apart: min 38 for 0 at the 1st input
+    x4 38, change 38
+5 notches up, 1s, and one more: min 38 for 0 at the 1st input
+    x4 38, change 38
+5 quick ArrowUp: min 38 for 0 at the 1st input
+    x4 38, change 39 + change 38
+5 notches up, 120ms apart: min 0
+    x4 26, change 26
+5 notches up, 1s, and one more: min 0
+    x2 23, change 26 + change 23
+    x2 22, change 25 + change 22
+5 quick ArrowUp: min 0
+    x4 35, change 39 + change 38 + change 37 + change 36 + change 35
+5 notches up, 120ms apart: min 0 for 37 at the 1st input
+    x4 37, change 37
+5 notches up, 1s, and one more: min 0 for 37 at the 1st input
+    x4 34, change 37 + change 34
+5 quick ArrowUp: min 0 for 37 at the 1st input
+    x4 35, change 39 + change 38 + change 37 + change 36 + change 35
+5 notches up, 120ms apart: no loop, from 3
+    x4 0, change 0
+5 notches up, 1s, and one more: no loop, from 3
+    x4 0, change 0
+5 quick ArrowUp: no loop, from 3
+    x4 0, change 2 + change 1 + change 0
+5 notches up, 120ms apart: loop removed at the 1st input, from 3
+    x4 0, change 0
+5 notches up, 1s, and one more: loop removed at the 1st input, from 3
+    x4 0, change 0
+5 quick ArrowUp: loop removed at the 1st input, from 3
+    x4 0, change 2 + change 1 + change 0
+5 notches up, 120ms apart: loop, from 3
+    x3 989, change 989
+    x1 991, change 991
+5 notches up, 1s, and one more: loop, from 3
+    x3 986, change 989 + change 986
+    x1 987, change 990 + change 987
+5 quick ArrowUp: loop, from 3
+    x4 999, change 2 + change 1 + change 0 + change 1000 + change 999
+5 notches up, 120ms apart: loop set at the 1st input, from 3
+    x3 0, change 0
+    x1 995, change 0 + change 995
+5 notches up, 1s, and one more: loop set at the 1st input, from 3
+    x2 998, change 0 + change 998
+    x2 992, change 0 + change 995 + change 992
+5 quick ArrowUp: loop set at the 1st input, from 3
+    x4 999, change 2 + change 1 + change 0 + change 1000 + change 999
+# webkit 27.2, head, pair
+5 notches, 120ms apart, no act
+    x2 55, change 55
+    x1 55, change 55, back 52 to 51
+    x1 54, change 54
+5 notches, 120ms apart, min one more every 60ms
+    x4 55, change 55
+# webkit 27.2, head, past
+8 notches up, 30ms apart: min 495 from the start
+    x1 495, change 495, back 499 to 498,498 to 496,496 to 495, frames more than 2px away: 0, the farthest 0px, change after 628ms
+    x1 495, change 495, back 499 to 498,498 to 497,497 to 496,496 to 495, frames more than 2px away: 0, the farthest 0px, change after 503ms
+    x1 495, change 495, back 499 to 498,498 to 497,497 to 495, frames more than 2px away: 0, the farthest 0px, change after 579ms
+    x1 495, change 495, back 499 to 498,498 to 496,496 to 495, frames more than 2px away: 0, the farthest 0px, change after 641ms
+8 notches up, 30ms apart: min 495 for 0 at the 1st input
+    x1 495, change 495, back 498 to 496,496 to 495, frames more than 2px away: 0, the farthest 0px, change after 515ms
+    x1 495, change 495, back 499 to 498,498 to 497,497 to 496,496 to 495, frames more than 2px away: 0, the farthest 0px, change after 544ms
+    x1 495, change 495, back 499 to 498,498 to 496,496 to 495, frames more than 2px away: 0, the farthest 0px, change after 477ms
+    x1 495, change 495, back 499 to 498,498 to 496,496 to 495, frames more than 2px away: 0, the farthest 0px, change after 588ms
+# webkit 27.2, head, more
+6 notches, 500ms apart, no act
+    x4 58, change 43 + change 46 + change 49 + change 52 + change 55 + change 58
+6 notches, 500ms apart, min -1000 and 0 in turn in each input
+    x4 58, change 43 + change 46 + change 49 + change 52 + change 55 + change 58
+6 notches, 250ms apart, no act
+    x4 58, change 58
+6 notches, 250ms apart, min -1000 and 0 in turn in each input
+    x4 58, change 58
+5 notches, 120ms apart, step 0.5 at the 1st input
+    x2 48 DRAWN 48.0 off 0.0, change 48
+    x1 47.5, change 47.5
+    x1 48 DRAWN 48.0 off 0.0, change 48, back 43.5 to 43
+5 notches, 120ms apart, step 0.5 from the start
+    x1 47.5, change 47.5, back 41.5 to 41,43 to 42.5
+    x1 47 DRAWN 47.0 off 0.0, change 47, back 44.5 to 44
+    x1 47 DRAWN 47.0 off 0.0, change 47
+    x1 47.5, change 47.5
+5 notches, 120ms apart, step 0.5 and 1 in turn at each whole number
+    x1 49, change 49, back 46 to 45
+    x1 51.5, change 51.5, back 42.5 to 42
+    x1 50.5, change 50.5
+    x1 50 DRAWN 50.0 off 0.0, change 50
+loop removed at the 1st input in 0 to 30000, 5 notches up, 1s, 12 notches up
+    x1 0, change 25 + change 0, back 39 to 38,38 to 37,37 to 35,35 to 34,34 to 32,32 to 31,31 to 30,30 to 29,29 to 28,28 to 26,26 to 25,25 to 24,24 to 23,23 to 22,22 to 20,20 to 19,19 to 18,18 to 17,17 to 16,16 to 14,14 to 13,13 to 11,11 to 10,11 to 8,8 to 7,7 to 6,6 to 5,5 to 3,3 to 1,1 to 0
+    x1 0, change 25 + change 0, back 39 to 38,38 to 37,37 to 36,36 to 35,35 to 34,34 to 32,32 to 31,32 to 31,31 to 29,29 to 28,28 to 26,26 to 25,25 to 24,24 to 23,23 to 22,22 to 21,21 to 20,20 to 19,19 to 18,18 to 17,17 to 16,16 to 14,14 to 12,12 to 11,11 to 10,10 to 9,9 to 8,8 to 6,6 to 5,6 to 4,4 to 3,3 to 2,2 to 0
+    x1 0, change 25 + change 0, back 39 to 38,38 to 37,37 to 35,35 to 34,34 to 33,33 to 32,32 to 31,31 to 29,29 to 28,28 to 26,26 to 25,25 to 24,24 to 23,23 to 22,22 to 20,20 to 19,19 to 17,17 to 16,16 to 14,14 to 13,13 to 12,12 to 11,11 to 10,10 to 8,8 to 7,7 to 5,5 to 4,4 to 2,2 to 1,1 to 0
+    x1 0, change 25 + change 0, back 39 to 38,38 to 37,37 to 35,35 to 34,34 to 33,33 to 32,32 to 31,31 to 29,29 to 28,28 to 27,27 to 26,26 to 25,25 to 24,24 to 23,23 to 22,22 to 21,21 to 20,20 to 19,19 to 17,17 to 16,16 to 15,15 to 14,14 to 13,13 to 12,12 to 11,11 to 10,11 to 9,9 to 8,8 to 7,7 to 6,6 to 5,5 to 4,4 to 1,2 to 0
+0 to 30000, 5 notches up, 1s, 12 notches up
+    x1 0, change 25 + change 0, back 39 to 38,38 to 37,37 to 36,36 to 35,35 to 34,34 to 32,32 to 31,32 to 30,30 to 29,29 to 28,28 to 27,27 to 26,26 to 25,25 to 23,23 to 22,22 to 20,20 to 19,19 to 18,18 to 17,17 to 16,16 to 15,15 to 14,14 to 13,13 to 11,11 to 10,10 to 8,8 to 7,7 to 5,5 to 3,3 to 2,2 to 1,1 to 0
+    x1 0, change 25 + change 0, back 39 to 38,38 to 37,37 to 36,36 to 35,35 to 34,34 to 32,32 to 31,31 to 30,30 to 29,29 to 28,29 to 28,28 to 26,26 to 25,25 to 24,24 to 23,23 to 22,22 to 20,20 to 19,19 to 18,18 to 17,17 to 16,16 to 14,14 to 13,13 to 11,11 to 10,10 to 8,8 to 7,8 to 6,6 to 5,5 to 4,4 to 3,3 to 2,2 to 1,1 to 0
+    x1 0, change 25 + change 0, back 39 to 38,38 to 37,37 to 36,36 to 35,35 to 34,34 to 33,33 to 32,32 to 31,32 to 30,30 to 29,29 to 28,28 to 27,27 to 26,26 to 25,25 to 23,23 to 22,22 to 21,21 to 20,20 to 19,19 to 17,17 to 16,16 to 14,14 to 13,13 to 12,12 to 11,11 to 9,9 to 8,8 to 6,6 to 4,4 to 3,3 to 2,2 to 1,1 to 0
+    x1 0, change 25 + change 0, back 39 to 38,38 to 37,37 to 35,35 to 34,34 to 32,32 to 31,31 to 29,29 to 28,28 to 27,27 to 26,26 to 25,25 to 24,24 to 23,23 to 22,22 to 20,20 to 19,19 to 18,18 to 17,17 to 16,16 to 15,15 to 14,14 to 13,14 to 13,13 to 12,12 to 11,11 to 10,11 to 10,10 to 8,8 to 7,7 to 5,5 to 4,5 to 2,2 to 1,1 to 0
+
+== five, 40 series each
+# webkit 27.2, head, five
+5 notches, 120ms apart: no act
+    x13 54, change 54
+    x6 55, change 55, goes back on the way
+    x17 55, change 55
+    x1 53, change 53, goes back on the way
+    x2 54, change 54, goes back on the way
+    x1 53, change 53
+5 notches, 120ms apart: another min
+    x15 54, change 54
+    x4 54, change 54, goes back on the way
+    x10 55, change 55
+    x11 55, change 55, goes back on the way
+5 notches, 120ms apart: loop, set and removed
+    x22 55, change 55
+    x5 54, change 54, goes back on the way
+    x5 55, change 55, goes back on the way
+    x7 54, change 54
+    x1 55, change 43 + change 55
+
+== five, 80 series each, at a load of up to 97
+# webkit 27.2, head, five
+5 notches, 120ms apart: no act
+    x7 54, change 54, goes back on the way
+    x39 55, change 55
+    x7 55, change 55, goes back on the way
+    x23 54, change 54
+    x1 54, change 48 + change 54
+    x1 53, change 53
+    x1 55, change 46 + change 55
+    x1 55, change 52 + change 55
+5 notches, 120ms apart: another min
+    x14 55, change 55, goes back on the way
+    x12 54, change 54, goes back on the way
+    x35 55, change 55
+    x17 54, change 54
+    x1 55, change 43 + change 55
+    x1 54, change 43 + change 54
+5 notches, 120ms apart: loop, set and removed
+    x31 55, change 55
+    x14 54, change 54
+    x5 55, change 55, goes back on the way
+    x1 55, change 49 + change 55
+    x3 52, change 52
+    x2 55, change 46 + change 55
+    x2 53, change 42 + change 53
+    x10 54, change 54, goes back on the way
+    x1 53, change 46 + change 53
+    x1 54, change 49 + change 54
+    x1 54, change 48 + change 54
+    x1 53, change 43 + change 45 + change 53
+    x3 53, change 53
+    x1 54, change 51 + change 54
+    x1 52, change 52, goes back on the way
+    x2 55, change 43 + change 55
+    x1 55, change 52 + change 55
+
+== size, 40 series each, at a load of 80 falling to 45
+# webkit 27.2, head, size
+5 notches, 120ms apart: no act
+    x25 55, 1 change
+    x13 54, 1 change
+    x2 53, 1 change
+5 notches, 120ms apart: loop, set and removed
+    x15 54, 1 change
+    x2 55, 2 change
+    x1 54, 2 change
+    x1 55, 3 change
+    x19 55, 1 change
+    x2 53, 1 change
+5 notches, 120ms apart: max 19999 and 1000 in turn
+    x25 55, 1 change
+    x1 54, 2 change
+    x11 54, 1 change
+    x1 55, 3 change
+    x2 55, 2 change
+5 notches, 120ms apart: max 1007 and 1000 in turn
+    x21 54, 1 change
+    x18 55, 1 change
+    x1 54, 2 change
+5 notches, 120ms apart: a plain container, no change
+    x40 11.5 rows
+5 notches, 120ms apart: a plain container, the height changes at each row
+    x40 11.5 rows
+
+== cost
+# webkit 27.2, head, cost
+a change of min
+    x1 the change 8.0, at most 26.0; the frame after it 16.0, at most 23.0
+a change of max 1007
+    x1 the change 7.0, at most 28.0; the frame after it 16.0, at most 19.0
+a change of max 19999
+    x1 the change 8.0, at most 30.0; the frame after it 16.0, at most 22.0
+a change of loop
+    x1 the change 9.0, at most 31.0; the frame after it 16.0, at most 28.0
+
+== five, 80 series each, at a load of 29 at the start and 115 at the end
+# webkit 27.2, head, five
+5 notches, 120ms apart: no act
+    x14 54, change 54, goes back on the way
+    x17 55, change 55, goes back on the way
+    x20 55, change 55
+    x29 54, change 54
+5 notches, 120ms apart: another min
+    x18 55, change 55, goes back on the way
+    x23 54, change 54, goes back on the way
+    x17 54, change 54
+    x22 55, change 55
+5 notches, 120ms apart: loop, set and removed
+    x10 54, change 54, goes back on the way
+    x29 55, change 55
+    x29 54, change 54
+    x11 55, change 55, goes back on the way
+    x1 53, change 53, goes back on the way
+
+== five, 50 series each, on two processors with six busy processes
+# webkit 27.2, head, five
+5 notches, 120ms apart: no act
+    x9 54, change 54
+    x28 55, change 55
+    x11 55, change 55, goes back on the way
+    x2 54, change 54, goes back on the way
+5 notches, 120ms apart: another min
+    x13 54, change 54
+    x28 55, change 55
+    x7 55, change 55, goes back on the way
+    x2 54, change 54, goes back on the way
+5 notches, 120ms apart: loop, set and removed
+    x30 55, change 55
+    x16 54, change 54
+    x2 54, change 54, goes back on the way
+    x2 55, change 55, goes back on the way
+
+== stall, load under 10
+# webkit 27.2, head, stall
+no act, no pause
+    x4 44, change 44
+no act, a pause after step 3
+    x4 44, change 41 + change 44
+no act, a pause after step 6
+    x3 45, change 42 + change 45
+    x1 44, change 42 + change 44
+no act, a pause after step 9
+    x4 44, change 42 + change 44
+no act, a pause after step 13
+    x4 44, change 43 + change 44
+no act, a pause after step 14
+    x4 44, change 44
+no act, a pause after step 15
+    x4 44, change 44
+another min, no pause
+    x4 44, change 44
+another min, a pause after step 3
+    x4 44, change 41 + change 44
+another min, a pause after step 6
+    x4 45, change 42 + change 45
+another min, a pause after step 9
+    x4 44, change 42 + change 44
+another min, a pause after step 13
+    x4 44, change 43 + change 44
+another min, a pause after step 14
+    x4 44, change 44
+another min, a pause after step 15
+    x4 44, change 44
+another step after a scroll, a pause: none
+    x4 the position at the change is the same, and the field scrolled 0 times
+another step after a scroll, a pause: before
+    x4 the position at the change is another, and the field scrolled 1 times
+another step after a scroll, a pause: after
+    x4 the position at the change is the same, and the field scrolled 1 times
+
+== after-stall, load under 10
+# webkit 27.2, head, after-stall
+18ms scroll 40.25 | 18ms scrollend 40.25 | 18ms field smooth to 40.00 from 40.25 | 34ms scroll 40.50 | 44ms scrollend 40.50 | 49ms scroll 40.75 | 50ms scrollend 40.75 | 50ms field smooth to 41.00 from 40.75 | 66ms scroll 41.00 | 66ms scrollend 41.00 | 82ms scroll 41.25 | 82ms scrollend 41.25 | SCROLLED value 41 at 41.25 | BLOCKED value 41 at 41.25 | 317ms field instant to 41.00 from 41.25 | BEFORE THE STEP value 41 at 41.00 | 319ms field instant to 82.00 from 41.00 | AFTER THE STEP value 41 at 82.00 | 320ms scroll 82.00 | 320ms scrollend 82.00 | AT THE END value 41 at 82.00
+13ms scroll 40.25 | 13ms scrollend 40.25 | 14ms field smooth to 40.00 from 40.25 | 29ms scroll 40.50 | 31ms scrollend 40.50 | 45ms scroll 40.75 | 46ms scrollend 40.75 | 46ms field smooth to 41.00 from 40.75 | 61ms scroll 41.00 | 61ms scrollend 41.00 | 77ms scroll 41.25 | 77ms scrollend 41.25 | SCROLLED value 41 at 41.25 | BLOCKED value 41 at 41.25 | 304ms field instant to 41.00 from 41.25 | BEFORE THE STEP value 41 at 41.00 | 306ms field instant to 82.00 from 41.00 | AFTER THE STEP value 41 at 82.00 | 307ms scroll 82.00 | 307ms scrollend 82.00 | AT THE END value 41 at 82.00

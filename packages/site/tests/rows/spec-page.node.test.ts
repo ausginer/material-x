@@ -2042,34 +2042,31 @@ describe('Navigation (repo:RD-288)', () => {
 
         return links.length;
       });
-      const reached: Array<Readonly<{ name: string; isInside: boolean }>> = [];
+      // The focused element's text while it isn't whole in the list.
+      const readCut = () =>
+        page.evaluate(() => {
+          const active = document.activeElement!;
+          const { top, bottom } = active.getBoundingClientRect();
+          const list = active.closest('.tree-list')?.getBoundingClientRect();
+
+          return list && (top < list.top - 0.5 || bottom > list.bottom + 0.5)
+            ? active.textContent.trim()
+            : null;
+        });
+      let reached = 0;
 
       // The groups' summaries are stops too.
       for (let stop = 0; stop < count + 3; stop++) {
-        reached.push(
-          // oxlint-disable-next-line no-await-in-loop -- one press at a time
-          await page.evaluate(() => {
-            const active = document.activeElement!;
-            const box = active.getBoundingClientRect();
-            const list = document
-              .querySelector('.tree-list')!
-              .getBoundingClientRect();
-
-            return {
-              name: active.closest('.tree-list') ? active.localName : 'outside',
-              isInside:
-                box.top >= list.top - 0.5 && box.bottom <= list.bottom + 0.5,
-            };
-          }),
-        );
+        // WebKit can scroll the list a moment after the focus has moved.
+        // oxlint-disable-next-line no-await-in-loop -- one press at a time
+        await expect.poll(readCut).toBeNull();
+        // oxlint-disable-next-line no-await-in-loop -- one press at a time
+        reached += await page.locator('.tree-list a:focus').count();
         // oxlint-disable-next-line no-await-in-loop -- one press at a time
         await page.keyboard.press('Shift+Tab');
       }
 
-      expect(reached.filter(({ name }) => name === 'a')).toHaveLength(count);
-      expect(
-        reached.filter(({ name, isInside }) => name !== 'outside' && !isInside),
-      ).toEqual([]);
+      expect(reached).toBe(count);
     } finally {
       await page.context().close();
     }
