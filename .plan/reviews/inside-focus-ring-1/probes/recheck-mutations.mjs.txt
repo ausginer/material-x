@@ -1,0 +1,53 @@
+// The architect's mutations for the repair of proof-1, proof-2 and proof-4 of #1195, 2027-01-02.
+// Copy to a name without .txt: node mutations.mjs <packages/material-x, an absolute path> <a file for the output> [<name>...]
+// It changes the sheets, runs tests/dialog-focus-ring.browser.test.ts, or the file that the change names, in the named engines one after another, and puts the sheets back.
+import { execFileSync, spawnSync } from 'node:child_process';
+import { appendFileSync, readFileSync as read, writeFileSync as write } from 'node:fs';
+const [, , MX, OUT, ...names] = process.argv;
+const D = 'src/dialog/styles/main.styles.css', H = 'src/side-sheet/styles/main.styles.css', V = 'src/search/styles/view/main.styles.css', P = 'src/date-picker/styles/main.styles.css';
+const C = 'chromium', F = 'firefox', W = 'webkit';
+const at = (sha, ...files) => files.map((f) => [f, null, execFileSync('git', ['show', sha + ':packages/material-x/' + f], { cwd: MX, encoding: 'utf8' })]);
+const Z = / *z-index: 2147483647;\n/, NP = /(?<=border-radius: inherit;\n) *pointer-events: none;\n/;
+const M = {
+  'the four sheets of 6f0d77d17': [[C, F, W], at('6f0d77d17', D, H, V, P)],
+  'the three sheets of 547affea6, with the content in a layer': [[C, F, W], at('547affea6', D, H, V)],
+  'no z-index on the drawn rings': [[C, F, W], [[D, Z, ''], [H, Z, ''], [V, Z, '']]],
+  'no pointer-events: none on the drawn rings': [[C, F, W], [[D, NP, ''], [H, NP, ''], [V, NP, '']]],
+  'the content keeps its own outline': [[C, F, W], [[D, '  .host:focus-visible,\n  .content:focus-visible {', '  .host:focus-visible {'], [H, '.host:focus-visible,\n.content:focus-visible {', '.host:focus-visible {']]],
+  'the dialogs keep their own outline': [[C, F, W], [[D, '  .host:focus-visible,\n  .content:focus-visible {', '  .content:focus-visible {'], [H, ':host(:not([detached])) .host:focus-visible,\n.content:focus-visible {', '.content:focus-visible {'], [V, '  .host:focus-visible {\n    outline: none;\n  }\n', '']]],
+  'the basic dialog has the box of the ring too': [[C, F, W], [[D, "/* The browser's focus ring of the full-screen dialog or", ".host::after {\n  content: '';\n  position: absolute;\n  inset: 0;\n}\n\n/* The browser's focus ring of the full-screen dialog or"]]],
+  'the side sheet has the box of the ring only while it shows': [[C, F, W], [[H, '\n.host::after {\n', '\n:is(.host:focus-visible, .host:has(> .content:focus-visible))::after {\n']], 'tests/side-sheet/side-sheet-change.browser.test.ts'],
+  'the side sheet has isolation at all times': [[C, F, W], [[H, '  position: relative;\n', '  position: relative;\n  isolation: isolate;\n']]],
+  'the side sheet never has isolation': [[C, F, W], [[H, '  isolation: isolate;\n', '']]],
+  'no .host:focus-visible .view in the date picker': [[C, F, W], [[P, '.host:focus-visible .view,\n', '']]],
+  'no .view:focus-visible .track in the date picker': [[C, F, W], [[P, '.view:focus-visible,\n.view:focus-visible .track {', '.view:focus-visible {']]],
+  'no Highlight in forced colors': [[C, F, W], [[D, 'outline-color: Highlight;', ''], [H, 'outline-color: Highlight;', ''], [V, 'outline-color: Highlight;', '']]],
+  'each :has() of the dialog and the sheet after :host()': [[C, F, W], [[D, /^\.host:has\(> \.content:focus-visible\)/gm, ":host([layout='full-screen']) .host:has(> .content:focus-visible)"], [H, /^\.host:has\(> \.content:focus-visible\)/gm, ':host(:not([x])) .host:has(> .content:focus-visible)']]],
+  'mine: the full-screen dialog has the box only while its ring shows': [[C, F, W], [[D, '  .host::after {\n', '  .host:focus-visible::after {\n']], 'tests/dialog'],
+  'mine: the full-screen search view has the box only while its ring shows': [[C, F, W], [[V, "  .host::after {\n    content: '';\n    position: absolute;\n    z-index: 2147483647;", "  .host:focus-visible::after {\n    content: '';\n    position: absolute;\n    z-index: 2147483647;"]], 'tests/search'],
+  'mine: the ring of the content is around the dialog': [[C, F, W], [[D, '.host:has(> .content:focus-visible)::after {\n  grid-area: content;\n}\n', ''], [H, '.host:has(> .content:focus-visible)::after {\n  grid-area: 2 / 1 / 3 / -1;\n}\n', '']]],
+  'mine: isolation only for the ring of the dialog itself': [[C, F, W], [[H, '.host:focus-visible,\n.host:has(> .content:focus-visible) {\n  isolation', '.host:focus-visible {\n  isolation']]],
+  'mine: the actions of the full-screen dialog are above an overlay': [[C, F, W], [[D, '    grid-area: actions;\n    flex-wrap: nowrap;', '    grid-area: actions;\n    position: relative;\n    z-index: 9;\n    flex-wrap: nowrap;']]],
+};
+for (const [name, [engines, edits, file = 'tests/dialog-focus-ring.browser.test.ts']] of Object.entries(M)) {
+  if (names.length && !names.some((n) => name.includes(n))) continue;
+  const saved = new Map(edits.map(([f]) => [f, read(MX + '/' + f, 'utf8')]));
+  try {
+    for (const [f, from, to] of edits) {
+      const text = read(MX + '/' + f, 'utf8');
+      const next = from === null ? to : text.replace(from, typeof from === 'string' ? () => to : to);
+      if (next === text) throw new Error(name + ': ' + f + ' did not change');
+      write(MX + '/' + f, next);
+    }
+    for (const engine of engines) {
+      for (let i = 0; i < 120; i++) { const m = JSON.parse(execFileSync('.scripts/coordinator.sh', ['status', 'memory'], { cwd: MX + '/../..', encoding: 'utf8' })).memory.anon; if (m < 14000) break; execFileSync('sleep', ['10']); }
+      const r = spawnSync('aube', ['exec', 'just', 'test', file, '--reporter=json', '--outputFile=' + OUT + '.json'], { cwd: MX, env: { ...process.env, MX_TEST_ENGINES: engine }, encoding: 'utf8', timeout: 400000 });
+      const rows = JSON.parse(read(OUT + '.json', 'utf8')).testResults.flatMap((t) => t.assertionResults);
+      const failed = rows.filter((t) => t.status === 'failed');
+      appendFileSync(OUT, '## ' + name + ', ' + engine + ': ' + failed.length + ' fail, ' + rows.filter((t) => t.status === 'passed').length + ' pass (exit ' + r.status + ')\n' + failed.map((t) => '  - ' + (t.fullName.includes('forced colors') ? '[forced colors] ' : '') + t.title + '\n').join(''));
+      write(OUT + '.json', '');
+    }
+  } catch (error) { appendFileSync(OUT, '## ' + name + ': ERROR ' + error + '\n'); }
+  finally { for (const [f, text] of saved) write(MX + '/' + f, text); }
+}
+appendFileSync(OUT, 'END\n');

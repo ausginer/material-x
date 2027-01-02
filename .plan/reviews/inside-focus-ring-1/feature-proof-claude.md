@@ -1,5 +1,7 @@
 # PR #1386, the focus ring of a dialog that fills the window: feature proof
 
+**Verdict at `b698db05e`, after the [recheck](#recheck-at-b698db05e): accepted at #1195 r5. No finding blocks.** What follows, up to the recheck, is the review at `2ac29a436`.
+
 **Files were read at:** `2ac29a436`, the head of `material-x/inside-focus-ring-1` and of PR #1386, against its merge base `6f0d77d17`. Each mutation was reverted.
 
 **Contract:** #1195 r4. The [plan](../../inside-focus-ring-1/inside-focus-ring-plan.md) and the [report](../../inside-focus-ring-1/inside-focus-ring-report.md) were read as claims.
@@ -137,3 +139,110 @@ proof-3 needs a change of the contract's text and no code. proof-4 and proof-5 d
 - Safari itself, a Windows contrast theme, a phone, a dark scheme, and a device pixel ratio other than 1.
 - WebKit in forced colors, which the test's command doesn't emulate there.
 - The date picker's ring in WebKit with the years while the dialog scrolls: the probe ran out of time.
+
+## Recheck at `b698db05e`
+
+**Accepted. No finding blocks.** The contract is #1195 r5. Properties 1 to 5 hold in the three engines. proof-1 to proof-5 are answered, and four new findings of tier C don't block. `verify` passes on this head, with its tests in Chromium. Firefox and WebKit are from my runs. The readings are in [`recheck-readings.txt`](checks/recheck-readings.txt) and the mutations in [`recheck-mutations.txt`](checks/recheck-mutations.txt).
+
+### The earlier findings
+
+| Finding | Result |
+| --- | --- |
+| proof-1 | Repaired. An overlay in the content covers the headline, the actions and the close button, and takes a real press there, with the ring on the dialog, with it on the content and without one. I read it in the full-screen dialog and search view and in the modal and the standard sheet, docked and detached. Each line is the same as with the sheets of `6f0d77d17`, in the three engines. An overlay with the ring's own `z-index` does the same. An `absolute` one without a `z-index` stays under the full-screen dialog's header, as it did before |
+| proof-2 | Repaired. The two rows with `divider` pass in Firefox, and fail without the ring's `z-index` |
+| proof-3 | Answered by r5: property 1 allows the picker's own texts and buttons there |
+| proof-4 | Repaired. Each of the four rules has a row that fails without it, and the date picker's fails in the three engines |
+| proof-5 | Repaired. Both comments are true |
+| proof-6 | #1415 |
+
+### The box that is always there
+
+I compared this head with the sheets of `6f0d77d17`, in the full-screen dialog and search view and in the modal and the standard sheet, in the three engines. All 64 lines of each engine are the same:
+
+- **Presses:** a press on the text, a button, a link, the headline and the action reaches it, with the ring and without it.
+- **Selection of text:** a double click, a triple click, and a drag within the content, past its end and up to the headline select the same text, with the ring and without it.
+- **Tab and Shift+Tab:** the same stops from the opening, from the dialog itself, and after a press on the text or the headline, with controls in the content and with text alone. In Firefox no button is skipped.
+- **Without a ring,** the picture of the window is the same.
+
+### What a person sees of the limit in property 5
+
+The limit shows only when something in a standard sheet reaches out of it, which means a `position: fixed` element, because the sheet clips everything else. I read a half-transparent cover over the whole page, _Saving_, with `z-index: 5`, in the sheet's default slot:
+
+- **While the ring shows, a button of the page comes out from under the cover:** it is drawn at full brightness, and a press reaches it. That holds for a positioned element after the sheet, and for one before it that has a `z-index` of 1. An element before the sheet without a `z-index` stays covered, and one with `z-index: 6` was above the cover already.
+- **It goes back under the cover with the next Tab,** when the focus moves on to a control. Nothing stays changed.
+- **When it happens:** while the keyboard's focus is on the sheet itself, where Tab stops in Firefox and WebKit. In Chromium Tab didn't stop there, so the sheet needs the focus another way, such as at its opening. By the same rule it also happens while the scrolling content has the focus, which I didn't read with this cover. A person who uses only the pointer doesn't see it.
+- **The header and the actions of the sheet stay covered** in that state too.
+
+### New findings
+
+#### The row of the full-screen dialog doesn't read the action
+
+**proof-7, tier C. Doesn't block.**
+
+- **Current behavior:** the action in that row is an `mx-button`, whose host is `display: contents`, so its box is 0 by 0 at the window's corner. `topmostAt()` in `tests/dialog-focus-ring.browser.test.ts` reads the corner.
+- **Evidence:** with `position: relative; z-index: 9` on the actions of the full-screen dialog, a press goes to _Save_ and not to the overlay, and every row passes in the three engines.
+- **Why it is a problem:** property 5 asks for a row that reads a press on an action in each element. The behavior is right, as my probe reads it. The sheet's actions are native buttons, and its row reads them.
+- **Required property:** the row fails when an action of the full-screen dialog is above the overlay.
+
+#### Two rules have no row
+
+**proof-8, tier C. Doesn't block.** Each change leaves every row green in the three engines:
+
+| The change | What it does |
+| --- | --- |
+| The full-screen search view has the ring's box only while the ring shows | In Firefox, Tab from the dialog skips the _Back_ button. It is the fault that the plan names, and only the side sheet has rows for it |
+| `isolation: isolate` only for the ring of the sheet itself, and not for its content's | The content's ring is drawn over an element of the page that covers the sheet: 3384 pixels in Chromium and 3392 in Firefox |
+
+**Required property:** each has a row that fails without it. In the full-screen dialog, the box that comes with the ring changed no stop of Tab in Firefox in my probe, so the rule there is a precaution.
+
+#### A JSDoc of the test file isn't true of two cases
+
+**proof-9, tier C. Doesn't block.** `RingCase.focus` in `tests/dialog-focus-ring.browser.test.ts`, line 56, says _"Opens the element in a window that it fills"_. The two cases of the standard sheet open one that is 256px wide in a window of 1000px. The `comments` pass found it, and I confirmed it.
+
+#### The report and the pull request give the limit too narrowly
+
+**proof-10, tier C. Doesn't block.** Both say that an overlay in the sheet then doesn't cover a positioned element that comes _after_ the sheet. An element _before_ it with a `z-index` of 1, such as a sticky bar, comes out too. Property 5's own words, _"one place in the page's order"_, are right.
+
+### Runs
+
+**The affected files, unmutated, one engine after another:** 34 files. 2391 rows pass in Chromium, 2139 in Firefox and 2078 in WebKit, with 7, 259 and 320 skipped. None fails, and the row of `mx-bottom-sheet`'s drag that failed for the architect in WebKit passes.
+
+**The mutations, each in the three engines.** The report's counts are right in every engine that it gives. The counts are of failing rows.
+
+| Change | Chromium | Firefox | WebKit |
+| --- | --: | --: | --: |
+| The four sheets of `6f0d77d17` | 25 | 29 | 10 |
+| The three sheets of `547affea6` | 8 | 12 | 7 |
+| No `z-index` on the drawn rings | 15 | 17 | 5 |
+| No `pointer-events: none` on them | 5 | 5 | 4 |
+| The content keeps its own outline | 7 | 0 | 0 |
+| The dialogs keep their own outline | 10 | 3 | 2 |
+| The basic dialog has the box too | 1 | 1 | 0 |
+| The side sheet has the box only with the ring | 0 | 2 | 0 |
+| The side sheet has `isolation` at all times | 1 | 1 | 1 |
+| The side sheet never has it | 1 | 1 | 1 |
+| No `.host:focus-visible .view` | 2 | 4 | 1 |
+| No `.view:focus-visible .track` | 0 | 1 | 0 |
+| No `Highlight` | 7 | 0 | 0 |
+| Each `:has()` after a `:host()` | 0 | 9 | 0 |
+| mine: the full-screen dialog has the box only with its own ring | 3 | 3 | 0 |
+| mine: the full-screen search view has the box only with the ring | 0 | 0 | 0 |
+| mine: the content's ring is around the dialog | 4 | 4 | 0 |
+| mine: `isolation` only for the sheet's own ring | 0 | 0 | 0 |
+| mine: the full-screen dialog's actions are above an overlay | 0 | 0 | 0 |
+
+- The rows that fail for _the full-screen dialog has the box only with its own ring_ are those of the content's ring, which the change also removes. None reads Tab.
+- **Read from the report alone:** the date picker's track in a layer at all times, and `:not(:focus)` on the basic dialog's edge. Both are of `a5b3aaf4e`, and their rules haven't changed.
+
+**The `comments` pass** read the three changed style sheets and `tests/dialog-focus-ring.browser.test.ts` whole, and parts of the two spec files, two fixtures and the date picker's sheet. Its growth report: _"No JSDoc of an exported declaration or its member changed."_ One of its two candidates is proof-9. The other isn't a finding: the dialog's sheet no longer says why its `:has()` has no `:host` in front of it, but `CONTRIBUTING.md` §CSS says so for every sheet, and 9 rows fail in Firefox without it.
+
+**Baselines:** the unit has no proposal and needs none.
+
+### Seen beside the unit
+
+In Firefox, Shift+Tab in the full-screen search view goes from the page's start back to the view's field, and not to its last result, so the results and the trailing button aren't reached that way. The sheets of `6f0d77d17` give the same stops ([readings](checks/recheck-readings.txt), part 1). I didn't look for the cause, and the test page is in a frame, which can have a part in it.
+
+### Not read
+
+- Safari itself, a Windows contrast theme, a phone, a dark scheme and another device pixel ratio.
+- A screen reader over the box that is always there.

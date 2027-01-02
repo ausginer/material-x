@@ -1,0 +1,35 @@
+// The reviewer's probe for the recheck of #1195, 2027-01-02. Copy it to packages/material-x/tests/<name>.browser.test.ts and run it there, with
+// MX_TEST_ENGINES=<engine> aube exec just test tests/<name>.browser.test.ts --reporter=default. It writes lines that start with @@.
+import { it } from 'vitest';
+import { page, server, userEvent } from 'vitest/browser';
+import { capture, settleAnimations } from './browser.ts';
+import { frames } from './date-picker/modal-date-picker.fixtures.ts';
+import { createDialog, deepActiveElement } from './dialog/dialog.fixtures.ts';
+import { TAB, SHIFT_TAB } from './focus-indicator.ts';
+import { createView } from './search/search.fixtures.ts';
+import { createSheet, createButton } from './side-sheet/side-sheet.fixtures.ts';
+
+const E = server.browser;
+const say = (...a) => console.log('@@ ' + E + ' ' + a.map((x) => typeof x === 'string' ? x : JSON.stringify(x)).join(' '));
+const para = (id, text) => { const p = document.createElement('p'); p.id = id; p.style.cssText = 'margin:0 0 12px;font:16px/24px monospace'; p.textContent = text; return p; };
+const link = () => { const a = document.createElement('a'); a.href = '#x'; a.id = 'link'; a.textContent = 'a link'; return a; };
+const content = () => [para('one', 'alpha beta gamma'), createButton('in'), para('two', 'delta epsilon zeta'), link()];
+async function win() { const f = document.createElement('div'); f.style.cssText = 'position:fixed;inset:0'; document.body.append(f); const i = await capture(f); f.remove(); return i; }
+const hash = (img) => { let h = 2166136261; for (let i = 0; i < img.data.length; i++) { h ^= img.data[i]; h = Math.imul(h, 16777619); } return (h >>> 0).toString(16); };
+const name = (e) => { if (!e) return 'none'; const root = e.getRootNode(); const h = root instanceof ShadowRoot && !/^mx-(dialog|side-sheet|search-view)$/.test(root.host.localName) ? root.host : e; return h.id || h.getAttribute('aria-label') || (h.localName === 'body' ? 'body' : (h.className || h.textContent.trim().slice(0, 12) || h.localName)); };
+const t = (title, fn) => it(title, { timeout: 90000 }, async () => { try { await fn(title); } catch (e) { say('ERR', title, String(e).slice(0, 300)); } });
+
+const KINDS = {
+  'full-screen dialog': async (c) => { await page.viewport(600, 640); const d = await createDialog({ layout: 'full-screen', close: true, content: c, actions: ['Save'] }); d.host.showModal(); await settleAnimations(d.host); return { host: d.host, dialog: d.dialog, head: d.headline, action: d.actions[0], close: d.close }; },
+  'full-screen search view': async (c) => { await page.viewport(600, 640); const v = await createView({ lead: 'button', trail: 'button' }); v.view.append(...c); v.view.showModal(); await settleAnimations(v.view); return { host: v.view, dialog: v.dialog, head: null, action: null, close: v.view.querySelector('[slot=trail]') }; },
+  'modal sheet': async (c) => { const s = await createSheet({ content: c, actions: ['Save'] }); s.host.showModal(); await settleAnimations(s.host); return { host: s.host, dialog: s.dialog, head: s.host.querySelector('h2'), action: s.host.querySelector('[slot=actions]'), close: s.host.querySelector('[slot=close]') }; },
+  'standard sheet': async (c) => { const s = await createSheet({ content: c, actions: ['Save'] }); s.host.show(); await settleAnimations(s.host); return { host: s.host, dialog: s.dialog, head: s.host.querySelector('h2'), action: s.host.querySelector('[slot=actions]'), close: s.host.querySelector('[slot=close]') }; },
+};
+const ring = async (d) => { await userEvent.keyboard('{Shift}'); d.focus({ focusVisible: true }); await frames(2); return d.matches(':focus-visible'); };
+
+
+t('ISOLATION', async (n) => { for (const which of ['dialog', 'content']) { const s = await createSheet({ headline: false, close: false, content: [para('one', 'alpha')] }); s.host.show(); await settleAnimations(s.host);
+ const c = document.createElement('div'); c.style.cssText = 'position:fixed;inset:0;z-index:1;background:rgb(255 255 255)'; document.body.append(c);
+ const f = which === 'dialog' ? s.dialog : s.content; f.tabIndex = 0; await userEvent.keyboard('{Shift}'); f.focus({ focusVisible: true }); await frames(2); const on = await win(); const vis = f.matches(':focus-visible'); f.blur(); await frames(2); const off = await win();
+ let d = 0; for (let i = 0; i < on.data.length; i += 4) if (Math.abs(on.data[i] - off.data[i]) + Math.abs(on.data[i + 1] - off.data[i + 1]) + Math.abs(on.data[i + 2] - off.data[i + 2]) > 12) d++;
+ say(n, 'the ring of the', which, vis, '| pixels of it over an element of the page that covers the sheet:', d); document.body.replaceChildren(); } });

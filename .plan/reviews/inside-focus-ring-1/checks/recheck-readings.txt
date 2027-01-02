@@ -1,0 +1,338 @@
+Read 2027-01-02 by the reviewer at b698db05e, in Playwright's three engines.
+"host" is the native dialog, "content" and "results" the scrollers, "body" the page or the browser's own controls.
+
+##### 1. Presses, selection, Tab, the picture without a ring, and the limit: ../probes/recheck-keys.browser.test.ts.txt #####
+With the sheets of 6f0d77d17, every line but those of LIMIT is the same in each engine, so only its LIMIT lines are here.
+
+@@ chromium PRESS full-screen dialog ring true one -> one | ring true in -> in | ring true link -> link | ring true Discard draf -> Discard draf | ring true Save -> Save | no ring one -> one | no ring in -> in | no ring link -> link | no ring Discard draf -> Discard draf | no ring Save -> Save
+@@ chromium SELECT full-screen dialog ring true, double "beta", triple "delta epsilon zeta\n\n", drag "beta gamma\n\nin\ndelta ep", drag past the end "beta gamma\n\nin\ndelta epsilon zeta\n\na link", drag to the headline "scard draft?\nalpha beta gamma\n\nin\ndelta e" || ring false, double "beta", triple "delta epsilon zeta\n\n", drag "beta gamma\n\nin\ndelta ep", drag past the end "beta gamma\n\nin\ndelta epsilon zeta\n\na link", drag to the headline "scard draft?\nalpha beta gamma\n\nin\ndelta e"
+@@ chromium TAB full-screen dialog controls opened Close | Tab in > link > Save > body > Close > in > link > Save > body | Shift+Tab Save > link > in > Close > body > Save > link > in > Close
+@@ chromium TAB full-screen dialog controls from the dialog true | Tab Close > in > link > Save
+@@ chromium TAB full-screen dialog controls from the dialog | Shift+Tab Save > link > in > Close
+@@ chromium TAB full-screen dialog controls press on #two, focus host | Tab Close > in > link
+@@ chromium TAB full-screen dialog controls press on head, focus host | Tab Close > in > link
+@@ chromium TAB full-screen dialog controls press on #two, focus host | Shift+Tab body > Save > link
+@@ chromium TAB full-screen dialog controls press on head, focus host | Shift+Tab body > Save > link
+@@ chromium TAB full-screen dialog text alone opened Close | Tab content > Save > Close > content > Save > body > Close > content > Save | Shift+Tab content > Close > Save > content > Close > body > Save > content > Close
+@@ chromium TAB full-screen dialog text alone from the dialog true | Tab Close > content > Save > Close
+@@ chromium TAB full-screen dialog text alone from the dialog | Shift+Tab body > Save > content > Close
+@@ chromium TAB full-screen dialog text alone press on #two, focus host | Tab Close > content > Save
+@@ chromium TAB full-screen dialog text alone press on head, focus host | Tab Close > content > Save
+@@ chromium TAB full-screen dialog text alone press on #two, focus host | Shift+Tab body > Save > content
+@@ chromium TAB full-screen dialog text alone press on head, focus host | Shift+Tab body > Save > content
+@@ chromium SAME full-screen dialog without a ring cc257341
+@@ chromium PRESS full-screen search view ring true one -> one | ring true in -> in | ring true link -> link | no ring one -> one | no ring in -> in | no ring link -> link
+@@ chromium SELECT full-screen search view ring true, double "beta", triple "delta epsilon zeta\n\n", drag "beta gamma\n\nin\ndelta eps", drag past the end "beta gamma\n\nin\ndelta epsilon zeta\n\na link" || ring false, double "beta", triple "delta epsilon zeta\n\n", drag "beta gamma\n\nin\ndelta eps", drag past the end "beta gamma\n\nin\ndelta epsilon zeta\n\na link"
+@@ chromium TAB full-screen search view controls opened Search | Tab Clear > in > link > body > Back > Search > Clear > in > link | Shift+Tab in > Clear > Search > Back > link > in > Clear > Search > Back
+@@ chromium TAB full-screen search view controls from the dialog true | Tab Back > Search > Clear > in
+@@ chromium TAB full-screen search view controls from the dialog | Shift+Tab body > link > in > Clear
+@@ chromium TAB full-screen search view controls press on #two, focus Search | Tab Back > Search > Clear
+@@ chromium TAB full-screen search view controls press on #two, focus Search | Shift+Tab body > link > in
+@@ chromium TAB full-screen search view text alone opened Search | Tab Clear > results > Back > Search > Clear > results > body > Back > Search | Shift+Tab Back > results > Clear > Search > Back > body > results > Clear > Search
+@@ chromium TAB full-screen search view text alone from the dialog true | Tab Back > Search > Clear > results
+@@ chromium TAB full-screen search view text alone from the dialog | Shift+Tab body > results > Clear > Search
+@@ chromium TAB full-screen search view text alone press on #two, focus Search | Tab Back > Search > Clear
+@@ chromium TAB full-screen search view text alone press on #two, focus Search | Shift+Tab body > results > Clear
+@@ chromium SAME full-screen search view without a ring d17852a6
+@@ chromium PRESS modal sheet ring true one -> one | ring true in -> in | ring true link -> link | ring true Filters -> Filters | ring true Save -> Save | no ring one -> one | no ring in -> in | no ring link -> link | no ring Filters -> Filters | no ring Save -> Save
+@@ chromium SELECT modal sheet ring true, double "beta", triple "delta epsilon zeta\n\n", drag "beta gamma\n\nin\ndelta eps", drag past the end "beta gamma\n\nin\ndelta epsilon zeta\n\na link", drag to the headline "lters\nalpha beta gamma\n\nin\ndelta e" || ring false, double "beta", triple "delta epsilon zeta\n\n", drag "beta gamma\n\nin\ndelta eps", drag past the end "beta gamma\n\nin\ndelta epsilon zeta\n\na link", drag to the headline "lters\nalpha beta gamma\n\nin\ndelta e"
+@@ chromium TAB modal sheet controls opened Close | Tab in > link > Save > body > Close > in > link > Save > body | Shift+Tab Save > link > in > Close > body > Save > link > in > Close
+@@ chromium TAB modal sheet controls from the dialog true | Tab Close > in > link > Save
+@@ chromium TAB modal sheet controls from the dialog | Shift+Tab Save > link > in > Close
+@@ chromium TAB modal sheet controls press on #two, focus host | Tab Close > in > link
+@@ chromium TAB modal sheet controls press on head, focus host | Tab Close > in > link
+@@ chromium TAB modal sheet controls press on #two, focus host | Shift+Tab body > Save > link
+@@ chromium TAB modal sheet controls press on head, focus host | Shift+Tab body > Save > link
+@@ chromium TAB modal sheet text alone opened Close | Tab content > Save > Close > content > Save > body > Close > content > Save | Shift+Tab content > Close > Save > content > Close > body > Save > content > Close
+@@ chromium TAB modal sheet text alone from the dialog true | Tab Close > content > Save > Close
+@@ chromium TAB modal sheet text alone from the dialog | Shift+Tab body > Save > content > Close
+@@ chromium TAB modal sheet text alone press on #two, focus host | Tab Close > content > Save
+@@ chromium TAB modal sheet text alone press on head, focus host | Tab Close > content > Save
+@@ chromium TAB modal sheet text alone press on #two, focus host | Shift+Tab body > Save > content
+@@ chromium TAB modal sheet text alone press on head, focus host | Shift+Tab body > Save > content
+@@ chromium SAME modal sheet without a ring 609847c6
+@@ chromium PRESS standard sheet ring true one -> one | ring true in -> in | ring true link -> link | ring true Filters -> Filters | ring true Save -> Save | no ring one -> one | no ring in -> in | no ring link -> link | no ring Filters -> Filters | no ring Save -> Save
+@@ chromium SELECT standard sheet ring true, double "beta", triple "delta epsilon zeta\n\n", drag "beta gamma\n\nin\ndelta eps", drag past the end "beta gamma\n\nin\ndelta epsilon zeta\n\na link", drag to the headline "lters\nalpha beta gamma\n\nin\ndelta e" || ring false, double "beta", triple "delta epsilon zeta\n\n", drag "beta gamma\n\nin\ndelta eps", drag past the end "beta gamma\n\nin\ndelta epsilon zeta\n\na link", drag to the headline "lters\nalpha beta gamma\n\nin\ndelta e"
+@@ chromium TAB standard sheet controls opened Close | Tab in > link > Save > body > Open > Close > in > link > Save | Shift+Tab link > in > Close > Open > Save > link > in > Close > Open
+@@ chromium TAB standard sheet controls from the dialog true | Tab Close > in > link > Save
+@@ chromium TAB standard sheet controls from the dialog | Shift+Tab Open > body > Save > link
+@@ chromium TAB standard sheet controls press on #two, focus host | Tab Close > in > link
+@@ chromium TAB standard sheet controls press on head, focus host | Tab Close > in > link
+@@ chromium TAB standard sheet controls press on #two, focus host | Shift+Tab Open > body > Save
+@@ chromium TAB standard sheet controls press on head, focus host | Shift+Tab Open > body > Save
+@@ chromium TAB standard sheet text alone opened Close | Tab content > Save > Open > Close > content > Save > body > Open > Close | Shift+Tab Open > Save > content > Close > Open > body > Save > content > Close
+@@ chromium TAB standard sheet text alone from the dialog true | Tab Close > content > Save > Open
+@@ chromium TAB standard sheet text alone from the dialog | Shift+Tab Open > body > Save > content
+@@ chromium TAB standard sheet text alone press on #two, focus host | Tab Close > content > Save
+@@ chromium TAB standard sheet text alone press on head, focus host | Tab Close > content > Save
+@@ chromium TAB standard sheet text alone press on #two, focus host | Shift+Tab Open > body > Save
+@@ chromium TAB standard sheet text alone press on head, focus host | Shift+Tab Open > body > Save
+@@ chromium SAME standard sheet without a ring 8c684b9
+@@ chromium LIMIT a bar before the sheet, z-index 1 without the ring: overlay | ring true : of-the-page | changed pixels 9695 | Tab, and what is on top there: Close:overlay > Save:overlay > of-the-page:overlay > Open:overlay > Close:overlay > Save:overlay
+@@ chromium LIMIT a bar before the sheet, no z-index without the ring: overlay | ring true : overlay | changed pixels 5084 | Tab, and what is on top there: Close:overlay > Save:overlay > body:overlay > of-the-page:overlay > Open:overlay > Close:overlay
+@@ chromium LIMIT a button after the sheet, no z-index without the ring: overlay | ring true : of-the-page | changed pixels 11782 | Tab, and what is on top there: Close:overlay > Save:overlay > of-the-page:overlay > body:overlay > Open:overlay > Close:overlay
+@@ chromium LIMIT a button after the sheet, z-index 1 without the ring: overlay | ring true : of-the-page | changed pixels 11782 | Tab, and what is on top there: Close:overlay > Save:overlay > of-the-page:overlay > body:overlay > Open:overlay > Close:overlay
+@@ chromium LIMIT a button after the sheet, z-index 6 without the ring: of-the-page | ring true : of-the-page | changed pixels 5084 | Tab, and what is on top there: Close:of-the-page > Save:of-the-page > of-the-page:of-the-page > body:of-the-page > Open:of-the-page > Close:of-the-page
+--- chromium, the sheets of 6f0d77d17
+@@ chromium LIMIT a bar before the sheet, z-index 1 without the ring: overlay | ring true : overlay | changed pixels 2320 | Tab, and what is on top there: Close:overlay > Save:overlay > of-the-page:overlay > Open:overlay > Close:overlay > Save:overlay
+@@ chromium LIMIT a bar before the sheet, no z-index without the ring: overlay | ring true : overlay | changed pixels 2320 | Tab, and what is on top there: Close:overlay > Save:overlay > body:overlay > of-the-page:overlay > Open:overlay > Close:overlay
+@@ chromium LIMIT a button after the sheet, no z-index without the ring: overlay | ring true : overlay | changed pixels 2320 | Tab, and what is on top there: Close:overlay > Save:overlay > of-the-page:overlay > body:overlay > Open:overlay > Close:overlay
+@@ chromium LIMIT a button after the sheet, z-index 1 without the ring: overlay | ring true : overlay | changed pixels 2320 | Tab, and what is on top there: Close:overlay > Save:overlay > of-the-page:overlay > body:overlay > Open:overlay > Close:overlay
+@@ chromium LIMIT a button after the sheet, z-index 6 without the ring: of-the-page | ring true : of-the-page | changed pixels 2320 | Tab, and what is on top there: Close:of-the-page > Save:of-the-page > of-the-page:of-the-page > body:of-the-page > Open:of-the-page > Close:of-the-page
+
+@@ firefox PRESS full-screen dialog ring true one -> one | ring true in -> in | ring true link -> link | ring true Discard draf -> Discard draf | ring true Save -> Save | no ring one -> one | no ring in -> in | no ring link -> link | no ring Discard draf -> Discard draf | no ring Save -> Save
+@@ firefox SELECT full-screen dialog ring true, double "beta", triple "delta epsilon zeta", drag "beta gamma\nin\n\ndelta ep", drag past the end "beta gamma\nin\n\ndelta epsilon zeta\na link", drag to the headline "scard draft?\n\nalpha beta gamma\nin\n\ndelta e" || ring false, double "beta", triple "delta epsilon zeta", drag "beta gamma\nin\n\ndelta ep", drag past the end "beta gamma\nin\n\ndelta epsilon zeta\na link", drag to the headline "scard draft?\n\nalpha beta gamma\nin\n\ndelta e"
+@@ firefox TAB full-screen dialog controls opened Close | Tab in > link > Save > Close > in > link > Save > Close > in | Shift+Tab Close > host > body > Save > link > in > Close > host > body
+@@ firefox TAB full-screen dialog controls from the dialog true | Tab Close > in > link > Save
+@@ firefox TAB full-screen dialog controls from the dialog | Shift+Tab body > Save > link > in
+@@ firefox TAB full-screen dialog controls press on #two, focus host | Tab link > Save > Close
+@@ firefox TAB full-screen dialog controls press on head, focus host | Tab in > link > Save
+@@ firefox TAB full-screen dialog controls press on #two, focus host | Shift+Tab in > Close > host
+@@ firefox TAB full-screen dialog controls press on head, focus host | Shift+Tab Close > host > body
+@@ firefox TAB full-screen dialog text alone opened Close | Tab content > Save > Close > content > Save > Close > content > Save > Close | Shift+Tab host > body > Save > content > Close > host > body > Save > content
+@@ firefox TAB full-screen dialog text alone from the dialog true | Tab Close > content > Save > Close
+@@ firefox TAB full-screen dialog text alone from the dialog | Shift+Tab body > Save > content > Close
+@@ firefox TAB full-screen dialog text alone press on #two, focus host | Tab Save > Close > content
+@@ firefox TAB full-screen dialog text alone press on head, focus host | Tab content > Save > Close
+@@ firefox TAB full-screen dialog text alone press on #two, focus host | Shift+Tab content > Close > host
+@@ firefox TAB full-screen dialog text alone press on head, focus host | Shift+Tab Close > host > body
+@@ firefox SAME full-screen dialog without a ring eb2edb2e
+@@ firefox PRESS full-screen search view ring true one -> one | ring true in -> in | ring true link -> link | no ring one -> one | no ring in -> in | no ring link -> link
+@@ firefox SELECT full-screen search view ring true, double "beta", triple "delta epsilon zeta", drag "beta gamma\nin\n\ndelta eps", drag past the end "beta gamma\nin\n\ndelta epsilon zeta\na link" || ring false, double "beta", triple "delta epsilon zeta", drag "beta gamma\nin\n\ndelta eps", drag past the end "beta gamma\nin\n\ndelta epsilon zeta\na link"
+@@ firefox TAB full-screen search view controls opened Search | Tab Clear > in > link > Back > Search > Clear > in > link > Back | Shift+Tab Search > body > Search > Back > Search > body > Search > Back > Search
+@@ firefox TAB full-screen search view controls from the dialog true | Tab Back > Search > Clear > in
+@@ firefox TAB full-screen search view controls from the dialog | Shift+Tab body > Search > Back > Search
+@@ firefox TAB full-screen search view controls press on #two, focus Search | Tab link > Back > Search
+@@ firefox TAB full-screen search view controls press on #two, focus Search | Shift+Tab in > Clear > Search
+@@ firefox TAB full-screen search view text alone opened Search | Tab Clear > results > Back > Search > Clear > results > Back > Search > Clear | Shift+Tab Search > Back > Search > body > Search > Back > Search > body > Search
+@@ firefox TAB full-screen search view text alone from the dialog true | Tab Back > Search > Clear > results
+@@ firefox TAB full-screen search view text alone from the dialog | Shift+Tab body > Search > Back > Search
+@@ firefox TAB full-screen search view text alone press on #two, focus Search | Tab Back > Search > Clear
+@@ firefox TAB full-screen search view text alone press on #two, focus Search | Shift+Tab results > Clear > Search
+@@ firefox SAME full-screen search view without a ring 3771392d
+@@ firefox PRESS modal sheet ring true one -> one | ring true in -> in | ring true link -> link | ring true Filters -> Filters | ring true Save -> Save | no ring one -> one | no ring in -> in | no ring link -> link | no ring Filters -> Filters | no ring Save -> Save
+@@ firefox SELECT modal sheet ring true, double "beta", triple "delta epsilon zeta", drag "beta gamma\nin\n\ndelta eps", drag past the end "beta gamma\nin\n\ndelta epsilon zeta\na link", drag to the headline "lters\n\nalpha beta gamma\nin\n\ndelta e" || ring false, double "beta", triple "delta epsilon zeta", drag "beta gamma\nin\n\ndelta eps", drag past the end "beta gamma\nin\n\ndelta epsilon zeta\na link", drag to the headline "lters\n\nalpha beta gamma\nin\n\ndelta e"
+@@ firefox TAB modal sheet controls opened Close | Tab in > link > Save > body > host > Close > in > link > Save | Shift+Tab link > in > Close > host > body > Save > link > in > Close
+@@ firefox TAB modal sheet controls from the dialog true | Tab Close > in > link > Save
+@@ firefox TAB modal sheet controls from the dialog | Shift+Tab body > Save > link > in
+@@ firefox TAB modal sheet controls press on #two, focus host | Tab link > Save > body
+@@ firefox TAB modal sheet controls press on head, focus host | Tab Close > in > link
+@@ firefox TAB modal sheet controls press on #two, focus host | Shift+Tab in > Close > host
+@@ firefox TAB modal sheet controls press on head, focus host | Shift+Tab body > host > body
+@@ firefox TAB modal sheet text alone opened Close | Tab content > Save > Save > body > host > Close > content > Save > Save | Shift+Tab content > Close > host > body > Save > content > Close > host > body
+@@ firefox TAB modal sheet text alone from the dialog true | Tab Close > content > Save > Save
+@@ firefox TAB modal sheet text alone from the dialog | Shift+Tab body > Save > content > Close
+@@ firefox TAB modal sheet text alone press on #two, focus host | Tab Save > body > Save
+@@ firefox TAB modal sheet text alone press on head, focus host | Tab Close > content > Save
+@@ firefox TAB modal sheet text alone press on #two, focus host | Shift+Tab content > Close > host
+@@ firefox TAB modal sheet text alone press on head, focus host | Shift+Tab body > host > body
+@@ firefox SAME modal sheet without a ring 1d207c18
+@@ firefox PRESS standard sheet ring true one -> one | ring true in -> in | ring true link -> link | ring true Filters -> Filters | ring true Save -> Save | no ring one -> one | no ring in -> in | no ring link -> link | no ring Filters -> Filters | no ring Save -> Save
+@@ firefox SELECT standard sheet ring true, double "beta", triple "delta epsilon zeta", drag "beta gamma\nin\n\ndelta eps", drag past the end "beta gamma\nin\n\ndelta epsilon zeta\na link", drag to the headline "lters\n\nalpha beta gamma\nin\n\ndelta e" || ring false, double "beta", triple "delta epsilon zeta", drag "beta gamma\nin\n\ndelta eps", drag past the end "beta gamma\nin\n\ndelta epsilon zeta\na link", drag to the headline "lters\n\nalpha beta gamma\nin\n\ndelta e"
+@@ firefox TAB standard sheet controls opened Close | Tab in > link > Save > body > Open > host > Close > in > link | Shift+Tab in > Close > host > Open > body > Save > link > in > Close
+@@ firefox TAB standard sheet controls from the dialog true | Tab Close > in > link > Save
+@@ firefox TAB standard sheet controls from the dialog | Shift+Tab Open > body > Save > link
+@@ firefox TAB standard sheet controls press on #two, focus host | Tab link > Save > body
+@@ firefox TAB standard sheet controls press on head, focus host | Tab Close > in > link
+@@ firefox TAB standard sheet controls press on #two, focus host | Shift+Tab in > Close > host
+@@ firefox TAB standard sheet controls press on head, focus host | Shift+Tab Open > body > host
+@@ firefox TAB standard sheet text alone opened Close | Tab content > Save > Save > body > Open > host > Close > content > Save | Shift+Tab content > Close > host > Open > body > Save > content > Close > host
+@@ firefox TAB standard sheet text alone from the dialog true | Tab Close > content > Save > Save
+@@ firefox TAB standard sheet text alone from the dialog | Shift+Tab Open > body > Save > content
+@@ firefox TAB standard sheet text alone press on #two, focus host | Tab Save > body > Save
+@@ firefox TAB standard sheet text alone press on head, focus host | Tab Close > content > Save
+@@ firefox TAB standard sheet text alone press on #two, focus host | Shift+Tab content > Close > host
+@@ firefox TAB standard sheet text alone press on head, focus host | Shift+Tab Open > body > host
+@@ firefox SAME standard sheet without a ring 5803f2c4
+@@ firefox LIMIT a bar before the sheet, z-index 1 without the ring: overlay | ring true : of-the-page | changed pixels 9464 | Tab, and what is on top there: Close:overlay > Save:overlay > Save:overlay > body:overlay > of-the-page:overlay > Open:overlay
+@@ firefox LIMIT a bar before the sheet, no z-index without the ring: overlay | ring true : overlay | changed pixels 5100 | Tab, and what is on top there: Close:overlay > Save:overlay > Save:overlay > body:overlay > of-the-page:overlay > Open:overlay
+@@ firefox LIMIT a button after the sheet, no z-index without the ring: overlay | ring true : of-the-page | changed pixels 11816 | Tab, and what is on top there: Close:overlay > Save:overlay > of-the-page:overlay > of-the-page:overlay > body:overlay > Open:overlay
+@@ firefox LIMIT a button after the sheet, z-index 1 without the ring: overlay | ring true : of-the-page | changed pixels 11816 | Tab, and what is on top there: Close:overlay > Save:overlay > of-the-page:overlay > of-the-page:overlay > body:overlay > Open:overlay
+@@ firefox LIMIT a button after the sheet, z-index 6 without the ring: of-the-page | ring true : of-the-page | changed pixels 5100 | Tab, and what is on top there: Close:of-the-page > Save:of-the-page > of-the-page:of-the-page > of-the-page:of-the-page > body:of-the-page > Open:of-the-page
+--- firefox, the sheets of 6f0d77d17
+@@ firefox LIMIT a bar before the sheet, z-index 1 without the ring: overlay | ring true : overlay | changed pixels 1200 | Tab, and what is on top there: Close:overlay > Save:overlay > Save:overlay > body:overlay > of-the-page:overlay > Open:overlay
+@@ firefox LIMIT a bar before the sheet, no z-index without the ring: overlay | ring true : overlay | changed pixels 1200 | Tab, and what is on top there: Close:overlay > Save:overlay > Save:overlay > body:overlay > of-the-page:overlay > Open:overlay
+@@ firefox LIMIT a button after the sheet, no z-index without the ring: overlay | ring true : overlay | changed pixels 1200 | Tab, and what is on top there: Close:overlay > Save:overlay > of-the-page:overlay > of-the-page:overlay > body:overlay > Open:overlay
+@@ firefox LIMIT a button after the sheet, z-index 1 without the ring: overlay | ring true : overlay | changed pixels 1200 | Tab, and what is on top there: Close:overlay > Save:overlay > of-the-page:overlay > of-the-page:overlay > body:overlay > Open:overlay
+@@ firefox LIMIT a button after the sheet, z-index 6 without the ring: of-the-page | ring true : of-the-page | changed pixels 1200 | Tab, and what is on top there: Close:of-the-page > Save:of-the-page > of-the-page:of-the-page > of-the-page:of-the-page > body:of-the-page > Open:of-the-page
+
+@@ webkit PRESS full-screen dialog ring true one -> one | ring true in -> in | ring true link -> link | ring true Discard draf -> Discard draf | ring true Save -> Save | no ring one -> one | no ring in -> in | no ring link -> link | no ring Discard draf -> Discard draf | no ring Save -> Save
+@@ webkit SELECT full-screen dialog ring true, double "beta", triple "delta epsilon zeta", drag "beta gamma\n\nin\ndelta ep", drag past the end "beta gamma\n\nin\ndelta epsilon zeta\n\na link", drag to the headline "scard draft?\nalpha beta gamma\n\nin\ndelta e" || ring false, double "beta", triple "delta epsilon zeta", drag "beta gamma\n\nin\ndelta ep", drag past the end "beta gamma\n\nin\ndelta epsilon zeta\n\na link", drag to the headline "scard draft?\nalpha beta gamma\n\nin\ndelta e"
+@@ webkit TAB full-screen dialog controls opened Close | Tab in > link > Save > body > host > Close > in > link > Save | Shift+Tab link > in > Close > host > body > Save > link > in > Close
+@@ webkit TAB full-screen dialog controls from the dialog true | Tab Close > in > link > Save
+@@ webkit TAB full-screen dialog controls from the dialog | Shift+Tab body > Save > link > in
+@@ webkit TAB full-screen dialog controls press on #two, focus host | Tab Close > in > link
+@@ webkit TAB full-screen dialog controls press on head, focus host | Tab Close > in > link
+@@ webkit TAB full-screen dialog controls press on #two, focus host | Shift+Tab body > Save > link
+@@ webkit TAB full-screen dialog controls press on head, focus host | Shift+Tab body > Save > link
+@@ webkit TAB full-screen dialog text alone opened Close | Tab Save > body > host > Close > Save > body > host > Close > Save | Shift+Tab Close > host > body > Save > Close > host > body > Save > Close
+@@ webkit TAB full-screen dialog text alone from the dialog true | Tab Close > Save > body > host
+@@ webkit TAB full-screen dialog text alone from the dialog | Shift+Tab body > Save > Close > host
+@@ webkit TAB full-screen dialog text alone press on #two, focus host | Tab Close > Save > body
+@@ webkit TAB full-screen dialog text alone press on head, focus host | Tab Close > Save > body
+@@ webkit TAB full-screen dialog text alone press on #two, focus host | Shift+Tab body > Save > Close
+@@ webkit TAB full-screen dialog text alone press on head, focus host | Shift+Tab body > Save > Close
+@@ webkit SAME full-screen dialog without a ring 9676862
+@@ webkit PRESS full-screen search view ring true one -> one | ring true in -> in | ring true link -> link | no ring one -> one | no ring in -> in | no ring link -> link
+@@ webkit SELECT full-screen search view ring true, double "beta", triple "delta epsilon zeta", drag "beta gamma\n\nin\ndelta eps", drag past the end "beta gamma\n\nin\ndelta epsilon zeta\n\na link" || ring false, double "beta", triple "delta epsilon zeta", drag "beta gamma\n\nin\ndelta eps", drag past the end "beta gamma\n\nin\ndelta epsilon zeta\n\na link"
+@@ webkit TAB full-screen search view controls opened Search | Tab Clear > in > link > body > Search > Back > Search > Clear > in | Shift+Tab Clear > Search > Back > Search > body > link > in > Clear > Search
+@@ webkit TAB full-screen search view controls from the dialog true | Tab Back > Search > Clear > in
+@@ webkit TAB full-screen search view controls from the dialog | Shift+Tab body > link > in > Clear
+@@ webkit TAB full-screen search view controls press on #two, focus Search | Tab Back > Search > Clear
+@@ webkit TAB full-screen search view controls press on #two, focus Search | Shift+Tab body > link > in
+@@ webkit TAB full-screen search view text alone opened Search | Tab Clear > body > Search > Back > Search > Clear > body > Search > Back | Shift+Tab Search > body > Clear > Search > Back > Search > body > Clear > Search
+@@ webkit TAB full-screen search view text alone from the dialog true | Tab Back > Search > Clear > body
+@@ webkit TAB full-screen search view text alone from the dialog | Shift+Tab body > Clear > Search > Back
+@@ webkit TAB full-screen search view text alone press on #two, focus Search | Tab Back > Search > Clear
+@@ webkit TAB full-screen search view text alone press on #two, focus Search | Shift+Tab body > Clear > Search
+@@ webkit SAME full-screen search view without a ring 18846f24
+@@ webkit PRESS modal sheet ring true one -> one | ring true in -> in | ring true link -> link | ring true Filters -> Filters | ring true Save -> Save | no ring one -> one | no ring in -> in | no ring link -> link | no ring Filters -> Filters | no ring Save -> Save
+@@ webkit SELECT modal sheet ring true, double "beta", triple "delta epsilon zeta", drag "beta gamma\n\nin\ndelta eps", drag past the end "beta gamma\n\nin\ndelta epsilon zeta\n\na link", drag to the headline "lters\nalpha beta gamma\n\nin\ndelta e" || ring false, double "beta", triple "delta epsilon zeta", drag "beta gamma\n\nin\ndelta eps", drag past the end "beta gamma\n\nin\ndelta epsilon zeta\n\na link", drag to the headline "lters\nalpha beta gamma\n\nin\ndelta e"
+@@ webkit TAB modal sheet controls opened Close | Tab in > link > Save > body > host > Close > in > link > Save | Shift+Tab link > in > Close > host > body > Save > link > in > Close
+@@ webkit TAB modal sheet controls from the dialog true | Tab Close > in > link > Save
+@@ webkit TAB modal sheet controls from the dialog | Shift+Tab body > Save > link > in
+@@ webkit TAB modal sheet controls press on #two, focus host | Tab Close > in > link
+@@ webkit TAB modal sheet controls press on head, focus host | Tab Close > in > link
+@@ webkit TAB modal sheet controls press on #two, focus host | Shift+Tab body > Save > link
+@@ webkit TAB modal sheet controls press on head, focus host | Shift+Tab body > Save > link
+@@ webkit TAB modal sheet text alone opened Close | Tab Save > body > host > Close > Save > body > host > Close > Save | Shift+Tab Close > host > body > Save > Close > host > body > Save > Close
+@@ webkit TAB modal sheet text alone from the dialog true | Tab Close > Save > body > host
+@@ webkit TAB modal sheet text alone from the dialog | Shift+Tab body > Save > Close > host
+@@ webkit TAB modal sheet text alone press on #two, focus host | Tab Close > Save > body
+@@ webkit TAB modal sheet text alone press on head, focus host | Tab Close > Save > body
+@@ webkit TAB modal sheet text alone press on #two, focus host | Shift+Tab body > Save > Close
+@@ webkit TAB modal sheet text alone press on head, focus host | Shift+Tab body > Save > Close
+@@ webkit SAME modal sheet without a ring edbae737
+@@ webkit PRESS standard sheet ring true one -> one | ring true in -> in | ring true link -> link | ring true Filters -> Filters | ring true Save -> Save | no ring one -> one | no ring in -> in | no ring link -> link | no ring Filters -> Filters | no ring Save -> Save
+@@ webkit SELECT standard sheet ring true, double "beta", triple "delta epsilon zeta", drag "beta gamma\n\nin\ndelta eps", drag past the end "beta gamma\n\nin\ndelta epsilon zeta\n\na link", drag to the headline "lters\nalpha beta gamma\n\nin\ndelta e" || ring false, double "beta", triple "delta epsilon zeta", drag "beta gamma\n\nin\ndelta eps", drag past the end "beta gamma\n\nin\ndelta epsilon zeta\n\na link", drag to the headline "lters\nalpha beta gamma\n\nin\ndelta e"
+@@ webkit TAB standard sheet controls opened Close | Tab in > link > Save > body > Open > host > Close > in > link | Shift+Tab in > Close > host > Open > body > Save > link > in > Close
+@@ webkit TAB standard sheet controls from the dialog true | Tab Close > in > link > Save
+@@ webkit TAB standard sheet controls from the dialog | Shift+Tab Open > body > Save > link
+@@ webkit TAB standard sheet controls press on #two, focus host | Tab Close > in > link
+@@ webkit TAB standard sheet controls press on head, focus host | Tab Close > in > link
+@@ webkit TAB standard sheet controls press on #two, focus host | Shift+Tab Open > body > Save
+@@ webkit TAB standard sheet controls press on head, focus host | Shift+Tab Open > body > Save
+@@ webkit TAB standard sheet text alone opened Close | Tab Save > body > Open > host > Close > Save > body > Open > host | Shift+Tab Open > body > Save > Close > host > Open > body > Save > Close
+@@ webkit TAB standard sheet text alone from the dialog true | Tab Close > Save > body > Open
+@@ webkit TAB standard sheet text alone from the dialog | Shift+Tab Open > body > Save > Close
+@@ webkit TAB standard sheet text alone press on #two, focus host | Tab Close > Save > body
+@@ webkit TAB standard sheet text alone press on head, focus host | Tab Close > Save > body
+@@ webkit TAB standard sheet text alone press on #two, focus host | Shift+Tab Open > body > Save
+@@ webkit TAB standard sheet text alone press on head, focus host | Shift+Tab Open > body > Save
+@@ webkit SAME standard sheet without a ring e77e9edb
+@@ webkit LIMIT a bar before the sheet, z-index 1 without the ring: overlay | ring true : of-the-page | changed pixels 8720 | Tab, and what is on top there: Close:overlay > Save:overlay > body:overlay > of-the-page:overlay > Open:overlay > host:of-the-page
+@@ webkit LIMIT a bar before the sheet, no z-index without the ring: overlay | ring true : overlay | changed pixels 3400 | Tab, and what is on top there: Close:overlay > Save:overlay > body:overlay > of-the-page:overlay > Open:overlay > host:overlay
+@@ webkit LIMIT a button after the sheet, no z-index without the ring: overlay | ring true : of-the-page | changed pixels 10120 | Tab, and what is on top there: Close:overlay > Save:overlay > of-the-page:overlay > body:overlay > Open:overlay > host:of-the-page
+@@ webkit LIMIT a button after the sheet, z-index 1 without the ring: overlay | ring true : of-the-page | changed pixels 10120 | Tab, and what is on top there: Close:overlay > Save:overlay > of-the-page:overlay > body:overlay > Open:overlay > host:of-the-page
+@@ webkit LIMIT a button after the sheet, z-index 6 without the ring: of-the-page | ring true : of-the-page | changed pixels 3400 | Tab, and what is on top there: Close:of-the-page > Save:of-the-page > of-the-page:of-the-page > body:of-the-page > Open:of-the-page > host:of-the-page
+--- webkit, the sheets of 6f0d77d17
+@@ webkit LIMIT a bar before the sheet, z-index 1 without the ring: overlay | ring true : overlay | changed pixels 1212 | Tab, and what is on top there: Close:overlay > Save:overlay > body:overlay > of-the-page:overlay > Open:overlay > host:overlay
+@@ webkit LIMIT a bar before the sheet, no z-index without the ring: overlay | ring true : overlay | changed pixels 1212 | Tab, and what is on top there: Close:overlay > Save:overlay > body:overlay > of-the-page:overlay > Open:overlay > host:overlay
+@@ webkit LIMIT a button after the sheet, no z-index without the ring: overlay | ring true : overlay | changed pixels 1212 | Tab, and what is on top there: Close:overlay > Save:overlay > of-the-page:overlay > body:overlay > Open:overlay > host:overlay
+@@ webkit LIMIT a button after the sheet, z-index 1 without the ring: overlay | ring true : overlay | changed pixels 1212 | Tab, and what is on top there: Close:overlay > Save:overlay > of-the-page:overlay > body:overlay > Open:overlay > host:overlay
+@@ webkit LIMIT a button after the sheet, z-index 6 without the ring: of-the-page | ring true : of-the-page | changed pixels 1212 | Tab, and what is on top there: Close:of-the-page > Save:of-the-page > of-the-page:of-the-page > body:of-the-page > Open:of-the-page > host:of-the-page
+
+##### 2. A press on the header and the actions through an overlay: ../probes/recheck-overlay.browser.test.ts.txt #####
+The lines are the same in the three engines, and the same there with the sheets of 6f0d77d17.
+
+OVERLAY detached modal sheet absolute | ring on content true | Filters: hit overlay, press overlay | Save: hit overlay, press overlay | Close: hit overlay, press overlay
+OVERLAY detached modal sheet absolute | ring on dialog true | Filters: hit overlay, press overlay | Save: hit overlay, press overlay | Close: hit overlay, press overlay
+OVERLAY detached modal sheet absolute | ring on none | Filters: hit overlay, press overlay | Save: hit overlay, press overlay | Close: hit overlay, press overlay
+OVERLAY detached modal sheet fixed, the greatest z-index | ring on content true | Filters: hit overlay, press overlay | Save: hit overlay, press overlay | Close: hit overlay, press overlay
+OVERLAY detached modal sheet fixed, the greatest z-index | ring on dialog true | Filters: hit overlay, press overlay | Save: hit overlay, press overlay | Close: hit overlay, press overlay
+OVERLAY detached modal sheet fixed, the greatest z-index | ring on none | Filters: hit overlay, press overlay | Save: hit overlay, press overlay | Close: hit overlay, press overlay
+OVERLAY detached modal sheet fixed, z-index 5 | ring on content true | Filters: hit overlay, press overlay | Save: hit overlay, press overlay | Close: hit overlay, press overlay
+OVERLAY detached modal sheet fixed, z-index 5 | ring on dialog true | Filters: hit overlay, press overlay | Save: hit overlay, press overlay | Close: hit overlay, press overlay
+OVERLAY detached modal sheet fixed, z-index 5 | ring on none | Filters: hit overlay, press overlay | Save: hit overlay, press overlay | Close: hit overlay, press overlay
+OVERLAY detached standard sheet absolute | ring on content true | Filters: hit overlay, press overlay | Save: hit overlay, press overlay | Close: hit overlay, press overlay
+OVERLAY detached standard sheet absolute | ring on dialog true | Filters: hit overlay, press overlay | Save: hit overlay, press overlay | Close: hit overlay, press overlay
+OVERLAY detached standard sheet absolute | ring on none | Filters: hit overlay, press overlay | Save: hit overlay, press overlay | Close: hit overlay, press overlay
+OVERLAY detached standard sheet fixed, the greatest z-index | ring on content true | Filters: hit overlay, press overlay | Save: hit overlay, press overlay | Close: hit overlay, press overlay
+OVERLAY detached standard sheet fixed, the greatest z-index | ring on dialog true | Filters: hit overlay, press overlay | Save: hit overlay, press overlay | Close: hit overlay, press overlay
+OVERLAY detached standard sheet fixed, the greatest z-index | ring on none | Filters: hit overlay, press overlay | Save: hit overlay, press overlay | Close: hit overlay, press overlay
+OVERLAY detached standard sheet fixed, z-index 5 | ring on content true | Filters: hit overlay, press overlay | Save: hit overlay, press overlay | Close: hit overlay, press overlay
+OVERLAY detached standard sheet fixed, z-index 5 | ring on dialog true | Filters: hit overlay, press overlay | Save: hit overlay, press overlay | Close: hit overlay, press overlay
+OVERLAY detached standard sheet fixed, z-index 5 | ring on none | Filters: hit overlay, press overlay | Save: hit overlay, press overlay | Close: hit overlay, press overlay
+OVERLAY full-screen dialog absolute | ring on content true | Discard draf: hit Discard draf, press Discard draf | Save: hit Save, press Save | Close: hit Close, press Close
+OVERLAY full-screen dialog absolute | ring on dialog true | Discard draf: hit Discard draf, press Discard draf | Save: hit Save, press Save | Close: hit Close, press Close
+OVERLAY full-screen dialog absolute | ring on none | Discard draf: hit Discard draf, press Discard draf | Save: hit Save, press Save | Close: hit Close, press Close
+OVERLAY full-screen dialog fixed, the greatest z-index | ring on content true | Discard draf: hit overlay, press overlay | Save: hit overlay, press overlay | Close: hit overlay, press overlay
+OVERLAY full-screen dialog fixed, the greatest z-index | ring on dialog true | Discard draf: hit overlay, press overlay | Save: hit overlay, press overlay | Close: hit overlay, press overlay
+OVERLAY full-screen dialog fixed, the greatest z-index | ring on none | Discard draf: hit overlay, press overlay | Save: hit overlay, press overlay | Close: hit overlay, press overlay
+OVERLAY full-screen dialog fixed, z-index 5 | ring on content true | Discard draf: hit overlay, press overlay | Save: hit overlay, press overlay | Close: hit overlay, press overlay
+OVERLAY full-screen dialog fixed, z-index 5 | ring on dialog true | Discard draf: hit overlay, press overlay | Save: hit overlay, press overlay | Close: hit overlay, press overlay
+OVERLAY full-screen dialog fixed, z-index 5 | ring on none | Discard draf: hit overlay, press overlay | Save: hit overlay, press overlay | Close: hit overlay, press overlay
+OVERLAY full-screen search view absolute | ring on content true | Clear: hit overlay, press overlay
+OVERLAY full-screen search view absolute | ring on dialog true | Clear: hit overlay, press overlay
+OVERLAY full-screen search view absolute | ring on none | Clear: hit overlay, press overlay
+OVERLAY full-screen search view fixed, the greatest z-index | ring on content true | Clear: hit overlay, press overlay
+OVERLAY full-screen search view fixed, the greatest z-index | ring on dialog true | Clear: hit overlay, press overlay
+OVERLAY full-screen search view fixed, the greatest z-index | ring on none | Clear: hit overlay, press overlay
+OVERLAY full-screen search view fixed, z-index 5 | ring on content true | Clear: hit overlay, press overlay
+OVERLAY full-screen search view fixed, z-index 5 | ring on dialog true | Clear: hit overlay, press overlay
+OVERLAY full-screen search view fixed, z-index 5 | ring on none | Clear: hit overlay, press overlay
+OVERLAY modal sheet absolute | ring on content true | Filters: hit overlay, press overlay | Save: hit overlay, press overlay | Close: hit overlay, press overlay
+OVERLAY modal sheet absolute | ring on dialog true | Filters: hit overlay, press overlay | Save: hit overlay, press overlay | Close: hit overlay, press overlay
+OVERLAY modal sheet absolute | ring on none | Filters: hit overlay, press overlay | Save: hit overlay, press overlay | Close: hit overlay, press overlay
+OVERLAY modal sheet fixed, the greatest z-index | ring on content true | Filters: hit overlay, press overlay | Save: hit overlay, press overlay | Close: hit overlay, press overlay
+OVERLAY modal sheet fixed, the greatest z-index | ring on dialog true | Filters: hit overlay, press overlay | Save: hit overlay, press overlay | Close: hit overlay, press overlay
+OVERLAY modal sheet fixed, the greatest z-index | ring on none | Filters: hit overlay, press overlay | Save: hit overlay, press overlay | Close: hit overlay, press overlay
+OVERLAY modal sheet fixed, z-index 5 | ring on content true | Filters: hit overlay, press overlay | Save: hit overlay, press overlay | Close: hit overlay, press overlay
+OVERLAY modal sheet fixed, z-index 5 | ring on dialog true | Filters: hit overlay, press overlay | Save: hit overlay, press overlay | Close: hit overlay, press overlay
+OVERLAY modal sheet fixed, z-index 5 | ring on none | Filters: hit overlay, press overlay | Save: hit overlay, press overlay | Close: hit overlay, press overlay
+OVERLAY standard sheet absolute | ring on content true | Filters: hit overlay, press overlay | Save: hit overlay, press overlay | Close: hit overlay, press overlay
+OVERLAY standard sheet absolute | ring on dialog true | Filters: hit overlay, press overlay | Save: hit overlay, press overlay | Close: hit overlay, press overlay
+OVERLAY standard sheet absolute | ring on none | Filters: hit overlay, press overlay | Save: hit overlay, press overlay | Close: hit overlay, press overlay
+OVERLAY standard sheet fixed, the greatest z-index | ring on content true | Filters: hit overlay, press overlay | Save: hit overlay, press overlay | Close: hit overlay, press overlay
+OVERLAY standard sheet fixed, the greatest z-index | ring on dialog true | Filters: hit overlay, press overlay | Save: hit overlay, press overlay | Close: hit overlay, press overlay
+OVERLAY standard sheet fixed, the greatest z-index | ring on none | Filters: hit overlay, press overlay | Save: hit overlay, press overlay | Close: hit overlay, press overlay
+OVERLAY standard sheet fixed, z-index 5 | ring on content true | Filters: hit overlay, press overlay | Save: hit overlay, press overlay | Close: hit overlay, press overlay
+OVERLAY standard sheet fixed, z-index 5 | ring on dialog true | Filters: hit overlay, press overlay | Save: hit overlay, press overlay | Close: hit overlay, press overlay
+OVERLAY standard sheet fixed, z-index 5 | ring on none | Filters: hit overlay, press overlay | Save: hit overlay, press overlay | Close: hit overlay, press overlay
+
+##### 3. The same in Chromium, with position: relative and z-index: 9 on the actions of the full-screen dialog, which no row fails for #####
+
+OVERLAY full-screen dialog fixed, z-index 5 | ring on content true | Discard draf: hit overlay, press overlay | Save: hit Save, press Save | Close: hit overlay, press overlay
+OVERLAY full-screen dialog fixed, z-index 5 | ring on dialog true | Discard draf: hit overlay, press overlay | Save: hit Save, press Save | Close: hit overlay, press overlay
+OVERLAY full-screen dialog fixed, z-index 5 | ring on none | Discard draf: hit overlay, press overlay | Save: hit Save, press Save | Close: hit overlay, press overlay
+
+##### 4. The boxes that the rows read, in Chromium: display, then left, top, width, height #####
+
+@@ dialog h2 block 56,14,1141.3125,28 | mx-button contents 0,0,0,0 inner 1205.3125,8,62.6875,40 | mx-icon-button contents 0,0,0,0 inner 8,8,40,40
+@@ sheet h2 block 768,24,172,28 | button block 768,549.5,49.34375,21 | mx-icon-button contents 0,0,0,0 inner 944,16,40,40
+@@ search div flex 12,8,976,56
+
+##### 5. The full-screen dialog, the search view and the side sheet have the ring's box only with the dialog's own ring, Firefox: the lines of part 1 that change #####
+
+TAB full-screen search view controls from the dialog true | Tab Search > Clear > in > link
+TAB full-screen search view controls from the dialog | Shift+Tab Search > Back > Search > Search
+TAB full-screen search view controls opened Search | Tab Clear > in > link > Back > Search > Clear > in > link > Back | Shift+Tab Search > Search > Back > Search > Search > Back > Search > Search > Back
+TAB full-screen search view text alone from the dialog true | Tab Search > Clear > results > Back
+TAB full-screen search view text alone from the dialog | Shift+Tab Search > Back > Search > Search
+TAB full-screen search view text alone opened Search | Tab Clear > results > Back > Search > Clear > results > Back > Search > Clear | Shift+Tab Search > Back > Search > Search > Back > Search > Search > Back > Search
+--- at the head
+TAB full-screen search view controls from the dialog true | Tab Back > Search > Clear > in
+TAB full-screen search view controls from the dialog | Shift+Tab body > Search > Back > Search
+TAB full-screen search view controls opened Search | Tab Clear > in > link > Back > Search > Clear > in > link > Back | Shift+Tab Search > body > Search > Back > Search > body > Search > Back > Search
+TAB full-screen search view text alone from the dialog true | Tab Back > Search > Clear > results
+TAB full-screen search view text alone from the dialog | Shift+Tab body > Search > Back > Search
+TAB full-screen search view text alone opened Search | Tab Clear > results > Back > Search > Clear > results > Back > Search > Clear | Shift+Tab Search > Back > Search > body > Search > Back > Search > body > Search
+
+##### 6. A ring under an element of the page that covers a standard sheet: ../probes/recheck-isolation.browser.test.ts.txt #####
+
+head, chromium | ISOLATION the ring of the content true | pixels of it over an element of the page that covers the sheet: 0
+head, chromium | ISOLATION the ring of the dialog true | pixels of it over an element of the page that covers the sheet: 0
+head, firefox | ISOLATION the ring of the content true | pixels of it over an element of the page that covers the sheet: 0
+head, firefox | ISOLATION the ring of the dialog true | pixels of it over an element of the page that covers the sheet: 0
+head, webkit | ISOLATION the ring of the content true | pixels of it over an element of the page that covers the sheet: 0
+head, webkit | ISOLATION the ring of the dialog true | pixels of it over an element of the page that covers the sheet: 0
+no isolation for the content's ring, chromium | ISOLATION the ring of the content true | pixels of it over an element of the page that covers the sheet: 3384
+no isolation for the content's ring, chromium | ISOLATION the ring of the dialog true | pixels of it over an element of the page that covers the sheet: 0
+no isolation for the content's ring, firefox | ISOLATION the ring of the content true | pixels of it over an element of the page that covers the sheet: 3392
+no isolation for the content's ring, firefox | ISOLATION the ring of the dialog true | pixels of it over an element of the page that covers the sheet: 0
+
+##### 7. The affected files, unmutated, one engine after another #####
+
+chromium files=34 passed=2391 failed=0 skipped=7
+firefox files=34 passed=2139 failed=0 skipped=259
+webkit files=34 passed=2078 failed=0 skipped=320
