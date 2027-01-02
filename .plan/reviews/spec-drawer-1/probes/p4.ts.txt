@@ -1,0 +1,36 @@
+/** A double-click, and Enter twice, on a section link. Run from packages/site, on a built site: SITE_ENGINE=<engine> node p4.ts. Replace <worktree> first. Its output is in ../checks/readings.txt. */
+import { pathToFileURL } from 'node:url';
+const R='<worktree>/packages/site';
+const { serveSite } = await import(pathToFileURL(R+'/tests/support/serve.ts').href);
+const { launchBrowser, ENGINE } = await import(pathToFileURL(R+'/tests/support/site.ts').href);
+const { openWithImages, scrollPage, settlePage } = await import(pathToFileURL(R+'/tests/support/open-with-images.ts').href);
+const b = await launchBrowser(); const s = await serveSite('<worktree>/packages/site/dist');
+const only = process.env.ONLY?.split(',');
+const out=(n:string,o:any)=>console.log(ENGINE.padEnd(9), n.padEnd(46), typeof o==='string'?o:JSON.stringify(o));
+const SPEC='spec/components/buttons', COMP='components/buttons';
+const BTN='.tree-button a';
+const open=(p:string,w=390,h=844,o:any={})=>openWithImages(b,s,p,w,h,o);
+const y=(p:any)=>p.evaluate(()=>Math.round(scrollY));
+const isOpen=(p:any)=>p.evaluate(()=>(document.querySelector('.tree-sheet') as any)?.open??false);
+const sheet=async(p:any,sel=BTN)=>{await p.locator(sel).click(); await p.waitForFunction(()=>(document.querySelector('.tree-sheet') as any)?.open); await p.waitForTimeout(700);};
+const L=(id:string)=>'.tree-sheet .tree-sections a[href="#'+id+'"]';
+const C=(id:string)=>'.spec-tree .tree-sections a[href="#'+id+'"]';
+const CUR='.tree-sheet a[aria-current="page"]';
+const act=(p:any)=>p.evaluate(()=>{let a:any=document.activeElement;return a===document.body?'body':a.tagName.toLowerCase()+'.'+a.className+' '+(a.getAttribute('aria-label')??a.textContent.trim().slice(0,30));});
+const rec=(p:any)=>p.evaluate(()=>{const T:any[]=(window as any).T=[];(window as any).T0=performance.now();const f=()=>{const v=Math.round(scrollY);if(!T.length||T.at(-1)[1]!==v)T.push([Math.round(performance.now()-(window as any).T0),v]);requestAnimationFrame(f);};f();});
+const T=(p:any)=>p.evaluate(()=>(window as any).T);
+
+const pw=(await import('node:module')).createRequire(R+'/tests/support/site.ts')('playwright');
+// places at the start of each frame, and after each frame is drawn
+const rec2=(p:any)=>p.evaluate(()=>{const A:any[]=(window as any).A=[];const D:any[]=(window as any).D=[];const f=()=>{A.push(Math.round(scrollY));setTimeout(()=>D.push(Math.round(scrollY)));requestAnimationFrame(f);};f();});
+const recT=(p:any)=>p.evaluate(()=>{const W=window as any;const A:any[]=W.A=[];const t0=performance.now();W.ev=[];for(const n of ['scroll','popstate','hashchange','scrollend']) addEventListener(n,()=>W.ev.push([n,Math.round(performance.now()-t0),Math.round(scrollY)]));W.navigation.addEventListener('navigate',(e:any)=>W.ev.push(['navigate-'+e.navigationType,Math.round(performance.now()-t0),Math.round(scrollY)]));const f=()=>{A.push(['s',Math.round(performance.now()-t0),Math.round(scrollY)]);setTimeout(()=>A.push(['d',Math.round(performance.now()-t0),Math.round(scrollY)]));requestAnimationFrame(f);};f();});
+// how often the drawn places have the end before the last approach
+const judge=(A:any[],end:number)=>{const d=A.filter(x=>x[0]==='d').map(x=>x[2]);const u=d.filter((v:number,i:number)=>i===0||v!==d[i-1]);const k=u.indexOf(end);return {early:k>=0&&k<u.length-1,places:u.join(' ')};};
+const N=Number(process.env.N??6);
+
+const cases:Record<string,()=>Promise<void>>={
+ async dbl(){ let early=0; const samples:string[]=[]; let back:any; for(let i=0;i<N;i++){ const p=await open(SPEC,1280,900); const len=await p.evaluate(()=>history.length); await recT(p); await p.locator(C('specs')).dblclick(); await p.waitForTimeout(1500); const j=judge(await p.evaluate(()=>(window as any).A),await y(p)); const at=await p.evaluate(()=>Math.round(document.getElementById('specs')!.getBoundingClientRect().top)); if(j.early){early++; samples.push(j.places);} else if(!samples.length) samples.push(j.places); const len2=await p.evaluate(()=>history.length); await p.goBack(); await p.waitForTimeout(700); back=[at,len2-len,await y(p)]; await p.context().close(); } out('double-click on a section link',{early:early+' of '+N,back}); out('  sample',samples.at(-1)!); },
+ async dblEnter(){ const p=await open(SPEC,1280,900); await p.locator(C('specs')).focus(); await p.keyboard.press('Enter'); await p.keyboard.press('Enter'); await p.waitForTimeout(1300); out('Enter twice',{top:await p.evaluate(()=>Math.round(document.getElementById('specs')!.getBoundingClientRect().top)),f:await act(p)}); await p.context().close(); },
+};
+for(const [n,f] of Object.entries(cases)) if(!only||only.includes(n)) try{await f();}catch(e){console.log(ENGINE,n,'FAILED',String(e).slice(0,400));}
+await b.close(); await s.close(); process.exit(0);

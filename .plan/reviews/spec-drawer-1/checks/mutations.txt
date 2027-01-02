@@ -1,0 +1,38 @@
+The mutations of the site at dd1dae8d6 in Chromium (c), Firefox (f) and WebKit (w), 2027-01-02, one engine at a time.
+Each is one change of the built files of packages/site/dist, restored after the run. Each ran the rows of tests/rows/tree-sheet.node.test.ts that it concerns.
+The numbers are those of .plan/spec-drawer-1/checks/mutations.txt.
+
+"1a" also ran the other files by mistake. Its 6 failures in Chromium and Firefox are its 4 rows and 2 rows that read the output of refused builds, which
+these runs leave out. In WebKit 3 more rows fail, those of the round button alone, which fail without a mutation too (finding feature-1).
+"3" ran each row with the word "one" in it, and its own row fails in each engine.
+"5a" failed its 6 rows in Chromium and Firefox too, in a run that was stopped before WebKit.
+
+1a button always shown  c: 6 failed | 431 passed (437)  f: 6 failed | 427 passed  w: 9 failed | 424 passed
+2a list at its top  c: 1 failed | 6 passed  f: 1 failed | 6 passed  w: 1 failed | 6 passed
+2b field focused  c: 1 failed | 6 passed  f: 1 failed | 6 passed  w: 1 failed | 6 passed
+3 tree copied  c: 7 failed | 39 passed  f: 7 failed | 39 passed  w: 10 failed | 36 passed
+1b no controls on component pages  c: 2 failed | 2 passed  f: 2 failed | 2 passed  w: 2 failed | 2 passed
+5a no lock  w: 6 failed
+(mine) opener not focused  c: 6 passed  f: 6 passed  w: 6 passed
+6a sheet closed after the link  c: 2 failed  f: 2 failed  w: 2 failed
+6c 11 address left  c: 8 failed  f: 4 failed | 4 passed  w: 4 failed | 4 passed
+12 component fragment taken  c: 2 failed | 1 passed  f: 2 failed | 1 passed  w: 2 failed | 1 passed
+7 no room at the end  c: 4 failed | 2 passed  f: 4 failed | 2 passed  w: 4 failed | 2 passed
+8 only the sheet answers  c: 2 failed  f: 2 failed  w: 2 failed
+10a tree left in the sheet  c: 2 failed  f: 2 failed  w: 2 failed
+13a jump  c: 5 failed  f: 5 failed  w: 5 failed
+13b whole way  c: 4 failed  f: 4 failed  w: 4 failed
+13c late start  c: 4 failed  f: 4 failed  w: 4 failed
+13e time from the press  c: 2 failed | 2 passed  f: 2 failed | 2 passed  w: 4 passed
+14 one aim  c: 8 failed | 10 passed  f: 6 failed | 12 passed  w: 7 failed | 11 passed
+15 reduced motion not read  c: 1 failed  f: 1 failed  w: 1 failed
+16 Back does not stop it  c: 3 failed  f: 3 failed  w: 3 failed
+17a reader does not stop it  c: 3 failed  f: 3 failed  w: 3 failed
+17b sheet does not stop it  c: 1 failed  f: 1 failed  w: 1 failed
+18 smooth root  c: 1 failed  f: 1 failed  w: 1 failed
+reload a: fragment left while loading  c: 6 passed  f: 6 passed  w: 4 failed | 2 passed
+reload b: no scroll in the next frame  c: 6 passed  f: 2 failed | 4 passed  w: 1 failed | 5 passed
+
+Two more changes of section-bar.ts, which the implementer's record doesn't have, with the 9 rows of a component page:
+the mode of the browser's restoration not reset for a new step  c: 2 failed | 7 passed  f: 2 failed | 7 passed  w: 3 failed | 6 passed
+the place not kept while the reader scrolls  c: 4 failed | 5 passed  f: 4 failed | 5 passed  w: 4 failed | 5 passed

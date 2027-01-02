@@ -1,0 +1,32 @@
+/** The sheet at 240px and with enlarged text. Run from packages/site, on a built site: SITE_ENGINE=<engine> node p6.ts. Replace <worktree> first. Its output is in ../checks/readings.txt. */
+import { pathToFileURL } from 'node:url';
+const R='<worktree>/packages/site';
+const { serveSite } = await import(pathToFileURL(R+'/tests/support/serve.ts').href);
+const { launchBrowser, ENGINE } = await import(pathToFileURL(R+'/tests/support/site.ts').href);
+const { openWithImages, scrollPage, settlePage } = await import(pathToFileURL(R+'/tests/support/open-with-images.ts').href);
+const b = await launchBrowser(); const s = await serveSite('<worktree>/packages/site/dist');
+const only = process.env.ONLY?.split(',');
+const out=(n:string,o:any)=>console.log(ENGINE.padEnd(9), n.padEnd(46), typeof o==='string'?o:JSON.stringify(o));
+const SPEC='spec/components/buttons', COMP='components/buttons';
+const BTN='.tree-button a';
+const open=(p:string,w=390,h=844,o:any={})=>openWithImages(b,s,p,w,h,o);
+const y=(p:any)=>p.evaluate(()=>Math.round(scrollY));
+const isOpen=(p:any)=>p.evaluate(()=>(document.querySelector('.tree-sheet') as any)?.open??false);
+const sheet=async(p:any,sel=BTN)=>{await p.locator(sel).click(); await p.waitForFunction(()=>(document.querySelector('.tree-sheet') as any)?.open); await p.waitForTimeout(700);};
+const L=(id:string)=>'.tree-sheet .tree-sections a[href="#'+id+'"]';
+const C=(id:string)=>'.spec-tree .tree-sections a[href="#'+id+'"]';
+const CUR='.tree-sheet a[aria-current="page"]';
+const act=(p:any)=>p.evaluate(()=>{let a:any=document.activeElement;return a===document.body?'body':a.tagName.toLowerCase()+'.'+a.className+' '+(a.getAttribute('aria-label')??a.textContent.trim().slice(0,30));});
+const rec=(p:any)=>p.evaluate(()=>{const T:any[]=(window as any).T=[];(window as any).T0=performance.now();const f=()=>{const v=Math.round(scrollY);if(!T.length||T.at(-1)[1]!==v)T.push([Math.round(performance.now()-(window as any).T0),v]);requestAnimationFrame(f);};f();});
+const T=(p:any)=>p.evaluate(()=>(window as any).T);
+
+const pw=(await import('node:module')).createRequire(R+'/tests/support/site.ts')('playwright');
+// places at the start of each frame, and after each frame is drawn
+const rec2=(p:any)=>p.evaluate(()=>{const A:any[]=(window as any).A=[];const D:any[]=(window as any).D=[];const f=()=>{A.push(Math.round(scrollY));setTimeout(()=>D.push(Math.round(scrollY)));requestAnimationFrame(f);};f();});
+
+const cases:Record<string,()=>Promise<void>>={
+ async big(){ for(const [nm,o,st] of [['240',{viewport:{width:240,height:800}},''],['320 text 200%',{viewport:{width:320,height:800},isMobile:true,hasTouch:true},'html{text-size-adjust:200% !important}'],['320 root 200%',{viewport:{width:320,height:800}},'html{font-size:200% !important}']] as any) for(const path of [SPEC,COMP]){ if(ENGINE!=='chromium'&&o.isMobile) continue; const c=await b.newContext({deviceScaleFactor:1,reducedMotion:'reduce',...o}); await c.route((u:any)=>u.hostname!=='127.0.0.1',(r:any)=>r.abort()); const p=await c.newPage(); await p.goto(s.url+'material-x/'+path+'/'); await p.waitForFunction(()=>customElements.get('mx-link-card')&&!document.documentElement.hasAttribute('data-fonts')); if(st) await p.addStyleTag({content:st}); await p.waitForTimeout(400); await scrollPage(p,2000); await p.locator(BTN).waitFor(); await p.evaluate(()=>(document.querySelector('.tree-button') as any).click()); await p.waitForFunction(()=>(document.querySelector('.tree-sheet') as any)?.open); await p.waitForTimeout(500);
+   out(nm+' '+path,await p.evaluate(()=>{const sh=document.querySelector('.tree-sheet')!;const d=sh.shadowRoot!.querySelector('dialog')!.getBoundingClientRect();const l=sh.querySelector('.tree-list')!;const wide=[...sh.querySelectorAll('*')].filter(e=>e.getBoundingClientRect().width&&(e.getBoundingClientRect().right>d.right+.5||e.getBoundingClientRect().left<d.left-.5)).map(e=>e.localName+'.'+e.className);const q=sh.shadowRoot!.querySelector('.content')!;const clip=[...l.querySelectorAll('a,summary')].filter(e=>e.scrollWidth>e.clientWidth+1).map(e=>e.textContent!.trim());const h=sh.querySelector('h2')!.getBoundingClientRect();const x=sh.querySelector('mx-icon-button')!.shadowRoot!.querySelector('button')!.getBoundingClientRect();return {doc:document.documentElement.scrollWidth-document.documentElement.clientWidth,sheet:[d.left,d.right],list:[l.scrollWidth-l.clientWidth,Math.round(l.getBoundingClientRect().height)],content:[q.scrollWidth-q.clientWidth,q.scrollHeight-q.clientHeight],wide,clip,headline:[h.left,h.right],close:[x.left,x.right],font:getComputedStyle(l.querySelector('a')!).fontSize};})); if(ENGINE==='chromium') await p.screenshot({path:'/tmp/probe/big-'+nm.replace(/\W/g,'')+(path===SPEC?'-spec':'-comp')+'.png'}); await c.close(); } },
+};
+for(const [n,f] of Object.entries(cases)) if(!only||only.includes(n)) try{await f();}catch(e){console.log(ENGINE,n,'FAILED',String(e).slice(0,400));}
+await b.close(); await s.close(); process.exit(0);
