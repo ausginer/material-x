@@ -38,6 +38,7 @@ One more row for each element reads that a bar stays at its start when the visit
 | Rows | Read on | Result |
 | --- | --- | --- |
 | the whole file, in Chromium and WebKit | `2a9fae9a7` with the repair | 176 pass, 2 skipped |
+| the rows of #1173, in Chromium and WebKit | `dada144ed`, with `main` at `ced11b9c0` | 32 pass |
 | material-x, `tabs` and `link-tabs`, in Chromium | the same | 140 pass |
 
 The architect's probe reads the same with the repair in the three engines: every position stays ([readings](checks/size-container-repaired.txt)).
