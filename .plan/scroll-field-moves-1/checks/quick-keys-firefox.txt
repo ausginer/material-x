@@ -1,0 +1,28 @@
+The row "Many quick keys > should follow a turn back in the middle of its way" of scroll-field-scrolling.browser.test.ts in Firefox 159.0 on
+2027-01-01, 21 runs each: MX_TEST_ENGINES=firefox, -t "turn back in the middle" --repeats=20. The load was 42 to 50. Each line of an
+AssertionError is one or more runs that failed.
+
+# useScrolling.ts of 35d276881
+     × should follow a turn back in the middle of its way 249945ms (repeat x20)
+ Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: expected { value: 50, middle: '50', events: 65 } to strictly equal { value: 48, middle: '48', events: 64 }
+AssertionError: expected { value: 48, middle: '48', events: 71 } to strictly equal { value: 48, middle: '48', events: 64 }
+AssertionError: expected { value: 50, middle: '50', events: 65 } to strictly equal { value: 48, middle: '48', events: 64 }
+AssertionError: expected { value: 51, middle: '51', events: 65 } to strictly equal { value: 48, middle: '48', events: 64 }
+AssertionError: expected { value: 52, middle: '52', events: 65 } to strictly equal { value: 48, middle: '48', events: 64 }
+AssertionError: expected { value: 54, middle: '54', events: 72 } to strictly equal { value: 48, middle: '48', events: 64 }
+AssertionError: expected { value: 49, middle: '49', events: 65 } to strictly equal { value: 48, middle: '48', events: 64 }
+AssertionError: expected { value: 52, middle: '52', events: 66 } to strictly equal { value: 48, middle: '48', events: 64 }
+AssertionError: expected { value: 55, middle: '55', events: 66 } to strictly equal { value: 48, middle: '48', events: 64 }
+AssertionError: expected { value: 52, middle: '52', events: 72 } to strictly equal { value: 48, middle: '48', events: 64 }
+AssertionError: expected { value: 49, middle: '49', events: 71 } to strictly equal { value: 48, middle: '48', events: 64 }
+      Tests  1 failed | 138 skipped (139)
+
+# useScrolling.ts and scroll-field.ts of main at 3761ac9fd: 13 of 21 runs failed
+      initial run, 3rd, 5th and 10th repeat: value 49, 65 events
+      2nd repeat: value 52, 66 events
+      4th repeat: value 51, 66 events
+      6th, 8th, 12th and 14th repeat: value 48, 71, 68, 69 and 67 events
+      9th and 16th repeat: value 52, 65 events
+      15th repeat: value 53, 65 events
+Expected: value 48, 64 events

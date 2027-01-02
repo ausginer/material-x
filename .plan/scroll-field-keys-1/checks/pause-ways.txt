@@ -1,0 +1,83 @@
+# probes/pause-ways.browser.test.ts with probes/pause-ways.patch.txt at 62a2fba95, 2027-01-01
+# One pause of the page after one step, from that step's scroll event until <end> ms after it. 0 is no pause. Steps of a
+# real wheel 40ms apart that don't wait for the page's answer. Each run: number at the end/change events, the time between
+# the two steps around the pause as the browser made them, how long the second had waited at the end of the pause, and
+# +ms from the last scroll event to the change. Due: small 44, notches 133. "!" is a wrong run.
+# In Firefox and WebKit a step's time can be taken only after the pause, so "made" says little there.
+# zoom and drag: the swipe of these didn't make the fault, so they show only that nothing changes.
+
+## small1
+chromium small none 0: 3/3  44/1 +201, 44/1 +201, 44/1 +201
+chromium small none 190: 2/3  !44/2 made 46 waited 173 +208, 44/1 made 42 waited 222 +203, 44/1 made 43 waited 199 +212
+chromium small none 197: 1/3  !44/2 made 43 waited 192 +204, 44/1 made 40 waited 219 +201, !44/2 made 40 waited 195 +202
+chromium small none 205: 2/3  44/1 made 48 waited 229 +205, 44/1 made 40 waited 204 +200, !44/2 made 43 waited 210 +202
+chromium small none 230: 1/3  !44/2 made 40 waited 221 +200, 44/1 made 40 waited 243 +201, !44/2 made 41 waited 230 +201
+chromium small none 260: 0/3  !44/2 made 41 waited 245 +200, !44/2 made 45 waited 254 +201, !44/2 made 41 waited 293 +203
+chromium small none 400: 1/3  !44/2 made 40 waited 397 +201, 44/1 made 39 waited 410 +200, !44/2 made 41 waited 396 +200
+chromium small frame 0: 3/3  44/1 +205, 44/1 +225, 44/1 +210
+chromium small frame 190: 3/3  44/1 made 40 waited 199 +217, 44/1 made 43 waited 195 +221, 44/1 made 45 waited 204 +216
+chromium small frame 197: 3/3  44/1 made 46 waited 191 +215, 44/1 made 41 waited 209 +217, 44/1 made 37 waited 205 +212
+chromium small frame 205: 2/3  44/1 made 40 waited 197 +216, !44/2 made 49 waited 182 +215, 44/1 made 41 waited 194 +215
+chromium small frame 230: 2/3  44/1 made 40 waited 223 +215, !44/2 made 41 waited 215 +217, 44/1 made 42 waited 223 +217
+chromium small frame 260: 3/3  44/1 made 41 waited 270 +218, 44/1 made 40 waited 266 +216, 44/1 made 40 waited 271 +218
+chromium small frame 400: 3/3  44/1 made 39 waited 405 +212, 44/1 made 40 waited 399 +217, 44/1 made 42 waited 402 +213
+
+## small2
+chromium small again 190: 5/8  44/1 made 40 waited 196 +200, 44/1 made 41 waited 201 +201, !44/2 made 44 waited 196 +200, 44/1 made 44 waited 212 +203, !44/2 made 42 waited 198 +203, !44/2 made 40 waited 183 +204, 44/1 made 42 waited 201 +201, 44/1 made 40 waited 182 +201
+chromium small again 205: 5/8  !44/2 made 38 waited 208 +201, 44/1 made 41 waited 213 +204, 44/1 made 39 waited 187 +207, !44/2 made 43 waited 211 +200, !44/2 made 40 waited 200 +204, 44/1 made 40 waited 221 +203, 44/1 made 43 waited 193 +201, 44/1 made 43 waited 212 +211
+chromium small again 260: 8/8  44/1 made 40 waited 250 +201, 44/1 made 44 waited 249 +202, 44/1 made 46 waited 282 +197, 44/1 made 38 waited 268 +200, 44/1 made 43 waited 257 +211, 44/1 made 40 waited 267 +202, 44/1 made 44 waited 243 +202, 44/1 made 39 waited 247 +200
+chromium small again 400: 8/8  44/1 made 44 waited 376 +200, 44/1 made 43 waited 384 +201, 44/1 made 41 waited 405 +201, 44/1 made 40 waited 388 +202, 44/1 made 37 waited 396 +201, 44/1 made 43 waited 396 +201, 44/1 made 41 waited 394 +201, 44/1 made 44 waited 417 +201
+chromium small frame2 190: 8/8  44/1 made 38 waited 182 +229, 44/1 made 41 waited 168 +232, 44/1 made 41 waited 174 +233, 44/1 made 40 waited 192 +233, 44/1 made 42 waited 182 +231, 44/1 made 41 waited 192 +233, 44/1 made 41 waited 195 +231, 44/1 made 41 waited 185 +231
+chromium small frame2 205: 8/8  44/1 made 37 waited 213 +232, 44/1 made 41 waited 199 +231, 44/1 made 49 waited 241 +234, 44/1 made 48 waited 206 +223, 44/1 made 42 waited 211 +254, 44/1 made 33 waited 221 +238, 44/1 made 42 waited 203 +232, 44/1 made 42 waited 210 +222
+chromium small frame2 260: 8/8  44/1 made 43 waited 269 +229, 44/1 made 39 waited 267 +229, 44/1 made 42 waited 251 +238, 44/1 made 36 waited 271 +229, 44/1 made 45 waited 248 +229, 44/1 made 29 waited 290 +229, 44/1 made 51 waited 257 +232, 44/1 made 51 waited 236 +231
+chromium small frame2 400: 8/8  44/1 made 42 waited 381 +228, 44/1 made 43 waited 384 +235, 44/1 made 40 waited 395 +236, 44/1 made 45 waited 393 +239, 44/1 made 42 waited 398 +231, 44/1 made 42 waited 412 +232, 44/1 made 50 waited 382 +228, 44/1 made 41 waited 394 +236
+chromium small short 190: 8/8  44/1 made 40 waited 178 +221, 44/1 made 46 waited 194 +221, 44/1 made 43 waited 193 +222, 44/1 made 44 waited 169 +224, 44/1 made 34 waited 220 +231, 44/1 made 55 waited 164 +221, 44/1 made 44 waited 183 +226, 44/1 made 42 waited 173 +223
+chromium small short 205: 8/8  44/1 made 43 waited 185 +225, 44/1 made 41 waited 207 +222, 44/1 made 40 waited 191 +222, 44/1 made 40 waited 195 +221, 44/1 made 43 waited 187 +221, 44/1 made 44 waited 210 +226, 44/1 made 44 waited 189 +226, 44/1 made 42 waited 210 +221
+chromium small short 260: 8/8  44/1 made 38 waited 272 +223, 44/1 made 41 waited 269 +227, 44/1 made 45 waited 263 +220, 44/1 made 45 waited 247 +223, 44/1 made 44 waited 256 +220, 44/1 made 42 waited 263 +221, 44/1 made 45 waited 254 +224, 44/1 made 36 waited 265 +222
+chromium small short 400: 8/8  44/1 made 42 waited 407 +220, 44/1 made 41 waited 395 +221, 44/1 made 37 waited 413 +223, 44/1 made 42 waited 384 +221, 44/1 made 41 waited 402 +223, 44/1 made 49 waited 422 +222, 44/1 made 41 waited 403 +221, 44/1 made 42 waited 401 +221
+
+## split1
+chromium small split20 0: 8/8  44/1 +201, 44/1 +205, 44/1 +202, 44/1 +201, 44/1 +202, 44/1 +201, 44/1 +201, 44/1 +201
+chromium small split20 160: 8/8  44/1 made 50 waited 159 +206, 44/1 made 39 waited 149 +200, 44/1 made 41 waited 143 +201, 44/1 made 36 waited 152 +204, 44/1 made 40 waited 151 +201, 44/1 made 41 waited 143 +201, 44/1 made 41 waited 152 +200, 44/1 made 40 waited 155 +200
+chromium small split20 190: 8/8  44/1 made 40 waited 171 +201, 44/1 made 41 waited 181 +207, 44/1 made 43 waited 182 +202, 44/1 made 41 waited 183 +204, 44/1 made 42 waited 173 +203, 44/1 made 43 waited 189 +203, 44/1 made 39 waited 175 +204, 44/1 made 41 waited 173 +201
+chromium small split20 205: 8/8  44/1 made 40 waited 218 +207, 44/1 made 43 waited 183 +202, 44/1 made 39 waited 199 +202, 44/1 made 42 waited 206 +200, 44/1 made 40 waited 194 +204, 44/1 made 42 waited 207 +207, 44/1 made 42 waited 215 +201, 44/1 made 41 waited 189 +206
+chromium small split20 260: 8/8  44/1 made 46 waited 243 +205, 44/1 made 42 waited 255 +210, 44/1 made 39 waited 270 +202, 44/1 made 43 waited 263 +204, 44/1 made 35 waited 273 +201, 44/1 made 40 waited 261 +204, 44/1 made 40 waited 271 +206, 44/1 made 41 waited 245 +204
+chromium small split20 400: 8/8  44/1 made 41 waited 392 +203, 44/1 made 42 waited 410 +202, 44/1 made 41 waited 386 +202, 44/1 made 40 waited 393 +205, 44/1 made 40 waited 392 +207, 44/1 made 48 waited 404 +201, 44/1 made 40 waited 407 +200, 44/1 made 45 waited 384 +205
+chromium small split50 0: 8/8  44/1 +201, 44/1 +204, 44/1 +204, 44/1 +201, 44/1 +203, 44/1 +200, 44/1 +200, 44/1 +200
+chromium small split50 160: 8/8  44/1 made 40 waited 169 +201, 44/1 made 43 waited 141 +201, 44/1 made 41 waited 158 +206, 44/1 made 40 waited 173 +201, 44/1 made 44 waited 136 +208, 44/1 made 43 waited 165 +206, 44/1 made 41 waited 148 +206, 44/1 made 43 waited 146 +221
+chromium small split50 190: 8/8  44/1 made 44 waited 183 +202, 44/1 made 42 waited 181 +209, 44/1 made 40 waited 182 +201, 44/1 made 40 waited 175 +200, 44/1 made 41 waited 174 +205, 44/1 made 40 waited 171 +201, 44/1 made 40 waited 172 +204, 44/1 made 42 waited 174 +200
+chromium small split50 205: 8/8  44/1 made 39 waited 193 +201, 44/1 made 41 waited 185 +201, 44/1 made 42 waited 203 +202, 44/1 made 40 waited 186 +201, 44/1 made 37 waited 193 +201, 44/1 made 43 waited 190 +201, 44/1 made 40 waited 193 +202, 44/1 made 41 waited 203 +200
+chromium small split50 260: 8/8  44/1 made 42 waited 264 +200, 44/1 made 44 waited 255 +208, 44/1 made 42 waited 258 +200, 44/1 made 42 waited 267 +200, 44/1 made 41 waited 243 +222, 44/1 made 45 waited 254 +202, 44/1 made 45 waited 288 +206, 44/1 made 42 waited 242 +201
+chromium small split50 400: 8/8  44/1 made 42 waited 382 +201, 44/1 made 40 waited 383 +201, 44/1 made 39 waited 383 +202, 44/1 made 42 waited 382 +200, 44/1 made 48 waited 397 +201, 44/1 made 41 waited 387 +201, 44/1 made 42 waited 404 +202, 44/1 made 40 waited 390 +200
+
+## notches1
+chromium notches none 0: 6/6  133/1 +202, 133/1 +200, 133/1 +201, 133/1 +203, 133/1 +201, 133/1 +201
+chromium notches none 260: 1/6  !134/1 made 46 waited 262 +201, !134/1 made 44 waited 268 +204, 133/1 made 40 waited 270 +201, !134/1 made 42 waited 261 +201, !134/1 made 47 waited 273 +200, !134/1 made 43 waited 266 +201
+chromium notches none 400: 5/6  133/1 made 42 waited 409 +200, 133/1 made 40 waited 413 +203, 133/1 made 40 waited 408 +201, 133/1 made 42 waited 411 +201, !134/1 made 40 waited 393 +200, 133/1 made 41 waited 415 +203
+chromium notches split50 0: 6/6  133/1 +202, 133/1 +202, 133/1 +206, 133/1 +205, 133/1 +204, 133/1 +200
+chromium notches split50 260: 6/6  133/1 made 43 waited 253 +201, 133/1 made 42 waited 269 +206, 133/1 made 42 waited 274 +202, 133/1 made 43 waited 276 +206, 133/1 made 41 waited 269 +202, 133/1 made 42 waited 271 +205
+chromium notches split50 400: 6/6  133/1 made 42 waited 438 +202, 133/1 made 42 waited 384 +201, 133/1 made 41 waited 399 +203, 133/1 made 41 waited 417 +206, 133/1 made 41 waited 399 +203, 133/1 made 42 waited 381 +204
+chromium zoom none 0: 6/6  42/1 +200, 42/1 +201, 42/1 +201, 42/1 +200, 42/1 +201, 42/1 +200
+chromium zoom none 260: 6/6  42/1 made 16 waited 931 +200, 42/1 made 8 waited 907 +200, 42/1 made 8 waited 1020 +200, 42/1 made 16 waited 891 +201, 42/1 made 8 waited 977 +200, 42/1 made 8 waited 1340 +200
+chromium zoom none 400: 6/6  42/1 made 8 waited 1169 +200, 42/1 made 16 waited 1035 +200, 42/1 made 16 waited 1020 +209, 42/1 made 16 waited 1296 +200, 42/1 made 16 waited 1020 +200, 42/1 made 16 waited 1069 +202
+chromium zoom split50 0: 6/6  42/1 +201, 42/1 +200, 42/1 +214, 42/1 +201, 42/1 +201, 42/1 +201
+chromium zoom split50 260: 6/6  42/1 made 16 waited 904 +202, 42/1 made 16 waited 899 +200, 42/1 made 8 waited 1062 +200, 42/1 made 16 waited 965 +203, 42/1 made 16 waited 1054 +200, 42/1 made 16 waited 1063 +200
+chromium zoom split50 400: 6/6  42/1 made 16 waited 1035 +202, 42/1 made 8 waited 1183 +200, 42/1 made 16 waited 1104 +201, 42/1 made 16 waited 1134 +202, 42/1 made 16 waited 1644 +202, 42/1 made 8 waited 1764 +202
+chromium drag none 0: 6/6  45/1 +200, 45/1 +200, 45/1 +201, 45/1 +200, 45/1 +200, 45/1 +200
+chromium drag none 260: 6/6  45/1 +200, 45/1 +200, 45/1 +200, 45/1 +200, 45/1 +200, 45/1 +201
+chromium drag none 400: 6/6  45/1 +202, 45/1 +200, 45/1 +201, 45/1 +200, 45/1 +200, 45/1 +200
+chromium drag split50 0: 6/6  45/1 +201, 45/1 +201, 45/1 +201, 45/1 +203, 45/1 +200, 45/1 +202
+chromium drag split50 260: 6/6  45/1 +201, 45/1 +202, 45/1 +201, 45/1 +201, 45/1 +205, 45/1 +205
+chromium drag split50 400: 6/6  45/1 +208, 45/1 +202, 45/1 +201, 45/1 +201, 45/1 +201, 45/1 +203
+
+## x-firefox
+firefox small none 260: 6/8  44/1 made 35 waited 252 +201, 44/1 made 290 waited -16 +205, 44/1 made 290 waited -37 +202, 44/1 made 32 waited 253 +211, 44/1 made 286 waited -24 +208, !44/2 made 301 waited -19 +203, !44/2 made 310 waited -19 +204, 44/1 made 33 waited 252 +202
+firefox small split50 260: 8/8  44/1 made 43 waited 249 +201, 44/1 made 38 waited 256 +203, 44/1 made 268 waited -19 +200, 44/1 made 34 waited 254 +204, 44/1 made 286 waited -32 +201, 44/1 made 28 waited 249 +200, 44/1 made 308 waited -21 +204, 44/1 made 61 waited 244 +204
+firefox notches none 260: 7/8  133/1 made 46 waited 237 +204, 133/1 made 294 waited -23 +201, 133/1 made 315 waited -41 +200, 133/1 made 295 waited -24 +201, 133/1 made 309 waited -37 +201, 133/1 made 52 waited 242 +201, 133/1 made 14 waited 241 +200, !135/1 made 309 waited -11 +201
+firefox notches split50 260: 8/8  133/1 made 306 waited -65 +203, 133/1 made 316 waited -46 +202, 133/1 made 297 waited -27 +204, 133/1 made 36 waited 253 +202, 133/1 made 28 waited 244 +205, 133/1 made 280 waited -30 +200, 133/1 made 53 waited 243 +201, 133/1 made 313 waited -19 +202
+
+## x-webkit
+webkit small none 260: 7/8  44/1 made 317 waited -51 +201, 44/1 made 306 waited -39 +200, 44/1 made 283 waited -29 +200, 44/1 made 279 waited -11 +202, !44/2 made 294 waited -16 +200, 44/1 made 287 waited -17 +205, 44/1 made 269 waited -15 +201, 44/1 made 295 waited -25 +201
+webkit small split50 260: 8/8  44/1 made 300 waited -28 +203, 44/1 made 286 waited -15 +200, 44/1 made 293 waited -21 +206, 44/1 made 298 waited -25 +203, 44/1 made 290 waited -14 +205, 44/1 made 287 waited -13 +202, 44/1 made 291 waited -14 +200, 44/1 made 290 waited -15 +200
+webkit notches none 260: 8/8  133/1 made 291 waited -17 +201, 133/1 made 289 waited -15 +202, 133/1 made 287 waited -13 +203, 133/1 made 289 waited -20 +208, 133/1 made 286 waited -11 +201, 133/1 made 278 waited -7 +200, 133/1 made 287 waited -15 +200, 133/1 made 298 waited -27 +200
+webkit notches split50 260: 8/8  133/1 made 294 waited -18 +206, 133/1 made 290 waited -17 +206, 133/1 made 290 waited -17 +201, 133/1 made 295 waited -21 +200, 133/1 made 290 waited -23 +200, 133/1 made 288 waited -12 +204, 133/1 made 288 waited -19 +203, 133/1 made 305 waited -47 +204

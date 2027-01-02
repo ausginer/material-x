@@ -1,0 +1,35 @@
+--- a/useScrolling.ts
++++ b/useScrolling.ts
+@@ -145,0 +146,3 @@
++  // The way of the scroll that the field's own one replaced, which goes on for a
++  // while: -1, 1 or 0, and undefined until the next scroll event tells.
++  let carried: number | undefined = 0;
+@@ -337,0 +341 @@
++    carried = 0;
+@@ -414,0 +419,11 @@
++    // A replaced scroll turns back before it ends, so one that has stopped
++    // beyond the destination is the user's.
++    if (
++      destination !== null &&
++      carried &&
++      (scroller.scrollTop - destination * rowHeight()) * carried >= 1
++    ) {
++      destination = null;
++      take(middle);
++    }
++
+@@ -458,0 +474 @@
++    const isGoingOn = isMoving();
+@@ -470,0 +487 @@
++    carried = isGoingOn ? undefined : 0;
+@@ -531,0 +549 @@
++    const sign = Math.sign(scroller.scrollTop - top);
+@@ -542 +560,7 @@
+-      nearest = Math.min(nearest, left);
++      carried ??= sign;
++
++      if (sign !== carried) {
++        carried = 0;
++      }
++
++      nearest = carried ? left : Math.min(nearest, left);

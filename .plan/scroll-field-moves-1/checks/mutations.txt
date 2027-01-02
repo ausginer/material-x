@@ -1,0 +1,213 @@
+#1291's were read at 78ff69c33, before the repair, which doesn't change those lines. #1271's are of useScrolling.ts at 35d276881.
+K1 to K3, K6, K9 and K11 to K18 were read one line earlier, when the notches' place was also limited to the first number. A mutation of
+that line had no effect, so it is gone. Their counts are of 48 rows, and the others' of 52. All ran in Chromium. K22 ran with the rows "right after the lowest number", and the others with "A list that the page changes".
+"-" is the code, and "+" the mutation.
+
+#1291, rows "A finger", at 78ff69c33
+  setDisabled forgets the finger again (the code before)
+    Fails: should stay under it while it rests after the page disables the field and enables it again, and give one change
+  a finger's move doesn't end the hold while a change is owed (the issue's mutation)
+    Fails: the same row
+  the finger also holds the change of a disabled field back
+    Fails: should not hold the change back while it stays down; ... while it moves on
+  a finger that leaves a disabled field counts as down
+    Fails: should go to its number after a finger that left while the field was disabled
+
+#1271, rows "A list that the page changes during a movement", and K22 "The glide of a notch"
+
+K1 every changed list is drawn anew | Tests  30 failed | 18 passed | 89 skipped (137)
+    should go on with a scroll when the page changes the highest number
+    should go on with a scroll when the page changes the lowest number
+    should go on with a scroll when the page changes the repetition
+    should go on by the new steps when the page changes the step
+    should go as far with a wheel as without the page when it changes the highest number
+    should go as far with a wheel as without the page when it changes the lowest number
+    should go as far with a wheel as without the page when it changes the repetition
+    should go as far with a fling as the browser when the page changes the highest number
+    should go as far with a fling as the browser when the page changes the lowest number
+    should go as far with a fling as the browser when the page changes the repetition
+    should stay under a finger when the page changes the highest number
+    should stay under a finger when the page changes the lowest number
+    should stay under a finger when the page changes the repetition
+    should not move the scroll position when the page changes the highest number
+    should not move the scroll position when the page changes the lowest number
+    should not move the scroll position when the page changes the repetition
+    should not move the scroll position when the page changes the step
+    should end a wheel towards the start on 37 when the lowest number becomes 0 for 37 during it
+    should not jump at a key that goes to a number added before the first one
+    should go on with its own way from before the number that the list now begins at
+    should go one number after a small step when the page changes the lowest number after it
+    should stay on its number near the end when the page takes the first ones away
+  - if (isKept && isPlaced && !hold && isMoving()) {
+  + if (isKept && isPlaced && !hold && false) {
+
+K2 a list keeps its places at rest too | Tests  2 failed | 46 passed | 89 skipped (137)
+    should reach the first number at once after the page changed it twice at rest
+    should reach the first number at once when the page changes it during a movement and right after it
+  - if (isKept && isPlaced && !hold && isMoving()) {
+  + if (isKept && isPlaced && !hold) {
+
+K3 the own way is no movement | Tests  1 failed | 47 passed | 89 skipped (137)
+    should go on with its own way from before the number that the list now begins at
+  - isTouched || destination !== null || rest !== undefined
+  + isTouched || rest !== undefined
+
+K4 a finger that is down is no movement | Tests  1 failed | 51 passed | 89 skipped (141)
+    should not move under a finger that rests when the page changes the lowest number
+  - isTouched || destination !== null || rest !== undefined
+  + destination !== null || rest !== undefined
+
+K5 a field that has not stood still is no movement | Tests  19 failed | 33 passed | 89 skipped (141)
+    should go on with a scroll when the page changes the highest number
+    should go on with a scroll when the page changes the lowest number
+    should go on with a scroll when the page changes the repetition
+    should go on by the new steps when the page changes the step
+    should go as far with a wheel as without the page when it changes the highest number
+    should go as far with a wheel as without the page when it changes the lowest number
+    should go as far with a wheel as without the page when it changes the repetition
+    should go as far with a fling as the browser when the page changes the highest number
+    should go as far with a fling as the browser when the page changes the lowest number
+    should go as far with a fling as the browser when the page changes the repetition
+    should not move the scroll position when the page changes the highest number
+    should not move the scroll position when the page changes the lowest number
+    should not move the scroll position when the page changes the repetition
+    should not move the scroll position when the page changes the step
+    should end a wheel towards the start on 37 when the lowest number becomes 0 for 37 during it
+    should stop a scroll at the number that the list now begins at
+    should not jump at a key that goes to a number added before the first one
+    should go one number after a small step when the page changes the lowest number after it
+    should stay on its number near the end when the page takes the first ones away
+  - isTouched || destination !== null || rest !== undefined
+  + isTouched || destination !== null
+
+K6 a number that the field holds goes on | Tests  1 failed | 47 passed | 89 skipped (137)
+    should reach the first number at once after the page changed it twice at rest
+  - if (isKept && isPlaced && !hold && isMoving()) {
+  + if (isKept && isPlaced && isMoving()) {
+
+K7 the rows keep their places after the movement | Tests  1 failed | 51 passed | 89 skipped (141)
+    should reach the numbers that the page added before the first one with the next notch
+  - places !== countPlaces() ||
+  + 
+
+K8 a scroll goes on past the first number | Tests  1 failed | 51 passed | 89 skipped (141)
+    should stop a scroll at the number that the list now begins at
+  - if (scroller.scrollTop < firstPlace() * rowHeight() - 1) {
+  + if (false) {
+
+K9 the own way ends at the first number too | Tests  1 failed | 47 passed | 89 skipped (137)
+    should go on with its own way from before the number that the list now begins at
+  - if (destination !== null) {
+          const left
+  + if (scroller.scrollTop < firstPlace() * rowHeight() - 1) {
+          present();
+          return;
+        }
+    
+        if (destination !== null) {
+          const left
+
+K10 the first place is always 0 | Tests  3 failed | 49 passed | 89 skipped (141)
+    should stop a scroll at the number that the list now begins at
+    should stay on the number that the list now begins at after a notch during its own way towards the start
+    should stay on the number that the list now begins at after a small step towards the start
+  - (rows.isLooping ? 0 : Math.max(0, -base))
+  + 0
+
+K11 a key goes only to a place of the container | Tests  1 failed | 47 passed | 89 skipped (137)
+    should not jump at a key that goes to a number added before the first one
+  - || next < 0 || next >= places
+  + 
+
+K12 a key to such a number jumps | Tests  2 failed | 46 passed | 89 skipped (137)
+    should go as far with a fling as the browser when the page changes the highest number
+    should not jump at a key that goes to a number added before the first one
+  - place(indexAt(next - last), scroller.scrollTop / rowHeight() - middle)
+  + place(indexAt(next - last))
+
+K13 the event of the field's own new places is a movement | Tests  1 failed | 47 passed | 89 skipped (137)
+    should reach the first number at once when the page changes it during a movement and right after it
+  - if (!isMoving() && scroller.scrollTop === top) {
+  + if (false) {
+
+K14 a row without a place is not drawn | Tests  1 failed | 47 passed | 89 skipped (137)
+    should reach a number that the page added before the first one with a press in the field
+  - rows.isLooping || (base + place >= 0 && base + place < rows.count)
+  + place >= 0 && place < places && (rows.isLooping || (base + place >= 0 && base + place < rows.count))
+
+K15 a press outside goes only to a place of the container | Tests  1 failed | 47 passed | 89 skipped (137)
+    should reach a number that the page added before the first one with a press above it
+  - move(Math.round((scroller.scrollTop + edge) / rowHeight()) - from)
+  + move(clamp(Math.round((scroller.scrollTop + edge) / rowHeight()), 0, places - 1) - from)
+
+K16 the time of the rest is not over at its end | Tests  2 failed | 46 passed | 89 skipped (137)
+    should reach the first number at once after the page changed it twice at rest
+    should reach the first number at once when the page changes it during a movement and right after it
+  - rest = undefined;
+  + 
+
+K17 the row in the middle is taken for the chosen one | Tests  1 failed | 47 passed | 89 skipped (137)
+    should reach the numbers that the page added before the first one with a key
+  - setBase(index - chosen)
+  + setBase(index - middle)
+
+K18 the rows are not drawn again | Tests  3 failed | 45 passed | 89 skipped (137)
+    should go as far with a wheel as without the page when it changes the highest number
+    should go as far with a fling as the browser when the page changes the highest number
+    should reach a number that the page added before the first one with a press in the field
+  - redraw(middle);
+          } else if (isPlaced)
+  + } else if (isPlaced)
+
+K19 a notch aims before the first number | Tests  1 failed | 51 passed | 89 skipped (141)
+    should stay on the number that the list now begins at after a notch during its own way towards the start
+  - return clamp(next, firstPlace(), places - 1)
+  + return clamp(next, 0, places - 1)
+
+K20 a small step aims before the first number | Tests  1 failed | 51 passed | 89 skipped (141)
+    should stay on the number that the list now begins at after a small step towards the start
+  - clamp(start + Math.sign(delta), firstPlace(), places - 1)
+  + clamp(start + Math.sign(delta), 0, places - 1)
+
+K21 the change that is owed is forgotten | Tests  19 failed | 33 passed | 89 skipped (141)
+    should give its change after a key when the page changes the highest number
+    should give its change after a key when the page changes the lowest number
+    should give its change after a key when the page changes the repetition
+    should go on with a scroll when the page changes the highest number
+    should go on with a scroll when the page changes the lowest number
+    should go on with a scroll when the page changes the repetition
+    should go as far with a wheel as without the page when it changes the highest number
+    should go as far with a wheel as without the page when it changes the lowest number
+    should go as far with a wheel as without the page when it changes the repetition
+    should go as far with a fling as the browser when the page changes the highest number
+    should go as far with a fling as the browser when the page changes the lowest number
+    should go as far with a fling as the browser when the page changes the repetition
+    should stay under a finger when the page changes the highest number
+    should stay under a finger when the page changes the lowest number
+    should stay under a finger when the page changes the repetition
+    should end a wheel towards the start on 38 when the lowest number becomes 38 for 0 during it
+    should go on with its own way from before the number that the list now begins at
+    should reach the first number at once when the page changes it during a movement and right after it
+    should still give the change of a field that the page disables too
+  - isMoved &&= isKept;
+  + isMoved = false;
+
+K22 a wheel is asked from the old place at rest | Tests  4 failed
+    should go on to 43 right after the lowest number became 3 for 5 at rest
+    should go on to 43 right after the lowest number became 5 for 7 at rest
+    should go on to 37 right after the lowest number became 7 for 5 at rest
+    should go on to 37 right after the lowest number became 5 for 3 at rest
+  - rested = middle;
+        destination = null;
+        turn = undefined;
+  + destination = null;
+        turn = undefined;
+
+K23 the value of another list counts as the user's | Tests  2 failed | 50 passed | 89 skipped (141)
+    should end a scroll on the number that the new list gives, with no event for it
+    should end a wheel on the number that the new list gives, with no event for it
+  - show(nextRows, nextIndex, isKept) {
+  + show(nextRows, nextIndex, isKept) { isKept = true;
+
+A fling row failed with K7 and K12 in the first reading also because of the machine: it then asked that the field make no scroll before the
+browser's scrollend, and a page that does nothing fails that too when no frame comes for 200ms. The row doesn't ask it any more.

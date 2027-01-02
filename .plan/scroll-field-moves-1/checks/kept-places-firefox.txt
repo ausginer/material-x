@@ -1,0 +1,160 @@
+Outputs of probes/kept-places.ts on 2026-12-31, with material-x built from 6119a9f37. Other sessions worked at the same time, with a load of up to 85.
+The first line of each part has the engine, the variant and the part.
+
+# firefox 159.0, a real wheel, kept, each
+1 notch: no act
+    x5 43, change 43
+1 notch: another min
+    x5 43, change 43
+1 notch: loop, set and removed
+    x5 43, change 43
+3 quick notches: no act
+    x5 48, change 48
+3 quick notches: another min
+    x5 48, change 48
+3 quick notches: loop, set and removed
+    x5 48, change 48
+5 notches, 120ms apart: no act
+    x5 53, change 53
+5 notches, 120ms apart: another min
+    x5 53, change 53
+5 notches, 120ms apart: loop, set and removed
+    x5 53, change 53
+# firefox 159.0, a real wheel, kept, at-change
+a notch, min 5 for 5 in its change, and a notch 20ms after that
+    x5 46, change 43 + change 46
+a notch, min 5 for 5 in its change, and a notch 60ms after that
+    x5 46, change 43 + change 46
+a notch, min 5 for 5 in its change, and a notch 120ms after that
+    x5 46, change 43 + change 46
+a notch, min 4 for 5 in its change, and a notch 20ms after that
+    x4 46, change 43 + change 46
+    x1 43, change 43
+a notch, min 4 for 5 in its change, and a notch 60ms after that
+    x5 46, change 43 + change 46
+a notch, min 4 for 5 in its change, and a notch 120ms after that
+    x5 46, change 43 + change 46
+a notch, min 3 for 5 in its change, and a notch 20ms after that
+    x5 46, change 43 + change 46
+a notch, min 3 for 5 in its change, and a notch 60ms after that
+    x5 46, change 43 + change 46
+a notch, min 3 for 5 in its change, and a notch 120ms after that
+    x5 46, change 43 + change 46
+
+# firefox 159.0, a real wheel, before, at-change
+a notch, min 5 for 5 in its change, and a notch 20ms after that
+    x10 46, change 43 + change 46
+a notch, min 5 for 5 in its change, and a notch 60ms after that
+    x10 46, change 43 + change 46
+a notch, min 5 for 5 in its change, and a notch 120ms after that
+    x10 46, change 43 + change 46
+a notch, min 4 for 5 in its change, and a notch 20ms after that
+    x10 46, change 43 + change 46
+a notch, min 4 for 5 in its change, and a notch 60ms after that
+    x9 46, change 43 + change 46
+    x1 45, change 42 + change 45
+a notch, min 4 for 5 in its change, and a notch 120ms after that
+    x10 46, change 43 + change 46
+a notch, min 3 for 5 in its change, and a notch 20ms after that
+    x8 46, change 43 + change 46
+    x2 43, change 43
+a notch, min 3 for 5 in its change, and a notch 60ms after that
+    x9 46, change 43 + change 46
+    x1 43, change 43
+a notch, min 3 for 5 in its change, and a notch 120ms after that
+    x10 46, change 43 + change 46
+
+# firefox 159.0, a real wheel, kept, pair
+5 notches, 120ms apart, no act
+    x5 53, change 53
+5 notches, 120ms apart, min one more every 60ms
+    x5 53, change 53
+
+# firefox 159.0, a real wheel, kept, after-rest
+a notch down 20ms after min 5 became 5
+    x4 43, change 43
+a notch down 60ms after min 5 became 5
+    x4 43, change 43
+a notch down 120ms after min 5 became 5
+    x4 43, change 43
+a notch down 20ms after min 5 became 4
+    x4 43, change 43
+a notch down 60ms after min 5 became 4
+    x4 43, change 43
+a notch down 120ms after min 5 became 4
+    x4 43, change 43
+a notch down 20ms after min 5 became 3
+    x4 43, change 43
+a notch down 60ms after min 5 became 3
+    x4 43, change 43
+a notch down 120ms after min 5 became 3
+    x4 43, change 43
+a notch down 20ms after min 5 became 6
+    x4 43, change 43
+a notch down 60ms after min 5 became 6
+    x4 43, change 43
+a notch down 120ms after min 5 became 6
+    x4 43, change 43
+a notch down 20ms after min 5 became 7
+    x4 43, change 43
+a notch down 60ms after min 5 became 7
+    x4 43, change 43
+a notch down 120ms after min 5 became 7
+    x4 43, change 43
+a notch up 20ms after min 5 became 5
+    x4 37, change 37, back 39 to 38,38 to 37
+a notch up 60ms after min 5 became 5
+    x3 37, change 37, back 39 to 38,38 to 37
+    x1 37, change 37, back 38 to 37
+a notch up 120ms after min 5 became 5
+    x4 37, change 37, back 39 to 38,38 to 37
+a notch up 20ms after min 5 became 4
+    x4 37, change 37, back 39 to 38,38 to 37
+a notch up 60ms after min 5 became 4
+    x4 37, change 37, back 39 to 38,38 to 37
+a notch up 120ms after min 5 became 4
+    x4 37, change 37, back 39 to 38,38 to 37
+a notch up 20ms after min 5 became 3
+    x4 37, change 37, back 39 to 38,38 to 37
+a notch up 60ms after min 5 became 3
+    x4 37, change 37, back 39 to 38,38 to 37
+a notch up 120ms after min 5 became 3
+    x4 37, change 37, back 39 to 38,38 to 37
+a notch up 20ms after min 5 became 6
+    x4 37, change 37, back 39 to 38,38 to 37
+a notch up 60ms after min 5 became 6
+    x4 37, change 37, back 39 to 38,38 to 37
+a notch up 120ms after min 5 became 6
+    x4 37, change 37, back 39 to 38,38 to 37
+a notch up 20ms after min 5 became 7
+    x4 37, change 37, back 39 to 38,38 to 37
+a notch up 60ms after min 5 became 7
+    x4 37, change 37, back 39 to 38,38 to 37
+a notch up 120ms after min 5 became 7
+    x4 37, change 37, back 39 to 38,38 to 37
+
+# firefox 159.0, a real wheel, kept, at-change
+a notch, min 5 for 5 in its change, and a notch 20ms after that
+    x5 46, change 43 + change 46
+a notch, min 5 for 5 in its change, and a notch 60ms after that
+    x5 46, change 43 + change 46
+a notch, min 5 for 5 in its change, and a notch 120ms after that
+    x5 46, change 43 + change 46
+a notch, min 4 for 5 in its change, and a notch 20ms after that
+    x5 46, change 43 + change 46
+a notch, min 4 for 5 in its change, and a notch 60ms after that
+    x5 46, change 43 + change 46
+a notch, min 4 for 5 in its change, and a notch 120ms after that
+    x5 46, change 43 + change 46
+a notch, min 3 for 5 in its change, and a notch 20ms after that
+    x5 46, change 43 + change 46
+a notch, min 3 for 5 in its change, and a notch 60ms after that
+    x5 46, change 43 + change 46
+a notch, min 3 for 5 in its change, and a notch 120ms after that
+    x5 46, change 43 + change 46
+
+# firefox 159.0, a real wheel, kept, pair
+5 notches, 120ms apart, no act
+    x2 53, change 53
+5 notches, 120ms apart, min one more every 60ms
+    x2 53, change 53

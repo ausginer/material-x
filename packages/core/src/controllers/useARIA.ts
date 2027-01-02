@@ -24,15 +24,17 @@ const ownWriters = new WeakMap<
 >();
 
 /**
- * Sets the component's own value of an `aria-*` attribute of `target`.
+ * Sets the component's own value of an `aria-*` attribute of `target`, which
+ * `target` has while the page gives it none through the host. Use it in place
+ * of `setAttribute` on an element that {@link useARIA} writes to, where the
+ * value is otherwise lost when the host's attribute changes.
  *
- * If {@link useARIA} mirrors a host to `target`, the value is kept, and
- * `target` has it while the mirrored value is `null`. The mirrored value is the
- * transformer's answer, or the host's value if there is no transformer. If no
- * host is mirrored to `target`, the value is written to it.
+ * The own value is kept, and `target` has it while the mirrored value is
+ * `null`. The mirrored value is the transformer's answer, or the host's value
+ * if there is no transformer. If no host is mirrored to `target`, the value is
+ * written to it.
  *
- * @remarks Call it after {@link useARIA}. A value set before is written, but
- * isn't kept.
+ * Call it after {@link useARIA}. A value set before is written, but isn't kept.
  *
  * @param target - The element that has the attribute.
  * @param name - The `aria-*` attribute name.
@@ -53,29 +55,38 @@ export function setOwnARIA(
 }
 
 /**
- * Synchronizes `aria-*` attributes from a host element to a target element.
+ * Mirrors the `aria-*` attributes that a page writes on a component's host to
+ * the element in its shadow tree that assistive technology reads, such as its
+ * native button. Without it, the page's `aria-label` on the host doesn't name
+ * the button.
  *
- * Each change of a host's `aria-*` attribute is written to the target in a
- * microtask, or at the next connect if that is first. A call of
- * {@link setOwnARIA} for that name before then writes it at once, and the
- * microtask or the connect writes it again. It doesn't matter whether the host
- * is connected. An attribute that the host loses is transformed from `null`.
- * The host's current `aria-*` attributes are also copied on each connect.
+ * In this example, a component's constructor mirrors its host to its `button`,
+ * and gives the button a pressed state of its own:
  *
- * If the transformed value is `null`, the target has the component's own value,
- * set through {@link setOwnARIA}, or no attribute if there is none. Otherwise
- * it has the transformed value, whatever the order in which the host's
- * attribute and the own value changed.
+ * ```ts given host: import('../element.ts').ControlledElement, button: HTMLButtonElement
+ * useARIA(host, button);
+ * setOwnARIA(button, 'aria-pressed', 'false');
+ * ```
  *
- * A value that is written to the target in any other way isn't kept, and the
- * last write stands. A connect doesn't remove what was written to the target
- * after the host's loss was written, nor an `aria-*` attribute that the host
- * has never had. Attributes outside the `aria-*` namespace are ignored.
+ * The button has the host's `aria-pressed` while the host has one, and `false`
+ * otherwise, whatever the order in which the two change.
  *
- * @param host - The host element whose `aria-*` attributes should be observed.
- * @param target - The target element that receives the synchronized values.
- * @param transform - Optional transformer applied before each write. Defaults
- *   to an identity transform.
+ * - An attribute that the host already has when you call the function is written
+ *   to `target` when the host connects. So read `target` after the connect.
+ * - A later change of the host's attribute is written in a microtask, or when the
+ *   host connects if that is first. So read `target` after that. For a change, it
+ *   doesn't matter whether the host is connected.
+ * - Set the component's own values with {@link setOwnARIA}. A value that is
+ *   written to `target` in another way isn't kept: the last write stands, and
+ *   each connect writes the host's attributes again. Where {@link setOwnARIA}
+ *   can't be used, as for element references, write the value again after each
+ *   connect and each change of the host's attribute.
+ * - Attributes outside the `aria-*` namespace, such as `role`, aren't mirrored.
+ *
+ * @param host - The host element whose `aria-*` attributes are mirrored.
+ * @param target - The element that receives the values.
+ * @param transform - Changes each value before it is written, or withholds it
+ *   by returning `null`. By default, the host's value is written as it is.
  */
 export function useARIA(
   host: ControlledElement,
