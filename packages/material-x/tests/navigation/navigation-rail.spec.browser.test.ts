@@ -6,6 +6,7 @@ import {
   paintedColor,
   pixels,
   resolveComputed,
+  settleAnimations,
 } from '../browser.ts';
 import { focusFirst } from '../focus-indicator.ts';
 import {
@@ -1086,7 +1087,7 @@ describe('mx-navigation-rail FAB', () => {
   it('should let a page’s --md-fab-level on the FAB win', async () => {
     const { fab } = await createRail({ fab: true });
     fab!.style.setProperty('--md-fab-level', '3');
-    await nextFrame();
+    await settleAnimations(fab!);
 
     expect(drawsNoShadow(getComputedStyle(buttonBox(fab!)).boxShadow)).toBe(
       false,
@@ -1127,7 +1128,7 @@ describe('mx-navigation-rail link FAB', () => {
   it('should let a page’s --md-fab-level on mx-link-fab win', async () => {
     const { fab } = await createRail({ fab: true, fabTag: 'mx-link-fab' });
     fab!.style.setProperty('--md-fab-level', '3');
-    await nextFrame();
+    await settleAnimations(fab!);
 
     expect(drawsNoShadow(getComputedStyle(buttonBox(fab!)).boxShadow)).toBe(
       false,
