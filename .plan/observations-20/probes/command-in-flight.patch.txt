@@ -1,0 +1,44 @@
+diff --git a/packages/material-x/tests/support/playwright-commands.ts b/packages/material-x/tests/support/playwright-commands.ts
+index 24c63b5ec..769e82773 100644
+--- a/packages/material-x/tests/support/playwright-commands.ts
++++ b/packages/material-x/tests/support/playwright-commands.ts
+@@ -56,8 +56,38 @@ commands.emulateReducedMotion = async (reduced) => {
+   // the next style computation it misses a change of the setting: the root keeps
+   // its old style (#671). A style that is up to date isn't computed again, so
+   // this reads the one of a new element.
+-  resolveComputed('color', 'red');
++  const probe = (globalThis as any).probe671 ?? { delay: 0, again: false, times: [] };
++  const query = matchMedia('(prefers-reduced-motion: reduce)');
++  const expectsChange = query.matches !== reduced;
++  const start = performance.now();
++  let last = start;
++  let computations = 0;
++  const compute = () => {
++    last = performance.now();
++    computations += 1;
++    resolveComputed('color', 'red');
++  };
++  query.addEventListener('change', () => {
++    probe.times.push({ sinceFirst: performance.now() - start, sinceLast: performance.now() - last, computations });
++  }, { once: true });
++  compute();
++  let isDone = !expectsChange;
++  const channel = new MessageChannel();
++  let flipSeen = false;
++  channel.port1.onmessage = () => {
++    if (query.matches === reduced && !flipSeen) { flipSeen = true; (probe.gaps ??= []).push(performance.now() - last); }
++    if (!isDone && query.matches !== reduced) {
++      compute();
++      channel.port2.postMessage(0);
++    }
++  };
++  if (probe.again) channel.port2.postMessage(0);
++  if (probe.delay && probe.armed) {
++    probe.armed = false;
++    await new Promise((resolve) => { setTimeout(resolve, probe.delay); });
++  }
+   await playwright.emulateReducedMotion(reduced);
++  isDone = true;
+ };
+ 
+ const heldKeys = new Set<string>();

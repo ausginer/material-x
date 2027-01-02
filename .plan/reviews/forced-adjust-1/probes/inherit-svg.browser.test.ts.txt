@@ -1,0 +1,77 @@
+/* Ran as packages/material-x/tests/forced-colors/zzInheritSvg.browser.test.ts. It writes its readings to the repository's root. */
+import { expect, it } from 'vitest';
+import { commands, server } from 'vitest/browser';
+import { capture } from '../browser.ts';
+import '../../src/icon/icon.ts';
+import '../../src/button/icon-button.ts';
+import '../../src/list/list.ts';
+import '../../src/list/list-button-item.ts';
+import '../../src/list/list-link-item.ts';
+import '../../src/select/select.ts';
+import '../../src/select/option.ts';
+import '../../src/button/switch-button.ts';
+import '../../src/button/switch-icon-button.ts';
+import '../../src/chip/filter-chip.ts';
+import '../../src/navigation/navigation-bar.ts';
+import '../../src/navigation/navigation-rail.ts';
+import '../../src/navigation/navigation-item.ts';
+const svg = (c: string, s: string, fill = 'currentColor') => '<svg class="m ' + c + '" ' + s + ' width="20" height="20" viewBox="0 0 20 20" fill="' + fill + '"><path d="M0 0h20v20H0z"/></svg>';
+const KINDS: Record<string, (s: string) => string> = {
+  'svg, uncolored': (s) => svg('', s),
+  'svg, color': (s) => svg('c', s),
+  'svg, fill': (s) => svg('f', s),
+  'svg in an assigned span, color': (s) => '<span ' + s + '>' + svg('c', '') + '</span>',
+  'text block, color and background': (s) => '<span class="m c b" ' + s + ' style="display:inline-block;width:20px;height:20px"></span>',
+};
+type Row = [string, (a: string, c: (s: string) => string) => string, string];
+const item = (tag: string, slot: string, more = ''): Row => [tag + ' ' + (slot || 'label'), (a, c) => '<mx-list><' + tag + ' class="x" ' + more + ' ' + a + '>' + c(slot && 'slot="' + slot + '"') + (slot ? 'One' : '') + '</' + tag + '></mx-list>', 'selected'];
+const ROWS: Row[] = [
+  item('mx-list-button-item', ''), item('mx-list-button-item', 'lead'), item('mx-list-button-item', 'trail'), item('mx-list-button-item', 'actions'),
+  item('mx-list-link-item', 'lead', 'href="#a"'),
+  ['avatar in mx-list-button-item', (a, c) => '<mx-list><mx-list-button-item class="x" ' + a + '><div slot="lead" data-avatar>' + c('') + '</div>One</mx-list-button-item></mx-list>', 'selected'],
+  ['mx-switch-button label', (a, c) => '<mx-switch-button class="x" ' + a + '>' + c('') + '</mx-switch-button>', 'checked'],
+  ['mx-switch-button icon', (a, c) => '<mx-switch-button class="x" ' + a + '>' + c('slot="icon"') + 'One</mx-switch-button>', 'checked'],
+  ['mx-switch-icon-button', (a, c) => '<mx-switch-icon-button class="x" aria-label="a" ' + a + '>' + c('') + '</mx-switch-icon-button>', 'checked'],
+  ['mx-filter-chip label', (a, c) => '<mx-filter-chip class="x" ' + a + '>' + c('') + '</mx-filter-chip>', 'selected'],
+  ['mx-navigation-item icon, bar', (a, c) => '<mx-navigation-bar><mx-navigation-item class="x" href="#a" ' + a + '>' + c('slot="icon"') + 'One</mx-navigation-item></mx-navigation-bar>', 'selected'],
+  ['mx-navigation-item label, horizontal bar', (a, c) => '<mx-navigation-bar layout="horizontal"><mx-navigation-item class="x" href="#a" ' + a + '>' + c('') + '</mx-navigation-item></mx-navigation-bar>', 'selected'],
+  ['mx-navigation-item icon, rail', (a, c) => '<mx-navigation-rail><mx-navigation-item class="x" href="#a" ' + a + '>' + c('slot="icon"') + 'One</mx-navigation-item></mx-navigation-rail>', 'selected'],
+  ['mx-navigation-item label, expanded rail', (a, c) => '<mx-navigation-rail expanded><mx-navigation-item class="x" href="#a" ' + a + '>' + c('') + '</mx-navigation-item></mx-navigation-rail>', 'selected'],
+];
+it('inherit svg', { tags: ['playwright'], timeout: 400000 }, async () => {
+  await commands.emulateForcedColors(true);
+  const style = document.createElement('style');
+  style.textContent = '.c{color:#f90}.f{fill:#f90}.b{background:#c00}@media (forced-colors: active){.c,.f{color:inherit}.b{background:none}}';
+  document.head.append(style);
+  const wait = (n: number) => new Promise((r) => setTimeout(r, n));
+  const out = ['##### ' + server.browser];
+  const pixel = async (e: Element) => {
+    const r = e.getBoundingClientRect();
+    if (!r.width) return 'not drawn';
+    const box = e.closest('.box') as HTMLElement;
+    const b = box.getBoundingClientRect();
+    const d = await capture(box);
+    const sx = d.width / b.width, sy = d.height / b.height;
+    const at = (x: number, y: number) => { const i = (Math.floor(y * sy) * d.width + Math.floor(x * sx)) * 4; return [...d.data.slice(i, i + 3)].join(','); };
+    return at(r.x - b.x + r.width / 2, r.y - b.y + r.height / 2) + ' beside ' + at(r.x - b.x - 2, r.y - b.y + r.height / 2);
+  };
+  const mount = (html: string) => { const box = document.createElement('div'); box.className = 'box'; box.style.cssText = 'padding:8px;width:360px;contain:paint'; box.innerHTML = html; document.body.append(box); return box; };
+  for (const [tag, html, on] of ROWS) for (const [kind, c] of Object.entries(KINDS)) {
+    const cells: string[] = [];
+    for (const a of ['', on, 'disabled', on + ' disabled']) {
+      const box = mount(html(a, c)); await wait(350);
+      const m = box.querySelector('.m')!;
+      cells.push((a || 'rest') + ': ' + getComputedStyle(m).color + ' drawn ' + await pixel(m));
+      box.remove();
+    }
+    const box = mount(html('', c)); await wait(350);
+    await pixel(box.querySelector('.m')!);
+    box.querySelector('.x')!.toggleAttribute(on, true); await wait(450);
+    cells.push('became ' + on + ': drawn ' + await pixel(box.querySelector('.m')!));
+    box.remove();
+    out.push(tag + ' | ' + kind + ' | ' + cells.join(' | '));
+  }
+  style.remove();
+  await server.commands.writeFile('../../zz-svg-' + server.browser + '.txt', out.join('\n') + '\n');
+  expect(out.length).toBeGreaterThan(1);
+});

@@ -1,0 +1,59 @@
+/*
+ * Ran as packages/material-x/tests/forced-colors/zzPair.browser.test.ts, in Chromium and Firefox.
+ * 1. Content that the page doesn't color in a selected filter chip's icon slot.
+ * 2. Text on a background of the page that takes `color: inherit; background: none` under forced colors.
+ */
+import { expect, it } from 'vitest';
+import { commands, server } from 'vitest/browser';
+import '../../src/icon/icon.ts';
+import '../../src/list/list.ts';
+import '../../src/list/list-button-item.ts';
+import '../../src/select/select.ts';
+import '../../src/button/switch-button.ts';
+import '../../src/chip/filter-chip.ts';
+
+it('pair', { tags: ['playwright'], timeout: 120000 }, async () => {
+  const out = ['##### ' + server.browser];
+  const sysOf = () => ['Canvas', 'CanvasText', 'Highlight', 'HighlightText', 'GrayText'].map((n) => {
+    const e = document.createElement('i');
+    e.style.cssText = 'forced-color-adjust:none;color:' + n;
+    document.body.append(e);
+    const c = getComputedStyle(e).color;
+    e.remove();
+    return [n, c] as const;
+  });
+  await commands.emulateForcedColors(true);
+  const sys = sysOf();
+  out.push(JSON.stringify(Object.fromEntries(sys)));
+  const name = (c: string) => sys.filter(([, v]) => v === c).map(([n]) => n).join('/') || c;
+  const read = async (html: string, sel: string) => {
+    const box = document.createElement('div');
+    box.innerHTML = html;
+    document.body.append(box);
+    await new Promise((r) => setTimeout(r, 700));
+    const e = box.querySelector(sel)!;
+    const s = getComputedStyle(e);
+    const host = box.querySelector('mx-filter-chip')?.shadowRoot!.querySelector('.host');
+    const r = 'color ' + name(s.color) + ', background ' + name(s.backgroundColor) + ', adjust ' + s.forcedColorAdjust + (host ? ', container ' + name(getComputedStyle(host).backgroundColor) : '');
+    box.remove();
+    return r;
+  };
+  out.push('--- uncolored content of a filter chip');
+  for (const [kind, c] of Object.entries({ 'mx-icon in icon': '<mx-icon class="t" slot="icon">M</mx-icon>A', 'span in icon': '<span class="t" slot="icon">M</span>A', 'svg in icon': '<svg class="t" slot="icon" width="18" height="18"><rect width="18" height="18" fill="currentColor"/></svg>A', 'span in the label': '<span class="t">A</span>' }))
+    for (const a of ['', 'selected', 'disabled', 'selected disabled']) out.push(kind + ' | ' + (a || 'rest') + ' | ' + await read('<mx-filter-chip ' + a + '>' + c + '</mx-filter-chip>', '.t'));
+  const style = document.createElement('style');
+  style.textContent = '.c{color:#ff0;background:#c00}@media (forced-colors: active){.c{color:inherit;background:none}}';
+  document.head.append(style);
+  out.push('--- text on a background of the page, with the pair');
+  const C: Record<string, (a: string) => string> = {
+    'span in mx-list-button-item': (a) => '<mx-list><mx-list-button-item ' + a + '><span class="c">A</span></mx-list-button-item></mx-list>',
+    'the avatar itself in mx-list-button-item': (a) => '<mx-list><mx-list-button-item ' + a + '><span class="c" slot="lead" data-avatar>A</span>One</mx-list-button-item></mx-list>',
+    'inside an avatar in mx-list-button-item': (a) => '<mx-list><mx-list-button-item ' + a + '><span slot="lead" data-avatar><b class="c">A</b></span>One</mx-list-button-item></mx-list>',
+    'span in mx-switch-button': (a) => '<mx-switch-button ' + a.replace('selected', 'checked') + '><span class="c">A</span></mx-switch-button>',
+    'span in mx-option': (a) => '<mx-select value="' + (a.includes('selected') ? 'b' : 'a') + '"><mx-option value="a">A</mx-option><mx-option value="b" ' + a.replace('selected', '') + '><span class="c">A</span></mx-option></mx-select>',
+  };
+  for (const [label, html] of Object.entries(C)) for (const a of ['', 'selected', 'selected disabled']) out.push(label + ' | ' + (a || 'rest') + ' | ' + await read(html(a), '.c'));
+  style.remove();
+  await server.commands.writeFile('../../zz-pair-' + server.browser + '.txt', out.join('\n') + '\n');
+  expect(out.length).toBeGreaterThan(1);
+});

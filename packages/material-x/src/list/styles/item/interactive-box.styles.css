@@ -201,10 +201,11 @@
 
 /*
  * The state layer follows the native element's own hover, and not the host's,
- * which a pointer over `actions` hovers too.
+ * which a pointer over `actions` hovers too. Without that hover, only an item
+ * that a pointer drags has the layer. `mx-sortable-list` gives its opacity.
  */
 :host .host:not(:hover) > .ripple::before {
-  opacity: 0;
+  opacity: var(--_drag-layer-opacity, 0);
 }
 
 .host:focus-visible {
@@ -279,6 +280,13 @@
   :host(:state(selected)) {
     slot {
       forced-color-adjust: none;
+      /*
+       * Chromium doesn't paint the slotted content again when only its
+       * `forced-color-adjust` changes, and would keep the forced colors that it
+       * drew before the selection. A change of this inherited property makes it
+       * paint, and the value draws nothing differently (`RD-299`).
+       */
+      color-interpolation: auto;
     }
 
     ::slotted([data-avatar]) {
@@ -299,6 +307,7 @@
   :host {
     --_container-opacity: initial;
     --_container-shape-percentage: initial;
+    --_drag-layer-opacity: initial;
     --_forced-content-color: initial;
     --_opacity: initial;
     --_pressed-container-shape: initial;

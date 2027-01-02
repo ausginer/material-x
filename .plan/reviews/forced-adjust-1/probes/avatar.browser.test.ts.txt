@@ -1,0 +1,27 @@
+/* Ran as packages/material-x/tests/forced-colors/zzAvatar.browser.test.ts. It writes its readings to the repository's root. */
+import { expect, it } from 'vitest';
+import { commands, server } from 'vitest/browser';
+import '../../src/icon/icon.ts';
+import '../../src/list/list.ts';
+import '../../src/list/list-button-item.ts';
+it('avatar', { tags: ['playwright'], timeout: 60000 }, async () => {
+  await commands.emulateForcedColors(true);
+  const out: string[] = [];
+  const style = document.createElement('style');
+  style.textContent = '.c{color:#f90}@media (forced-colors: active){[selected] .c{color:HighlightText}}';
+  document.head.append(style);
+  const names = ['Canvas', 'CanvasText', 'Highlight', 'HighlightText'].map((n) => { const e = document.createElement('i'); e.style.cssText = 'forced-color-adjust:none;color:' + n; document.body.append(e); const c = getComputedStyle(e).color; e.remove(); return n + '=' + c; });
+  out.push(names.join(' '));
+  for (const inner of ['<mx-icon class="c" aria-hidden="true">M</mx-icon>', '<span class="c">A</span>', '<span>A</span>']) for (const sel of ['', 'selected']) {
+    const box = document.createElement('div');
+    box.innerHTML = '<mx-list><mx-list-button-item ' + sel + '><div slot="lead" data-avatar class="a">' + inner + '</div>One</mx-list-button-item></mx-list>';
+    document.body.append(box);
+    await new Promise((r) => setTimeout(r, 150));
+    const a = box.querySelector('.a')!;
+    out.push((sel || 'rest') + ' | ' + inner + ' | content ' + getComputedStyle(a.firstElementChild!).color + ' | avatar fill ' + getComputedStyle(a).backgroundColor);
+    box.remove();
+  }
+  style.remove();
+  await server.commands.writeFile('../../zz-avatar-' + server.browser + '.txt', out.join('\n') + '\n');
+  expect(1).toBe(1);
+});

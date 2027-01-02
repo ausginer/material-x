@@ -1,0 +1,125 @@
+Read 2027-01-02 by the implementer, on material-x/forced-adjust-1 over 8c7e8c38b with the repair in the tree.
+
+##### 1. The rows of tests/forced-colors/forced-colors.spec.browser.test.ts, in Playwright's engines #####
+
+Chromium, the rows of #1401 before the repair    20 failed of 20
+Chromium, the whole file with the repair         257 passed
+Firefox, the whole file with the repair          257 passed
+WebKit, the whole file with the repair           257 skipped: Playwright doesn't emulate forced colors there
+
+##### 2. Each declaration removed alone, the 20 rows of #1401 in Chromium #####
+
+The numbers count the color components that differ, up to four for a pixel. 0 is right.
+Every other row passed in each run, with one exception, which section 3 explains.
+
+--- list/styles/item/interactive-box.styles.css, declaration 1 removed
+       × should draw an mx-icon in a color of the page in mx-list-button-item as in one that is built so 1326ms
+       × should draw an element with a background of the page in mx-list-button-item as in one that is built so 837ms
+       × should draw a colored element inside an assigned one in mx-list-button-item as in one that is built so 711ms
+       × should draw an mx-icon in a color of the page in mx-list-link-item as in one that is built so 662ms
+       × should draw an element with a background of the page in mx-list-link-item as in one that is built so 664ms
+       × should draw a colored element inside an assigned one in mx-list-link-item as in one that is built so 808ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 6 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  6 failed | 14 passed | 237 skipped (257)
+
+expected 282 to be +0, expected 1965 to be +0, expected 1244 to be +0, expected 303 to be +0, expected 1653 to be +0
+
+--- select/styles/option/main.styles.css, declaration 1 removed
+       × should draw an mx-icon in a color of the page in an mx-option of an open menu as in one that is built so 1158ms
+       × should draw an element with a background of the page in an mx-option of an open menu as in one that is built so 716ms
+       × should draw a colored element inside an assigned one in an mx-option of an open menu as in one that is built so 734ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  3 failed | 17 passed | 237 skipped (257)
+expected 236 to be +0, expected 1365 to be +0, expected 885 to be +0
+
+--- button/styles/default/main.styles.css, declaration 1 removed
+       × should draw an mx-icon in a color of the page in mx-switch-button as in one that is built so 757ms
+       × should draw an element with a background of the page in mx-switch-button as in one that is built so 721ms
+       × should draw a colored element inside an assigned one in mx-switch-button as in one that is built so 740ms
+       × should draw an mx-icon in a color of the page in mx-switch-icon-button as in one that is built so 644ms
+       × should draw an element with a background of the page in mx-switch-icon-button as in one that is built so 719ms
+       × should draw a colored element inside an assigned one in mx-switch-icon-button as in one that is built so 715ms
+       × should draw an mx-icon in a color of the page in an mx-option of an open menu as in one that is built so 1286ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 7 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  7 failed | 13 passed | 237 skipped (257)
+
+expected 231 to be +0, expected 1365 to be +0, expected 885 to be +0, expected 458 to be +0, expected 1816 to be +0, expected 2516 to be +0
+
+--- navigation/styles/item/main.styles.css, declaration 1 removed
+       × should draw an mx-icon with a color and a FILL of t… in mx-navigation-item's icon as in one that is built so 1337ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  1 failed | 19 passed | 237 skipped (257)
+
+expected 492 to be +0
+
+--- navigation/styles/item/main.styles.css, declaration 2 removed
+       × should draw an mx-icon in a color of the page in horizontal mx-navigation-item's label as in one that is built so 1283ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  1 failed | 19 passed | 237 skipped (257)
+
+expected 174 to be +0
+
+--- chip/styles/filter/main.styles.css, declaration 1 removed
+       × should draw an mx-icon in a color of the page in mx-filter-chip with an icon as in one that is built so 1203ms
+       × should draw an element with a background of the page in mx-filter-chip with an icon as in one that is built so 780ms
+       × should draw a colored element inside an assigned one in mx-filter-chip with an icon as in one that is built so 895ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  3 failed | 17 passed | 237 skipped (257)
+
+expected 236 to be +0, expected 1365 to be +0, expected 885 to be +0
+
+##### 3. An option row that failed without a cause, and its repair #####
+
+The run without the button's declaration also failed the row of an mx-icon in an mx-option, whose sheets don't hold that
+declaration. Eight more runs with the whole repair passed. The row took its picture while the menu was still opening:
+after one frame, menu-fade and menu-grow were running and the option was 35.2 px high. Now the row settles the select
+first: no animation is left and the option is 44 px high. After that, three runs passed, and the option's run in section 2
+is from the row as it is now. The other five runs in section 2 are from before this change, which touches the option's rows only.
+
+##### 4. The built package, with ../probes/forced-adjust-built.ts.txt after `just build` in packages/material-x #####
+
+The build keeps the six declarations, each directly after its forced-color-adjust: none and in the same rule:
+button/styles/default/main.css.js, chip/styles/filter/main.css.js, list/styles/item/interactive-box.css.js,
+select/styles/option/main.css.js, and two in navigation/styles/item/main.css.js.
+
+In WebKit the probe applies the forced-colors blocks by rewriting their condition. Each number is a count of pixels.
+The switch icon button's row holds only an <svg>, which Chromium's own sheet keeps out of the forcing, so it can't show the fault.
+
+##### chromium 158.0.8127.18
+forced-colors matches: true | supports forced-color-adjust: none: true | supports color-interpolation: auto: true
+rules with the declaration in the built sheets: 6
+columns: the part's two computed values | pixels, becoming against built | the same without the declaration | built with it against built without it
+none, auto             0   571     0  mx-list-button-item
+none, auto             0   628     0  mx-list-link-item
+none, auto             0   450     0  mx-option
+none, auto             0   449     0  mx-switch-button
+none, auto             0     0     0  mx-switch-icon-button
+none, auto             0   450     0  mx-filter-chip with an icon
+none, auto             0   164     0  mx-navigation-item, icon
+none, auto             0    64     0  mx-navigation-item, horizontal label
+
+##### firefox 159.0
+forced-colors matches: true | supports forced-color-adjust: none: true | supports color-interpolation: auto: true
+rules with the declaration in the built sheets: 6
+columns: the part's two computed values | pixels, becoming against built | the same without the declaration | built with it against built without it
+none, auto             0     0     0  mx-list-button-item
+none, auto             0     0     0  mx-list-link-item
+none, auto             0     0     0  mx-option
+none, auto             0     0     0  mx-switch-button
+none, auto             0     0     0  mx-switch-icon-button
+none, auto             0     0     0  mx-filter-chip with an icon
+none, auto             0     0     0  mx-navigation-item, icon
+none, auto             0     0     0  mx-navigation-item, horizontal label
+
+##### webkit 27.2
+forced-colors matches: false | supports forced-color-adjust: none: false | supports color-interpolation: auto: true
+rules with the declaration in the built sheets: 6
+columns: the part's two computed values | pixels, becoming against built | the same without the declaration | built with it against built without it
+undefined, auto        0     0     0  mx-list-button-item
+undefined, auto        0     0     0  mx-list-link-item
+undefined, auto        0     0     0  mx-option
+undefined, auto        0     0     0  mx-switch-button
+undefined, auto        0     0     0  mx-switch-icon-button
+undefined, auto        0     0     0  mx-filter-chip with an icon
+undefined, auto        0     0     0  mx-navigation-item, icon
+undefined, auto        0     0     0  mx-navigation-item, horizontal label

@@ -1,0 +1,55 @@
+/* Ran as packages/material-x/tests/forced-colors/zzDocs.browser.test.ts. It writes its readings to the repository's root. */
+import { expect, it } from 'vitest';
+import { commands, server } from 'vitest/browser';
+import '../../src/icon/icon.ts';
+import '../../src/list/list.ts';
+import '../../src/list/list-button-item.ts';
+import '../../src/list/list-link-item.ts';
+import '../../src/select/select.ts';
+import '../../src/select/option.ts';
+import '../../src/button/switch-button.ts';
+import '../../src/button/switch-icon-button.ts';
+import '../../src/chip/filter-chip.ts';
+import '../../src/navigation/navigation-bar.ts';
+import '../../src/navigation/navigation-item.ts';
+const I = '<mx-icon class="c" aria-hidden="true">M</mx-icon>';
+const ROWS: [string, (a: string) => string, string][] = [
+  ['mx-list-button-item', (a) => '<mx-list><mx-list-button-item class="x" ' + a + '>' + I + '</mx-list-button-item></mx-list>', 'selected'],
+  ['mx-list-link-item', (a) => '<mx-list><mx-list-link-item class="x" href="#a" ' + a + '>' + I + '</mx-list-link-item></mx-list>', 'selected'],
+  ['mx-switch-button', (a) => '<mx-switch-button class="x" ' + a + '>' + I + '</mx-switch-button>', 'checked'],
+  ['mx-switch-icon-button', (a) => '<mx-switch-icon-button class="x" aria-label="a" ' + a + '>' + I + '</mx-switch-icon-button>', 'checked'],
+  ['mx-filter-chip', (a) => '<mx-filter-chip class="x" ' + a + '>' + I + '</mx-filter-chip>', 'selected'],
+  ['mx-navigation-item', (a) => '<mx-navigation-bar><mx-navigation-item class="x" href="#a" ' + a + '>' + I.replace('class', 'slot="icon" class') + 'One</mx-navigation-item></mx-navigation-bar>', 'selected'],
+  ['mx-option', (a) => '<mx-select ' + (a.includes('selected') ? 'value="b"' : 'value="a"') + '><mx-option value="a">A</mx-option><mx-option class="x" value="b" ' + a.replace('selected', '') + '>' + I + '</mx-option></mx-select>', 'selected'],
+];
+const SHEETS: Record<string, string> = {
+  'no system colors': '.c{color:#f90}',
+  'media query alone': '.c{color:#f90}@media (forced-colors: active){.c{color:HighlightText}}',
+  'by the attribute': '.c{color:#f90}@media (forced-colors: active){.x:is([selected],[checked]) .c{color:HighlightText}.x:is([selected],[checked])[disabled] .c{color:Canvas}}',
+  'by :state()': '.c{color:#f90}@media (forced-colors: active){.x:is(:state(selected),:state(checked)) .c{color:HighlightText}.x:is(:state(selected),:state(checked))[disabled] .c{color:Canvas}}',
+};
+it('docs', { tags: ['playwright'], timeout: 120000 }, async () => {
+  await commands.emulateForcedColors(true);
+  const sys = Object.fromEntries(['Canvas', 'CanvasText', 'Highlight', 'HighlightText', 'GrayText', 'LinkText', 'ButtonText', 'ButtonFace'].map((n) => { const e = document.createElement('i'); e.style.cssText = 'forced-color-adjust:none;color:' + n; document.body.append(e); const c = getComputedStyle(e).color; e.remove(); return [n, c]; }));
+  const name = (c: string) => Object.entries(sys).filter(([, v]) => v === c).map(([k]) => k).join('/') || c;
+  const out = ['system: ' + JSON.stringify(sys)];
+  for (const [sheet, css] of Object.entries(SHEETS)) {
+    const style = document.createElement('style'); style.textContent = css; document.head.append(style);
+    for (const [tag, html, on] of ROWS) {
+      const cells: string[] = [];
+      for (const a of ['', on, on + ' disabled']) {
+        const box = document.createElement('div'); box.innerHTML = html(a); document.body.append(box);
+        await new Promise((r) => setTimeout(r, 120));
+        const x = box.querySelector('.x')!;
+        const fills = [x, ...x.shadowRoot!.querySelectorAll('.host,.indicator')].flatMap((e) => [getComputedStyle(e).backgroundColor, getComputedStyle(e, '::before').backgroundColor]).map(name);
+        const fill = ['Highlight', 'GrayText'].find((n) => fills.includes(n)) ?? 'no fill';
+        cells.push((a || 'rest') + ': ' + name(getComputedStyle(box.querySelector('.c')!).color) + ' on ' + fill);
+        box.remove();
+      }
+      out.push(sheet + ' | ' + tag + ' | ' + cells.join(' | '));
+    }
+    style.remove();
+  }
+  await server.commands.writeFile('../../zz-docs-' + server.browser + '.txt', out.join('\n') + '\n');
+  expect(1).toBe(1);
+});

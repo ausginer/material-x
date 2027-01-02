@@ -1,0 +1,95 @@
+// What the built package's sheets do with the declaration of RD-299, in one engine.
+// Build material-x first. Run from the repository root, as a copy named .ts outside the package:
+//   node forced-adjust-built.ts <chromium|firefox|webkit> <checkout> <empty cache directory>
+// Chromium and Firefox emulate forced colors. WebKit has no emulation, so there the probe rewrites
+// the condition of each forced-colors block to `all`, which applies the blocks without any forcing.
+import { createRequire } from 'node:module';
+import { resolve } from 'node:path';
+import { pathToFileURL } from 'node:url';
+
+const [engine, checkout, cacheDir] = process.argv.slice(2);
+const tree = resolve(checkout);
+const root = tree + '/packages/material-x/';
+const require = createRequire(tree + '/package.json');
+const pw = await import(pathToFileURL(require.resolve('playwright')).href);
+const { createServer } = await import(tree + '/node_modules/vite/dist/node/index.js');
+const server = await createServer({ configFile: false, root, cacheDir: resolve(cacheDir), logLevel: 'error', optimizeDeps: { noDiscovery: true }, server: { port: 0, fs: { strict: false }, hmr: false, watch: null } });
+await server.listen();
+const url = server.resolvedUrls.local[0];
+const MODULES = ['list/list', 'list/list-button-item', 'list/list-link-item', 'select/select', 'select/option', 'button/switch-button', 'button/switch-icon-button', 'navigation/navigation-bar', 'navigation/navigation-item', 'chip/filter-chip', 'icon/icon'];
+
+const ICON = (s = '') => '<mx-icon ' + s + ' style="color:#f90;font-variation-settings:\'FILL\' 1">M</mx-icon>';
+const SVG = '<svg width=40 height=24 viewBox="0 0 40 24"><linearGradient id=g><stop stop-color="#f00"/><stop offset=1 stop-color="#0f0"/></linearGradient><mask id=k><rect width=40 height=24 fill="url(#g)"/></mask><path fill="url(#g)" d="M0 0h40v12H0z"/><path fill="#00f" mask="url(#k)" d="M0 12h40v12H0z"/></svg>';
+const DEEP = '<span><b style="color:#ff0;background:#c00">MM</b></span>';
+const KIDS = ICON() + DEEP + SVG;
+const ROWS = [
+  ['mx-list-button-item', '<mx-list><mx-list-button-item id=x>' + KIDS + '</mx-list-button-item></mx-list>', 'selected', 'slot'],
+  ['mx-list-link-item', '<mx-list><mx-list-link-item id=x href="#a">' + KIDS + '</mx-list-link-item></mx-list>', 'selected', 'slot'],
+  ['mx-option', '<mx-select id=s><mx-option value=a>A</mx-option><mx-option id=x value=b>' + KIDS + '</mx-option></mx-select>', 'option', 'slot'],
+  ['mx-switch-button', '<mx-switch-button id=x>' + KIDS + '</mx-switch-button>', 'checked', '.host'],
+  ['mx-switch-icon-button', '<mx-switch-icon-button id=x aria-label=a>' + SVG + '</mx-switch-icon-button>', 'checked', '.host'],
+  ['mx-filter-chip with an icon', '<mx-filter-chip id=x><mx-icon slot=icon>M</mx-icon>' + KIDS + '</mx-filter-chip>', 'selected', '.host'],
+  ['mx-navigation-item, icon', '<mx-navigation-bar><mx-navigation-item id=x href="#a">' + ICON('slot=icon') + 'One</mx-navigation-item></mx-navigation-bar>', 'selected', '.icon'],
+  ['mx-navigation-item, horizontal label', '<mx-navigation-bar layout=horizontal style="width:400px"><mx-navigation-item id=x href="#a"><mx-icon slot=icon>M</mx-icon>' + KIDS + '</mx-navigation-item></mx-navigation-bar>', 'selected', '.label'],
+];
+
+const browser = await (pw.default ?? pw)[engine].launch();
+console.log('##### ' + engine, browser.version());
+const canvas = await browser.newPage();
+const diff = (p, q) => canvas.evaluate(async (d) => {
+  const [a, c] = await Promise.all(d.map(async (x) => { const i = new Image(); i.src = 'data:image/png;base64,' + x; await i.decode(); const e = document.createElement('canvas'); e.width = i.width; e.height = i.height; const g = e.getContext('2d'); g.drawImage(i, 0, 0); return g.getImageData(0, 0, i.width, i.height).data; }));
+  let n = 0;
+  for (let k = 0; k < a.length; k += 4) if (a[k] !== c[k] || a[k + 1] !== c[k + 1] || a[k + 2] !== c[k + 2]) n++;
+  return n;
+}, [p.toString('base64'), q.toString('base64')]);
+const context = await browser.newContext({ viewport: { width: 420, height: 260 }, reducedMotion: 'reduce', ...(engine === 'webkit' ? {} : { forcedColors: 'active' }) });
+const page = await context.newPage();
+page.on('pageerror', (e) => console.log('pageerror', e.message));
+await page.route(url + 'probe', (r) => r.fulfill({ contentType: 'text/html', body: '<!doctype html><meta charset=utf-8><style>body{margin:16px;font:16px sans-serif}mx-select{width:300px}</style><div id=m></div>' }));
+await page.goto(url + 'probe');
+console.log('forced-colors matches:', await page.evaluate(() => matchMedia('(forced-colors: active)').matches), '| supports forced-color-adjust: none:', await page.evaluate(() => CSS.supports('forced-color-adjust', 'none')), '| supports color-interpolation: auto:', await page.evaluate(() => CSS.supports('color-interpolation', 'auto')));
+await page.evaluate(async ([modules, rewrite]) => {
+  for (const mod of modules) await import('/' + mod + '.js');
+  const seen = new Set();
+  const pairs = [];
+  const walk = (rules) => {
+    for (const r of rules) {
+      if (rewrite && r instanceof CSSMediaRule && r.conditionText.includes('forced-colors')) r.media.mediaText = 'all';
+      // `all: unset` on `.host` has a value for the property too, so only `auto` counts.
+      if (r.style?.getPropertyValue('color-interpolation') === 'auto') pairs.push(r.style);
+      if (r.cssRules) walk(r.cssRules);
+    }
+  };
+  window.put = (html, state, on) => {
+    m.innerHTML = html;
+    window.turn = () => { if (state === 'option') s.value = 'b'; else x.toggleAttribute(state, true); };
+    if (state === 'option') s.value = 'a';
+    if (on) turn();
+    const scan = (r) => { for (const e of r.querySelectorAll('*')) if (e.shadowRoot) { for (const sheet of e.shadowRoot.adoptedStyleSheets) if (!seen.has(sheet)) { seen.add(sheet); walk(sheet.cssRules); } scan(e.shadowRoot); } };
+    scan(m);
+  };
+  window.declare = (on) => { for (const style of pairs) if (on) style.setProperty('color-interpolation', 'auto'); else style.removeProperty('color-interpolation'); return pairs.length; };
+  window.count = () => pairs.length;
+}, [MODULES, engine === 'webkit']);
+const settle = async () => { await page.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)))); await page.waitForTimeout(250); };
+const open = async (state) => { if (state === 'option') { await settle(); await page.evaluate(() => s.shadowRoot.querySelector('mx-menu').showPopover()); } };
+const shot = async () => { await settle(); return page.screenshot({ caret: 'hide' }); };
+const change = async (html, state) => { await page.evaluate(([h, st]) => put(h, st, false), [html, state]); await open(state); await shot(); await page.evaluate(() => turn()); return shot(); };
+const build = async (html, state) => { await page.evaluate(([h, st]) => put(h, st, true), [html, state]); await open(state); return shot(); };
+// Every sheet is found before the first reading.
+for (const [, html, state] of ROWS) { await build(html, state); }
+console.log('rules with the declaration in the built sheets:', await page.evaluate(() => count()));
+console.log('columns: the part\'s two computed values | pixels, becoming against built | the same without the declaration | built with it against built without it');
+for (const [name, html, state, part] of ROWS) {
+  await page.evaluate(() => declare(true));
+  const built = await build(html, state);
+  const values = await page.evaluate((sel) => { const c = getComputedStyle(x.shadowRoot.querySelector(sel)); return c.forcedColorAdjust + ', ' + c.colorInterpolation; }, part);
+  const became = await diff(built, await change(html, state));
+  await page.evaluate(() => declare(false));
+  const plain = await build(html, state);
+  const without = await diff(plain, await change(html, state));
+  console.log(values.padEnd(18), String(became).padStart(5), String(without).padStart(5), String(await diff(built, plain)).padStart(5), ' ' + name);
+}
+await browser.close();
+await server.close();
+process.exit(0);
