@@ -4,6 +4,7 @@ import {
   nextFrame,
   nextPaint,
   resizeObserved,
+  scrollRested,
   slotChanged,
 } from '../browser.ts';
 import { focusFirst, TAB } from '../focus-indicator.ts';
@@ -466,6 +467,156 @@ describe.each(['tabs', 'link-tabs'] as const)(
       await nextPaint();
 
       expect(bar.scrollLeft).toBe(60);
+    });
+
+    it("should stay still and send no scroll event when the page selects a tab that is in view, where the page's part bar has no smooth scroll (#1378)", async () => {
+      const { bar, items } = await createBar(0);
+      await nextPaint();
+      bar.scrollLeft = 200;
+      await scrollRested(bar);
+      let scrolls = 0;
+      bar.addEventListener('scroll', () => {
+        scrolls += 1;
+      });
+
+      select(items, items[4]!);
+      await scrollRested(bar);
+
+      expect({ place: bar.scrollLeft, scrolls }).toEqual({
+        place: 200,
+        scrolls: 0,
+      });
+    });
+
+    describe("where the page's part bar scrolls smoothly (#1378)", () => {
+      const addStyle = (css: string) => {
+        const style = document.createElement('style');
+        style.textContent = css;
+        document.body.append(style);
+      };
+
+      const isWhole = (tabs: HTMLElement, item: HTMLElement) =>
+        Math.max(...cutOf(tabs, item)) === 0;
+
+      const wait20ms = async () => {
+        await new Promise((resolve) => {
+          setTimeout(resolve, 20);
+        });
+      };
+
+      /**
+       * Selects the tab `far` of a drawn bar whose tab `from` is selected, then
+       * a second tab once `waitFor` resolves: the tab `next`, or without it the
+       * first one that the bar then shows whole. It returns how much the bar at
+       * rest cuts off of the second tab, for each bar that counts: one in which
+       * that tab was in view at its selection, and which hadn't reached `far`
+       * yet. It makes up to 32 bars until eight count, because in Firefox without
+       * the repair a bar can rest in the right place by chance. On a busy machine
+       * none may count, so the caller checks that the list isn't empty.
+       */
+      const readCuts = async ({
+        from,
+        far,
+        next,
+        waitFor,
+      }: Readonly<{
+        from: number;
+        far: number;
+        next?: number;
+        waitFor: (bar: HTMLElement) => Promise<void>;
+      }>): Promise<readonly number[]> => {
+        addStyle('::part(bar) { scroll-behavior: smooth; }');
+        const cuts: number[] = [];
+
+        /* oxlint-disable no-await-in-loop -- one bar after another */
+        for (let count = 0; cuts.length < 8 && count < 32; count++) {
+          const { tabs, items } = await createTabs({
+            kind,
+            // With these labels, in Firefox and in left-to-right text, the last
+            // tab is a tiny fraction of a pixel out of view at the bar's end.
+            labels: Array.from(
+              { length: 20 },
+              (_, index) => `Tab no. ${index}`,
+            ),
+            layout: 'scrollable',
+            width: 400,
+            selected: from,
+            dir: count % 2 === 0 ? 'ltr' : 'rtl',
+          });
+          const bar = barOf(tabs);
+          await indicatorDrawn(items[from]!);
+          await nextPaint();
+
+          select(items, items[far]!);
+          await waitFor(bar);
+
+          const second =
+            next === undefined
+              ? items.find((item) => isWhole(tabs, item))
+              : items[next];
+
+          if (second && isWhole(tabs, second) && !isWhole(tabs, items[far]!)) {
+            select(items, second);
+            await scrollRested(bar);
+            cuts.push(Math.max(...cutOf(tabs, second)));
+          }
+
+          tabs.remove();
+        }
+        /* oxlint-enable no-await-in-loop */
+
+        return cuts;
+      };
+
+      it.each([
+        ['first', 'at its start', { from: 0, far: 19, next: 0 }],
+        ['last', 'at its end', { from: 19, far: 0, next: 19 }],
+      ] as const)(
+        'should show the whole %s tab when the page selects it 20ms after one far along the bar, while the bar is still %s',
+        async (_name, _place, tabs) => {
+          const cuts = await readCuts({ ...tabs, waitFor: wait20ms });
+
+          expect(cuts).not.toHaveLength(0);
+          expect(Math.max(...cuts)).toBe(0);
+        },
+      );
+
+      it('should show the whole of the first tab that it shows whole once it has moved by 100px, when the page selects that tab after one far along the bar', async () => {
+        const cuts = await readCuts({
+          from: 0,
+          far: 19,
+          waitFor: async (bar) => {
+            while (Math.abs(bar.scrollLeft) < 100) {
+              // oxlint-disable-next-line no-await-in-loop -- one frame after another
+              await nextFrame();
+            }
+          },
+        });
+
+        expect(cuts).not.toHaveLength(0);
+        expect(Math.max(...cuts)).toBe(0);
+      });
+
+      it('should show the whole of a tab that is half a pixel out of view when the page selects it', async () => {
+        // Half-pixel widths put the sixth tab between two whole pixels.
+        addStyle(
+          '::part(bar) { scroll-behavior: smooth; } ::part(impl) { box-sizing: border-box; flex: none; inline-size: 100.5px; }',
+        );
+        const { bar, items } = await createBar(0);
+        await nextPaint();
+        const readStart = () =>
+          implOf(items[5]!).getBoundingClientRect().left -
+          bar.getBoundingClientRect().left;
+        bar.scrollTo({ left: 503, behavior: 'instant' });
+        await scrollRested(bar);
+        const before = readStart();
+
+        select(items, items[5]!);
+        await scrollRested(bar);
+
+        expect(before).toBe(-0.5);
+        expect(readStart()).toBeGreaterThanOrEqual(0);
+      });
     });
   },
 );

@@ -1,0 +1,8 @@
+import {serve,open} from './harness.mjs';
+const s=await serve();
+for (const engine of ['firefox','chromium','webkit']) { const {b,p}=await open(engine,s.url,{variant:'repair'});
+  for (const dir of ['ltr','rtl']) for (const off of [0.5,1,2,5]) console.log(engine,dir,'tab out of view by',off,JSON.stringify(await p.evaluate(async([dir,off])=>{ const {t,items,bar}=await make({dir,selected:0,label:'Tab '}); sel(items,10); await rest(bar);
+    const k=5; const v=bar.getBoundingClientRect(), x=items[k].shadowRoot.querySelector('.host').getBoundingClientRect(); const d=dir==='ltr'?x.left-v.left+off:x.right-v.right-off; bar.scrollTo({left:bar.scrollLeft+d,behavior:'instant'}); await rest(bar);
+    const before=+cut(bar,items[k]).toFixed(3); const calls=[]; const to=bar.scrollTo.bind(bar); bar.scrollTo=o=>{calls.push(o.behavior??'-');to(o);}; sel(items,k); await rest(bar); const after=+cut(bar,items[k]).toFixed(3); t.remove(); return {before,after,calls:calls.join()}; },[dir,off])));
+  await b.close(); }
+await s.close(); process.exit(0);

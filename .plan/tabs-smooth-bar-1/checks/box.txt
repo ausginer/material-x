@@ -1,0 +1,142 @@
+probes/box.browser.test.ts.txt in Playwright's Firefox, 2027-01-01, at ec2a7c1d3. 8 boxes at once for each line.
+"item 3" can be in view at the call when the box is between 0 and 270.
+
+39.87 47.73 50.27 32/4916 287307
+READ now: scrollTo its place ltr
+  item 0 after the same task: in view at the call 8/8, cut 0/8 | at the call 0,0,0,0,0,0,0,0 | at rest 0,0,0,0,0,0,0,0
+  item 3 after the same task: in view at the call 8/8, cut 0/8 | at the call 0,0,0,0,0,0,0,0 | at rest 0,0,0,0,0,0,0,0
+  item 0 after a frame: in view at the call 0/8, cut 0/8 | at the call 1,1,1,1,1,1,1,1 | at rest 0,0,0,0,0,0,0,0
+  item 3 after a frame: in view at the call 8/8, cut 0/8 | at the call 11,7,7,10,9,10,11,12 | at rest 90,90,90,90,90,90,90,91
+  item 0 after 20ms: in view at the call 8/8, cut 8/8 by 27,27,27,27,27,27,27,27 | at the call 0,0,0,0,0,0,0,0 | at rest 28,27,28,28,28,28,28,28
+  item 3 after 20ms: in view at the call 8/8, cut 0/8 | at the call 0,0,0,0,0,0,0,0 | at rest 40,40,40,40,40,40,40,42
+  item 0 after 40ms: in view at the call 8/8, cut 8/8 by 120,120,120,120,120,121,121,121 | at the call 0,0,0,0,0,0,0,0 | at rest 121,121,121,121,121,121,121,121
+  item 3 after 40ms: in view at the call 8/8, cut 0/8 | at the call 21,20,21,21,21,21,21,21 | at rest 209,209,209,209,209,210,210,210
+  item 0 after 60ms: in view at the call 0/8, cut 0/8 | at the call 83,83,83,83,83,83,84,84 | at rest 0,0,0,0,0,0,0,0
+  item 3 after 60ms: in view at the call 8/8, cut 8/8 by 17,18,18,18,18,18,18,18 | at the call 67,67,67,67,67,67,67,67 | at rest 288,288,288,288,288,288,288,289
+  item 0 after 80ms: in view at the call 0/8, cut 0/8 | at the call 337,337,335,336,337,337,337,337 | at rest 0,0,0,0,0,0,0,0
+  item 3 after 80ms: in view at the call 0/8, cut 0/8 | at the call 305,305,305,305,305,305,305,306 | at rest 270,270,270,270,270,270,269,270
+  item 0 after 120ms: in view at the call 0/8, cut 0/8 | at the call 611,611,611,611,612,612,612,612 | at rest 0,0,0,0,0,0,0,0
+  item 3 after 120ms: in view at the call 0/8, cut 0/8 | at the call 745,745,743,746,746,746,746,746 | at rest 269,269,269,270,270,270,270,269
+  item 0 after 200ms: in view at the call 0/8, cut 0/8 | at the call 1098,1099,1099,1099,1099,1099,1099,1099 | at rest 0,0,0,0,0,0,0,0
+  item 3 after 200ms: in view at the call 0/8, cut 0/8 | at the call 1121,1121,1121,1121,1121,1121,1121,1121 | at rest 270,270,270,270,270,270,270,269
+READ now: scrollTo its place rtl
+  item 0 after the same task: in view at the call 8/8, cut 0/8 | at the call 0,0,0,0,0,0,0,0 | at rest 0,0,0,0,0,0,0,0
+  item 3 after the same task: in view at the call 8/8, cut 0/8 | at the call 0,0,0,0,0,0,0,0 | at rest 0,0,0,0,0,0,0,0
+  item 0 after a frame: in view at the call 0/8, cut 0/8 | at the call 5,5,5,5,5,5,5,5 | at rest 0,0,0,0,0,0,0,0
+  item 3 after a frame: in view at the call 8/8, cut 0/8 | at the call 15,15,15,15,15,15,15,16 | at rest 15,15,15,15,15,15,15,16
+  item 0 after 20ms: in view at the call 8/8, cut 8/8 by 101,101,101,101,101,101,101,101 | at the call 0,0,0,0,0,0,0,0 | at rest 101,101,101,101,101,101,102,102
+  item 3 after 20ms: in view at the call 8/8, cut 0/8 | at the call 0,0,0,0,0,0,0,0 | at rest 192,192,192,193,193,193,193,193
+  item 0 after 40ms: in view at the call 0/8, cut 0/8 | at the call 40,43,44,45,44,45,45,46 | at rest 0,0,0,0,0,0,0,0
+  item 3 after 40ms: in view at the call 8/8, cut 8/8 by 1,1,1,1,1,1,1,1 | at the call 71,71,71,69,71,71,72,72 | at rest 271,271,271,271,271,271,271,272
+  item 0 after 60ms: in view at the call 0/8, cut 0/8 | at the call 91,91,91,91,91,91,91,92 | at rest 0,0,0,0,0,0,0,0
+  item 3 after 60ms: in view at the call 8/8, cut 8/8 by 128,129,129,129,129,129,129,129 | at the call 206,206,206,206,206,206,206,207 | at rest 399,399,399,399,399,399,399,400
+  item 0 after 80ms: in view at the call 0/8, cut 0/8 | at the call 300,300,301,301,301,301,301,301 | at rest 0,0,0,0,0,0,0,0
+  item 3 after 80ms: in view at the call 0/8, cut 0/8 | at the call 482,481,482,482,482,483,483,483 | at rest 269,269,269,269,269,270,270,270
+  item 0 after 120ms: in view at the call 0/8, cut 0/8 | at the call 595,597,597,598,598,598,598,598 | at rest 0,0,0,0,0,0,0,0
+  item 3 after 120ms: in view at the call 0/8, cut 0/8 | at the call 439,439,435,439,439,439,439,440 | at rest 270,269,269,270,269,269,269,270
+  item 0 after 200ms: in view at the call 0/8, cut 0/8 | at the call 950,951,952,952,968,954,968,953 | at rest 0,0,0,0,0,0,0,0
+  item 3 after 200ms: in view at the call 0/8, cut 0/8 | at the call 1126,1126,1126,1126,1126,1127,1127,1127 | at rest 269,269,269,269,269,270,270,269
+READ A: instant to x-1, x+1, x ltr
+  item 0 after the same task: in view at the call 8/8, cut 0/8 | at the call 0,0,0,0,0,0,0,0 | at rest 0,0,0,0,0,0,0,0
+  item 3 after the same task: in view at the call 8/8, cut 0/8 | at the call 0,0,0,0,0,0,0,0 | at rest 0,0,0,0,0,0,0,0
+  item 0 after a frame: in view at the call 0/8, cut 0/8 | at the call 30,29,30,30,30,30,30,30 | at rest 0,0,0,0,0,0,0,0
+  item 3 after a frame: in view at the call 8/8, cut 0/8 | at the call 0,0,0,0,0,0,0,0 | at rest 0,0,0,0,0,0,0,0
+  item 0 after 20ms: in view at the call 8/8, cut 0/8 | at the call 0,0,0,0,0,0,0,0 | at rest 0,0,0,0,0,0,0,0
+  item 3 after 20ms: in view at the call 8/8, cut 0/8 | at the call 0,0,0,0,0,0,0,0 | at rest 0,0,0,0,0,0,0,0
+  item 0 after 40ms: in view at the call 0/8, cut 0/8 | at the call 66,66,66,66,66,66,66,66 | at rest 0,0,0,0,0,0,0,0
+  item 3 after 40ms: in view at the call 8/8, cut 0/8 | at the call 69,70,70,70,70,70,70,70 | at rest 69,70,70,70,70,70,70,70
+  item 0 after 60ms: in view at the call 0/8, cut 0/8 | at the call 72,72,73,73,73,73,73,73 | at rest 0,0,0,0,0,0,0,0
+  item 3 after 60ms: in view at the call 8/8, cut 0/8 | at the call 209,209,209,209,209,209,209,209 | at rest 209,209,209,209,209,209,209,209
+  item 0 after 80ms: in view at the call 0/8, cut 0/8 | at the call 185,185,185,185,185,185,185,186 | at rest 0,0,0,0,0,0,0,0
+  item 3 after 80ms: in view at the call 8/8, cut 0/8 | at the call 237,239,239,239,239,229,236,238 | at rest 237,239,239,239,239,229,236,238
+  item 0 after 120ms: in view at the call 0/8, cut 0/8 | at the call 538,539,538,539,539,539,539,539 | at rest 0,0,0,0,0,0,0,0
+  item 3 after 120ms: in view at the call 0/8, cut 0/8 | at the call 550,550,532,550,550,550,550,551 | at rest 269,270,269,269,269,269,269,270
+  item 0 after 200ms: in view at the call 0/8, cut 0/8 | at the call 1074,1074,1076,1076,1076,1076,1076,1076 | at rest 0,0,0,0,0,0,0,0
+  item 3 after 200ms: in view at the call 0/8, cut 0/8 | at the call 1095,1095,1095,1095,1095,1095,1096,1096 | at rest 269,269,269,269,269,269,270,270
+READ A: instant to x-1, x+1, x rtl
+  item 0 after the same task: in view at the call 8/8, cut 0/8 | at the call 0,0,0,0,0,0,0,0 | at rest 0,0,0,0,0,0,0,0
+  item 3 after the same task: in view at the call 8/8, cut 0/8 | at the call 0,0,0,0,0,0,0,0 | at rest 0,0,0,0,0,0,0,0
+  item 0 after a frame: in view at the call 8/8, cut 0/8 | at the call 0,0,0,0,0,0,0,0 | at rest 0,0,0,0,0,0,0,0
+  item 3 after a frame: in view at the call 8/8, cut 0/8 | at the call 0,0,0,0,0,0,0,0 | at rest 0,0,0,0,0,0,0,0
+  item 0 after 20ms: in view at the call 0/8, cut 0/8 | at the call 26,26,26,26,26,26,26,26 | at rest 0,0,0,0,0,0,0,0
+  item 3 after 20ms: in view at the call 8/8, cut 0/8 | at the call 0,0,0,0,0,0,0,0 | at rest 0,0,0,0,0,0,0,0
+  item 0 after 40ms: in view at the call 0/8, cut 0/8 | at the call 18,18,19,19,19,19,19,19 | at rest 0,0,0,0,0,0,0,0
+  item 3 after 40ms: in view at the call 8/8, cut 0/8 | at the call 0,0,0,0,0,0,0,0 | at rest 0,0,0,0,0,0,0,0
+  item 0 after 60ms: in view at the call 0/8, cut 0/8 | at the call 40,40,40,40,40,40,40,41 | at rest 0,0,0,0,0,0,0,0
+  item 3 after 60ms: in view at the call 8/8, cut 0/8 | at the call 106,105,106,106,106,106,106,106 | at rest 106,105,106,106,106,106,106,106
+  item 0 after 80ms: in view at the call 0/8, cut 0/8 | at the call 116,116,116,116,116,116,116,116 | at rest 0,0,0,0,0,0,0,0
+  item 3 after 80ms: in view at the call 8/8, cut 0/8 | at the call 194,194,194,194,194,194,194,195 | at rest 194,194,194,194,194,194,194,195
+  item 0 after 120ms: in view at the call 0/8, cut 0/8 | at the call 456,456,456,456,456,456,456,457 | at rest 0,0,0,0,0,0,0,0
+  item 3 after 120ms: in view at the call 0/8, cut 0/8 | at the call 519,519,519,519,519,519,519,519 | at rest 270,270,270,270,270,269,269,269
+  item 0 after 200ms: in view at the call 0/8, cut 0/8 | at the call 1040,1040,1040,1040,1040,1040,1040,1040 | at rest 0,0,0,0,0,0,0,0
+  item 3 after 200ms: in view at the call 0/8, cut 0/8 | at the call 1106,1107,1107,1107,1107,1107,1107,1107 | at rest 269,270,270,270,270,270,270,270
+READ B: overflow hidden, layout, back ltr
+  item 0 after the same task: in view at the call 8/8, cut 0/8 | at the call 0,0,0,0,0,0,0,0 | at rest 0,0,0,0,0,0,0,0
+  item 3 after the same task: in view at the call 8/8, cut 0/8 | at the call 0,0,0,0,0,0,0,0 | at rest 0,0,0,0,0,0,0,0
+  item 0 after a frame: in view at the call 8/8, cut 0/8 | at the call 0,0,0,0,0,0,0,0 | at rest 0,0,0,0,0,0,0,0
+  item 3 after a frame: in view at the call 8/8, cut 0/8 | at the call 26,26,26,26,26,26,26,26 | at rest 0,0,0,0,0,0,0,0
+  item 0 after 20ms: in view at the call 8/8, cut 0/8 | at the call 0,0,0,0,0,0,0,0 | at rest 0,0,0,0,0,0,0,0
+  item 3 after 20ms: in view at the call 8/8, cut 0/8 | at the call 0,0,0,0,0,0,0,0 | at rest 0,0,0,0,0,0,0,0
+  item 0 after 40ms: in view at the call 3/8, cut 0/8 | at the call 0,0,0,121,121,121,121,121 | at rest 0,0,0,0,0,0,0,0
+  item 3 after 40ms: in view at the call 8/8, cut 0/8 | at the call 81,81,179,179,179,179,179,179 | at rest 0,0,0,0,0,0,0,0
+  item 0 after 60ms: in view at the call 0/8, cut 0/8 | at the call 139,139,139,139,139,139,139,140 | at rest 0,0,0,0,0,0,0,0
+  item 3 after 60ms: in view at the call 2/8, cut 0/8 | at the call 151,151,285,285,285,285,285,286 | at rest 0,0,269,269,269,269,269,270
+  item 0 after 80ms: in view at the call 0/8, cut 0/8 | at the call 256,256,256,256,256,256,257,257 | at rest 0,0,0,0,0,0,0,0
+  item 3 after 80ms: in view at the call 0/8, cut 0/8 | at the call 374,375,374,375,375,375,375,375 | at rest 269,270,269,270,270,270,270,269
+  item 0 after 120ms: in view at the call 0/8, cut 0/8 | at the call 658,556,556,556,557,556,557,557 | at rest 0,0,0,0,0,0,0,0
+  item 3 after 120ms: in view at the call 0/8, cut 0/8 | at the call 647,647,647,647,647,647,648,648 | at rest 270,270,270,269,269,269,270,269
+  item 0 after 200ms: in view at the call 0/8, cut 0/8 | at the call 1094,1094,1094,1094,1094,1094,1094,1094 | at rest 0,0,0,0,0,0,0,0
+  item 3 after 200ms: in view at the call 0/8, cut 0/8 | at the call 1075,1075,1075,1075,1075,1075,1075,1075 | at rest 270,270,270,270,270,270,270,270
+READ B: overflow hidden, layout, back rtl
+  item 0 after the same task: in view at the call 8/8, cut 0/8 | at the call 0,0,0,0,0,0,0,0 | at rest 0,0,0,0,0,0,0,0
+  item 3 after the same task: in view at the call 8/8, cut 0/8 | at the call 0,0,0,0,0,0,0,0 | at rest 0,0,0,0,0,0,0,0
+  item 0 after a frame: in view at the call 8/8, cut 0/8 | at the call 0,0,0,0,0,0,0,0 | at rest 0,0,0,0,0,0,0,0
+  item 3 after a frame: in view at the call 8/8, cut 0/8 | at the call 0,0,0,0,0,0,0,0 | at rest 0,0,0,0,0,0,0,0
+  item 0 after 20ms: in view at the call 5/8, cut 0/8 | at the call 0,0,0,0,0,38,46,47 | at rest 0,0,0,0,0,0,0,0
+  item 3 after 20ms: in view at the call 8/8, cut 0/8 | at the call 35,35,35,35,141,141,141,143 | at rest 0,0,0,0,0,0,0,0
+  item 0 after 40ms: in view at the call 0/8, cut 0/8 | at the call 99,99,99,99,99,100,100,100 | at rest 0,0,0,0,0,0,0,0
+  item 3 after 40ms: in view at the call 8/8, cut 0/8 | at the call 9,9,9,10,10,187,187,187 | at rest 0,0,0,0,0,0,0,0
+  item 0 after 60ms: in view at the call 0/8, cut 0/8 | at the call 151,169,169,170,170,170,170,170 | at rest 0,0,0,0,0,0,0,0
+  item 3 after 60ms: in view at the call 3/8, cut 0/8 | at the call 215,215,214,339,339,339,339,340 | at rest 0,0,0,270,269,269,269,270
+  item 0 after 80ms: in view at the call 0/8, cut 0/8 | at the call 222,222,223,223,223,223,223,223 | at rest 0,0,0,0,0,0,0,0
+  item 3 after 80ms: in view at the call 1/8, cut 0/8 | at the call 190,316,317,316,317,298,317,317 | at rest 0,269,270,269,270,270,270,269
+  item 0 after 120ms: in view at the call 0/8, cut 0/8 | at the call 701,701,701,701,701,701,702,708 | at rest 0,0,0,0,0,0,0,0
+  item 3 after 120ms: in view at the call 0/8, cut 0/8 | at the call 781,781,781,781,781,781,781,781 | at rest 270,270,270,269,270,269,269,269
+  item 0 after 200ms: in view at the call 0/8, cut 0/8 | at the call 1067,1067,1067,1067,1067,1067,1067,1067 | at rest 0,0,0,0,0,0,0,0
+  item 3 after 200ms: in view at the call 0/8, cut 0/8 | at the call 1047,1047,1047,1047,1047,1047,1048,1048 | at rest 269,269,269,269,269,269,270,270
+READ C: again at scrollend ltr
+  item 0 after the same task: in view at the call 8/8, cut 0/8 | at the call 0,0,0,0,0,0,0,0 | at rest 0,0,0,0,0,0,0,0
+  item 3 after the same task: in view at the call 8/8, cut 0/8 | at the call 0,0,0,0,0,0,0,0 | at rest 0,0,0,0,0,0,0,0
+  item 0 after a frame: in view at the call 8/8, cut 0/8 | at the call 0,0,0,0,0,0,0,0 | at rest 0,0,0,0,0,0,0,0
+  item 3 after a frame: in view at the call 8/8, cut 0/8 | at the call 0,0,0,0,0,0,0,0 | at rest 7,7,7,7,7,7,7,7
+  item 0 after 20ms: in view at the call 7/8, cut 0/8 | at the call 0,0,6,0,0,0,0,0 | at rest 0,0,0,0,0,0,0,0
+  item 3 after 20ms: in view at the call 8/8, cut 0/8 | at the call 0,0,0,0,0,0,0,0 | at rest 93,93,94,93,94,94,94,94
+  item 0 after 40ms: in view at the call 0/8, cut 0/8 | at the call 25,25,25,25,25,25,25,26 | at rest 0,0,0,0,0,0,0,0
+  item 3 after 40ms: in view at the call 8/8, cut 0/8 | at the call 74,74,74,74,74,74,74,74 | at rest 178,178,178,178,178,178,178,178
+  item 0 after 60ms: in view at the call 0/8, cut 0/8 | at the call 38,38,38,38,38,38,38,39 | at rest 0,0,0,0,0,0,0,0
+  item 3 after 60ms: in view at the call 8/8, cut 0/8 | at the call 71,74,74,73,74,74,74,75 | at rest 270,270,269,269,269,269,269,270
+  item 0 after 80ms: in view at the call 0/8, cut 0/8 | at the call 355,355,355,355,355,355,355,356 | at rest 0,0,0,0,0,0,0,0
+  item 3 after 80ms: in view at the call 8/8, cut 0/8 | at the call 162,162,162,162,162,162,162,163 | at rest 269,270,270,270,270,270,270,269
+  item 0 after 120ms: in view at the call 0/8, cut 0/8 | at the call 719,719,719,720,720,720,720,723 | at rest 0,0,0,0,0,0,0,0
+  item 3 after 120ms: in view at the call 0/8, cut 0/8 | at the call 742,742,742,742,743,742,742,743 | at rest 269,269,269,269,270,269,269,270
+  item 0 after 200ms: in view at the call 0/8, cut 0/8 | at the call 1081,1082,1081,1081,1082,1082,1082,1082 | at rest 0,0,0,0,0,0,0,0
+  item 3 after 200ms: in view at the call 0/8, cut 0/8 | at the call 1085,1085,1085,1085,1085,1085,1085,1086 | at rest 269,269,269,269,269,269,269,270
+READ C: again at scrollend rtl
+  item 0 after the same task: in view at the call 8/8, cut 0/8 | at the call 0,0,0,0,0,0,0,0 | at rest 0,0,0,0,0,0,0,0
+  item 3 after the same task: in view at the call 8/8, cut 0/8 | at the call 0,0,0,0,0,0,0,0 | at rest 0,0,0,0,0,0,0,0
+  item 0 after a frame: in view at the call 8/8, cut 0/8 | at the call 0,0,0,0,0,0,0,0 | at rest 0,0,0,0,0,0,0,0
+  item 3 after a frame: in view at the call 8/8, cut 0/8 | at the call 29,29,27,29,29,29,30,30 | at rest 29,29,27,29,29,29,30,30
+  item 0 after 20ms: in view at the call 8/8, cut 0/8 | at the call 0,0,0,0,0,0,0,0 | at rest 0,0,0,0,0,0,0,0
+  item 3 after 20ms: in view at the call 8/8, cut 0/8 | at the call 0,0,0,0,0,0,0,0 | at rest 112,112,111,112,112,112,112,116
+  item 0 after 40ms: in view at the call 0/8, cut 0/8 | at the call 27,27,27,27,27,27,27,27 | at rest 0,0,0,0,0,0,0,0
+  item 3 after 40ms: in view at the call 8/8, cut 0/8 | at the call 19,19,19,19,19,19,19,19 | at rest 195,195,195,195,195,195,196,196
+  item 0 after 60ms: in view at the call 0/8, cut 0/8 | at the call 227,228,228,228,228,229,229,229 | at rest 0,0,0,0,0,0,0,0
+  item 3 after 60ms: in view at the call 8/8, cut 0/8 | at the call 212,212,212,212,212,212,212,213 | at rest 269,270,269,269,269,269,269,270
+  item 0 after 80ms: in view at the call 0/8, cut 0/8 | at the call 209,208,209,210,218,210,211,218 | at rest 0,0,0,0,0,0,0,0
+  item 3 after 80ms: in view at the call 8/8, cut 0/8 | at the call 225,225,225,225,225,225,225,226 | at rest 270,269,270,270,269,270,269,269
+  item 0 after 120ms: in view at the call 0/8, cut 0/8 | at the call 615,615,615,616,616,616,616,627 | at rest 0,0,0,0,0,0,0,0
+  item 3 after 120ms: in view at the call 0/8, cut 0/8 | at the call 728,729,729,729,729,729,729,729 | at rest 269,270,270,270,270,270,270,269
+  item 0 after 200ms: in view at the call 0/8, cut 0/8 | at the call 931,940,940,940,940,940,940,942 | at rest 0,0,0,0,0,0,0,0
+  item 3 after 200ms: in view at the call 0/8, cut 0/8 | at the call 1132,1132,1132,1132,1132,1132,1132,1132 | at rest 270,270,270,270,270,270,269,269
+exit 0
+35.00 42.98 48.12 25/4918 302504

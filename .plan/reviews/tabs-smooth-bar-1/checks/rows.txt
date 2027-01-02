@@ -1,0 +1,25 @@
+The affected files at 66ff01abb, unmutated, one engine after another, 2027-01-02.
+The files: tests/tabs/tabs.browser.test.ts
+  tests/tabs/tabs-reduced-motion.browser.test.ts
+  tests/tabs/link-tabs.browser.test.ts
+  tests/tabs/tabs.spec.browser.test.ts
+  tests/tabs/link-tabs.spec.browser.test.ts
+  tests/carousel/carousel-focus.browser.test.ts
+  tests/carousel/carousel.spec.browser.test.ts
+
+=== firefox
+ 02:31:13 up 1 day,  3:59,  0 users,  load average: 46.31, 45.57, 40.07
+exit 0
+ Test Files  7 passed (7)
+      Tests  429 passed | 8 skipped (437)
+=== chromium
+ 02:35:11 up 1 day,  4:03,  0 users,  load average: 36.80, 42.61, 40.24
+exit 0
+ Test Files  7 passed (7)
+      Tests  437 passed (437)
+=== webkit
+ 02:37:37 up 1 day,  4:06,  0 users,  load average: 55.60, 47.21, 42.22
+exit 0
+ Test Files  7 passed (7)
+      Tests  372 passed | 65 skipped (437)
+ 02:39:58 up 1 day,  4:08,  0 users,  load average: 57.95, 51.58, 44.58

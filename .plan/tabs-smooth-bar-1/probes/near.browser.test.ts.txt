@@ -1,0 +1,23 @@
+/* It ran as packages/material-x/tests/tabs/zz-near.browser.test.ts, with variants.patch.txt and with a reporter that prints the task's `meta.read`. */
+import { it } from 'vitest';
+import { nextFrame, nextPaint, scrollRested } from '../browser.ts';
+import { barOf, createTabs, cutOf, indicatorDrawn, select } from './tabs.fixtures.ts';
+/* The second tab is the first one that the bar shows whole when it has moved by 100px, whichever that is. */
+it('near', async ({ task }) => {
+  const style = document.createElement('style'); style.textContent = '::part(bar) { scroll-behavior: smooth; }'; document.body.append(style);
+  const out: string[] = [];
+  for (const kind of ['tabs', 'link-tabs'] as const) for (const v of ['main', 'repair']) {
+    const reads: string[] = [];
+    for (let g = 0; g < 16; g++) {
+      (globalThis as any).V = v;
+      const { tabs, items } = await createTabs({ kind, labels: Array.from({ length: 20 }, (_, i) => 'Tab no. ' + i), layout: 'scrollable', width: 400, selected: 0, dir: g % 2 ? 'rtl' : 'ltr' });
+      const bar = barOf(tabs); await indicatorDrawn(items[0]!); await nextPaint(); const max = bar.scrollWidth - bar.clientWidth;
+      select(items, items[19]!); while (Math.abs(bar.scrollLeft) < 100) await nextFrame();
+      const at = Math.round(Math.abs(bar.scrollLeft)); const index = items.findIndex((item) => Math.max(...cutOf(tabs, item)) === 0);
+      select(items, items[index]!); await scrollRested(bar);
+      reads.push(at + (at >= max - 1 ? '(end)' : '') + ':' + index + '/' + Math.max(...cutOf(tabs, items[index]!))); tabs.remove();
+    }
+    out.push('  ' + kind + ' ' + v + ' ' + reads.join(' '));
+  }
+  (task.meta as { read?: string }).read = '\n' + out.join('\n');
+}, 580_000);

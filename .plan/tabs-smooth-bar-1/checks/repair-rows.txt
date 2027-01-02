@@ -1,0 +1,141 @@
+The tabs' files and the carousel's, with the repair, and then the rows of #1378 in Firefox with each mutation. 2027-01-02, on a364dbbd1
+with this unit's changes, one run at a time. tests/tabs/ is the behavior and the spec files.
+
+=== chromium-tabs
+ 01:21:37 up 1 day,  2:50,  0 users,  load average: 65.59, 67.38, 59.29
+ Test Files  5 passed (5)
+      Tests  386 passed (386)
+exit 0
+ 01:23:36 up 1 day,  2:52,  0 users,  load average: 54.29, 62.74, 58.59
+
+=== chromium-carousel
+ 01:23:36 up 1 day,  2:52,  0 users,  load average: 54.29, 62.74, 58.59
+ Test Files  6 passed (6)
+      Tests  251 passed (251)
+exit 0
+ 01:25:07 up 1 day,  2:53,  0 users,  load average: 51.46, 59.57, 57.85
+
+=== firefox-tabs
+ 01:25:07 up 1 day,  2:53,  0 users,  load average: 51.46, 59.57, 57.85
+ Test Files  5 passed (5)
+      Tests  379 passed | 7 skipped (386)
+exit 0
+ 01:28:46 up 1 day,  2:57,  0 users,  load average: 62.88, 60.92, 58.70
+
+=== webkit-tabs
+ 01:28:47 up 1 day,  2:57,  0 users,  load average: 62.88, 60.92, 58.70
+ Test Files  5 passed (5)
+      Tests  338 passed | 48 skipped (386)
+exit 0
+ 01:30:46 up 1 day,  2:59,  0 users,  load average: 59.94, 60.19, 58.67
+
+=== mut-main
+ 01:30:47 up 1 day,  2:59,  0 users,  load average: 59.94, 60.19, 58.67
+       × should show the whole first tab when the page selects it 20ms after one far along the bar, while the bar is still at its start 5447ms
+       × should show the whole last tab when the page selects it 20ms after one far along the bar, while the bar is still at its end 4814ms
+       × should show the whole fifth tab when the page selects it after one far along the bar, once the bar has moved by 100px 5538ms
+       × should show the whole first tab when the page selects it 20ms after one far along the bar, while the bar is still at its start 5593ms
+       × should show the whole last tab when the page selects it 20ms after one far along the bar, while the bar is still at its end 5008ms
+       × should show the whole fifth tab when the page selects it after one far along the bar, once the bar has moved by 100px 6005ms
+AssertionError: expected 253 to be +0 // Object.is equality
+AssertionError: expected 126 to be +0 // Object.is equality
+AssertionError: expected 224 to be +0 // Object.is equality
+AssertionError: expected 337 to be +0 // Object.is equality
+AssertionError: expected 219 to be +0 // Object.is equality
+AssertionError: expected 308 to be +0 // Object.is equality
+ Test Files  1 failed (1)
+      Tests  6 failed | 130 skipped (136)
+exit 1
+ 01:31:41 up 1 day,  3:00,  0 users,  load average: 55.30, 58.71, 58.25
+
+=== mut-exact
+ 01:31:41 up 1 day,  3:00,  0 users,  load average: 55.30, 58.71, 58.25
+       × should show the whole last tab when the page selects it 20ms after one far along the bar, while the bar is still at its end 6166ms
+       × should show the whole last tab when the page selects it 20ms after one far along the bar, while the bar is still at its end 5210ms
+AssertionError: expected 90 to be +0 // Object.is equality
+AssertionError: expected 213 to be +0 // Object.is equality
+ Test Files  1 failed (1)
+      Tests  2 failed | 4 passed | 130 skipped (136)
+exit 1
+ 01:32:37 up 1 day,  3:01,  0 users,  load average: 53.39, 57.64, 57.91
+
+=== mut-left-only
+ 01:32:38 up 1 day,  3:01,  0 users,  load average: 53.39, 57.64, 57.91
+ Test Files  1 passed (1)
+      Tests  6 passed | 130 skipped (136)
+exit 0
+ 01:33:31 up 1 day,  3:02,  0 users,  load average: 52.38, 56.75, 57.59
+
+=== mut-right-only
+ 01:33:31 up 1 day,  3:02,  0 users,  load average: 52.38, 56.75, 57.59
+ Test Files  1 passed (1)
+      Tests  6 passed | 130 skipped (136)
+exit 0
+ 01:34:26 up 1 day,  3:03,  0 users,  load average: 56.54, 57.04, 57.64
+
+##### An earlier run of the same rows and mutations, which printed how much each counted bar cuts off: element, first tab, second tab, cuts
+
+REPAIR firefox  01:10:27 up 1 day,  2:39,  0 users,  load average: 74.62, 59.60, 48.07
+CUTS tabs 0 0 0,0,0,0,0,0,0,0
+CUTS tabs 19 19 0,0,0,0,0,0,0,0
+CUTS tabs 0 4 0,0,0,0,0,0,0,0
+CUTS link-tabs 0 0 0,0,0,0,0,0,0,0
+CUTS link-tabs 19 19 0,0,0,0,0,0,0,0
+CUTS link-tabs 0 4 0,0,0,0,0,0,0,0
+      Tests  6 passed | 130 skipped (136)
+MUT the call of main  01:11:34 up 1 day,  2:40,  0 users,  load average: 80.54, 64.04, 50.37
+CUTS tabs 0 0 146,73,6,52,135,351,112,576
+CUTS tabs 19 19 19,0,132,30,78,9,32,122
+CUTS tabs 0 4 190,319,0,160,0,0,0,211
+CUTS link-tabs 0 0 110,479,774,190,115,428,0,167
+CUTS link-tabs 19 19 512,386,148,0,0,190,66,91
+CUTS link-tabs 0 4 20,0,65,55,188,144,0,0
+      Tests  6 failed | 130 skipped (136)
+MUT in view to the pixel only (shift === 0)  01:12:52 up 1 day,  2:41,  0 users,  load average: 82.89, 69.11, 53.31
+CUTS tabs 0 0 0,0,0,0,0,0,0,0
+CUTS tabs 19 19 9,0,468,0,0,0,76,0
+CUTS tabs 0 4 0,0,0,0,0,0,0,0
+CUTS link-tabs 0 0 0,0,0,0,0,0,0,0
+CUTS link-tabs 19 19 126,125,74,0,45,0,252,0
+CUTS link-tabs 0 4 0,0,0,0,0,0,0,0
+      Tests  2 failed | 4 passed | 130 skipped (136)
+MUT away to the left only  01:13:59 up 1 day,  2:42,  0 users,  load average: 70.00, 68.04, 54.02
+CUTS tabs 0 0 0,0,0,0,0,0,0,0
+CUTS tabs 19 19 0,0,0,1490,0,0,0,0
+CUTS tabs 0 4 0,0,0,0,0,0,0,0
+CUTS link-tabs 0 0 0,0,0,0,0,0,0,0
+CUTS link-tabs 19 19 0,0,0,0,0,0,0,0
+CUTS link-tabs 0 4 0,0,0,0,0,0,0,0
+      Tests  1 failed | 5 passed | 130 skipped (136)
+MUT away to the right only  01:14:59 up 1 day,  2:43,  0 users,  load average: 65.93, 67.28, 54.64
+CUTS tabs 0 0 0,0,0,0,0,0,0,0
+CUTS tabs 19 19 0,0,0,0,0,0,0,0
+CUTS tabs 0 4 0,0,0,0,0,0,0,0
+CUTS link-tabs 0 0 0,0,0,0,0,0,0,0
+CUTS link-tabs 19 19 0,0,0,0,0,0,0,0
+CUTS link-tabs 0 4 0,0,0,0,0,0,0,0
+      Tests  6 passed | 130 skipped (136)
+REPAIR chromium  01:16:02 up 1 day,  2:44,  0 users,  load average: 72.82, 68.84, 56.02
+CUTS tabs 0 0 0,0,0,0,0,0,0,0
+CUTS tabs 19 19 0,0,0,0,0,0,0,0
+CUTS tabs 0 4 0,0,0,0,0,0,0,0
+CUTS link-tabs 0 0 0,0,0,0,0,0,0,0
+CUTS link-tabs 19 19 0,0,0,0,0,0,0,0
+CUTS link-tabs 0 4 0,0,0,0,0,0,0,0
+      Tests  6 passed | 130 skipped (136)
+REPAIR webkit  01:16:49 up 1 day,  2:45,  0 users,  load average: 67.70, 68.06, 56.43
+CUTS tabs 0 0 0,0,0,0,0,0,0,0
+CUTS tabs 19 19 0,0,0,0,0,0,0,0
+CUTS link-tabs 0 0 0,0,0,0,0,0,0,0
+CUTS link-tabs 19 19 0,0,0,0,0,0,0,0
+      Tests  4 passed | 132 skipped (136)
+
+##### probes/bar.browser.test.ts.txt again in Chromium with the repair: its groups with a cut
+
+=== chromium-bar
+ 01:34:27 up 1 day,  3:03,  0 users,  load average: 56.54, 57.04, 57.64
+      Tests  8 passed (8)
+exit 0
+ 01:39:50 up 1 day,  3:08,  0 users,  load average: 46.24, 51.27, 55.15
+51:  first tab, 20ms: at the call 0,0,0,0,0,0,0,2! | cut 0,0,0,0,0,0,0,77
+147:  first tab, 20ms: at the call 0,0,0,0,2!,2!,2!,2! | cut 0,0,0,0,108,108,108,108

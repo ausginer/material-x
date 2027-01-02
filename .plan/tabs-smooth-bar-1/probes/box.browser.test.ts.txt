@@ -1,0 +1,46 @@
+/* A plain box with scroll-behavior: smooth scrolls toward its end, and is then asked, after some ms, to
+   show an item that may be in view already. Ways to end the first scroll. 8 boxes run at once. */
+import { it } from 'vitest';
+import { nextFrame, nextPaint } from '../browser.ts';
+
+const wait = async (ms: number) => { if (ms > 0) await new Promise((r) => { setTimeout(r, ms); }); };
+const show = (box: HTMLElement, place: (x: number) => void, item: Element) => {
+  const a = item.getBoundingClientRect(), v = box.getBoundingClientRect();
+  const left = Math.floor(a.left - v.left), right = Math.ceil(a.right - v.right);
+  const shift = left < 0 ? left : right > 0 ? right : 0;
+  if (shift) box.scrollTo({ left: box.scrollLeft + shift }); else place(box.scrollLeft);
+  return shift;
+};
+const WAYS: Record<string, (box: HTMLElement, item: Element) => number> = {
+  'now: scrollTo its place': (b, i) => show(b, (x) => { b.scrollTo({ left: x }); }, i),
+  'A: instant to x-1, x+1, x': (b, i) => show(b, (x) => { for (const left of [x - 1, x + 1, x]) b.scrollTo({ left, behavior: 'instant' }); }, i),
+  'B: overflow hidden, layout, back': (b, i) => show(b, () => { b.style.overflowX = 'hidden'; void b.offsetWidth; b.style.overflowX = ''; void b.offsetWidth; }, i),
+  'C: again at scrollend': (b, i) => { const s = show(b, (x) => { b.scrollTo({ left: x }); }, i); b.addEventListener('scrollend', () => { show(b, () => {}, i); }); return s; },
+};
+const settled = async (b: HTMLElement) => { let same = 0; for (let last = NaN, f = 0; same < 30 && f < 400; f++) { await nextFrame(); same = b.scrollLeft === last ? same + 1 : 0; last = b.scrollLeft; } };
+
+for (const [name, way] of Object.entries(WAYS)) for (const dir of ['ltr', 'rtl']) it(name + ' ' + dir, async ({ task }) => {
+  const out: string[] = [];
+  for (const ms of [-1, 0, 20, 40, 60, 80, 120, 200]) for (const index of [0, 3]) {
+    const reads = await Promise.all(Array.from({ length: 8 }, async () => {
+      const box = document.createElement('div'); box.dir = dir;
+      box.innerHTML = '<div style="display:flex;width:1800px">' + '<div style="flex:none;width:90px;height:20px">i</div>'.repeat(20) + '</div>';
+      box.className = 'zz'; box.style.cssText = 'width:400px;overflow-x:auto;scroll-behavior:smooth;scrollbar-width:none';
+      document.body.append(box); await nextPaint();
+      const item = box.firstElementChild!.children[index]!;
+      let events = 0;
+      box.scrollTo({ left: dir === 'rtl' ? -1400 : 1400 });
+      if (ms === 0) await nextFrame(); else await wait(ms);
+      box.addEventListener('scroll', () => { events++; });
+      const during = Math.round(Math.abs(box.scrollLeft)); const shift = way(box, item);
+      await settled(box);
+      const a = item.getBoundingClientRect(), v = box.getBoundingClientRect();
+      const cut = Math.max(0, Math.floor(v.left - a.left), Math.floor(a.right - v.right));
+      const end = Math.round(Math.abs(box.scrollLeft)); box.remove();
+      return { during, inView: shift === 0, cut, end, events };
+    }));
+    const bad = reads.filter((r) => r.cut > 0);
+    out.push('  item ' + index + ' after ' + (ms < 0 ? 'the same task' : ms === 0 ? 'a frame' : ms + 'ms') + ': in view at the call ' + reads.filter((r) => r.inView).length + '/8, cut ' + bad.length + '/8' + (bad.length ? ' by ' + bad.map((r) => r.cut).join(',') : '') + ' | at the call ' + reads.map((r) => r.during).join(',') + ' | at rest ' + reads.map((r) => r.end).join(','));
+  }
+  (task.meta as { read?: string }).read = name + ' ' + dir + '\n' + out.join('\n');
+}, 200_000);

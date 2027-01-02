@@ -1,0 +1,169 @@
+probes/places.mjs.txt at 67f61080e, on a page without a smooth scroll, where the bar makes the call of `main`. By the architect on 2027-01-02.
+"main" is that call. "scratch" divides the distance to the tab by the bar's drawn width over its layout width, in useBarScroll.ts.
+Each cell has the tabs of 20 that the bar cuts off at rest by 1.5px of the screen or more, and the largest cut. A tab has a bar of its own, 400px wide.
+"from 0" and "from 19": the page selects the tab while the bar rests at its start or at its end. "first": the tab is selected in the bar's first frame.
+
+firefox main    zoom 0.5              ltr from 0: 14 of 20, by up to 257 | from 19: 15 of 20, by up to 257 | first: 14 of 20, by up to 257
+firefox main    zoom 0.5              rtl from 0: 14 of 20, by up to 257 | from 19: 15 of 20, by up to 257 | first: 14 of 20, by up to 257
+firefox main    zoom 0.75             ltr from 0: 14 of 20, by up to 193 | from 19: 16 of 20, by up to 193 | first: 14 of 20, by up to 193
+firefox main    zoom 0.75             rtl from 0: 14 of 20, by up to 193 | from 19: 16 of 20, by up to 193 | first: 14 of 20, by up to 193
+firefox main    zoom 0.9              ltr from 0: 14 of 20, by up to 92 | from 19: 16 of 20, by up to 92 | first: 14 of 20, by up to 92
+firefox main    zoom 0.9              rtl from 0: 14 of 20, by up to 92 | from 19: 16 of 20, by up to 92 | first: 14 of 20, by up to 92
+firefox main    zoom 1                ltr from 0: 0 of 20 | from 19: 0 of 20 | first: 0 of 20
+firefox main    zoom 1                rtl from 0: 0 of 20 | from 19: 0 of 20 | first: 0 of 20
+firefox main    zoom 1.1              ltr from 0: 0 of 20 | from 19: 0 of 20 | first: 0 of 20
+firefox main    zoom 1.1              rtl from 0: 0 of 20 | from 19: 0 of 20 | first: 0 of 20
+firefox main    zoom 1.25             ltr from 0: 0 of 20 | from 19: 0 of 20 | first: 0 of 20
+firefox main    zoom 1.25             rtl from 0: 0 of 20 | from 19: 0 of 20 | first: 0 of 20
+firefox main    zoom 1.5              ltr from 0: 1 of 20, by up to 2 | from 19: 1 of 20, by up to 5 | first: 1 of 20, by up to 2
+firefox main    zoom 1.5              rtl from 0: 1 of 20, by up to 2 | from 19: 1 of 20, by up to 5 | first: 1 of 20, by up to 2
+firefox main    zoom 2                ltr from 0: 5 of 20, by up to 349 | from 19: 6 of 20, by up to 318 | first: 5 of 20, by up to 349
+firefox main    zoom 2                rtl from 0: 5 of 20, by up to 349 | from 19: 6 of 20, by up to 318 | first: 5 of 20, by up to 349
+firefox main    transform: scale(.5)  ltr from 0: 14 of 20, by up to 257 | from 19: 15 of 20, by up to 257 | first: 14 of 20, by up to 257
+firefox main    transform: scale(.5)  rtl from 0: 14 of 20, by up to 257 | from 19: 15 of 20, by up to 257 | first: 14 of 20, by up to 257
+firefox main    transform: scale(1.5) ltr from 0: 1 of 20, by up to 2 | from 19: 1 of 20, by up to 5 | first: 1 of 20, by up to 2
+firefox main    transform: scale(1.5) rtl from 0: 1 of 20, by up to 2 | from 19: 1 of 20, by up to 5 | first: 1 of 20, by up to 2
+firefox scratch zoom 0.5              ltr from 0: 0 of 20 | from 19: 0 of 20 | first: 0 of 20
+firefox scratch zoom 0.5              rtl from 0: 0 of 20 | from 19: 0 of 20 | first: 0 of 20
+firefox scratch zoom 0.75             ltr from 0: 0 of 20 | from 19: 0 of 20 | first: 0 of 20
+firefox scratch zoom 0.75             rtl from 0: 0 of 20 | from 19: 0 of 20 | first: 0 of 20
+firefox scratch zoom 0.9              ltr from 0: 0 of 20 | from 19: 0 of 20 | first: 0 of 20
+firefox scratch zoom 0.9              rtl from 0: 0 of 20 | from 19: 0 of 20 | first: 0 of 20
+firefox scratch zoom 1                ltr from 0: 0 of 20 | from 19: 0 of 20 | first: 0 of 20
+firefox scratch zoom 1                rtl from 0: 0 of 20 | from 19: 0 of 20 | first: 0 of 20
+firefox scratch zoom 1.1              ltr from 0: 0 of 20 | from 19: 0 of 20 | first: 0 of 20
+firefox scratch zoom 1.1              rtl from 0: 0 of 20 | from 19: 0 of 20 | first: 0 of 20
+firefox scratch zoom 1.25             ltr from 0: 0 of 20 | from 19: 0 of 20 | first: 0 of 20
+firefox scratch zoom 1.25             rtl from 0: 0 of 20 | from 19: 0 of 20 | first: 0 of 20
+firefox scratch zoom 1.5              ltr from 0: 0 of 20 | from 19: 0 of 20 | first: 0 of 20
+firefox scratch zoom 1.5              rtl from 0: 0 of 20 | from 19: 0 of 20 | first: 0 of 20
+firefox scratch zoom 2                ltr from 0: 0 of 20 | from 19: 0 of 20 | first: 0 of 20
+firefox scratch zoom 2                rtl from 0: 0 of 20 | from 19: 0 of 20 | first: 0 of 20
+firefox scratch transform: scale(.5)  ltr from 0: 0 of 20 | from 19: 0 of 20 | first: 0 of 20
+firefox scratch transform: scale(.5)  rtl from 0: 0 of 20 | from 19: 0 of 20 | first: 0 of 20
+firefox scratch transform: scale(1.5) ltr from 0: 0 of 20 | from 19: 0 of 20 | first: 0 of 20
+firefox scratch transform: scale(1.5) rtl from 0: 0 of 20 | from 19: 0 of 20 | first: 0 of 20
+chromium main    zoom 0.5              ltr from 0: 14 of 20, by up to 236 | from 19: 15 of 20, by up to 236 | first: 14 of 20, by up to 236
+chromium main    zoom 0.5              rtl from 0: 14 of 20, by up to 236 | from 19: 15 of 20, by up to 236 | first: 14 of 20, by up to 236
+chromium main    zoom 0.75             ltr from 0: 14 of 20, by up to 177 | from 19: 15 of 20, by up to 177 | first: 14 of 20, by up to 177
+chromium main    zoom 0.75             rtl from 0: 14 of 20, by up to 178 | from 19: 15 of 20, by up to 178 | first: 14 of 20, by up to 178
+chromium main    zoom 0.9              ltr from 0: 14 of 20, by up to 84 | from 19: 14 of 20, by up to 84 | first: 14 of 20, by up to 84
+chromium main    zoom 0.9              rtl from 0: 14 of 20, by up to 84 | from 19: 14 of 20, by up to 84 | first: 14 of 20, by up to 84
+chromium main    zoom 1                ltr from 0: 0 of 20 | from 19: 0 of 20 | first: 0 of 20
+chromium main    zoom 1                rtl from 0: 0 of 20 | from 19: 0 of 20 | first: 0 of 20
+chromium main    zoom 1.1              ltr from 0: 0 of 20 | from 19: 0 of 20 | first: 0 of 20
+chromium main    zoom 1.1              rtl from 0: 0 of 20 | from 19: 0 of 20 | first: 0 of 20
+chromium main    zoom 1.25             ltr from 0: 0 of 20 | from 19: 0 of 20 | first: 0 of 20
+chromium main    zoom 1.25             rtl from 0: 0 of 20 | from 19: 0 of 20 | first: 0 of 20
+chromium main    zoom 1.5              ltr from 0: 0 of 20 | from 19: 0 of 20 | first: 0 of 20
+chromium main    zoom 1.5              rtl from 0: 0 of 20 | from 19: 0 of 20 | first: 0 of 20
+chromium main    zoom 2                ltr from 0: 4 of 20, by up to 244 | from 19: 4 of 20, by up to 221 | first: 4 of 20, by up to 244
+chromium main    zoom 2                rtl from 0: 4 of 20, by up to 244 | from 19: 4 of 20, by up to 221 | first: 4 of 20, by up to 244
+chromium main    transform: scale(.5)  ltr from 0: 14 of 20, by up to 236 | from 19: 15 of 20, by up to 236 | first: 14 of 20, by up to 236
+chromium main    transform: scale(.5)  rtl from 0: 14 of 20, by up to 236 | from 19: 15 of 20, by up to 236 | first: 14 of 20, by up to 236
+chromium main    transform: scale(1.5) ltr from 0: 0 of 20 | from 19: 0 of 20 | first: 0 of 20
+chromium main    transform: scale(1.5) rtl from 0: 0 of 20 | from 19: 0 of 20 | first: 0 of 20
+chromium scratch zoom 0.5              ltr from 0: 0 of 20 | from 19: 0 of 20 | first: 0 of 20
+chromium scratch zoom 0.5              rtl from 0: 0 of 20 | from 19: 0 of 20 | first: 0 of 20
+chromium scratch zoom 0.75             ltr from 0: 0 of 20 | from 19: 0 of 20 | first: 0 of 20
+chromium scratch zoom 0.75             rtl from 0: 0 of 20 | from 19: 0 of 20 | first: 0 of 20
+chromium scratch zoom 0.9              ltr from 0: 0 of 20 | from 19: 0 of 20 | first: 0 of 20
+chromium scratch zoom 0.9              rtl from 0: 0 of 20 | from 19: 0 of 20 | first: 0 of 20
+chromium scratch zoom 1                ltr from 0: 0 of 20 | from 19: 0 of 20 | first: 0 of 20
+chromium scratch zoom 1                rtl from 0: 0 of 20 | from 19: 0 of 20 | first: 0 of 20
+chromium scratch zoom 1.1              ltr from 0: 0 of 20 | from 19: 0 of 20 | first: 0 of 20
+chromium scratch zoom 1.1              rtl from 0: 0 of 20 | from 19: 0 of 20 | first: 0 of 20
+chromium scratch zoom 1.25             ltr from 0: 0 of 20 | from 19: 0 of 20 | first: 0 of 20
+chromium scratch zoom 1.25             rtl from 0: 0 of 20 | from 19: 0 of 20 | first: 0 of 20
+chromium scratch zoom 1.5              ltr from 0: 0 of 20 | from 19: 0 of 20 | first: 0 of 20
+chromium scratch zoom 1.5              rtl from 0: 0 of 20 | from 19: 0 of 20 | first: 0 of 20
+chromium scratch zoom 2                ltr from 0: 0 of 20 | from 19: 0 of 20 | first: 0 of 20
+chromium scratch zoom 2                rtl from 0: 0 of 20 | from 19: 0 of 20 | first: 0 of 20
+chromium scratch transform: scale(.5)  ltr from 0: 0 of 20 | from 19: 0 of 20 | first: 0 of 20
+chromium scratch transform: scale(.5)  rtl from 0: 0 of 20 | from 19: 0 of 20 | first: 0 of 20
+chromium scratch transform: scale(1.5) ltr from 0: 0 of 20 | from 19: 0 of 20 | first: 0 of 20
+chromium scratch transform: scale(1.5) rtl from 0: 0 of 20 | from 19: 0 of 20 | first: 0 of 20
+webkit main    zoom 0.5              ltr from 0: 14 of 20, by up to 257 | from 19: 15 of 20, by up to 257 | first: 14 of 20, by up to 257
+webkit main    zoom 0.5              rtl from 0: 14 of 20, by up to 257 | from 19: 15 of 20, by up to 257 | first: 14 of 20, by up to 257
+webkit main    zoom 0.75             ltr from 0: 14 of 20, by up to 193 | from 19: 16 of 20, by up to 193 | first: 14 of 20, by up to 193
+webkit main    zoom 0.75             rtl from 0: 14 of 20, by up to 193 | from 19: 16 of 20, by up to 193 | first: 14 of 20, by up to 193
+webkit main    zoom 0.9              ltr from 0: 14 of 20, by up to 92 | from 19: 15 of 20, by up to 92 | first: 14 of 20, by up to 92
+webkit main    zoom 0.9              rtl from 0: 14 of 20, by up to 92 | from 19: 15 of 20, by up to 92 | first: 14 of 20, by up to 92
+webkit main    zoom 1                ltr from 0: 0 of 20 | from 19: 0 of 20 | first: 0 of 20
+webkit main    zoom 1                rtl from 0: 0 of 20 | from 19: 0 of 20 | first: 0 of 20
+webkit main    zoom 1.1              ltr from 0: 0 of 20 | from 19: 0 of 20 | first: 0 of 20
+webkit main    zoom 1.1              rtl from 0: 0 of 20 | from 19: 0 of 20 | first: 0 of 20
+webkit main    zoom 1.25             ltr from 0: 0 of 20 | from 19: 0 of 20 | first: 0 of 20
+webkit main    zoom 1.25             rtl from 0: 0 of 20 | from 19: 0 of 20 | first: 0 of 20
+webkit main    zoom 1.5              ltr from 0: 1 of 20, by up to 2 | from 19: 1 of 20, by up to 5 | first: 1 of 20, by up to 2
+webkit main    zoom 1.5              rtl from 0: 1 of 20, by up to 2 | from 19: 1 of 20, by up to 5 | first: 1 of 20, by up to 2
+webkit main    zoom 2                ltr from 0: 5 of 20, by up to 350 | from 19: 6 of 20, by up to 317 | first: 5 of 20, by up to 350
+webkit main    zoom 2                rtl from 0: 5 of 20, by up to 350 | from 19: 6 of 20, by up to 315 | first: 5 of 20, by up to 350
+webkit main    transform: scale(.5)  ltr from 0: 14 of 20, by up to 257 | from 19: 15 of 20, by up to 257 | first: 14 of 20, by up to 257
+webkit main    transform: scale(.5)  rtl from 0: 14 of 20, by up to 257 | from 19: 15 of 20, by up to 257 | first: 14 of 20, by up to 257
+webkit main    transform: scale(1.5) ltr from 0: 1 of 20, by up to 2 | from 19: 1 of 20, by up to 5 | first: 1 of 20, by up to 2
+webkit main    transform: scale(1.5) rtl from 0: 1 of 20, by up to 2 | from 19: 1 of 20, by up to 5 | first: 1 of 20, by up to 2
+webkit scratch zoom 0.5              ltr from 0: 0 of 20 | from 19: 0 of 20 | first: 0 of 20
+webkit scratch zoom 0.5              rtl from 0: 0 of 20 | from 19: 0 of 20 | first: 0 of 20
+webkit scratch zoom 0.75             ltr from 0: 0 of 20 | from 19: 0 of 20 | first: 0 of 20
+webkit scratch zoom 0.75             rtl from 0: 0 of 20 | from 19: 0 of 20 | first: 0 of 20
+webkit scratch zoom 0.9              ltr from 0: 0 of 20 | from 19: 0 of 20 | first: 0 of 20
+webkit scratch zoom 0.9              rtl from 0: 0 of 20 | from 19: 0 of 20 | first: 0 of 20
+webkit scratch zoom 1                ltr from 0: 0 of 20 | from 19: 0 of 20 | first: 0 of 20
+webkit scratch zoom 1                rtl from 0: 0 of 20 | from 19: 0 of 20 | first: 0 of 20
+webkit scratch zoom 1.1              ltr from 0: 0 of 20 | from 19: 0 of 20 | first: 0 of 20
+webkit scratch zoom 1.1              rtl from 0: 0 of 20 | from 19: 0 of 20 | first: 0 of 20
+webkit scratch zoom 1.25             ltr from 0: 0 of 20 | from 19: 0 of 20 | first: 0 of 20
+webkit scratch zoom 1.25             rtl from 0: 0 of 20 | from 19: 0 of 20 | first: 0 of 20
+webkit scratch zoom 1.5              ltr from 0: 0 of 20 | from 19: 0 of 20 | first: 0 of 20
+webkit scratch zoom 1.5              rtl from 0: 0 of 20 | from 19: 0 of 20 | first: 0 of 20
+webkit scratch zoom 2                ltr from 0: 0 of 20 | from 19: 0 of 20 | first: 0 of 20
+webkit scratch zoom 2                rtl from 0: 0 of 20 | from 19: 0 of 20 | first: 0 of 20
+webkit scratch transform: scale(.5)  ltr from 0: 0 of 20 | from 19: 0 of 20 | first: 0 of 20
+webkit scratch transform: scale(.5)  rtl from 0: 0 of 20 | from 19: 0 of 20 | first: 0 of 20
+webkit scratch transform: scale(1.5) ltr from 0: 0 of 20 | from 19: 0 of 20 | first: 0 of 20
+webkit scratch transform: scale(1.5) rtl from 0: 0 of 20 | from 19: 0 of 20 | first: 0 of 20
+The scratch change again, with each cut of more than 0.01px:
+
+firefox scratch zoom 0.5              ltr from 0: 0 of 20 | from 19: 0 of 20 | first: 0 of 20
+firefox scratch zoom 0.5              rtl from 0: 0 of 20 | from 19: 0 of 20 | first: 0 of 20
+firefox scratch zoom 0.9              ltr from 0: 0 of 20 | from 19: 0 of 20 | first: 0 of 20
+firefox scratch zoom 0.9              rtl from 0: 0 of 20 | from 19: 0 of 20 | first: 0 of 20
+firefox scratch zoom 1                ltr from 0: 0 of 20 | from 19: 0 of 20 | first: 0 of 20
+firefox scratch zoom 1                rtl from 0: 0 of 20 | from 19: 0 of 20 | first: 0 of 20
+firefox scratch zoom 1.25             ltr from 0: 0 of 20 | from 19: 0 of 20 | first: 0 of 20
+firefox scratch zoom 1.25             rtl from 0: 0 of 20 | from 19: 0 of 20 | first: 0 of 20
+firefox scratch zoom 2                ltr from 0: 0 of 20 | from 19: 0 of 20 | first: 0 of 20
+firefox scratch zoom 2                rtl from 0: 0 of 20 | from 19: 0 of 20 | first: 0 of 20
+firefox scratch transform: scale(.5)  ltr from 0: 0 of 20 | from 19: 0 of 20 | first: 0 of 20
+firefox scratch transform: scale(.5)  rtl from 0: 0 of 20 | from 19: 0 of 20 | first: 0 of 20
+firefox scratch transform: scale(1.5) ltr from 0: 0 of 20 | from 19: 0 of 20 | first: 0 of 20
+firefox scratch transform: scale(1.5) rtl from 0: 0 of 20 | from 19: 0 of 20 | first: 0 of 20
+chromium scratch zoom 0.5              ltr from 0: 1 of 20, by up to 0.328 | from 19: 9 of 20, by up to 0.484 | first: 1 of 20, by up to 0.328
+chromium scratch zoom 0.5              rtl from 0: 8 of 20, by up to 0.422 | from 19: 1 of 20, by up to 0.328 | first: 8 of 20, by up to 0.422
+chromium scratch zoom 0.9              ltr from 0: 1 of 20, by up to 0.094 | from 19: 6 of 20, by up to 0.500 | first: 1 of 20, by up to 0.094
+chromium scratch zoom 0.9              rtl from 0: 2 of 20, by up to 0.328 | from 19: 5 of 20, by up to 0.266 | first: 2 of 20, by up to 0.328
+chromium scratch zoom 1                ltr from 0: 1 of 20, by up to 0.359 | from 19: 1 of 20, by up to 0.359 | first: 1 of 20, by up to 0.359
+chromium scratch zoom 1                rtl from 0: 1 of 20, by up to 0.359 | from 19: 1 of 20, by up to 0.359 | first: 1 of 20, by up to 0.359
+chromium scratch zoom 1.25             ltr from 0: 2 of 20, by up to 0.125 | from 19: 1 of 20, by up to 0.094 | first: 2 of 20, by up to 0.125
+chromium scratch zoom 1.25             rtl from 0: 4 of 20, by up to 0.500 | from 19: 1 of 20, by up to 0.094 | first: 4 of 20, by up to 0.500
+chromium scratch zoom 2                ltr from 0: 0 of 20 | from 19: 0 of 20 | first: 0 of 20
+chromium scratch zoom 2                rtl from 0: 1 of 20, by up to 0.563 | from 19: 1 of 20, by up to 0.563 | first: 1 of 20, by up to 0.563
+chromium scratch transform: scale(.5)  ltr from 0: 1 of 20, by up to 0.180 | from 19: 1 of 20, by up to 0.180 | first: 1 of 20, by up to 0.180
+chromium scratch transform: scale(.5)  rtl from 0: 1 of 20, by up to 0.180 | from 19: 1 of 20, by up to 0.180 | first: 1 of 20, by up to 0.180
+chromium scratch transform: scale(1.5) ltr from 0: 1 of 20, by up to 0.539 | from 19: 1 of 20, by up to 0.539 | first: 1 of 20, by up to 0.539
+chromium scratch transform: scale(1.5) rtl from 0: 1 of 20, by up to 0.539 | from 19: 1 of 20, by up to 0.539 | first: 1 of 20, by up to 0.539
+webkit scratch zoom 0.5              ltr from 0: 6 of 20, by up to 0.469 | from 19: 1 of 20, by up to 0.375 | first: 6 of 20, by up to 0.469
+webkit scratch zoom 0.5              rtl from 0: 6 of 20, by up to 0.469 | from 19: 1 of 20, by up to 0.375 | first: 6 of 20, by up to 0.469
+webkit scratch zoom 0.9              ltr from 0: 7 of 20, by up to 0.766 | from 19: 1 of 20, by up to 0.156 | first: 7 of 20, by up to 0.766
+webkit scratch zoom 0.9              rtl from 0: 7 of 20, by up to 0.766 | from 19: 1 of 20, by up to 0.156 | first: 7 of 20, by up to 0.766
+webkit scratch zoom 1                ltr from 0: 0 of 20 | from 19: 0 of 20 | first: 0 of 20
+webkit scratch zoom 1                rtl from 0: 0 of 20 | from 19: 0 of 20 | first: 0 of 20
+webkit scratch zoom 1.25             ltr from 0: 4 of 20, by up to 0.672 | from 19: 2 of 20, by up to 0.156 | first: 4 of 20, by up to 0.672
+webkit scratch zoom 1.25             rtl from 0: 4 of 20, by up to 0.672 | from 19: 2 of 20, by up to 0.156 | first: 4 of 20, by up to 0.672
+webkit scratch zoom 2                ltr from 0: 0 of 20 | from 19: 0 of 20 | first: 0 of 20
+webkit scratch zoom 2                rtl from 0: 1 of 20, by up to 0.500 | from 19: 10 of 20, by up to 1.000 | first: 1 of 20, by up to 0.500
+webkit scratch transform: scale(.5)  ltr from 0: 0 of 20 | from 19: 0 of 20 | first: 0 of 20
+webkit scratch transform: scale(.5)  rtl from 0: 0 of 20 | from 19: 0 of 20 | first: 0 of 20
+webkit scratch transform: scale(1.5) ltr from 0: 0 of 20 | from 19: 0 of 20 | first: 0 of 20
+webkit scratch transform: scale(1.5) rtl from 0: 0 of 20 | from 19: 0 of 20 | first: 0 of 20

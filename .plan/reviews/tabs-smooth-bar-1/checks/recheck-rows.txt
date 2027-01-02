@@ -1,0 +1,114 @@
+The seven files without a mutation, then the ten rows of #1378 with each mutation (probes/recheck-mut.config.mts.txt). "main", "exact" (the repair only where the distance is 0), "oldplace" (the last move to the old place), "always" (the repair on every bar). Read at 67f5f0230, whose source and rows are those of cd32dbf15, on 2027-01-02.
+
+## plain-firefox start 06:01:57 load 19.61
+plain-firefox exit 0 mutated=2
+{"passed":433,"skipped":8}
+## plain-chromium start 06:04:33 load 22.78
+plain-chromium exit 0 mutated=2
+{"passed":441}
+## plain-webkit start 06:06:18 load 34.63
+plain-webkit exit 0 mutated=2
+{"passed":378,"skipped":63}
+## main-firefox start 06:07:43 load 29.95
+main-firefox exit 1 mutated=1
+{"skipped":130,"passed":4,"failed":6}
+  FAIL tabs.browser.test.ts the scroll position of a scrollable mx-tabs where the page's part bar scrolls smoothly (#1378) should show the whole first tab when the page selects it 20ms after one far along the bar, while the bar is still at its start
+  FAIL tabs.browser.test.ts the scroll position of a scrollable mx-tabs where the page's part bar scrolls smoothly (#1378) should show the whole last tab when the page selects it 20ms after one far along the bar, while the bar is still at its end
+  FAIL tabs.browser.test.ts the scroll position of a scrollable mx-tabs where the page's part bar scrolls smoothly (#1378) should show the whole of the first tab that it shows whole once it has moved by 100px, when the page selects that tab after one far along the bar
+  FAIL tabs.browser.test.ts the scroll position of a scrollable mx-link-tabs where the page's part bar scrolls smoothly (#1378) should show the whole first tab when the page selects it 20ms after one far along the bar, while the bar is still at its start
+  FAIL tabs.browser.test.ts the scroll position of a scrollable mx-link-tabs where the page's part bar scrolls smoothly (#1378) should show the whole last tab when the page selects it 20ms after one far along the bar, while the bar is still at its end
+  FAIL tabs.browser.test.ts the scroll position of a scrollable mx-link-tabs where the page's part bar scrolls smoothly (#1378) should show the whole of the first tab that it shows whole once it has moved by 100px, when the page selects that tab after one far along the bar
+## exact-firefox start 06:08:25 load 27.14
+exact-firefox exit 1 mutated=1
+{"skipped":130,"passed":8,"failed":2}
+  FAIL tabs.browser.test.ts the scroll position of a scrollable mx-tabs where the page's part bar scrolls smoothly (#1378) should show the whole last tab when the page selects it 20ms after one far along the bar, while the bar is still at its end
+  FAIL tabs.browser.test.ts the scroll position of a scrollable mx-link-tabs where the page's part bar scrolls smoothly (#1378) should show the whole last tab when the page selects it 20ms after one far along the bar, while the bar is still at its end
+## oldplace-firefox start 06:09:06 load 20.76
+oldplace-firefox exit 1 mutated=1
+{"skipped":130,"passed":8,"failed":2}
+  FAIL tabs.browser.test.ts the scroll position of a scrollable mx-tabs where the page's part bar scrolls smoothly (#1378) should show the whole of a tab that is half a pixel out of view when the page selects it
+  FAIL tabs.browser.test.ts the scroll position of a scrollable mx-link-tabs where the page's part bar scrolls smoothly (#1378) should show the whole of a tab that is half a pixel out of view when the page selects it
+## always-firefox start 06:09:46 load 20.40
+always-firefox exit 1 mutated=1
+{"skipped":130,"failed":2,"passed":8}
+  FAIL tabs.browser.test.ts the scroll position of a scrollable mx-tabs should stay still and send no scroll event when the page selects a tab that is in view, where the page's part bar has no smooth scroll (#1378)
+  FAIL tabs.browser.test.ts the scroll position of a scrollable mx-link-tabs should stay still and send no scroll event when the page selects a tab that is in view, where the page's part bar has no smooth scroll (#1378)
+## main-chromium start 06:10:27 load 22.71
+main-chromium exit 0 mutated=1
+{"skipped":130,"passed":10}
+## exact-chromium start 06:10:59 load 16.89
+exact-chromium exit 0 mutated=1
+{"skipped":130,"passed":10}
+## oldplace-chromium start 06:11:35 load 21.88
+oldplace-chromium exit 1 mutated=1
+{"skipped":130,"passed":8,"failed":2}
+  FAIL tabs.browser.test.ts the scroll position of a scrollable mx-tabs where the page's part bar scrolls smoothly (#1378) should show the whole of a tab that is half a pixel out of view when the page selects it
+  FAIL tabs.browser.test.ts the scroll position of a scrollable mx-link-tabs where the page's part bar scrolls smoothly (#1378) should show the whole of a tab that is half a pixel out of view when the page selects it
+## always-chromium start 06:12:08 load 20.57
+always-chromium exit 1 mutated=1
+{"skipped":130,"failed":2,"passed":8}
+  FAIL tabs.browser.test.ts the scroll position of a scrollable mx-tabs should stay still and send no scroll event when the page selects a tab that is in view, where the page's part bar has no smooth scroll (#1378)
+  FAIL tabs.browser.test.ts the scroll position of a scrollable mx-link-tabs should stay still and send no scroll event when the page selects a tab that is in view, where the page's part bar has no smooth scroll (#1378)
+## main-webkit start 06:12:42 load 19.28
+main-webkit exit 0 mutated=1
+{"skipped":130,"passed":10}
+## exact-webkit start 06:13:22 load 23.57
+exact-webkit exit 0 mutated=1
+{"skipped":130,"passed":10}
+## oldplace-webkit start 06:14:01 load 31.05
+oldplace-webkit exit 1 mutated=1
+{"skipped":130,"passed":8,"failed":2}
+  FAIL tabs.browser.test.ts the scroll position of a scrollable mx-tabs where the page's part bar scrolls smoothly (#1378) should show the whole of a tab that is half a pixel out of view when the page selects it
+  FAIL tabs.browser.test.ts the scroll position of a scrollable mx-link-tabs where the page's part bar scrolls smoothly (#1378) should show the whole of a tab that is half a pixel out of view when the page selects it
+## always-webkit start 06:14:41 load 30.12
+always-webkit exit 1 mutated=1
+{"skipped":130,"failed":2,"passed":8}
+  FAIL tabs.browser.test.ts the scroll position of a scrollable mx-tabs should stay still and send no scroll event when the page selects a tab that is in view, where the page's part bar has no smooth scroll (#1378)
+  FAIL tabs.browser.test.ts the scroll position of a scrollable mx-link-tabs should stay still and send no scroll event when the page selects a tab that is in view, where the page's part bar has no smooth scroll (#1378)
+## main-firefox-2 start 06:15:21 load 29.21
+main-firefox-2 exit 1 mutated=1
+{"skipped":130,"passed":4,"failed":6}
+  FAIL tabs.browser.test.ts the scroll position of a scrollable mx-tabs where the page's part bar scrolls smoothly (#1378) should show the whole first tab when the page selects it 20ms after one far along the bar, while the bar is still at its start
+  FAIL tabs.browser.test.ts the scroll position of a scrollable mx-tabs where the page's part bar scrolls smoothly (#1378) should show the whole last tab when the page selects it 20ms after one far along the bar, while the bar is still at its end
+  FAIL tabs.browser.test.ts the scroll position of a scrollable mx-tabs where the page's part bar scrolls smoothly (#1378) should show the whole of the first tab that it shows whole once it has moved by 100px, when the page selects that tab after one far along the bar
+  FAIL tabs.browser.test.ts the scroll position of a scrollable mx-link-tabs where the page's part bar scrolls smoothly (#1378) should show the whole first tab when the page selects it 20ms after one far along the bar, while the bar is still at its start
+  FAIL tabs.browser.test.ts the scroll position of a scrollable mx-link-tabs where the page's part bar scrolls smoothly (#1378) should show the whole last tab when the page selects it 20ms after one far along the bar, while the bar is still at its end
+  FAIL tabs.browser.test.ts the scroll position of a scrollable mx-link-tabs where the page's part bar scrolls smoothly (#1378) should show the whole of the first tab that it shows whole once it has moved by 100px, when the page selects that tab after one far along the bar
+## main-firefox-3 start 06:16:06 load 26.39
+main-firefox-3 exit 1 mutated=1
+{"skipped":130,"passed":4,"failed":6}
+  FAIL tabs.browser.test.ts the scroll position of a scrollable mx-tabs where the page's part bar scrolls smoothly (#1378) should show the whole first tab when the page selects it 20ms after one far along the bar, while the bar is still at its start
+  FAIL tabs.browser.test.ts the scroll position of a scrollable mx-tabs where the page's part bar scrolls smoothly (#1378) should show the whole last tab when the page selects it 20ms after one far along the bar, while the bar is still at its end
+  FAIL tabs.browser.test.ts the scroll position of a scrollable mx-tabs where the page's part bar scrolls smoothly (#1378) should show the whole of the first tab that it shows whole once it has moved by 100px, when the page selects that tab after one far along the bar
+  FAIL tabs.browser.test.ts the scroll position of a scrollable mx-link-tabs where the page's part bar scrolls smoothly (#1378) should show the whole first tab when the page selects it 20ms after one far along the bar, while the bar is still at its start
+  FAIL tabs.browser.test.ts the scroll position of a scrollable mx-link-tabs where the page's part bar scrolls smoothly (#1378) should show the whole last tab when the page selects it 20ms after one far along the bar, while the bar is still at its end
+  FAIL tabs.browser.test.ts the scroll position of a scrollable mx-link-tabs where the page's part bar scrolls smoothly (#1378) should show the whole of the first tab that it shows whole once it has moved by 100px, when the page selects that tab after one far along the bar
+## main-firefox-4 start 06:16:50 load 25.64
+main-firefox-4 exit 1 mutated=1
+{"skipped":130,"passed":4,"failed":6}
+  FAIL tabs.browser.test.ts the scroll position of a scrollable mx-tabs where the page's part bar scrolls smoothly (#1378) should show the whole first tab when the page selects it 20ms after one far along the bar, while the bar is still at its start
+  FAIL tabs.browser.test.ts the scroll position of a scrollable mx-tabs where the page's part bar scrolls smoothly (#1378) should show the whole last tab when the page selects it 20ms after one far along the bar, while the bar is still at its end
+  FAIL tabs.browser.test.ts the scroll position of a scrollable mx-tabs where the page's part bar scrolls smoothly (#1378) should show the whole of the first tab that it shows whole once it has moved by 100px, when the page selects that tab after one far along the bar
+  FAIL tabs.browser.test.ts the scroll position of a scrollable mx-link-tabs where the page's part bar scrolls smoothly (#1378) should show the whole first tab when the page selects it 20ms after one far along the bar, while the bar is still at its start
+  FAIL tabs.browser.test.ts the scroll position of a scrollable mx-link-tabs where the page's part bar scrolls smoothly (#1378) should show the whole last tab when the page selects it 20ms after one far along the bar, while the bar is still at its end
+  FAIL tabs.browser.test.ts the scroll position of a scrollable mx-link-tabs where the page's part bar scrolls smoothly (#1378) should show the whole of the first tab that it shows whole once it has moved by 100px, when the page selects that tab after one far along the bar
+## main-firefox-5 start 06:17:36 load 29.78
+main-firefox-5 exit 1 mutated=1
+{"skipped":130,"passed":4,"failed":6}
+  FAIL tabs.browser.test.ts the scroll position of a scrollable mx-tabs where the page's part bar scrolls smoothly (#1378) should show the whole first tab when the page selects it 20ms after one far along the bar, while the bar is still at its start
+  FAIL tabs.browser.test.ts the scroll position of a scrollable mx-tabs where the page's part bar scrolls smoothly (#1378) should show the whole last tab when the page selects it 20ms after one far along the bar, while the bar is still at its end
+  FAIL tabs.browser.test.ts the scroll position of a scrollable mx-tabs where the page's part bar scrolls smoothly (#1378) should show the whole of the first tab that it shows whole once it has moved by 100px, when the page selects that tab after one far along the bar
+  FAIL tabs.browser.test.ts the scroll position of a scrollable mx-link-tabs where the page's part bar scrolls smoothly (#1378) should show the whole first tab when the page selects it 20ms after one far along the bar, while the bar is still at its start
+  FAIL tabs.browser.test.ts the scroll position of a scrollable mx-link-tabs where the page's part bar scrolls smoothly (#1378) should show the whole last tab when the page selects it 20ms after one far along the bar, while the bar is still at its end
+  FAIL tabs.browser.test.ts the scroll position of a scrollable mx-link-tabs where the page's part bar scrolls smoothly (#1378) should show the whole of the first tab that it shows whole once it has moved by 100px, when the page selects that tab after one far along the bar
+## exact-firefox-2 start 06:18:23 load 34.46
+exact-firefox-2 exit 1 mutated=1
+{"skipped":130,"passed":8,"failed":2}
+  FAIL tabs.browser.test.ts the scroll position of a scrollable mx-tabs where the page's part bar scrolls smoothly (#1378) should show the whole last tab when the page selects it 20ms after one far along the bar, while the bar is still at its end
+  FAIL tabs.browser.test.ts the scroll position of a scrollable mx-link-tabs where the page's part bar scrolls smoothly (#1378) should show the whole last tab when the page selects it 20ms after one far along the bar, while the bar is still at its end
+## exact-firefox-3 start 06:19:12 load 41.60
+exact-firefox-3 exit 1 mutated=1
+{"skipped":130,"passed":8,"failed":2}
+  FAIL tabs.browser.test.ts the scroll position of a scrollable mx-tabs where the page's part bar scrolls smoothly (#1378) should show the whole last tab when the page selects it 20ms after one far along the bar, while the bar is still at its end
+  FAIL tabs.browser.test.ts the scroll position of a scrollable mx-link-tabs where the page's part bar scrolls smoothly (#1378) should show the whole last tab when the page selects it 20ms after one far along the bar, while the bar is still at its end
+ALLDONE

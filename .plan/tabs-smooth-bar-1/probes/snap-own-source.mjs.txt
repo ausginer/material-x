@@ -1,0 +1,18 @@
+// snap-ends.mjs.txt with the variants pixel and own. It imports own-source-harness.mjs.txt as harness.mjs, and ran with the arguments firefox 3.
+import {serve,open} from './harness.mjs';
+// Eight bars at a time. near: the second tab is the first whole one once the bar has moved by 100px.
+const engine=process.argv[2], groups=+(process.argv[3]??3); const s=await serve();
+const SNAPS={none:'',proximity:'scroll-snap-type:x proximity',mandatory:'scroll-snap-type:x mandatory'};
+for (const [snap,css] of Object.entries(SNAPS)) for (const align of snap==='none'?['-']:['start','center','end']) for (const variant of ['pixel','own']) {
+  const {b,p}=await open(engine,s.url,{variant,css:'::part(bar){scroll-behavior:smooth;'+css+'} ::part(impl){scroll-snap-align:'+align+'}'});
+  await p.evaluate(()=>{ window.near=async({dir})=>{ const {t,items,bar}=await make({dir,selected:0,label:'Tab '}); sel(items,19); const end=bar.scrollWidth-bar.clientWidth; let n=0; while(Math.abs(bar.scrollLeft)<100&&n++<200) await frame(); const at=bar.scrollLeft; const v=bar.getBoundingClientRect(); const k=items.findIndex(c=>cut(bar,c)<1); const inView=k>=0&&Math.abs(at)<end-1; if(!inView){t.remove();return {inView};} sel(items,k); await rest(bar); const c=cut(bar,items[k]); t.remove(); return {inView,cut:+c.toFixed(1)}; };
+   window.still=async({dir,at})=>{ const {t,items,bar}=await make({dir,selected:0,label:'Tab '}); bar.scrollTo({left:dir==='rtl'?-at:at,behavior:'instant'}); await rest(bar); const from=bar.scrollLeft; const seen=new Set(); const k=items.findIndex(c=>cut(bar,c)===0); sel(items,k+1); for(let i=0;i<30;i++){seen.add((bar.scrollLeft-from).toFixed(2)); await frame();} t.remove(); return [...seen].join(); }; });
+  const tot={}; const add=(k,rs)=>{const v=rs.filter(r=>r.inView); const o=tot[k]??={cut:0,of:0,max:0}; o.of+=v.length; for(const r of v) if(r.cut>=1){o.cut++; o.max=Math.max(o.max,r.cut);} };
+  for (let g=0;g<groups;g++) for (const dir of ['ltr','rtl']) {
+    for (const [from,far,next] of [[0,19,0],[19,0,19]]) for (const w of [{ms:20},{frames:1}]) add(from+'>'+far+'>'+next,await p.evaluate(a=>Promise.all(Array.from({length:8},()=>pair(a))),{from,far,next,dir,label:'Tab ',...w}));
+    add('near',await p.evaluate(a=>Promise.all(Array.from({length:8},()=>near(a))),{dir}));
+  }
+  const still=[]; for (const dir of ['ltr','rtl']) for (const at of [0,500,5000]) still.push(await p.evaluate(a=>still(a),{dir,at}));
+  console.log(engine,snap,align,variant.padEnd(6),Object.entries(tot).map(([k,o])=>k+': '+o.cut+'/'+o.of+(o.cut?' max '+o.max:'')).join(' | '),'| at rest moved by',[...new Set(still)].join(';')); await b.close();
+}
+await s.close(); process.exit(0);

@@ -1,0 +1,53 @@
+A visitor's scroll in Chromium and WebKit (probes/hand2.mjs.txt, its Chromium part, and hand.mjs.txt). Read at 67f5f0230, whose source and rows are those of cd32dbf15, on 2027-01-02.
+
+chromium smooth drag  none at 365 end 445 | 300 301 309 317 325 333 341 349 357 365 S 373 381 389 397 405 413 421 429 437 445
+chromium smooth drag  none at 365 end 445 | 300 301 309 317 325 333 341 349 357 365 S 373 381 389 397 405 413 421 429 437 445
+chromium smooth drag  none at 365 end 445 | 300 301 309 317 325 333 341 349 357 365 S 373 381 389 397 405 413 421 429 437 445
+chromium smooth fling none at 547 end 649 | 300 310 335 360 385 410 435 460 485 510 535 547 S 558 568 578 587 595 603 610 616 622 627 631 635 639 642 644 646 648 649
+chromium smooth fling none at 547 end 640 | 300 310 335 360 385 410 435 460 485 510 535 547 S 557 567 576 585 592 600 606 612 617 622 626 629 632 635 637 638 639 640
+chromium smooth fling none at 549 end 672 | 300 310 335 360 385 410 435 460 485 510 535 549 S 561 572 583 593 603 611 619 627 634 640 645 651 655 659 662 665 668 670 671 672
+chromium smooth drag  main at 365 end 449 | 300 301 309 317 325 333 341 349 357 365 S 373 381 389 397 405 413 421 429 441 449
+chromium smooth drag  main at 365 end 445 | 300 301 309 317 325 333 341 349 357 365 S 373 381 389 397 405 413 421 429 437 445
+chromium smooth drag  main at 365 end 445 | 300 301 309 317 325 333 341 349 357 365 S 373 381 389 397 405 413 421 429 437 445
+chromium smooth fling main at 547 end 641 | 300 310 335 360 385 410 435 460 485 510 535 547 S 557 567 577 585 593 600 607 612 618 623 627 630 633 636 638 640 641
+chromium smooth fling main at 547 end 639 | 300 310 335 360 385 410 435 460 485 510 535 547 S 557 567 576 585 592 599 606 611 617 621 625 629 632 634 636 638 639
+chromium smooth fling main at 547 end 634 | 300 310 335 360 385 410 435 460 485 510 535 547 S 557 566 575 583 591 597 603 609 614 618 622 625 628 630 632 633 634
+chromium smooth drag  repair at 365 end 445 | 300 301 309 317 325 333 341 349 357 365 S 373 381 389 397 405 413 421 429 437 445
+chromium smooth drag  repair at 365 end 445 | 300 301 309 317 325 333 341 349 357 365 S 373 381 389 397 405 413 421 429 437 445
+chromium smooth drag  repair at 365 end 445 | 300 301 309 317 325 333 341 349 357 365 S 373 381 389 397 405 413 421 429 437 445
+chromium smooth fling repair at 547 end 646 | 300 310 335 360 385 410 435 460 485 510 535 547 S 558 568 578 587 595 602 609 615 620 625 630 634 637 640 642 644 645 646
+chromium smooth fling repair at 547 end 636 | 300 310 335 360 385 410 435 460 485 510 535 547 S 557 567 576 584 591 598 604 610 615 620 624 627 630 632 634 635 636
+chromium smooth fling repair at 547 end 640 | 300 310 335 360 385 410 435 460 485 510 535 547 S 557 567 576 585 592 599 606 612 617 622 626 629 632 635 637 638 639 640
+chromium none drag  none at 365 end 445 | 300 301 309 317 325 333 341 349 357 365 S 373 381 389 397 405 413 421 429 437 445
+chromium none drag  none at 365 end 445 | 300 301 309 317 325 333 341 349 357 365 S 373 381 389 397 405 413 421 429 437 445
+chromium none drag  none at 365 end 445 | 300 301 309 317 325 333 341 349 357 365 S 373 381 389 397 405 413 421 429 437 445
+chromium none fling none at 547 end 639 | 300 310 335 360 385 410 435 460 485 510 535 547 S 557 567 576 585 592 599 606 611 617 621 625 629 632 634 636 638 639
+chromium none fling none at 547 end 639 | 300 310 335 360 385 410 435 460 485 510 535 547 S 557 567 576 585 592 599 606 611 617 621 625 629 632 634 636 638 639
+chromium none fling none at 547 end 644 | 300 310 335 360 385 410 435 460 485 510 535 547 S 558 568 577 586 594 601 608 614 619 624 628 632 636 638 640 642 643 644
+chromium none drag  main at 365 end 445 | 300 301 309 317 325 333 341 349 357 365 S 373 381 389 397 405 413 421 429 437 445
+chromium none drag  main at 365 end 445 | 300 301 309 317 325 333 341 349 357 365 S 373 381 389 397 405 413 421 429 437 445
+chromium none drag  main at 365 end 445 | 300 301 309 317 325 333 341 349 357 365 S 373 381 389 397 405 413 421 429 437 445
+chromium none fling main at 547 end 639 | 300 310 335 360 385 410 435 460 485 510 535 547 S 557 567 576 585 592 599 606 611 617 621 625 629 632 634 636 638 639
+chromium none fling main at 547 end 641 | 300 310 335 360 385 410 435 460 485 510 535 547 S 557 567 577 585 593 600 606 612 617 622 626 630 633 636 638 639 640 641
+chromium none fling main at 547 end 638 | 300 310 335 360 385 410 435 460 485 510 535 547 S 557 567 576 584 592 599 605 611 616 621 625 628 631 633 635 637 638
+
+webkit smooth wheel none   {"at":323,"sync":323,"end":700,"back":0,"cut":154,"ends":1,"seq":"377 448 516 569 610 641 663 679 690 696 699 700"}
+webkit smooth wheel none   {"at":324,"sync":324,"end":700,"back":0,"cut":154,"ends":1,"seq":"379 452 519 571 611 641 663 679 690 696 699 700"}
+webkit smooth wheel none   {"at":324,"sync":324,"end":700,"back":0,"cut":154,"ends":1,"seq":"379 452 518 571 611 641 663 679 690 696 699 700"}
+webkit smooth wheel none   {"at":325,"sync":325,"end":700,"back":0,"cut":154,"ends":1,"seq":"380 452 519 571 612 642 664 679 690 696 699 700"}
+webkit smooth wheel main   {"at":323,"sync":323,"end":323,"back":0,"cut":0,"ends":1,"seq":""}
+webkit smooth wheel main   {"at":325,"sync":325,"end":325,"back":0,"cut":0,"ends":1,"seq":""}
+webkit smooth wheel main   {"at":325,"sync":325,"end":325,"back":0,"cut":0,"ends":1,"seq":""}
+webkit smooth wheel main   {"at":322,"sync":322,"end":322,"back":0,"cut":0,"ends":1,"seq":""}
+webkit smooth wheel repair {"at":317,"sync":317,"end":317,"back":0,"cut":0,"ends":1,"seq":""}
+webkit smooth wheel repair {"at":322,"sync":322,"end":322,"back":0,"cut":0,"ends":1,"seq":""}
+webkit smooth wheel repair {"at":325,"sync":325,"end":325,"back":0,"cut":0,"ends":1,"seq":""}
+webkit smooth wheel repair {"at":324,"sync":324,"end":324,"back":0,"cut":0,"ends":1,"seq":""}
+webkit none   wheel none   {"at":323,"sync":323,"end":700,"back":0,"cut":154,"ends":1,"seq":"378 450 517 570 611 641 663 679 689 696 699 700"}
+webkit none   wheel none   {"at":321,"sync":321,"end":700,"back":0,"cut":154,"ends":1,"seq":"374 446 513 567 608 639 662 678 689 696 699 700"}
+webkit none   wheel none   {"at":325,"sync":325,"end":700,"back":0,"cut":154,"ends":1,"seq":"380 452 519 572 612 642 664 679 690 696 699 700"}
+webkit none   wheel none   {"at":324,"sync":324,"end":700,"back":0,"cut":154,"ends":1,"seq":"379 451 518 571 612 642 663 679 690 696 699 700"}
+webkit none   wheel main   {"at":323,"sync":323,"end":323,"back":0,"cut":0,"ends":1,"seq":""}
+webkit none   wheel main   {"at":324,"sync":324,"end":324,"back":0,"cut":0,"ends":1,"seq":""}
+webkit none   wheel main   {"at":325,"sync":325,"end":325,"back":0,"cut":0,"ends":1,"seq":""}
+webkit none   wheel main   {"at":324,"sync":324,"end":324,"back":0,"cut":0,"ends":1,"seq":""}

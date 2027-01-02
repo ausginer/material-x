@@ -73,6 +73,32 @@ export function useBarScroll(
       shift = right;
     }
 
+    // In Firefox, a smooth scroll that changes no position ends the one under way
+    // further on than the script reads, and the item can then be out of view
+    // (#1378). Instant moves that change it, in one task, leave the bar at the
+    // last one, and no frame draws the others. They go to both ends of the bar,
+    // because it can be at one of them already, and because a shorter move can
+    // change nothing in a bar that the page makes snap. A shift of one pixel can
+    // be a rounding error at an end, which changes nothing either. Once Firefox
+    // stops at the place that it is asked for, the call below is enough.
+    if (
+      Math.abs(shift) <= 1 &&
+      !behavior &&
+      getComputedStyle(bar).scrollBehavior === 'smooth'
+    ) {
+      // The item's place is read before the first move. The browser limits the
+      // other two to the bar's ends, in both directions of the text.
+      for (const place of [
+        -bar.scrollWidth,
+        bar.scrollWidth,
+        bar.scrollLeft + shift,
+      ]) {
+        bar.scrollTo({ left: place, behavior: 'instant' });
+      }
+
+      return;
+    }
+
     // Not `scrollBy`: after a new first tab has joined, WebKit does nothing for
     // one that ends exactly at the bar's start (#1328).
     bar.scrollTo({ left: bar.scrollLeft + shift, behavior });

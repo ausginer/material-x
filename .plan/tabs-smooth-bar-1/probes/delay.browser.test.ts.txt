@@ -1,0 +1,22 @@
+/* It ran as packages/material-x/tests/tabs/zz-delay.browser.test.ts, with a reporter that prints the task's `meta.read`. */
+import { it } from 'vitest';
+import { nextFrame, nextPaint, scrollRested } from '../browser.ts';
+import { barOf, createTabs, cutOf, indicatorDrawn, select } from './tabs.fixtures.ts';
+const wait = async (ms: number) => { await new Promise((r) => { setTimeout(r, ms); }); };
+const D: Record<string, () => Promise<unknown>> = { same: async () => {}, '0ms': () => wait(0), frame: nextFrame, frame2: nextPaint, paint0: async () => { await nextFrame(); await wait(0); }, paint5: async () => { await nextFrame(); await wait(5); }, '5ms': () => wait(5), '10ms': () => wait(10), '20ms': () => wait(20), '40ms': () => wait(40), '60ms': () => wait(60) };
+for (const [name, delay] of Object.entries(D))
+  it(name, async ({ task }) => {
+    const style = document.createElement('style'); style.textContent = '::part(bar) { scroll-behavior: smooth; }'; document.body.append(style);
+    const out: string[] = [];
+    for (const from of [0, 19]) for (let g = 0; g < 4; g++) {
+      const reads = await Promise.all(Array.from({ length: 8 }, async () => {
+        const { tabs, items } = await createTabs({ kind:'tabs', labels: Array.from({ length: 20 }, (_, i) => 'Tab number ' + i), layout: 'scrollable', width: 400, selected: from, dir: 'ltr' });
+        const bar = barOf(tabs); await indicatorDrawn(items[from]!); await nextPaint();
+        select(items, items[19 - from]!); await delay();
+        const inView = Math.max(...cutOf(tabs, items[from]!)) === 0; select(items, items[from]!); await scrollRested(bar); await wait(300);
+        const r = { inView, cut: Math.max(...cutOf(tabs, items[from]!)) }; tabs.remove(); return r;
+      }));
+      out.push('  from ' + from + ' in view ' + reads.map((r) => +r.inView).join('') + ' cut ' + reads.map((r) => r.cut).join(','));
+    }
+    (task.meta as { read?: string }).read = '\n' + out.join('\n');
+  }, 100_000);

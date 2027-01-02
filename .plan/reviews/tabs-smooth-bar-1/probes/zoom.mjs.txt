@@ -1,0 +1,6 @@
+import {serve,open} from './harness.mjs';
+const s=await serve();
+for (const engine of ['firefox','chromium','webkit']) { const {b,p}=await open(engine,s.url,{css:'',variant:'main'});
+  for (const zoom of [0.5,0.75,1,1.5]) console.log(engine,'css zoom',zoom,'no smooth scroll, main:',JSON.stringify(await p.evaluate(async zoom=>{ const {t,items,bar}=await make({zoom,selected:0}); sel(items,19); await rest(bar); const a=Math.round(cut(bar,items[19])); t.remove(); const m=await make({zoom,selected:19}); const c=Math.round(cut(m.bar,m.items[19])); m.t.remove(); return {selectedLater:a,selectedFirst:c}; },zoom)));
+  await b.close(); }
+await s.close(); process.exit(0);

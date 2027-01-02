@@ -1,0 +1,149 @@
+A visitor's scroll in Firefox, by WebDriver BiDi (probes/recheck-visitor.mjs.txt and recheck-visitor-line.mjs.txt). "none" makes no selection. "fling" selects while the finger is down, and "late" after it has left. "line" is a wheel whose scroll is animated, and "wheel" goes in one step and says nothing. Read at 67f5f0230, whose source and rows are those of cd32dbf15, on 2027-01-02.
+
+firefox 159.0
+smooth wheel none   {"at":700,"end":700,"goneOnBy":0,"cut":0,"back":0,"ends":1,"touchmoves":0,"wheels":1,"seq":"700"}
+smooth wheel none   {"at":700,"end":700,"goneOnBy":0,"cut":0,"back":0,"ends":1,"touchmoves":0,"wheels":1,"seq":"700"}
+smooth wheel none   {"at":700,"end":700,"goneOnBy":0,"cut":0,"back":0,"ends":1,"touchmoves":0,"wheels":1,"seq":"700"}
+smooth wheel none   {"at":700,"end":700,"goneOnBy":0,"cut":0,"back":0,"ends":1,"touchmoves":0,"wheels":1,"seq":"700"}
+smooth wheel main   {"at":700,"end":700,"goneOnBy":0,"cut":0,"back":0,"ends":1,"touchmoves":0,"wheels":1,"seq":"700"}
+smooth wheel main   {"at":700,"end":700,"goneOnBy":0,"cut":0,"back":0,"ends":1,"touchmoves":0,"wheels":1,"seq":"700"}
+smooth wheel main   {"at":700,"end":700,"goneOnBy":0,"cut":0,"back":0,"ends":1,"touchmoves":0,"wheels":1,"seq":"700"}
+smooth wheel main   {"at":700,"end":700,"goneOnBy":0,"cut":0,"back":0,"ends":1,"touchmoves":0,"wheels":1,"seq":"700"}
+smooth wheel repair {"at":700,"end":700,"goneOnBy":0,"cut":0,"back":0,"ends":2,"touchmoves":0,"wheels":1,"seq":"700"}
+smooth wheel repair {"at":700,"end":700,"goneOnBy":0,"cut":0,"back":0,"ends":2,"touchmoves":0,"wheels":1,"seq":"700"}
+smooth wheel repair {"at":700,"end":700,"goneOnBy":0,"cut":0,"back":0,"ends":2,"touchmoves":0,"wheels":1,"seq":"700"}
+smooth wheel repair {"at":700,"end":700,"goneOnBy":0,"cut":0,"back":0,"ends":2,"touchmoves":0,"wheels":1,"seq":"700"}
+smooth drag  none   {"at":316,"end":500,"goneOnBy":184,"cut":0,"back":0,"ends":1,"touchmoves":25,"seq":"316 324 332 340 348 356 364 372 380 388 396 404 412 420 428 436 …24"}
+smooth drag  none   {"at":316,"end":500,"goneOnBy":184,"cut":0,"back":0,"ends":1,"touchmoves":25,"seq":"316 324 332 340 348 356 364 372 380 388 396 404 412 420 428 436 …24"}
+smooth drag  none   {"at":316,"end":500,"goneOnBy":184,"cut":0,"back":0,"ends":1,"touchmoves":25,"seq":"316 324 332 340 348 356 364 372 380 388 396 404 412 420 428 436 …24"}
+smooth drag  none   {"at":316,"end":500,"goneOnBy":184,"cut":0,"back":0,"ends":1,"touchmoves":25,"seq":"316 324 332 340 348 356 364 372 380 388 396 404 412 420 428 436 …24"}
+smooth drag  main   {"at":316,"end":500,"goneOnBy":184,"cut":0,"back":0,"ends":1,"touchmoves":25,"seq":"316 324 332 340 348 356 364 372 380 388 396 404 412 420 428 436 …24"}
+smooth drag  main   {"at":316,"end":500,"goneOnBy":184,"cut":0,"back":0,"ends":1,"touchmoves":25,"seq":"316 324 332 340 348 356 364 372 380 388 396 404 412 428 436 444 …23"}
+smooth drag  main   {"at":316,"end":500,"goneOnBy":184,"cut":0,"back":0,"ends":1,"touchmoves":25,"seq":"316 324 332 340 348 356 364 372 380 388 396 404 412 420 428 436 …24"}
+smooth drag  main   {"at":316,"end":500,"goneOnBy":184,"cut":0,"back":0,"ends":1,"touchmoves":25,"seq":"316 324 332 340 348 356 364 372 380 388 396 404 412 420 428 436 …24"}
+smooth drag  repair {"at":316,"end":500,"goneOnBy":184,"cut":0,"back":0,"ends":2,"touchmoves":25,"seq":"316 324 332 340 348 356 364 372 380 388 396 404 412 420 428 436 …24"}
+smooth drag  repair {"at":316,"end":500,"goneOnBy":184,"cut":0,"back":0,"ends":2,"touchmoves":25,"seq":"316 324 332 340 348 356 364 372 380 388 396 404 412 420 428 436 …24"}
+smooth drag  repair {"at":324,"end":500,"goneOnBy":176,"cut":0,"back":0,"ends":2,"touchmoves":25,"seq":"324 332 340 348 356 364 372 380 388 396 404 412 420 428 436 444 …23"}
+smooth drag  repair {"at":316,"end":500,"goneOnBy":184,"cut":0,"back":0,"ends":2,"touchmoves":25,"seq":"316 324 332 340 348 356 364 372 380 388 396 404 412 420 428 436 …24"}
+smooth fling none   {"at":360,"end":1029,"goneOnBy":669,"cut":357,"back":0,"ends":1,"touchmoves":8,"seq":"360 390 420 450 480 510 588 614 641 665 690 714 736 759 780 801 …27"}
+smooth fling none   {"at":360,"end":1029,"goneOnBy":669,"cut":357,"back":0,"ends":1,"touchmoves":8,"seq":"360 390 420 450 480 540 583 606 628 651 673 714 734 752 788 805 …30"}
+smooth fling none   {"at":360,"end":1029,"goneOnBy":669,"cut":357,"back":0,"ends":1,"touchmoves":8,"seq":"360 390 420 450 480 510 540 582 598 613 643 656 670 683 696 707 …77"}
+smooth fling none   {"at":360,"end":1029,"goneOnBy":669,"cut":357,"back":0,"ends":1,"touchmoves":8,"seq":"360 390 420 450 480 510 580 604 626 650 671 691 712 751 769 787 …33"}
+smooth fling main   {"at":360,"end":1029,"goneOnBy":669,"cut":357,"back":0,"ends":1,"touchmoves":8,"seq":"360 390 420 450 480 510 588 612 637 660 682 724 744 764 783 801 …32"}
+smooth fling main   {"at":360,"end":1029,"goneOnBy":669,"cut":357,"back":0,"ends":1,"touchmoves":8,"seq":"360 390 420 450 510 586 634 657 701 720 741 761 779 797 831 848 …28"}
+smooth fling main   {"at":360,"end":1029,"goneOnBy":669,"cut":357,"back":0,"ends":0,"touchmoves":8,"seq":"360 390 420 480 510 540 618 645 696 720 743 787 828 848 867 885 …24"}
+smooth fling main   {"at":360,"end":1029,"goneOnBy":669,"cut":357,"back":0,"ends":1,"touchmoves":8,"seq":"360 390 420 450 480 510 540 586 612 635 658 680 723 743 763 781 …29"}
+smooth fling repair {"at":360,"end":1029,"goneOnBy":669,"cut":357,"back":0,"ends":2,"touchmoves":8,"seq":"360 420 450 480 558 607 652 674 695 715 735 753 789 823 839 869 …29"}
+smooth fling repair {"at":360,"end":1029,"goneOnBy":669,"cut":357,"back":0,"ends":1,"touchmoves":8,"seq":"360 390 420 480 510 549 575 602 628 676 699 743 763 803 822 857 …27"}
+smooth fling repair {"at":360,"end":1029,"goneOnBy":669,"cut":357,"back":0,"ends":2,"touchmoves":8,"seq":"360 390 420 450 480 510 540 587 613 641 667 715 738 761 783 824 …26"}
+smooth fling repair {"at":360,"end":1029,"goneOnBy":669,"cut":357,"back":0,"ends":2,"touchmoves":8,"seq":"360 390 420 450 480 559 584 607 630 674 715 734 752 771 788 805 …30"}
+none   wheel none   {"at":700,"end":700,"goneOnBy":0,"cut":0,"back":0,"ends":1,"touchmoves":0,"wheels":1,"seq":"700"}
+none   wheel none   {"at":700,"end":700,"goneOnBy":0,"cut":0,"back":0,"ends":1,"touchmoves":0,"wheels":1,"seq":"700"}
+none   wheel none   {"at":700,"end":700,"goneOnBy":0,"cut":0,"back":0,"ends":1,"touchmoves":0,"wheels":1,"seq":"700"}
+none   wheel none   {"at":700,"end":700,"goneOnBy":0,"cut":0,"back":0,"ends":1,"touchmoves":0,"wheels":1,"seq":"700"}
+none   wheel main   {"at":700,"end":700,"goneOnBy":0,"cut":0,"back":0,"ends":1,"touchmoves":0,"wheels":1,"seq":"700"}
+none   wheel main   {"at":700,"end":700,"goneOnBy":0,"cut":0,"back":0,"ends":1,"touchmoves":0,"wheels":1,"seq":"700"}
+none   wheel main   {"at":700,"end":700,"goneOnBy":0,"cut":0,"back":0,"ends":1,"touchmoves":0,"wheels":1,"seq":"700"}
+none   wheel main   {"at":700,"end":700,"goneOnBy":0,"cut":0,"back":0,"ends":1,"touchmoves":0,"wheels":1,"seq":"700"}
+none   drag  none   {"at":316,"end":500,"goneOnBy":184,"cut":0,"back":0,"ends":1,"touchmoves":25,"seq":"316 324 332 340 348 356 364 372 380 388 396 404 412 420 428 436 …24"}
+none   drag  none   {"at":316,"end":500,"goneOnBy":184,"cut":0,"back":0,"ends":1,"touchmoves":25,"seq":"316 324 332 340 348 356 364 372 380 388 396 404 412 420 428 436 …24"}
+none   drag  none   {"at":316,"end":500,"goneOnBy":184,"cut":0,"back":0,"ends":1,"touchmoves":25,"seq":"316 324 332 340 348 356 364 372 380 388 396 404 412 420 428 436 …24"}
+none   drag  none   {"at":316,"end":500,"goneOnBy":184,"cut":0,"back":0,"ends":1,"touchmoves":25,"seq":"316 324 332 340 348 356 364 372 380 388 396 404 412 420 428 436 …24"}
+none   drag  main   {"at":316,"end":500,"goneOnBy":184,"cut":0,"back":0,"ends":1,"touchmoves":25,"seq":"316 324 332 340 348 356 364 372 380 388 396 404 412 420 428 436 …24"}
+none   drag  main   {"at":316,"end":500,"goneOnBy":184,"cut":0,"back":0,"ends":1,"touchmoves":25,"seq":"316 324 332 340 348 356 364 372 380 388 396 404 412 420 428 436 …24"}
+none   drag  main   {"at":316,"end":500,"goneOnBy":184,"cut":0,"back":0,"ends":1,"touchmoves":25,"seq":"316 324 332 340 348 356 364 372 380 388 396 404 412 420 428 436 …24"}
+none   drag  main   {"at":316,"end":500,"goneOnBy":184,"cut":0,"back":0,"ends":1,"touchmoves":25,"seq":"316 324 332 340 348 356 364 372 380 388 396 404 412 420 428 436 …23"}
+none   fling none   {"at":360,"end":1029,"goneOnBy":669,"cut":357,"back":0,"ends":0,"touchmoves":8,"seq":"360 390 420 450 480 510 595 621 649 674 699 724 769 791 812 833 …24"}
+none   fling none   {"at":360,"end":1029,"goneOnBy":669,"cut":357,"back":0,"ends":1,"touchmoves":8,"seq":"360 420 450 480 510 540 587 613 660 704 726 746 766 785 803 821 …29"}
+none   fling none   {"at":360,"end":1029,"goneOnBy":669,"cut":357,"back":0,"ends":1,"touchmoves":8,"seq":"360 390 420 450 480 510 540 592 608 640 656 670 698 712 724 749 …51"}
+none   fling none   {"at":360,"end":1029,"goneOnBy":669,"cut":357,"back":0,"ends":1,"touchmoves":8,"seq":"360 390 420 450 480 510 593 620 674 698 722 768 790 811 832 870 …23"}
+none   fling main   {"at":360,"end":1029,"goneOnBy":669,"cut":357,"back":0,"ends":1,"touchmoves":8,"seq":"360 390 420 480 510 540 569 593 616 639 660 681 702 721 739 758 …32"}
+none   fling main   {"at":360,"end":1029,"goneOnBy":669,"cut":357,"back":0,"ends":1,"touchmoves":8,"seq":"360 390 420 450 480 510 540 607 630 653 675 718 738 776 794 812 …30"}
+none   fling main   {"at":360,"end":1029,"goneOnBy":669,"cut":357,"back":0,"ends":1,"touchmoves":8,"seq":"360 390 420 450 480 510 540 582 625 645 665 683 720 737 754 770 …35"}
+none   fling main   {"at":360,"end":1029,"goneOnBy":669,"cut":357,"back":0,"ends":1,"touchmoves":8,"seq":"360 390 420 450 480 510 540 587 611 636 681 724 744 764 782 801 …31"}
+
+The second probe
+firefox 159.0
+smooth line  none   {"at":322,"end":360,"goneOnBy":38,"cut":0,"back":0,"ends":1,"touchmoves":0,"wheels":1,"seq":"300 303 308 322 329 337 343 349 354 357 360"} 0,86,8
+smooth line  none   {"at":317,"end":360,"goneOnBy":43,"cut":0,"back":0,"ends":1,"touchmoves":0,"wheels":1,"seq":"301 305 311 317 325 339 346 355 360 360"} 0,86,8
+smooth line  none   {"at":326,"end":360,"goneOnBy":34,"cut":0,"back":0,"ends":1,"touchmoves":0,"wheels":1,"seq":"305 312 326 333 341 347 352 356 359 360 360"} 0,86,8
+smooth line  none   {"at":316,"end":360,"goneOnBy":44,"cut":0,"back":0,"ends":1,"touchmoves":0,"wheels":1,"seq":"301 310 316 324 339 351 355 358 360 360"} 0,86,8
+smooth line  main   {"at":319,"end":360,"goneOnBy":41,"cut":0,"back":0,"ends":1,"touchmoves":0,"wheels":1,"seq":"301 306 312 319 326 341 347 352 356 359 360"} 0,86,8
+smooth line  main   {"at":317,"end":360,"goneOnBy":43,"cut":0,"back":0,"ends":1,"touchmoves":0,"wheels":1,"seq":"301 305 311 317 325 339 346 351 356 358 360 360"} 0,86,8
+smooth line  main   {"at":319,"end":360,"goneOnBy":41,"cut":0,"back":0,"ends":1,"touchmoves":0,"wheels":1,"seq":"306 312 319 334 341 347 353 356 360 360"} 0,86,8
+smooth line  main   {"at":316,"end":360,"goneOnBy":44,"cut":0,"back":0,"ends":1,"touchmoves":0,"wheels":1,"seq":"300 309 316 323 331 338 345 355 358 360 360"} 0,86,8
+smooth line  repair {"at":317,"end":360,"goneOnBy":43,"cut":0,"back":0,"ends":2,"touchmoves":0,"wheels":1,"seq":"301 304 310 317 332 339 351 355 358 360"} 0,86,8
+smooth line  repair {"at":318,"end":360,"goneOnBy":42,"cut":0,"back":0,"ends":2,"touchmoves":0,"wheels":1,"seq":"301 305 311 318 326 333 346 352 356 359 360 360"} 0,86,8
+smooth line  repair {"at":317,"end":360,"goneOnBy":43,"cut":0,"back":0,"ends":2,"touchmoves":0,"wheels":1,"seq":"301 305 310 317 324 332 339 346 351 355 358 360 360"} 0,86,8
+smooth line  repair {"at":318,"end":360,"goneOnBy":42,"cut":0,"back":0,"ends":2,"touchmoves":0,"wheels":1,"seq":"301 305 311 318 326 333 340 346 351 359 360"} 0,86,8
+smooth late  none   {"at":591,"end":1029,"goneOnBy":438,"cut":130,"back":0,"ends":1,"touchmoves":8,"seq":"360 390 420 450 480 510 540 591 618 670 718 742 764 786 806 827 …28"} 0,86,8
+smooth late  none   {"at":593,"end":1029,"goneOnBy":436,"cut":130,"back":0,"ends":0,"touchmoves":8,"seq":"360 390 420 450 480 510 540 593 620 672 696 720 765 786 827 845 …26"} 0,86,8
+smooth late  none   {"at":590,"end":1029,"goneOnBy":439,"cut":130,"back":0,"ends":1,"touchmoves":8,"seq":"360 390 420 450 480 510 540 590 617 644 669 693 718 741 764 785 …27"} 0,86,8
+smooth late  none   {"at":587,"end":1029,"goneOnBy":442,"cut":130,"back":0,"ends":1,"touchmoves":8,"seq":"360 390 420 450 480 510 540 587 640 666 690 714 736 759 779 801 …27"} 0,86,8
+smooth late  main   {"at":595,"end":1029,"goneOnBy":434,"cut":130,"back":0,"ends":1,"touchmoves":8,"seq":"360 390 420 450 480 510 540 595 621 673 699 746 768 790 810 850 …28"} 0,86,8
+smooth late  main   {"at":591,"end":1029,"goneOnBy":438,"cut":130,"back":0,"ends":1,"touchmoves":8,"seq":"360 390 420 450 480 510 540 591 618 645 670 696 719 742 765 786 …30"} 0,86,8
+smooth late  main   {"at":590,"end":1029,"goneOnBy":439,"cut":130,"back":0,"ends":0,"touchmoves":8,"seq":"360 390 420 450 480 510 590 644 694 717 740 763 784 805 825 863 …25"} 0,86,8
+smooth late  main   {"at":592,"end":1029,"goneOnBy":437,"cut":130,"back":0,"ends":1,"touchmoves":8,"seq":"360 390 420 450 480 510 592 620 646 672 721 744 767 788 830 849 …26"} 0,86,8
+smooth late  repair {"at":591,"end":1029,"goneOnBy":438,"cut":130,"back":0,"ends":2,"touchmoves":8,"seq":"360 390 420 450 480 510 591 618 646 697 721 745 767 810 830 850 …26"} 0,86,8
+smooth late  repair {"at":591,"end":1029,"goneOnBy":438,"cut":130,"back":0,"ends":2,"touchmoves":8,"seq":"360 390 420 450 480 510 540 591 618 645 670 694 719 741 764 785 …28"} 0,86,8
+smooth late  repair {"at":593,"end":1029,"goneOnBy":436,"cut":130,"back":0,"ends":2,"touchmoves":8,"seq":"360 390 420 450 480 510 593 619 646 671 695 720 765 786 807 827 …27"} 0,86,8
+smooth late  repair {"at":591,"end":1029,"goneOnBy":438,"cut":130,"back":0,"ends":2,"touchmoves":8,"seq":"360 390 420 450 480 510 540 591 618 644 670 719 742 765 786 807 …30"} 0,86,8
+none   line  none   {"at":327,"end":360,"goneOnBy":33,"cut":0,"back":0,"ends":1,"touchmoves":0,"wheels":1,"seq":"302 306 312 327 334 341 347 352 359 360 360"} 0,86,8
+none   line  none   {"at":319,"end":360,"goneOnBy":41,"cut":0,"back":0,"ends":1,"touchmoves":0,"wheels":1,"seq":"301 306 312 319 327 334 341 347 352 356 359 360 360"} 0,86,8
+none   line  none   {"at":319,"end":360,"goneOnBy":41,"cut":0,"back":0,"ends":1,"touchmoves":0,"wheels":1,"seq":"301 312 319 326 334 341 347 352 356 359 360 360"} 0,86,8
+none   line  none   {"at":318,"end":360,"goneOnBy":42,"cut":0,"back":0,"ends":1,"touchmoves":0,"wheels":1,"seq":"301 305 311 318 325 333 340 346 351 359 360 360"} 0,86,8
+none   line  main   {"at":319,"end":360,"goneOnBy":41,"cut":0,"back":0,"ends":1,"touchmoves":0,"wheels":1,"seq":"302 306 312 319 334 342 347 356 359 360"} 0,86,8
+none   line  main   {"at":319,"end":360,"goneOnBy":41,"cut":0,"back":0,"ends":1,"touchmoves":0,"wheels":1,"seq":"302 306 319 326 334 341 347 352 356 359 360 360"} 0,86,8
+none   line  main   {"at":327,"end":360,"goneOnBy":33,"cut":0,"back":0,"ends":1,"touchmoves":0,"wheels":1,"seq":"301 306 312 327 334 341 347 353 356 360"} 0,86,8
+none   line  main   {"at":318,"end":360,"goneOnBy":42,"cut":0,"back":0,"ends":1,"touchmoves":0,"wheels":1,"seq":"301 305 311 318 325 340 346 351 356 359 360"} 0,86,8
+none   late  none   {"at":590,"end":1029,"goneOnBy":439,"cut":130,"back":0,"ends":1,"touchmoves":8,"seq":"390 420 450 480 510 590 618 670 694 719 742 765 807 827 847 885 …24"} 0,86,8
+none   late  none   {"at":595,"end":1029,"goneOnBy":434,"cut":130,"back":0,"ends":1,"touchmoves":8,"seq":"360 390 420 450 480 510 540 595 622 649 674 700 723 747 769 791 …30"} 0,86,8
+none   late  none   {"at":588,"end":1029,"goneOnBy":441,"cut":130,"back":0,"ends":1,"touchmoves":8,"seq":"360 390 420 450 480 510 540 588 614 666 715 737 760 781 801 822 …29"} 0,86,8
+none   late  none   {"at":595,"end":1029,"goneOnBy":434,"cut":130,"back":0,"ends":0,"touchmoves":8,"seq":"360 390 420 450 480 510 595 622 674 699 746 790 812 832 851 870 …25"} 0,86,8
+none   late  main   {"at":592,"end":1029,"goneOnBy":437,"cut":130,"back":0,"ends":1,"touchmoves":8,"seq":"360 390 420 450 480 510 540 592 645 672 696 721 744 766 789 830 …27"} 0,86,8
+none   late  main   {"at":590,"end":1029,"goneOnBy":439,"cut":130,"back":0,"ends":0,"touchmoves":8,"seq":"360 390 420 450 480 510 540 590 619 671 720 743 766 788 810 829 …26"} 0,86,8
+none   late  main   {"at":593,"end":1029,"goneOnBy":436,"cut":130,"back":0,"ends":1,"touchmoves":8,"seq":"360 390 420 450 480 510 593 621 672 696 720 743 765 787 808 827 …28"} 0,86,8
+none   late  main   {"at":617,"end":1029,"goneOnBy":412,"cut":130,"back":0,"ends":0,"touchmoves":8,"seq":"360 390 420 450 480 510 540 617 643 669 693 717 739 762 783 804 …26"} 0,86,8
+
+The second probe, with a wheel scroll of 600ms
+firefox 159.0
+smooth line  none   {"at":316,"end":360,"goneOnBy":44,"cut":0,"back":0,"ends":1,"touchmoves":0,"wheels":1,"seq":"300 300 301 302 304 306 309 312 316 321 324 326 331 334 336 338 …31"} 0,86,8
+smooth line  none   {"at":315,"end":360,"goneOnBy":45,"cut":0,"back":0,"ends":1,"touchmoves":0,"wheels":1,"seq":"300 301 302 303 305 306 308 310 313 315 320 322 327 330 335 337 …29"} 0,86,8
+smooth line  none   {"at":317,"end":360,"goneOnBy":43,"cut":0,"back":0,"ends":1,"touchmoves":0,"wheels":1,"seq":"300 301 302 304 306 310 312 317 319 322 324 327 329 332 334 336 …33"} 0,86,8
+smooth line  none   {"at":317,"end":360,"goneOnBy":43,"cut":0,"back":0,"ends":1,"touchmoves":0,"wheels":1,"seq":"300 301 302 303 304 306 308 310 312 314 317 319 322 324 327 329 …35"} 0,86,8
+smooth line  main   {"at":317,"end":360,"goneOnBy":43,"cut":0,"back":0,"ends":1,"touchmoves":0,"wheels":1,"seq":"300 301 303 304 306 308 310 312 314 317 319 324 327 329 332 334 …35"} 0,86,8
+smooth line  main   {"at":317,"end":360,"goneOnBy":43,"cut":0,"back":0,"ends":1,"touchmoves":0,"wheels":1,"seq":"300 301 301 303 306 308 310 312 314 317 319 322 324 329 332 334 …33"} 0,86,8
+smooth line  main   {"at":316,"end":360,"goneOnBy":44,"cut":0,"back":0,"ends":1,"touchmoves":0,"wheels":1,"seq":"300 300 301 302 304 306 307 311 316 319 321 324 329 331 333 336 …32"} 0,86,8
+smooth line  main   {"at":317,"end":360,"goneOnBy":43,"cut":0,"back":0,"ends":1,"touchmoves":0,"wheels":1,"seq":"300 301 302 303 304 306 308 310 312 315 317 319 322 324 327 329 …37"} 0,86,8
+smooth line  repair {"at":317,"end":360,"goneOnBy":43,"cut":0,"back":0,"ends":2,"touchmoves":0,"wheels":1,"seq":"300 301 302 303 304 306 308 310 312 315 317 319 322 324 327 329 …32"} 0,86,8
+smooth line  repair {"at":317,"end":360,"goneOnBy":43,"cut":0,"back":0,"ends":2,"touchmoves":0,"wheels":1,"seq":"300 301 302 303 304 308 310 315 317 319 322 324 329 332 334 337 …33"} 0,86,8
+smooth line  repair {"at":317,"end":360,"goneOnBy":43,"cut":0,"back":0,"ends":2,"touchmoves":0,"wheels":1,"seq":"300 301 303 306 308 310 315 317 319 322 324 327 329 332 334 337 …34"} 0,86,8
+smooth line  repair {"at":319,"end":360,"goneOnBy":41,"cut":0,"back":0,"ends":2,"touchmoves":0,"wheels":1,"seq":"300 301 302 303 304 306 310 312 314 319 322 324 327 329 334 337 …32"} 0,86,8
+smooth late  none   {"at":583,"end":1029,"goneOnBy":446,"cut":130,"back":0,"ends":1,"touchmoves":8,"seq":"360 390 420 450 480 510 540 583 608 631 655 676 698 719 739 777 …32"} 0,86,8
+smooth late  none   {"at":594,"end":1029,"goneOnBy":435,"cut":130,"back":0,"ends":1,"touchmoves":8,"seq":"360 390 420 450 480 510 540 594 622 648 699 723 746 769 790 812 …29"} 0,86,8
+smooth late  none   {"at":618,"end":1029,"goneOnBy":411,"cut":130,"back":0,"ends":0,"touchmoves":8,"seq":"360 390 420 450 480 510 540 618 645 670 696 744 766 788 829 849 …25"} 0,86,8
+smooth late  none   {"at":590,"end":1029,"goneOnBy":439,"cut":130,"back":0,"ends":1,"touchmoves":8,"seq":"360 390 420 450 480 510 540 590 617 669 693 718 762 784 805 826 …29"} 0,86,8
+smooth late  main   {"at":590,"end":1029,"goneOnBy":439,"cut":130,"back":0,"ends":0,"touchmoves":8,"seq":"360 390 420 450 480 510 540 590 617 644 694 718 741 764 806 826 …27"} 0,86,8
+smooth late  main   {"at":589,"end":1029,"goneOnBy":440,"cut":130,"back":0,"ends":0,"touchmoves":8,"seq":"360 390 420 450 480 510 540 589 617 643 669 694 741 763 806 827 …27"} 0,86,8
+smooth late  main   {"at":594,"end":1029,"goneOnBy":435,"cut":130,"back":0,"ends":0,"touchmoves":8,"seq":"360 390 420 450 480 510 540 594 621 646 672 697 721 744 766 788 …27"} 0,86,8
+smooth late  main   {"at":596,"end":1029,"goneOnBy":433,"cut":130,"back":0,"ends":1,"touchmoves":8,"seq":"360 390 420 450 480 510 540 596 651 676 702 725 749 772 815 836 …28"} 0,86,8
+smooth late  repair {"at":618,"end":1029,"goneOnBy":411,"cut":130,"back":0,"ends":1,"touchmoves":8,"seq":"360 390 420 450 480 510 540 618 644 670 719 742 764 786 806 846 …26"} 0,86,8
+smooth late  repair {"at":594,"end":1029,"goneOnBy":435,"cut":130,"back":0,"ends":1,"touchmoves":8,"seq":"360 390 420 450 480 510 540 594 647 674 698 723 768 811 830 850 …27"} 0,86,8
+smooth late  repair {"at":595,"end":1029,"goneOnBy":434,"cut":130,"back":0,"ends":1,"touchmoves":8,"seq":"360 390 420 450 480 510 540 595 621 649 673 699 746 768 790 831 …28"} 0,86,8
+smooth late  repair {"at":585,"end":1029,"goneOnBy":444,"cut":130,"back":0,"ends":2,"touchmoves":8,"seq":"360 390 420 450 480 510 540 585 611 658 679 701 722 742 761 781 …33"} 0,86,8
+none   line  none   {"at":317,"end":360,"goneOnBy":43,"cut":0,"back":0,"ends":1,"touchmoves":0,"wheels":1,"seq":"300 301 302 303 304 306 308 310 312 315 317 319 322 324 327 329 …32"} 0,86,8
+none   line  none   {"at":317,"end":360,"goneOnBy":43,"cut":0,"back":0,"ends":1,"touchmoves":0,"wheels":1,"seq":"300 301 301 303 304 306 308 310 312 314 317 319 322 324 327 329 …35"} 0,86,8
+none   line  none   {"at":315,"end":360,"goneOnBy":45,"cut":0,"back":0,"ends":1,"touchmoves":0,"wheels":1,"seq":"300 301 302 303 305 306 308 310 313 315 317 320 322 325 327 330 …34"} 0,86,8
+none   line  none   {"at":317,"end":360,"goneOnBy":43,"cut":0,"back":0,"ends":1,"touchmoves":0,"wheels":1,"seq":"300 301 303 304 306 308 310 312 315 317 319 322 324 327 329 332 …32"} 0,86,8
+none   line  main   {"at":319,"end":360,"goneOnBy":41,"cut":0,"back":0,"ends":1,"touchmoves":0,"wheels":1,"seq":"300 301 302 304 306 308 310 315 319 322 324 329 334 337 339 343 …28"} 0,86,8
+none   line  main   {"at":316,"end":360,"goneOnBy":44,"cut":0,"back":0,"ends":1,"touchmoves":0,"wheels":1,"seq":"300 300 302 304 306 307 309 312 314 316 319 321 324 326 329 331 …35"} 0,86,8
+none   line  main   {"at":317,"end":360,"goneOnBy":43,"cut":0,"back":0,"ends":1,"touchmoves":0,"wheels":1,"seq":"301 302 303 306 308 312 315 317 322 324 327 332 334 339 341 343 …30"} 0,86,8
+none   line  main   {"at":317,"end":360,"goneOnBy":43,"cut":0,"back":0,"ends":1,"touchmoves":0,"wheels":1,"seq":"300 301 302 303 304 306 310 312 317 320 322 327 332 334 337 339 …31"} 0,86,8
+none   late  none   {"at":593,"end":1029,"goneOnBy":436,"cut":130,"back":0,"ends":1,"touchmoves":8,"seq":"360 390 420 450 480 510 540 593 620 648 673 699 724 747 770 813 …27"} 0,86,8
+none   late  none   {"at":618,"end":1029,"goneOnBy":411,"cut":130,"back":0,"ends":1,"touchmoves":8,"seq":"360 390 420 450 480 510 540 618 645 671 695 720 743 765 787 808 …30"} 0,86,8
+none   late  none   {"at":589,"end":1029,"goneOnBy":440,"cut":130,"back":0,"ends":1,"touchmoves":8,"seq":"360 390 420 450 480 510 540 589 613 636 659 681 702 723 762 780 …31"} 0,86,8
+none   late  none   {"at":590,"end":1029,"goneOnBy":439,"cut":130,"back":0,"ends":0,"touchmoves":8,"seq":"360 390 420 450 480 510 540 590 616 668 692 716 739 762 804 824 …25"} 0,86,8
+none   late  main   {"at":617,"end":1029,"goneOnBy":412,"cut":130,"back":0,"ends":0,"touchmoves":8,"seq":"360 390 420 450 480 510 540 617 644 669 694 718 740 763 784 805 …28"} 0,86,8
+none   late  main   {"at":588,"end":1029,"goneOnBy":441,"cut":130,"back":0,"ends":0,"touchmoves":8,"seq":"360 390 420 450 480 510 540 588 617 667 693 739 762 783 804 843 …26"} 0,86,8
+none   late  main   {"at":595,"end":1029,"goneOnBy":434,"cut":130,"back":0,"ends":1,"touchmoves":8,"seq":"360 390 420 450 480 510 595 621 648 673 698 722 745 767 789 810 …27"} 0,86,8
+none   late  main   {"at":619,"end":1029,"goneOnBy":410,"cut":130,"back":0,"ends":1,"touchmoves":8,"seq":"360 390 420 450 480 510 540 619 646 673 697 721 744 767 810 829 …29"} 0,86,8

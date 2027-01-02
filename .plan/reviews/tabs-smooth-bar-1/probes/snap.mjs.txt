@@ -1,0 +1,10 @@
+import {serve,open} from './harness.mjs';
+const engine=process.argv[2]; const s=await serve();
+for (const snap of ['proximity','mandatory']) for (const variant of ['main','repair']) {
+  const {b,p}=await open(engine,s.url,{variant,css:'::part(bar){scroll-behavior:smooth;scroll-snap-type:x '+snap+'} ::part(impl){scroll-snap-align:start}'}); const out=[];
+  for (const [from,far,next] of [[0,19,0],[19,0,19],[0,19,2]]) for (const dir of ['ltr','rtl']) for (const w of [{ms:20},{frames:1},{frames:2},{frames:3}]) { const v=[]; let n=0;
+    for (let g=0;g<8;g++) { const r=await p.evaluate(async([a,w])=>pair({...a,...w}),[{from,far,next,dir,label:'Tab '},w]); n++; if(r.inView) v.push(r); }
+    out.push('  '+dir+' '+from+'>'+far+'>'+next+' '+JSON.stringify(w)+': '+v.filter(r=>r.cut>=1).length+'/'+v.length+' cut: '+v.map(r=>r.at+'/'+r.cut).join(' ')); }
+  console.log(engine,snap,variant+'\n'+out.join('\n')); await b.close();
+}
+await s.close(); process.exit(0);

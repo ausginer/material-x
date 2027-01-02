@@ -1,0 +1,20 @@
+import {serve,open,sleep} from './harness.mjs';
+const engine=process.argv[2]; const s=await serve();
+const modes=engine==='chromium'?['wheel','touch','fling']:['wheel'];
+const launch=engine==='firefox'?{firefoxUserPrefs:{'general.smoothScroll':true,'general.smoothScroll.mouseWheel':true}}:engine==='chromium'?{args:['--enable-smooth-scrolling'],ignoreDefaultArgs:['--disable-smooth-scrolling']}:{};
+for (const css of ['::part(bar){scroll-behavior:smooth}','']) for (const mode of modes) for (const variant of ['none','main','repair']) {
+  if(!css&&variant==='repair') continue;
+  const {b,c,p}=await open(engine,s.url,{css,variant,launch,context:{hasTouch:mode!=='wheel'}});
+  const cdp=engine==='chromium'?await c.newCDPSession(p):null;
+  for (let k=0;k<4;k++) {
+    await p.evaluate(async()=>{ document.getElementById('root').replaceChildren(); const m=await make({}); window.m=m; m.bar.scrollTo({left:300,behavior:'instant'}); await rest(m.bar); });
+    await p.mouse.move(200,20);
+    const read=p.evaluate(async(doSel)=>{ const {items,bar}=m; const at0=bar.scrollLeft; const seq=[]; let n=0; while(Math.abs(bar.scrollLeft-at0)<15&&n++<600) await frame(); const at=bar.scrollLeft; const iv=items.map((c,i)=>[i,cut(bar,c)]).filter(([,c])=>c<1).map(([i])=>i); const pick=iv.at(-1); if(doSel) sel(items,pick); const sync=bar.scrollLeft; let back=0,prev=sync,ends=0; bar.addEventListener('scrollend',()=>ends++); for(let st=0;st<40;st++){await frame(); const x=bar.scrollLeft; if(x!==prev){st=0;back=Math.min(back,x-prev);seq.push(Math.round(x));prev=x;}} return {at:Math.round(at),sync:Math.round(sync),end:Math.round(prev),back:+back.toFixed(1),cut:Math.round(cut(bar,items[pick])),ends,seq:seq.slice(0,12).join(' ')+(seq.length>12?' …'+seq.length:'')}; },variant!=='none');
+    await sleep(60);
+    if(mode==='wheel') await p.mouse.wheel(400,0);
+    else await cdp.send('Input.synthesizeScrollGesture',{x:300,y:20,xDistance:-250,yDistance:0,speed:mode==='fling'?3000:600,gestureSourceType:'touch',preventFling:mode!=='fling'}).catch(e=>console.log('cdp',e.message));
+    console.log(engine,css?'smooth':'none  ',mode,variant.padEnd(6),JSON.stringify(await read));
+  }
+  await b.close();
+}
+await s.close(); process.exit(0);

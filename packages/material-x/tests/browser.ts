@@ -81,6 +81,24 @@ export async function nextPaint(): Promise<void> {
   await nextFrame();
 }
 
+/**
+ * Resolves when the `scrollLeft` of `scroller` has been the same for twenty
+ * frames. It doesn't wait for a vertical scroll.
+ */
+export async function scrollRested(scroller: Element): Promise<void> {
+  let position = scroller.scrollLeft;
+
+  for (let still = 0; still < 20; still++) {
+    // oxlint-disable-next-line no-await-in-loop -- one frame after another
+    await nextFrame();
+
+    if (scroller.scrollLeft !== position) {
+      position = scroller.scrollLeft;
+      still = 0;
+    }
+  }
+}
+
 /** Parses a CSS pixel string (`"40px"`) into its numeric value. */
 export function pixels(value: string | number): number {
   if (typeof value !== 'string' || !value.endsWith('px')) {

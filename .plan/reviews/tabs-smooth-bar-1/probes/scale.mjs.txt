@@ -1,0 +1,16 @@
+import {serve,open} from './harness.mjs';
+const engine=process.argv[2]; const s=await serve();
+const cases=[];
+for (const d of [0.3,0.5,0.67,0.8,1,1.25,1.5,2]) cases.push(['dpr '+d,{context:{deviceScaleFactor:d}},{}]);
+for (const z of [0.3,0.5,0.75,1.25,3]) cases.push(['css zoom '+z,{},{zoom:z}]);
+cases.push(['snap mandatory',{css:'::part(bar){scroll-behavior:smooth;scroll-snap-type:x mandatory} ::part(impl){scroll-snap-align:start}'},{}]);
+cases.push(['snap proximity',{css:'::part(bar){scroll-behavior:smooth;scroll-snap-type:x proximity} ::part(impl){scroll-snap-align:start}'},{}]);
+for (const [name,o,mk] of cases) for (const variant of ['main','repair']) {
+  const {b,p}=await open(engine,s.url,{...o,variant}); const out=[];
+  for (const [from,far] of [[0,19],[19,0]]) for (const dir of ['ltr','rtl']) {
+    const rs=[]; for (const w of [{ms:20},{frames:2},{ms:20},{frames:2}]) rs.push(...await p.evaluate(async([a,w])=>Promise.all([0,1,2,3].map(()=>pair({...a,...w}))),[{...mk,from,far,next:from,dir},w]));
+    const v=rs.filter(r=>r.inView); out.push(dir+' from '+from+': '+v.filter(r=>r.cut>=1).length+'/'+v.length+' cut, max '+Math.max(0,...v.map(r=>r.cut)));
+  }
+  console.log(name.padEnd(16),variant.padEnd(7),out.join(' | ')); await b.close();
+}
+console.log('transformed',s.seen.n); await s.close(); process.exit(0);

@@ -1,0 +1,19 @@
+diff --git a/packages/material-x/src/tabs/hooks/useBarScroll.ts b/packages/material-x/src/tabs/hooks/useBarScroll.ts
+index d5702012b..f07e995b6 100644
+--- a/packages/material-x/src/tabs/hooks/useBarScroll.ts
++++ b/packages/material-x/src/tabs/hooks/useBarScroll.ts
+@@ -73,6 +73,14 @@ export function useBarScroll(
+       shift = right;
+     }
+ 
++    if (shift === 0 && !behavior && getComputedStyle(bar).scrollBehavior === 'smooth') {
++      const { scrollLeft } = bar;
++      for (const left of [scrollLeft - 1, scrollLeft + 1, scrollLeft]) {
++        bar.scrollTo({ left, behavior: 'instant' });
++      }
++      return;
++    }
++
+     // Not `scrollBy`: after a new first tab has joined, WebKit does nothing for
+     // one that ends exactly at the bar's start (#1328).
+     bar.scrollTo({ left: bar.scrollLeft + shift, behavior });

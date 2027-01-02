@@ -1,0 +1,12 @@
+// It imports ../../tabs-smooth-bar-1/probes/ends-harness.mjs.txt as harness.mjs.
+import {serve,open} from './harness.mjs';
+// Each tab of 20 has a bar of its own, 400px wide, on a page without a smooth scroll. "from 0" and "from 19": the page selects the tab while the bar rests at its
+// start or at its end. "first": the tab is selected in the bar's first frame. A tab counts as cut from 1.5px of the screen on.
+const s=await serve(); const only=process.argv[2];
+for (const engine of only?[only]:['firefox','chromium','webkit']) for (const variant of ['main','ratio']) { const {b,p}=await open(engine,s.url,{css:'',variant});
+  for (const [name,o] of [0.5,0.75,0.9,1,1.1,1.25,1.5,2].map(z=>['zoom '+z,{zoom:z}]).concat([['transform: scale(.5)',{extra:'transform:scale(.5)'}],['transform: scale(1.5)',{extra:'transform:scale(1.5)'}]])) for (const dir of ['ltr','rtl']) {
+    const r=await p.evaluate(async([o,dir])=>{ const res={}; for (const from of [0,19,'first']) { const cuts=await Promise.all(Array.from({length:20},async(_,i)=>{ const {t,items,bar}=await make({...o,dir,selected:from==='first'?i:from,label:'Tab '}); await rest(bar); if(from!=='first'){ sel(items,i); await rest(bar);} const x=cut(bar,items[i]); t.remove(); return x; })); const bad=cuts.filter(x=>x>=1.5); res[from]=bad.length+(bad.length?' of 20, by up to '+Math.round(Math.max(...bad)):' of 20'); } return res; },[o,dir]);
+    console.log(engine,variant==='main'?'main   ':'scratch',name.padEnd(21),dir,'from 0: '+r[0]+' | from 19: '+r[19]+' | first: '+r.first);
+  }
+  await b.close(); }
+await s.close(); process.exit(0);

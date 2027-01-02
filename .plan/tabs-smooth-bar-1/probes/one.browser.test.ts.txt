@@ -1,0 +1,27 @@
+/* It ran as packages/material-x/tests/tabs/zz-one.browser.test.ts, with a reporter that prints the task's `meta.read`. */
+import { it } from 'vitest';
+import { nextFrame, nextPaint, scrollRested } from '../browser.ts';
+import { barOf, createTabs, cutOf, indicatorDrawn, nextTask, select } from './tabs.fixtures.ts';
+const block = (ms: number) => { const end = performance.now() + ms; while (performance.now() < end) {} };
+const wait = async (ms: number) => { await new Promise((r) => { setTimeout(r, ms); }); };
+const D: Record<string, [number, (bar: HTMLElement) => Promise<unknown>]> = {
+  'moved 100': [4, async (bar) => { while (Math.abs(bar.scrollLeft) < 100) await nextFrame(); }],
+  '20ms': [0, () => wait(20)],
+  'two frames': [0, nextPaint],
+  'frame, busy 30': [0, async () => { await nextFrame(); await nextTask(); block(30); }],
+  'frame, busy 30, in a frame': [0, async () => { await nextFrame(); await nextTask(); block(30); await nextFrame(); }],
+  'frame, busy frame': [0, async () => { await nextFrame(); await nextFrame(); block(30); }],
+  'busy 30 then 0ms': [0, async () => { await nextFrame(); await nextTask(); block(30); await wait(0); }],
+};
+for (const [name, [next, delay]] of Object.entries(D)) it(name, async ({ task }) => {
+  const style = document.createElement('style'); style.textContent = '::part(bar) { scroll-behavior: smooth; }'; document.body.append(style);
+  const out: string[] = []; const t = performance.now();
+  for (let g = 0; g < 12; g++) {
+    const { tabs, items } = await createTabs({ kind:'tabs', labels: Array.from({ length: 20 }, (_, i) => 'Tab number ' + i), layout: 'scrollable', width: 400, selected: 0, dir: 'ltr' });
+    const bar = barOf(tabs); await indicatorDrawn(items[0]!); await nextPaint();
+    select(items, items[19]!); await delay(bar);
+    const at = Math.round(bar.scrollLeft); const v = Math.max(...cutOf(tabs, items[next]!)) === 0; select(items, items[next]!); await scrollRested(bar);
+    out.push(at + (v ? '' : '!') + '/' + Math.max(...cutOf(tabs, items[next]!))); tabs.remove();
+  }
+  (task.meta as { read?: string }).read = '\n  from 0 ' + out.join(' ') + ' in ' + Math.round(performance.now() - t) + 'ms';
+}, 100_000);

@@ -1,0 +1,64 @@
+probes/chromium.browser.test.ts.txt, in Playwright's browsers, 2027-01-02, at a364dbbd1 with the repair of this unit or the named variant of it.
+Chromium. The page selects the last tab, and 20ms later the first one again, 8 bars at once. A bar that "had moved at the call"
+is asked to scroll smoothly back to its start. The bars that don't rest there are listed. "cr-main" has the call of main, and
+"box" is a plain box. Two runs of each: in right-to-left text, and before that in left-to-right text, without the events.
+
+##### Right-to-left
+
+=== cr-repair
+ 01:46:23 up 1 day,  3:15,  0 users,  load average: 37.62, 46.22, 51.94
+READ tabs
+  136 had moved at the call, 584 had not; not at 0 at rest: 11
+  group 49: at the call -10, at rest -81, calls 0>-1021 -10>0 | events -10 -1 -81 end
+  group 57: at the call -2, at rest -78, calls 0>-1021 -2>0 | events -2 0 -78 end
+  group 57: at the call -2, at rest -78, calls 0>-1021 -2>0 | events -2 0 -78 end
+  group 57: at the call -2, at rest -78, calls 0>-1021 -2>0 | events -2 0 -78 end
+  group 57: at the call -2, at rest -78, calls 0>-1021 -2>0 | events -2 0 -78 end
+  group 57: at the call -2, at rest -78, calls 0>-1021 -2>0 | events -2 0 -78 end
+  group 60: at the call -2, at rest -77, calls 0>-1021 -2>0 | events -2 -77 end
+  group 75: at the call -10, at rest -108, calls 0>-1021 -10>0 | events -2 -10 -4 -1 -77 -108 end
+  group 79: at the call -10, at rest -104, calls 0>-1021 -10>0 | events -2 -10 -4 -78 -108 -104 end
+  group 79: at the call -10, at rest -104, calls 0>-1021 -10>0 | events -2 -10 -4 -78 -108 -104 end
+  group 79: at the call -10, at rest -104, calls 0>-1021 -10>0 | events -2 -10 -4 -78 -108 -104 end
+READ box
+  0 had moved at the call, 720 had not; not at 0 at rest: 0
+      Tests  2 passed (2)
+exit 0
+ 01:50:01 up 1 day,  3:18,  0 users,  load average: 32.87, 41.02, 48.74
+
+=== cr-main
+ 01:50:01 up 1 day,  3:18,  0 users,  load average: 32.87, 41.02, 48.74
+READ tabs
+  183 had moved at the call, 537 had not; not at 0 at rest: 6
+  group 3: at the call -2, at rest -77, calls 0>-1021 -2>0 | events -2 0 -77 end
+  group 3: at the call -2, at rest -77, calls 0>-1021 -2>0 | events -2 0 -77 end
+  group 3: at the call -2, at rest -77, calls 0>-1021 -2>0 | events -2 0 -77 end
+  group 3: at the call -2, at rest -77, calls 0>-1021 -2>0 | events -2 0 -77 end
+  group 33: at the call -10, at rest -52, calls 0>-1021 -10>0 | events -10 -82 -105 -81 -52 end
+  group 82: at the call -2, at rest -108, calls 0>-1021 -2>0 | events -2 0 -108 end
+READ box
+  0 had moved at the call, 720 had not; not at 0 at rest: 0
+      Tests  2 passed (2)
+exit 0
+ 01:53:30 up 1 day,  3:22,  0 users,  load average: 26.91, 34.87, 44.81
+
+##### Left-to-right, 70 groups in place of 90
+
+=== cr-repair
+ 01:40:18 up 1 day,  3:09,  0 users,  load average: 49.19, 51.56, 55.14
+READ tabs
+  79 had moved at the call, 481 had not; not at 0 at rest: 0
+READ box
+  16 had moved at the call, 544 had not; not at 0 at rest: 0
+      Tests  2 passed (2)
+exit 0
+ 01:43:11 up 1 day,  3:11,  0 users,  load average: 48.76, 50.67, 54.21
+=== cr-main
+ 01:43:12 up 1 day,  3:11,  0 users,  load average: 48.76, 50.67, 54.21
+READ tabs
+  127 had moved at the call, 433 had not; not at 0 at rest: 0
+READ box
+  0 had moved at the call, 560 had not; not at 0 at rest: 0
+      Tests  2 passed (2)
+exit 0
+ 01:46:02 up 1 day,  3:14,  0 users,  load average: 42.27, 47.64, 52.51

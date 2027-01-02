@@ -1,0 +1,36 @@
+=== The probe of #1368, .plan/tabs-shown-tab-1/probes/smooth.browser.test.ts.txt, in Firefox with the patch
+"[]" means that none of the 8 pairs ended with the tab cut off.
+36.97 40.03 45.15 22/4913 342339
+READ ltr a new first tab in a scrolled bar | {"atOnce":200,"end":0,"cut":[0,0]}
+READ ltr tab 15, and tab 0 after 20ms, 8 times | []
+READ ltr tab 15, and tab 4 after 20ms, 8 times | []
+READ ltr tab 15, and tab 0 after 40ms, 8 times | []
+READ ltr tab 15, and tab 4 after 40ms, 8 times | []
+READ ltr tab 15, and tab 0 after 60ms, 8 times | []
+READ ltr tab 15, and tab 4 after 60ms, 8 times | []
+READ ltr tab 15, and tab 0 after 80ms, 8 times | []
+READ ltr tab 15, and tab 4 after 80ms, 8 times | []
+READ ltr tab 15, and tab 0 during its scroll | {"during":377,"end":0,"cut":[0,0]}
+READ ltr tab 15, and tab 4 during its scroll | {"during":284,"end":267,"cut":[0,0]}
+READ ltr tab 15, and tab 12 during its scroll | {"during":287,"end":495,"cut":[0,0]}
+READ ltr tab 15, and tab 19 during its scroll | {"during":356,"end":1020,"cut":[0,0]}
+READ rtl a new first tab in a scrolled bar | {"atOnce":-200,"end":0,"cut":[0,0]}
+READ rtl tab 15, and tab 0 after 20ms, 8 times | []
+READ rtl tab 15, and tab 4 after 20ms, 8 times | []
+READ rtl tab 15, and tab 0 after 40ms, 8 times | []
+READ rtl tab 15, and tab 4 after 40ms, 8 times | []
+READ rtl tab 15, and tab 0 after 60ms, 8 times | []
+READ rtl tab 15, and tab 4 after 60ms, 8 times | []
+READ rtl tab 15, and tab 0 after 80ms, 8 times | []
+READ rtl tab 15, and tab 4 after 80ms, 8 times | []
+READ rtl tab 15, and tab 0 during its scroll | {"during":-209,"end":0,"cut":[0,0]}
+READ rtl tab 15, and tab 4 during its scroll | {"during":-309,"end":-267,"cut":[0,0]}
+READ rtl tab 15, and tab 12 during its scroll | {"during":-301,"end":-495,"cut":[0,0]}
+READ rtl tab 15, and tab 19 during its scroll | {"during":-211,"end":-1020,"cut":[0,0]}
+exit 0
+56.74 44.94 46.15 41/5579 361253
+
+=== tabs.browser.test.ts, tabs-reduced-motion.browser.test.ts, link-tabs.browser.test.ts and link-tabs.spec.browser.test.ts
+with the patch, in Chromium, Firefox and WebKit
+ Test Files  12 passed (12)
+      Tests  868 passed | 53 skipped (921)

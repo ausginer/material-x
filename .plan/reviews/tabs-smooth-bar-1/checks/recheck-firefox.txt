@@ -1,0 +1,66 @@
+Firefox: a bar that snaps (../../tabs-smooth-bar-1/probes/snap-own-source.mjs.txt, the unit's source alone), scales and zooms (probes/scale.mjs.txt), and a tab up to 5px out of view in the three engines (probes/one.mjs.txt). Read at 67f5f0230, whose source and rows are those of cd32dbf15, on 2027-01-02.
+
+firefox none - repair 0>19>0: 0/89 | 19>0>19: 0/81 | near: 0/48 | at rest moved by 0.00
+firefox proximity start repair 0>19>0: 0/61 | 19>0>19: 0/44 | near: 0/48 | at rest moved by 0.00
+firefox proximity center repair 0>19>0: 0/62 | 19>0>19: 0/64 | near: 0/48 | at rest moved by 0.00
+firefox proximity end repair 0>19>0: 0/65 | 19>0>19: 0/71 | near: 40/48 max 3.2 | at rest moved by 0.00
+firefox mandatory start repair 0>19>0: 0/79 | 19>0>19: 0/70 | near: 0/48 | at rest moved by 0.00
+firefox mandatory center repair 0>19>0: 0/74 | 19>0>19: 0/85 | near: 0/48 | at rest moved by 0.00
+firefox mandatory end repair 0>19>0: 0/67 | 19>0>19: 0/87 | near: 24/48 max 3.2 | at rest moved by 0.00
+
+dpr 0.3          main    ltr from 0: 4/4 cut, max 94 | rtl from 0: 8/8 cut, max 109.7 | ltr from 19: 8/8 cut, max 109.6 | rtl from 19: 4/4 cut, max 108.4
+dpr 0.3          repair  ltr from 0: 0/4 cut, max 0 | rtl from 0: 0/4 cut, max 0 | ltr from 19: 0/4 cut, max 0 | rtl from 19: 0/8 cut, max 0
+dpr 0.5          main    ltr from 0: 8/8 cut, max 89.3 | rtl from 0: 8/8 cut, max 90.9 | ltr from 19: 8/8 cut, max 105.2 | rtl from 19: 3/3 cut, max 64.8
+dpr 0.5          repair  ltr from 0: 0/8 cut, max 0 | rtl from 0: 0/8 cut, max 0 | ltr from 19: 0/8 cut, max 0 | rtl from 19: 0/3 cut, max 0
+dpr 0.67         main    ltr from 0: 8/8 cut, max 77.8 | rtl from 0: 4/4 cut, max 82.7 | ltr from 19: 4/4 cut, max 96.4 | rtl from 19: 8/8 cut, max 100.2
+dpr 0.67         repair  ltr from 0: 0/11 cut, max 0 | rtl from 0: 0/7 cut, max 0 | ltr from 19: 0/8 cut, max 0 | rtl from 19: 0/4 cut, max 0
+dpr 0.8          main    ltr from 0: 3/3 cut, max 28.5 | rtl from 0: 3/3 cut, max 63.8 | ltr from 19: 4/4 cut, max 75 | rtl from 19: 12/12 cut, max 90
+dpr 0.8          repair  ltr from 0: 0/6 cut, max 0 | rtl from 0: 0/7 cut, max 0 | ltr from 19: 0/7 cut, max 0 | rtl from 19: 0/4 cut, max 0
+dpr 1            main    ltr from 0: 0/2 cut, max 0 | rtl from 0: 3/3 cut, max 95 | ltr from 19: 8/8 cut, max 81.9 | rtl from 19: 4/4 cut, max 110.8
+dpr 1            repair  ltr from 0: 0/7 cut, max 0 | rtl from 0: 0/1 cut, max 0 | ltr from 19: 0/0 cut, max 0 | rtl from 19: 0/4 cut, max 0
+dpr 1.25         main    ltr from 0: 4/8 cut, max 109.5 | rtl from 0: 0/0 cut, max 0 | ltr from 19: 4/4 cut, max 83.6 | rtl from 19: 4/4 cut, max 91.3
+dpr 1.25         repair  ltr from 0: 0/8 cut, max 0 | rtl from 0: 0/8 cut, max 0 | ltr from 19: 0/0 cut, max 0 | rtl from 19: 0/8 cut, max 0
+dpr 1.5          main    ltr from 0: 0/0 cut, max 0 | rtl from 0: 0/0 cut, max 0 | ltr from 19: 5/5 cut, max 84 | rtl from 19: 8/8 cut, max 100.7
+dpr 1.5          repair  ltr from 0: 0/8 cut, max 0 | rtl from 0: 0/8 cut, max 0 | ltr from 19: 0/8 cut, max 0 | rtl from 19: 0/4 cut, max 0
+dpr 2            main    ltr from 0: 6/6 cut, max 82.1 | rtl from 0: 8/8 cut, max 92.7 | ltr from 19: 4/4 cut, max 80.5 | rtl from 19: 0/0 cut, max 0
+dpr 2            repair  ltr from 0: 0/8 cut, max 0 | rtl from 0: 0/4 cut, max 0 | ltr from 19: 0/8 cut, max 0 | rtl from 19: 0/4 cut, max 0
+css zoom 0.3     main    ltr from 0: 6/14 cut, max 9.4 | rtl from 0: 4/8 cut, max 7.6 | ltr from 19: 0/0 cut, max 0 | rtl from 19: 0/0 cut, max 0
+css zoom 0.3     repair  ltr from 0: 0/11 cut, max 0.1 | rtl from 0: 0/8 cut, max 0 | ltr from 19: 0/0 cut, max 0 | rtl from 19: 0/0 cut, max 0
+css zoom 0.5     main    ltr from 0: 3/3 cut, max 7.2 | rtl from 0: 4/8 cut, max 12.3 | ltr from 19: 0/0 cut, max 0 | rtl from 19: 0/0 cut, max 0
+css zoom 0.5     repair  ltr from 0: 0/7 cut, max 0 | rtl from 0: 0/4 cut, max 0 | ltr from 19: 0/0 cut, max 0 | rtl from 19: 0/0 cut, max 0
+css zoom 0.75    main    ltr from 0: 0/0 cut, max 0 | rtl from 0: 4/4 cut, max 59.8 | ltr from 19: 0/0 cut, max 0 | rtl from 19: 0/0 cut, max 0
+css zoom 0.75    repair  ltr from 0: 0/3 cut, max 0 | rtl from 0: 0/4 cut, max 0 | ltr from 19: 0/0 cut, max 0 | rtl from 19: 0/0 cut, max 0
+css zoom 1.25    main    ltr from 0: 8/8 cut, max 121.7 | rtl from 0: 4/4 cut, max 94.6 | ltr from 19: 0/4 cut, max 0 | rtl from 19: 4/4 cut, max 88.9
+css zoom 1.25    repair  ltr from 0: 0/0 cut, max 0 | rtl from 0: 0/0 cut, max 0 | ltr from 19: 0/8 cut, max 0 | rtl from 19: 0/0 cut, max 0
+css zoom 3       main    ltr from 0: 12/12 cut, max 461.5 | rtl from 0: 8/8 cut, max 324 | ltr from 19: 0/4 cut, max 0 | rtl from 19: 0/8 cut, max 0
+css zoom 3       repair  ltr from 0: 0/7 cut, max 0 | rtl from 0: 0/4 cut, max 0 | ltr from 19: 0/8 cut, max 0 | rtl from 19: 0/4 cut, max 0
+snap mandatory   main    ltr from 0: 4/4 cut, max 91.1 | rtl from 0: 8/8 cut, max 91.1 | ltr from 19: 8/8 cut, max 84.2 | rtl from 19: 4/4 cut, max 100.9
+snap mandatory   repair  ltr from 0: 0/4 cut, max 0 | rtl from 0: 0/8 cut, max 0 | ltr from 19: 0/8 cut, max 0 | rtl from 19: 0/3 cut, max 0
+snap proximity   main    ltr from 0: 8/8 cut, max 91.1 | rtl from 0: 4/4 cut, max 91.1 | ltr from 19: 4/4 cut, max 92.5 | rtl from 19: 8/8 cut, max 85.9
+snap proximity   repair  ltr from 0: 0/8 cut, max 0 | rtl from 0: 0/4 cut, max 0 | ltr from 19: 0/4 cut, max 0 | rtl from 19: 0/4 cut, max 0
+transformed 1
+
+firefox ltr tab out of view by 0.5 {"before":0.5,"after":0,"calls":"instant,instant,instant"}
+firefox ltr tab out of view by 1 {"before":1,"after":0,"calls":"instant,instant,instant"}
+firefox ltr tab out of view by 2 {"before":2,"after":0,"calls":"-"}
+firefox ltr tab out of view by 5 {"before":5,"after":0,"calls":"-"}
+firefox rtl tab out of view by 0.5 {"before":0.5,"after":0,"calls":"instant,instant,instant"}
+firefox rtl tab out of view by 1 {"before":1,"after":0,"calls":"instant,instant,instant"}
+firefox rtl tab out of view by 2 {"before":2,"after":0,"calls":"-"}
+firefox rtl tab out of view by 5 {"before":5,"after":0,"calls":"-"}
+chromium ltr tab out of view by 0.5 {"before":0.016,"after":0,"calls":"instant,instant,instant"}
+chromium ltr tab out of view by 1 {"before":1.016,"after":0,"calls":"-"}
+chromium ltr tab out of view by 2 {"before":2.016,"after":0,"calls":"-"}
+chromium ltr tab out of view by 5 {"before":5.016,"after":0,"calls":"-"}
+chromium rtl tab out of view by 0.5 {"before":0.016,"after":0,"calls":"instant,instant,instant"}
+chromium rtl tab out of view by 1 {"before":1.016,"after":0,"calls":"-"}
+chromium rtl tab out of view by 2 {"before":2.016,"after":0,"calls":"-"}
+chromium rtl tab out of view by 5 {"before":5.016,"after":0,"calls":"-"}
+webkit ltr tab out of view by 0.5 {"before":0.063,"after":0,"calls":"instant,instant,instant"}
+webkit ltr tab out of view by 1 {"before":0.063,"after":0,"calls":"instant,instant,instant"}
+webkit ltr tab out of view by 2 {"before":1.063,"after":0,"calls":"-"}
+webkit ltr tab out of view by 5 {"before":4.063,"after":0,"calls":"-"}
+webkit rtl tab out of view by 0.5 {"before":0.063,"after":0,"calls":"instant,instant,instant"}
+webkit rtl tab out of view by 1 {"before":0.063,"after":0,"calls":"instant,instant,instant"}
+webkit rtl tab out of view by 2 {"before":1.063,"after":0,"calls":"-"}
+webkit rtl tab out of view by 5 {"before":4.063,"after":0,"calls":"-"}

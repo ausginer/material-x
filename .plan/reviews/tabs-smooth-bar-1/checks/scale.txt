@@ -1,0 +1,34 @@
+probes/scale.mjs.txt, in Firefox: two selections shortly after one another, by device scale, by CSS zoom and with scroll snapping.
+"a/b cut" is how many of the b bars with the second tab in view cut it off by 1px or more. 2027-01-02.
+
+dpr 0.3          main    ltr from 0: 6/6 cut, max 421.1 | rtl from 0: 3/3 cut, max 140.6 | ltr from 19: 5/5 cut, max 12.3 | rtl from 19: 4/7 cut, max 47.3
+dpr 0.3          repair  ltr from 0: 0/5 cut, max 0 | rtl from 0: 0/5 cut, max 0 | ltr from 19: 0/5 cut, max 0 | rtl from 19: 0/7 cut, max 0
+dpr 0.5          main    ltr from 0: 5/5 cut, max 294.5 | rtl from 0: 3/4 cut, max 248.4 | ltr from 19: 5/5 cut, max 383.3 | rtl from 19: 11/12 cut, max 223.9
+dpr 0.5          repair  ltr from 0: 0/8 cut, max 0 | rtl from 0: 0/6 cut, max 0 | ltr from 19: 0/12 cut, max 0 | rtl from 19: 0/8 cut, max 0
+dpr 0.67         main    ltr from 0: 9/9 cut, max 136 | rtl from 0: 7/7 cut, max 77.8 | ltr from 19: 7/7 cut, max 77.9 | rtl from 19: 7/8 cut, max 173
+dpr 0.67         repair  ltr from 0: 0/6 cut, max 0 | rtl from 0: 0/5 cut, max 0 | ltr from 19: 0/11 cut, max 0 | rtl from 19: 0/8 cut, max 0
+dpr 0.8          main    ltr from 0: 3/4 cut, max 240.1 | rtl from 0: 5/9 cut, max 390.7 | ltr from 19: 6/6 cut, max 142.5 | rtl from 19: 4/4 cut, max 145.8
+dpr 0.8          repair  ltr from 0: 0/8 cut, max 0 | rtl from 0: 0/6 cut, max 0 | ltr from 19: 0/7 cut, max 0 | rtl from 19: 0/6 cut, max 0
+dpr 1            main    ltr from 0: 10/10 cut, max 592.9 | rtl from 0: 9/9 cut, max 148.7 | ltr from 19: 4/4 cut, max 102.9 | rtl from 19: 8/8 cut, max 144.3
+dpr 1            repair  ltr from 0: 0/6 cut, max 0 | rtl from 0: 0/8 cut, max 0 | ltr from 19: 0/7 cut, max 0 | rtl from 19: 0/10 cut, max 0
+dpr 1.25         main    ltr from 0: 9/11 cut, max 286.6 | rtl from 0: 6/6 cut, max 567.1 | ltr from 19: 7/8 cut, max 774.9 | rtl from 19: 4/4 cut, max 13.8
+dpr 1.25         repair  ltr from 0: 0/6 cut, max 0 | rtl from 0: 0/8 cut, max 0 | ltr from 19: 0/7 cut, max 0 | rtl from 19: 0/7 cut, max 0
+dpr 1.5          main    ltr from 0: 6/6 cut, max 388.5 | rtl from 0: 2/2 cut, max 132.4 | ltr from 19: 12/12 cut, max 320 | rtl from 19: 10/12 cut, max 150.3
+dpr 1.5          repair  ltr from 0: 0/8 cut, max 0 | rtl from 0: 0/4 cut, max 0 | ltr from 19: 0/11 cut, max 0 | rtl from 19: 0/4 cut, max 0
+dpr 2            main    ltr from 0: 6/6 cut, max 130.7 | rtl from 0: 2/2 cut, max 173.6 | ltr from 19: 7/8 cut, max 274.6 | rtl from 19: 5/5 cut, max 173.3
+dpr 2            repair  ltr from 0: 0/4 cut, max 0 | rtl from 0: 0/5 cut, max 0 | ltr from 19: 0/12 cut, max 0 | rtl from 19: 0/8 cut, max 0
+css zoom 0.3     main    ltr from 0: 5/11 cut, max 44.6 | rtl from 0: 8/10 cut, max 25.6 | ltr from 19: 0/0 cut, max 0 | rtl from 19: 0/0 cut, max 0
+css zoom 0.3     repair  ltr from 0: 0/8 cut, max 0.3 | rtl from 0: 0/6 cut, max 0 | ltr from 19: 0/0 cut, max 0 | rtl from 19: 0/0 cut, max 0
+css zoom 0.5     main    ltr from 0: 6/6 cut, max 83.4 | rtl from 0: 5/5 cut, max 21.4 | ltr from 19: 0/0 cut, max 0 | rtl from 19: 0/0 cut, max 0
+css zoom 0.5     repair  ltr from 0: 0/6 cut, max 0 | rtl from 0: 0/9 cut, max 0 | ltr from 19: 0/0 cut, max 0 | rtl from 19: 0/0 cut, max 0
+css zoom 0.75    main    ltr from 0: 8/8 cut, max 130.5 | rtl from 0: 7/7 cut, max 114.4 | ltr from 19: 0/0 cut, max 0 | rtl from 19: 0/0 cut, max 0
+css zoom 0.75    repair  ltr from 0: 0/7 cut, max 0 | rtl from 0: 0/6 cut, max 0 | ltr from 19: 0/0 cut, max 0 | rtl from 19: 0/0 cut, max 0
+css zoom 1.25    main    ltr from 0: 6/7 cut, max 463.4 | rtl from 0: 3/3 cut, max 113.5 | ltr from 19: 2/6 cut, max 502.8 | rtl from 19: 7/7 cut, max 313.1
+css zoom 1.25    repair  ltr from 0: 0/5 cut, max 0 | rtl from 0: 0/6 cut, max 0 | ltr from 19: 0/7 cut, max 0 | rtl from 19: 0/7 cut, max 0
+css zoom 3       main    ltr from 0: 11/11 cut, max 1044.9 | rtl from 0: 8/8 cut, max 987.8 | ltr from 19: 0/6 cut, max 0 | rtl from 19: 0/7 cut, max 0
+css zoom 3       repair  ltr from 0: 0/5 cut, max 0 | rtl from 0: 0/4 cut, max 0 | ltr from 19: 0/6 cut, max 0 | rtl from 19: 0/8 cut, max 0
+snap mandatory   main    ltr from 0: 8/8 cut, max 455.5 | rtl from 0: 4/6 cut, max 364.4 | ltr from 19: 5/5 cut, max 98 | rtl from 19: 10/10 cut, max 98
+snap mandatory   repair  ltr from 0: 0/8 cut, max 0 | rtl from 0: 0/7 cut, max 0 | ltr from 19: 0/2 cut, max 0 | rtl from 19: 0/7 cut, max 0
+snap proximity   main    ltr from 0: 3/6 cut, max 91.1 | rtl from 0: 2/7 cut, max 91.1 | ltr from 19: 6/6 cut, max 34.9 | rtl from 19: 5/5 cut, max 12.9
+snap proximity   repair  ltr from 0: 4/10 cut, max 1507 | rtl from 0: 0/5 cut, max 0 | ltr from 19: 0/5 cut, max 0 | rtl from 19: 4/10 cut, max 1507
+transformed 1
