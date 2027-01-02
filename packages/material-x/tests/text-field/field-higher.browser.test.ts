@@ -1,7 +1,7 @@
 /**
  * `mx-text-field` that the page, its row or its own content makes higher
- * (#1357): its value stays beside its prefix and its icon, where it is in the
- * same field without that height or that content.
+ * (#1357): its value stays where it is in the same field without that height or that
+ * content, which is beside its icon and a prefix of the usual line height.
  */
 import { afterEach, describe, expect, it } from 'vitest';
 import { server } from 'vitest/browser';

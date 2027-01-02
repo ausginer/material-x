@@ -1,6 +1,6 @@
 # A press beside the value, and the value of a higher field: implementation report
 
-**Written 2027-01-01 by the implementer,** on `material-x/higher-text-field-1`, for [#1357](https://github.com/ausginer/material-x/issues/1357) at revision 3, [#1370](https://github.com/ausginer/material-x/issues/1370) at revision 2 and [#1374](https://github.com/ausginer/material-x/issues/1374) at revision 0. `main` at `6f0d77d17` is merged into the branch.
+**Written 2027-01-01 by the implementer,** on `material-x/higher-text-field-1`, for [#1357](https://github.com/ausginer/material-x/issues/1357) at revision 3, [#1370](https://github.com/ausginer/material-x/issues/1370) at revision 4 and [#1374](https://github.com/ausginer/material-x/issues/1374) at revision 0. `main` at `981d45702` is merged into the branch.
 
 ## What changed
 
@@ -25,7 +25,18 @@ The [feature proof](../reviews/higher-text-field-1/feature-proof-claude.md) read
 
 **A third case came up in the scan of each pixel,** and neither the proof nor #1370 names it. In a scrolled `mx-multiline-text-field`, the control's top can cut a line. A press before that line, or on the top of the leading icon, put the caret at the end of the text, in WebKit at the usual text size, in Chromium and Firefox with a CSS `zoom`, and in Chromium with enlarged text. The hook now scrolls the line into view before it asks.
 
-**One case is given up:** a line of one character that the field's width ends, with no line break. In a field one character wide, a press beside such a line can put the caret at the end.
+## The repair for the recheck
+
+The [recheck](../reviews/higher-text-field-1/recheck-claude.md) read `dfb7b9486`, and the [rulings](recheck-ruling.md) have the list. The hook still takes the browser's answer. What changed is where it asks and how it checks the answer.
+
+- **proof-5, a scrollbar that takes up width:** repaired. The hook asks beside the text and not on the scrollbar, whose side follows the control's direction.
+- **proof-6, a line of one character:** repaired. An answer also counts when the two ends of the line are different places, which they aren't below the text. This covers a field that is one character wide too.
+- **The first pixel of an empty last line:** repaired. The hook asks at the height of the press only when the middle of the line gave no answer, and no longer after it refused one.
+- **proof-8:** the three comments are corrected.
+
+**One end of the line can be under an element of the page.** The hook then can't compare the two ends, so an answer that only this comparison would accept isn't taken, and the caret goes to the end of the text. The architect's trial does the same, and a row reads it below the text.
+
+**The row with a `zoom` of 2 has another value.** The comparison of the two ends made its short line right without the factor of the `zoom` too. It now presses beside an empty line below a short one, and fails without the factor in the three engines.
 
 ## An `email` or a `number` in Firefox
 
@@ -60,22 +71,38 @@ At `8bb7cec2c` a press beside a `number` that shows a typed `1e` or `-` erased t
 | An `email` or a `number` with the caret in the middle, skipped in Firefox | Both fail with the handler off in Chromium (`129345`) and WebKit (`9`), and without `Selection.modify()` in Chromium |
 | No `input` and no `change` from a press beside `1e` | Passes on the hook of `8bb7cec2c` too, because a written value fires neither |
 
-**The repair for the feature proof** adds rows to `field-press` and `field-higher`, which have 220 rows now. They pass in Chromium with none skipped, in Firefox with 28 skipped and in WebKit with 26 skipped. Without one mechanism, this many rows fail:
+**The repairs for the feature proof and the recheck** add rows. `field-press` has 218 now: 214 pass in Chromium with 4 skipped, 188 in Firefox with 30 skipped, and 194 in WebKit with 24 skipped. The rows of the scrollbar run in WebKit alone. The new rows for the scrollbar, for the line of one character and for the first pixel of an empty last line fail on the hook of `dfb7b9486`, each in at least one engine:
+
+| New row, on the hook of `dfb7b9486` | Chromium | Firefox | WebKit |
+| --- | --- | --- | --- |
+| After a line, with a scrollbar of 15px, in both directions | Skipped | Skipped | Fails |
+| Before a line, with a scrollbar of 15px, in both directions | Skipped | Skipped | Passes |
+| Before the second line of `-` and 60 letters | Fails | Fails | Fails |
+| The first pixel of an empty last line, at the left edge | Passes | Fails | Passes |
+| The same, at the right edge | Passes | Passes | Fails |
+
+Without one mechanism, this many rows of `field-press` fail:
 
 | Without | Chromium | Firefox | WebKit |
 | --- | --: | --: | --: |
-| `align-self: start` | 10 | 8 | 8 |
-| The check that an answer can be on the pressed line | 0 | 23 | 10 |
-| The question at the middle of the line | 12 | 8 | 9 |
+| The scrollbar's width | 0 | 0 | 2 |
+| The scrollbar's side in a right-to-left field | 0 | 0 | 2 |
+| The comparison of the line's two ends | 1 | 1 | 1 |
+| The check that both ends gave an answer | 0 | 1 | 0 |
+| The whole check of the answer | 0 | 26 | 12 |
+| Its clause on empty lines | 4 | 4 | 4 |
+| The end of the text after a refused answer, with a second question instead | 0 | 2 | 1 |
+| The question at the middle of the line | 13 | 10 | 10 |
 | The second question, at the height of the press | 4 | 4 | 4 |
 | The scroll of a cut line into view | 1 | 1 | 1 |
 | The factor of the CSS `zoom` | 1 | 1 | 1 |
 
 - **Chromium needs no check of the answer,** because it gives the end below the text.
-- **The new rows of #1357 are four of those without `align-self`:** the box 72px high and the prefix with a line of 40px, filled and outlined.
-- **The first three lines and the fifth were read before the press of two rows moved.** In WebKit these two, on a line whose middle an element of the page covers, then failed without a mutation too. They aren't counted there.
+- **Without `align-self: start`,** 10 rows failed in Chromium, 8 in Firefox and 8 in WebKit at `dfb7b9486`. Four of them are the new rows of #1357: the box 72px high and the prefix with a line of 40px, filled and outlined. This wasn't read again, because the repair for the recheck doesn't change the declaration.
 
-**The scan of each pixel** ([readings](checks/scan.txt), [probe](probes/scan.browser.test.ts.txt)) finds each reachable point right in the three engines. It presses beside the text and on both icons, in 15 states of the field with 11 values, and in Chromium at 150% and 200% too.
+**The scans after the repair for the recheck** ([readings](checks/repair-scan.txt)) put no caret on another line in the three engines, except on a pixel at the border of two lines. They are the scan below, the reviewer's lines, the reviewer's scan [with more states](probes/repair-scan.browser.test.ts.txt), and the narrow fields of #1409's branch. Chromium had its own scrollbar of 15px in all but the last. The places that differ on the pressed line are those of the limit in the rulings.
+
+**The scan of each pixel** of the repair for the feature proof ([readings](checks/scan.txt), [probe](probes/scan.browser.test.ts.txt)) finds each reachable point right in the three engines. It presses beside the text and on both icons, in 15 states of the field with 11 values, and in Chromium at 150% and 200% too.
 
 The rows with a tap run in Chromium alone, because only its touch has a command.
 
@@ -96,9 +123,11 @@ The rows with a tap run in Chromium alone, because only its touch has a command.
   The two failures are a state layer's opacity in a drag of `mx-sortable-list` and the notches of `mx-scroll-field` under a zoom. Neither component uses the hook, and each file passes when it runs alone in its engine.
 
 - The typecheck, lint, the legacy scan and the size rows pass with that repair too.
+- **With the repair for the recheck,** the behavior and spec rows of the folders `text-field`, `search` and `date-picker` in Chromium: 2051 pass and 11 are skipped. `field-press`, `field-higher` and `search-view-press` pass in the three engines. The typecheck, lint, the legacy scan and the size rows pass.
 - Visual rows run only in CI.
 
 ## Not read
 
+- A press in a field with Firefox's own scrollbar where it takes up width. Firefox's scrollbar took none in the field here.
 - A tap in Firefox and WebKit with the built hook, real Safari and a real phone.
 - A press with Shift, which a native field takes as an extension of the selection. The hook selects nothing there.

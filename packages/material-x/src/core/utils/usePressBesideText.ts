@@ -51,10 +51,17 @@ function findCaret(
 
   // The styles and the scroll position don't have the page's `zoom` in them.
   const zoom = height / control.offsetHeight;
+  const style = getComputedStyle(control);
   const lineHeight =
     control instanceof HTMLTextAreaElement
-      ? Number.parseFloat(getComputedStyle(control).lineHeight) * zoom
+      ? Number.parseFloat(style.lineHeight) * zoom
       : height;
+  // A scrollbar that takes up width is at the end of the lines, and the browser
+  // gives no place in the text for a point on it.
+  const scrollbar = (control.offsetWidth - control.clientWidth) * zoom;
+  const isRtl = style.direction === 'rtl';
+  const textLeft = left + (isRtl ? scrollbar : 0) + 1;
+  const textRight = right - (isRtl ? 0 : scrollbar) - 1;
   // The height of the press in the text, which a control can have scrolled.
   const textY =
     Math.min(Math.max(y, top + 1), bottom - 1) - top + control.scrollTop * zoom;
@@ -68,29 +75,49 @@ function findCaret(
       line * lineHeight,
     ) / zoom;
 
+  const textTop = top - control.scrollTop * zoom;
+
   // The browser knows the line's text, its direction and how far a one-line
-  // control is scrolled. It is asked at the middle of the line, because the
-  // label can cover the line's top, and WebKit takes the line's last pixels for
-  // the next line. The middle can be outside the window or under an element of
-  // the page, where the height of the press isn't.
-  for (const askedY of [(line + 0.5) * lineHeight, textY]) {
+  // control is scrolled. Without an answer for a point of the text, something
+  // covers the point or it is outside the window.
+  const askOffset = (askedX: number, askedY: number): number | null => {
     const position = document.caretPositionFromPoint(
-      Math.min(Math.max(x, left + 1), right - 1),
-      top - control.scrollTop * zoom + askedY,
+      askedX,
+      textTop + askedY,
       // oxlint-disable-next-line typescript/no-unsafe-type-assertion
       { shadowRoots: [control.getRootNode() as ShadowRoot] },
     );
 
-    // Below the last character, Firefox and WebKit can answer with 0 or 1 in
-    // place of the end. Each line above has one character at least, such as its
-    // line break, so a true answer is greater than the line's index, or equal to it
-    // when all those lines are empty.
-    if (
-      position?.offsetNode === control &&
-      (position.offset > line ||
-        control.value.slice(0, position.offset) === '\n'.repeat(line))
-    ) {
-      return position.offset;
+    return position?.offsetNode === control ? position.offset : null;
+  };
+
+  // The browser is asked at the middle of the line, because the label can cover
+  // the line's top, and WebKit takes the line's last pixels for the next line.
+  // Where the middle gives no answer, the height of the press can give one. It
+  // gives none either when something covers the text there too, as it can beside
+  // a press on an icon, and the caret then goes to the end of the text.
+  for (const askedY of [(line + 0.5) * lineHeight, textY]) {
+    const offset = askOffset(
+      Math.min(Math.max(x, textLeft), textRight),
+      askedY,
+    );
+
+    if (offset !== null) {
+      const leftOffset = askOffset(textLeft, askedY);
+      const rightOffset = askOffset(textRight, askedY);
+
+      // Below the last character, Firefox and WebKit can answer with 0 or 1 in
+      // place of the end, and with the same at both edges. Each line above has
+      // one character at least, such as its line break. So an answer is true
+      // when it is greater than the line's index, when all those lines are
+      // empty, or when the line has text, whose two ends are different places.
+      return offset > line ||
+        control.value.slice(0, offset) === '\n'.repeat(line) ||
+        (leftOffset !== null &&
+          rightOffset !== null &&
+          leftOffset !== rightOffset)
+        ? offset
+        : control.value.length;
     }
   }
 
@@ -108,8 +135,9 @@ function findCaret(
  * A press on an element that takes the focus, such as a button in a slot, stays
  * that element's. So does one that a listener below the host cancels.
  *
- * In an `email` or a `number`, a press at each of these places does the same,
- * because a script can't choose the caret's place there.
+ * In an `email` or a `number`, the caret goes to the end after each of these
+ * presses, because a script can't choose its place there. In Firefox, a caret
+ * inside the text stays, and so does a selection that isn't the whole value.
  *
  * @param control - The text control in the shadow tree.
  * @param beside - The elements of the shadow tree that are beside the line, such

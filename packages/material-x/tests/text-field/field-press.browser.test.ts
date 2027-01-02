@@ -52,6 +52,8 @@ type FieldInit = Readonly<{
   dir?: 'ltr' | 'rtl';
   style?: string;
   parent?: Node;
+  /** The text of a sheet that the shadow root gets before the document has it. */
+  sheet?: string;
 }>;
 
 const PARTS = `
@@ -71,6 +73,7 @@ async function renderField({
   dir = 'ltr',
   style = '',
   parent = document.body,
+  sheet = '',
 }: FieldInit = {}): Promise<Field> {
   const field = document.createElement(tag);
   field.toggleAttribute('outlined', outlined);
@@ -82,6 +85,9 @@ async function renderField({
     field.setAttribute('type', type);
   }
 
+  const added = new CSSStyleSheet();
+  added.replaceSync(sheet);
+  field.shadowRoot!.adoptedStyleSheets.push(added);
   parent.appendChild(field);
   field.value = value;
   await nextPaint();
@@ -380,6 +386,18 @@ describe('mx-multiline-text-field pressed beside an empty, free or scrolled line
       expect(await typeIn(field)).toBe(typed);
     });
 
+    it('should put the caret on the empty last line by a press on its first pixel, with a line of 16px', async () => {
+      const field = await renderField({
+        ...MULTILINE,
+        value: 'aaaa\nbbbb\n',
+        style: '--md-text-field-input-line-height: 16px',
+      });
+      const { top } = controlOf(field).getBoundingClientRect();
+      await press(besideAt(field, side, top + 2 * 16 + 0.5));
+
+      expect(await typeIn(field)).toBe('aaaa\nbbbb\n9');
+    });
+
     describe.each([
       ['a text', 'hello world'],
       ['a text of two lines', 'a\nbb'],
@@ -405,6 +423,22 @@ describe('mx-multiline-text-field pressed beside an empty, free or scrolled line
     });
   });
 
+  it('should put the caret at the end by a press below the text where an element of the page covers the left half of the field', async () => {
+    const field = await renderField({
+      ...MULTILINE,
+      value: 'a\nbb',
+      style: 'block-size: 200px',
+    });
+    const [middle] = centreOf(controlOf(field));
+    const bar = document.createElement('div');
+    bar.style.cssText = `position: fixed; inset: 0 auto 0 0; inline-size: ${middle}px;`;
+    document.body.append(bar);
+    const { bottom } = controlOf(field).getBoundingClientRect();
+    await press(besideAt(field, 'right', bottom - EDGE));
+
+    expect(await typeIn(field)).toBe('a\nbb9');
+  });
+
   it('should put the caret at the end by a press in the column of the leading icon, below it', async () => {
     const field = await renderField({
       ...MULTILINE,
@@ -419,6 +453,50 @@ describe('mx-multiline-text-field pressed beside an empty, free or scrolled line
     expect(await typeIn(field)).toBe(TYPED.end);
   });
 
+  it('should put the caret at the start of the second line by a press before it, below a line of one character', async () => {
+    const word = 'x'.repeat(60);
+    const field = await renderField({ ...MULTILINE, value: `-${word}` });
+    await press(besideAt(field, 'left', firstLineOf(field) + 24));
+
+    expect(await typeIn(field)).toBe(`-9${word}`);
+  });
+
+  // The one engine here whose scrollbar can take up width: Playwright hides
+  // Chromium's, and Firefox's lies over the text.
+  describe.runIf(server.browser === 'webkit').each([
+    ['left-to-right', 'ltr', 'line', 'left', 'right'],
+    ['right-to-left', 'rtl', 'אבגד', 'right', 'left'],
+  ] as const)(
+    'scrolled, with a scrollbar of 15px and a %s text',
+    (_, dir, text, before, after) => {
+      it.each([
+        ['before', 'start', before, `9${text}`],
+        ['after', 'end', after, `${text}9`],
+      ] as const)(
+        'should put the caret by a press %s a line at its %s',
+        async (__, ___, side, typed) => {
+          const lines = new Array<string>(12).fill(text);
+          const field = await renderField({
+            ...MULTILINE,
+            content: PARTS,
+            value: lines.join('\n'),
+            dir,
+            style: 'block-size: 130px',
+            sheet: '.input::-webkit-scrollbar { inline-size: 15px; }',
+          });
+          const control = controlOf(field);
+
+          expect(control.offsetWidth - control.clientWidth).toBe(15);
+
+          control.scrollTop = 4 * 24;
+          await press(besideAt(field, side, firstLineOf(field) + 24));
+
+          expect(await typeIn(field)).toBe(lines.with(5, typed).join('\n'));
+        },
+      );
+    },
+  );
+
   it("should put the caret at a line's end by a press after the line's last pixels", async () => {
     const field = await renderField({ ...MULTILINE, value: 'aaaa\n' });
     await press(besideAt(field, 'right', firstLineOf(field) + 10.5));
@@ -426,16 +504,15 @@ describe('mx-multiline-text-field pressed beside an empty, free or scrolled line
     expect(await typeIn(field)).toBe('aaaa9\n');
   });
 
-  it('should put the caret at the start of a short line by a press before it, with a zoom of 2', async () => {
+  it('should put the caret on an empty line below a short one by a press beside it, with a zoom of 2', async () => {
     const field = await renderField({
       ...MULTILINE,
-      value: 'a\nb\nc',
+      value: 'a\n\nc',
       style: 'zoom: 2',
     });
-    const { bottom } = controlOf(field).getBoundingClientRect();
-    await press(besideAt(field, 'left', bottom - 24));
+    await press(besideAt(field, 'left', centreOf(controlOf(field))[1]));
 
-    expect(await typeIn(field)).toBe('a\nb\n9c');
+    expect(await typeIn(field)).toBe('a\n9\nc');
   });
 
   describe.each([1, 2])('scrolled, with a zoom of %i', (zoom) => {
