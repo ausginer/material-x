@@ -1,0 +1,29 @@
+
+import { it, expect } from 'vitest';
+import { commands, page, server, userEvent } from 'vitest/browser';
+import { createPicker, getHour, getMinute, getRadios, readFocus, readTime } from './time-picker.fixtures.ts';
+import { nextFrame } from '../browser.ts';
+import { TAB } from '../focus-indicator.ts';
+it('probe', { tags: ['playwright'] }, async () => {
+  const out: Record<string, unknown> = {};
+  const p = await createPicker({ lang: 'en-US', value: '07:30', disabled: '' });
+  const next = document.createElement('button'); next.textContent = 'x'; p.before(next);
+  p.focus(); out['focus()'] = readFocus(p) ?? null;
+  await userEvent.keyboard('{ArrowDown}'); out['arrow after focus()'] = readTime(p);
+  next.focus(); await userEvent.keyboard(TAB); out['tab'] = readFocus(p) ?? null;
+  await userEvent.keyboard('{ArrowDown}'); out['arrow after tab'] = readTime(p);
+  (document.activeElement as HTMLElement | null)?.blur();
+  getRadios(p)[0]!.focus(); out['radio.focus()'] = readFocus(p) ?? null; await userEvent.keyboard('{ArrowDown}'); out['arrow after radio'] = readTime(p);
+  p.remove(); next.remove();
+  const d = document.createElement('div'); d.dir = 'rtl'; document.body.append(d);
+  const r = await createPicker({ lang: 'ar', value: '07:30' }, d);
+  out['rtl hour before minute'] = getHour(r).getBoundingClientRect().left < getMinute(r).getBoundingClientRect().left; d.remove();
+  if (server.browser === 'chromium') {
+    await createPicker({ lang: 'en-US', value: '07:30' });
+    await commands.emulateForcedColors(true); await nextFrame();
+    await page.viewport(400, 220);
+    await page.screenshot({ path: "__review__" + '/fc.png' });
+    await commands.emulateForcedColors(false);
+  }
+  await commands.writeFile("__review__" + '/r-' + server.browser + '.json', JSON.stringify(out)); expect(1).toBe(1);
+});

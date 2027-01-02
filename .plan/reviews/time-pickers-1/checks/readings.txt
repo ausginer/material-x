@@ -1,0 +1,39 @@
+Readings of the reviewer at d57aad95c, 2027-01-02.
+
+1. THE COLON, in the images of #1405 at 04120c029 and in Material's figures
+   (components/time-pickers/specs, release 2026-12-17_12-20-16). Rows of dark pixels, top, bottom, middle.
+   Read by probes/colon.py.txt.
+
+   img/input.png 372 308 12h digits (65, 105, 85.0)
+   img/input.png 372 308 12h colon (76, 105, 90.5)
+   img/input.png 372 308 24h digits (211, 251, 231.0)
+   img/input.png 372 308 24h colon (222, 251, 236.5)
+   img/scroll.png 372 308 12h digits (64, 104, 84.0)
+   img/scroll.png 372 308 12h colon (76, 105, 90.5)
+   specs-14 (2x) 2048 748 digits (326, 408, 367.0) colon (337, 397, 367.0)
+   specs-10 (2x) digits (475, 557, 516.0) colon (486, 546, 516.0)
+
+   Our images are at 1 pixel for 1px, and Material's figures at 2.
+
+2. MODE, the same in Chromium, Firefox and WebKit. The fields' mode after the button's press, after
+   setAttribute('mode', <the same>) and after picker.mode = <the same>:
+   mode="input":  scroll, scroll, scroll
+   mode="scroll": input, input, input
+
+3. A DISABLED PICKER whose AM and PM the mutation T14-disabled-period leaves enabled, 07:30:
+   engine    focus() reaches  the time after focus() and ArrowDown
+   head, each engine: nothing, 07:30
+   chromium  radio            19:30
+   firefox   radio            19:30
+   webkit    radio            19:30
+   The row "should take no input while it is disabled" passes with the mutation in WebKit, in both modes.
+
+4. RIGHT-TO-LEFT TEXT (lang="ar", hourcycle="h12", in a box of 340px), the same in the three engines:
+   hour 72 to 210, minute 226 to 364, periods and button 24 to 64.
+   Without "direction: ltr" the minute stands left of the hour (Chromium and WebKit).
+
+5. TYPING, the same in the three engines. In 12 hours, 00 and 0 in the hour keep the hour that it had.
+   13 gives 01, 75 in the minute gives 07. In 24 hours, 24 and 29 give 02, and 30 gives 03.
+
+6. THE HOUR WITH EVERY TEXT ENLARGED, Chromium, window of 412px, 12 hours, scroll:
+   100%: 150 x 140px, 130%: 148 x 140px, 200%: 139 x 152px. Its rows keep their height, by #1348.
