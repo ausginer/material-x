@@ -1,0 +1,148 @@
+# firefox 159.0, a real wheel, head, glide
+a plain scroll container, 1 notch: not moved
+    x5 2.4 rows
+a plain scroll container, 1 notch: moved by 7 rows at each row
+    x5 2.4 rows
+a plain scroll container, 1 notch: moved once
+    x5 2.4 rows
+a plain scroll container, 3 quick notches: not moved
+    x5 7.3 rows
+a plain scroll container, 3 quick notches: moved by 7 rows at each row
+    x5 7.3 rows
+a plain scroll container, 3 quick notches: moved once
+    x5 7.3 rows
+
+# firefox 159.0, a real wheel, head, after-rest
+a notch down 20ms after min 5 became 5
+    x4 43, change 43
+a notch down 60ms after min 5 became 5
+    x4 43, change 43
+a notch down 120ms after min 5 became 5
+    x4 43, change 43
+a notch down 20ms after min 5 became 4
+    x4 43, change 43
+a notch down 60ms after min 5 became 4
+    x4 43, change 43
+a notch down 120ms after min 5 became 4
+    x3 43, change 43
+    x1 42, change 42
+a notch down 20ms after min 5 became 3
+    x4 43, change 43
+a notch down 60ms after min 5 became 3
+    x4 43, change 43
+a notch down 120ms after min 5 became 3
+    x4 43, change 43
+a notch down 20ms after min 5 became 6
+    x4 43, change 43
+a notch down 60ms after min 5 became 6
+    x4 43, change 43
+a notch down 120ms after min 5 became 6
+    x4 43, change 43
+a notch down 20ms after min 5 became 7
+    x4 43, change 43
+a notch down 60ms after min 5 became 7
+    x4 43, change 43
+a notch down 120ms after min 5 became 7
+    x4 43, change 43
+a notch up 20ms after min 5 became 5
+    x4 37, change 37, back 39 to 38,38 to 37
+a notch up 60ms after min 5 became 5
+    x4 37, change 37, back 39 to 38,38 to 37
+a notch up 120ms after min 5 became 5
+    x4 37, change 37, back 39 to 38,38 to 37
+a notch up 20ms after min 5 became 4
+    x4 37, change 37, back 39 to 38,38 to 37
+a notch up 60ms after min 5 became 4
+    x4 37, change 37, back 39 to 38,38 to 37
+a notch up 120ms after min 5 became 4
+    x4 37, change 37, back 39 to 38,38 to 37
+a notch up 20ms after min 5 became 3
+    x4 37, change 37, back 39 to 38,38 to 37
+a notch up 60ms after min 5 became 3
+    x4 37, change 37, back 39 to 38,38 to 37
+a notch up 120ms after min 5 became 3
+    x4 37, change 37, back 39 to 38,38 to 37
+a notch up 20ms after min 5 became 6
+    x4 37, change 37, back 39 to 38,38 to 37
+a notch up 60ms after min 5 became 6
+    x4 37, change 37, back 39 to 38,38 to 37
+a notch up 120ms after min 5 became 6
+    x3 38, change 38, back 39 to 38
+    x1 37, change 37, back 39 to 38,38 to 37
+a notch up 20ms after min 5 became 7
+    x2 39, change 39
+    x2 37, change 37, back 39 to 38,38 to 37
+a notch up 60ms after min 5 became 7
+    x1 39, change 39
+    x3 37, change 37, back 39 to 38,38 to 37
+a notch up 120ms after min 5 became 7
+    x4 37, change 37, back 39 to 38,38 to 37
+
+# firefox 159.0, a real wheel, head, at-change
+a notch, min 5 for 5 in its change, and a notch 20ms after that
+    x5 46, change 43 + change 46
+a notch, min 5 for 5 in its change, and a notch 60ms after that
+    x5 46, change 43 + change 46
+a notch, min 5 for 5 in its change, and a notch 120ms after that
+    x5 46, change 43 + change 46
+a notch, min 4 for 5 in its change, and a notch 20ms after that
+    x5 46, change 43 + change 46
+a notch, min 4 for 5 in its change, and a notch 60ms after that
+    x2 45, change 43 + change 45
+    x3 46, change 43 + change 46
+a notch, min 4 for 5 in its change, and a notch 120ms after that
+    x5 46, change 43 + change 46
+a notch, min 3 for 5 in its change, and a notch 20ms after that
+    x3 46, change 43 + change 46
+    x2 44, change 43 + change 44
+a notch, min 3 for 5 in its change, and a notch 60ms after that
+    x5 46, change 43 + change 46
+a notch, min 3 for 5 in its change, and a notch 120ms after that
+    x2 46, change 43 + change 46
+    x3 44, change 43 + change 44
+
+# firefox 159.0, a real wheel, head, each
+1 notch: no act
+    x5 43, change 43
+1 notch: another min
+    x5 43, change 43
+1 notch: loop, set and removed
+    x5 43, change 43
+3 quick notches: no act
+    x5 48, change 48
+3 quick notches: another min
+    x5 48, change 48
+3 quick notches: loop, set and removed
+    x5 48, change 48
+5 notches, 120ms apart: no act
+    x5 53, change 53
+5 notches, 120ms apart: another min
+    x1 53, change 53, back 50 to 49
+    x4 53, change 53
+5 notches, 120ms apart: loop, set and removed
+    x1 53, change 53, back 45 to 44
+    x2 53, change 53
+    x2 53, change 53, back 48 to 46
+
+# firefox 159.0, a real wheel, head, loop
+5 notches, 120ms apart, loop set and removed in each input
+    x1 53, change 53, back 48 to 47
+    x4 53, change 53
+    x2 53, change 53, back 50 to 49
+    x1 53, change 53, back 45 to 44
+5 notches, 120ms apart, loop set at the 2nd input
+    x8 53, change 53
+5 notches, 120ms apart, loop removed at the 2nd input
+    x8 53, change 53
+
+# firefox, a native finger, head, drag
+# By the rig of .plan/reviews/scroll-field-1/probes/recheck-3-firefox-finger.ts, whose pages were replaced by: no act;
+# f.max = f.value + 50 + n; f.min = n % 2 ? 7 : 0; f.loop = n % 2 === 1, each in every input
+a finger drags by 5 rows x no act | 45 [FINGER, input 41, input 42, input 43, input 44, input 45, change 45] x3
+a finger drags by 5 rows and back by 8 x no act | 37 [FINGER, input 41, input 42, input 43, input 44, input 45, input 44, input 43, input 42, input 41, input 40, input 39, input 38, input 37, change 37] x3
+a finger drags by 5 rows x another max in each input | 45 [FINGER, input 41, input 42, input 43, input 44, input 45, change 45] x3
+a finger drags by 5 rows and back by 8 x another max in each input | 37 [FINGER, input 41, input 42, input 43, input 44, input 45, input 44, input 43, input 42, input 41, input 40, input 39, input 38, input 37, change 37] x3
+a finger drags by 5 rows x another min in each input | 45 [FINGER, input 41, input 42, input 43, input 44, input 45, change 45] x3
+a finger drags by 5 rows and back by 8 x another min in each input | 37 [FINGER, input 41, input 42, input 43, input 44, input 45, input 44, input 43, input 42, input 41, input 40, input 39, input 38, input 37, change 37] x3
+a finger drags by 5 rows x loop in each input | 45 [FINGER, input 41, input 42, input 43, input 44, input 45, change 45] x3
+a finger drags by 5 rows and back by 8 x loop in each input | 37 [FINGER, input 41, input 42, input 43, input 44, input 45, input 44, input 43, input 42, input 41, input 40, input 39, input 38, input 37, change 37] x3

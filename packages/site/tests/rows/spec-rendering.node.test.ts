@@ -1371,7 +1371,9 @@ describe('Rows, images, videos and labels in the browser (repo:RD-283)', () => {
             colors.some((color) => contrast(color, background) < 4.5),
           ),
         ).toEqual([]);
-      });
+        // Four pages one after another, which took up to 38 s in Firefox on a
+        // busy machine (#1375).
+      }, 120_000);
     }
   }
 });

@@ -1,0 +1,51 @@
+Read 2027-01-01 by the architect, with ../probes/host-has-forms.ts.txt, in Playwright's builds. "before" is an element without the state, "change" the same
+element after the state came, "fresh" one that is built in the state, and "back" the first after the state went. Green is the rule's color. The rule
+"undone for this host" must not be drawn, and `:host(:has())` is a form that no engine draws for an element of the shadow tree.
+
+chromium 158.0.8127.18
+x:has()::after                               before not | change green | fresh green | back not
+:host x:has()::after                         before not | change green | fresh green | back not
+:host([l]) x:has()::after                    before not | change green | fresh green | back not
+:host([l]) x:has()::after, always there      before not | change green | fresh green | back not
+:host([l]) x:has()                           before not | change green | fresh green | back not
+:host([l]) x:has() y                         before not | change green | fresh green | back not
+:host([l]) x:has(+ y)                        before not | change green | fresh green | back not
+:host([l]) { x:has() }, nested               before not | change green | fresh green | back not
+:host([l]) .w x:has()                        before not | change green | fresh green | back not
+x:has(), undone for other hosts              before not | change green | fresh green | back not
+x:has(), undone for this host                before not | change not | fresh not | back not
+:host:has()                                  before not | change green | fresh green | back not
+:host:has() x                                before not | change green | fresh green | back not
+:host(:has())                                before not | change not | fresh not | back not
+
+firefox 159.0
+x:has()::after                               before not | change green | fresh green | back not
+:host x:has()::after                         before not | change not | fresh green | back not
+:host([l]) x:has()::after                    before not | change not | fresh green | back not
+:host([l]) x:has()::after, always there      before not | change not | fresh green | back not
+:host([l]) x:has()                           before not | change not | fresh green | back not
+:host([l]) x:has() y                         before not | change not | fresh green | back not
+:host([l]) x:has(+ y)                        before not | change not | fresh green | back not
+:host([l]) { x:has() }, nested               before not | change not | fresh green | back not
+:host([l]) .w x:has()                        before not | change not | fresh green | back not
+x:has(), undone for other hosts              before not | change green | fresh green | back not
+x:has(), undone for this host                before not | change not | fresh not | back not
+:host:has()                                  before not | change not | fresh not | back not
+:host:has() x                                before not | change not | fresh not | back not
+:host(:has())                                before not | change not | fresh not | back not
+
+webkit 27.2
+x:has()::after                               before not | change green | fresh green | back not
+:host x:has()::after                         before not | change green | fresh green | back not
+:host([l]) x:has()::after                    before not | change green | fresh green | back not
+:host([l]) x:has()::after, always there      before not | change green | fresh green | back not
+:host([l]) x:has()                           before not | change green | fresh green | back not
+:host([l]) x:has() y                         before not | change green | fresh green | back not
+:host([l]) x:has(+ y)                        before not | change green | fresh green | back not
+:host([l]) { x:has() }, nested               before not | change green | fresh green | back not
+:host([l]) .w x:has()                        before not | change green | fresh green | back not
+x:has(), undone for other hosts              before not | change green | fresh green | back not
+x:has(), undone for this host                before not | change not | fresh not | back not
+:host:has()                                  before not | change green | fresh green | back not
+:host:has() x                                before not | change green | fresh green | back not
+:host(:has())                                before not | change not | fresh not | back not

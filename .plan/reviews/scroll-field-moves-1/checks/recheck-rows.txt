@@ -1,0 +1,211 @@
+At be4333b19, not mutated.
+
+== The field's four behavior files, its spec file and tests/fieldset-disabled.browser.test.ts, one engine at a time
+chromium, load 62.55 to 50.91: 413 passed (413), 6 files
+firefox, load 50.91 to 31.92: 388 passed, 23 skipped (411), 6 files
+webkit, load 31.92 to 37.23: 372 passed, 37 skipped (409), 6 files
+
+== Repeated, with -t "A list that the page changes" and --repeats
+"burners" is the number of busy processes beside it. With burners, they and the browser have two processors together (taskset -c 2,3).
+## chromium repeats=9 burners=0 load 3.39 6.61
+## end load 2.87 2.66
+      Tests  48 passed | 93 skipped (141)
+## firefox repeats=5 burners=0 load 6.26 6.19
+## end load 3.06 3.97
+      Tests  41 passed | 98 skipped (139)
+## webkit repeats=5 burners=0 load 3.06 3.97
+## end load 2.27 3.24
+      Tests  41 passed | 96 skipped (137)
+## chromium repeats=4 burners=4 load 2.43 2.58
+## end load 5.60 5.12
+      Tests  48 passed | 93 skipped (141)
+## firefox repeats=4 burners=4 load 5.60 5.12
+## end load 6.69 6.33
+     × should end a scroll on the number that the new list gives, with no event for it 7686ms (repeat x4)
+ FAIL  |browser/firefox (firefox)| tests/scroll-field/scroll-field-scrolling.browser.test.ts:1600 > A list that the page changes during a movement > should end a scroll on the number that the new list gives, with no event for it (4th repeat)
+AssertionError: expected { middle: { text: '41', …(2) }, …(3) } to strictly equal { middle: { text: '41', …(2) }, …(3) }
+      Tests  1 failed | 40 passed | 98 skipped (139)
+## webkit repeats=4 burners=4 load 6.69 6.33
+## end load 6.26 6.19
+     × should go on by the new steps when the page changes the step 7775ms (repeat x4)
+     × should go as far with a wheel as without the page when it changes the highest number 9689ms (repeat x4)
+ FAIL  |browser/webkit (webkit)| tests/scroll-field/scroll-field-scrolling.browser.test.ts:1457 > A list that the page changes during a movement > should go on by the new steps when the page changes the step (initial run)
+AssertionError: expected { Object (middle, log) } to strictly equal { Object (middle, log) }
+ FAIL  |browser/webkit (webkit)| tests/scroll-field/scroll-field-scrolling.browser.test.ts:1474 > A list that the page changes during a movement > should go as far with a wheel as without the page when it changes the highest number (initial run)
+AssertionError: expected { middle: { text: '45', …(2) }, …(2) } to strictly equal { middle: { text: '47', …(2) }, …(2) }
+      Tests  2 failed | 39 passed | 96 skipped (137)
+
+== Repeated, with -t "should not move the scroll position|should go on with a scroll|stay on its number near the end"
+## chromium repeats=9 burners=12 load 2.27 3.24
+## end load 13.44 7.96
+      Tests  16 passed | 125 skipped (141)
+## firefox repeats=9 burners=12 load 13.44 7.96
+## end load 17.62 13.04
+     × should go on with a scroll when the page changes the lowest number 30068ms (repeat x9)
+ FAIL  |browser/firefox (firefox)| tests/scroll-field/scroll-field-scrolling.browser.test.ts:1441 > A list that the page changes during a movement > should go on with a scroll when the page changes the lowest number (4th repeat)
+AssertionError: expected { middle: { text: '43', …(2) }, …(1) } to strictly equal { middle: { text: '44', …(2) }, …(1) }
+      Tests  1 failed | 15 passed | 123 skipped (139)
+
+== The failures
+-- firefox, 4 burners
+FAIL  |browser/firefox (firefox)| tests/scroll-field/scroll-field-scrolling.browser.test.ts:1600 > A list that the page changes during a movement > should end a scroll on the number that the new list gives, with no event for it (4th repeat)
+AssertionError: expected { middle: { text: '41', …(2) }, …(3) } to strictly equal { middle: { text: '41', …(2) }, …(3) }
+
+- Expected
++ Received
+
+  {
+    "changes": 0,
+    "last": "shorter",
+    "middle": {
+      "fontSize": 57,
+-     "offset": 0,
++     "offset": 1,
+      "text": "41",
+    },
+    "value": 41,
+  }
+
+ ❯ tests/scroll-field/scroll-field-scrolling.browser.test.ts:1620:10
+    1618|         last: log.at(-1),
+    1619|         changes: countChanges(log),
+    1620|       }).toStrictEqual({
+       |          ^
+    1621|         middle: { text: '41', offset: 0, fontSize: 57 },
+    1622|         value: 41,
+
+
+Trace (repeat 4):
+  step   locator         start  duration  location
+  hover  locator('div')   +1ms     126ms  tests/support/browser-setup.ts:77:19
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 40 passed | 98 skipped (139)
+   Start at  05:53:46
+   Duration  276.97s (tests 98%, worker 1%, import 1%)
+
+error: recipe `test` failed on line 73 with exit code 1
+
+-- webkit, 4 burners
+FAIL  |browser/webkit (webkit)| tests/scroll-field/scroll-field-scrolling.browser.test.ts:1457 > A list that the page changes during a movement > should go on by the new steps when the page changes the step (initial run)
+AssertionError: expected { Object (middle, log) } to strictly equal { Object (middle, log) }
+
+- Expected
++ Received
+
+@@ -1,8 +1,9 @@
+  {
+    "log": [
+      "input 41",
++     "change 41",
+      "input 41.5",
+      "input 42",
+      "input 42.5",
+      "change 42.5",
+    ],
+
+ ❯ tests/scroll-field/scroll-field-scrolling.browser.test.ts:1467:48
+    1465|     await whenRested(field);
+    1466|
+    1467|     expect({ middle: readMiddle(field), log }).toStrictEqual({
+       |                                                ^
+    1468|       middle: { text: '42.5', offset: 0, fontSize: 57 },
+    1469|       log: ['input 41', 'input 41.5', 'input 42', 'input 42.5', 'chang…
+
+
+Trace:
+  step   locator         start  duration  location
+  hover  locator('div')   +0ms     107ms  tests/support/browser-setup.ts:77:19
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |browser/webkit (webkit)| tests/scroll-field/scroll-field-scrolling.browser.test.ts:1474 > A list that the page changes during a movement > should go as far with a wheel as without the page when it changes the highest number (initial run)
+AssertionError: expected { middle: { text: '45', …(2) }, …(2) } to strictly equal { middle: { text: '47', …(2) }, …(2) }
+
+- Expected
++ Received
+
+  {
+    "changes": 1,
+-   "last": "change 47",
++   "last": "change 45",
+    "middle": {
+      "fontSize": 57,
+      "offset": 0,
+-     "text": "47",
++     "text": "45",
+    },
+  }
+
+ ❯ tests/scroll-field/scroll-field-scrolling.browser.test.ts:1492:10
+    1490|         changes: countChanges(log),
+    1491|         last: log.at(-1),
+    1492|       }).toStrictEqual({
+       |          ^
+    1493|         middle: { text: String(value), offset: 0, fontSize: 57 },
+    1494|         changes: 1,
+
+
+Trace:
+  step   locator         start  duration  location
+  hover  locator('div')   +0ms     135ms  tests/support/browser-setup.ts:77:19
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 39 passed | 96 skipped (137)
+   Start at  05:58:29
+   Duration  219.19s (tests 98%, import 1%, worker 1%)
+
+error: recipe `test` failed on line 73 with exit code 1
+
+-- firefox, 12 burners
+FAIL  |browser/firefox (firefox)| tests/scroll-field/scroll-field-scrolling.browser.test.ts:1441 > A list that the page changes during a movement > should go on with a scroll when the page changes the lowest number (4th repeat)
+AssertionError: expected { middle: { text: '43', …(2) }, …(1) } to strictly equal { middle: { text: '44', …(2) }, …(1) }
+
+- Expected
++ Received
+
+  {
+    "log": [
+      "input 41",
+      "input 42",
+      "input 43",
+-     "input 44",
+-     "change 44",
++     "change 43",
+    ],
+    "middle": {
+      "fontSize": 57,
+      "offset": 0,
+-     "text": "44",
++     "text": "43",
+    },
+  }
+
+ ❯ tests/scroll-field/scroll-field-scrolling.browser.test.ts:1450:50
+    1448|       await whenRested(field);
+    1449|
+    1450|       expect({ middle: readMiddle(field), log }).toStrictEqual({
+       |                                                  ^
+    1451|         middle: { text: '44', offset: 0, fontSize: 57 },
+    1452|         log: ['input 41', 'input 42', 'input 43', 'input 44', 'change …
+
+
+Trace (repeat 4):
+  step   locator         start  duration  location
+  hover  locator('div')   +1ms     158ms  tests/support/browser-setup.ts:77:19
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 15 passed | 123 skipped (139)
+   Start at  06:13:55
+   Duration  204.33s (tests 94%, import 3%, worker 3%)
+
+error: recipe `test` failed on line 73 with exit code 1

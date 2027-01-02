@@ -1,0 +1,99 @@
+The rows of SP8, SH5 and #850 with the files of a page's Markdown late or never there, for #1407.
+Read by the architect at 155b762e0, 2027-01-02, in Chromium, on 12 cores shared with other sessions, at a load of 68 at the start and 63 at the end.
+The probe is probes/markdown-rows.config.mts.txt: the review's rows.config.mts.txt, whose case "latemd" now also has each .md, and with the case "nevermd" added.
+The command, in packages/site: CASES=<case> MX_TEST_ENGINES=chromium aube exec vitest run -c rows.config.mts tests/rows/spec-page.node.test.ts tests/rows/highlight.node.test.ts -t '^(SP8|SH5|#850)' --reporter=verbose
+It read the build that the review had read at e09a1e518. The commits after it change only records.
+
+== latemd: each .highlighted.txt and each .md is 1500 ms late
+case 1500 ms late: material-x/spec/components/navigation-rail.highlighted.txt
+ × |rows| tests/rows/highlight.node.test.ts:435 > SH5: the Markdown view > should request the highlighted file when Markdown is first chosen, once, and the .md file never 4782ms
+   → expected '' to be '# Navigation rail\n\nThis is a copy. …' // Object.is equality
+ ✓ |rows| tests/rows/highlight.node.test.ts:464 > SH5: the Markdown view > should write each page's Markdown as its file's text 2099ms
+case 1500 ms late: material-x/spec/components/fixture.highlighted.txt
+ × |rows| tests/rows/highlight.node.test.ts:482 > SH5: the Markdown view > should show the raw HTML of a page as text 3573ms
+   → expected '' to be '# Fixture\n\nThis is a copy. The offi…' // Object.is equality
+ ✓ |rows| tests/rows/highlight.node.test.ts:529 > SH5: the Markdown view > should name the highlighted files in no list of the site 15ms
+ ✓ |rows| tests/rows/spec-page.node.test.ts:223 > SP8: rendered or Markdown > should load with Rendered chosen, the article shown and the Markdown not requested 2925ms
+case 1500 ms late: material-x/spec/components/navigation-rail.highlighted.txt
+ × |rows| tests/rows/spec-page.node.test.ts:245 > SP8: rendered or Markdown > should show the Markdown file in the article’s place, and bring the article back 4669ms
+   → expected '' to be '# Navigation rail\n\nThis is a copy. …' // Object.is equality
+ ✓ |rows| tests/rows/spec-page.node.test.ts:281 > SP8: rendered or Markdown > should keep Rendered chosen when it is pressed again 3244ms
+case 1500 ms late: material-x/spec/components/navigation-rail.md
+ × |rows| tests/rows/spec-page.node.test.ts:300 > SP8: rendered or Markdown > should copy the file’s text as Markdown on its first use 4223ms
+   → expected '' to be 'Copied the page as Markdown' // Object.is equality
+case 1500 ms late: material-x/spec/components/navigation-rail.highlighted.txt
+ × |rows| tests/rows/spec-page.node.test.ts:300 > SP8: rendered or Markdown > should copy the file’s text as Markdown after Markdown was chosen 5317ms
+   → expected '' not to be '' // Object.is equality
+ ✓ |rows| tests/rows/spec-page.node.test.ts:1417 > #850: the message of a copy is in the window > should show the message of the last token of Buttons in the window, with the clipboard allowed 3788ms
+ ✓ |rows| tests/rows/spec-page.node.test.ts:1445 > #850: the message of a copy is in the window > should show the message of a token of a spec page in the window, with the clipboard allowed 7326ms
+ ✓ |rows| tests/rows/spec-page.node.test.ts:1417 > #850: the message of a copy is in the window > should show the message of the last token of Buttons in the window, with the clipboard refused 5057ms
+ ✓ |rows| tests/rows/spec-page.node.test.ts:1445 > #850: the message of a copy is in the window > should show the message of a token of a spec page in the window, with the clipboard refused 4872ms
+case 1500 ms late: material-x/spec/components/navigation-rail.md
+ × |rows| tests/rows/spec-page.node.test.ts:1467 > #850: the message of a copy is in the window > should show the check mark on Copy as Markdown, and close the message and bring the icon back by itself 4565ms
+   → promise rejected "AssertionError: expected '' not to be '' … { …(4) }" instead of resolving
+ ✓ |rows| tests/rows/spec-page.node.test.ts:1493 > #850: the message of a copy is in the window > should show in the window that the Markdown couldn’t be loaded 4275ms
+ ✓ |rows| tests/rows/spec-page.node.test.ts:1534 > #850: the message of a copy is in the window > should close the playground’s snackbar when a copy’s message opens on the Snackbars page, and the message when the playground’s opens 4552ms
+ ✓ |rows| tests/rows/spec-page.node.test.ts:1618 > #850: the message of a copy is in the window > should keep the message of a token’s copy that the clipboard refuses open until its close button closes it, or a copy that works replaces it 14840ms
+ ✓ |rows| tests/rows/spec-page.node.test.ts:1618 > #850: the message of a copy is in the window > should keep the message of Copy as Markdown with the Markdown failing to load open until its close button closes it, or a copy that works replaces it 15215ms
+ FAIL  |rows| tests/rows/highlight.node.test.ts:435 > SH5: the Markdown view > should request the highlighted file when Markdown is first chosen, once, and the .md file never
+AssertionError: expected '' to be '# Navigation rail\n\nThis is a copy. …' // Object.is equality
+ FAIL  |rows| tests/rows/highlight.node.test.ts:482 > SH5: the Markdown view > should show the raw HTML of a page as text
+AssertionError: expected '' to be '# Fixture\n\nThis is a copy. The offi…' // Object.is equality
+ FAIL  |rows| tests/rows/spec-page.node.test.ts:245 > SP8: rendered or Markdown > should show the Markdown file in the article’s place, and bring the article back
+AssertionError: expected '' to be '# Navigation rail\n\nThis is a copy. …' // Object.is equality
+ FAIL  |rows| tests/rows/spec-page.node.test.ts:300 > SP8: rendered or Markdown > should copy the file’s text as Markdown on its first use
+AssertionError: expected '' to be 'Copied the page as Markdown' // Object.is equality
+ FAIL  |rows| tests/rows/spec-page.node.test.ts:300 > SP8: rendered or Markdown > should copy the file’s text as Markdown after Markdown was chosen
+AssertionError: expected '' not to be '' // Object.is equality
+ FAIL  |rows| tests/rows/spec-page.node.test.ts:1467 > #850: the message of a copy is in the window > should show the check mark on Copy as Markdown, and close the message and bring the icon back by itself
+AssertionError: promise rejected "AssertionError: expected '' not to be '' … { …(4) }" instead of resolving
+Caused by: AssertionError: expected '' not to be '' // Object.is equality
+      Tests  6 failed | 12 passed | 179 skipped (197)
+
+== nevermd: each .highlighted.txt and each .md never comes
+case nevermd for spec-page.node.test.ts
+case nevermd for highlight.node.test.ts
+case never: material-x/spec/components/navigation-rail.highlighted.txt
+ × |rows| tests/rows/highlight.node.test.ts:435 > SH5: the Markdown view > should request the highlighted file when Markdown is first chosen, once, and the .md file never 5488ms
+   → expected '' to be '# Navigation rail\n\nThis is a copy. …' // Object.is equality
+ ✓ |rows| tests/rows/highlight.node.test.ts:464 > SH5: the Markdown view > should write each page's Markdown as its file's text 2234ms
+case never: material-x/spec/components/fixture.highlighted.txt
+ × |rows| tests/rows/highlight.node.test.ts:482 > SH5: the Markdown view > should show the raw HTML of a page as text 5109ms
+   → expected '' to be '# Fixture\n\nThis is a copy. The offi…' // Object.is equality
+ ✓ |rows| tests/rows/highlight.node.test.ts:529 > SH5: the Markdown view > should name the highlighted files in no list of the site 22ms
+ ✓ |rows| tests/rows/spec-page.node.test.ts:223 > SP8: rendered or Markdown > should load with Rendered chosen, the article shown and the Markdown not requested 4187ms
+case never: material-x/spec/components/navigation-rail.highlighted.txt
+ × |rows| tests/rows/spec-page.node.test.ts:245 > SP8: rendered or Markdown > should show the Markdown file in the article’s place, and bring the article back 4127ms
+   → expected '' to be '# Navigation rail\n\nThis is a copy. …' // Object.is equality
+ ✓ |rows| tests/rows/spec-page.node.test.ts:281 > SP8: rendered or Markdown > should keep Rendered chosen when it is pressed again 2875ms
+case never: material-x/spec/components/navigation-rail.md
+ × |rows| tests/rows/spec-page.node.test.ts:300 > SP8: rendered or Markdown > should copy the file’s text as Markdown on its first use 4520ms
+   → expected '' to be 'Copied the page as Markdown' // Object.is equality
+case never: material-x/spec/components/navigation-rail.highlighted.txt
+ × |rows| tests/rows/spec-page.node.test.ts:300 > SP8: rendered or Markdown > should copy the file’s text as Markdown after Markdown was chosen 5428ms
+   → expected '' not to be '' // Object.is equality
+ ✓ |rows| tests/rows/spec-page.node.test.ts:1417 > #850: the message of a copy is in the window > should show the message of the last token of Buttons in the window, with the clipboard allowed 4981ms
+ ✓ |rows| tests/rows/spec-page.node.test.ts:1445 > #850: the message of a copy is in the window > should show the message of a token of a spec page in the window, with the clipboard allowed 6512ms
+ ✓ |rows| tests/rows/spec-page.node.test.ts:1417 > #850: the message of a copy is in the window > should show the message of the last token of Buttons in the window, with the clipboard refused 6085ms
+ ✓ |rows| tests/rows/spec-page.node.test.ts:1445 > #850: the message of a copy is in the window > should show the message of a token of a spec page in the window, with the clipboard refused 5273ms
+case never: material-x/spec/components/navigation-rail.md
+ × |rows| tests/rows/spec-page.node.test.ts:1467 > #850: the message of a copy is in the window > should show the check mark on Copy as Markdown, and close the message and bring the icon back by itself 4869ms
+   → promise rejected "AssertionError: expected '' not to be '' … { …(4) }" instead of resolving
+ ✓ |rows| tests/rows/spec-page.node.test.ts:1493 > #850: the message of a copy is in the window > should show in the window that the Markdown couldn’t be loaded 3889ms
+ ✓ |rows| tests/rows/spec-page.node.test.ts:1534 > #850: the message of a copy is in the window > should close the playground’s snackbar when a copy’s message opens on the Snackbars page, and the message when the playground’s opens 4808ms
+ ✓ |rows| tests/rows/spec-page.node.test.ts:1618 > #850: the message of a copy is in the window > should keep the message of a token’s copy that the clipboard refuses open until its close button closes it, or a copy that works replaces it 13881ms
+ ✓ |rows| tests/rows/spec-page.node.test.ts:1618 > #850: the message of a copy is in the window > should keep the message of Copy as Markdown with the Markdown failing to load open until its close button closes it, or a copy that works replaces it 14414ms
+ FAIL  |rows| tests/rows/highlight.node.test.ts:435 > SH5: the Markdown view > should request the highlighted file when Markdown is first chosen, once, and the .md file never
+AssertionError: expected '' to be '# Navigation rail\n\nThis is a copy. …' // Object.is equality
+ FAIL  |rows| tests/rows/highlight.node.test.ts:482 > SH5: the Markdown view > should show the raw HTML of a page as text
+AssertionError: expected '' to be '# Fixture\n\nThis is a copy. The offi…' // Object.is equality
+ FAIL  |rows| tests/rows/spec-page.node.test.ts:245 > SP8: rendered or Markdown > should show the Markdown file in the article’s place, and bring the article back
+AssertionError: expected '' to be '# Navigation rail\n\nThis is a copy. …' // Object.is equality
+ FAIL  |rows| tests/rows/spec-page.node.test.ts:300 > SP8: rendered or Markdown > should copy the file’s text as Markdown on its first use
+AssertionError: expected '' to be 'Copied the page as Markdown' // Object.is equality
+ FAIL  |rows| tests/rows/spec-page.node.test.ts:300 > SP8: rendered or Markdown > should copy the file’s text as Markdown after Markdown was chosen
+AssertionError: expected '' not to be '' // Object.is equality
+ FAIL  |rows| tests/rows/spec-page.node.test.ts:1467 > #850: the message of a copy is in the window > should show the check mark on Copy as Markdown, and close the message and bring the icon back by itself
+AssertionError: promise rejected "AssertionError: expected '' not to be '' … { …(4) }" instead of resolving
+Caused by: AssertionError: expected '' not to be '' // Object.is equality
+      Tests  6 failed | 12 passed | 179 skipped (197)
