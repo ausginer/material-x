@@ -1,0 +1,18 @@
+import { afterAll, it } from 'vitest';
+import { server } from 'vitest/browser';
+import '../../src/icon/icon.ts';
+import '../../src/text-field/multiline-text-field.ts';
+import { nextPaint, settleAnimations } from '../browser.ts';
+const rows: string[] = [];
+afterAll(() => { throw new Error('\n## ' + rows.join('\n')); });
+const V: [string,string][] = [['han','漢'+'x'.repeat(60)],['a','a'],['hello','hello'],['hello nl','hello\n'],['a nl','a\n'],['bb nl bb nl','aaaa\nbbbb\n'],['tab','ab\n\tcd'],['empty mid','aaaa\n\ncc']];
+it('p', async () => {
+  rows.push(server.browser+' getClientRect '+typeof (globalThis as any).CaretPosition?.prototype?.getClientRect);
+  for (const [n,v] of V) { const f:any=document.createElement('mx-multiline-text-field'); f.style.cssText='margin:10px;inline-size:300px;block-size:200px'; f.innerHTML='<span slot="label">N</span>'; document.body.replaceChildren(f); f.value=v; await nextPaint(); await settleAnimations(f);
+    const c=f.shadowRoot.querySelector('.input'), r=c.getBoundingClientRect(); const out:string[]=[];
+    for (let l=0;l<4;l++) for (const x of [r.left, r.left+1, r.right-1]) { const p:any=(document as any).caretPositionFromPoint(x, r.top+(l+.5)*24,{shadowRoots:[f.shadowRoot]}); let q:any; try { q=p?.getClientRect?.(); } catch(e){ q=String(e); } out.push(l+':'+(p?.offsetNode===c?p.offset:p?.offsetNode?.nodeName)+(q&&q.top!==undefined?'@'+Math.round(q.left-r.left)+','+Math.round(q.top-r.top)+'h'+Math.round(q.height):'@'+q)); }
+    rows.push(n+' | '+out.join(' ')); }
+  for (const dir of ['ltr','rtl']) for (const styled of [false,true]) { const f:any=document.createElement('mx-multiline-text-field'); f.dir=dir; f.style.cssText='margin:10px;inline-size:300px;block-size:120px'; document.body.replaceChildren(f); f.value='line\n'.repeat(14); if(styled){const e=document.createElement('style');e.textContent='.input::-webkit-scrollbar{inline-size:15px;background:#ccc}';f.shadowRoot.append(e);} await nextPaint();
+    const c=f.shadowRoot.querySelector('.input'), r=c.getBoundingClientRect(); const out=[]; for (const x of [1,8,14,15,16,17]) { for (const s of ['L','R']) { const p:any=(document as any).caretPositionFromPoint(s==='L'?r.left+x:r.right-x, r.top+36,{shadowRoots:[f.shadowRoot]}); out.push(s+x+':'+(p?.offsetNode===c?p.offset:p?.offsetNode?.nodeName)); } }
+    rows.push([dir,styled,'clientLeft',c.clientLeft,'clientWidth',c.clientWidth,'offsetWidth',c.offsetWidth,'width',r.width,out.join(' ')].join(' ')); }
+});
