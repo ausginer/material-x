@@ -1,0 +1,310 @@
+At be4333b19, with ../probes/recheck.ts, on 2027-01-01. Other sessions worked at the same time until about 05:30, with a load of 20 to 115. Lines over 700 characters are cut.
+
+== past
+# firefox 159.0, a real wheel, head, past
+8 notches up, 30ms apart: min 495 from the start
+    x1 495, change 495, back 499 to 498,498 to 495, frames more than 2px away: 0, the farthest 0px, change after 278ms
+    x1 495, change 495, back 499 to 498,498 to 496,496 to 495, frames more than 2px away: 0, the farthest 0px, change after 256ms
+    x1 495, change 495, back 499 to 498,498 to 497,497 to 496,496 to 495, frames more than 2px away: 0, the farthest 2px, change after 288ms
+    x1 495, change 495, back 499 to 498,498 to 496,496 to 495, frames more than 2px away: 0, the farthest 0px, change after 259ms
+    x1 495, change 495, back 499 to 498,498 to 497,497 to 496,496 to 495, frames more than 2px away: 0, the farthest 1px, change after 256ms
+    x1 495, change 495, back 499 to 498,498 to 497,497 to 496,496 to 495, frames more than 2px away: 0, the farthest 2px, change after 250ms
+    x1 495, change 495, back 499 to 498,498 to 496,496 to 495, frames more than 2px away: 0, the farthest 0px, change after 251ms
+    x1 495, change 495, back 499 to 498,498 to 497,497 to 496,496 to 495, frames more than 2px away: 0, the farthest 0px, change after 283ms
+8 notches up, 30ms apart: min 495 for 0 at the 1st input
+    x1 495, change 495, back 499 to 497,497 to 495, frames more than 2px away: 0, the farthest 0px, change after 295ms
+    x1 495, change 495, back 499 to 498,498 to 496,496 to 495, frames more than 2px away: 0, the farthest 0px, change after 304ms
+    x1 495, change 495, back 499 to 498,498 to 496,496 to 495, frames more than 2px away: 0, the farthest 0px, change after 298ms
+    x1 495, change 495, back 499 to 498,498 to 496,496 to 495, frames more than 2px away: 0, the farthest 0px, change after 274ms
+    x1 495, change 495, back 499 to 497,497 to 495, frames more than 2px away: 0, the farthest 0px, change after 292ms
+    x1 495, change 495, back 499 to 498,498 to 497,497 to 496,496 to 495, frames more than 2px away: 0, the farthest 0px, change after 310ms
+    x1 495, change 495, back 498 to 496,496 to 495, frames more than 2px away: 0, the farthest 0px, change after 314ms
+    x1 495, change 495, back 499 to 497,497 to 496,496 to 495, frames more than 2px away: 0, the farthest 0px, change after 302ms
+
+== the parts of the ruling, and more
+# firefox 159.0, a real wheel, head, edges
+5 notches up, 120ms apart: min 38
+    x5 38, change 38
+5 notches up, 1s, and one more: min 38
+    x5 38, change 38
+5 quick ArrowUp: min 38
+    x5 38, change 39 + change 38
+5 notches up, 120ms apart: min 38 for 0 at the 1st input
+    x5 38, change 38
+5 notches up, 1s, and one more: min 38 for 0 at the 1st input
+    x5 38, change 38
+5 quick ArrowUp: min 38 for 0 at the 1st input
+    x5 38, change 39 + change 38
+5 notches up, 120ms apart: min 0
+    x5 27, change 27
+5 notches up, 1s, and one more: min 0
+    x5 24, change 27 + change 24
+5 quick ArrowUp: min 0
+    x5 35, change 39 + change 38 + change 37 + change 36 + change 35
+5 notches up, 120ms apart: min 0 for 37 at the 1st input
+    x5 37, change 37
+5 notches up, 1s, and one more: min 0 for 37 at the 1st input
+    x5 34, change 37 + change 34
+5 quick ArrowUp: min 0 for 37 at the 1st input
+    x5 35, change 39 + change 38 + change 37 + change 36 + change 35
+5 notches up, 120ms apart: no loop, from 3
+    x5 0, change 0
+5 notches up, 1s, and one more: no loop, from 3
+    x5 0, change 0
+5 quick ArrowUp: no loop, from 3
+    x5 0, change 2 + change 1 + change 0
+5 notches up, 120ms apart: loop removed at the 1st input, from 3
+    x5 0, change 0
+5 notches up, 1s, and one more: loop removed at the 1st input, from 3
+    x5 0, change 0
+5 quick ArrowUp: loop removed at the 1st input, from 3
+    x5 0, change 2 + change 1 + change 0
+5 notches up, 120ms apart: loop, from 3
+    x5 991, change 991
+5 notches up, 1s, and one more: loop, from 3
+    x5 988, change 991 + change 988
+5 quick ArrowUp: loop, from 3
+    x5 999, change 2 + change 1 + change 0 + change 1000 + change 999
+5 notches up, 120ms apart: loop set at the 1st input, from 3
+    x5 0, change 0
+5 notches up, 1s, and one more: loop set at the 1st input, from 3
+    x5 998, change 0 + change 998
+5 quick ArrowUp: loop set at the 1st input, from 3
+    x5 999, change 2 + change 1 + change 0 + change 1000 + change 999
+# firefox 159.0, a real wheel, head, pair
+5 notches, 120ms apart, no act
+    x5 53, change 53
+5 notches, 120ms apart, min one more every 60ms
+    x5 53, change 53
+# firefox 159.0, a real wheel, head, each
+1 notch: no act
+    x5 43, change 43
+1 notch: another min
+    x5 43, change 43
+1 notch: loop, set and removed
+    x5 43, change 43
+3 quick notches: no act
+    x5 48, change 48
+3 quick notches: another min
+    x5 48, change 48
+3 quick notches: loop, set and removed
+    x5 48, change 48
+5 notches, 120ms apart: no act
+    x5 53, change 53
+5 notches, 120ms apart: another min
+    x5 53, change 53
+5 notches, 120ms apart: loop, set and removed
+    x5 53, change 53
+# firefox 159.0, a real wheel, head, far
+5 notches, 120ms apart, min -1000 and 0 in turn, in each input
+    x5 53, change 53
+5 notches, 120ms apart, min -1000, at the 2nd input
+    x5 53, change 53
+5 notches, 120ms apart, min 100 less in each input
+    x5 53, change 53
+# firefox 159.0, a real wheel, head, loop
+5 notches, 120ms apart, loop set and removed in each input
+    x4 53, change 53
+    x1 53, change 53, back 43 to 42
+5 notches, 120ms apart, loop set at the 2nd input
+    x5 53, change 53
+5 notches, 120ms apart, loop removed at the 2nd input
+    x5 53, change 53
+# firefox 159.0, a real wheel, head, after-rest
+a notch down 20ms after min 5 became 5
+    x4 43, change 43
+a notch down 60ms after min 5 became 5
+    x4 43, change 43
+a notch down 120ms after min 5 became 5
+    x4 43, change 43
+a notch down 20ms after min 5 became 4
+    x4 43, change 43
+a notch down 60ms after min 5 became 4
+    x4 43, change 43
+a notch down 120ms after min 5 became 4
+    x4 43, change 43
+a notch down 20ms after min 5 became 3
+    x4 43, change 43
+a notch down 60ms after min 5 became 3
+    x4 43, change 43
+a notch down 120ms after min 5 became 3
+    x4 43, change 43
+a notch down 20ms after min 5 became 6
+    x4 43, change 43
+a notch down 60ms after min 5 became 6
+    x4 43, change 43
+a notch down 120ms after min 5 became 6
+    x4 43, change 43
+a notch down 20ms after min 5 became 7
+    x4 43, change 43
+a notch down 60ms after min 5 became 7
+    x4 43, change 43
+a notch down 120ms after min 5 became 7
+    x4 43, change 43
+a notch up 20ms after min 5 became 5
+    x4 37, change 37, back 39 to 38,38 to 37
+a notch up 60ms after min 5 became 5
+    x4 37, change 37, back 39 to 38,38 to 37
+a notch up 120ms after min 5 became 5
+    x4 37, change 37, back 39 to 38,38 to 37
+a notch up 20ms after min 5 became 4
+    x4 37, change 37, back 39 to 38,38 to 37
+a notch up 60ms after min 5 became 4
+    x4 37, change 37, back 39 to 38,38 to 37
+a notch up 120ms after min 5 became 4
+    x4 37, change 37, back 39 to 38,38 to 37
+a notch up 20ms after min 5 became 3
+    x4 37, change 37, back 39 to 38,38 to 37
+a notch up 60ms after min 5 became 3
+    x4 37, change 37, back 39 to 38,38 to 37
+a notch up 120ms after min 5 became 3
+    x4 37, change 37, back 39 to 38,38 to 37
+a notch up 20ms after min 5 became 6
+    x4 37, change 37, back 39 to 38,38 to 37
+a notch up 60ms after min 5 became 6
+    x4 37, change 37, back 39 to 38,38 to 37
+a notch up 120ms after min 5 became 6
+    x4 37, change 37, back 39 to 38,38 to 37
+a notch up 20ms after min 5 became 7
+    x4 37, change 37, back 39 to 38,38 to 37
+a notch up 60ms after min 5 became 7
+    x4 37, change 37, back 39 to 38,38 to 37
+a notch up 120ms after min 5 became 7
+    x4 37, change 37, back 39 to 38,38 to 37
+# firefox 159.0, a real wheel, head, at-change
+a notch, min 5 for 5 in its change, and a notch 20ms after that
+    x4 46, change 43 + change 46
+a notch, min 5 for 5 in its change, and a notch 60ms after that
+    x4 46, change 43 + change 46
+a notch, min 5 for 5 in its change, and a notch 120ms after that
+    x4 46, change 43 + change 46
+a notch, min 4 for 5 in its change, and a notch 20ms after that
+    x4 46, change 43 + change 46
+a notch, min 4 for 5 in its change, and a notch 60ms after that
+    x4 46, change 43 + change 46
+a notch, min 4 for 5 in its change, and a notch 120ms after that
+    x4 46, change 43 + change 46
+a notch, min 3 for 5 in its change, and a notch 20ms after that
+    x4 46, change 43 + change 46
+a notch, min 3 for 5 in its change, and a notch 60ms after that
+    x4 46, change 43 + change 46
+a notch, min 3 for 5 in its change, and a notch 120ms after that
+    x4 46, change 43 + change 46
+# firefox 159.0, a real wheel, head, more
+6 notches, 500ms apart, no act
+    x5 58, change 58
+6 notches, 500ms apart, min -1000 and 0 in turn in each input
+    x5 58, change 58
+6 notches, 250ms apart, no act
+    x1 57, change 57, back 46 to 45,49 to 48
+    x3 56, change 56, back 43 to 42,46 to 45
+    x1 56, change 56, back 46 to 45
+6 notches, 250ms apart, min -1000 and 0 in turn in each input
+    x2 56, change 56, back 43 to 42,46 to 45
+    x1 57, change 57, back 43 to 42,46 to 45,49 to 47
+    x1 56, change 56, back 46 to 45
+    x1 57, change 57, back 46 to 45,49 to 47
+5 notches, 120ms apart, step 0.5 at the 1st input
+    x5 47 DRAWN 47.0 off 0.0, change 47
+5 notches, 120ms apart, step 0.5 from the start
+    x5 46.5, change 46.5
+5 notches, 120ms apart, step 0.5 and 1 in turn at each whole number
+    x5 49, change 49
+loop removed at the 1st input in 0 to 30000, 5 notches up, 1s, 12 notches up
+    x1 0, change 27 + change 0, back 39 to 38,38 to 37,37 to 36,36 to 35,35 to 34,34 to 33,33 to 32,32 to 31,31 to 30,30 to 29,29 to 28,28 to 27,27 to 26,26 to 25,25 to 24,24 to 23,23 to 22,22 to 21,21 to 20,20 to 19,19 to 18,18 to 17,17 to 16,16 to 15,15 to 14,14 to 13,13 to 12,12 to 11,11 to 10,10 to 9,9 to 8,8 to 7,7 to 6,6 to 4,4 to 3,3 to 2,2 to 1,1 to 0
+    x1 0, change 27 + change 0, back 39 to 38,38 to 37,37 to 36,36 to 35,35 to 34,34 to 33,33 to 32,32 to 31,31 to 29,29 to 28,28 to 27,27 to 26,26 to 25,25 to 24,24 to 23,23 to 22,22 to 21,21 to 20,20 to 19,19 to 18,18 to 17,17 to 16,16 to 15,15 to 14,14 to 13,13 to 12,12 to 11,11 to 10,10 to 9,9 to 8,8 to 7,7 to 6,6 to 5,5 to 4,4 to 3,3 to 2,2 to 1,1 to 0
+    x1 0, change 27 + change 0, back 39 to 38,38 to 37,37 to 36,36 to 35,35 to 34,34 to 33,33 to 32,32 to 31,31 to 30,30 to 29,29 to 28,28 to 27,27 to 26,26 to 25,25 to 24,24 to 23,23 to 22,22 to 21,21 to 20,20 to 19,19 to 18,18 to 17,17 to 16,16 to 15,15 to 14,14 to 13,13 to 12,12 to 11,11 to 10,10 to 9,9 to 8,8 to 7,7 to 6,6 to 5,5 to 4,4 to 2,2 to 1,1 to 0
+    x1 0, change 27 + change 0, back 39 to 38,38 to 37,37 to 36,36 to 35,35 to 34,34 to 33,33 to 32,32 to 31,31 to 30,30 to 29,29 to 28,28 to 27,27 to 26,26 to 25,25 to 23,23 to 21,21 to 19,19 to 18,18 to 17,17 to 16,16 to 15,15 to 14,14 to 13,13 to 12,12 to 11,11 to 10,10 to 9,9 to 8,8 to 7,7 to 6,6 to 5,5 to 4,4 to 3,3 to 2,2 to 1,1 to 0
+    x1 0, change 27 + change 0, back 39 to 38,38 to 37,37 to 36,36 to 35,35 to 34,34 to 33,33 to 32,32 to 31,31 to 30,30 to 29,29 to 28,28 to 27,27 to 26,26 to 25,25 to 24,24 to 23,23 to 22,22 to 21,21 to 20,20 to 19,19 to 18,18 to 17,17 to 16,16 to 15,15 to 14,14 to 13,13 to 12,12 to 11,11 to 9,9 to 8,8 to 7,7 to 6,6 to 5,5 to 4,4 to 3,3 to 2,2 to 1,1 to 0
+0 to 30000, 5 notches up, 1s, 12 notches up
+    x2 0, change 27 + change 0, back 39 to 38,38 to 37,37 to 36,36 to 35,35 to 34,34 to 33,33 to 32,32 to 31,31 to 30,30 to 29,29 to 28,28 to 27,27 to 26,26 to 25,25 to 24,24 to 23,23 to 22,22 to 21,21 to 20,20 to 19,19 to 18,18 to 17,17 to 16,16 to 15,15 to 14,14 to 13,13 to 12,12 to 11,11 to 10,10 to 9,9 to 8,8 to 7,7 to 6,6 to 5,5 to 4,4 to 3,3 to 2,2 to 1,1 to 0
+    x1 0, change 27 + change 0, back 39 to 38,38 to 37,37 to 35,35 to 34,34 to 33,33 to 32,32 to 31,31 to 30,30 to 29,29 to 28,28 to 27,27 to 26,26 to 25,25 to 24,24 to 23,23 to 22,22 to 21,21 to 20,20 to 19,19 to 18,18 to 17,17 to 16,16 to 15,15 to 14,14 to 13,13 to 12,12 to 11,11 to 10,10 to 9,9 to 8,8 to 7,7 to 6,6 to 5,5 to 4,4 to 2,2 to 1,1 to 0
+    x1 0, change 27 + change 0, back 39 to 38,38 to 37,37 to 36,36 to 35,35 to 34,34 to 33,33 to 32,32 to 31,31 to 30,30 to 29,29 to 28,28 to 27,27 to 26,26 to 25,25 to 24,24 to 23,23 to 22,22 to 19,19 to 18,18 to 17,17 to 16,16 to 15,15 to 14,14 to 13,13 to 12,12 to 11,11 to 10,10 to 9,9 to 8,8 to 7,7 to 6,6 to 5,5 to 4,4 to 3,3 to 2,2 to 1,1 to 0
+    x1 0, change 27 + change 0, back 39 to 38,38 to 37,37 to 36,36 to 35,35 to 34,34 to 33,33 to 32,32 to 31,31 to 30,30 to 29,29 to 28,28 to 27,27 to 26,26 to 25,25 to 23,23 to 22,22 to 21,21 to 20,20 to 19,19 to 18,18 to 17,17 to 16,16 to 15,15 to 14,14 to 13,13 to 12,12 to 11,11 to 9,9 to 8,8 to 7,7 to 6,6 to 5,5 to 4,4 to 3,3 to 2,2 to 1,1 to 0
+
+== stall, head, load under 10
+# firefox 159.0, a real wheel, head, stall
+no act, no pause
+    x4 44, change 44
+no act, a pause after step 3
+    x3 45, change 45
+    x1 44, change 44
+no act, a pause after step 6
+    x2 45, change 45
+    x2 44, change 44
+no act, a pause after step 9
+    x3 45, change 45
+    x1 44, change 44
+no act, a pause after step 13
+    x4 44, change 44
+no act, a pause after step 14
+    x4 44, change 44
+no act, a pause after step 15
+    x4 44, change 44
+another min, no pause
+    x4 44, change 44
+another min, a pause after step 3
+    x4 44, change 44
+another min, a pause after step 6
+    x3 44, change 44
+    x1 45, change 45
+another min, a pause after step 9
+    x4 45, change 45
+another min, a pause after step 13
+    x4 44, change 44
+another min, a pause after step 14
+    x1 45, change 45
+    x3 44, change 44
+another min, a pause after step 15
+    x4 44, change 44
+another step after a scroll, a pause: none
+    x4 the position at the change is the same, and the field scrolled 0 times
+another step after a scroll, a pause: before
+    x4 the position at the change is another, and the field scrolled 1 times
+another step after a scroll, a pause: after
+    x4 the position at the change is the same, and the field scrolled 1 times
+
+== stall, main, load under 10
+# firefox 159.0, a real wheel, main, stall
+no act, no pause
+    x4 44, change 44
+no act, a pause after step 3
+    x2 45, change 45
+    x2 44, change 44
+no act, a pause after step 6
+    x2 44, change 44
+    x2 45, change 45
+no act, a pause after step 9
+    x3 45, change 45
+    x1 44, change 44
+no act, a pause after step 13
+    x4 44, change 44
+no act, a pause after step 14
+    x4 44, change 44
+no act, a pause after step 15
+    x4 44, change 44
+
+== after-stall, load under 10
+# firefox 159.0, a real wheel, head, after-stall
+1ms scroll 40.25 | 1ms scrollend 40.25 | 1ms field smooth to 40.00 from 40.25 | 2ms scroll 40.50 | 3ms scrollend 40.50 | 18ms scroll 40.75 | 18ms scrollend 40.75 | 18ms field smooth to 41.00 from 40.75 | 35ms scroll 40.99 | 35ms scrollend 40.99 | 53ms scroll 41.24 | 53ms scrollend 41.24 | SCROLLED value 41 at 41.24 | BLOCKED value 41 at 41.24 | 275ms field instant to 41.00 from 41.24 | BEFORE THE STEP value 41 at 41.00 | 277ms field instant to 82.00 from 41.00 | AFTER THE STEP value 41 at 82.00 | 278ms scroll 82.00 | 278ms scrollend 82.00 | 291ms scrollend 82.00 | AT THE END value 41 at 82.00
+4ms scroll 40.25 | 4ms scrollend 40.25 | 5ms field smooth to 40.00 from 40.25 | 6ms scroll 40.50 | 7ms scrollend 40.50 | 21ms scroll 40.75 | 22ms scrollend 40.75 | 22ms field smooth to 41.00 from 40.75 | 38ms scroll 40.99 | 38ms scrollend 40.99 | 56ms scroll 41.24 | 56ms scrollend 41.24 | SCROLLED value 41 at 41.24 | BLOCKED value 41 at 41.24 | 280ms field instant to 41.00 from 41.24 | BEFORE THE STEP value 41 at 41.00 | 282ms field instant to 82.00 from 41.00 | AFTER THE STEP value 41 at 82.00 | 282ms scroll 82.00 | 282ms scrollend 82.00 | 293ms scrollend 82.00 | AT THE END value 41 at 82.00
+
+== past, with the mutation R7
+# firefox 159.0, a real wheel, head, past
+8 notches up, 30ms apart: min 495 from the start
+    x1 495, change 495, back 499 to 498,498 to 497,497 to 496,496 to 495, frames more than 2px away: 0, the farthest 0px, change after 213ms
+    x2 495, change 495, back 499 to 497,497 to 496,496 to 495, frames more than 2px away: 0, the farthest 0px, change after 250ms
+    x1 495, change 495, back 499 to 497,497 to 496,496 to 495, frames more than 2px away: 0, the farthest 0px, change after 266ms
+    x1 495, change 495, back 499 to 496,496 to 495, frames more than 2px away: 0, the farthest 0px, change after 251ms
+    x1 495, change 495, back 499 to 498,498 to 496,496 to 495, frames more than 2px away: 0, the farthest 0px, change after 258ms
+    x1 495, change 495, back 499 to 498,498 to 497,497 to 496,496 to 495, frames more than 2px away: 0, the farthest 0px, change after 259ms
+    x1 495, change 495, back 499 to 498,498 to 497,497 to 496,496 to 495, frames more than 2px away: 0, the farthest 0px, change after 243ms
+    x1 495, change 495, back 499 to 498,498 to 496,496 to 495, frames more than 2px away: 0, the farthest 0px, change after 241ms
+    x1 495, change 495, back 499 to 498,498 to 497,497 to 496,496 to 495, frames more than 2px away: 0, the farthest 0px, change after 280ms
+8 notches up, 30ms apart: min 495 for 0 at the 1st input
+    x2 495, no change, back 499 to 497,497 to 495, frames more than 2px away: 0, the farthest 0px, change after undefinedms
+    x2 495, no change, back 499 to 498,498 to 496,496 to 495, frames more than 2px away: 0, the farthest 0px, change after undefinedms
+    x1 495, change 495, back 499 to 498,498 to 496,496 to 495, frames more than 2px away: 0, the farthest 0px, change after 338ms
+    x1 495, no change, back 499 to 498,498 to 495, frames more than 2px away: 0, the farthest 0px, change after undefinedms
+    x2 495, no change, back 499 to 497,497 to 496,496 to 495, frames more than 2px away: 0, the farthest 0px, change after undefinedms
+    x2 495, no change, back 499 to 498,498 to 497,497 to 495, frames more than 2px away: 0, the farthest 0px, change after undefinedms

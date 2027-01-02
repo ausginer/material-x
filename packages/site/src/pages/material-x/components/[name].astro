@@ -311,7 +311,7 @@ const valueOf = (attribute: string) =>
                   {rows.map(({ name: token, value, resolved }) => (
                     <tr>
                       <td>
-                        <BreakableCode text={token}>
+                        <BreakableCode text={token} set={name}>
                           <button
                             type="button"
                             class="copy-token"

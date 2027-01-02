@@ -1,4 +1,4 @@
-import { onTestFinished } from 'vitest';
+import { onTestFinished, vi } from 'vitest';
 import { commands } from 'vitest/browser';
 import type ScrollField from '../../src/scroll-field/scroll-field.ts';
 import '../../src/scroll-field/scroll-field.ts';
@@ -180,9 +180,23 @@ export async function whenStill(scroller: HTMLElement): Promise<void> {
   }
 }
 
+/**
+ * Waits until the number in the middle has grown to its size, which on a busy
+ * machine is later than the end of the scrolling.
+ */
+async function whenGrown(scroller: HTMLElement): Promise<void> {
+  await Promise.allSettled(
+    scroller
+      .getAnimations({ subtree: true })
+      .map(async ({ finished }) => await finished),
+  );
+}
+
 /** Waits until the field's movement and its way to a number are over. */
 export async function whenRested(field: ScrollField): Promise<void> {
-  await whenStill(getScroller(field));
+  const scroller = getScroller(field);
+  await whenStill(scroller);
+  await whenGrown(scroller);
 }
 
 /** Turns the wheel over the field, and waits until the field rests. */
@@ -194,4 +208,85 @@ export async function turnWheel(
 ): Promise<void> {
   await commands.wheel(...centreOf(field), deltaY, count, gap);
   await whenRested(field);
+}
+
+export type HeldField = Readonly<{
+  /** Scrolls on by `way` pixels in each of `steps` steps. */
+  scroll(way: number, steps: number): Promise<void>;
+  /** Turns the wheel over the field, and waits until the browser stands still. */
+  turnWheel(deltaY: number, count: number, gap: number): Promise<void>;
+  /** Lets the time go on until the field rests. */
+  rest(): Promise<void>;
+}>;
+
+/**
+ * Stops the clock of a field at rest, for the current test. A movement then goes
+ * on until `rest`, however long the browser pauses between two steps of the
+ * test. A scroll by a script is over after each step, so the field doesn't get
+ * the browser's `scrollend` before `rest` either.
+ *
+ * Call it after `whenFree`. A timer that the field started before the call still
+ * runs.
+ */
+export function holdMovement(field: ScrollField): HeldField {
+  const scroller = getScroller(field);
+  let isHeld = true;
+  const whenScrolled = async () => {
+    await new Promise((resolve) => {
+      scroller.addEventListener('scroll', resolve, { once: true });
+    });
+  };
+
+  vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
+  onTestFinished(() => {
+    vi.useRealTimers();
+  });
+  field.shadowRoot!.addEventListener(
+    'scrollend',
+    (event) => {
+      if (isHeld) {
+        event.stopPropagation();
+      }
+    },
+    { capture: true },
+  );
+
+  return {
+    async scroll(way, steps) {
+      for (let step = 0; step < steps; step += 1) {
+        const { scrollTop } = scroller;
+        const scrolled = whenScrolled();
+        scroller.scrollBy({ top: way, behavior: 'instant' });
+
+        // A step past the end of the list moves nothing and has no event.
+        if (scroller.scrollTop !== scrollTop) {
+          // oxlint-disable-next-line no-await-in-loop -- each step follows the last
+          await scrolled;
+        }
+      }
+    },
+    async turnWheel(deltaY, count, gap) {
+      const scrolled = whenScrolled();
+      await commands.wheel(...centreOf(field), deltaY, count, gap);
+      // The browser can begin later than the test sees it stand still.
+      await scrolled;
+      await whenStill(scroller);
+    },
+    async rest() {
+      isHeld = false;
+      vi.advanceTimersByTime(REST_MS);
+
+      // The field's way to a number starts the time again.
+      while (vi.getTimerCount() > 0) {
+        // oxlint-disable-next-line no-await-in-loop -- each rest follows the last
+        await whenStill(scroller);
+        vi.advanceTimersByTime(REST_MS);
+      }
+
+      await nextFrame();
+      await nextFrame();
+      await whenGrown(scroller);
+      vi.useRealTimers();
+    },
+  };
 }
