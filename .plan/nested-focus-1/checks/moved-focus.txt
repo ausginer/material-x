@@ -1,0 +1,89 @@
+The focus that a page's script moves while its elements are being defined. Read 2027-01-02 by the architect,
+in Playwright's Chromium, Firefox and WebKit, one engine at a time.
+
+  main    useShadowDOM.ts of origin/main at ed388116c
+  head    useShadowDOM.ts of 096d4b93f
+  check   head with the first hunk of ../probes/page-wins.patch.txt: the microtask focuses nothing when the
+          document has a focused element
+  trial   head with the whole patch: also, a focused element in the root comes before the pending focus
+
+##### 1. Two elements, one inside the other: ../probes/moved-focus.browser.test.ts.txt #####
+The visitor's focus is on the inner element's second control. ";" is the same task, and "inner | outer" is a
+task each. "page" is an <input> outside the outer element, and "close" a button of a page's <dialog>.
+"body" means that nothing has the focus.
+
+chromium | inner; outer | main: body | head: outer>inner>second | check: outer>inner>second | trial: outer>inner>second
+chromium | outer; inner | main: outer>inner>first | head: outer>inner>second | check: outer>inner>second | trial: outer>inner>second
+chromium | inner | outer | main: outer>inner>first | head: outer>inner>second | check: outer>inner>second | trial: outer>inner>second
+chromium | outer | inner | main: body | head: body | check: body | trial: body
+chromium | inner; page.focus(); outer | main: page | head: outer>inner>second | check: page | trial: page
+chromium | inner; outer; page.focus() | main: page | head: outer>inner>second | check: page | trial: page
+chromium | outer; page.focus(); inner | main: outer>inner>first | head: outer>inner>second | check: page | trial: page
+chromium | inner; page.focus() | main: outer>inner>second | head: outer>inner>second | check: page | trial: page
+chromium | inner; dialog.showModal(); outer | main: close | head: close | check: close | trial: close
+chromium | inner; outer; dialog.showModal() | main: close | head: close | check: close | trial: close
+chromium | inner; first.focus(); outer | main: outer>inner>first | head: outer>inner>second | check: outer>inner>second | trial: outer>inner>first
+chromium | inner; outer; first.focus() | main: outer>inner>first | head: outer>inner>second | check: outer>inner>first | trial: outer>inner>first
+chromium | inner; outer; outer.focus() | main: outer>inner>first | head: outer>inner>second | check: outer>inner>first | trial: outer>inner>first
+chromium | inner; page.focus(); page.blur(); outer | main: body | head: outer>inner>second | check: outer>inner>second | trial: outer>inner>second
+chromium | inner; what document.activeElement is at once | main: outer>inner>second (body at once) | head: outer>inner>second (body at once) | check: outer>inner>second (body at once) | trial: outer>inner>second (body at once)
+
+firefox | inner; outer | main: body | head: outer>inner>second | check: outer>inner>second | trial: outer>inner>second
+firefox | outer; inner | main: outer>inner>first | head: outer>inner>second | check: outer>inner>second | trial: outer>inner>second
+firefox | inner | outer | main: outer>inner>first | head: outer>inner>second | check: outer>inner>second | trial: outer>inner>second
+firefox | outer | inner | main: body | head: body | check: body | trial: body
+firefox | inner; page.focus(); outer | main: page | head: outer>inner>second | check: page | trial: page
+firefox | inner; outer; page.focus() | main: page | head: outer>inner>second | check: page | trial: page
+firefox | outer; page.focus(); inner | main: outer>inner>first | head: outer>inner>second | check: page | trial: page
+firefox | inner; page.focus() | main: outer>inner>second | head: outer>inner>second | check: page | trial: page
+firefox | inner; dialog.showModal(); outer | main: close | head: close | check: close | trial: close
+firefox | inner; outer; dialog.showModal() | main: close | head: close | check: close | trial: close
+firefox | inner; first.focus(); outer | main: outer>inner>first | head: outer>inner>second | check: outer>inner>second | trial: outer>inner>first
+firefox | inner; outer; first.focus() | main: outer>inner>first | head: outer>inner>second | check: outer>inner>first | trial: outer>inner>first
+firefox | inner; outer; outer.focus() | main: outer>inner>first | head: outer>inner>second | check: outer>inner>first | trial: outer>inner>first
+firefox | inner; page.focus(); page.blur(); outer | main: body | head: outer>inner>second | check: outer>inner>second | trial: outer>inner>second
+firefox | inner; what document.activeElement is at once | main: outer>inner>second (body at once) | head: outer>inner>second (body at once) | check: outer>inner>second (body at once) | trial: outer>inner>second (body at once)
+
+webkit | inner; outer | main: body | head: outer>inner>second | check: outer>inner>second | trial: outer>inner>second
+webkit | outer; inner | main: outer>inner>first | head: outer>inner>second | check: outer>inner>second | trial: outer>inner>second
+webkit | inner | outer | main: outer>inner>first | head: outer>inner>second | check: outer>inner>second | trial: outer>inner>second
+webkit | outer | inner | main: body | head: body | check: body | trial: body
+webkit | inner; page.focus(); outer | main: page | head: outer>inner>second | check: page | trial: page
+webkit | inner; outer; page.focus() | main: page | head: outer>inner>second | check: page | trial: page
+webkit | outer; page.focus(); inner | main: outer>inner>first | head: outer>inner>second | check: page | trial: page
+webkit | inner; page.focus() | main: outer>inner>second | head: outer>inner>second | check: page | trial: page
+webkit | inner; dialog.showModal(); outer | main: close | head: close | check: close | trial: close
+webkit | inner; outer; dialog.showModal() | main: close | head: close | check: close | trial: close
+webkit | inner; first.focus(); outer | main: outer>inner>first | head: outer>inner>second | check: outer>inner>second | trial: outer>inner>first
+webkit | inner; outer; first.focus() | main: outer>inner>first | head: outer>inner>second | check: outer>inner>first | trial: outer>inner>first
+webkit | inner; outer; outer.focus() | main: outer>inner>first | head: outer>inner>second | check: outer>inner>first | trial: outer>inner>first
+webkit | inner; page.focus(); page.blur(); outer | main: body | head: outer>inner>second | check: outer>inner>second | trial: outer>inner>second
+webkit | inner; what document.activeElement is at once | main: outer>inner>second (body at once) | head: outer>inner>second (body at once) | check: outer>inner>second (body at once) | trial: outer>inner>second (body at once)
+
+##### 2. trial on a page whose module graph moves the focus: ../../reviews/nested-focus-1/probes/page.browser.test.ts.txt #####
+packages/core was built with the patch. "native" is an <input> of the page. The modules of one line are static
+imports of one script, in that order. The readings of main and of head are in
+../../reviews/nested-focus-1/checks/readings.txt, section 3.
+
+chromium | split alone | before mx-split-button>leading>impl | after mx-split-button>leading>impl | defined true
+chromium | button; focus; split | before mx-split-button>leading>impl | after native | defined true
+chromium | split; focus | before mx-split-button>leading>impl | after native | defined true
+chromium | button; split, no page focus | before mx-split-button>leading>impl | after mx-split-button>leading>impl | defined true
+chromium | mx-button: button; focus | before mx-button>impl | after native | defined true
+
+firefox | split alone | before mx-split-button>leading>impl | after mx-split-button>leading>impl | defined true
+firefox | button; focus; split | before mx-split-button>leading>impl | after native | defined true
+firefox | split; focus | before mx-split-button>leading>impl | after native | defined true
+firefox | button; split, no page focus | before mx-split-button>leading>impl | after mx-split-button>leading>impl | defined true
+firefox | mx-button: button; focus | before mx-button>impl | after native | defined true
+
+webkit | split alone | before mx-split-button>leading>impl | after mx-split-button>leading>impl | defined true
+webkit | button; focus; split | before mx-split-button>leading>impl | after native | defined true
+webkit | split; focus | before mx-split-button>leading>impl | after native | defined true
+webkit | button; split, no page focus | before mx-split-button>leading>impl | after mx-split-button>leading>impl | defined true
+webkit | mx-button: button; focus | before mx-button>impl | after native | defined true
+
+##### 3. The unit's rows with the patch #####
+
+useShadowDOM.browser.test.ts   15 passed in each engine
+split-button.browser.test.ts   118 passed in Chromium, 112 passed and 6 skipped in Firefox and in WebKit

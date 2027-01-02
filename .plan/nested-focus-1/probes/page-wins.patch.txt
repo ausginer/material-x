@@ -1,0 +1,27 @@
+A scratch change for the readings of ../checks/moved-focus.txt, on 096d4b93f. It isn't the repair's design.
+
+--- a/packages/core/src/controllers/useShadowDOM.ts
++++ b/packages/core/src/controllers/useShadowDOM.ts
+@@ -64,6 +64,12 @@
+       }
+
+       pending = undefined;
++
++      // The page has moved the focus since.
++      if (document.activeElement !== document.body) {
++        return;
++      }
++
+       let target: Element | ShadowRoot | null | undefined = root;
+
+       for (const index of place) {
+@@ -87,7 +93,8 @@
+  * the indices from the root down, through the roots of the components inside.
+  */
+ function placeOf(root: ShadowRoot): readonly number[] | undefined {
+-  const isPending = pending?.host.getRootNode() === root;
++  const isPending =
++    !root.activeElement && pending?.host.getRootNode() === root;
+   const focused = isPending ? pending!.host : root.activeElement;
+
+   if (!focused) {
