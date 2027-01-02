@@ -1,8 +1,8 @@
-# The time picker in the page
+# The time pickers
 
-The implementer's report on the time pickers' first unit (#939), begun 2027-01-01, by the [plan](time-pickers-plan.md) and [`repo:RD-219`](../decisions/RD-219.md), on `material-x/time-pickers-1`. The prototype's report is [prototype-p1.md](prototype-p1.md).
+The implementer's report on the time pickers (#939), begun 2027-01-01, by the [plan](time-pickers-plan.md) and [`repo:RD-219`](../decisions/RD-219.md). The picker in the page is on `material-x/time-pickers-1`, and the modal one on `material-x/time-pickers-2`. The prototype's report is [prototype-p1.md](prototype-p1.md).
 
-**Status: sessions 1 and 2 of 5 are done,** and with them the first unit, `mx-time-picker`. Its visual rows wait for their baselines. Session 3 begins the modal picker ([what it starts from](#what-session-3-starts-from)).
+**Status: sessions 1 to 3 of 5 are done.** The first two are the first unit, `mx-time-picker`, whose visual rows wait for their baselines. Session 3 is the modal picker without its dial ([its part](#session-3-the-modal-picker-without-the-dial)). Session 4 adds the dial ([what it starts from](#what-session-4-starts-from)).
 
 ## What is built
 
@@ -88,3 +88,71 @@ The last four ran on `time-picker.browser`, `time-picker.spec` and `time-picker-
 - **Say in both pages which picker to choose.** `time-picker.mdx` says only that the modal one isn't built.
 - **The site's content entry** has the page's picker as its subject. The modal one joins `src/components/elements.ts`.
 - **The range date dialog (#936)** adds to the lists of elements too. The plan says what the unit that merges second does.
+
+## Session 3: the modal picker without the dial
+
+Done 2027-01-02 at `13b14ba30`, on `material-x/time-pickers-2`, which starts from `material-x/time-pickers-1` at `d57aad95c`. `mx-modal-time-picker` opens, is scrolled or typed in, reports the confirmed time, fades and closes. `mode="dial"` draws the scroll fields until session 4.
+
+| Part | Where |
+| --- | --- |
+| The element | `packages/material-x/src/time-picker/modal-time-picker.ts` and `modal-time-picker.tpl.html` |
+| The value, the time in progress, OK and the keys | `hooks/useTimeDialog.ts` |
+| The sheet and its tokens | `styles/modal/`, and `modalTokens` in `styles/tokens.ts` |
+| The stories | `modal-time-picker.stories.tsx`: _Scrolled_, _Typed_, _Clock 24 Hours_, _Long Periods_, _Right To Left_ and _Playground_ |
+| The rows | `tests/time-picker/modal-time-picker*.browser.test.ts`, the contract `time-picker.modal`, and the suites that list elements |
+| The site's list of elements | `packages/site/src/components/elements.ts` and `pages.ts`. The element has no page before session 5, and the site doesn't load it |
+
+**Code of the picker in the page that both now share:** `getTimeElements.ts` finds the elements of the two included templates, and the rule for the picture of the switch moved from `styles/main.styles.css` to `styles/fields.styles.css`. `keepsDialogShown` moved from the date picker's rows to `tests/moved-dialog.fixtures.ts`.
+
+**The dialog takes over nothing of the date picker's sheet.** #1195, whose pull request is #1386, changes the focus ring of a dialog that fills the window. This dialog has a sheet of its own and is as large as its content, so neither branch changes a file's part that the other needs.
+
+### What the code decides that the plan doesn't
+
+- **Enter in `input` is read at `keypress`,** because no `keypress` comes for the Enter that only confirms a word of an input method.
+- **A repeated Enter or Space stops at the dialog,** at `keydown` and at `keypress`. The scroll field acts on a prevented key too, so preventing the default isn't enough. When the page stops the `keydown`, only the `keypress` arrives.
+- **Each opening starts with an empty `returnValue`,** because engines differ on what a reopened dialog keeps after a close request.
+- **A write of the value that the picker already has changes nothing in an open dialog.** The time in progress and a half-typed number stay.
+
+### Readings of session 3
+
+**Rows.** T1, T6, T7, T8, T10, T11, T13, T15, T17, T22 to T25, T27 and T28 pass in Chromium, for what the plan gives to this session. T22 ran in WebKit too and passes. No other row of the modal picker ran in Firefox or WebKit.
+
+**The whole suite of Material X,** in Chromium: 14,531 of 14,561 pass, 27 are skipped and 3 failed, at a load of about 55 on 12 cores. None is the picker's. Two are the state layer of `mx-sortable-list`, read before its fade ended, and pass in a second run. The third packs the package and ran past its 5 s twice. It passes with a limit of 60 s.
+
+**The site's suite:** 1,430 of 1,440 pass at the same load. The ten others waited past their limits, or read a page that was still arriving. They pass with two workers.
+
+**Mutations.** Each was put in `src/`, run on the rows that it names and taken out:
+
+| Mutation | Rows that fail |
+| --- | --- |
+| T10: `value` is written before OK | 5 of T10 |
+| T10: `returnValue` isn't emptied at an opening | 4 of T10 |
+| T22: the default is left to the Enter that is OK | Both of T22, in WebKit alone. In Chromium and Firefox they pass |
+| T22: the same, with OK at `keydown` | Both of T22, in Chromium |
+| T24: the close waits for the fade | 1 of T24 |
+| T25: the time in progress is kept after a removal | 2 of T25 |
+| T27: the token is the fixed width of AM and PM | 3: both modes of T27 in Lithuanian, and the equal width |
+| T28: repeats aren't stopped | 6 of T28 |
+| T28: repeats are prevented and reach the field | 4 of T28 |
+| T28: only `keydown` is stopped | The row where the page stops each `keydown` |
+| T1: an equal write replaces the time in progress | 5 of T1 |
+| T6: the switch's mode is kept at the next opening | 2 of T6 |
+| T7: `lang` isn't read again at an opening | 2 of T7 |
+| T23: the hint of the Enter key is there in `scroll` too | 1 of T23 |
+
+**T22 needs WebKit to show its mutation,** because OK is at `keypress`. There the default acts at the page's text field, which has the focus again. The review and the merge queue run that engine.
+
+**Size,** in Brotli, by composition: `time-picker/modal-time-picker` is 18,521 B, `time-picker/time-picker` 17,492 B, and `complete` 83,404 B with both. `date-picker/modal-date-picker` is 21,288 B for comparison.
+
+### Not verified
+
+- **The Enter key of a phone's keyboard.** The rows read the attribute `enterkeyhint`, and nobody has seen the key. The owner looks at it in the story _Selection/Time picker/Modal → Typed_, against _In the page → Typed_.
+- **A dialog in a window that it doesn't fit.** It scrolls for now. Its rows are session 5's.
+- **A screen reader.**
+
+### What session 4 starts from
+
+- **`dial` is the same as `scroll`** in `useTimeDialog`, and the JSDoc of `mode` says so. Both change with the dial.
+- **The switch shows the picture of the scroll fields** in `input`. With a dial to return to, the plan's picture is `schedule`.
+- **`orientation` isn't there,** and `styles/tokens.ts` leaves out the tokens of the dial.
+- **`time-picker.mdx` still says that the modal picker isn't built.** Session 5 writes both pages' parts.
