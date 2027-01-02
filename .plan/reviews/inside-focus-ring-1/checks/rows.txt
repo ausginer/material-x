@@ -1,0 +1,9 @@
+The affected files at 2ac29a436, unmutated, one engine at a time, 2027-01-02.
+
+tests/dialog-focus-ring.browser.test.ts alone:
+  chromium 12 passed, 4 skipped; firefox 16 passed; webkit 4 passed, 12 skipped
+
+34 files: tests/dialog/, tests/search/, tests/side-sheet/, tests/date-picker/, tests/bottom-sheet/, tests/dialog-focus-ring, tests/axe.browser,
+tests/first-paint, tests/reduced-motion, tests/forwarded-slots, tests/core/utils/useDialogLayer and tests/core/hidden, behavior and spec,
+with --hookTimeout=180000:
+  chromium 2370 passed, 7 skipped; firefox 2118 passed, 259 skipped; webkit 2066 passed, 311 skipped. No failure.

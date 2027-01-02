@@ -1,0 +1,155 @@
+The mutations of probes/mutations.mjs.txt at 2ac29a436, 2027-01-02, one engine at a time. "base" is the four sheets of 6f0d77d17.
+Rows of tests/dialog-focus-ring.browser.test.ts, and with basicafter, noisolate and nopointer also the behavior and spec rows of the
+dialog or the side sheet. notfocus is tests/dialog/dialog.spec.browser.test.ts alone. RING is "focus ring of a dialog that fills the window".
+
+== base chromium:       Tests  12 failed | 4 skipped (16)
+ > RING (#1195) > : a full-screen mx-dialog
+ > RING (#1195) > : a full-screen mx-search-view
+ > RING (#1195) > : a modal mx-side-sheet as wide as the wi…
+ > RING (#1195) > : an mx-modal-date-picker
+ > RING (#1195) > : the content of a full-screen mx-dialog
+ > RING (#1195) > : the content of an mx-side-sheet without…
+ > RING in forced colors (#1195) > : a full-screen mx-dialog
+ > RING in forced colors (#1195) > : a full-screen mx-search-view
+ > RING in forced colors (#1195) > : a modal mx-side-sheet as wide as the wi…
+ > RING in forced colors (#1195) > : an mx-modal-date-picker
+ > RING in forced colors (#1195) > : the content of a full-screen mx-dialog
+ > RING in forced colors (#1195) > : the content of an mx-side-sheet without…
+== base firefox:       Tests  16 failed (16)
+ > RING (#1195) > : a full-screen mx-dialog
+ > RING (#1195) > : a full-screen mx-search-view
+ > RING (#1195) > : a modal mx-side-sheet as wide as the wi…
+ > RING (#1195) > : an mx-modal-date-picker
+ > RING (#1195) > : the content of a full-screen mx-dialog
+ > RING (#1195) > : the content of an mx-side-sheet without…
+ > RING (#1195) > : the months of an mx-modal-date-picker
+ > RING (#1195) > : the years of an mx-modal-date-picker
+ > RING in forced colors (#1195) > : a full-screen mx-dialog
+ > RING in forced colors (#1195) > : a full-screen mx-search-view
+ > RING in forced colors (#1195) > : a modal mx-side-sheet as wide as the wi…
+ > RING in forced colors (#1195) > : an mx-modal-date-picker
+ > RING in forced colors (#1195) > : the content of a full-screen mx-dialog
+ > RING in forced colors (#1195) > : the content of an mx-side-sheet without…
+ > RING in forced colors (#1195) > : the months of an mx-modal-date-picker
+ > RING in forced colors (#1195) > : the years of an mx-modal-date-picker
+== base webkit:       Tests  4 failed | 12 skipped (16)
+ > RING (#1195) > : a full-screen mx-dialog
+ > RING (#1195) > : a full-screen mx-search-view
+ > RING (#1195) > : a modal mx-side-sheet as wide as the wi…
+ > RING (#1195) > : an mx-modal-date-picker
+== noz chromium:       Tests  10 failed | 2 passed | 4 skipped (16)
+ > RING (#1195) > : a full-screen mx-dialog
+ > RING (#1195) > : a full-screen mx-search-view
+ > RING (#1195) > : a modal mx-side-sheet as wide as the wi…
+ > RING (#1195) > : the content of a full-screen mx-dialog
+ > RING (#1195) > : the content of an mx-side-sheet without…
+ > RING in forced colors (#1195) > : a full-screen mx-dialog
+ > RING in forced colors (#1195) > : a full-screen mx-search-view
+ > RING in forced colors (#1195) > : a modal mx-side-sheet as wide as the wi…
+ > RING in forced colors (#1195) > : the content of a full-screen mx-dialog
+ > RING in forced colors (#1195) > : the content of an mx-side-sheet without…
+== noz firefox:       Tests  13 failed | 3 passed (16)
+ > RING (#1195) > : a full-screen mx-dialog
+ > RING (#1195) > : a full-screen mx-search-view
+ > RING (#1195) > : a modal mx-side-sheet as wide as the wi…
+ > RING (#1195) > : an mx-modal-date-picker
+ > RING (#1195) > : the content of a full-screen mx-dialog
+ > RING (#1195) > : the content of an mx-side-sheet without…
+ > RING (#1195) > : the years of an mx-modal-date-picker
+ > RING in forced colors (#1195) > : a full-screen mx-dialog
+ > RING in forced colors (#1195) > : a full-screen mx-search-view
+ > RING in forced colors (#1195) > : a modal mx-side-sheet as wide as the wi…
+ > RING in forced colors (#1195) > : an mx-modal-date-picker
+ > RING in forced colors (#1195) > : the content of a full-screen mx-dialog
+ > RING in forced colors (#1195) > : the content of an mx-side-sheet without…
+== noz webkit:       Tests  3 failed | 1 passed | 12 skipped (16)
+ > RING (#1195) > : a full-screen mx-dialog
+ > RING (#1195) > : a full-screen mx-search-view
+ > RING (#1195) > : a modal mx-side-sheet as wide as the wi…
+== notrack chromium:       Tests  12 passed | 4 skipped (16)
+== notrack firefox:       Tests  1 failed | 15 passed (16)
+ > RING (#1195) > : the years of an mx-modal-date-picker
+== notrack webkit:       Tests  4 passed | 12 skipped (16)
+== nohostview chromium:       Tests  12 passed | 4 skipped (16)
+== nohostview firefox:       Tests  2 failed | 14 passed (16)
+ > RING (#1195) > : an mx-modal-date-picker
+ > RING in forced colors (#1195) > : an mx-modal-date-picker
+== nohostview webkit:       Tests  4 passed | 12 skipped (16)
+== nohighlight chromium:       Tests  2 failed | 10 passed | 4 skipped (16)
+ > RING in forced colors (#1195) > : the content of a full-screen mx-dialog
+ > RING in forced colors (#1195) > : the content of an mx-side-sheet without…
+== nohighlight firefox:       Tests  16 passed (16)
+== nohighlight webkit:       Tests  4 passed | 12 skipped (16)
+== hosthas chromium:       Tests  12 passed | 4 skipped (16)
+== hosthas firefox:       Tests  2 failed | 14 passed (16)
+ > RING (#1195) > : the content of a full-screen mx-dialog
+ > RING in forced colors (#1195) > : the content of a full-screen mx-dialog
+== hosthas webkit:       Tests  4 passed | 12 skipped (16)
+== hosthassheet chromium:       Tests  12 passed | 4 skipped (16)
+== hosthassheet firefox:       Tests  2 failed | 14 passed (16)
+ > RING (#1195) > : the content of an mx-side-sheet without…
+ > RING in forced colors (#1195) > : the content of an mx-side-sheet without…
+== hosthassheet webkit:       Tests  4 passed | 12 skipped (16)
+== nooffset chromium:       Tests  8 failed | 4 passed | 4 skipped (16)
+ > RING (#1195) > : a full-screen mx-dialog
+ > RING (#1195) > : a full-screen mx-search-view
+ > RING (#1195) > : a modal mx-side-sheet as wide as the wi…
+ > RING (#1195) > : an mx-modal-date-picker
+ > RING in forced colors (#1195) > : a full-screen mx-dialog
+ > RING in forced colors (#1195) > : a full-screen mx-search-view
+ > RING in forced colors (#1195) > : a modal mx-side-sheet as wide as the wi…
+ > RING in forced colors (#1195) > : an mx-modal-date-picker
+== nooffset firefox:       Tests  12 failed | 4 passed (16)
+ > RING (#1195) > : a full-screen mx-dialog
+ > RING (#1195) > : a full-screen mx-search-view
+ > RING (#1195) > : a modal mx-side-sheet as wide as the wi…
+ > RING (#1195) > : an mx-modal-date-picker
+ > RING (#1195) > : the months of an mx-modal-date-picker
+ > RING (#1195) > : the years of an mx-modal-date-picker
+ > RING in forced colors (#1195) > : a full-screen mx-dialog
+ > RING in forced colors (#1195) > : a full-screen mx-search-view
+ > RING in forced colors (#1195) > : a modal mx-side-sheet as wide as the wi…
+ > RING in forced colors (#1195) > : an mx-modal-date-picker
+ > RING in forced colors (#1195) > : the months of an mx-modal-date-picker
+ > RING in forced colors (#1195) > : the years of an mx-modal-date-picker
+== nooffset webkit:       Tests  4 failed | 12 skipped (16)
+ > RING (#1195) > : a full-screen mx-dialog
+ > RING (#1195) > : a full-screen mx-search-view
+ > RING (#1195) > : a modal mx-side-sheet as wide as the wi…
+ > RING (#1195) > : an mx-modal-date-picker
+== noafter chromium:       Tests  4 failed | 8 passed | 4 skipped (16)
+ > RING (#1195) > : the content of a full-screen mx-dialog
+ > RING (#1195) > : the content of an mx-side-sheet without…
+ > RING in forced colors (#1195) > : the content of a full-screen mx-dialog
+ > RING in forced colors (#1195) > : the content of an mx-side-sheet without…
+== noafter firefox:       Tests  4 failed | 12 passed (16)
+ > RING (#1195) > : the content of a full-screen mx-dialog
+ > RING (#1195) > : the content of an mx-side-sheet without…
+ > RING in forced colors (#1195) > : the content of a full-screen mx-dialog
+ > RING in forced colors (#1195) > : the content of an mx-side-sheet without…
+== noafter webkit:       Tests  4 passed | 12 skipped (16)
+== keepoutline chromium:       Tests  2 failed | 10 passed | 4 skipped (16)
+ > RING (#1195) > : the content of an mx-side-sheet without…
+ > RING in forced colors (#1195) > : the content of an mx-side-sheet without…
+== keepoutline firefox:       Tests  16 passed (16)
+== keepoutline webkit:       Tests  4 passed | 12 skipped (16)
+== notfocus chromium:       Tests  1 failed | 52 passed (53)
+ > mx-dialog forced colors (D19) > should keep the edge of the basic dialog that a press focused, which has no ring (#1195)
+== notfocus firefox:       Tests  1 failed | 52 passed (53)
+ > mx-dialog forced colors (D19) > should keep the edge of the basic dialog that a press focused, which has no ring (#1195)
+== notfocus webkit:       Tests  48 passed | 5 skipped (53)
+== basicafter chromium:       Tests  165 passed | 4 skipped (169)
+== basicafter firefox:       Tests  165 passed | 4 skipped (169)
+== basicafter webkit:       Tests  145 passed | 24 skipped (169)
+== noisolate chromium:       Tests  2 failed | 186 passed | 4 skipped (192)
+ > mx-side-sheet actions, standard (S2) > should scroll long content between a header and actions that stay, and never sideways
+ > mx-side-sheet scrolling, standard (S2) > should keep the page in place when the wheel scrolls the content past its end
+== noisolate firefox:       Tests  1 failed | 185 passed | 6 skipped (192)
+ > mx-side-sheet actions, standard (S2) > should scroll long content between a header and actions that stay, and never sideways
+== noisolate webkit:       Tests  3 failed | 163 passed | 26 skipped (192)
+ > mx-side-sheet actions, standard (S2) > should scroll long content between a header and actions that stay, and never sideways
+ > mx-side-sheet change of variant (S8) > should close on a click on the scrim as the modal sheet, and on neither as the standard one
+ > mx-side-sheet scrolling, standard (S2) > should keep the page in place when the wheel scrolls the content past its end
+== nopointer chromium:       Tests  341 passed | 4 skipped (345)
+== nopointer firefox:       Tests  335 passed | 10 skipped (345)
+== nopointer webkit:       Tests  307 passed | 38 skipped (345)

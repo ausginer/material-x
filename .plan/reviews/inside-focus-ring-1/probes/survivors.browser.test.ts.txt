@@ -1,0 +1,64 @@
+// The reviewer's probe for #1195, 2027-01-02. Copy it to packages/material-x/tests/<name>.browser.test.ts and run it there, with
+// MX_TEST_ENGINES=<engine> aube exec just test tests/<name>.browser.test.ts --reporter=default. It writes lines that start with @@.
+import { expect, it } from 'vitest';
+import { commands, page, server, userEvent } from 'vitest/browser';
+import { capture, nextFrame, settleAnimations } from './browser.ts';
+import { openPicker, part as pp, dayOf, valueOf, frames } from './date-picker/modal-date-picker.fixtures.ts';
+import { createDialog, deepActiveElement, part, createTextButton } from './dialog/dialog.fixtures.ts';
+import { TAB, SHIFT_TAB } from './focus-indicator.ts';
+import { createView } from './search/search.fixtures.ts';
+import { createSheet } from './side-sheet/side-sheet.fixtures.ts';
+import '../src/bottom-sheet/bottom-sheet.ts';
+
+const E = server.browser;
+const say = (...a) => console.log('@@ ' + E + ' ' + a.map((x) => typeof x === 'string' ? x : JSON.stringify(x)).join(' '));
+const cover = (m = 0, h = 2000) => { const c = document.createElement('div'); c.style.cssText = 'position:relative;z-index:9;background:rgb(255 220 120);margin-inline:' + m + 'px;block-size:' + h + 'px'; return c; };
+const btn = (t) => { const b = document.createElement('button'); b.textContent = t; return b; };
+async function win() { const f = document.createElement('div'); f.style.cssText = 'position:fixed;inset:0'; document.body.append(f); const i = await capture(f); f.remove(); return i; }
+/** ring width at the middle, and the share of each edge's length with the whole width, clipped to the window */
+function stats(a, b, box) {
+  const at = (img, x, y) => (Math.floor(y) * img.width + Math.floor(x)) * 4;
+  const diff = (x, y) => { if (x < 0 || y < 0 || x >= a.width || y >= a.height) return false; const i = at(a, x, y); return Math.abs(a.data[i]-b.data[i])+Math.abs(a.data[i+1]-b.data[i+1])+Math.abs(a.data[i+2]-b.data[i+2]) > 12; };
+  const W = a.width, H = a.height; const res = {};
+  for (const side of ['top','right','bottom','left']) {
+    const inl = side === 'left' || side === 'right'; const inw = side === 'left' || side === 'top' ? 1 : -1;
+    const [s, e] = inl ? [Math.max(0, box.top), Math.min(H, box.bottom)] : [Math.max(0, box.left), Math.min(W, box.right)];
+    const width = (p) => { let n = 0; for (let d = -5; d < 8; d++) { const q = box[side] + inw * (d + 0.5); if (inl ? diff(q, p) : diff(p, q)) n++; } return n; };
+    const mid = width((s + e) / 2); const hist = {};
+    for (let p = s + 32; p < e - 32; p++) { const w = width(p); hist[w] = (hist[w] ?? 0) + 1; }
+    res[side] = [mid, hist];
+  }
+  return res;
+}
+let any = 0; 
+async function shot(name) { await page.screenshot({ path: './zzshots/' + E + '-' + name + '.png' }).catch((e) => say('shot', String(e))); }
+
+/** Tab in and out with real keys */
+async function inOut(name, target) {
+  let n = 0; while (deepActiveElement() !== target && n++ < 14) await userEvent.keyboard(TAB);
+  if (deepActiveElement() !== target) { say(name, 'NO TAB STOP'); return; }
+  const on = await win(); await shot(name.replaceAll(/\W+/g, '-'));
+  await userEvent.keyboard(TAB); const next = deepActiveElement(); await nextFrame();
+  const off = await win(); const box = target.getBoundingClientRect();
+  
+  let back = null; target.blur(); await nextFrame(); const clean = await win(); const first = stats(on, clean, box); let gone = 0; for (let i = 0; i < on.data.length; i += 4) { const d = (a, b) => Math.abs(a.data[i]-b.data[i])+Math.abs(a.data[i+1]-b.data[i+1])+Math.abs(a.data[i+2]-b.data[i+2]) > 12; if (d(on, clean) && !d(on, off)) gone++; } target.focus(); await userEvent.keyboard(TAB); await nextFrame();
+  await userEvent.keyboard(SHIFT_TAB);
+  if (deepActiveElement() === target) { await nextFrame(); const again = await win(); let d = 0; for (let i = 0; i < on.data.length; i += 4) if (Math.abs(on.data[i]-again.data[i])+Math.abs(on.data[i+1]-again.data[i+1])+Math.abs(on.data[i+2]-again.data[i+2]) > 12) d++; back = d; }
+  say('KEYS', name, 'next=' + (next?.className || next?.localName), first, 'stillRingAfterTab=' + gone, 'backDiff=' + back);
+  (target).blur(); await nextFrame(); const blurred = await win(); 
+  let left = 0; for (let i = 0; i < off.data.length; i += 4) if (Math.abs(off.data[i]-blurred.data[i])+Math.abs(off.data[i+1]-blurred.data[i+1])+Math.abs(off.data[i+2]-blurred.data[i+2]) > 12) left++;
+  say('  offVsBlur', left);
+}
+const modes = E === 'webkit' ? [false] : [false, true];
+const t = (name, fn) => { for (const forced of modes) it(name + (forced ? ' forced' : ''), { timeout: 60000, tags: forced ? ['playwright'] : [] }, async () => { if (forced) await commands.emulateForcedColors(true); try { await fn(name + (forced ? ' forced' : '')); } catch (e) { say('ERR', name, String(e).slice(0, 300)); } }); };
+
+
+const hash = (img) => { let h = 2166136261; for (let i = 0; i < img.data.length; i++) { h ^= img.data[i]; h = Math.imul(h, 16777619); } return (h >>> 0).toString(16); };
+const text = () => { const d = document.createElement('div'); d.textContent = 'Terms'; d.style.blockSize = '2000px'; return d; };
+const foc = async (el) => { if (el.localName !== 'dialog') el.tabIndex = 0; await userEvent.keyboard('{Shift}'); el.focus({ focusVisible: true }); await frames(2); };
+t('BASIC', async (n) => { await page.viewport(700, 600); const d = await createDialog({ content: cover(0) }); d.host.showModal(); await settleAnimations(d.host); const c = part(d.host, '.content'); await foc(c); const on = await win(); await shot(n.replaceAll(' ', '-')); c.blur(); await frames(2); const off = await win(); say('BASIC', n, c.matches(':focus-visible'), hash(on), 'dialog edges', stats(on, off, d.dialog.getBoundingClientRect()), 'content edges', stats(on, off, c.getBoundingClientRect())); });
+t('POINTER', async (n) => { await page.viewport(360, 640); const d = await createDialog({ layout: 'full-screen', content: [cover(0)] }); d.host.showModal(); await settleAnimations(d.host); await foc(part(d.host, '.content')); const e = d.host.shadowRoot.elementFromPoint(180, 400) ; const e2 = document.elementFromPoint(180, 400); say('POINTER dialog', e?.className || e?.localName, e2?.localName); document.body.replaceChildren();
+  const s = await createSheet({ content: [cover(-24)] }); s.host.showModal(); await settleAnimations(s.host); await foc(s.content); const b = s.dialog.getBoundingClientRect(); const q = document.elementFromPoint(b.left + 100, 400); say('POINTER sheet', q?.localName); });
+t('PLAIN', async (n) => { await page.viewport(360, 640); const d = await createDialog({ layout: 'full-screen', content: [text()] }); d.host.showModal(); await settleAnimations(d.host); const c = part(d.host, '.content'); await foc(c); const on = await win(); c.blur(); await frames(2); const off = await win(); say('PLAIN dialog content', n, stats(on, off, c.getBoundingClientRect())); });
+t('SCROLLED', async (n) => { for (const view of ['months', 'years']) { const p = await openPicker({ window: [320, 180], attributes: { value: '2024-08-17' } }); if (view === 'years') { pp(p, '.year-button').click(); await frames(3); } const max = p.dialog.scrollHeight - p.dialog.clientHeight; const bad = []; for (let top = 0; top <= max; top += 7) { await foc(p.dialog); p.dialog.scrollTop = top; await frames(1); const on = await win(); p.dialog.blur(); p.dialog.scrollTop = top; await frames(1); const off = await win(); const st = stats(on, off, p.dialog.getBoundingClientRect()); const full = Math.max(...Object.keys(st.left[1]).map(Number)); const min = (h) => Object.entries(h).filter(([w]) => Number(w) < 2).reduce((a, [, c]) => a + c, 0); const covered = ['top', 'right', 'bottom', 'left'].map((s) => min(st[s][1])); if (covered.some(Boolean)) bad.push([top, covered.join('/'), 'mid ' + ['top','right','bottom','left'].map((s) => st[s][0]).join('/')]); } say('SCROLLED', n, view, 'max', max, 'covered', bad); document.body.replaceChildren(); } });
+t('DIVIDER', async (n) => { for (const divider of [false, true]) { const s = await createSheet({ divider, headline: false, close: false, content: [cover(-24)], width: 300 }); s.host.show(); await settleAnimations(s.host); await foc(s.content); const i = await win(); const x = Math.round(s.dialog.getBoundingClientRect().left); const px = []; for (let d = -1; d < 5; d++) { const k = (300 * i.width + x + d) * 4; px.push([...i.data.subarray(k, k + 3)].join(',')); } say('DIVIDER', n, divider, px.join(' | ')); document.body.replaceChildren(); } });

@@ -1,0 +1,19 @@
+// The reviewer's mutations for #1195, 2027-01-02: node mutations.mjs <name> changes the sheets of the checkout in MX.
+import { readFileSync as r, writeFileSync as w } from 'node:fs';
+const MX='/workspaces/worktrees/e/packages/material-x/'; const D='src/dialog/styles/main.styles.css',H='src/side-sheet/styles/main.styles.css',V='src/search/styles/view/main.styles.css',P='src/date-picker/styles/main.styles.css';
+const M={
+ noz:[[D,'  .content {\n    z-index: -1;','  .content {'],[V,'  .results {\n    z-index: -1;\n  }\n',''],[H,'.content {\n  z-index: -1;','.content {'],[P,'.view:focus-visible .track {\n  z-index: -1;','.view:focus-visible .track {']],
+ notrack:[[P,'.view:focus-visible,\n.view:focus-visible .track {','.view:focus-visible {']],
+ nohostview:[[P,'.host:focus-visible .view,\n','']],
+ nohighlight:[[D,'outline-color: Highlight;','outline-color: -webkit-focus-ring-color;'],[H,'outline-color: Highlight;','outline-color: -webkit-focus-ring-color;']],
+ hosthas:[[D,'.host:has(> .content:focus-visible)::after {',":host([layout='full-screen']) .host:has(> .content:focus-visible)::after {"]],
+ hosthassheet:[[H,'.host:has(> .content:focus-visible)::after {',":host(:not([x])) .host:has(> .content:focus-visible)::after {"]],
+ nooffset:[[D,'  .host {\n    outline-offset: -3px;\n  }\n',''],[V,'    outline-offset: -3px;\n',''],[P,'  outline-offset: -3px;\n  border-radius: var(--_container-shape);','  border-radius: var(--_container-shape);'],[P,'  grid-area: view;\n  outline-offset: -3px;','  grid-area: view;'],[H,'.host:focus-visible {\n  outline-offset: -3px;','.host:focus-visible {']],
+ noafter:[[D,"  content: '';\n  position: absolute;\n  inset: 0;\n  grid-area: content;","  content: none;\n  position: absolute;\n  inset: 0;\n  grid-area: content;"],[H,"  content: '';\n  position: absolute;\n  inset: 0;\n  grid-area: 2","  content: none;\n  position: absolute;\n  inset: 0;\n  grid-area: 2"]],
+ notfocus:[[D,".host:not(:focus-visible) {",".host:not(:focus) {"]],
+ basicafter:[[D,":host(:not([layout='full-screen'])) .host::after {\n  content: none;\n}\n",""]],
+ noisolate:[[H,"  isolation: isolate;\n",""]],
+ nopointer:[[D,"  outline-offset: -3px;\n  pointer-events: none;","  outline-offset: -3px;"],[H,"  outline-offset: -3px;\n  pointer-events: none;","  outline-offset: -3px;"]],
+ keepoutline:[[D,"  .content:focus-visible {\n    outline: none;\n  }\n",""],[H,".content:focus-visible {\n  outline: none;\n}\n",""]],
+};
+const n=process.argv[2]; for(const [f,a,b] of M[n]){ const t=r(MX+f,'utf8'); if(t.split(a).length!==2) throw new Error(n+' '+f+' matches '+(t.split(a).length-1)); w(MX+f,t.replace(a,()=>b)); }
