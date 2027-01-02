@@ -1,0 +1,10 @@
+probes/clock.ts.txt: Shiki 4.6.0 with the site's theme, on one line of HTML, with a clock that moves on by "step" ms at each reading.
+
+limit default step 0 [["<","plain"],["mx-button","name"],[" ","plain"],["color","attribute"],["=","plain"],["\"filled\"","string"],[" ","plain"],["size","attribute"],["=","plain"],["\"large\"","string"],[" ","plain"],["disabled","attribute"],[">Save</","plain"],["mx-button","name"],[">","plain"]]
+limit default step 120 [["<","plain"],["mx-button","name"],[" ","plain"],["color","attribute"],["=","plain"],["\"filled\" size=\"large\" disabled>Save</mx-button>","string"]]
+limit default step 200 [["<","plain"],["mx-button","name"],[" ","plain"],["color=\"filled\" size=\"large\" disabled>Save</mx-button>","attribute"]]
+limit default step 600 [["<mx-button color=\"filled\" size=\"large\" disabled>Save</mx-button>","plain"]]
+limit 0 step 0 [["<","plain"],["mx-button","name"],[" ","plain"],["color","attribute"],["=","plain"],["\"filled\"","string"],[" ","plain"],["size","attribute"],["=","plain"],["\"large\"","string"],[" ","plain"],["disabled","attribute"],[">Save</","plain"],["mx-button","name"],[">","plain"]]
+limit 0 step 120 [["<","plain"],["mx-button","name"],[" ","plain"],["color","attribute"],["=","plain"],["\"filled\"","string"],[" ","plain"],["size","attribute"],["=","plain"],["\"large\"","string"],[" ","plain"],["disabled","attribute"],[">Save</","plain"],["mx-button","name"],[">","plain"]]
+limit 0 step 200 [["<","plain"],["mx-button","name"],[" ","plain"],["color","attribute"],["=","plain"],["\"filled\"","string"],[" ","plain"],["size","attribute"],["=","plain"],["\"large\"","string"],[" ","plain"],["disabled","attribute"],[">Save</","plain"],["mx-button","name"],[">","plain"]]
+limit 0 step 600 [["<","plain"],["mx-button","name"],[" ","plain"],["color","attribute"],["=","plain"],["\"filled\"","string"],[" ","plain"],["size","attribute"],["=","plain"],["\"large\"","string"],[" ","plain"],["disabled","attribute"],[">Save</","plain"],["mx-button","name"],[">","plain"]]
