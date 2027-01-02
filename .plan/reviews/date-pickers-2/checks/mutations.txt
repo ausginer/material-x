@@ -1,0 +1,259 @@
+The mutations of the feature proof, 2027-01-01 and 2027-01-02, over 514b9ad00. Each was made alone and restored, one engine at a time.
+The edits are in ../probes/mutations.json. A row's title is cut at 170 characters.
+
+## Part 1. Each engine. A run stops after a few failures (--bail 4), so a list of failed rows can be incomplete.
+
+chromium | DP-77 repeats confirm | CAUGHT | Tests  3 failed (4)
+      mx-modal-date-picker held Enter (DP-77) > should close once when Enter is held in its text field, and open again at most once
+      mx-modal-date-range-picker held Enter (DP-77) > should close once when Enter is held in its text field, and open again at most once
+      mx-modal-date-picker held Enter (DP-77) > should open once and stay open when Enter is held on the page’s button
+chromium | DP-78 line grows the row | CAUGHT | Tests  2 failed | 7 passed (22)
+      mx-modal-date-picker with enlarged text (DP-78) > at 130% undefined > should select the day whose number is pressed
+      mx-modal-date-picker with enlarged text (DP-78) > at 200% undefined > should select the day whose number is pressed
+chromium | DP-23 backward press swaps | CAUGHT | Tests  2 failed | 61 passed (63)
+      mx-modal-date-range-picker presses (DP-23) > should select the days of presses that go backward
+      mx-modal-date-range-picker presses (DP-23) > should select the days of presses that go backward and then forward
+chromium | DP-24 no cut at the first day | CAUGHT | Tests  2 failed | 27 passed (29)
+      mx-modal-date-range-picker indicator (DP-24) > should run from the center of the first day to the edges of the list, and to the center of the last day, ltr
+      mx-modal-date-range-picker indicator (DP-24) > should run from the center of the first day to the edges of the list, and to the center of the last day, rtl
+chromium | DP-79 months snap | CAUGHT | Tests  3 failed (44)
+      mx-modal-date-range-picker months (DP-79) > should stay where a wheel by a part of a month leaves them
+      mx-modal-date-range-picker months (DP-79) > should take a press on a day of each month in view
+      mx-modal-date-range-picker months (DP-79) > should expose the days of each month in view
+chromium | DP-79 inert but one | CAUGHT | Tests  3 failed | 1 passed (44)
+      mx-modal-date-range-picker months (DP-79) > should take a press on a day of each month in view
+      mx-modal-date-range-picker months (DP-79) > should expose the days of each month in view
+      mx-modal-date-range-picker months (DP-79) > should give the tab stop and the focus to a day in view once their day isn’t drawn, in an upright window
+chromium | DP-79 tab stop stays | CAUGHT | Tests  3 failed | 3 passed (44)
+      mx-modal-date-range-picker months (DP-79) > should give the tab stop and the focus to a day in view once their day isn’t drawn, in an upright window
+      mx-modal-date-range-picker months (DP-79) > should give the tab stop and the focus to a day in view once their day isn’t drawn, in a low window
+      mx-modal-date-range-picker months (DP-79) > should leave the focus where the user moved it
+chromium | DP-79 the day may be out of view | CAUGHT | Tests  2 failed | 42 passed (44)
+      mx-modal-date-range-picker months (DP-79) > should give the tab stop and the focus to a day in view once their day isn’t drawn, in an upright window
+      mx-modal-date-range-picker months (DP-79) > should give the tab stop and the focus to a day in view once their day isn’t drawn, in a low window
+chromium | DP-81 each field alone | CAUGHT | Tests  1 failed | 62 passed (63)
+      mx-modal-date-range-picker input view > should refuse a last date before the first one, in the last date’s field (DP-81)
+chromium | DP-81 the error stays in the first slot | CAUGHT | Tests  2 failed | 61 passed (63)
+      mx-modal-date-range-picker input view > should refuse a last date before the first one, in the last date’s field (DP-81)
+      mx-modal-date-range-picker input view > should show the error in the last field without a date that can be chosen (DP-21)
+chromium | DP-82 close without cancel | CAUGHT | Tests  2 failed | 61 passed (63)
+      mx-modal-date-range-picker closing > should fire cancel, then close, on the close button, and drop the selection (DP-5, DP-20, DP-82)
+      mx-modal-date-range-picker closing > should stay open with its selection on the close button when the page prevents cancel (DP-20, DP-82)
+chromium | DP-82 cancel drawn full-screen | CAUGHT | Tests  1 failed | 28 passed (29)
+      mx-modal-date-range-picker layouts (DP-82) > should draw the close button, the confirm and the cancel action with the layout full-screen
+chromium | DP-83 both must change | CAUGHT | Tests  2 failed | 61 passed (63)
+      mx-modal-date-range-picker confirmation (DP-83) > should fire one change that has changed the first date, and then close
+      mx-modal-date-range-picker confirmation (DP-83) > should fire one change that has changed the last date, and then close
+chromium | DP-83 a first date confirms | CAUGHT | Tests  1 failed | 62 passed (63)
+      mx-modal-date-range-picker confirmation (DP-83) > should not confirm a first date alone
+chromium | DP-67 back to the first months | CAUGHT | Tests  3 failed (44)
+      mx-modal-date-range-picker months (DP-79) > should stay where a wheel by a part of a month leaves them
+      mx-modal-date-range-picker months (DP-79) > should take a press on a day of each month in view
+      mx-modal-date-range-picker months (DP-79) > should expose the days of each month in view
+chromium | DP-16 Enter confirms | CAUGHT | Tests  1 failed | 43 passed (44)
+      mx-modal-date-range-picker keys (DP-16) > should select by "{Enter}", and never confirm
+chromium | DP-58 the focus isn’t moved | CAUGHT | Tests  3 failed | 20 passed (63)
+      mx-modal-date-range-picker days that can’t be chosen > should keep the selection that a write of min, for the first date excludes, and not confirm it until the page allow
+      mx-modal-date-range-picker days that can’t be chosen > should keep the selection that a write of max, for the last date excludes, and not confirm it until the page allows
+      mx-modal-date-range-picker days that can’t be chosen > should keep the selection that a write of isDateDisabled, for the last date excludes, and not confirm it until the 
+chromium | DP-38 no comparison | CAUGHT | Tests  2 failed | 61 passed (63)
+      mx-modal-date-range-picker writes of the page > should leave a selection in progress and the focus alone at the same dates (DP-38)
+      mx-modal-date-range-picker writes of the page > should leave a half-typed text, its caret and the focus alone at the same dates (DP-38)
+chromium | DP-35 the input view is centered | CAUGHT | Tests  2 failed | 27 passed (29)
+      mx-modal-date-range-picker places > should keep the top edge of the basic dialog at the switch, in a window of 412 by 780 (DP-35)
+      mx-modal-date-range-picker places > should keep the top edge of the basic dialog at the switch, in a window of 900 by 700 (DP-35)
+chromium | doubt: a scrollbar that takes room | SURVIVED | Tests  29 passed (29)
+chromium | doubt: last date disabled is accepted | CAUGHT | Tests  2 failed | 61 passed (63)
+      mx-modal-date-range-picker days that can’t be chosen > should keep the selection that a write of max, for the last date excludes, and not confirm it until the page allows
+      mx-modal-date-range-picker days that can’t be chosen > should keep the selection that a write of isDateDisabled, for the last date excludes, and not confirm it until the 
+chromium | doubt: the title doesn’t follow | SURVIVED | Tests  107 passed (107)
+chromium | doubt: a key scrolls a month in view | CAUGHT | Tests  1 failed | 43 passed (44)
+      mx-modal-date-range-picker keys (DP-16) > should leave the months alone when a key moves to a month that is in view
+chromium | DP-80 six months | CAUGHT | Tests  2 failed | 42 passed (44)
+      mx-modal-date-range-picker months in a high window (DP-80) > should fill the calendar at the opening, and after scrolls by ten years and by parts of a month, in a window 
+webkit | DP-77 repeats confirm | CAUGHT | Tests  3 failed (4)
+      mx-modal-date-picker held Enter (DP-77) > should close once when Enter is held in its text field, and open again at most once
+      mx-modal-date-picker held Enter (DP-77) > should open once and stay open when Enter is held on the page’s button
+      mx-modal-date-range-picker held Enter (DP-77) > should close once when Enter is held in its text field, and open again at most once
+webkit | DP-23 backward press swaps | CAUGHT | Tests  2 failed | 60 passed | 1 skipped (63)
+      mx-modal-date-range-picker presses (DP-23) > should select the days of presses that go backward
+      mx-modal-date-range-picker presses (DP-23) > should select the days of presses that go backward and then forward
+webkit | DP-24 no cut at the first day | CAUGHT | Tests  2 failed | 25 passed | 2 skipped (29)
+      mx-modal-date-range-picker indicator (DP-24) > should run from the center of the first day to the edges of the list, and to the center of the last day, ltr
+      mx-modal-date-range-picker indicator (DP-24) > should run from the center of the first day to the edges of the list, and to the center of the last day, rtl
+webkit | DP-79 months snap | CAUGHT | Tests  3 failed | 1 skipped (44)
+      mx-modal-date-range-picker months (DP-79) > should stay where a wheel by a part of a month leaves them
+      mx-modal-date-range-picker months (DP-79) > should take a press on a day of each month in view
+      mx-modal-date-range-picker months (DP-79) > should give the tab stop and the focus to a day in view once their day isn’t drawn, in an upright window
+webkit | DP-79 inert but one | CAUGHT | Tests  3 failed | 1 passed | 1 skipped (44)
+      mx-modal-date-range-picker months (DP-79) > should take a press on a day of each month in view
+      mx-modal-date-range-picker months (DP-79) > should give the tab stop and the focus to a day in view once their day isn’t drawn, in an upright window
+      mx-modal-date-range-picker months (DP-79) > should give the tab stop and the focus to a day in view once their day isn’t drawn, in a low window
+webkit | DP-79 tab stop stays | CAUGHT | Tests  3 failed | 2 passed | 1 skipped (44)
+      mx-modal-date-range-picker months (DP-79) > should give the tab stop and the focus to a day in view once their day isn’t drawn, in an upright window
+      mx-modal-date-range-picker months (DP-79) > should give the tab stop and the focus to a day in view once their day isn’t drawn, in a low window
+      mx-modal-date-range-picker months (DP-79) > should leave the focus where the user moved it
+webkit | DP-79 the day may be out of view | CAUGHT | Tests  2 failed | 41 passed | 1 skipped (44)
+      mx-modal-date-range-picker months (DP-79) > should give the tab stop and the focus to a day in view once their day isn’t drawn, in an upright window
+      mx-modal-date-range-picker months (DP-79) > should give the tab stop and the focus to a day in view once their day isn’t drawn, in a low window
+webkit | DP-81 each field alone | CAUGHT | Tests  1 failed | 61 passed | 1 skipped (63)
+      mx-modal-date-range-picker input view > should refuse a last date before the first one, in the last date’s field (DP-81)
+webkit | DP-81 the error stays in the first slot | CAUGHT | Tests  2 failed | 60 passed | 1 skipped (63)
+      mx-modal-date-range-picker input view > should refuse a last date before the first one, in the last date’s field (DP-81)
+      mx-modal-date-range-picker input view > should show the error in the last field without a date that can be chosen (DP-21)
+webkit | DP-82 close without cancel | CAUGHT | Tests  2 failed | 60 passed | 1 skipped (63)
+      mx-modal-date-range-picker closing > should fire cancel, then close, on the close button, and drop the selection (DP-5, DP-20, DP-82)
+      mx-modal-date-range-picker closing > should stay open with its selection on the close button when the page prevents cancel (DP-20, DP-82)
+webkit | DP-82 cancel drawn full-screen | CAUGHT | Tests  1 failed | 26 passed | 2 skipped (29)
+      mx-modal-date-range-picker layouts (DP-82) > should draw the close button, the confirm and the cancel action with the layout full-screen
+webkit | DP-83 both must change | CAUGHT | Tests  2 failed | 60 passed | 1 skipped (63)
+      mx-modal-date-range-picker confirmation (DP-83) > should fire one change that has changed the first date, and then close
+      mx-modal-date-range-picker confirmation (DP-83) > should fire one change that has changed the last date, and then close
+webkit | DP-83 a first date confirms | CAUGHT | Tests  1 failed | 61 passed | 1 skipped (63)
+      mx-modal-date-range-picker confirmation (DP-83) > should not confirm a first date alone
+webkit | DP-67 back to the first months | CAUGHT | Tests  3 failed | 6 passed | 1 skipped (44)
+      mx-modal-date-range-picker months (DP-79) > should stay where a wheel by a part of a month leaves them
+      mx-modal-date-range-picker months (DP-79) > should take a press on a day of each month in view
+      mx-modal-date-range-picker that the page hides (DP-67) > should show the months that were in view again
+webkit | DP-16 Enter confirms | CAUGHT | Tests  1 failed | 42 passed | 1 skipped (44)
+      mx-modal-date-range-picker keys (DP-16) > should select by "{Enter}", and never confirm
+webkit | DP-58 the focus isn’t moved | CAUGHT | Tests  3 failed | 20 passed | 1 skipped (63)
+      mx-modal-date-range-picker days that can’t be chosen > should keep the selection that a write of min, for the first date excludes, and not confirm it until the page allow
+      mx-modal-date-range-picker days that can’t be chosen > should keep the selection that a write of max, for the last date excludes, and not confirm it until the page allows
+      mx-modal-date-range-picker days that can’t be chosen > should keep the selection that a write of isDateDisabled, for the last date excludes, and not confirm it until the 
+webkit | DP-38 no comparison | CAUGHT | Tests  2 failed | 60 passed | 1 skipped (63)
+      mx-modal-date-range-picker writes of the page > should leave a selection in progress and the focus alone at the same dates (DP-38)
+      mx-modal-date-range-picker writes of the page > should leave a half-typed text, its caret and the focus alone at the same dates (DP-38)
+webkit | DP-35 the input view is centered | CAUGHT | Tests  2 failed | 25 passed | 2 skipped (29)
+      mx-modal-date-range-picker places > should keep the top edge of the basic dialog at the switch, in a window of 412 by 780 (DP-35)
+      mx-modal-date-range-picker places > should keep the top edge of the basic dialog at the switch, in a window of 900 by 700 (DP-35)
+webkit | doubt: a scrollbar that takes room | SURVIVED | Tests  27 passed | 2 skipped (29)
+webkit | doubt: last date disabled is accepted | CAUGHT | Tests  2 failed | 60 passed | 1 skipped (63)
+      mx-modal-date-range-picker days that can’t be chosen > should keep the selection that a write of max, for the last date excludes, and not confirm it until the page allows
+      mx-modal-date-range-picker days that can’t be chosen > should keep the selection that a write of isDateDisabled, for the last date excludes, and not confirm it until the 
+webkit | doubt: the title doesn’t follow | SURVIVED | Tests  105 passed | 2 skipped (107)
+webkit | doubt: a key scrolls a month in view | CAUGHT | Tests  1 failed | 42 passed | 1 skipped (44)
+      mx-modal-date-range-picker keys (DP-16) > should leave the months alone when a key moves to a month that is in view
+webkit | DP-80 six months | CAUGHT | Tests  2 failed | 4 passed | 1 skipped (44)
+      mx-modal-date-range-picker months (DP-79) > should give the tab stop and the focus to a day in view once their day isn’t drawn, in a low window
+      mx-modal-date-range-picker months in a high window (DP-80) > should fill the calendar at the opening, and after scrolls by ten years and by parts of a month, in a window 
+firefox | DP-77 repeats confirm | CAUGHT | Tests  3 failed (4)
+      mx-modal-date-picker held Enter (DP-77) > should close once when Enter is held in its text field, and open again at most once
+      mx-modal-date-range-picker held Enter (DP-77) > should close once when Enter is held in its text field, and open again at most once
+      mx-modal-date-picker held Enter (DP-77) > should open once and stay open when Enter is held on the page’s button
+firefox | DP-23 backward press swaps | CAUGHT | Tests  2 failed | 61 passed (63)
+      mx-modal-date-range-picker presses (DP-23) > should select the days of presses that go backward
+      mx-modal-date-range-picker presses (DP-23) > should select the days of presses that go backward and then forward
+firefox | DP-24 no cut at the first day | CAUGHT | Tests  2 failed | 27 passed (29)
+      mx-modal-date-range-picker indicator (DP-24) > should run from the center of the first day to the edges of the list, and to the center of the last day, ltr
+      mx-modal-date-range-picker indicator (DP-24) > should run from the center of the first day to the edges of the list, and to the center of the last day, rtl
+firefox | DP-79 months snap | CAUGHT | Tests  3 failed | 1 skipped (44)
+      mx-modal-date-range-picker months (DP-79) > should stay where a wheel by a part of a month leaves them
+      mx-modal-date-range-picker months (DP-79) > should take a press on a day of each month in view
+      mx-modal-date-range-picker months (DP-79) > should give the tab stop and the focus to a day in view once their day isn’t drawn, in an upright window
+firefox | DP-79 inert but one | CAUGHT | Tests  3 failed | 1 passed | 1 skipped (44)
+      mx-modal-date-range-picker months (DP-79) > should take a press on a day of each month in view
+      mx-modal-date-range-picker months (DP-79) > should give the tab stop and the focus to a day in view once their day isn’t drawn, in an upright window
+      mx-modal-date-range-picker months (DP-79) > should give the tab stop and the focus to a day in view once their day isn’t drawn, in a low window
+firefox | DP-79 tab stop stays | CAUGHT | Tests  3 failed | 2 passed | 1 skipped (44)
+      mx-modal-date-range-picker months (DP-79) > should give the tab stop and the focus to a day in view once their day isn’t drawn, in an upright window
+      mx-modal-date-range-picker months (DP-79) > should give the tab stop and the focus to a day in view once their day isn’t drawn, in a low window
+      mx-modal-date-range-picker months (DP-79) > should leave the focus where the user moved it
+firefox | DP-79 the day may be out of view | CAUGHT | Tests  2 failed | 41 passed | 1 skipped (44)
+      mx-modal-date-range-picker months (DP-79) > should give the tab stop and the focus to a day in view once their day isn’t drawn, in an upright window
+      mx-modal-date-range-picker months (DP-79) > should give the tab stop and the focus to a day in view once their day isn’t drawn, in a low window
+firefox | DP-81 each field alone | CAUGHT | Tests  1 failed | 62 passed (63)
+      mx-modal-date-range-picker input view > should refuse a last date before the first one, in the last date’s field (DP-81)
+firefox | DP-81 the error stays in the first slot | CAUGHT | Tests  2 failed | 61 passed (63)
+      mx-modal-date-range-picker input view > should refuse a last date before the first one, in the last date’s field (DP-81)
+      mx-modal-date-range-picker input view > should show the error in the last field without a date that can be chosen (DP-21)
+firefox | DP-82 close without cancel | CAUGHT | Tests  2 failed | 61 passed (63)
+      mx-modal-date-range-picker closing > should fire cancel, then close, on the close button, and drop the selection (DP-5, DP-20, DP-82)
+      mx-modal-date-range-picker closing > should stay open with its selection on the close button when the page prevents cancel (DP-20, DP-82)
+firefox | DP-82 cancel drawn full-screen | CAUGHT | Tests  1 failed | 28 passed (29)
+      mx-modal-date-range-picker layouts (DP-82) > should draw the close button, the confirm and the cancel action with the layout full-screen
+firefox | DP-83 both must change | CAUGHT | Tests  2 failed | 61 passed (63)
+      mx-modal-date-range-picker confirmation (DP-83) > should fire one change that has changed the first date, and then close
+      mx-modal-date-range-picker confirmation (DP-83) > should fire one change that has changed the last date, and then close
+firefox | DP-83 a first date confirms | CAUGHT | Tests  1 failed | 62 passed (63)
+      mx-modal-date-range-picker confirmation (DP-83) > should not confirm a first date alone
+firefox | DP-67 back to the first months | CAUGHT | Tests  3 failed | 6 passed | 1 skipped (44)
+      mx-modal-date-range-picker months (DP-79) > should stay where a wheel by a part of a month leaves them
+      mx-modal-date-range-picker months (DP-79) > should take a press on a day of each month in view
+      mx-modal-date-range-picker that the page hides (DP-67) > should show the months that were in view again
+firefox | DP-16 Enter confirms | CAUGHT | Tests  1 failed | 42 passed | 1 skipped (44)
+      mx-modal-date-range-picker keys (DP-16) > should select by "{Enter}", and never confirm
+firefox | DP-58 the focus isn’t moved | CAUGHT | Tests  3 failed | 20 passed (63)
+      mx-modal-date-range-picker days that can’t be chosen > should keep the selection that a write of min, for the first date excludes, and not confirm it until the page allow
+      mx-modal-date-range-picker days that can’t be chosen > should keep the selection that a write of max, for the last date excludes, and not confirm it until the page allows
+      mx-modal-date-range-picker days that can’t be chosen > should keep the selection that a write of isDateDisabled, for the last date excludes, and not confirm it until the 
+firefox | DP-38 no comparison | CAUGHT | Tests  2 failed | 61 passed (63)
+      mx-modal-date-range-picker writes of the page > should leave a selection in progress and the focus alone at the same dates (DP-38)
+      mx-modal-date-range-picker writes of the page > should leave a half-typed text, its caret and the focus alone at the same dates (DP-38)
+firefox | DP-35 the input view is centered | CAUGHT | Tests  2 failed | 27 passed (29)
+      mx-modal-date-range-picker places > should keep the top edge of the basic dialog at the switch, in a window of 412 by 780 (DP-35)
+      mx-modal-date-range-picker places > should keep the top edge of the basic dialog at the switch, in a window of 900 by 700 (DP-35)
+firefox | doubt: a scrollbar that takes room | SURVIVED | Tests  29 passed (29)
+firefox | doubt: last date disabled is accepted | CAUGHT | Tests  2 failed | 61 passed (63)
+      mx-modal-date-range-picker days that can’t be chosen > should keep the selection that a write of max, for the last date excludes, and not confirm it until the page allows
+      mx-modal-date-range-picker days that can’t be chosen > should keep the selection that a write of isDateDisabled, for the last date excludes, and not confirm it until the 
+firefox | doubt: the title doesn’t follow | SURVIVED | Tests  106 passed | 1 skipped (107)
+firefox | doubt: a key scrolls a month in view | CAUGHT | Tests  1 failed | 42 passed | 1 skipped (44)
+      mx-modal-date-range-picker keys (DP-16) > should leave the months alone when a key moves to a month that is in view
+firefox | DP-80 six months | CAUGHT | Tests  2 failed | 41 passed | 1 skipped (44)
+      mx-modal-date-range-picker months in a high window (DP-80) > should fill the calendar at the opening, and after scrolls by ten years and by parts of a month, in a window 
+DONE chromium,webkit,firefox
+
+## Part 2. Three of them again in Chromium, without the early stop.
+
+chromium | DP-77 repeats confirm | CAUGHT | Tests  4 failed (4)
+      mx-modal-date-picker held Enter (DP-77) > should close once when Enter is held in its text field, and open again at most once
+      mx-modal-date-range-picker held Enter (DP-77) > should close once when Enter is held in its text field, and open again at most once
+      mx-modal-date-picker held Enter (DP-77) > should open once and stay open when Enter is held on the page’s button
+      mx-modal-date-range-picker held Enter (DP-77) > should open once and stay open when Enter is held on the page’s button
+chromium | DP-78 line grows the row | CAUGHT | Tests  4 failed | 18 passed (22)
+      mx-modal-date-picker with enlarged text (DP-78) > at 130% undefined > should select the day whose number is pressed
+      mx-modal-date-picker with enlarged text (DP-78) > at 200% undefined > should select the day whose number is pressed
+      mx-modal-date-range-picker with enlarged text (DP-78) > at 130% undefined > should center each number in its cell, and select the day whose number is pressed
+      mx-modal-date-range-picker with enlarged text (DP-78) > at 200% undefined > should center each number in its cell, and select the day whose number is pressed
+chromium | DP-67 back to the first months | CAUGHT | Tests  33 failed | 11 passed (44)
+      mx-modal-date-range-picker months (DP-79) > should stay where a wheel by a part of a month leaves them
+      mx-modal-date-range-picker months (DP-79) > should take a press on a day of each month in view
+      mx-modal-date-range-picker months (DP-79) > should expose the days of each month in view
+      mx-modal-date-range-picker that the page hides (DP-67) > should show the months that were in view again
+      mx-modal-date-range-picker that the page hides (DP-67) > should show the date that the page wrote meanwhile
+      mx-modal-date-range-picker keys (DP-16) > ltr > should move the focus and the one tab stop by {ArrowRight}, into view
+      mx-modal-date-range-picker keys (DP-16) > ltr > should move the focus and the one tab stop by {End}, into view
+      mx-modal-date-range-picker keys (DP-16) > rtl > should move the focus and the one tab stop by {ArrowLeft}, into view
+      mx-modal-date-range-picker keys (DP-16) > rtl > should move the focus and the one tab stop by {End}, into view
+      mx-modal-date-range-picker keys (DP-16) > ltr > should move the focus and the one tab stop by {ArrowLeft}, into view
+      mx-modal-date-range-picker keys (DP-16) > rtl > should move the focus and the one tab stop by {ArrowRight}, into view
+      mx-modal-date-range-picker keys (DP-16) > ltr > should move the focus and the one tab stop by {ArrowDown}, into view
+      mx-modal-date-range-picker keys (DP-16) > rtl > should move the focus and the one tab stop by {ArrowDown}, into view
+      mx-modal-date-range-picker keys (DP-16) > ltr > should move the focus and the one tab stop by {ArrowUp}, into view
+      mx-modal-date-range-picker keys (DP-16) > rtl > should move the focus and the one tab stop by {ArrowUp}, into view
+      mx-modal-date-range-picker keys (DP-16) > ltr > should move the focus and the one tab stop by {Home}, into view
+      mx-modal-date-range-picker keys (DP-16) > rtl > should move the focus and the one tab stop by {Home}, into view
+      mx-modal-date-range-picker keys (DP-16) > ltr > should move the focus and the one tab stop by {PageDown}, into view
+      mx-modal-date-range-picker keys (DP-16) > rtl > should move the focus and the one tab stop by {PageDown}, into view
+      mx-modal-date-range-picker keys (DP-16) > ltr > should move the focus and the one tab stop by {PageUp}, into view
+      mx-modal-date-range-picker keys (DP-16) > rtl > should move the focus and the one tab stop by {PageUp}, into view
+      mx-modal-date-range-picker keys (DP-16) > ltr > should move the focus and the one tab stop by {Shift>}{PageDown}{/Shift}, into view
+      mx-modal-date-range-picker keys (DP-16) > rtl > should move the focus and the one tab stop by {Shift>}{PageDown}{/Shift}, into view
+      mx-modal-date-range-picker keys (DP-16) > ltr > should move the focus and the one tab stop by {Shift>}{PageUp}{/Shift}, into view
+      mx-modal-date-range-picker keys (DP-16) > rtl > should move the focus and the one tab stop by {Shift>}{PageUp}{/Shift}, into view
+      mx-modal-date-range-picker keys (DP-16) > should keep the focused day in view in a window that is lower than a month
+      mx-modal-date-range-picker keys (DP-16) > should leave the months alone when a key moves to a month that is in view
+      mx-modal-date-range-picker keys (DP-16) > should select by "{Enter}", and never confirm
+      mx-modal-date-range-picker keys (DP-16) > should select by " ", and never confirm
+      mx-modal-date-range-picker keys (DP-16) > should open the years by Shift+Y, and return to the chosen year
+      mx-modal-date-range-picker roles (DP-17) > should name each grid, its weekdays and its days
+      mx-modal-date-range-picker roles (DP-17) > should announce the ends, the days between them and today
+      mx-modal-date-range-picker ripple (DP-68) > should draw a wave in the circle of a pressed day after a scroll, and end it after the release
+DONE chromium
+
+## Part 3. The two that failed nothing, over every file of the range except the images, in Chromium.
+
+chromium | doubt: a scrollbar that takes room | SURVIVED | Tests  163 passed (163)
+chromium | doubt: the title doesn’t follow | SURVIVED | Tests  163 passed (163)
+DONE chromium

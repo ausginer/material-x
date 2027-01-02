@@ -1,0 +1,189 @@
+[
+  {
+    "name": "DP-77 repeats confirm",
+    "file": "packages/material-x/src/date-picker/hooks/useDateField.ts",
+    "from": "if (event.repeat && event.key === 'Enter') {",
+    "to": "if (event.repeat && event.key === 'Entry') {",
+    "tests": ["tests/date-picker/date-picker-held-key.browser.test.ts"]
+  },
+  {
+    "name": "DP-78 line grows the row",
+    "file": "packages/material-x/src/date-picker/styles/month.styles.css",
+    "from": "  block-size: var(--_day-size);\n  line-height: 1;",
+    "to": "  line-height: var(--_day-size);",
+    "tests": ["tests/date-picker/date-picker-enlarged.browser.test.ts"]
+  },
+  {
+    "name": "DP-23 backward press swaps",
+    "file": "packages/material-x/src/date-picker/hooks/useDateRangeDialog.ts",
+    "from": "isLast ? { start, end: date } : { start: date, end: null },",
+    "to": "isLast ? { start, end: date } : start && !end ? { start: date, end: start } : { start: date, end: null },",
+    "tests": ["tests/date-picker/modal-date-range-picker.browser.test.ts"]
+  },
+  {
+    "name": "DP-24 no cut at the first day",
+    "file": "packages/material-x/src/date-picker/styles/range.styles.css",
+    "from": "  &.range-start::before {\n    inset-inline-start: 50%;\n  }",
+    "to": "",
+    "tests": ["tests/date-picker/modal-date-range-picker.spec.browser.test.ts"]
+  },
+  {
+    "name": "DP-79 months snap",
+    "file": "packages/material-x/src/date-picker/styles/range.styles.css",
+    "from": "  overscroll-behavior: contain;\n\n  .track {",
+    "to": "  overscroll-behavior: contain;\n  scroll-snap-type: block mandatory;\n  .section { scroll-snap-align: start; }\n\n  .track {",
+    "tests": [
+      "tests/date-picker/modal-date-range-picker-calendar.browser.test.ts"
+    ]
+  },
+  {
+    "name": "DP-79 inert but one",
+    "file": "packages/material-x/src/date-picker/hooks/useDateRangeDialog.ts",
+    "from": "      grid.render(grids.get(section)!, month);",
+    "to": "      grid.render(grids.get(section)!, month);\n      section.inert = index !== pool.shown;",
+    "tests": [
+      "tests/date-picker/modal-date-range-picker-calendar.browser.test.ts"
+    ]
+  },
+  {
+    "name": "DP-79 tab stop stays",
+    "file": "packages/material-x/src/date-picker/hooks/useDateRangeDialog.ts",
+    "from": "      if (pool.has(getMonthIndex(state, state.cursor))) {",
+    "to": "      if (state || hadFocus) {",
+    "tests": [
+      "tests/date-picker/modal-date-range-picker-calendar.browser.test.ts"
+    ]
+  },
+  {
+    "name": "DP-79 the day may be out of view",
+    "file": "packages/material-x/src/date-picker/hooks/useDateRangeDialog.ts",
+    "from": "      while (getPlace(date) < position) {",
+    "to": "      while (getPlace(date) < position - 99) {",
+    "tests": [
+      "tests/date-picker/modal-date-range-picker-calendar.browser.test.ts"
+    ]
+  },
+  {
+    "name": "DP-81 each field alone",
+    "file": "packages/material-x/src/date-picker/hooks/useDateRangeInput.ts",
+    "from": "end: from && to && isBefore(to, from) ? null : to",
+    "to": "end: to && isBefore(to, to) ? null : to",
+    "tests": ["tests/date-picker/modal-date-range-picker.browser.test.ts"]
+  },
+  {
+    "name": "DP-81 the error stays in the first slot",
+    "file": "packages/material-x/src/date-picker/hooks/useDateRangeInput.ts",
+    "from": "      end.error.querySelector('slot')!.name = isFirst ? 'no-error' : 'error';",
+    "to": "",
+    "tests": ["tests/date-picker/modal-date-range-picker.browser.test.ts"]
+  },
+  {
+    "name": "DP-82 close without cancel",
+    "file": "packages/material-x/src/date-picker/hooks/useDateRangeDialog.ts",
+    "from": "    elements.dialog.requestClose();",
+    "to": "    elements.dialog.close();",
+    "tests": ["tests/date-picker/modal-date-range-picker.browser.test.ts"]
+  },
+  {
+    "name": "DP-82 cancel drawn full-screen",
+    "file": "packages/material-x/src/date-picker/styles/range.styles.css",
+    "from": "  .cancel {\n    display: none;\n  }",
+    "to": "",
+    "tests": ["tests/date-picker/modal-date-range-picker.spec.browser.test.ts"]
+  },
+  {
+    "name": "DP-83 both must change",
+    "file": "packages/material-x/src/date-picker/hooks/useDateRangeDialog.ts",
+    "from": "return end.set(value.end) || isNewStart;",
+    "to": "return end.set(value.end) && isNewStart;",
+    "tests": ["tests/date-picker/modal-date-range-picker.browser.test.ts"]
+  },
+  {
+    "name": "DP-83 a first date confirms",
+    "file": "packages/material-x/src/date-picker/hooks/usePickerDialog.ts",
+    "from": "!(start && end && isSelectable(host, start) && isSelectable(host, end));",
+    "to": "!(start && isSelectable(host, start) && (!end || isSelectable(host, end)));",
+    "tests": ["tests/date-picker/modal-date-range-picker.browser.test.ts"]
+  },
+  {
+    "name": "DP-67 back to the first months",
+    "file": "packages/material-x/src/date-picker/hooks/useScrollPool.ts",
+    "from": "const position = horizontal ? (target ?? shown) : placed;",
+    "to": "const position = horizontal ? (target ?? shown) : 0;",
+    "tests": [
+      "tests/date-picker/modal-date-range-picker-calendar.browser.test.ts"
+    ]
+  },
+  {
+    "name": "DP-16 Enter confirms",
+    "file": "packages/material-x/src/date-picker/hooks/useDateRangeDialog.ts",
+    "from": "    openYears: () => picker.openYears(),\n  });",
+    "to": "    openYears: () => picker.openYears(),\n    confirm: () => picker.confirm(),\n  });",
+    "tests": [
+      "tests/date-picker/modal-date-range-picker-calendar.browser.test.ts"
+    ]
+  },
+  {
+    "name": "DP-58 the focus isn’t moved",
+    "file": "packages/material-x/src/date-picker/hooks/usePickerDialog.ts",
+    "from": "      fallback.focus();",
+    "to": "",
+    "tests": ["tests/date-picker/modal-date-range-picker.browser.test.ts"]
+  },
+  {
+    "name": "DP-38 no comparison",
+    "file": "packages/material-x/src/date-picker/hooks/useDateRangeDialog.ts",
+    "from": "      if (end.set(value)) {\n        replace();\n      }",
+    "to": "      end.set(value);\n      replace();",
+    "tests": ["tests/date-picker/modal-date-range-picker.browser.test.ts"]
+  },
+  {
+    "name": "DP-35 the input view is centered",
+    "file": "packages/material-x/src/date-picker/styles/dialog.styles.css",
+    "from": "    margin-block-start: max(0px, (100dvh - var(--_dialog-size)) / 2);",
+    "to": "",
+    "tests": ["tests/date-picker/modal-date-range-picker.spec.browser.test.ts"]
+  },
+  {
+    "name": "doubt: a scrollbar that takes room",
+    "file": "packages/material-x/src/date-picker/styles/range.styles.css",
+    "from": "  scrollbar-width: none;\n",
+    "to": "",
+    "tests": ["tests/date-picker/modal-date-range-picker.spec.browser.test.ts"]
+  },
+  {
+    "name": "doubt: last date disabled is accepted",
+    "file": "packages/material-x/src/date-picker/hooks/usePickerDialog.ts",
+    "from": "isSelectable(host, start) && isSelectable(host, end));",
+    "to": "isSelectable(host, start));",
+    "tests": ["tests/date-picker/modal-date-range-picker.browser.test.ts"]
+  },
+  {
+    "name": "doubt: the title doesn’t follow",
+    "file": "packages/material-x/src/date-picker/hooks/useDateRangeDialog.ts",
+    "from": "      titles.get(section)!.textContent =\n        getState().locale.formatMonthYear(month);",
+    "to": "      titles.get(section)!.textContent ||=\n        getState().locale.formatMonthYear(month);",
+    "tests": [
+      "tests/date-picker/modal-date-range-picker-calendar.browser.test.ts",
+      "tests/date-picker/modal-date-range-picker.browser.test.ts"
+    ]
+  },
+  {
+    "name": "doubt: a key scrolls a month in view",
+    "file": "packages/material-x/src/date-picker/hooks/useDateRangeDialog.ts",
+    "from": "if (!isSmooth || from < position || to > position + height) {",
+    "to": "if (isSmooth || !isSmooth) {",
+    "tests": [
+      "tests/date-picker/modal-date-range-picker-calendar.browser.test.ts"
+    ]
+  },
+  {
+    "name": "DP-80 six months",
+    "file": "packages/material-x/src/date-picker/modal-date-range-picker.tpl.html",
+    "from": "          <div class=\"section\">\n            <div class=\"title\" aria-hidden=\"true\"></div>\n            <!--#include \"month.tpl.html\"-->\n          </div>\n          <div class=\"section\">\n            <div class=\"title\" aria-hidden=\"true\"></div>\n            <!--#include \"month.tpl.html\"-->\n          </div>\n          <!--#include \"../core/animations",
+    "to": "          <!--#include \"../core/animations",
+    "tests": [
+      "tests/date-picker/modal-date-range-picker-calendar.browser.test.ts"
+    ]
+  }
+]

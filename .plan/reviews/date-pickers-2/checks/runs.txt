@@ -1,0 +1,47 @@
+The 21 affected files over 514b9ad00, unchanged, one engine at a time, 2027-01-01.
+
+Chromium: 1499 passed.
+Firefox: 1254 passed, 245 skipped.
+WebKit: 1246 passed, 252 skipped, 1 failed.
+
+The files:
+tests/date-picker/date-picker-enlarged.browser.test.ts
+tests/date-picker/date-picker-held-key.browser.test.ts
+tests/date-picker/modal-date-picker-calendar.browser.test.ts
+tests/date-picker/modal-date-picker-motion.browser.test.ts
+tests/date-picker/modal-date-picker-no-temporal.browser.test.ts
+tests/date-picker/modal-date-picker-rest.browser.test.ts
+tests/date-picker/modal-date-picker-ripple.browser.test.ts
+tests/date-picker/modal-date-picker-scroll.browser.test.ts
+tests/date-picker/modal-date-picker.browser.test.ts
+tests/date-picker/modal-date-picker.spec.browser.test.ts
+tests/date-picker/modal-date-range-picker-calendar.browser.test.ts
+tests/date-picker/modal-date-range-picker-no-temporal.browser.test.ts
+tests/date-picker/modal-date-range-picker.browser.test.ts
+tests/date-picker/modal-date-range-picker.spec.browser.test.ts
+tests/axe.browser.test.ts
+tests/core/hidden.browser.test.ts
+tests/default-keywords.browser.test.ts
+tests/reduced-motion.browser.test.ts
+tests/traits-baseline.browser.test.ts
+tests/private-properties.browser.test.ts
+tests/forwarded-slots.browser.test.ts
+
+## The failure in WebKit
+
+FAIL  |browser/webkit (webkit)| tests/date-picker/modal-date-range-picker-calendar.browser.test.ts:121 > mx-modal-date-range-picker months (DP-79) > should give the tab stop and the focus to a day in view once their day isn’t drawn, in an upright window
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/date-picker/modal-date-range-picker-calendar.browser.test.ts:132:41
+    130|
+    131|       expect([others, focused.ariaLabel]).toEqual([[], stop]);
+    132|       expect(isInView(picker, focused)).toBe(true);
+       |                                         ^
+    133|       expect(scrollerOf(picker).scrollTop % MONTH).toBeGreaterThan(200…
+    134|     },
