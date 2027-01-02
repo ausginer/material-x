@@ -1,0 +1,375 @@
+import { userEvent } from 'vitest/browser';
+import { expect, it } from 'vitest';
+import { setOwnARIA, useARIA } from '../src/controllers/useARIA.ts';
+import { useAttributes } from '../src/controllers/useAttributes.ts';
+import { useClickActivation } from '../src/controllers/useClickActivation.ts';
+import { parseMs, useCSSProps } from '../src/controllers/useCSSProps.ts';
+import { useFormActivation } from '../src/controllers/useFormActivation.ts';
+import { type RovingTabStopUpdate, useRovingTabindex } from '../src/controllers/useRovingTabindex.ts';
+import { ControlledElement, type ControlledElementConstructor, use } from '../src/element.ts';
+import { compose, type Composed } from '../src/traits/composition.ts';
+import type { Disableable } from '../src/traits/disableable.ts';
+import { type Linkable, useDisableableLinkable, useLinkable } from '../src/traits/linkable.ts';
+import { ActiveDescendant } from '../src/utils/ActiveDescendant.ts';
+import { AttributeClaimer } from '../src/utils/AttributeClaimer.ts';
+import { trackSlottedItems } from '../src/utils/slottedItems.ts';
+import { Typeahead } from '../src/utils/Typeahead.ts';
+import { host as createHost, nextFrame } from './browser.ts';
+
+// Each block between two marks is the example of a JSDoc, copied by a script
+// without its imports.
+const task = () => new Promise((done) => { setTimeout(done, 20); });
+const press = (target: Element, key: string) => {
+  const event = new KeyboardEvent('keydown', { key, bubbles: true, composed: true, cancelable: true });
+  target.dispatchEvent(event);
+  return event.defaultPrevented;
+};
+const addButtons = (host: Element, count = 3) =>
+  Array.from({ length: count }, (_, i) => {
+    const button = document.createElement('button');
+    button.textContent = 'AB'[i % 2]! + i;
+    host.append(button);
+    return button;
+  });
+const withSlot = (init: (host: ControlledElement, slot: HTMLSlotElement) => void) =>
+  createHost((host) => {
+    init(host, host.attachShadow({ mode: 'open' }).appendChild(document.createElement('slot')));
+  });
+
+it('useRovingTabindex: Tab enters at the selected tab, and the arrows move', async () => {
+  let update!: () => void;
+  const host = withSlot((host, slot) => {
+// --- example
+const getTabs = trackSlottedItems(slot, () => updateTabStop());
+
+const updateTabStop: RovingTabStopUpdate = useRovingTabindex(host, getTabs, {
+  getCurrent: (tabs) => tabs.find((tab) => tab.ariaSelected === 'true'),
+  getAxis: () => 'horizontal',
+});
+// ---
+    update = updateTabStop;
+  });
+  const tabs = addButtons(host);
+  tabs[1]!.ariaSelected = 'true';
+  document.body.append(host);
+  await task();
+  expect(tabs.map((tab) => tab.tabIndex)).toEqual([-1, 0, -1]);
+  tabs[1]!.ariaSelected = null;
+  tabs[2]!.ariaSelected = 'true';
+  await task();
+  expect(tabs.map((tab) => tab.tabIndex)).toEqual([-1, 0, -1]);
+  update();
+  await task();
+  expect(tabs.map((tab) => tab.tabIndex)).toEqual([-1, -1, 0]);
+  tabs[2]!.focus();
+  expect(press(tabs[2]!, 'ArrowRight')).toBe(true);
+  expect(document.activeElement).toBe(tabs[0]);
+  expect(press(tabs[0]!, 'ArrowDown')).toBe(false);
+  for (const tab of tabs) tab.hidden = true;
+  await task();
+  expect(tabs.every((tab) => !tab.checkVisibility())).toBe(true);
+});
+
+it('trackSlottedItems: the bar follows an item that is disabled later', async () => {
+  const host = withSlot((host, slot) => {
+// --- example
+const getButtons = trackSlottedItems(slot, () => updateTabStop(), {
+  isItem: (element) => element instanceof HTMLButtonElement,
+});
+
+const updateTabStop: RovingTabStopUpdate = useRovingTabindex(host, getButtons);
+// ---
+  });
+  const other = document.createElement('a');
+  host.append(other);
+  const buttons = addButtons(host);
+  document.body.append(host);
+  await task();
+  expect([other.hasAttribute('tabindex'), ...buttons.map((b) => b.tabIndex)]).toEqual([false, 0, -1, -1]);
+  let changes = 0;
+  host.shadowRoot!.addEventListener('slotchange', () => { changes += 1; });
+  buttons[0]!.disabled = true;
+  await task();
+  expect([changes, ...buttons.map((b) => b.tabIndex)]).toEqual([0, -1, 0, -1]);
+});
+
+it("useARIA: the host's value is above the own one, and another write is lost", async () => {
+  const button = document.createElement('button');
+  const host = createHost((host) => {
+// --- example
+useARIA(host, button);
+setOwnARIA(button, 'aria-pressed', 'false');
+// ---
+  });
+  document.body.append(host);
+  expect(button.getAttribute('aria-pressed')).toBe('false');
+  host.setAttribute('aria-pressed', 'true');
+  host.setAttribute('aria-label', 'Name');
+  await task();
+  expect([button.getAttribute('aria-pressed'), button.getAttribute('aria-label')]).toEqual(['true', 'Name']);
+  host.removeAttribute('aria-pressed');
+  button.setAttribute('aria-label', 'Other');
+  host.setAttribute('aria-label', 'Next');
+  await task();
+  expect([button.getAttribute('aria-pressed'), button.getAttribute('aria-label')]).toEqual(['false', 'Next']);
+});
+
+it('useClickActivation: what the listeners outside the shadow tree get', () => {
+  const button = document.createElement('button');
+  const host = createHost((host) => {
+    host.attachShadow({ mode: 'open' }).append(button);
+    useClickActivation(host, button);
+  });
+  const log: string[] = [];
+  let cancels = false;
+  const parent = document.createElement('div');
+  parent.append(host);
+  document.body.append(parent);
+  button.addEventListener('click', () => log.push('control'));
+  parent.addEventListener('click', (event) => {
+    log.push('above');
+    if (cancels) event.preventDefault();
+  }, { capture: true });
+  host.addEventListener('click', (event) => log.push('host ' + event.defaultPrevented), { capture: true });
+  host.click();
+  expect(log.splice(0)).toEqual(['above', 'above', 'host false', 'control']);
+  button.disabled = true;
+  host.click();
+  expect(log.splice(0)).toEqual(['above']);
+  button.disabled = false;
+  cancels = true;
+  host.click();
+  expect(log.splice(0)).toEqual(['above', 'host true']);
+});
+
+it('useFormActivation: the host is the submitter, and canceling the click stops it', () => {
+  class Base extends ControlledElement {
+    static readonly formAssociated = true;
+    type: string | null = null;
+  }
+  const button = document.createElement('button');
+  const host = createHost<Base>((host) => {
+    host.attachShadow({ mode: 'open' }).append(button);
+// --- example
+useClickActivation(host, button);
+useFormActivation(host, button);
+// ---
+  }, Base);
+  const form = document.createElement('form');
+  form.append(host);
+  document.body.append(form);
+  const submitters: unknown[] = [];
+  form.addEventListener('submit', (event) => { event.preventDefault(); submitters.push(event.submitter); });
+  host.click();
+  button.click();
+  document.body.addEventListener('click', (event) => event.preventDefault(), { once: true });
+  host.click();
+  expect(submitters).toEqual([host, host]);
+});
+
+it('useCSSProps: the animation has the timing of the styles', () => {
+  const sheet = document.createElement('style');
+  sheet.textContent = '.fading { --fade-duration: 0.3s; --fade-easing: ease-in; }';
+  let run!: () => void;
+  const host = createHost((host) => {
+// --- example
+const getMotion = useCSSProps(host, {
+  duration: ['--fade-duration', parseMs],
+  easing: ['--fade-easing', String],
+});
+
+function fadeIn() {
+  host.animate({ opacity: [0, 1] }, getMotion());
+}
+// ---
+    run = fadeIn;
+  });
+  host.className = 'fading';
+  document.body.append(sheet, host);
+  run();
+  expect(host.getAnimations()[0]!.effect!.getTiming()).toMatchObject({ duration: 300, easing: 'ease-in' });
+});
+
+it('ControlledElement: the controller runs, and an override without super stops it', () => {
+// --- example
+class NetworkStatus extends ControlledElement {
+  constructor() {
+    super();
+
+    const update = () => {
+      this.textContent = navigator.onLine ? 'Online' : 'Offline';
+    };
+
+    use(this, {
+      connected() {
+        update();
+        window.addEventListener('online', update);
+        window.addEventListener('offline', update);
+      },
+      disconnected() {
+        window.removeEventListener('online', update);
+        window.removeEventListener('offline', update);
+      },
+    });
+  }
+}
+
+customElements.define('network-status', NetworkStatus);
+// ---
+  const element = new NetworkStatus();
+  document.body.append(element);
+  expect(element.textContent).toBe('Online');
+  element.textContent = '';
+  window.dispatchEvent(new Event('online'));
+  expect(element.textContent).toBe('Online');
+  element.remove();
+  element.textContent = '';
+  window.dispatchEvent(new Event('online'));
+  expect(element.textContent).toBe('');
+
+  class Silent extends NetworkStatus {
+    override connectedCallback(): void {}
+  }
+  customElements.define('silent-status', Silent);
+  const silent = new Silent();
+  document.body.append(silent);
+  expect(silent.textContent).toBe('');
+});
+
+// --- example
+const CardConstructor: Composed<
+  ControlledElementConstructor,
+  [typeof Linkable, typeof Disableable]
+> = compose(ControlledElement);
+
+class Card extends CardConstructor {}
+// ---
+
+it('compose: the component has the members of both traits', () => {
+  customElements.define('probe-card', Card);
+  const card = new Card();
+  card.href = '/a';
+  card.target = '_blank';
+  card.disabled = true;
+  expect(card.outerHTML).toBe('<probe-card href="/a" target="_blank" disabled=""></probe-card>');
+  expect(Object.getPrototypeOf(Card)).toBe(ControlledElement);
+});
+
+it('useDisableableLinkable: the anchor cannot take focus, and gets its tabindex back', () => {
+  const anchor = document.createElement('a');
+  anchor.tabIndex = -1;
+  const host = createHost((host) => {
+    host.attachShadow({ mode: 'open' }).append(anchor);
+// --- example
+useLinkable(host, anchor);
+const setDisabled = useDisableableLinkable(host, anchor);
+
+useAttributes(host, {
+  disabled: (_, value) => setDisabled(value !== null),
+});
+// ---
+  }, { observed: ['href', 'target', 'disabled'] });
+  host.setAttribute('href', '#a');
+  document.body.append(host);
+  host.toggleAttribute('disabled', true);
+  anchor.focus();
+  expect(host.shadowRoot!.activeElement).toBe(null);
+  expect(anchor.outerHTML).toBe('<a role="link" aria-disabled="true"></a>');
+  let clicks = 0;
+  host.addEventListener('click', () => { clicks += 1; });
+  anchor.click();
+  expect(clicks).toBe(0);
+  host.toggleAttribute('disabled', false);
+  expect([anchor.getAttribute('href'), anchor.getAttribute('tabindex'), anchor.getAttribute('role')]).toEqual(['#a', '-1', null]);
+});
+
+it('Typeahead: the typed letters move focus, and a first space does not', async () => {
+  const menu = document.createElement('div');
+  document.body.append(menu);
+  const buttons = ['Cut', 'Copy', 'Copy link', 'Paste'].map((text) => {
+    const button = document.createElement('button');
+    button.textContent = text;
+    menu.append(button);
+    return button;
+  });
+  const getItems = () => buttons;
+// --- example
+const typeahead = new Typeahead<HTMLElement>((item) => item.textContent);
+
+menu.addEventListener('keydown', (event) => {
+  const { key, timeStamp, altKey, ctrlKey, metaKey } = event;
+  const isActivation = key === ' ' && !typeahead.isTyping(timeStamp);
+
+  if (key.length > 1 || altKey || ctrlKey || metaKey || isActivation) {
+    return;
+  }
+
+  const items = getItems();
+  const active = items.find((item) => item === event.target);
+  event.preventDefault();
+  typeahead.find(key, timeStamp, items, active)?.focus();
+});
+// ---
+  buttons[0]!.focus();
+  expect(press(buttons[0]!, ' ')).toBe(false);
+  await userEvent.keyboard('copy l');
+  expect(document.activeElement).toBe(buttons[2]);
+});
+
+it('ActiveDescendant: the field keeps focus, and the option is marked and in view', async () => {
+  const input = document.createElement('input');
+  const listbox = document.createElement('div');
+  listbox.style.cssText = 'height: 40px; overflow: auto';
+  const options = addButtons(listbox, 5);
+  for (const option of options) option.style.cssText = 'display: block; height: 30px';
+  document.body.append(input, listbox);
+  const getEnabled = () => options;
+// --- example
+const active = new ActiveDescendant<HTMLElement>(
+  input,
+  listbox,
+  (previous, next) => {
+    previous?.classList.remove('active');
+    next?.classList.add('active');
+  },
+);
+
+input.addEventListener('keydown', (event) => {
+  if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+    event.preventDefault();
+    active.move(getEnabled(), event.key === 'ArrowDown' ? 1 : -1);
+  }
+});
+// ---
+  input.focus();
+  for (let i = 0; i < 4; i++) await userEvent.keyboard('{ArrowDown}');
+  await nextFrame();
+  expect(document.activeElement).toBe(input);
+  expect(input.ariaActiveDescendantElement).toBe(options[3]);
+  expect(options.map((option) => option.className)).toEqual(['', '', '', 'active', '']);
+  expect(options[3]!.getBoundingClientRect().bottom).toBeLessThanOrEqual(listbox.getBoundingClientRect().bottom + 0.5);
+});
+
+it("AttributeClaimer: the consumer's label stays, also after release", () => {
+  const handle = document.createElement('span');
+  handle.setAttribute('aria-label', 'Move');
+  const seen: string[] = [];
+  const release = AttributeClaimer.prototype.release;
+  AttributeClaimer.prototype.release = function (this: AttributeClaimer) {
+    seen.push(handle.outerHTML);
+    release.call(this);
+  };
+// --- example
+const claims = new AttributeClaimer(handle);
+
+claims.set({ role: 'button', tabindex: '0', 'aria-label': 'Reorder' });
+
+// When the component no longer uses the handle:
+claims.release();
+// ---
+  AttributeClaimer.prototype.release = release;
+  expect([...seen, handle.outerHTML]).toEqual([
+    '<span aria-label="Move" role="button" tabindex="0"></span>',
+    '<span aria-label="Move"></span>',
+  ]);
+});

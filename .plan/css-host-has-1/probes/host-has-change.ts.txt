@@ -1,0 +1,51 @@
+// The architect's probe, 2027-01-01: whether the sheets with a :has() draw a change of state in place.
+// Copy this file to a name without .txt. Run once per engine: node host-has-change.ts <chromium|firefox|webkit> <checkout with its packages installed> <cache directory>
+// Each case is drawn in state A, changed to B, and changed back to A. "to B" and "to A" count the pixels that differ from an
+// element that was built in that state; 0 is right. "A-B" counts those between the two states, and 0 there reads nothing.
+import { createRequire } from 'node:module'; import { resolve } from 'node:path'; import { pathToFileURL } from 'node:url';
+const [engine, checkout, cacheDir] = process.argv.slice(2); const tree = resolve(checkout), root = tree + '/packages/material-x/';
+const require = createRequire(tree + '/package.json'); const pw = await import(pathToFileURL(require.resolve('playwright')).href);
+const { createServer } = await import(tree + '/node_modules/vite/dist/node/index.js');
+const server = await createServer({ configFile: root + 'vite.config.ts', configLoader: 'native', root, cacheDir: resolve(cacheDir), logLevel: 'error', server: { port: 0, fs: { strict: false }, hmr: false, watch: null } });
+await server.listen(); const url = server.resolvedUrls.local[0];
+const mods = ['text-field/text-field','text-field/multiline-text-field','select/select','select/option','list/list','list/list-item','list/list-button-item','list/list-link-item','switch/switch','tabs/tabs','tabs/tab','tabs/link-tabs','tabs/link-tab','slider/slider'];
+const C = []; // name, markup, change: [slot,html] | attribute, forced colors
+const dot = (s, c = '#c00') => '<span slot="' + s + '" style="display:block;width:24px;height:24px;background:' + c + '">.</span>';
+const txt = (s) => '<span slot="' + s + '">Text</span>';
+for (const tag of ['mx-text-field','mx-multiline-text-field']) for (const o of ['', ' outlined']) {
+  for (const s of ['lead','trail']) C.push([tag + o + ' ' + s, '<' + tag + o + ' id=x value="v"><span slot=label>Label</span></' + tag + '>', dot(s)]);
+  for (const s of ['prefix','suffix','support','counter']) C.push([tag + o + ' ' + s, '<' + tag + o + ' id=x value="v"><span slot=label>Label</span></' + tag + '>', txt(s)]);
+  C.push([tag + o + ' label', '<' + tag + o + ' id=x value="v"></' + tag + '>', txt('label')]);
+  C.push([tag + o + ' label, empty', '<' + tag + o + ' id=x></' + tag + '>', txt('label')]); }
+for (const t of ['mx-text-field','mx-multiline-text-field','mx-select']) C.push([t + ' outlined, with a label', '<' + t + ' id=x value="v"><span slot=label>Label</span></' + t + '>', '@outlined']);
+for (const o of ['', ' outlined']) { C.push(['mx-select' + o + ' lead', '<mx-select' + o + ' id=x><span slot=label>Label</span></mx-select>', dot('lead')]); for (const s of ['label','support']) C.push(['mx-select' + o + ' ' + s, '<mx-select' + o + ' id=x></mx-select>', txt(s)]); }
+for (const tag of ['mx-list-item','mx-list-button-item','mx-list-link-item']) for (const s of ['overline','support','lead','trail','actions']) C.push([tag + ' ' + s, '<mx-list><' + tag + ' id=x href="#">Item</' + tag + '></mx-list>', s === 'overline' || s === 'support' ? txt(s) : dot(s)]);
+C.push(['mx-list-item support, with an overline', '<mx-list><mx-list-item id=x>Item' + txt('overline') + '</mx-list-item></mx-list>', txt('support')]);
+for (const tag of ['mx-list-button-item','mx-list-link-item']) for (const a of [' selected', ' disabled', ' selected disabled']) C.push([tag + a + ' actions, forced colors', '<mx-list><' + tag + a + ' id=x href="#">Item</' + tag + '></mx-list>', dot('actions'), true]);
+for (const a of ['selected','disabled']) C.push(['mx-list-button-item with actions ' + a + ', forced colors', '<mx-list><mx-list-button-item id=x>Item' + dot('actions') + '</mx-list-button-item></mx-list>', '@' + a, true]);
+C.push(['mx-list-button-item with actions and selected, disabled, forced colors', '<mx-list><mx-list-button-item id=x selected>Item' + dot('actions') + '</mx-list-button-item></mx-list>', '@disabled', true]);
+C.push(['mx-switch unselected-icon', '<mx-switch id=x></mx-switch>', dot('unselected-icon')], ['mx-switch checked, unselected-icon', '<mx-switch id=x checked></mx-switch>', dot('selected-icon')]);
+for (const v of ['primary','secondary']) for (const [cs, t] of [['mx-tabs','mx-tab'],['mx-link-tabs','mx-link-tab']]) { const w = (inner) => '<' + cs + ' variant=' + v + '><' + t + ' id=x href="#">' + inner + '</' + t + '><' + t + ' href="#b">Two</' + t + '></' + cs + '>';
+  C.push([t + ' ' + v + ' icon', w('One'), dot('icon')], [t + ' ' + v + ' icon, with a badge', w('One' + txt('badge')), dot('icon')], [t + ' ' + v + ' badge, with an icon', w('One' + dot('icon')), txt('badge')]); }
+C.push(['mx-tabs variant, with an icon and a badge', '<mx-tabs id=x><mx-tab>One' + dot('icon') + txt('badge') + '</mx-tab><mx-tab>Two</mx-tab></mx-tabs>', '@variant=secondary']);
+C.push(['mx-slider disabled, forced colors', '<mx-slider id=x value=40><span slot=label>L</span></mx-slider>', '@disabled', true], ['mx-slider disabled', '<mx-slider id=x value=40><span slot=label>L</span></mx-slider>', '@disabled'], ['mx-slider keyboard focus', '<mx-slider id=x value=40><span slot=label>L</span></mx-slider>', '!focus'], ['mx-slider keyboard focus, forced colors', '<mx-slider id=x value=40><span slot=label>L</span></mx-slider>', '!focus', true]);
+C.push(['CONTROL :host([l]) .host:has()::after', '<x-control id=x data-css="host" l></x-control>', '@on'], ['CONTROL .host:has()::after', '<x-control id=x l></x-control>', '@on']);
+const b = await (pw.default ?? pw)[engine].launch(); const cv = await b.newPage(); console.log(engine, b.version());
+const diff = (p, q) => cv.evaluate(async (d) => { const [a, c] = await Promise.all(d.map(async (x) => { const i = new Image(); i.src = 'data:image/png;base64,' + x; await i.decode(); const g = new OffscreenCanvas(i.width, i.height).getContext('2d'); g.drawImage(i, 0, 0); return g.getImageData(0, 0, i.width, i.height).data; })); let n = 0; for (let k = 0; k < a.length; k += 4) if (Math.abs(a[k]-c[k]) + Math.abs(a[k+1]-c[k+1]) + Math.abs(a[k+2]-c[k+2]) > 12) n++; return n; }, [p.toString('base64'), q.toString('base64')]);
+for (const fc of [false, true]) { const ctx = await b.newContext({ viewport: { width: 420, height: 200 }, reducedMotion: 'reduce', forcedColors: fc ? 'active' : 'none' }); const pg = await ctx.newPage();
+  await pg.route(url + 'probe', (r) => r.fulfill({ contentType: 'text/html', body: '<!doctype html><meta charset=utf-8><style>body{margin:16px;font:16px sans-serif}mx-text-field,mx-multiline-text-field,mx-select,mx-slider{width:300px}</style><button id=z style="position:fixed;bottom:0;left:0">z</button><div id=m></div>' }));
+  await pg.goto(url + 'probe');
+  await pg.evaluate(async ([ms]) => { for (const m of ms) await import('/src/' + m + '.ts');
+    customElements.define('x-control', class extends HTMLElement { connectedCallback() { const h = this.dataset.css ? ':host([l]) ' : ''; this.attachShadow({ mode: 'open' }).innerHTML = '<style>.host{position:relative;width:200px;height:60px;background:#eee}' + h + '.host:has(> .c.on)::after{content:"";position:absolute;inset:5px;background:green}</style><div class=host><div class=c>c</div></div>'; this.shadowRoot.querySelector('.c').classList.toggle('on', this.hasAttribute('on')); } static observedAttributes = ['on']; attributeChangedCallback(n, o, v) { this.shadowRoot?.querySelector('.c').classList.toggle('on', v !== null); } });
+  }, [mods]);
+  const wait = async () => { await pg.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)))); await pg.waitForTimeout(450); };
+  const shot = async () => { await wait(); return pg.screenshot({ caret: 'hide' }); };
+  const set = async (ch, on) => { if (ch === '!focus') { await pg.evaluate(() => z.focus()); if (on) { await pg.keyboard.press('Shift+Tab'); if (!(await pg.evaluate(() => document.activeElement === x))) { await pg.evaluate(() => z.focus()); await pg.keyboard.press('Tab'); } } return; }
+    await pg.evaluate(([ch, on]) => { const x = document.getElementById('x'); if (ch[0] === '@') { const [n, v = ''] = ch.slice(1).split('='); on ? x.setAttribute(n, v) : x.removeAttribute(n); } else if (on) { const t = document.createElement('template'); t.innerHTML = ch; t.content.firstChild.dataset.added = ''; x.append(t.content); } else x.querySelector('[data-added]').remove(); }, [ch, on]); };
+  const mount = async (html, ch, on) => { await pg.evaluate(() => { m.textContent = ''; }); if (!on || ch === '!focus') { await pg.evaluate((h) => { m.innerHTML = h; }, html); if (on) { await wait(); await set(ch, true); } return; }
+    await pg.evaluate(([h, ch]) => { const t = document.createElement('template'); t.innerHTML = h; const x = t.content.querySelector('#x'); if (ch[0] === '@') { const [n, v = ''] = ch.slice(1).split('='); x.setAttribute(n, v); } else x.insertAdjacentHTML('beforeend', ch); m.append(t.content); }, [html, ch]); };
+  for (const [name, html, ch, f = false] of C) { if (f !== fc) continue; try { await pg.evaluate(() => z.focus()); await pg.evaluate(() => z.blur());
+    await mount(html, ch, true); const B = await shot(); if (ch === '!focus') await set(ch, false); await pg.evaluate(() => document.activeElement?.blur()); await mount(html, ch, false); const A = await shot(); await set(ch, true); const B2 = await shot(); await set(ch, false); if (ch === '!focus') await pg.evaluate(() => z.blur()); const A2 = await shot();
+    const [s, tb, ta] = [await diff(A, B), await diff(B, B2), await diff(A, A2)]; console.log((tb || ta ? 'DIFF ' : s ? 'ok   ' : 'NONE ') + name + ' | A-B ' + s + ' | to B ' + tb + ' | to A ' + ta); } catch (e) { console.log('ERR  ' + name + ' ' + String(e).slice(0, 200)); } }
+  await ctx.close(); }
+await b.close(); await server.close(); process.exit(0);

@@ -1,0 +1,26 @@
+// The architect's probe, 2027-01-01: which rules with a :has() an engine draws when the state in the :has() changes.
+// Copy this file to a name without .txt. Run: node host-has-forms.ts <chromium|firefox|webkit> <checkout with its packages installed>
+// "change" is the color at the box's middle after the state came, "fresh" in an element built with it. Green is right.
+import { createRequire } from 'node:module'; import { pathToFileURL } from 'node:url';
+const [engine, tree] = process.argv.slice(2); const require = createRequire(tree + '/package.json'); const pw = await import(pathToFileURL(require.resolve('playwright')).href);
+const F = { 
+ 'x:has()::after': '.host:has(.on)::after{content:"";position:absolute;inset:0;background:lime}',
+ ':host x:has()::after': ':host .host:has(.on)::after{content:"";position:absolute;inset:0;background:lime}',
+ ':host([l]) x:has()::after': ':host([l]) .host:has(.on)::after{content:"";position:absolute;inset:0;background:lime}',
+ ':host([l]) x:has()::after, always there': ':host([l]) .host::after{content:"";position:absolute;inset:0} :host([l]) .host:has(.on)::after{background:lime}',
+ ':host([l]) x:has()': ':host([l]) .host:has(.on){background:lime}',
+ ':host([l]) x:has() y': ':host([l]) .host:has(.on) .c{background:lime}',
+ ':host([l]) x:has(+ y)': ':host([l]) .p:has(+ .on){background:lime}',
+ ':host([l]) { x:has() }, nested': ':host([l]){.host:has(.on){background:lime}}',
+ ':host([l]) .w x:has()': ':host([l]) .w .host:has(.on){background:lime}',
+ 'x:has(), undone for other hosts': '.host:has(.on){background:lime} :host(:not([l])) .host{background:none}',
+ 'x:has(), undone for this host': '.host:has(.on){background:lime} :host([l]) .host{background:none}',
+ ':host:has()': ':host:has(.on){background:lime}',
+ ':host:has() x': ':host:has(.on) .host{background:lime}',
+ ':host(:has())': ':host(:has(.l)) .host{background:lime}',
+};
+const b = await (pw.default ?? pw)[engine].launch(); console.log(engine, b.version()); const pg = await b.newPage({ viewport: { width: 100, height: 60 } }); const cv = await b.newPage();
+const at = async () => { await pg.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)))); await pg.waitForTimeout(100); const d = (await pg.screenshot()).toString('base64'); return cv.evaluate(async (x) => { const i = new Image(); i.src = 'data:image/png;base64,' + x; await i.decode(); const g = new OffscreenCanvas(100, 60).getContext('2d'); g.drawImage(i, 0, 0); const p = g.getImageData(50, 45, 1, 1).data; return p[1] > 200 && p[0] < 60 ? 'green' : 'not'; }, d); };
+const put = (css, on) => pg.evaluate(([css, on]) => { document.body.innerHTML = '<div id=h l></div>'; document.body.style.margin = 0; const r = h.attachShadow({ mode: 'open' }); r.innerHTML = '<style>:host{display:block;width:100px;height:60px}.host{position:relative;width:100px;height:60px}.c,.p{position:absolute;inset:0}.c:not(.q){z-index:0}' + css + '</style><div class=w><div class=host><div class=p></div><div class="c' + (on ? ' on' : '') + '"></div></div></div>'; }, [css, on]);
+for (const n in F) { await put(F[n], true); const fresh = await at(); await put(F[n], false); const before = await at(); await pg.evaluate(() => h.shadowRoot.querySelector('.c').classList.add('on')); const change = await at(); await pg.evaluate(() => h.shadowRoot.querySelector('.c').classList.remove('on')); const back = await at(); console.log(n.padEnd(44), 'before', before, '| change', change, '| fresh', fresh, '| back', back); }
+await b.close();

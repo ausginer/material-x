@@ -106,12 +106,16 @@ function present(value: string | null): string | null {
 }
 
 /**
- * Registers `target`, the element's accessible control, as the anchor that
- * reported validation messages point at. Sets the component's own
- * `aria-invalid` to `"true"` while `error` is set, and its own `aria-required`
- * to `"true"` while `required` is set. If `useARIA` mirrors the host to
- * `target`, a host's `aria-invalid` or `aria-required` comes first. Sets no
- * custom state.
+ * Announces a {@link Validatable} element's `error` and `required` on its
+ * accessible control, and points the validation message that the browser
+ * reports at that control. Use it for an element whose control is in its shadow
+ * tree, where assistive technology doesn't read the host's two attributes.
+ *
+ * It sets the component's own `aria-invalid` to `"true"` while `error` is set,
+ * and its own `aria-required` to `"true"` while `required` is set. If `useARIA`
+ * mirrors the host to `target`, a host's `aria-invalid` or `aria-required`
+ * comes first. It sets no custom state, so a component that styles one sets it
+ * itself.
  *
  * @param host - The form-associated element.
  * @param target - The element's accessible control in its shadow tree.
@@ -121,12 +125,15 @@ export function useValidatable(
   target: HTMLElement,
 ): void;
 /**
- * For an element that is its own accessible control: sets its internals'
- * `ariaInvalid` to `"true"` while `error` is set, and their `ariaRequired` to
- * `"true"` while `required` is set. The host's `aria-invalid` and
- * `aria-required` attributes come first, as the platform reads an attribute
- * before the internals. Reported validation messages point at `anchor`. Sets
- * no custom state.
+ * Announces a {@link Validatable} element's `error` and `required` on the
+ * element itself, and points the validation message that the browser reports at
+ * `anchor`. Use it for an element that is its own accessible control.
+ *
+ * It sets the internals' `ariaInvalid` to `"true"` while `error` is set, and
+ * their `ariaRequired` to `"true"` while `required` is set. The host's
+ * `aria-invalid` and `aria-required` attributes come first, as the platform
+ * reads an attribute before the internals. It sets no custom state, so a
+ * component that styles one sets it itself.
  *
  * @param host - The form-associated element.
  * @param target - The host's `ElementInternals`.

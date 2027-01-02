@@ -1,0 +1,411 @@
+What a row of #671 reads when WebKit frees memory while the command that changes the setting is on its way to the page.
+Read by the architect on 2027-01-02, at ed388116c with ../probes/command-in-flight.patch.txt. Playwright's WebKit 27.2 (revision 2388), Linux, the development container with a limit of 20 GB. Other sessions worked at the same time.
+The test "should print the times" always fails, so a run without a miss has 1 failed and 4 passed.
+
+Misses of the two rows, by run. "off" is WEBKIT_DISABLE_MEMORY_PRESSURE_MONITOR=1.
+
+mode         handling  runs  missed changes
+held         on        1     2 of 2
+held         off       2     0 of 4
+held-again   on        1     0 of 2
+held-again   off       1     0 of 2
+light        on        1     2 of 2   (run A below: the container's memory wasn't read)
+light        on        4     0 of 8   (the transcript of one wasn't kept)
+light        off       2     0 of 4
+light-again  on        1     0 of 2
+
+"page cache filled": a process of the probe read files meanwhile, to bring the container's memory to its limit.
+An earlier run of "held" didn't keep the 1800 MB alive, so it isn't counted.
+
+## The failure in CI
+run 53230633738, job 164842872483 (webkit), 2027-01-02, the merge queue's commit 552514bd1 for #1414
+mx-linear-progress-indicator wavy > should follow no preference for a new element in a microtask that the p…
+AssertionError: at the reading {"matches of the page’s query":false,"matches of a new query":false,"--_motion on the root":"0","--_motion on the element":"0"}, a frame later {"matches of the page’s query":false,"matches of a new query":false,"--_motion on the root":"0","--_motion on the element":"0"}: expected 'head1, tail1, head2, tail2' to be 'head1, tail1, head2, tail2, phase' // Object.is equality
+Test Files  1 failed | 315 passed | 4 skipped (320)
+Tests  1 failed | 14700 passed | 2 expected fail | 1127 skipped (15830)
+
+## Run A: light, memory pressure handling on. Only these lines were kept. Load 57 on 12 cores, anon 12355 MB before
+× should follow reduce for a new element in a microtask that the p… 33847ms
+× should follow no preference for a new element in a microtask that the p… 33777ms
+AssertionError: at the reading {"matches of the page’s query":true,"matches of a new query":true,"--_motion on the root":"","--_motion on the element":""}, a frame later {"matches of the page’s query":true,"matches of a new query":true,"--_motion on the root":"","--_motion on the element":""}: expected 'head1, tail1, head2, tail2, phase' to be 'head1, tail1, head2, tail2' // Object.is equality
+AssertionError: at the reading {"matches of the page’s query":false,"matches of a new query":false,"--_motion on the root":"0","--_motion on the element":"0"}, a frame later {"matches of the page’s query":false,"matches of a new query":false,"--_motion on the root":"0","--_motion on the element":"0"}: expected 'head1, tail1, head2, tail2' to be 'head1, tail1, head2, tail2, phase' // Object.is equality
+
+## timing: the whole file without the wait, 42 rows passed. Only these lines were kept. Load 51 to 56
+timing:        n / min / median / max: from the style computation to the change 119 / 7 / 42 / 665 ms
+timing-again:  n / min / median / max: from the last style computation to the change 119 / 0 / 16 / 356 ms
+
+## light; memory pressure handling on; page cache filled; anon 11674 MB before; exit 1
+container memory in use, % of its limit, about each second: 81 81 76 72 73 65 69 71 74 73 72 75 78 82 84 84 87 88 89 90 90 90 91 86 86 87 89 87 87 87 89 91 92 90 86 88 90 91 93 93 93 94 96 95 94 93 95 96 97 95 95 95 89 90 91 92 87 88 89 85 86 87 88 89 87 89 88 90 93 95 92 95 97 96 97
+ 02:47:22 up 1 day,  4:16,  0 users,  load average: 35.94, 46.21, 45.42
+
+ RUN  v5.1.0 <worktree>/packages/material-x
+
+ ❯ |browser/webkit (webkit)| tests/zz-671.browser.test.ts (5 tests | 1 failed) 73745ms
+   ❯ timing (1)
+     × should print the times 907ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |browser/webkit (webkit)| tests/zz-671.browser.test.ts:321 > timing > should print the times
+Error: n / min / median / max: first computation to change 5 / 10 / 33037 / 33175 ms; last computation to change 5 / 10 / 33037 / 33175 ms; computations 5 / 1 / 1 / 1; last computation to the page's first sight of the change []
+ ❯ tests/zz-671.browser.test.ts:324:15
+
+
+
+Trace:
+  step   locator         start  duration  location
+  hover  locator('div')   +7ms     196ms  tests/support/browser-setup.ts:77:19
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 4 passed (5)
+   Start at  02:47:28
+   Duration  77.89s (tests 96%, worker 3%)
+
+## light; memory pressure handling off; page cache filled; anon 12620 MB before; exit 1
+container memory in use, % of its limit, about each second: 90 90 92 94 96 94 91 92 93 94 94 95 97 99 96 97 98 98 99 97 98 98 99 99 100 99 99 99 97 98 99 99 99 98 94 92 93 95 94 93 95 95 89 89 91 91 93 94 94 94 95 92 91 92 89 85 86 87 85 87 88 87 87 86 83 84 86 85 87 87 84 86 87 88 87 86 89 89
+ 02:48:49 up 1 day,  4:17,  0 users,  load average: 36.83, 43.85, 44.65
+
+ RUN  v5.1.0 <worktree>/packages/material-x
+
+ ❯ |browser/webkit (webkit)| tests/zz-671.browser.test.ts (5 tests | 1 failed) 75359ms
+   ❯ timing (1)
+     × should print the times 1151ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |browser/webkit (webkit)| tests/zz-671.browser.test.ts:321 > timing > should print the times
+Error: n / min / median / max: first computation to change 5 / 25 / 33075 / 33202 ms; last computation to change 5 / 25 / 33075 / 33200 ms; computations 5 / 1 / 1 / 1; last computation to the page's first sight of the change []
+ ❯ tests/zz-671.browser.test.ts:324:15
+
+
+
+Trace:
+  step   locator         start  duration  location
+  hover  locator('div')  +30ms     236ms  tests/support/browser-setup.ts:77:19
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 4 passed (5)
+   Start at  02:48:56
+   Duration  80.73s (tests 96%, worker 4%)
+
+## light-again; memory pressure handling on; page cache filled; anon 12541 MB before; exit 1
+container memory in use, % of its limit, about each second: 86 88 89 91 94 97 95 93 94 92 93 92 93 94 92 89 90 91 91 92 92 84 85 86 87 89 91 92 93 93 95 96 97 99 99 97 99 99 99 97 98 97 97 97 92 88 89 90 90 90 92 87 83 82 83 84 86 87 90 90 90 91 93 92 92 93 91 88 81 82 82 78 76 78 80 81 82 75 76
+ 02:50:20 up 1 day,  4:19,  0 users,  load average: 48.70, 45.87, 45.29
+
+ RUN  v5.1.0 <worktree>/packages/material-x
+
+ ❯ |browser/webkit (webkit)| tests/zz-671.browser.test.ts (5 tests | 1 failed) 74037ms
+   ❯ timing (1)
+     × should print the times 983ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |browser/webkit (webkit)| tests/zz-671.browser.test.ts:321 > timing > should print the times
+Error: n / min / median / max: first computation to change 5 / 19 / 33061 / 33309 ms; last computation to change 5 / 19 / 144 / 33309 ms; computations 5 / 1 / 6 / 79218; last computation to the page's first sight of the change [6,16,41,161]
+ ❯ tests/zz-671.browser.test.ts:324:15
+
+
+
+Trace:
+  step   locator         start  duration  location
+  hover  locator('div')  +10ms     284ms  tests/support/browser-setup.ts:77:19
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 4 passed (5)
+   Start at  02:50:28
+   Duration  79.20s (tests 96%, worker 4%)
+
+## held; memory pressure handling off; anon 10296 MB before; exit 1
+container memory in use, % of its limit, about each second: 74 75 76 79 72 72 74 75 76 78 78 80 86 92 91 94 96 97 99 97 91 88 90 93 91 91 93 93 94 95 96 98 98 99 99 99 98 99 99 99 99 97 96 97 97 97 96 91 86 86 86 86 87 88 90 91 91 89 89 92 92 93 90 88 89 91 92 93 94 97 98 98 98 99 98 97 93 93 95 95 94 91
+ 02:51:50 up 1 day,  4:20,  0 users,  load average: 52.07, 48.14, 46.18
+
+ RUN  v5.1.0 <worktree>/packages/material-x
+
+ ❯ |browser/webkit (webkit)| tests/zz-671.browser.test.ts (5 tests | 1 failed) 73992ms
+   ❯ timing (1)
+     × should print the times 1080ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |browser/webkit (webkit)| tests/zz-671.browser.test.ts:321 > timing > should print the times
+Error: n / min / median / max: first computation to change 5 / 25 / 33061 / 33333 ms; last computation to change 5 / 25 / 33060 / 33333 ms; computations 5 / 1 / 1 / 1; last computation to the page's first sight of the change []
+ ❯ tests/zz-671.browser.test.ts:324:15
+
+
+
+Trace:
+  step   locator         start  duration  location
+  hover  locator('div')  +27ms     179ms  tests/support/browser-setup.ts:77:19
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 4 passed (5)
+   Start at  02:51:59
+   Duration  80.12s (tests 95%, import 3%, worker 3%)
+
+## held-again; memory pressure handling off; anon 11889 MB before; exit 1
+container memory in use, % of its limit, about each second: 80 80 81 83 82 85 85 84 84 84 79 85 90 89 92 94 94 93 92 95 96 95 96 97 95 96 98 97 98 98 99 99 99 98 94 90 88 78 78 80 81 81 83 85 85 85 87 89 91 93 94 93 94 92 93 92 93 94 95 94 94 94 95 89 88 88 88 88 88 90 90 89 86 87 90 90 92 93 93 89 78
+ 02:53:22 up 1 day,  4:22,  0 users,  load average: 43.82, 46.49, 45.78
+
+ RUN  v5.1.0 <worktree>/packages/material-x
+
+ ❯ |browser/webkit (webkit)| tests/zz-671.browser.test.ts (5 tests | 1 failed) 74653ms
+   ❯ timing (1)
+     × should print the times 801ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |browser/webkit (webkit)| tests/zz-671.browser.test.ts:321 > timing > should print the times
+Error: n / min / median / max: first computation to change 5 / 38 / 33039 / 33209 ms; last computation to change 5 / 14 / 25 / 33209 ms; computations 5 / 1 / 10 / 86640; last computation to the page's first sight of the change [4,12,16]
+ ❯ tests/zz-671.browser.test.ts:324:15
+
+
+
+Trace:
+  step   locator         start  duration  location
+  hover  locator('div')   +4ms     217ms  tests/support/browser-setup.ts:77:19
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 4 passed (5)
+   Start at  02:53:29
+   Duration  80.95s (tests 95%, worker 3%, import 3%)
+
+## held; memory pressure handling on; anon 11007 MB before; exit 1
+container memory in use, % of its limit, about each second: 77 78 78 81 83 84 85 86 85 79 85 89 85 87 88 88 91 92 92 90 85 82 84 86 89 90 88 89 88 90 91 92 95 94 94 93 93 95 96 96 94 93 96 97 97 97 97 95 91 93 94 96 99 99 99 99 99 99 99 86 88 88 86 87 87 88 89 91 92 92 93 93 86 87 82 84 86 86 87 74
+ 02:55:17 up 1 day,  4:24,  0 users,  load average: 44.81, 46.18, 45.76
+
+ RUN  v5.1.0 <worktree>/packages/material-x
+
+ ❯ |browser/webkit (webkit)| tests/zz-671.browser.test.ts (5 tests | 3 failed) 73831ms
+   ❯ #671 an element connected at a change of reduced motion (2)
+     ❯ mx-linear-progress-indicator wavy (2)
+       × should follow reduce for a new element in a microtask that the p… 34041ms
+       × should follow no preference for a new element in a microtask that the p… 33584ms
+   ❯ timing (1)
+     × should print the times 436ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |browser/webkit (webkit)| tests/zz-671.browser.test.ts:292 > #671 an element connected at a change of reduced motion > mx-linear-progress-indicator wavy > should follow reduce for a new element in a microtask that the p…
+AssertionError: at the reading {"matches of the page’s query":true,"matches of a new query":true,"--_motion on the root":"","--_motion on the element":""}, a frame later {"matches of the page’s query":true,"matches of a new query":true,"--_motion on the root":"","--_motion on the element":""}: expected 'head1, tail1, head2, tail2, phase' to be 'head1, tail1, head2, tail2' // Object.is equality
+
+Expected: [32m"head1, tail1, head2, tail2"[39m
+Received: [31m"head1, tail1, head2, tail2[7m, phase[27m"[39m
+
+ ❯ tests/zz-671.browser.test.ts:300:34
+    298|         );
+    299|
+    300|         expect(reading, message).toBe(kind.reduced);
+       |                                  ^
+    301|       });
+    302|
+
+
+Trace:
+  step   locator         start  duration  location
+  hover  locator('div')   +2ms     329ms  tests/support/browser-setup.ts:77:19
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  |browser/webkit (webkit)| tests/zz-671.browser.test.ts:304 > #671 an element connected at a change of reduced motion > mx-linear-progress-indicator wavy > should follow no preference for a new element in a microtask that the p…
+AssertionError: at the reading {"matches of the page’s query":false,"matches of a new query":false,"--_motion on the root":"0","--_motion on the element":"0"}, a frame later {"matches of the page’s query":false,"matches of a new query":false,"--_motion on the root":"0","--_motion on the element":"0"}: expected 'head1, tail1, head2, tail2' to be 'head1, tail1, head2, tail2, phase' // Object.is equality
+
+Expected: [32m"head1, tail1, head2, tail2[7m, phase[27m"[39m
+Received: [31m"head1, tail1, head2, tail2"[39m
+
+ ❯ tests/zz-671.browser.test.ts:313:36
+    311|           );
+    312|
+    313|           expect(reading, message).toBe(kind.plain);
+       |                                    ^
+    314|         },
+    315|       );
+
+
+Trace:
+  step   locator         start  duration  location
+  hover  locator('div')  +17ms     209ms  tests/support/browser-setup.ts:77:19
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  |browser/webkit (webkit)| tests/zz-671.browser.test.ts:321 > timing > should print the times
+Error: n / min / median / max: first computation to change 5 / 17 / 33056 / 33298 ms; last computation to change 5 / 17 / 33056 / 33300 ms; computations 5 / 1 / 1 / 1; last computation to the page's first sight of the change []
+ ❯ tests/zz-671.browser.test.ts:324:15
+
+
+
+Trace:
+  step   locator         start  duration  location
+  hover  locator('div')  +14ms     126ms  tests/support/browser-setup.ts:77:19
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  3 failed | 2 passed (5)
+   Start at  02:55:24
+   Duration  79.02s (tests 95%, worker 3%, import 2%)
+
+## held-again; memory pressure handling on; anon 11283 MB before; exit 1
+container memory in use, % of its limit, about each second: 76 77 79 81 82 81 82 82 81 83 89 92 94 90 90 89 90 91 94 95 96 97 97 98 98 95 95 96 92 93 93 92 92 93 93 94 94 94 94 89 90 92 92 92 93 92 93 93 93 93 94 95 96 97 97 97 96 94 93 90 91 92 93 94 92 91 92 93 94 95 96 96 96 97 90 91 91 91 91
+ 02:56:46 up 1 day,  4:25,  0 users,  load average: 39.32, 44.48, 45.23
+
+ RUN  v5.1.0 <worktree>/packages/material-x
+
+ ❯ |browser/webkit (webkit)| tests/zz-671.browser.test.ts (5 tests | 1 failed) 72387ms
+   ❯ timing (1)
+     × should print the times 483ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |browser/webkit (webkit)| tests/zz-671.browser.test.ts:321 > timing > should print the times
+Error: n / min / median / max: first computation to change 5 / 34 / 33092 / 33207 ms; last computation to change 5 / 16 / 62 / 33207 ms; computations 5 / 1 / 7 / 99511; last computation to the page's first sight of the change [9,9]
+ ❯ tests/zz-671.browser.test.ts:324:15
+
+
+
+Trace:
+  step   locator         start  duration  location
+  hover  locator('div')  +21ms     151ms  tests/support/browser-setup.ts:77:19
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 4 passed (5)
+   Start at  02:56:52
+   Duration  77.66s (tests 95%, worker 2%, import 2%)
+
+## held; memory pressure handling off; anon 9601 MB before; exit 1
+container memory in use, % of its limit, about each second: 70 73 76 78 80 74 75 69 72 78 80 81 84 86 87 90 90 87 88 89 90 91 91 92 90 86 86 87 88 85 85 87 88 90 92 95 96 97 96 97 98 97 91 88 90 87 84 86 87 90 92 95 97 100 94 97 99 99 98 92 94 88 91 94 94 95 93 91 92 88 82 79 82 83 78 81 86 87 87 69
+ 02:58:12 up 1 day,  4:26,  0 users,  load average: 34.63, 41.67, 44.16
+
+ RUN  v5.1.0 <worktree>/packages/material-x
+
+ ❯ |browser/webkit (webkit)| tests/zz-671.browser.test.ts (5 tests | 1 failed) 72831ms
+   ❯ timing (1)
+     × should print the times 384ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |browser/webkit (webkit)| tests/zz-671.browser.test.ts:321 > timing > should print the times
+Error: n / min / median / max: first computation to change 5 / 9 / 33037 / 33209 ms; last computation to change 5 / 9 / 33037 / 33209 ms; computations 5 / 1 / 1 / 1; last computation to the page's first sight of the change []
+ ❯ tests/zz-671.browser.test.ts:324:15
+
+
+
+Trace:
+  step   locator         start  duration  location
+  hover  locator('div')   +4ms      95ms  tests/support/browser-setup.ts:77:19
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 4 passed (5)
+   Start at  02:58:17
+   Duration  78.06s (tests 95%, worker 3%, import 2%)
+
+## light; memory pressure handling on; anon 6809 MB before; exit 1; page cache filled from the start
+container memory in use, % of its limit, about each second: 59 62 64 67 69 72 74 74 71 72 74 75 77 79 82 85 87 88 89 90 87 87 88 86 87 86 84 86 86 87 87 86 88 89 89 89 91 91 90 91 92 92 93 93 93 93 93 87 88 89 89 88 88 87 87 87 88 90 93 91 89 91 89 89 88 89 83 87 89 90 92 93 90 89 92 92
+ 03:00:06 up 1 day,  4:28,  0 users,  load average: 29.66, 38.29, 42.69
+
+ RUN  v5.1.0 <worktree>/packages/material-x
+
+ ❯ |browser/webkit (webkit)| tests/zz-671.browser.test.ts (5 tests | 1 failed) 73477ms
+   ❯ timing (1)
+     × should print the times 530ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |browser/webkit (webkit)| tests/zz-671.browser.test.ts:321 > timing > should print the times
+Error: n / min / median / max: first computation to change 5 / 13 / 33037 / 33215 ms; last computation to change 5 / 13 / 33037 / 33215 ms; computations 5 / 1 / 1 / 1; last computation to the page's first sight of the change []
+ ❯ tests/zz-671.browser.test.ts:324:15
+
+
+
+Trace:
+  step   locator         start  duration  location
+  hover  locator('div')   +4ms     113ms  tests/support/browser-setup.ts:77:19
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 4 passed (5)
+   Start at  03:00:11
+   Duration  77.24s (tests 97%, worker 2%)
+
+## light; memory pressure handling off; anon 12092 MB before; exit 1; page cache filled from the start
+container memory in use, % of its limit, about each second: 89 90 91 92 93 94 94 89 85 87 82 83 85 86 85 86 86 84 84 85 85 85 77 74 76 75 76 79 81 81 82 84 84 78 72 74 76 76 79 81 81 79 75 77 78 80 82 83 85 87 88 88 86 82 82 83 83 85 85 81 82 84 85 83 84 86 86 86 86 82 82 83 84 81 81
+ 03:01:30 up 1 day,  4:30,  0 users,  load average: 37.94, 39.49, 42.77
+
+ RUN  v5.1.0 <worktree>/packages/material-x
+
+ ❯ |browser/webkit (webkit)| tests/zz-671.browser.test.ts (5 tests | 1 failed) 71107ms
+   ❯ timing (1)
+     × should print the times 492ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |browser/webkit (webkit)| tests/zz-671.browser.test.ts:321 > timing > should print the times
+Error: n / min / median / max: first computation to change 5 / 18 / 33038 / 33135 ms; last computation to change 5 / 18 / 33038 / 33135 ms; computations 5 / 1 / 1 / 1; last computation to the page's first sight of the change []
+ ❯ tests/zz-671.browser.test.ts:324:15
+
+
+
+Trace:
+  step   locator         start  duration  location
+  hover  locator('div')   +4ms     193ms  tests/support/browser-setup.ts:77:19
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 4 passed (5)
+   Start at  03:01:35
+   Duration  74.70s (tests 97%, worker 3%)
+
+## light; memory pressure handling on; anon 9766 MB before; exit 1; page cache filled from the start
+container memory in use, % of its limit, about each second: 78 74 74 76 78 79 79 80 80 82 83 84 85 86 86 80 81 81 83 83 83 84 83 84 86 87 87 87 87 87 87 88 87 87 87 87 76 77 77 78 78 79 79 78 78 80 80 79 79 79 79 79 79 80 79 77 73 74 77 77 77 77 78 78 80 81 76 78 78 76 76 77 77 78 79 79 80
+ 03:02:53 up 1 day,  4:31,  0 users,  load average: 33.45, 37.51, 41.79
+
+ RUN  v5.1.0 <worktree>/packages/material-x
+
+ ❯ |browser/webkit (webkit)| tests/zz-671.browser.test.ts (5 tests | 1 failed) 72657ms
+   ❯ timing (1)
+     × should print the times 592ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |browser/webkit (webkit)| tests/zz-671.browser.test.ts:321 > timing > should print the times
+Error: n / min / median / max: first computation to change 5 / 11 / 33034 / 33198 ms; last computation to change 5 / 11 / 33034 / 33198 ms; computations 5 / 1 / 1 / 1; last computation to the page's first sight of the change []
+ ❯ tests/zz-671.browser.test.ts:324:15
+
+
+
+Trace:
+  step   locator         start  duration  location
+  hover  locator('div')   +4ms     189ms  tests/support/browser-setup.ts:77:19
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 4 passed (5)
+   Start at  03:02:59
+   Duration  77.01s (tests 97%, worker 3%)

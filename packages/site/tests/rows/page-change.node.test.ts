@@ -79,7 +79,10 @@ describe.skipIf(ENGINE === 'firefox')('PC1: the first frame', () => {
     } finally {
       await context.close();
     }
-  });
+    // Three pages one after another, which took up to 22 s in WebKit on a busy
+    // machine. A page that never comes ends the row first, because Playwright
+    // waits 30 s for it (#1375).
+  }, 120_000);
 });
 
 /** An animation of the document on a pseudo-element of a view transition. */

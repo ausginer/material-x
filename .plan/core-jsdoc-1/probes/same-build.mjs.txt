@@ -1,0 +1,8 @@
+import {createRequire} from 'node:module';import {readFile,readdir} from 'node:fs/promises';
+const [root,a,b]=process.argv.slice(2);const ts=createRequire(root+'/package.json')('typescript');
+const strip=(n,x)=>ts.createPrinter({removeComments:true}).printFile(ts.createSourceFile(n,x,ts.ScriptTarget.ESNext,true));
+const list=async d=>(await readdir(d,{recursive:true})).filter(f=>/\.(js|d\.ts)$/.test(f)).sort();
+const A=await list(a),B=await list(b);console.log('files',A.length,B.length,'same list',JSON.stringify(A)===JSON.stringify(B));
+let same=0,left=0,raw=0;const diff=[];for(const f of A){const x=await readFile(a+'/'+f,'utf8'),y=await readFile(b+'/'+f,'utf8');if(x===y)raw++;if(strip(f,x)===strip(f,y))same++;else diff.push(f);if(/^\s*(\/\*|\/\/(?!#))/m.test(strip(f,y)))left++}
+console.log('equal without comments:',same,'of',A.length,'; different:',diff.join(' ')||'none','; equal with comments:',raw,'; files with a comment left:',left);
+const f='utils/Typeahead.js';const y=await readFile(b+'/'+f,'utf8');console.log('control, Typeahead.js with its delay of 500 changed to 501, equal:',strip(f,await readFile(a+'/'+f,'utf8'))===strip(f,y.replace(/500|5e2/,'501')));

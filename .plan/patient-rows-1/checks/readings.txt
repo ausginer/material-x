@@ -1,0 +1,117 @@
+The readings of #1375 and #1376, 2027-01-01, in Chromium, on 12 cores shared with other sessions (a load of about 30 to 55).
+The probe is probes/rows.config.mts.txt. Each run reads one build of the site at 6f0d77d17, whose sources this unit doesn't change.
+"base" is the rows' files at 6f0d77d17. The rows that a run skips are left out.
+
+== The eight changed files, by their own run with fresh builds: 601 passed, 1 failed
+The failure is a row of CC4 that the unit doesn't change, with #1075's message: "expected false to be true".
+   should draw as selected only the tab of the section shown in each frame of a load of #accessibility-title that arrives in parts, with the script held
+
+== late: each file under pagefind/ 1.5 s late, the repaired rows
+ ✓ |rows| tests/rows/search.node.test.ts:101 > G2: Pagefind's files > should not be requested before search first opens 4843ms
+ ✓ |rows| tests/rows/api.node.test.ts:103 > AL2: the search > should find the page by a package that it lists, with the label API 12694ms
+ ✓ |rows| tests/rows/roadmap.node.test.ts:717 > RM11: search > should find /roadmap/ by a word of an entry's summary alone, in the section Roadmap 12933ms
+ ✓ |rows| tests/rows/highlight.node.test.ts:383 > SH4: the text stays as it is > should let search find a word of the code and show its line unbroken 17082ms
+ ✓ |rows| tests/rows/search.node.test.ts:196 > G9: results from content only > should find a page by a word of its content, as a link under the base with its title, section and excerpt 14500ms
+ ✓ |rows| tests/rows/components.node.test.ts:4567 > CG2: search > should find /material-x/components/buttons/ by a word of its summary, in the section Components 15149ms
+ ✓ |rows| tests/rows/search.node.test.ts:221 > G9: results from content only > should find "Storybook", which is in every page's chrome, only in the content that has it 11935ms
+ ✓ |rows| tests/rows/search.node.test.ts:255 > SR3: the words of Home and Get started > should find a word that is only in Get started's pnpm tab 10858ms
+ ✓ |rows| tests/rows/components.node.test.ts:4576 > CG2: search > should find no component page by a word of its code or its token tables 23769ms
+ ✓ |rows| tests/rows/search.node.test.ts:255 > SR3: the words of Home and Get started > should find a word that is only in Home's Why band 11479ms
+ ✓ |rows| tests/rows/search.node.test.ts:276 > RC5: a component by the name of the one that it replaced > should list /material-x/components/navigation-rail/ for navigation drawer 13211ms
+ ✓ |rows| tests/rows/search.node.test.ts:276 > RC5: a component by the name of the one that it replaced > should list /material-x/components/button-groups/ for segmented buttons 12616ms
+ ✓ |rows| tests/rows/search.node.test.ts:310 > G10: Enter follows the first result > should load the first result on Enter in the field 13035ms
+ ✓ |rows| tests/rows/search.node.test.ts:326 > G10: Enter follows the first result > should stay on the page on Enter during a composition, and load the first result on Enter after it (#1095) 12090ms
+ ✓ |rows| tests/rows/search.node.test.ts:357 > G10: Enter follows the first result > should stay on the page on an Enter that only its key code gives to a composition (#1095) 12395ms
+ ✓ |rows| tests/rows/search.node.test.ts:450 > G12: excerpt as text > should show markup in the content as text, with no element for it 10731ms
+      Tests  16 passed | 523 skipped (539)
+ ✓ |rows| tests/rows/spec-page.node.test.ts:1020 > SP13: search > should find navigation-rail by a word of its article alone, in the section Spec 12298ms
+ ✓ |rows| tests/rows/spec-page.node.test.ts:1027 > SP13: search > should find a page by the full name of a token in a table, and of one that a table leaves out (repo:RD-289) 22818ms
+      Tests  2 passed | 131 skipped (133)
+== base,late: the same, the rows before the repair
+ × |rows| tests/rows/api.node.test.ts:102 > AL2: the search > should find the page by a package that it lists, with the label API 5589ms
+ × |rows| tests/rows/roadmap.node.test.ts:716 > RM11: search > should find /roadmap/ by a word of an entry's summary alone, in the section Roadmap 4663ms
+ × |rows| tests/rows/highlight.node.test.ts:382 > SH4: the text stays as it is > should let search find a word of the code and show its line unbroken 3921ms
+ × |rows| tests/rows/search.node.test.ts:193 > G9: results from content only > should find a page by a word of its content, as a link under the base with its title, section and excerpt 8164ms
+ × |rows| tests/rows/search.node.test.ts:218 > G9: results from content only > should find "Storybook", which is in every page's chrome, only in the content that has it 2410ms
+ × |rows| tests/rows/search.node.test.ts:252 > SR3: the words of Home and Get started > should find a word that is only in Get started's pnpm tab 3143ms
+ × |rows| tests/rows/spec-page.node.test.ts:1042 > SP13: search > should find navigation-rail by a word of its article alone, in the section Spec 3687ms
+ × |rows| tests/rows/components.node.test.ts:4584 > CG2: search > should find /material-x/components/buttons/ by a word of its summary, in the section Components 5008ms
+ × |rows| tests/rows/search.node.test.ts:252 > SR3: the words of Home and Get started > should find a word that is only in Home's Why band 2954ms
+ × |rows| tests/rows/spec-page.node.test.ts:1049 > SP13: search > should find a page by the full name of a token in a table, and of one that a table leaves out (repo:RD-289) 3974ms
+ × |rows| tests/rows/search.node.test.ts:273 > RC5: a component by the name of the one that it replaced > should list /material-x/components/navigation-rail/ for navigation drawer 3004ms
+ × |rows| tests/rows/components.node.test.ts:4593 > CG2: search > should find no component page by a word of its code or its token tables 5001ms
+ × |rows| tests/rows/search.node.test.ts:273 > RC5: a component by the name of the one that it replaced > should list /material-x/components/button-groups/ for segmented buttons 2662ms
+ × |rows| tests/rows/search.node.test.ts:307 > G10: Enter follows the first result > should load the first result on Enter in the field 3357ms
+ ✓ |rows| tests/rows/search.node.test.ts:323 > G10: Enter follows the first result > should stay on the page on Enter during a composition, and load the first result on Enter after it (#1095) 11815ms
+ ✓ |rows| tests/rows/search.node.test.ts:354 > G10: Enter follows the first result > should stay on the page on an Enter that only its key code gives to a composition (#1095) 13414ms
+ × |rows| tests/rows/search.node.test.ts:447 > G12: excerpt as text > should show markup in the content as text, with no element for it 1824ms
+⎯⎯⎯⎯⎯⎯ Failed Tests 15 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: expected [] to deeply equal [ 'API' ]
+AssertionError: promise rejected "AssertionError: expected '' to match /res… { …(4) }" instead of resolving
+AssertionError: expected '' to match /result/u
+AssertionError: expected [] to deeply equal [ StringContaining{…} ]
+AssertionError: expected '' to match /result/u
+AssertionError: expected '' to be '1 result' // Object.is equality
+AssertionError: expected '' to match /results?$/u
+AssertionError: expected '' to be '1 result' // Object.is equality
+AssertionError: expected '' to match /results?$/u
+AssertionError: expected '' to be '1 result' // Object.is equality
+AssertionError: expected '' to match /results?$/u
+AssertionError: promise rejected "AssertionError: expected '' to match /res… { …(4) }" instead of resolving
+AssertionError: promise rejected "AssertionError: expected '' to match /res… { …(4) }" instead of resolving
+      Tests  15 failed | 2 passed | 522 skipped (539)
+== never: the files under pagefind/ never come, the repaired rows
+ × |rows| tests/rows/search.node.test.ts:196 > G9: results from content only > should find a page by a word of its content, as a link under the base with its title, section and excerpt 19241ms
+ × |rows| tests/rows/api.node.test.ts:103 > AL2: the search > should find the page by a package that it lists, with the label API 18217ms
+ × |rows| tests/rows/highlight.node.test.ts:383 > SH4: the text stays as it is > should let search find a word of the code and show its line unbroken 18099ms
+ × |rows| tests/rows/roadmap.node.test.ts:717 > RM11: search > should find /roadmap/ by a word of an entry's summary alone, in the section Roadmap 17886ms
+ × |rows| tests/rows/spec-page.node.test.ts:1020 > SP13: search > should find navigation-rail by a word of its article alone, in the section Spec 17209ms
+ × |rows| tests/rows/components.node.test.ts:4567 > CG2: search > should find /material-x/components/buttons/ by a word of its summary, in the section Components 18994ms
+ × |rows| tests/rows/search.node.test.ts:221 > G9: results from content only > should find "Storybook", which is in every page's chrome, only in the content that has it 18278ms
+ × |rows| tests/rows/spec-page.node.test.ts:1027 > SP13: search > should find a page by the full name of a token in a table, and of one that a table leaves out (repo:RD-289) 17979ms
+ × |rows| tests/rows/components.node.test.ts:4576 > CG2: search > should find no component page by a word of its code or its token tables 20006ms
+ × |rows| tests/rows/search.node.test.ts:255 > SR3: the words of Home and Get started > should find a word that is only in Get started's pnpm tab 16180ms
+ × |rows| tests/rows/search.node.test.ts:255 > SR3: the words of Home and Get started > should find a word that is only in Home's Why band 17182ms
+ × |rows| tests/rows/search.node.test.ts:276 > RC5: a component by the name of the one that it replaced > should list /material-x/components/navigation-rail/ for navigation drawer 16091ms
+ × |rows| tests/rows/search.node.test.ts:276 > RC5: a component by the name of the one that it replaced > should list /material-x/components/button-groups/ for segmented buttons 16850ms
+ × |rows| tests/rows/search.node.test.ts:310 > G10: Enter follows the first result > should load the first result on Enter in the field 18944ms
+ × |rows| tests/rows/search.node.test.ts:326 > G10: Enter follows the first result > should stay on the page on Enter during a composition, and load the first result on Enter after it (#1095) 17118ms
+ × |rows| tests/rows/search.node.test.ts:357 > G10: Enter follows the first result > should stay on the page on an Enter that only its key code gives to a composition (#1095) 17204ms
+ × |rows| tests/rows/search.node.test.ts:450 > G12: excerpt as text > should show markup in the content as text, with no element for it 16018ms
+⎯⎯⎯⎯⎯⎯ Failed Tests 17 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: expected [] to deeply equal [ 'API' ]
+AssertionError: promise rejected "AssertionError: expected '' to match /res… { …(4) }" instead of resolving
+AssertionError: expected '' to match /result/u
+AssertionError: expected [] to deeply equal [ StringContaining{…} ]
+AssertionError: promise rejected "AssertionError: expected '' to match /res… { …(4) }" instead of resolving
+AssertionError: expected '' to be '1 result' // Object.is equality
+AssertionError: expected '' to match /results?$/u
+AssertionError: expected '' to be '1 result' // Object.is equality
+AssertionError: expected '' to match /results?$/u
+AssertionError: expected '' to be '1 result' // Object.is equality
+AssertionError: promise rejected "AssertionError: expected '' to match /res… { …(4) }" instead of resolving
+AssertionError: promise rejected "AssertionError: expected '' to match /res… { …(4) }" instead of resolving
+AssertionError: expected '' to match /results?$/u
+AssertionError: promise rejected "AssertionError: expected '' to match /res… { …(4) }" instead of resolving
+AssertionError: promise rejected "AssertionError: expected '' to match /res… { …(4) }" instead of resolving
+      Tests  17 failed | 522 skipped (539)
+== base,never: the same, the two rows of #1095 before the repair
+ × |rows| tests/rows/search.node.test.ts:323 > G10: Enter follows the first result > should stay on the page on Enter during a composition, and load the first result on Enter after it (#1095) 30038ms
+ × |rows| tests/rows/search.node.test.ts:354 > G10: Enter follows the first result > should stay on the page on an Enter that only its key code gives to a composition (#1095) 30003ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+Error: Test timed out in 30000ms.
+Error: Test timed out in 30000ms.
+      Tests  2 failed | 16 skipped (18)
+== cut: PC1's server never sends what follows </main>, the repaired row
+ × |rows| tests/rows/page-change.node.test.ts:59 > PC1: the first frame > should draw a page whose HTML pauses just before </main> only after the pause 30436ms
+  - navigating to "http://127.0.0.1:34103/material-x/spec/", waiting until "load"
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+TimeoutError: page.goto: Timeout 30000ms exceeded.
+  - navigating to "http://127.0.0.1:34103/material-x/spec/", waiting until "load"
+Serialized Error: { log: [ '  - navigating to "http://127.0.0.1:34103/material-x/spec/", waiting until "load"' ] }
+      Tests  1 failed | 3 skipped (4)
+== cut,base: the same, the row before the repair
+ × |rows| tests/rows/page-change.node.test.ts:59 > PC1: the first frame > should draw a page whose HTML pauses just before </main> only after the pause 30010ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+Error: Test timed out in 30000ms.
+      Tests  1 failed | 3 skipped (4)

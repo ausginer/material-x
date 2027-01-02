@@ -1,0 +1,46 @@
+The source: `base` is #1354 at be4333b19, `wide` is that with probes/any-scroll-on-1354.patch.txt.
+Each line: the series, the engine, right runs of all. Then each wrong run, with the row at the key (at), the number that the key chose, the last value, the further inputs, and the farthest row.
+A wrong run can have a later number as `chosen`, because the probe reads it in a task after the key.
+The load was 30 to 54 on 12 cores, from other sessions.
+
+base glide-glide-ArrowDown-firefox: 20 of 20
+
+base glide-glide-ArrowUp-firefox: 20 of 20
+
+base glide-glide-PageUp-firefox: 18 of 20
+  at 44.62, chosen 35, value 35, further inputs 10, farthest 46.92: i42 i45 i35 c35 i47 i46 i45 i43 i41 i40 i39 i37 i36 i35 c35
+  at 44.62, chosen 35, value 35, further inputs 10, farthest 46.92: i42 i45 i35 c35 i47 i46 i45 i42 i40 i39 i38 i37 i36 i35 c35
+
+base glide-long-glide-ArrowUp-firefox: 18 of 20
+  at 56.15, chosen 55, value 55, further inputs 4, farthest 58.46: i42 i45 i47 i49 i52 i54 i56 i55 c55 i58 i57 i56 i55 c55
+  at 56.15, chosen 58, value 55, further inputs 3, farthest 58.46: i42 i47 i49 i52 i54 i56 i55 c55 i58 i57 i56 i55 c55
+
+wide glide-glide-ArrowDown-chromium: 20 of 20
+
+wide glide-glide-ArrowDown-firefox: 20 of 20
+
+wide glide-glide-ArrowDown-webkit: 20 of 20
+
+wide glide-glide-ArrowUp-chromium: 20 of 20
+
+wide glide-glide-ArrowUp-firefox: 20 of 20
+
+wide glide-glide-ArrowUp-webkit: 20 of 20
+
+wide glide-glide-PageUp-chromium: 20 of 20
+
+wide glide-glide-PageUp-firefox: 20 of 20
+
+wide glide-glide-PageUp-webkit: 20 of 20
+
+wide glide-long-glide-ArrowUp-chromium: 20 of 20
+
+wide glide-long-glide-ArrowUp-firefox: 20 of 20
+
+wide glide-long-glide-ArrowUp-webkit: 20 of 20
+
+wide keys-arrows-firefox: 20 of 20
+
+wide keys-page-firefox: 20 of 20
+
+wide keys-unreported-firefox: 10 of 10

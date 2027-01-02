@@ -1,0 +1,90 @@
+// Reads the press wave of an element whose touch a sortable list's drag takes
+// over, and of one that is only touched. `touch-capture.mjs` runs it. Each row
+// fails on purpose, because its failure prints the reading.
+import { afterEach, describe, expect, it } from 'vitest';
+import { commands } from 'vitest/browser';
+import '../../src/button/icon-button.ts';
+import '../../src/icon/icon.ts';
+import '../../src/list/list-button-item.ts';
+import '../../src/list/list-item.ts';
+import '../../src/list/sortable-list.ts';
+import { nextFrame } from '../browser.ts';
+
+const EVENTS = ['pointerdown', 'pointerup', 'pointercancel', 'pointerleave', 'lostpointercapture', 'click'];
+
+const sleep = (ms: number) => new Promise((resolve) => { setTimeout(resolve, ms); });
+
+const html = (markup: string): HTMLElement => {
+  const host = document.createElement('div');
+  host.innerHTML = markup;
+  document.body.append(host);
+  return host;
+};
+
+const center = (element: Element): readonly [number, number] => {
+  const { left, top, width, height } = element.getBoundingClientRect();
+  return [left + width / 2, top + height / 2];
+};
+
+const waveOf = (element: Element): string => {
+  const ripple = element.shadowRoot!.querySelector('.ripple')!;
+  const { width, opacity } = getComputedStyle(ripple, '::after');
+  return width + ' at ' + opacity + ', ' + ripple.getAnimations({ subtree: true }).length + ' animations';
+};
+
+const record = (element: Element): string[] => {
+  const seen: string[] = [];
+  for (const type of EVENTS) {
+    element.addEventListener(type, () => seen.push(type));
+  }
+  return seen;
+};
+
+const BUTTON = '<mx-icon-button slot="actions" data-handle aria-label="Move"><mx-icon>menu</mx-icon></mx-icon-button>';
+const list = (tag: string, handle: string): string =>
+  '<mx-sortable-list>' + ['A', 'B', 'C'].map((l) => '<' + tag + '>' + handle + l + '</' + tag + '>').join('') + '</mx-sortable-list>';
+
+afterEach(async () => {
+  await commands.touch('touchCancel').catch(() => {});
+  document.body.replaceChildren();
+});
+
+describe('touch capture', () => {
+  it.each([
+    ['icon button handle of a static item', 'mx-list-item', BUTTON, 'mx-icon-button', 'auto', true],
+    ['icon button handle of a button item', 'mx-list-button-item', BUTTON, 'mx-icon-button', 'auto', true],
+    ['button item that moves', 'mx-list-button-item', '', 'mx-list-button-item', 'none', true],
+    ['button item whose page scrolls', 'mx-list-button-item', '', 'mx-list-button-item', 'auto', true],
+    ['icon button handle, a tap', 'mx-list-item', BUTTON, 'mx-icon-button', 'auto', false],
+    ['icon button handle, a hold of 400 ms', 'mx-list-item', BUTTON, 'mx-icon-button', 'auto', null],
+  ] as const)('%s', async (name, tag, handle, pressed, touchAction, moves) => {
+    const root = html(list(tag, handle));
+    root.style.minBlockSize = '3000px';
+    await nextFrame();
+    await nextFrame();
+    const target = root.querySelector<HTMLElement>(pressed)!;
+    if (touchAction === 'none') target.style.touchAction = 'none';
+    const seen = record(target);
+    const [x, y] = center(target);
+    const read: Record<string, string> = {};
+
+    await commands.touch('touchStart', [x, y]);
+    await sleep(moves === false ? 30 : 400);
+    read.held = waveOf(target);
+    if (moves) {
+      for (const way of [12, 30, 60]) {
+        await commands.touch('touchMove', [x, y + way]);
+        await nextFrame();
+      }
+      await sleep(600);
+      read.dragged = waveOf(target);
+    }
+    await commands.touch('touchEnd');
+    await nextFrame();
+    read.released = waveOf(target);
+    await sleep(2500);
+    read.after = waveOf(target);
+    expect.soft('READING ' + JSON.stringify({ name, ...read, events: seen.join(' ') })).toBe('');
+  });
+
+});

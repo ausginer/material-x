@@ -1,0 +1,64 @@
+probes/slow-npm.sh.txt, as a command "npm" first in PATH, at effd7193b with Node's npm 11.20.0, in packages/material-x:
+  aube exec -- vitest run -c vitest.config.ts --project node --reporter verbose <file> [-t <title>]
+"no limit" ran a copy of the file whose last argument, 30_000, was taken out. "a second row that hangs" ran a copy with
+one more row after the pack row, whose promise never settles. Both copies were in tests/ and are deleted.
+The output is cut to the rows' lines. "npm exited with 1" is npm after its row had timed out and the run had ended.
+
+== no limit, slow npm (load 58.51, wait 15 s)
+ × |node| tests/zz-no-limit.node.test.ts:165 > shape files > should pack every shape file 5036ms
+   → Test timed out in 5000ms.
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+Error: Test timed out in 5000ms.
+      Tests  1 failed | 105 skipped (106)
+   Duration  114.90s (tests 85%, transform 9%, import 5%)
+
+== head, slow npm (load 62.29, wait 15 s)
+ ✓ |node| tests/package-entries.node.test.ts:165 > shape files > should pack every shape file 21691ms
+      Tests  1 passed | 105 skipped (106)
+   Duration  112.73s (tests 98%, import 1%)
+
+== head, npm that hangs for 60 s (load 57.60, wait 60 s)
+ × |node| tests/package-entries.node.test.ts:165 > shape files > should pack every shape file 30020ms
+   → Test timed out in 30000ms.
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+Error: Test timed out in 30000ms.
+      Tests  1 failed | 105 skipped (106)
+   Duration  125.26s (tests 99%, import 1%)
+
+== head with a second row that hangs (load 54.31, wait 0 s)
+ ✓ |node| tests/zz-hang.node.test.ts:165 > shape files > should pack every shape file 4203ms
+ × |node| tests/zz-hang.node.test.ts:192 > shape files > should hang 5015ms
+   → Test timed out in 5000ms.
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+Error: Test timed out in 5000ms.
+      Tests  1 failed | 1 passed | 105 skipped (107)
+   Duration  73.75s (tests 95%, transform 2%, import 2%)
+
+== head, whole file (load 46.84, wait 0 s)
+ @ydinjs/material-x/shape/square.css to the built file 1ms
+ ✓ |node| tests/package-entries.node.test.ts:155 > shape files > should resolve @ydinjs/material-x/shape/sunny.css to the built file 1ms
+ ✓ |node| tests/package-entries.node.test.ts:155 > shape files > should resolve @ydinjs/material-x/shape/triangle.css to the built file 1ms
+ ✓ |node| tests/package-entries.node.test.ts:155 > shape files > should resolve @ydinjs/material-x/shape/very-sunny.css to the built file 1ms
+ ✓ |node| tests/package-entries.node.test.ts:165 > shape files > should pack every shape file 4102ms
+
+ Test Files  1 passed (1)
+      Tests  106 passed (106)
+   Start at  22:27:59
+   Duration  69.25s (tests 97%, import 2%)
+
+-- npm.log
+== no limit, slow npm
+22:22:14 called: npm pack --dry-run --json --ignore-scripts, wait 15 s
+== head, slow npm
+22:22:32 npm exited with 1 after 3387 ms of its own
+22:23:59 called: npm pack --dry-run --json --ignore-scripts, wait 15 s
+22:24:21 npm exited with 0 after 6608 ms of its own
+== head, npm that hangs for 60 s
+22:26:04 called: npm pack --dry-run --json --ignore-scripts, wait 60 s
+== head with a second row that hangs
+22:27:04 npm exited with 1 after 896 ms of its own
+22:27:44 called: npm pack --dry-run --json --ignore-scripts, wait 0 s
+22:27:48 npm exited with 0 after 4117 ms of its own
+== head, whole file
+22:29:04 called: npm pack --dry-run --json --ignore-scripts, wait 0 s
+22:29:08 npm exited with 0 after 4058 ms of its own
