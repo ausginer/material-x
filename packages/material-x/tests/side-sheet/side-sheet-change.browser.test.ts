@@ -79,7 +79,7 @@ defineFields('test-fields', { mode: 'open' });
 defineFields('test-delegating-fields', { mode: 'open', delegatesFocus: true });
 defineFields('test-closed-fields', { mode: 'closed' });
 
-/** An open sheet with a frame whose field a press focused, its caret at 3. */
+/** An open sheet with a frame that its field fills. */
 async function openWithFrame(
   modal: boolean,
 ): Promise<
@@ -95,15 +95,8 @@ async function openWithFrame(
   const sheet = await createSheet({ content: [frame] });
   await loaded;
   await open(sheet, modal);
-  const field = frame.contentDocument!.querySelector('input')!;
-  await clickCentre(frame);
-  field.setSelectionRange(3, 3);
-  expect([document.activeElement, field.matches(':focus')]).toEqual([
-    frame,
-    true,
-  ]);
 
-  return [sheet, frame, field];
+  return [sheet, frame, frame.contentDocument!.querySelector('input')!];
 }
 
 /** The sheet's close button, which closes it as a page's does. */
@@ -204,7 +197,19 @@ describe.each(VARIANTS)(
     });
 
     it('should keep focus in a frame whose field a press focused', async () => {
-      const [sheet, frame] = await openWithFrame(!modal);
+      const [sheet, frame, field] = await openWithFrame(!modal);
+      let pressed = 'none';
+      field.ownerDocument.addEventListener('mousedown', ({ target }) => {
+        // oxlint-disable-next-line typescript/no-unsafe-type-assertion
+        pressed = (target as Element).localName;
+      });
+      await clickCentre(frame);
+      // The message tells a press that focused nothing in the frame from a page
+      // that the browser doesn't take for focused (#1418).
+      expect(
+        [document.activeElement, field.matches(':focus')],
+        `the frame’s active element: ${field.ownerDocument.activeElement?.localName}, the frame’s hasFocus(): ${field.ownerDocument.hasFocus()}, the page’s hasFocus(): ${document.hasFocus()}, the frame’s last mousedown: ${pressed}`,
+      ).toEqual([frame, true]);
       start(sheet, modal);
       await nextFrame();
 
@@ -213,6 +218,8 @@ describe.each(VARIANTS)(
 
     it('should let a person type on in a frame’s field that the page focuses right after the change', async () => {
       const [sheet, , field] = await openWithFrame(!modal);
+      field.focus();
+      field.setSelectionRange(3, 3);
       start(sheet, modal);
       field.focus();
       await userEvent.keyboard('X');
