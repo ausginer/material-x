@@ -13,8 +13,8 @@ export type SearchResult = Readonly<{
  * busy machine (#1376).
  *
  * The row's own limit must leave this time for each search, beside the load of
- * its pages. Otherwise a search without results ends in the row's timeout, and
- * not in what the search view shows.
+ * its pages. Otherwise a search whose results never come ends in the row's
+ * timeout, and not in what the search view shows.
  */
 export const SEARCH_TIMEOUT = 15_000;
 
