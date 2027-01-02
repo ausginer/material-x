@@ -7,7 +7,7 @@
  */
 import { setAttribute } from '@ydinjs/core/attribute.js';
 import motionEffects from '@ydinjs/tproc/default/motion-effects.js';
-import { describe, expect, it, onTestFinished } from 'vitest';
+import { describe, expect, it } from 'vitest';
 import { commands, server, userEvent } from 'vitest/browser';
 import {
   capture,
@@ -22,14 +22,18 @@ import {
 import { focusFirst } from '../focus-indicator.ts';
 import { createWrapper } from '../wrapper.fixtures.ts';
 import {
+  addPageStyle,
   barOf,
+  colorAt,
   createSlottedBars,
   createTab,
   createTabs,
   DIVIDER_OPTIONS,
+  expectDividerAtEveryPosition,
   implOf,
   indicatorDrawn,
   indicatorOf,
+  LONG_LABELS,
   nextTask,
   openPrerenderedTabs,
   pressDivider,
@@ -1287,84 +1291,6 @@ const FORCED_PAGES: readonly ForcedPage[] = [
   },
 ];
 
-const LONG_LABELS: readonly string[] = [
-  'First destination',
-  'Second destination',
-  'Third destination',
-  'Fourth destination',
-];
-
-/** Adds a page's style sheet for the row that calls it. */
-function addPageStyle(css: string): void {
-  const sheet = document.createElement('style');
-  sheet.textContent = css;
-  document.head.append(sheet);
-  onTestFinished(() => sheet.remove());
-}
-
-/** The color of a pixel of `image`, without its alpha. */
-function colorAt(image: ImageData, x: number, y: number): readonly number[] {
-  const index = (y * image.width + x) * 4;
-  return [...image.data.slice(index, index + 3)];
-}
-
-/** What {@link readDividerAt} reads of a bar in forced colors. */
-type ZoomedDivider = Readonly<{
-  /** Whether the divider is drawn at the bar's right end. */
-  isDrawn: boolean;
-  /** Whether the pixel above it is the indicator's, at the indicator's center. */
-  isUnderIndicator: boolean;
-}>;
-
-/**
- * Draws a bar with a selected first tab under `zoom`, `offset` pixels of the
- * screen below a whole one, and reads the divider.
- */
-async function readDividerAt(
-  zoom: number,
-  offset: number,
-  layout?: 'scrollable',
-): Promise<ZoomedDivider> {
-  const box = document.createElement('div');
-  box.style.cssText = 'padding: 20px; inline-size: 440px';
-  document.body.append(box);
-  const { tabs, items } = await createTabs({
-    layout,
-    width: 200,
-    labels: LONG_LABELS,
-    selected: 0,
-    panels: 0,
-    parent: box,
-  });
-  tabs.style.zoom = `${zoom}`;
-  tabs.style.marginBlockStart = `${offset / zoom}px`;
-  await nextFrame();
-  const image = await capture(box);
-  const origin = box.getBoundingClientRect();
-  const bar = barOf(tabs).getBoundingClientRect();
-  const indicator = indicatorOf(items[0]!).getBoundingClientRect();
-  box.remove();
-  const line = srgb(resolveComputed('color', 'CanvasText')).slice(0, 3);
-  const isLine = (x: number, y: number) =>
-    colorAt(image, Math.round(x - origin.left), y).every(
-      (channel, index) => channel === line[index],
-    );
-  // The labels end higher than these rows, at every zoom that is read.
-  const bottom = Math.round(bar.bottom - origin.top);
-  const top = [-3, -2, -1, 0, 1]
-    .map((row) => bottom + row)
-    .find((y) => isLine(bar.right - 5, y));
-
-  return {
-    isDrawn: top !== undefined,
-    // Both are in `CanvasText`, so a row of the bar between them is what
-    // tells them apart.
-    isUnderIndicator:
-      top !== undefined &&
-      isLine((indicator.left + indicator.right) / 2, top - 1),
-  };
-}
-
 describe.skipIf(server.browser === 'webkit')(
   'mx-tabs forced colors',
   { tags: ['playwright'] },
@@ -1540,16 +1466,14 @@ describe.skipIf(server.browser === 'webkit')(
       'should draw the divider right below the indicator at every position, zoom %s, layout %s (repo:RD-291)',
       async (zoom, layout) => {
         await commands.emulateForcedColors(true);
-        const readings: ZoomedDivider[] = [];
+        // Both are in one color, so a row of the bar between them is what
+        // tells them apart.
+        const color = resolveComputed('color', 'CanvasText');
 
-        for (let step = 0; step < 10; step++) {
-          // oxlint-disable-next-line no-await-in-loop -- one bar at a time is in the page
-          readings.push(await readDividerAt(zoom, step / 10, layout));
-        }
-
-        expect(readings).toEqual(
-          readings.map(() => ({ isDrawn: true, isUnderIndicator: true })),
-        );
+        await expectDividerAtEveryPosition(zoom, layout, {
+          divider: color,
+          indicator: color,
+        });
       },
     );
 
