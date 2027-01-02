@@ -1016,7 +1016,7 @@ describe.skipIf(server.browser === 'webkit')(
         name: string;
         contents: readonly Content[];
         html(content: Content, state: string): string;
-        /** The attribute that selects the element, or the select's value. */
+        /** The attribute that selects or checks the element. */
         state: string;
       }>;
 
@@ -1133,7 +1133,8 @@ describe.skipIf(server.browser === 'webkit')(
             const select = (await mount(
               `<mx-select value="${value}"><mx-option value="a">A</mx-option><mx-option value="b">${html()}</mx-option></mx-select>`,
             )) as HTMLElementTagNameMap['mx-select'];
-            // The menu opens without the keyboard, so no option is active.
+            // The row shows the menu itself, because a press also makes an option
+            // active, and an active option has an outline.
             select.shadowRoot!.querySelector('mx-menu')!.showPopover();
             // The menu's entry animation isn't in the option's tree, which `draw`
             // settles.

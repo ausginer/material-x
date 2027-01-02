@@ -20,9 +20,9 @@
 - **`capture()` hides the fault** in an element that isn't contained: it adds `contain: paint` for the picture and removes it again, which paints the content. With that, only 7 of the 20 rows failed before the repair. The rows contain their element from the start.
 - **An open menu has to be settled from the select.** Its entry animation isn't in the option's tree, and one option row failed once because of it.
 
-## The pages say when a system color applies
+## The pages say `color: inherit`
 
-The plan's text gives the page's content system colors under `@media (forced-colors: active)`. The pages add _while the element is selected_ or _checked_. The browser doesn't replace a system color, so `HighlightText` would also be drawn on the `Canvas` of an element that isn't selected, where its contrast isn't guaranteed. [accessibility.md](accessibility.md), the input for the later documentation pull request, names the selected element, and was left as it is.
+The pages first named system colors, with the condition _while the element is selected_ or _checked_. The [rulings on the feature proof](forced-adjust-plan.md#rulings-on-the-feature-proof-2027-01-02) replaced them: with `color: inherit`, the content takes the color of its place in each state.
 
 ## Limits
 
