@@ -1,0 +1,15 @@
+diff --git a/packages/material-x/tests/scroll-field/scroll-field.fixtures.ts b/packages/material-x/tests/scroll-field/scroll-field.fixtures.ts
+index 5065784e0..82dc6d977 100644
+--- a/packages/material-x/tests/scroll-field/scroll-field.fixtures.ts
++++ b/packages/material-x/tests/scroll-field/scroll-field.fixtures.ts
+@@ -70,6 +70,10 @@ export async function pausePage(
+   move: () => void,
+ ): Promise<void> {
++  const beat = setInterval(() => {
++    scroller.dispatchEvent(new Event('scroll'));
++  }, REST_MS / 4);
+   await nextFrame();
+   await nextFrame();
++  clearInterval(beat);
+   // The rest starts here, and not some late frames ago.
+   scroller.dispatchEvent(new Event('scroll'));

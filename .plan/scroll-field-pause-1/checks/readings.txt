@@ -1,0 +1,193 @@
+# probes/pauses.browser.test.ts at 6f0d77d17, 2027-01-01, at a load of 30 to 75 on 12 cores.
+# "blocked" is a page that is blocked for 260ms in every 600ms. Each wrong run is listed.
+
+## The four rows, as they are and with holdMovement
+chromium small as it is quiet: 6/6
+chromium small as it is blocked: 4/6
+    wrong {"value":43,"changes":1,"maxGap":291,"over200":3,"changesAt":[2921]}
+    wrong {"value":43,"changes":1,"maxGap":322,"over200":5,"changesAt":[3223]}
+chromium small held quiet: 6/6
+chromium small held blocked: 6/6
+chromium notches as it is quiet: 6/6
+chromium notches as it is blocked: 0/6
+    wrong {"value":134,"changes":1,"maxGap":314,"over200":7,"changesAt":[4995]}
+    wrong {"value":136,"changes":1,"maxGap":353,"over200":8,"changesAt":[6129]}
+    wrong {"value":134,"changes":1,"maxGap":353,"over200":7,"changesAt":[5566]}
+    wrong {"value":134,"changes":1,"maxGap":334,"over200":7,"changesAt":[5352]}
+chromium notches held quiet: 6/6
+chromium notches held blocked: 6/6
+chromium disabled as it is quiet: 6/6
+chromium disabled as it is blocked: 2/6
+    wrong {"before":"input 41,change 41","waited":331}
+    wrong {"before":"input 41,change 41","waited":445}
+    wrong {"before":"input 41,change 41","waited":316}
+    wrong {"before":"input 41,change 41","waited":345}
+chromium disabled held quiet: 6/6
+chromium disabled held blocked: 6/6
+chromium zoom as it is quiet: 6/6
+chromium zoom as it is blocked: 5/6
+    wrong {"value":43,"middle":"43","log":"input 41,input 42,input 43,change 43","maxGap":369,"over200":7,"changesAt":[4456]}
+chromium zoom held quiet: 5/6
+    wrong {"value":42,"middle":"42","log":"input 41,input 42","maxGap":166,"over200":0,"changesAt":[]}
+chromium zoom held blocked: 5/6
+    wrong {"value":42,"middle":"42","log":"input 41,input 42","maxGap":354,"over200":7,"changesAt":[]}
+
+## A pause of 300ms within the steps, and no blocked page
+chromium lateNotches as it is quiet: 0/5
+    wrong {"value":136,"changes":1,"maxGap":603,"over200":3,"changesAt":[5778]}
+    wrong {"value":136,"changes":1,"maxGap":534,"over200":3,"changesAt":[5346]}
+    wrong {"value":136,"changes":1,"maxGap":460,"over200":5,"changesAt":[5681]}
+    wrong {"value":136,"changes":1,"maxGap":503,"over200":5,"changesAt":[6318]}
+chromium lateNotches held quiet: 5/5
+chromium lateSmall as it is quiet: 0/5
+    wrong {"value":44,"changes":2,"maxGap":451,"over200":1,"changesAt":[1259,2582]}
+    wrong {"value":44,"changes":2,"maxGap":442,"over200":1,"changesAt":[1059,2345]}
+    wrong {"value":44,"changes":2,"maxGap":414,"over200":1,"changesAt":[1180,2444]}
+    wrong {"value":44,"changes":2,"maxGap":412,"over200":1,"changesAt":[1088,2322]}
+chromium lateSmall held quiet: 5/5
+
+## Steps that don't wait for the page's answer
+chromium freeSmall as it is quiet: 10/10
+chromium freeSmall as it is blocked: 6/10
+    wrong {"value":43,"changes":1,"asked":208,"maxGap":98,"over200":0,"changesAt":[1919]}
+    wrong {"value":43,"changes":1,"asked":208,"maxGap":91,"over200":0,"changesAt":[1373]}
+    wrong {"value":43,"changes":1,"asked":208,"maxGap":100,"over200":0,"changesAt":[1947]}
+    wrong {"value":43,"changes":1,"asked":208,"maxGap":91,"over200":0,"changesAt":[1901]}
+chromium freeNotches as it is quiet: 9/10
+    wrong {"value":130,"changes":1,"asked":4800,"maxGap":55,"over200":0,"changesAt":[2020]}
+chromium freeNotches as it is blocked: 7/10
+    wrong {"value":130,"changes":1,"asked":4800,"maxGap":92,"over200":0,"changesAt":[1935]}
+    wrong {"value":130,"changes":1,"asked":4800,"maxGap":90,"over200":0,"changesAt":[2024]}
+    wrong {"value":130,"changes":1,"asked":4800,"maxGap":96,"over200":0,"changesAt":[2005]}
+
+## The same, with the field's own ways: how many steps waited as each began. Runs without an event are the probe's fault
+chromium freeSmall as it is blocked: 3/12
+    wrong {"ways":[{"rowsFrom":43.23,"to":43,"sinceLastGot":310,"waiting":4,"later":0}],"value":43,"changes":1,"asked":208,"maxGap":117,"over200":0,"changesAt":[1858]}
+    wrong {"ways":[{"rowsFrom":43.23,"to":43,"sinceLastGot":277,"waiting":4,"later":0}],"value":43,"changes":1,"asked":208,"maxGap":86,"over200":0,"changesAt":[1476]}
+    wrong {"ways":[{"rowsFrom":40.31,"to":41,"sinceLastGot":295,"waiting":5,"later":15},{"rowsFrom":41.77,"to":42,"sinceLastGot":275,"waiting":4,"later":4},{"rowsFrom":42.62,"to":43,"sinceLastGot":419,"waiting":0,"later":0}],"value":43,"changes":1,"asked":208,"maxGap":94,"over200":0,"changesAt":[1879]}
+    wrong {"ways":[],"value":40,"changes":0,"asked":0,"maxGap":0,"over200":0,"changesAt":[]}
+chromium freeNotches as it is blocked: 4/12
+    wrong {"ways":[{"rowsFrom":86.15,"to":87,"sinceLastGot":299,"waiting":4,"later":11},{"rowsFrom":88.46,"to":88.46153846153847,"sinceLastGot":21,"waiting":4,"later":10},{"rowsFrom":130,"to":131,"sinceLastGot":232,"waiting":0,"later":0}],"value":131,"changes":1,"asked":4800,"maxGap":93,"over200":0,"changesAt":[2609]}
+    wrong {"ways":[],"value":130,"changes":1,"asked":4800,"maxGap":92,"over200":0,"changesAt":[2431]}
+    wrong {"ways":[],"value":40,"changes":0,"asked":0,"maxGap":0,"over200":0,"changesAt":[]}
+    wrong {"ways":[],"value":40,"changes":0,"asked":0,"maxGap":0,"over200":0,"changesAt":[]}
+
+## Each run of the field's timer between two steps: the time between the two as the browser made them, and as the page got them, and how long the second had waited
+chromium small as it is blocked: 5/12
+    wrong {"value":44,"changes":2,"between":[{"step":13,"made":82,"got":312,"waited":254},{"step":25,"made":67,"got":319,"waited":247}],"maxGap":308,"over200":4,"changesAt":[1711,3187]}
+    wrong {"value":45,"changes":1,"between":[{"step":4,"made":54,"got":318,"waited":252},{"step":10,"made":72,"got":320,"waited":261},{"step":15,"made":66,"got":312,"waited":257},{"step":21,"made":69,"got":322,"waited":248}],"maxGap":330,"over200":4,"changesAt":[3171]}
+    wrong {"value":45,"changes":1,"between":[{"step":4,"made":50,"got":310,"waited":264},{"step":10,"made":73,"got":281,"waited":238},{"step":16,"made":53,"got":340,"waited":276},{"step":21,"made":62,"got":331,"waited":258}],"maxGap":326,"over200":4,"changesAt":[3258]}
+    wrong {"value":45,"changes":1,"between":[{"step":11,"made":90,"got":316,"waited":248},{"step":17,"made":59,"got":334,"waited":272},{"step":23,"made":58,"got":303,"waited":247}],"maxGap":311,"over200":4,"changesAt":[3235]}
+    wrong {"value":45,"changes":1,"between":[{"step":10,"made":56,"got":341,"waited":250},{"step":14,"made":92,"got":314,"waited":241},{"step":18,"made":58,"got":347,"waited":280}],"maxGap":343,"over200":5,"changesAt":[4158]}
+    wrong {"value":45,"changes":1,"between":[{"step":1,"made":60,"got":285,"waited":243}],"maxGap":303,"over200":5,"changesAt":[3594]}
+    wrong {"value":45,"changes":1,"between":[{"step":5,"made":89,"got":312,"waited":247},{"step":10,"made":60,"got":346,"waited":288},{"step":16,"made":52,"got":313,"waited":282},{"step":23,"made":89,"got":302,"waited":236}],"maxGap":332,"over200":4,"changesAt":[3236]}
+chromium notches as it is blocked: 0/12
+    wrong {"value":135,"changes":3,"between":[{"step":26,"made":139,"got":393,"waited":210},{"step":27,"made":735,"got":716,"waited":-220},{"step":27,"made":735,"got":716,"waited":78},{"step":29,"made":233,"got":395,"waited":341},{"step":36,"made":94,"got":315,"waited":236}],"maxGap":735,"over200":10,"changesAt":[3831,4589,7388]}
+    wrong {"value":134,"changes":3,"between":[{"step":13,"made":84,"got":321,"waited":265},{"step":26,"made":92,"got":339,"waited":260},{"step":33,"made":114,"got":294,"waited":244}],"maxGap":393,"over200":11,"changesAt":[2222,4002,7001]}
+    wrong {"value":134,"changes":1,"between":[{"step":1,"made":93,"got":409,"waited":354},{"step":7,"made":117,"got":337,"waited":265},{"step":20,"made":102,"got":367,"waited":284}],"maxGap":410,"over200":11,"changesAt":[7502]}
+    wrong {"value":135,"changes":1,"between":[{"step":3,"made":66,"got":318,"waited":260},{"step":13,"made":78,"got":338,"waited":279},{"step":33,"made":88,"got":299,"waited":250}],"maxGap":337,"over200":8,"changesAt":[5854]}
+    wrong {"value":135,"changes":1,"between":[{"step":2,"made":67,"got":339,"waited":279},{"step":20,"made":74,"got":333,"waited":292},{"step":25,"made":86,"got":345,"waited":261},{"step":30,"made":61,"got":307,"waited":257},{"step":34,"made":96,"got":281,"waited":250}],"maxGap":350,"over200":8,"changesAt":[5995]}
+    wrong {"value":135,"changes":1,"between":[{"step":2,"made":85,"got":321,"waited":265},{"step":11,"made":95,"got":312,"waited":253},{"step":21,"made":86,"got":413,"waited":290},{"step":29,"made":73,"got":357,"waited":300}],"maxGap":355,"over200":8,"changesAt":[6036]}
+    wrong {"value":135,"changes":1,"between":[{"step":4,"made":80,"got":308,"waited":264},{"step":13,"made":101,"got":307,"waited":258},{"step":18,"made":84,"got":362,"waited":290},{"step":22,"made":82,"got":318,"waited":275},{"step":31,"made":70,"got":324,"waited":267}],"maxGap":339,"over200":8,"changesAt":[5943]}
+    wrong {"value":135,"changes":1,"between":[{"step":2,"made":73,"got":315,"waited":263},{"step":7,"made":73,"got":323,"waited":270},{"step":11,"made":109,"got":327,"waited":287},{"step":15,"made":99,"got":312,"waited":277},{"step":24,"made":86,"got":317,"waited":268}],"maxGap":335,"over200":8,"changesAt":[6023]}
+    wrong {"value":137,"changes":1,"between":[{"step":4,"made":54,"got":294,"waited":260},{"step":14,"made":67,"got":300,"waited":265},{"step":19,"made":84,"got":340,"waited":278},{"step":24,"made":87,"got":300,"waited":253},{"step":29,"made":72,"got":355,"waited":258},{"step":33,"made":76,"got":322,"waited":297},{"step":38,"made":115,"got":331,"waited":277}],"maxGap":341,"over200":8,"changesAt":[5348]}
+    wrong {"value":134,"changes":1,"between":[{"step":24,"made":91,"got":300,"waited":269},{"step":29,"made":90,"got":282,"waited":235}],"maxGap":322,"over200":7,"changesAt":[5532]}
+    wrong {"value":135,"changes":1,"between":[{"step":4,"made":83,"got":328,"waited":250},{"step":8,"made":85,"got":337,"waited":295},{"step":21,"made":97,"got":299,"waited":254},{"step":26,"made":91,"got":289,"waited":243},{"step":31,"made":70,"got":319,"waited":260}],"maxGap":392,"over200":8,"changesAt":[5921]}
+    wrong {"value":134,"changes":1,"between":[{"step":6,"made":80,"got":340,"waited":259},{"step":20,"made":82,"got":337,"waited":254},{"step":28,"made":74,"got":301,"waited":256}],"maxGap":349,"over200":8,"changesAt":[5841]}
+chromium zoom as it is blocked: 2/12
+    wrong {"value":43,"middle":"43","log":"input 41,input 42,input 43,change 43","between":[{"step":4,"made":46,"got":332,"waited":296},{"step":9,"made":55,"got":318,"waited":254},{"step":27,"made":70,"got":352,"waited":257},{"step":31,"made":83,"got":329,"waited":251}],"maxGap":402,"over200":7,"changesAt":[4737]}
+    wrong {"value":44,"middle":"44","log":"input 41,input 42,input 43,input 44,change 44","between":[{"step":19,"made":63,"got":364,"waited":314},{"step":25,"made":374,"got":79,"waited":-50},{"step":29,"made":289,"got":315,"waited":-9}],"maxGap":376,"over200":7,"changesAt":[4868]}
+    wrong {"value":44,"middle":"44","log":"input 41,input 42,input 43,input 44,change 44","between":[{"step":1,"made":51,"got":315,"waited":274},{"step":5,"made":52,"got":346,"waited":317},{"step":19,"made":46,"got":303,"waited":256},{"step":24,"made":308,"got":50,"waited":-13}],"maxGap":378,"over200":7,"changesAt":[4544]}
+    wrong {"value":43,"middle":"43","log":"input 41,input 42,input 43,change 43","between":[{"step":1,"made":57,"got":296,"waited":273},{"step":10,"made":50,"got":329,"waited":291},{"step":24,"made":70,"got":328,"waited":261},{"step":28,"made":62,"got":314,"waited":263},{"step":32,"made":62,"got":329,"waited":284}],"maxGap":360,"over200":7,"changesAt":[4792]}
+    wrong {"value":44,"middle":"44","log":"input 41,input 42,input 43,input 44,change 44","between":[{"step":9,"made":77,"got":313,"waited":256},{"step":13,"made":54,"got":329,"waited":255},{"step":17,"made":98,"got":332,"waited":262},{"step":21,"made":52,"got":338,"waited":322},{"step":26,"made":43,"got":310,"waited":270},{"step":31,"made":53,"got":284,"waited":280}],"maxGap":357,"over200":7,"changesAt":[4791]}
+    wrong {"value":44,"middle":"44","log":"input 41,input 42,input 43,input 44,change 44","between":[{"step":3,"made":301,"got":49,"waited":-21},{"step":14,"made":116,"got":332,"waited":292},{"step":18,"made":63,"got":298,"waited":301},{"step":22,"made":84,"got":326,"waited":274},{"step":26,"made":78,"got":356,"waited":297},{"step":31,"made":356,"got":92,"waited":-79}],"maxGap":356,"over200":8,"changesAt":[5247]}
+    wrong {"value":45,"middle":"45","log":"input 41,input 42,input 43,input 44,input 45,change 45","between":[{"step":3,"made":292,"got":316,"waited":-2},{"step":7,"made":346,"got":94,"waited":-69},{"step":10,"made":93,"got":365,"waited":252},{"step":19,"made":79,"got":297,"waited":270},{"step":24,"made":323,"got":53,"waited":-23},{"step":28,"made":60,"got":345,"waited":300}],"maxGap":369,"over200":7,"changesAt":[4667]}
+    wrong {"value":44,"middle":"44","log":"input 41,input 42,input 43,input 44,change 44","between":[{"step":5,"made":49,"got":305,"waited":291},{"step":11,"made":65,"got":300,"waited":308},{"step":16,"made":102,"got":349,"waited":262},{"step":22,"made":287,"got":324,"waited":-2},{"step":26,"made":34,"got":315,"waited":295},{"step":31,"made":305,"got":51,"waited":-11}],"maxGap":334,"over200":7,"changesAt":[4482]}
+    wrong {"value":44,"middle":"44","log":"input 41,input 42,input 43,input 44,change 44","between":[{"step":3,"made":307,"got":299,"waited":-7},{"step":7,"made":34,"got":287,"waited":265},{"step":11,"made":90,"got":337,"waited":266},{"step":16,"made":54,"got":315,"waited":264},{"step":20,"made":99,"got":336,"waited":257},{"step":30,"made":281,"got":284,"waited":-4}],"maxGap":352,"over200":7,"changesAt":[4643]}
+    wrong {"value":44,"middle":"44","log":"input 41,input 42,input 43,input 44,change 44","between":[{"step":3,"made":37,"got":343,"waited":323},{"step":8,"made":48,"got":292,"waited":260},{"step":14,"made":68,"got":313,"waited":262},{"step":18,"made":49,"got":336,"waited":297},{"step":24,"made":46,"got":282,"waited":283},{"step":29,"made":49,"got":338,"waited":297},{"step":34,"made":49,"got":332,"waited":294}],"maxGap":363,"over200":7,"changesAt":[4745]}
+
+## With a trial by which a timer that is more than 20ms late waits for 200ms once more. lateSmall has a pause of 300ms too
+chromium small as it is blocked: 11/12
+    wrong {"value":44,"changes":0,"between":[{"step":9,"made":56,"got":280,"waited":231},{"step":15,"made":70,"got":295,"waited":231}],"maxGap":289,"over200":4,"changesAt":[]}
+chromium notches as it is blocked: 6/12
+    wrong {"value":132,"changes":0,"between":[{"step":5,"made":65,"got":302,"waited":258},{"step":10,"made":85,"got":336,"waited":262},{"step":15,"made":74,"got":299,"waited":249},{"step":20,"made":82,"got":316,"waited":246},{"step":25,"made":68,"got":295,"waited":265},{"step":31,"made":53,"got":285,"waited":248},{"step":36,"made":75,"got":320,"waited":265}],"maxGap":324,"over200":7,"changesAt":[]}
+    wrong {"value":132,"changes":0,"between":[{"step":2,"made":83,"got":44,"waited":221},{"step":5,"made":77,"got":91,"waited":6},{"step":6,"made":74,"got":306,"waited":269},{"step":22,"made":68,"got":298,"waited":268},{"step":27,"made":75,"got":310,"waited":263},{"step":37,"made":88,"got":303,"waited":273}],"maxGap":330,"over200":8,"changesAt":[]}
+    wrong {"value":132,"changes":0,"between":[{"step":4,"made":71,"got":289,"waited":256},{"step":14,"made":69,"got":308,"waited":269},{"step":24,"made":79,"got":332,"waited":253},{"step":28,"made":84,"got":337,"waited":275},{"step":32,"made":75,"got":312,"waited":263}],"maxGap":338,"over200":8,"changesAt":[]}
+    wrong {"value":132,"changes":0,"between":[{"step":1,"made":55,"got":316,"waited":261},{"step":6,"made":74,"got":283,"waited":238},{"step":11,"made":86,"got":320,"waited":255},{"step":26,"made":73,"got":316,"waited":255},{"step":31,"made":89,"got":300,"waited":249},{"step":36,"made":77,"got":288,"waited":247}],"maxGap":329,"over200":8,"changesAt":[]}
+    wrong {"value":132,"changes":0,"between":[{"step":3,"made":75,"got":101,"waited":-5},{"step":5,"made":70,"got":36,"waited":224},{"step":8,"made":57,"got":79,"waited":-1},{"step":9,"made":73,"got":337,"waited":298},{"step":15,"made":76,"got":315,"waited":255},{"step":20,"made":76,"got":302,"waited":262},{"step":31,"made":64,"got":316,"waited":259}],"maxGap":314,"over200":7,"changesAt":[]}
+    wrong {"value":132,"changes":0,"between":[{"step":1,"made":57,"got":301,"waited":272},{"step":8,"made":52,"got":341,"waited":269},{"step":19,"made":66,"got":316,"waited":284},{"step":25,"made":74,"got":315,"waited":263},{"step":31,"made":57,"got":301,"waited":259},{"step":37,"made":62,"got":315,"waited":245}],"maxGap":320,"over200":7,"changesAt":[]}
+chromium freeSmall as it is blocked: 6/12
+    wrong {"ways":[],"value":40,"changes":0,"asked":0,"between":[],"maxGap":0,"over200":0,"changesAt":[]}
+    wrong {"ways":[],"value":40,"changes":0,"asked":0,"between":[],"maxGap":0,"over200":0,"changesAt":[]}
+    wrong {"ways":[],"value":40,"changes":0,"asked":0,"between":[],"maxGap":0,"over200":0,"changesAt":[]}
+    wrong {"ways":[],"value":40,"changes":0,"asked":0,"between":[],"maxGap":0,"over200":0,"changesAt":[]}
+    wrong {"ways":[],"value":40,"changes":0,"asked":0,"between":[],"maxGap":0,"over200":0,"changesAt":[]}
+    wrong {"ways":[],"value":40,"changes":0,"asked":0,"between":[],"maxGap":0,"over200":0,"changesAt":[]}
+chromium lateSmall as it is blocked: 4/12
+    wrong {"value":44,"changes":2,"between":[{"step":5,"made":60,"got":314,"waited":270},{"step":11,"made":61,"got":317,"waited":267},{"step":13,"made":553,"got":567,"waited":-343},{"step":19,"made":65,"got":305,"waited":272}],"maxGap":553,"over200":4,"changesAt":[1389,3152]}
+    wrong {"value":44,"changes":2,"between":[{"step":6,"made":73,"got":316,"waited":270},{"step":13,"made":612,"got":604,"waited":-133}],"maxGap":612,"over200":4,"changesAt":[1393,3194]}
+    wrong {"value":44,"changes":2,"between":[{"step":6,"made":71,"got":301,"waited":253},{"step":12,"made":62,"got":299,"waited":246},{"step":13,"made":844,"got":599,"waited":-375},{"step":19,"made":56,"got":338,"waited":283},{"step":25,"made":56,"got":300,"waited":255}],"maxGap":844,"over200":3,"changesAt":[1420,3204]}
+    wrong {"value":44,"changes":2,"between":[{"step":13,"made":887,"got":618,"waited":-394},{"step":25,"made":70,"got":314,"waited":272}],"maxGap":887,"over200":4,"changesAt":[1701,3497]}
+    wrong {"value":44,"changes":2,"between":[{"step":7,"made":57,"got":298,"waited":242},{"step":13,"made":640,"got":895,"waited":-327},{"step":13,"made":640,"got":895,"waited":-124}],"maxGap":640,"over200":5,"changesAt":[1691,3490]}
+    wrong {"value":44,"changes":2,"between":[{"step":12,"made":63,"got":300,"waited":250},{"step":13,"made":856,"got":617,"waited":-393}],"maxGap":856,"over200":3,"changesAt":[1404,3195]}
+    wrong {"value":44,"changes":2,"between":[{"step":13,"made":926,"got":913,"waited":-575},{"step":13,"made":926,"got":913,"waited":-371},{"step":19,"made":74,"got":316,"waited":266}],"maxGap":926,"over200":4,"changesAt":[1707,3489]}
+    wrong {"value":44,"changes":2,"between":[{"step":12,"made":70,"got":318,"waited":257},{"step":13,"made":860,"got":612,"waited":-387}],"maxGap":860,"over200":3,"changesAt":[1407,3193]}
+chromium disabled as it is blocked: 5/12
+    wrong {"before":"input 41,change 41","waited":469}
+    wrong {"before":"input 41,change 41","waited":547}
+    wrong {"before":"input 41,change 41","waited":470}
+    wrong {"before":"input 41,change 41","waited":552}
+    wrong {"before":"input 41","waited":null}
+    wrong {"before":"input 41,change 41","waited":542}
+    wrong {"before":"input 41,change 41","waited":576}
+chromium zoom as it is blocked: 8/12
+    wrong {"value":42,"middle":"42","log":"input 41,input 42","between":[{"step":2,"made":51,"got":330,"waited":290},{"step":7,"made":50,"got":318,"waited":296},{"step":13,"made":55,"got":328,"waited":261},{"step":22,"made":276,"got":22,"waited":-6}],"maxGap":389,"over200":7,"changesAt":[]}
+    wrong {"value":42,"middle":"42","log":"input 41,input 42","between":[{"step":1,"made":50,"got":321,"waited":272},{"step":6,"made":394,"got":93,"waited":-74},{"step":10,"made":290,"got":24,"waited":-6},{"step":14,"made":115,"got":367,"waited":267},{"step":27,"made":358,"got":338,"waited":0}],"maxGap":394,"over200":8,"changesAt":[]}
+    wrong {"value":42,"middle":"42","log":"input 41,input 42","between":[{"step":1,"made":52,"got":299,"waited":277},{"step":6,"made":42,"got":290,"waited":263},{"step":11,"made":47,"got":294,"waited":261},{"step":15,"made":90,"got":344,"waited":262},{"step":20,"made":50,"got":302,"waited":258},{"step":25,"made":58,"got":318,"waited":253},{"step":30,"made":284,"got":43,"waited":-12}],"maxGap":359,"over200":7,"changesAt":[]}
+    wrong {"value":42,"middle":"42","log":"input 41,input 42","between":[{"step":6,"made":46,"got":308,"waited":299},{"step":17,"made":353,"got":53,"waited":-38},{"step":26,"made":46,"got":346,"waited":310}],"maxGap":353,"over200":7,"changesAt":[]}
+
+## The finger after a zoom with holdMovement
+chromium zoom held quiet: 39/40
+    wrong {"value":42,"middle":"42","log":"input 41,input 42","maxGap":207,"over200":1,"changesAt":[]}
+chromium zoom held blocked: 40/40
+
+## Firefox
+firefox small as it is quiet: 8/8
+firefox small as it is blocked: 3/8
+    wrong {"value":44,"changes":2,"between":[{"step":13,"made":329,"got":334,"waited":5}],"maxGap":348,"over200":4,"changesAt":[1375,3170]}
+    wrong {"value":45,"changes":1,"between":[{"step":12,"made":308,"got":307,"waited":-7},{"step":24,"made":314,"got":314,"waited":-14}],"maxGap":314,"over200":4,"changesAt":[3875]}
+    wrong {"value":45,"changes":1,"between":[{"step":4,"made":299,"got":298,"waited":-9},{"step":16,"made":308,"got":308,"waited":-12}],"maxGap":308,"over200":4,"changesAt":[3669]}
+    wrong {"value":45,"changes":1,"between":[{"step":5,"made":344,"got":346,"waited":-25},{"step":16,"made":322,"got":325,"waited":-18}],"maxGap":344,"over200":4,"changesAt":[3760]}
+    wrong {"value":45,"changes":1,"between":[{"step":3,"made":304,"got":300,"waited":-2},{"step":14,"made":326,"got":323,"waited":-19}],"maxGap":326,"over200":4,"changesAt":[3702]}
+firefox notches as it is quiet: 8/8
+firefox notches as it is blocked: 1/8
+    wrong {"value":133,"changes":2,"between":[{"step":39,"made":328,"got":327,"waited":-21}],"maxGap":348,"over200":7,"changesAt":[4377,5580]}
+    wrong {"value":141,"changes":1,"between":[{"step":15,"made":326,"got":325,"waited":0}],"maxGap":333,"over200":7,"changesAt":[5053]}
+    wrong {"value":143,"changes":1,"between":[{"step":4,"made":290,"got":292,"waited":-17}],"maxGap":323,"over200":7,"changesAt":[4909]}
+    wrong {"value":137,"changes":1,"between":[{"step":24,"made":287,"got":286,"waited":-16}],"maxGap":290,"over200":6,"changesAt":[4951]}
+    wrong {"value":143,"changes":1,"between":[{"step":10,"made":322,"got":321,"waited":-5}],"maxGap":322,"over200":7,"changesAt":[5057]}
+    wrong {"value":141,"changes":1,"between":[{"step":4,"made":289,"got":289,"waited":-19}],"maxGap":334,"over200":7,"changesAt":[4932]}
+    wrong {"value":143,"changes":1,"between":[{"step":5,"made":290,"got":286,"waited":-15}],"maxGap":336,"over200":6,"changesAt":[4998]}
+
+## WebKit
+webkit small as it is quiet: 8/8
+webkit small as it is blocked: 5/8
+    wrong {"value":45,"changes":1,"between":[{"step":4,"made":315,"got":319,"waited":0},{"step":10,"made":291,"got":291,"waited":-10},{"step":16,"made":316,"got":315,"waited":-1},{"step":23,"made":297,"got":295,"waited":-10}],"maxGap":316,"over200":4,"changesAt":[3158]}
+    wrong {"value":45,"changes":1,"between":[{"step":2,"made":333,"got":332,"waited":-34},{"step":7,"made":301,"got":300,"waited":-17},{"step":13,"made":312,"got":310,"waited":-10}],"maxGap":333,"over200":5,"changesAt":[2988]}
+    wrong {"value":45,"changes":1,"between":[{"step":2,"made":308,"got":310,"waited":-5},{"step":14,"made":321,"got":319,"waited":-12},{"step":20,"made":304,"got":303,"waited":-14}],"maxGap":321,"over200":4,"changesAt":[2976]}
+webkit notches as it is quiet: 8/8
+webkit notches as it is blocked: 8/8
+
+## At 62a2fba95 with the field's 200ms in two parts, 150ms and then 50ms, and the blocked page
+chromium small: 12/12
+chromium notches: 12/12
+chromium disabled: 5/12  wrong: change after 365ms; change after 413ms; change after 398ms; change after 347ms; change after 434ms; change after 451ms; change after 394ms
+chromium zoom: 12/12
+
+## The same with a page that is blocked for 260ms in every 290ms
+chromium small: 5/5
+chromium zoom: 0/5  wrong: 44 (input 41,input 42,input 43,input 44); 44 (input 41,input 42,input 43,input 44); 45 (input 41,input 42,input 43,input 44,input 45,change 45); 45 (input 41,input 42,input 43,input 44,input 45); 42 (input 41,input 42)
+
+## The same with 100ms and then 100ms
+chromium small: 2/5  wrong: 44, 0 changes; 44, 0 changes; 44, 0 changes
+chromium zoom: 0/5  wrong: 44 (input 41,input 42,input 43,input 44); 44 (input 41,input 42,input 43,input 44); 44 (input 41,input 42,input 43,input 44); 42 (input 41,input 42); 44 (input 41,input 42,input 43,input 44)

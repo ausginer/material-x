@@ -10,6 +10,7 @@ import {
   getRange,
   getScroller,
   glide,
+  holdScrollEnd,
   pausePage,
   readMiddle,
   recordEvents,
@@ -202,7 +203,11 @@ describe('A zoom that changes during an older scroll', () => {
       const field = await createField(attributes, box);
       const log = recordEvents(field);
       const start = field.value;
+      const changed = new Promise((resolve) => {
+        field.addEventListener('change', resolve, { once: true });
+      });
       await whenFree();
+      const releaseScrollEnd = holdScrollEnd(field);
       await glide(getScroller(field), 13, 4);
       // Outside a frame's own work, the scroll event comes before the observer.
       await new Promise((resolve) => {
@@ -211,6 +216,10 @@ describe('A zoom that changes during an older scroll', () => {
 
       box.style.zoom = String(zoom);
       await glide(getScroller(field), 13, 8);
+      releaseScrollEnd();
+      // While a zoom grows, WebKit gives scroll events that start the field's rest
+      // again and leave `scrollTop` as it is, so `whenRested` can end before it.
+      await changed;
       await whenRested(field);
 
       // Three rows are the whole way of the scroll.
@@ -221,7 +230,12 @@ describe('A zoom that changes during an older scroll', () => {
       expect(Math.abs(readMiddle(field).offset)).toBeLessThanOrEqual(1);
       expect(log.at(-1)).toBe(`change ${value}`);
       expect(countChanges(log)).toBe(1);
-      expect(log).toHaveLength(value - start + 1);
+
+      // An engine without `currentCSSZoom` doesn't tell the field of the zoom, and
+      // a number can then go back on the way.
+      if ('currentCSSZoom' in Element.prototype) {
+        expect(log).toHaveLength(value - start + 1);
+      }
     },
   );
 

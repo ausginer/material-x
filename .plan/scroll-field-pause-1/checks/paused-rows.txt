@@ -1,0 +1,52 @@
+# The three rows of #1379 that pause the page, 20 runs each. Read on 2027-01-02 at f47715251 (material-x/scroll-field-keys-1),
+# one browser at a time, on 12 cores that other sessions used too. "load" is the machine's. The row of the zoom doesn't run in WebKit.
+# .plan/reviews/scroll-field-keys-1/probes/repeat-rows.mjs.txt on that branch makes the files with 20 runs.
+# "stalled=yes": probes/stall.sh.txt stops Firefox's main process for 300ms, 370ms after the last time, "stalls" times in all.
+# "base" is the commit as it is. "trial" has probes/paused-rows.patch.txt. "trial-blocked" is that on a page that is blocked for 260ms
+# in every 600ms. "onetimer" is the trial with a field that waits for its 200ms with one timer.
+
+## base firefox stalled=yes 136s load 38.08 stalls 180
+{"passed":12,"failed":8} should count the steps of a wheel before and after a pause of the page as one movement
+{"passed":20} should keep its number when the page pauses before the older scroll turns back
+{"passed":17,"failed":3} should keep the number that is reached when the page pauses before the scroll goes on
+## trial firefox stalled=yes 133s load 34.92 stalls 164
+{"passed":20} should count the steps of a wheel before and after a pause of the page as one movement
+{"passed":20} should keep its number when the page pauses before the older scroll turns back
+{"passed":20} should keep the number that is reached when the page pauses before the scroll goes on
+## trial firefox stalled=no 106s load 39.31 stalls 0
+{"passed":20} should count the steps of a wheel before and after a pause of the page as one movement
+{"passed":20} should keep its number when the page pauses before the older scroll turns back
+{"passed":20} should keep the number that is reached when the page pauses before the scroll goes on
+## trial chromium stalled=no 71s load 37.67 stalls 0
+{"passed":20} should count the steps of a wheel before and after a pause of the page as one movement
+{"passed":20} should keep its number when the page pauses before the older scroll turns back
+{"passed":20} should keep the number that is reached when the page pauses before the scroll goes on
+## trial webkit stalled=no 68s load 30.90 stalls 0
+{"passed":20} should count the steps of a wheel before and after a pause of the page as one movement
+{"passed":20} should keep its number when the page pauses before the older scroll turns back
+## onetimer firefox stalled=yes 188s load 31.68 stalls 256
+{"failed":20} should count the steps of a wheel before and after a pause of the page as one movement
+{"failed":20} should keep its number when the page pauses before the older scroll turns back
+{"failed":20} should keep the number that is reached when the page pauses before the scroll goes on
+## onetimer firefox stalled=no 149s load 33.37 stalls 0
+{"failed":20} should count the steps of a wheel before and after a pause of the page as one movement
+{"failed":20} should keep its number when the page pauses before the older scroll turns back
+{"failed":20} should keep the number that is reached when the page pauses before the scroll goes on
+## onetimer chromium stalled=no 67s load 36.68 stalls 0
+{"failed":20} should count the steps of a wheel before and after a pause of the page as one movement
+{"failed":20} should keep its number when the page pauses before the older scroll turns back
+{"failed":20} should keep the number that is reached when the page pauses before the scroll goes on
+## onetimer webkit stalled=no 70s load 34.63 stalls 0
+{"failed":20} should count the steps of a wheel before and after a pause of the page as one movement
+{"failed":20} should keep its number when the page pauses before the older scroll turns back
+## trial-blocked firefox stalled=no 118s load 30.94 stalls 0
+{"passed":20} should count the steps of a wheel before and after a pause of the page as one movement
+{"passed":20} should keep its number when the page pauses before the older scroll turns back
+{"passed":20} should keep the number that is reached when the page pauses before the scroll goes on
+## trial-blocked chromium stalled=no 79s load 30.76 stalls 0
+{"passed":20} should count the steps of a wheel before and after a pause of the page as one movement
+{"passed":20} should keep its number when the page pauses before the older scroll turns back
+{"passed":20} should keep the number that is reached when the page pauses before the scroll goes on
+## trial-blocked webkit stalled=no 78s load 32.15 stalls 0
+{"passed":20} should count the steps of a wheel before and after a pause of the page as one movement
+{"passed":20} should keep its number when the page pauses before the older scroll turns back

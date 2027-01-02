@@ -1,0 +1,66 @@
+# "should keep the number that is reached in a list ... as the zoom becomes ..." of scroll-field-zoom.browser.test.ts.
+# It failed in WebKit in the merge queue: run 53235513459, job webkit, for #1414, on main at fab04a6f3, which has #1379.
+#   the case from 0 to 10000, zoom 1.5, with the transition: "expected 2 to be less than or equal to 1" at line 221, the number's distance from the middle.
+#   It took 1092ms. The same case of the list with loop took 1613ms, and those of 0.8 1581 and 1584ms.
+# Read on 2027-01-02 at fab04a6f3 with probes/zoom-rest.browser.test.ts and probes/zoom-row.browser.test.ts, at a load of 19 to 38 on 12 cores.
+# One browser run at a time. Three runs that overlapped were thrown away and read again.
+
+## When the row reads the field, WebKit, the case that failed, as it is. The page is busy for up to 0, 30, 60 or 90ms in each frame, 55 runs each
+read before the `change`: 23 of 220 (1, 9, 6 and 7), and 9 of them 2 to 4px from the middle
+read after the `change`: 197 of 220, none more than 1px from the middle, and 39 at 1px
+# A time in a trace is in milliseconds after the change of the zoom. "s 156.00/z1.377/h52 off 0.27" is a scroll event, with the scroll position
+# from 5000, the zoom, the height of a row, and the distance that is drawn. Its 200ms start again at each such event.
+busy up to 0 run 50 WRONG value 5003 offset 0 exact 0.000 | ... | 192 glide over 156.00/z1.377/h52 | 212 s 156.00/z1.377/h52 off 0.27 | 234 s 156.00/z1.405/h52 off 0.55 | 259 s 156.00/z1.429/h52 off 0.52 | 297 s 156.00/z1.451/h52 off 0.08 | 315 s 156.00/z1.475/h52 off -0.11 | 349 s 156.00/z1.483/h52 off 0.05 | 379 s 156.00/z1.493/h52 off 0.08 | 454 s 156.00/z1.498/h52 off -0.10 | 455 ZOOMEND 156.00/z1.500/h52 | 513 s 156.00/z1.500/h52 off 0.00 | cell 78 dpr 1 | 715 read 156.00/z1.500/h52
+busy up to 30 run 9 WRONG value 5003 offset 2 exact 2.000 | ... | 341 glide over 155.00/z1.491/h52 | 385 s 155.00/z1.491/h52 off 1.68 | 447 s 155.00/z1.499/h52 off 2.09 | 448 ZOOMEND 155.00/z1.500/h52 | 508 s 155.00/z1.500/h52 off 2.00 | cell 78 dpr 1 | 874 read 155.00/z1.500/h52
+busy up to 0 run 1 ok value 5003 offset 1 exact 1.000 | ... | 168 glide over 155.00/z1.332/h52 | 189 s 155.00/z1.332/h52 off 1.08 | 212 s 155.00/z1.369/h52 off 1.46 | 237 s 155.00/z1.400/h52 off 1.23 | 253 s 155.00/z1.429/h52 off 1.52 | 269 s 155.00/z1.443/h52 off 1.39 | 289 s 155.00/z1.456/h52 off 1.05 | 314 s 155.00/z1.469/h52 off 1.02 | 339 s 155.00/z1.481/h52 off 1.18 | 359 s 155.00/z1.490/h52 off 1.24 | 379 s 155.00/z1.495/h52 off 1.27 | 402 s 155.00/z1.498/h52 off 1.09 | 429 s 156.00/z1.500/h52 off 0.96 | 429 ZOOMEND 156.00/z1.500/h52 | 450 s 156.00/z1.500/h52 off 1.00 | 651 CHANGE 5003 156.00/z1.500/h52 off 1 | cell 78 dpr 1 | 924 read 156.00/z1.500/h52
+busy up to 0 run 5 ok value 5003 offset 0 exact 0.000 | ... | 162 glide over 157.00/z1.309/h52 | 185 s 157.00/z1.309/h52 off -1.51 | 205 s 158.00/z1.353/h52 off -2.08 | 227 s 158.00/z1.384/h52 off -1.91 | 247 s 158.00/z1.411/h52 off -2.20 | 268 s 158.00/z1.432/h52 off -1.91 | 284 s 158.00/z1.451/h52 off -1.92 | 299 s 157.00/z1.462/h52 off -1.66 | 319 s 158.00/z1.471/h52 off -2.01 | 336 s 158.00/z1.481/h52 off -2.42 | 347 s 158.00/z1.487/h52 off -2.36 | 370 s 158.00/z1.491/h52 off -2.04 | 389 s 158.00/z1.496/h52 off -2.32 | 407 s 158.00/z1.499/h52 off -2.66 | 425 s 158.00/z1.500/h52 off -2.38 | 426 ZOOMEND 158.00/z1.500/h52 | 444 s 158.00/z1.500/h52 off -2.00 | 669 GOES {"top":260156,"behavior":"instant"} from 158.00/z1.500/h52 | 669 CHANGE 5003 156.00/z1.500/h52 off 0 | 670 s 156.00/z1.500/h52 off 0.00 | cell 78 dpr 1 | 1190 read 156.00/z1.500/h52
+# In the first, the scroll position reads 156 from 191ms on, so whenRested ends 500ms later. Scroll events come until 513ms, because the zoom grows,
+# so the field's 200ms end at 713ms. In the second, the field would still go from 155 to 156.
+# WebKit gives scrollTop in whole pixels under a zoom. So the field takes 156 for its place when the number is drawn 1px from it, as in the third.
+
+## The four cases with a transition, WebKit, as they are, busy for up to 60ms in each frame, 35 runs each: read before the `change`
+(5000 1.5): 1, and 0 of them 2px or more from the middle
+(loop 1.5): 2, and 0 of them 2px or more from the middle
+(5000 0.8): 0, and 0 of them 2px or more from the middle
+(loop 0.8): 2, and 2 of them 2px or more from the middle
+
+## The case that failed, Chromium and Firefox, as it is, busy for up to 0, 30, 60 and 90ms, 15 runs each
+read before the `change`: 0 of 60 in Chromium and 0 of 60 in Firefox. None was off the middle.
+
+## The case that failed, WebKit, the row waits for the `change` first, busy for up to 0, 30, 60 and 90ms, 40 runs each
+read before the `change`: 0 of 160. None more than 1px from the middle
+
+## Where the case ends when each step comes later by the same time, WebKit, 12 runs each
+later by 0, 8 and 16ms: 5003 in 36 of 36
+later by 24, 32, 40 and 48ms: 5004 in 2, 3, 4 and 9 of 12, and 5003 in the others. The row allows 5003 at most.
+# Each step of the test is over by itself, and has a `scrollend`. The field then begins its own way, and the next steps come on top of it.
+
+## The eight cases, all of the row's checks. "past 3" is a number after the third, and "log" the count of events
+# repaired: the row keeps the `scrollend` of its steps from the field, and waits for the `change` before it reads
+webkit, as it is, each step 48ms late: 14 of 48 right
+    from 0 to 10000, 0.8, at once: past 3 (6)
+    from 0 to 10000, 1.5, at once: past 3 (6)
+    from 0 to 10000, 1.5, transition: past 3 (4)
+    with loop, 0.8, at once: past 3 (6)
+    with loop, 1.5, at once: past 3 (6)
+    from 0 to 10000, 0.8, transition: past 3 (1)
+    with loop, 1.5, transition: past 3 (5)
+webkit, repaired, each step 48ms late: 95 of 96 right
+    from 0 to 10000, 1.5, transition: log 6 (1)
+webkit, repaired, busy up to 60ms a frame: 96 of 96 right
+firefox, repaired, 48ms late: 40 of 40 right
+firefox, repaired, busy: 40 of 40 right
+chromium, repaired, 48ms late: 40 of 40 right
+firefox, repaired, no delay, mutation: no comparison at a scroll event: 8 of 16 right
+    from 0 to 10000, 0.8, at once: past 3,log 3 (2)
+    from 0 to 10000, 1.5, at once: not further,log 3 (2)
+    with loop, 0.8, at once: not further,log 3 (2)
+    with loop, 1.5, at once: not further,log 3 (2)
+firefox, repaired, no delay, mutation: no comparison at the end of the 200ms: 9 of 16 right
+    from 0 to 10000, 0.8, transition: past 3,log 4 (2)
+    from 0 to 10000, 1.5, transition: not further,log 4 (2)
+    with loop, 0.8, transition: not further,log 4 (2)
+    with loop, 1.5, transition: not further,log 4 (1)
+# The one wrong run of the repaired row ended on the third number with one `change`, and a number went back by one on the way.
+# RD-225 has that as a known limit of WebKit, where a zoom that goes on changing isn't told to the page.
+# The mutations are the two "S23" of .plan/reviews/scroll-field-1/checks/recheck-2-mutations.json, in the code of fab04a6f3.

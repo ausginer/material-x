@@ -1,0 +1,107 @@
+# The older rows that failed at random in the second recheck of #1354. Read on 2027-01-01 with probes/older-rows.browser.test.ts
+# at 723f49a8f, unless another source is named, at a load of 40 to 50 on 12 cores. A time in a trace is in milliseconds.
+# "scroll@40.77" is the scroll position in rows. "TIMER200 late 1" is the field's timer, 1ms after it was due.
+# FRAMEGAP is a time without a frame, and TASKGAP one in which the page's own code couldn't run.
+# "stalled": probes/stall.sh.txt stops Firefox's main process for 300ms, 370 or 500ms after the last time. The page's code goes on.
+# "blocked": the page's code is blocked for 260ms in every 600ms.
+
+## should follow a turn back in the middle of its way (turnBack), Firefox
+blocked, 723f49a8f:
+firefox turnBack blocked=true good 12 of 16
+blocked, with the field of 9627711f2 on material-x/scroll-field-keys-1, which is that of #1379:
+    firefox turnBack blocked=true good 20 of 20
+
+## should follow a smooth scroll that comes during the field's own way (smooth), and
+## should go on at once after a last step of 10 pixels ... (lastStep), Firefox
+neither:
+    firefox lastStep blocked=false good 50 of 50
+    firefox smooth blocked=false good 50 of 50
+blocked:
+    firefox lastStep blocked=true good 16 of 16
+    firefox smooth blocked=true good 16 of 16
+stalled, 500ms apart:
+    firefox lastStep blocked=false good 17 of 20
+    firefox smooth blocked=false good 3 of 20
+stalled, 370ms apart:
+    firefox smooth blocked=false good 2 of 40
+stalled, 370ms apart, with the field of #1379:
+    firefox smooth blocked=false good 0 of 20
+    firefox lastStep blocked=false good 19 of 20
+stalled, 370ms apart, with holdMovement:
+    firefox smoothHeld blocked=false good 40 of 40
+    firefox lastStepHeld blocked=false good 40 of 40
+The wrong values of the smooth scroll and their number of `change` events, for 0 with 1: 0 with 2, 13 with 1, 1 with 1, 10 with 1, 2 with 1
+
+firefox lastStep run 1 {"ok":false,"before":[2132],"goings":[2132]}
+  1 wheel@40.00 waited 0 | 1 TEST moves by 40 | 171 TIMER200 late 0 | 203 TIMER200 late 2 | 204 input 41 | 204 GOES to 41.00 from 40.77 | 328 scroll@40.77 | 328 TEST moves by 70 | 329 FRAMEGAP 328 | 344 input 42 | 344 scroll@42.12 | 344 TEST moves by 10 | 353 scroll@42.31
+firefox smooth run 24 {"ok":false,"value":13,"changes":1}
+  0 scrollTo 22.40 instant from 40.00 | 62 input 22 | 66 scroll@22.40 | 66 scrollend@22.40 | 66 FRAMEGAP 66 | 265 TIMER200 late 3 | 265 scrollTo 22.00 smooth from 22.40 | 294 scroll@22.40 | 297 TEST scrolls to 0 | 297 scrollTo 0.00 smooth from 22.40 | 311 scroll@22.38 | 344 scroll@21.89 | 366 input 21 | 366 scroll@21.02 | 378 input 19 | 380 scroll@18.91 | 394 input 17 | 396 scroll@17.12 | 411 input 13 | 414 scroll@12.87 | 612 TIMER200 late 1 | 612 scrollTo 13.00 smooth from 12.87 | 720 FRAMEGAP 306 | 745 input 0 | 745 scroll@0.31 | 773 input 1 | 774 scroll@0.83 | 787 input 2 | 788 scroll@1.97 | 803 input 3 | 805 scroll@3.04 | 820 input 5 | 822 scroll@5.42 | 855 input 8 | 857 scroll@7.54 | 886 scroll@8.50 | 903 input 9 | 905 scroll@9.21 | 921 input 10 | 923 scroll@9.82 | 935 scroll@10.44 | 953 input 11 | 955 scroll@10.86 | 969 input 12 | 972 scroll@11.58 | 986 scroll@11.85 | 1019 scroll@12.07 | 1037 scroll@12.40 | 1070 input 13 | 1073 scroll@12.51 | 1086 scroll@12.62 | 1287 TIMER200 late 1 | 1287 scrollTo 13.00 smooth from 12.62 | 1396 scroll@12.69 | 1396 FRAMEGAP 310 | 1412 scroll@13.00 | 1430 scroll@13.00 | 1445 scroll@13.00 | 1445 scrollend@13.00 | 1646 TIMER200 late 1 | 1646 change 13 | 2081 FRAMEGAP 318
+firefox smooth run 1 {"ok":false,"value":0,"changes":2}
+  1 scrollTo 22.40 instant from 40.00 | 2 input 22 | 7 scroll@22.40 | 7 scrollend@22.40 | 203 TIMER200 late 1 | 203 scrollTo 22.00 smooth from 22.40 | 404 TIMER200 late 1 | 410 scrollTo 22.00 instant from 22.40 | 411 change 22 | 411 TEST scrolls to 0 | 411 scrollTo 0.00 smooth from 22.00 | 473 scroll@22.00 | 473 scrollend@22.00 | 473 FRAMEGAP 320 | 490 scrollend@21.93 | 490 scroll@21.93 | 525 input 19 | 527 scroll@19.45 | 556 input 17 | 559 scroll@16.76 | 574 input 15 | 576 scroll@15.26 | 590 input 13 | 595 scroll@13.13 | 606 input 11 | 609 scroll@11.25 | 623 input 10 | 627 scroll@9.51 | 640 input 8 | 642 scroll@7.96 | 656 input 7 | 659 ...
+
+## The whole of scroll-field-scrolling.browser.test.ts, Firefox, stalled, 500ms apart, one run
+    × should grow the number once after a key that goes farther than the drawn rows, and not shrink it 3033ms
+    × should round 40 quick notches once 5851ms
+    × should stay after a page's write while an older scroll goes on 2822ms
+    × should end on a value that the page corrects in each input 1723ms
+    × should not go on at once at the least that a notch asks for when it gives lines before one that gives pixels 1015ms
+    ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+    AssertionError: expected 56.95 to be less than 52
+    AssertionError: expected { value: 145, changes: 1 } to strictly equal { value: 133, changes: 1 }
+    AssertionError: expected { value: 63, middle: { …(3) }, …(1) } to strictly equal { value: 60, …(2) }
+    AssertionError: expected [ 44, '44' ] to strictly equal [ 42, '42' ]
+    AssertionError: expected [ 2288 ] to strictly equal []
+    Tests  5 failed | 115 passed | 22 skipped (142)
+
+## should leave the scrolling alone when a page writes the value back (writeBack), WebKit
+    webkit writeBack blocked=false good 51 of 60
+with the field of #1379, which changes nothing here:
+    webkit writeBack blocked=false good 20 of 20
+webkit writeBack run 2 {"ok":false,"tops":[40.96,41]}
+  37 input 41 | 41 scrollTo 41.00 smooth from 40.00 | 41 change 41 | 85 scroll@40.96 | 85 FRAMEGAP 85 | 105 scroll@41.00 | 105 scrollend@41.00 | 305 TIMER200 late 0
+webkit writeBack run 4 {"ok":false,"tops":[40.85,41]}
+  20 input 41 | 21 scrollTo 41.00 smooth from 40.00 | 21 change 41 | 52 scroll@40.85 | 96 scroll@41.00 | 96 scrollend@41.00 | 296 TIMER200 late 0
+webkit writeBack run 5 {"ok":false,"tops":[40.98,41]}
+  39 input 41 | 39 scrollTo 41.00 smooth from 40.00 | 40 change 41 | 91 scroll@40.98 | 99 scroll@41.00 | 99 scrollend@41.00 | 303 TIMER200 late 4
+webkit writeBack run 12 {"ok":false,"tops":[40.79,41]}
+  35 input 41 | 37 scrollTo 41.00 smooth from 40.00 | 37 change 41 | 72 scroll@40.79 | 72 FRAMEGAP 72 | 105 scroll@41.00 | 105 scrollend@41.00 | 305 TIMER200 late 1
+webkit writeBack run 14 {"ok":false,"tops":[40.6,41]}
+  18 input 41 | 19 scrollTo 41.00 smooth from 40.00 | 19 change 41 | 39 scroll@40.60 | 91 scroll@41.00 | 91 scrollend@41.00 | 309 TIMER200 late 18
+webkit writeBack run 15 {"ok":false,"tops":[40.98,41]}
+  46 input 41 | 46 scrollTo 41.00 smooth from 40.00 | 46 change 41 | 118 scroll@40.98 | 118 FRAMEGAP 118 | 166 scroll@41.00 | 166 scrollend@41.00 | 367 TIMER200 late 1
+webkit writeBack run 21 {"ok":false,"tops":[40.63,41]}
+  20 input 41 | 21 scrollTo 41.00 smooth from 40.00 | 22 change 41 | 49 scroll@40.63 | 94 scroll@41.00 | 94 scrollend@41.00 | 296 TIMER200 late 2
+webkit writeBack run 22 {"ok":false,"tops":[40.98,41]}
+  41 input 41 | 41 scrollTo 41.00 smooth from 40.00 | 41 change 41 | 110 scroll@40.98 | 111 FRAMEGAP 111 | 124 scroll@41.00 | 124 scrollend@41.00 | 325 TIMER200 late 1
+webkit writeBack run 58 {"ok":false,"tops":[41]}
+  21 input 41 | 21 scrollTo 41.00 smooth from 40.00 | 21 change 41 | 81 scroll@41.00 | 81 scrollend@41.00 | 81 FRAMEGAP 81 | 278 TIMER200 late 1
+
+## should follow it back from a number that the page keeps (pageKeeps), Chromium
+    chromium pageKeeps blocked=false good 12 of 12
+    chromium pageKeeps blocked=true good 11 of 12
+stalled, Chromium's GPU process, 300ms, 700ms apart:
+    chromium pageKeeps blocked=false good 14 of 14
+The place at which the finger left, in the runs that were traced: 34.48, 34.21 and 34.29, which go to 34, and 34.58, which goes to 35.
+
+## should round 40 quick notches once, WebKit
+as it is (notches):
+    webkit notches blocked=false good 10 of 12
+with holdMovement (notchesHeld), and with every tenth notch 300ms late too (notchesHeldLate):
+    webkit notchesHeld blocked=false good 8 of 8
+    webkit notchesHeldLate blocked=false good 0 of 8
+with the field of #1379:
+    webkit notchesHeldLate blocked=false good 0 of 20
+notchesHeldLate in Firefox:
+    firefox notchesHeldLate blocked=false good 5 of 5
+The ways of the field's own, in a wrong run of each:
+    webkit notches run 6 {"ok":false,"value":134,"changes":1} 2125 scrollTo 80.00 smooth from 79.23 | 4424 scrollTo 134.00 smooth from 133.08 
+    webkit notchesHeldLate run 0 {"ok":false,"value":136,"changes":1} 921 scrollTo 64.00 smooth from 63.04 | 2108 scrollTo 88.00 smooth from 87.06 | 3232 scrollTo 112.00 smooth from 111.08 | 4294 scrollTo 136.00 smooth from 135.04 
+In the first, the 17th notch came at 1929 and the 18th at 2147. The field had reached 79.23, the place that 17 notches of 2.31 rows ask for, and went on at 2125.
+
+## Other ways to write a row that don't depend on the time: the small steps with holdMovement and a pause of 300ms (smallHeldLate),
+## and 40 notches whose glide the test makes, the 21st of them 300ms late (notchesStandIn)
+    webkit smallHeldLate blocked=false good 5 of 5
+    webkit notchesStandIn blocked=false good 5 of 5
+    firefox smallHeldLate blocked=false good 5 of 5
+    firefox notchesStandIn blocked=false good 5 of 5
+chromium notchesStandIn blocked=false good 5 of 5

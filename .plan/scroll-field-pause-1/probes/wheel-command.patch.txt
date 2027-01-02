@@ -1,0 +1,17 @@
+diff --git a/packages/material-x/tests/support/input-commands.node.ts b/packages/material-x/tests/support/input-commands.node.ts
+index d0c08c090..cec54a465 100644
+--- a/packages/material-x/tests/support/input-commands.node.ts
++++ b/packages/material-x/tests/support/input-commands.node.ts
+@@ -250,9 +250,10 @@ export const inputBrowserCommands: Readonly<
+ 
+       for (let step = 0; step < count; step += 1) {
+         // oxlint-disable-next-line no-await-in-loop -- each step follows the last
+-        await page.mouse.wheel(0, deltaY);
++        const sent = page.mouse.wheel(0, deltaY);
++        if (gap >= 0) await sent;
+         // oxlint-disable-next-line no-await-in-loop -- each step follows the last
+-        await sleep(gap);
++        await sleep(Math.abs(gap));
+       }
+     },
+   ),

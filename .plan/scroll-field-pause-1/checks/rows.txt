@@ -1,0 +1,571 @@
+# The repaired rows of #1387 r5, #1397 r1 and #1404 r5. Read on 2027-01-02 with probes/rows.ts, one browser run at a time, at a load of 28 to 47 on
+# 12 cores that other sessions used too. The field is that of bfcb14022. "worktree" is this unit's rows, and "HEAD" those of bfcb14022.
+# blocked: the page is blocked for 260ms in every 600ms. late300: a pause of 300ms within the steps. late48: each step of a glide 48ms late.
+# busy60: the page is busy for up to 60ms in each frame. oneframe: a smooth scroll is over in one frame.
+# stalled: probes/stall.sh.txt stops Firefox's main process for 300ms, 370ms after the last time.
+# gap: after the last key and one event that still goes the old way, the field gets no scroll event for 300ms.
+# "LEFT at" is where the finger leaves, in rows. WebKit and Firefox give no message with a failure here.
+
+# 1. The mutations in Chromium. In the first, holdMovement still kept each `scrollend` from the field
+## chromium | worktree | undisturbed | mutation: a small step ends the movement at its scrollend
+   3 of 3 passed: should go 4 after 70 small steps of 3 pixels
+   3 of 3 passed: should go 4 after 26 small steps of 8 pixels
+   3 of 3 passed: should go 1 after 1 small steps of 3 pixels
+   3 of 3 passed: should go -1 after 1 small steps of -3 pixels
+## chromium | HEAD | undisturbed | mutation: a small step ends the movement at its scrollend
+   0 of 3 passed: should go 4 after 70 small steps of 3 pixels
+      AssertionError: expected { value: 45, offset: +0, changes: 1 } to strictly equal { value: 44, offset: +0, changes: 1 }
+   0 of 3 passed: should go 4 after 26 small steps of 8 pixels
+      AssertionError: expected { value: 46, offset: +0, changes: 1 } to strictly equal { value: 44, offset: +0, changes: 1 }
+      AssertionError: expected { value: 50, offset: +0, changes: 1 } to strictly equal { value: 44, offset: +0, changes: 1 }
+      AssertionError: expected { value: 54, offset: +0, changes: 1 } to strictly equal { value: 44, offset: +0, changes: 1 }
+   3 of 3 passed: should go 1 after 1 small steps of 3 pixels
+   3 of 3 passed: should go -1 after 1 small steps of -3 pixels
+## chromium | worktree | undisturbed | mutation: a small step has no number of its own
+   3 of 3 passed: should go 4 after 70 small steps of 3 pixels
+   3 of 3 passed: should go 4 after 26 small steps of 8 pixels
+   0 of 3 passed: should go 1 after 1 small steps of 3 pixels
+      AssertionError: expected { value: 40, offset: +0, changes: +0 } to strictly equal { value: 41, offset: +0, changes: 1 }
+   0 of 3 passed: should go -1 after 1 small steps of -3 pixels
+      AssertionError: expected { value: 40, offset: +0, changes: +0 } to strictly equal { value: 39, offset: +0, changes: 1 }
+## chromium | worktree | undisturbed | mutation: each notch is rounded by itself
+   0 of 3 passed: should round 40 quick notches once
+      AssertionError: expected { during: [], after: [], …(2) } to strictly equal { during: [], after: [ 6916 ], …(2) }
+## chromium | HEAD | undisturbed | mutation: each notch is rounded by itself
+   3 of 3 passed: should round 40 quick notches once
+## chromium | worktree | undisturbed | mutation: a notch forgets the ones before it
+   0 of 3 passed: should round 40 quick notches once
+      AssertionError: expected { during: [], after: [], …(2) } to strictly equal { during: [], after: [ 6916 ], …(2) }
+## chromium | worktree | undisturbed | mutation: a finger ends the hold after a zoom
+   0 of 3 passed: should stay on the number that is reached when the page changes the zoom
+      AssertionError: expected { value: 45, middle: '45', …(1) } to strictly equal { value: 42, middle: '42', …(1) }
+## chromium | worktree | undisturbed | mutation: a finger that is down holds the change of a disabled field
+   0 of 3 passed: should not hold the change back while it stays down
+      AssertionError: expected { changes: [ +0, +0, +0, +0 ], …(2) } to strictly equal { changes: [ +0, +0, +0, 1 ], …(2) }
+   0 of 3 passed: should not hold the change back while it moves on
+      AssertionError: expected { changes: [ +0, +0, +0, +0 ], …(2) } to strictly equal { changes: [ +0, +0, +0, 1 ], …(2) }
+## chromium | worktree | undisturbed | mutation: a touchmove starts the rest of a disabled field again
+   3 of 3 passed: should not hold the change back while it stays down
+   0 of 3 passed: should not hold the change back while it moves on
+      AssertionError: expected { changes: [ +0, +0, +0, +0 ], …(2) } to strictly equal { changes: [ +0, +0, +0, 1 ], …(2) }
+## chromium | worktree | undisturbed | mutation: a scroll event starts the rest of a disabled field again
+   3 of 3 passed: should not hold the change back while it stays down
+   3 of 3 passed: should not hold the change back while it moves on
+## chromium | HEAD | undisturbed | mutation: a scroll event starts the rest of a disabled field again
+   3 of 3 passed: should not hold the change back while it stays down
+   3 of 3 passed: should not hold the change back while it moves on
+## chromium | worktree | undisturbed | mutation: W1
+   0 of 3 passed: should go as far with a wheel as the browser when the page changes the highest number
+      AssertionError: expected [ …(3) ] to strictly equal []
+   0 of 3 passed: should go as far with a wheel as the browser when the page changes the lowest number
+      AssertionError: expected [ …(3) ] to strictly equal []
+   0 of 3 passed: should go as far with a wheel as the browser when the page changes the repetition
+      AssertionError: expected [ …(3) ] to strictly equal []
+## chromium | worktree | undisturbed | mutation: W2
+   0 of 3 passed: should go as far with a wheel as the browser when the page changes the highest number
+      AssertionError: expected [ …(3) ] to strictly equal []
+   0 of 3 passed: should go as far with a wheel as the browser when the page changes the lowest number
+      AssertionError: expected [ …(3) ] to strictly equal []
+   0 of 3 passed: should go as far with a wheel as the browser when the page changes the repetition
+      AssertionError: expected [ …(3) ] to strictly equal []
+## chromium | worktree | undisturbed | mutation: W6
+   0 of 3 passed: should go as far with a wheel as the browser when the page changes the highest number
+      AssertionError: expected [ …(2) ] to strictly equal []
+   0 of 3 passed: should go as far with a wheel as the browser when the page changes the lowest number
+      AssertionError: expected [ …(2) ] to strictly equal []
+   0 of 3 passed: should go as far with a wheel as the browser when the page changes the repetition
+      AssertionError: expected [ …(2) ] to strictly equal []
+## chromium | worktree | undisturbed | mutation: the field goes back to its own number
+   0 of 3 passed: should follow a smooth scroll that comes during the field's own way
+      AssertionError: expected { value: 22, top: 1144, changes: 1 } to strictly equal { value: +0, top: +0, changes: 1 }
+   0 of 3 passed: should follow a instant scroll that comes during the field's own way
+      AssertionError: expected { value: 22, top: 1144, changes: 1 } to strictly equal { value: +0, top: +0, changes: 1 }
+## chromium | worktree | undisturbed | mutation: a notch starts from the place that is reached
+   0 of 3 passed: should go the whole way of a notch that comes during the field's own way
+      AssertionError: expected 27 to be 25 // Object.is equality
+## chromium | HEAD | undisturbed | mutation: a notch starts from the place that is reached
+   0 of 3 passed: should go the whole way of a notch that comes during the field's own way
+      AssertionError: expected 27 to be 25 // Object.is equality
+## chromium | worktree | undisturbed | mutation: the field does not go on at the end of a glide
+   0 of 3 passed: should go on at once after a last step of 10 pixels to the place that the notch asked for
+      AssertionError: expected { before: [], goings: [] } to strictly equal { before: [], goings: [ 2236 ] }
+   0 of 3 passed: should round 40 quick notches once
+      AssertionError: expected { during: [], after: [], …(2) } to strictly equal { during: [], after: [ 6916 ], …(2) }
+   0 of 3 passed: should go on at once after a notch that the browser glides although the page prevents it
+      AssertionError: expected { before: [], goings: [] } to strictly equal { before: [], goings: [ 2340 ] }
+## chromium | worktree | undisturbed | mutation: a finger's move does not end the hold
+   0 of 3 passed: should follow it back from a number that the page keeps
+      AssertionError: expected { Object (value, middle, ...) } to strictly equal { value: 34, middle: '34', changes: 1 }
+   LEFT at 42.00, 26px from a half | LEFT at 42.00, 26px from a half | LEFT at 42.00, 26px from a half
+## chromium | worktree | undisturbed | mutation: one timer of 200ms
+   0 of 3 passed: should count the steps of a wheel before and after a pause of the page as one movement
+      AssertionError: expected { middle: '43', …(1) } to strictly equal { middle: '43', …(1) }
+   0 of 3 passed: should keep its number when the page pauses before the older scroll turns back
+      AssertionError: expected { …(2) } to strictly equal { …(2) }
+## chromium | worktree | undisturbed | mutation: one timer of 200ms
+   0 of 3 passed: should keep the number that is reached when the page pauses before the scroll goes on
+      AssertionError: expected { value: '42', text: '42', …(2) } to strictly equal { value: '41', text: '41', …(2) }
+## chromium | worktree | undisturbed | mutation: a number that is written back is put in the middle
+   0 of 3 passed: should leave the scrolling alone when a page writes the value back
+      AssertionError: expected [ [ { top: 2132, …(1) } ], …(1) ] to strictly equal [ [ { top: 2132, …(1) } ] ]
+QUEUE DONE
+
+# 2. After holdMovement got its parameter for the `scrollend`
+## chromium | worktree | undisturbed | mutation: a small step ends the movement at its scrollend
+   1 of 3 passed: should go 4 after 70 small steps of 3 pixels
+      AssertionError: expected { value: 46, offset: +0, changes: 1 } to strictly equal { value: 44, offset: +0, changes: 1 }
+      AssertionError: expected { value: 45, offset: +0, changes: 1 } to strictly equal { value: 44, offset: +0, changes: 1 }
+   0 of 3 passed: should go 4 after 26 small steps of 8 pixels
+      AssertionError: expected { value: 51, offset: +0, changes: 1 } to strictly equal { value: 44, offset: +0, changes: 1 }
+      AssertionError: expected { value: 47, offset: +0, changes: 1 } to strictly equal { value: 44, offset: +0, changes: 1 }
+      AssertionError: expected { value: 54, offset: +0, changes: 1 } to strictly equal { value: 44, offset: +0, changes: 1 }
+   3 of 3 passed: should go 1 after 1 small steps of 3 pixels
+   3 of 3 passed: should go -1 after 1 small steps of -3 pixels
+## chromium | worktree | undisturbed | mutation: a notch ends the movement at its scrollend
+   0 of 3 passed: should make no scroll of its own at a scrollend a row or more before the place that the notch asked for
+      AssertionError: expected [ 2236 ] to strictly equal []
+   3 of 3 passed: should round 40 quick notches once
+## chromium | HEAD | undisturbed | mutation: a notch ends the movement at its scrollend
+   0 of 3 passed: should round 40 quick notches once
+      AssertionError: expected { value: 160, changes: 1 } to strictly equal { value: 133, changes: 1 }
+QUEUE DONE
+
+# 3. The three engines. `whenFree` was still one timer of 300ms
+## chromium | worktree | blocked | no mutation
+   12 of 12 passed: should go 4 after 70 small steps of 3 pixels
+   12 of 12 passed: should go 4 after 26 small steps of 8 pixels
+   12 of 12 passed: should go 1 after 1 small steps of 3 pixels
+   12 of 12 passed: should go -1 after 1 small steps of -3 pixels
+   12 of 12 passed: should follow a smooth scroll that comes during the field's own way
+   12 of 12 passed: should follow a instant scroll that comes during the field's own way
+   12 of 12 passed: should count the steps of a wheel before and after a pause of the page as one movement
+   12 of 12 passed: should go the whole way of a notch that comes during the field's own way
+   12 of 12 passed: should not hold the change back while it stays down
+   12 of 12 passed: should not hold the change back while it moves on
+   12 of 12 passed: should follow it back from a number that the page keeps
+   12 of 12 passed: should stay on the number that is reached when the page changes the zoom
+   12 of 12 passed: should go as far with a wheel as the browser when the page changes the highest number
+   12 of 12 passed: should go as far with a wheel as the browser when the page changes the lowest number
+   12 of 12 passed: should go as far with a wheel as the browser when the page changes the repetition
+   12 of 12 passed: should go on at once after a last step of 10 pixels to the place that the notch asked for
+   12 of 12 passed: should round 40 quick notches once
+   12 of 12 passed: should go on at once after a notch that the browser glides although the page prevents it
+   12 of 12 passed: should keep its number when the page pauses before the older scroll turns back
+   LEFT at 34.04, 24px from a half | LEFT at 34.04, 24px from a half | LEFT at 34.02, 25px from a half | LEFT at 34.02, 25px from a half | LEFT at 34.02, 25px from a half | LEFT at 34.02, 25px from a half | LEFT at 33.92, 22px from a half | LEFT at 34.02, 25px from a half | LEFT at 33.92, 22px from a half | LEFT at 34.02, 25px from a half | LEFT at 34.08, 22px from a half | LEFT at 34.08, 22px from a half
+## chromium | worktree | late300 | no mutation
+   5 of 5 passed: should go 4 after 70 small steps of 3 pixels
+   5 of 5 passed: should go 4 after 26 small steps of 8 pixels
+   5 of 5 passed: should go 1 after 1 small steps of 3 pixels
+   5 of 5 passed: should go -1 after 1 small steps of -3 pixels
+   5 of 5 passed: should stay on the number that is reached when the page changes the zoom
+   5 of 5 passed: should round 40 quick notches once
+## chromium | worktree | undisturbed | no mutation
+   6 of 6 passed: should go 4 after 70 small steps of 3 pixels
+   6 of 6 passed: should go 4 after 26 small steps of 8 pixels
+   6 of 6 passed: should go 1 after 1 small steps of 3 pixels
+   6 of 6 passed: should go -1 after 1 small steps of -3 pixels
+   6 of 6 passed: should follow a smooth scroll that comes during the field's own way
+   6 of 6 passed: should follow a instant scroll that comes during the field's own way
+   6 of 6 passed: should count the steps of a wheel before and after a pause of the page as one movement
+   6 of 6 passed: should go the whole way of a notch that comes during the field's own way
+   6 of 6 passed: should not hold the change back while it stays down
+   6 of 6 passed: should not hold the change back while it moves on
+   6 of 6 passed: should follow it back from a number that the page keeps
+   6 of 6 passed: should stay on the number that is reached when the page changes the zoom
+   6 of 6 passed: should go as far with a wheel as the browser when the page changes the highest number
+   6 of 6 passed: should go as far with a wheel as the browser when the page changes the lowest number
+   6 of 6 passed: should go as far with a wheel as the browser when the page changes the repetition
+   6 of 6 passed: should go on at once after a last step of 10 pixels to the place that the notch asked for
+   6 of 6 passed: should round 40 quick notches once
+   6 of 6 passed: should go on at once after a notch that the browser glides although the page prevents it
+   6 of 6 passed: should keep its number when the page pauses before the older scroll turns back
+   LEFT at 34.08, 22px from a half | LEFT at 34.02, 25px from a half | LEFT at 34.04, 24px from a half | LEFT at 34.04, 24px from a half | LEFT at 34.04, 24px from a half | LEFT at 34.06, 23px from a half
+## chromium | worktree | undisturbed | no mutation
+   10 of 10 passed: should leave the scrolling alone when a page writes the value back
+## chromium | worktree | oneframe | no mutation
+   5 of 5 passed: should leave the scrolling alone when a page writes the value back
+## chromium | worktree | late48 | no mutation
+   5 of 5 passed: should keep the number that is reached in a list from 0 to 10000 as the zoom becomes 0.8 with ""
+   5 of 5 passed: should keep the number that is reached in a list from 0 to 10000 as the zoom becomes 1.5 with ""
+   5 of 5 passed: should keep the number that is reached in a list from 0 to 10000 as the zoom becomes 0.8 with "zoom: 1; transition: zoom 400ms;"
+   5 of 5 passed: should keep the number that is reached in a list from 0 to 10000 as the zoom becomes 1.5 with "zoom: 1; transition: zoom 400ms;"
+   5 of 5 passed: should keep the number that is reached in a list with loop as the zoom becomes 0.8 with ""
+   5 of 5 passed: should keep the number that is reached in a list with loop as the zoom becomes 1.5 with ""
+   5 of 5 passed: should keep the number that is reached in a list with loop as the zoom becomes 0.8 with "zoom: 1; transition: zoom 400ms;"
+   5 of 5 passed: should keep the number that is reached in a list with loop as the zoom becomes 1.5 with "zoom: 1; transition: zoom 400ms;"
+## chromium | worktree | busy60 | no mutation
+   5 of 5 passed: should keep the number that is reached in a list from 0 to 10000 as the zoom becomes 0.8 with ""
+   5 of 5 passed: should keep the number that is reached in a list from 0 to 10000 as the zoom becomes 1.5 with ""
+   5 of 5 passed: should keep the number that is reached in a list from 0 to 10000 as the zoom becomes 0.8 with "zoom: 1; transition: zoom 400ms;"
+   5 of 5 passed: should keep the number that is reached in a list from 0 to 10000 as the zoom becomes 1.5 with "zoom: 1; transition: zoom 400ms;"
+   5 of 5 passed: should keep the number that is reached in a list with loop as the zoom becomes 0.8 with ""
+   5 of 5 passed: should keep the number that is reached in a list with loop as the zoom becomes 1.5 with ""
+   5 of 5 passed: should keep the number that is reached in a list with loop as the zoom becomes 0.8 with "zoom: 1; transition: zoom 400ms;"
+   5 of 5 passed: should keep the number that is reached in a list with loop as the zoom becomes 1.5 with "zoom: 1; transition: zoom 400ms;"
+## chromium | worktree | blocked | no mutation
+   5 of 5 passed: should keep the number that is reached in a list from 0 to 10000 as the zoom becomes 0.8 with ""
+   5 of 5 passed: should keep the number that is reached in a list from 0 to 10000 as the zoom becomes 1.5 with ""
+   5 of 5 passed: should keep the number that is reached in a list from 0 to 10000 as the zoom becomes 0.8 with "zoom: 1; transition: zoom 400ms;"
+   5 of 5 passed: should keep the number that is reached in a list from 0 to 10000 as the zoom becomes 1.5 with "zoom: 1; transition: zoom 400ms;"
+   5 of 5 passed: should keep the number that is reached in a list with loop as the zoom becomes 0.8 with ""
+   5 of 5 passed: should keep the number that is reached in a list with loop as the zoom becomes 1.5 with ""
+   5 of 5 passed: should keep the number that is reached in a list with loop as the zoom becomes 0.8 with "zoom: 1; transition: zoom 400ms;"
+   5 of 5 passed: should keep the number that is reached in a list with loop as the zoom becomes 1.5 with "zoom: 1; transition: zoom 400ms;"
+   5 of 5 passed: should keep the number that is reached when the page pauses before the scroll goes on
+## webkit | worktree | blocked | no mutation
+   8 of 8 passed: should go 4 after 70 small steps of 3 pixels
+   8 of 8 passed: should go 4 after 26 small steps of 8 pixels
+   8 of 8 passed: should go 1 after 1 small steps of 3 pixels
+   8 of 8 passed: should go -1 after 1 small steps of -3 pixels
+   8 of 8 passed: should follow a smooth scroll that comes during the field's own way
+   8 of 8 passed: should follow a instant scroll that comes during the field's own way
+   8 of 8 passed: should count the steps of a wheel before and after a pause of the page as one movement
+   8 of 8 passed: should go the whole way of a notch that comes during the field's own way
+   8 of 8 passed: should go as far with a wheel as the browser when the page changes the highest number
+   8 of 8 passed: should go as far with a wheel as the browser when the page changes the lowest number
+   8 of 8 passed: should go as far with a wheel as the browser when the page changes the repetition
+   8 of 8 passed: should go on at once after a last step of 10 pixels to the place that the notch asked for
+   8 of 8 passed: should round 40 quick notches once
+   8 of 8 passed: should go on at once after a notch that the browser glides although the page prevents it
+   8 of 8 passed: should keep its number when the page pauses before the older scroll turns back
+## webkit | worktree | late300 | no mutation
+   5 of 5 passed: should go 4 after 70 small steps of 3 pixels
+   5 of 5 passed: should go 4 after 26 small steps of 8 pixels
+   5 of 5 passed: should go 1 after 1 small steps of 3 pixels
+   5 of 5 passed: should go -1 after 1 small steps of -3 pixels
+   5 of 5 passed: should round 40 quick notches once
+## webkit | worktree | undisturbed | no mutation
+   6 of 6 passed: should go 4 after 70 small steps of 3 pixels
+   6 of 6 passed: should go 4 after 26 small steps of 8 pixels
+   6 of 6 passed: should go 1 after 1 small steps of 3 pixels
+   6 of 6 passed: should go -1 after 1 small steps of -3 pixels
+   6 of 6 passed: should follow a smooth scroll that comes during the field's own way
+   6 of 6 passed: should follow a instant scroll that comes during the field's own way
+   6 of 6 passed: should count the steps of a wheel before and after a pause of the page as one movement
+   6 of 6 passed: should go the whole way of a notch that comes during the field's own way
+   6 of 6 passed: should go as far with a wheel as the browser when the page changes the highest number
+   6 of 6 passed: should go as far with a wheel as the browser when the page changes the lowest number
+   6 of 6 passed: should go as far with a wheel as the browser when the page changes the repetition
+   6 of 6 passed: should go on at once after a last step of 10 pixels to the place that the notch asked for
+   6 of 6 passed: should round 40 quick notches once
+   6 of 6 passed: should go on at once after a notch that the browser glides although the page prevents it
+   6 of 6 passed: should keep its number when the page pauses before the older scroll turns back
+## webkit | worktree | undisturbed | no mutation
+   60 of 60 passed: should leave the scrolling alone when a page writes the value back
+## webkit | worktree | oneframe | no mutation
+   5 of 5 passed: should leave the scrolling alone when a page writes the value back
+## webkit | worktree | late48 | no mutation
+   12 of 12 passed: should keep the number that is reached in a list from 0 to 10000 as the zoom becomes 0.8 with ""
+   12 of 12 passed: should keep the number that is reached in a list from 0 to 10000 as the zoom becomes 1.5 with ""
+   12 of 12 passed: should keep the number that is reached in a list from 0 to 10000 as the zoom becomes 0.8 with "zoom: 1; transition: zoom 400ms;"
+   12 of 12 passed: should keep the number that is reached in a list from 0 to 10000 as the zoom becomes 1.5 with "zoom: 1; transition: zoom 400ms;"
+   12 of 12 passed: should keep the number that is reached in a list with loop as the zoom becomes 0.8 with ""
+   12 of 12 passed: should keep the number that is reached in a list with loop as the zoom becomes 1.5 with ""
+   12 of 12 passed: should keep the number that is reached in a list with loop as the zoom becomes 0.8 with "zoom: 1; transition: zoom 400ms;"
+   12 of 12 passed: should keep the number that is reached in a list with loop as the zoom becomes 1.5 with "zoom: 1; transition: zoom 400ms;"
+## webkit | worktree | busy60 | no mutation
+   9 of 12 passed: should keep the number that is reached in a list from 0 to 10000 as the zoom becomes 0.8 with ""
+   8 of 12 passed: should keep the number that is reached in a list from 0 to 10000 as the zoom becomes 1.5 with ""
+   10 of 12 passed: should keep the number that is reached in a list from 0 to 10000 as the zoom becomes 0.8 with "zoom: 1; transition: zoom 400ms;"
+   10 of 12 passed: should keep the number that is reached in a list from 0 to 10000 as the zoom becomes 1.5 with "zoom: 1; transition: zoom 400ms;"
+   11 of 12 passed: should keep the number that is reached in a list with loop as the zoom becomes 0.8 with ""
+   11 of 12 passed: should keep the number that is reached in a list with loop as the zoom becomes 1.5 with ""
+   11 of 12 passed: should keep the number that is reached in a list with loop as the zoom becomes 0.8 with "zoom: 1; transition: zoom 400ms;"
+   10 of 12 passed: should keep the number that is reached in a list with loop as the zoom becomes 1.5 with "zoom: 1; transition: zoom 400ms;"
+## webkit | worktree | blocked | no mutation
+   5 of 5 passed: should keep the number that is reached in a list from 0 to 10000 as the zoom becomes 0.8 with ""
+   5 of 5 passed: should keep the number that is reached in a list from 0 to 10000 as the zoom becomes 1.5 with ""
+   5 of 5 passed: should keep the number that is reached in a list from 0 to 10000 as the zoom becomes 0.8 with "zoom: 1; transition: zoom 400ms;"
+   5 of 5 passed: should keep the number that is reached in a list from 0 to 10000 as the zoom becomes 1.5 with "zoom: 1; transition: zoom 400ms;"
+   5 of 5 passed: should keep the number that is reached in a list with loop as the zoom becomes 0.8 with ""
+   5 of 5 passed: should keep the number that is reached in a list with loop as the zoom becomes 1.5 with ""
+   5 of 5 passed: should keep the number that is reached in a list with loop as the zoom becomes 0.8 with "zoom: 1; transition: zoom 400ms;"
+   5 of 5 passed: should keep the number that is reached in a list with loop as the zoom becomes 1.5 with "zoom: 1; transition: zoom 400ms;"
+## webkit | worktree | undisturbed | mutation: W1
+   0 of 3 passed: should go as far with a wheel as the browser when the page changes the highest number
+   0 of 3 passed: should go as far with a wheel as the browser when the page changes the lowest number
+   0 of 3 passed: should go as far with a wheel as the browser when the page changes the repetition
+## webkit | worktree | undisturbed | mutation: W2
+   0 of 3 passed: should go as far with a wheel as the browser when the page changes the highest number
+   0 of 3 passed: should go as far with a wheel as the browser when the page changes the lowest number
+   0 of 3 passed: should go as far with a wheel as the browser when the page changes the repetition
+## webkit | worktree | undisturbed | mutation: W6
+   0 of 3 passed: should go as far with a wheel as the browser when the page changes the highest number
+   0 of 3 passed: should go as far with a wheel as the browser when the page changes the lowest number
+   0 of 3 passed: should go as far with a wheel as the browser when the page changes the repetition
+## webkit | worktree | undisturbed | mutation: a number that is written back is put in the middle
+   0 of 3 passed: should leave the scrolling alone when a page writes the value back
+## webkit | worktree | undisturbed | mutation: one timer of 200ms
+   0 of 3 passed: should count the steps of a wheel before and after a pause of the page as one movement
+   0 of 3 passed: should keep its number when the page pauses before the older scroll turns back
+## webkit | worktree | undisturbed | mutation: each notch is rounded by itself
+   0 of 3 passed: should round 40 quick notches once
+## webkit | worktree | undisturbed | mutation: a small step ends the movement at its scrollend
+   0 of 3 passed: should go 4 after 70 small steps of 3 pixels
+   0 of 3 passed: should go 4 after 26 small steps of 8 pixels
+   3 of 3 passed: should go 1 after 1 small steps of 3 pixels
+   3 of 3 passed: should go -1 after 1 small steps of -3 pixels
+## firefox | worktree | blocked | no mutation
+   8 of 8 passed: should go 4 after 70 small steps of 3 pixels
+   8 of 8 passed: should go 4 after 26 small steps of 8 pixels
+   8 of 8 passed: should go 1 after 1 small steps of 3 pixels
+   8 of 8 passed: should go -1 after 1 small steps of -3 pixels
+   8 of 8 passed: should follow a smooth scroll that comes during the field's own way
+   8 of 8 passed: should follow a instant scroll that comes during the field's own way
+   8 of 8 passed: should count the steps of a wheel before and after a pause of the page as one movement
+   8 of 8 passed: should go the whole way of a notch that comes during the field's own way
+   8 of 8 passed: should go as far with a wheel as the browser when the page changes the highest number
+   8 of 8 passed: should go as far with a wheel as the browser when the page changes the lowest number
+   8 of 8 passed: should go as far with a wheel as the browser when the page changes the repetition
+   8 of 8 passed: should go on at once after a last step of 10 pixels to the place that the notch asked for
+   8 of 8 passed: should round 40 quick notches once
+   8 of 8 passed: should go on at once after a notch that the browser glides although the page prevents it
+   8 of 8 passed: should keep its number when the page pauses before the older scroll turns back
+## firefox | worktree | late300 | no mutation
+   5 of 5 passed: should go 4 after 70 small steps of 3 pixels
+   5 of 5 passed: should go 4 after 26 small steps of 8 pixels
+   5 of 5 passed: should go 1 after 1 small steps of 3 pixels
+   5 of 5 passed: should go -1 after 1 small steps of -3 pixels
+   5 of 5 passed: should round 40 quick notches once
+## firefox | worktree | undisturbed | no mutation
+   6 of 6 passed: should go 4 after 70 small steps of 3 pixels
+   6 of 6 passed: should go 4 after 26 small steps of 8 pixels
+   6 of 6 passed: should go 1 after 1 small steps of 3 pixels
+   6 of 6 passed: should go -1 after 1 small steps of -3 pixels
+   6 of 6 passed: should follow a smooth scroll that comes during the field's own way
+   6 of 6 passed: should follow a instant scroll that comes during the field's own way
+   6 of 6 passed: should count the steps of a wheel before and after a pause of the page as one movement
+   6 of 6 passed: should go the whole way of a notch that comes during the field's own way
+   6 of 6 passed: should go as far with a wheel as the browser when the page changes the highest number
+   6 of 6 passed: should go as far with a wheel as the browser when the page changes the lowest number
+   6 of 6 passed: should go as far with a wheel as the browser when the page changes the repetition
+   6 of 6 passed: should go on at once after a last step of 10 pixels to the place that the notch asked for
+   6 of 6 passed: should round 40 quick notches once
+   6 of 6 passed: should go on at once after a notch that the browser glides although the page prevents it
+   6 of 6 passed: should keep its number when the page pauses before the older scroll turns back
+## firefox | worktree | undisturbed | no mutation
+   10 of 10 passed: should leave the scrolling alone when a page writes the value back
+## firefox | worktree | oneframe | no mutation
+   5 of 5 passed: should leave the scrolling alone when a page writes the value back
+## firefox | worktree | late48 | no mutation
+   5 of 5 passed: should keep the number that is reached in a list from 0 to 10000 as the zoom becomes 0.8 with ""
+   5 of 5 passed: should keep the number that is reached in a list from 0 to 10000 as the zoom becomes 1.5 with ""
+   5 of 5 passed: should keep the number that is reached in a list from 0 to 10000 as the zoom becomes 0.8 with "zoom: 1; transition: zoom 400ms;"
+   5 of 5 passed: should keep the number that is reached in a list from 0 to 10000 as the zoom becomes 1.5 with "zoom: 1; transition: zoom 400ms;"
+   5 of 5 passed: should keep the number that is reached in a list with loop as the zoom becomes 0.8 with ""
+   5 of 5 passed: should keep the number that is reached in a list with loop as the zoom becomes 1.5 with ""
+   5 of 5 passed: should keep the number that is reached in a list with loop as the zoom becomes 0.8 with "zoom: 1; transition: zoom 400ms;"
+   5 of 5 passed: should keep the number that is reached in a list with loop as the zoom becomes 1.5 with "zoom: 1; transition: zoom 400ms;"
+## firefox | worktree | busy60 | no mutation
+   5 of 5 passed: should keep the number that is reached in a list from 0 to 10000 as the zoom becomes 0.8 with ""
+   5 of 5 passed: should keep the number that is reached in a list from 0 to 10000 as the zoom becomes 1.5 with ""
+   5 of 5 passed: should keep the number that is reached in a list from 0 to 10000 as the zoom becomes 0.8 with "zoom: 1; transition: zoom 400ms;"
+   5 of 5 passed: should keep the number that is reached in a list from 0 to 10000 as the zoom becomes 1.5 with "zoom: 1; transition: zoom 400ms;"
+   5 of 5 passed: should keep the number that is reached in a list with loop as the zoom becomes 0.8 with ""
+   5 of 5 passed: should keep the number that is reached in a list with loop as the zoom becomes 1.5 with ""
+   5 of 5 passed: should keep the number that is reached in a list with loop as the zoom becomes 0.8 with "zoom: 1; transition: zoom 400ms;"
+   5 of 5 passed: should keep the number that is reached in a list with loop as the zoom becomes 1.5 with "zoom: 1; transition: zoom 400ms;"
+## firefox | worktree | blocked | no mutation
+   5 of 5 passed: should keep the number that is reached in a list from 0 to 10000 as the zoom becomes 0.8 with ""
+   5 of 5 passed: should keep the number that is reached in a list from 0 to 10000 as the zoom becomes 1.5 with ""
+   5 of 5 passed: should keep the number that is reached in a list from 0 to 10000 as the zoom becomes 0.8 with "zoom: 1; transition: zoom 400ms;"
+   5 of 5 passed: should keep the number that is reached in a list from 0 to 10000 as the zoom becomes 1.5 with "zoom: 1; transition: zoom 400ms;"
+   5 of 5 passed: should keep the number that is reached in a list with loop as the zoom becomes 0.8 with ""
+   5 of 5 passed: should keep the number that is reached in a list with loop as the zoom becomes 1.5 with ""
+   5 of 5 passed: should keep the number that is reached in a list with loop as the zoom becomes 0.8 with "zoom: 1; transition: zoom 400ms;"
+   5 of 5 passed: should keep the number that is reached in a list with loop as the zoom becomes 1.5 with "zoom: 1; transition: zoom 400ms;"
+   5 of 5 passed: should keep the number that is reached when the page pauses before the scroll goes on
+## firefox | worktree | undisturbed | mutation: W1
+   0 of 3 passed: should go as far with a wheel as the browser when the page changes the highest number
+   0 of 3 passed: should go as far with a wheel as the browser when the page changes the lowest number
+   0 of 3 passed: should go as far with a wheel as the browser when the page changes the repetition
+## firefox | worktree | undisturbed | mutation: W2
+   0 of 3 passed: should go as far with a wheel as the browser when the page changes the highest number
+   0 of 3 passed: should go as far with a wheel as the browser when the page changes the lowest number
+   0 of 3 passed: should go as far with a wheel as the browser when the page changes the repetition
+## firefox | worktree | undisturbed | mutation: W6
+   0 of 3 passed: should go as far with a wheel as the browser when the page changes the highest number
+   0 of 3 passed: should go as far with a wheel as the browser when the page changes the lowest number
+   0 of 3 passed: should go as far with a wheel as the browser when the page changes the repetition
+## firefox | worktree | undisturbed | mutation: a number that is written back is put in the middle
+   0 of 3 passed: should leave the scrolling alone when a page writes the value back
+## firefox | worktree | undisturbed | mutation: one timer of 200ms
+   0 of 3 passed: should count the steps of a wheel before and after a pause of the page as one movement
+   0 of 3 passed: should keep its number when the page pauses before the older scroll turns back
+## firefox | worktree | undisturbed | mutation: one timer of 200ms
+   0 of 3 passed: should keep the number that is reached when the page pauses before the scroll goes on
+## firefox | worktree | undisturbed | mutation: each notch is rounded by itself
+   0 of 3 passed: should round 40 quick notches once
+## firefox | worktree | undisturbed | mutation: the field goes back to its own number
+   0 of 3 passed: should follow a smooth scroll that comes during the field's own way
+   0 of 3 passed: should follow a instant scroll that comes during the field's own way
+## firefox | worktree | undisturbed | mutation: the field does not go on at the end of a glide
+   0 of 3 passed: should go on at once after a last step of 10 pixels to the place that the notch asked for
+## firefox | worktree | undisturbed | mutation: no comparison of the zoom at a scroll event
+   0 of 3 passed: should keep the number that is reached in a list from 0 to 10000 as the zoom becomes 0.8 with ""
+   0 of 3 passed: should keep the number that is reached in a list from 0 to 10000 as the zoom becomes 1.5 with ""
+   3 of 3 passed: should keep the number that is reached in a list from 0 to 10000 as the zoom becomes 0.8 with "zoom: 1; transition: zoom 400ms;"
+   3 of 3 passed: should keep the number that is reached in a list from 0 to 10000 as the zoom becomes 1.5 with "zoom: 1; transition: zoom 400ms;"
+   0 of 3 passed: should keep the number that is reached in a list with loop as the zoom becomes 0.8 with ""
+   0 of 3 passed: should keep the number that is reached in a list with loop as the zoom becomes 1.5 with ""
+   3 of 3 passed: should keep the number that is reached in a list with loop as the zoom becomes 0.8 with "zoom: 1; transition: zoom 400ms;"
+   3 of 3 passed: should keep the number that is reached in a list with loop as the zoom becomes 1.5 with "zoom: 1; transition: zoom 400ms;"
+## firefox | worktree | undisturbed | mutation: no comparison of the zoom at the end of the 200ms
+   3 of 3 passed: should keep the number that is reached in a list from 0 to 10000 as the zoom becomes 0.8 with ""
+   3 of 3 passed: should keep the number that is reached in a list from 0 to 10000 as the zoom becomes 1.5 with ""
+   0 of 3 passed: should keep the number that is reached in a list from 0 to 10000 as the zoom becomes 0.8 with "zoom: 1; transition: zoom 400ms;"
+   0 of 3 passed: should keep the number that is reached in a list from 0 to 10000 as the zoom becomes 1.5 with "zoom: 1; transition: zoom 400ms;"
+   3 of 3 passed: should keep the number that is reached in a list with loop as the zoom becomes 0.8 with ""
+   3 of 3 passed: should keep the number that is reached in a list with loop as the zoom becomes 1.5 with ""
+   0 of 3 passed: should keep the number that is reached in a list with loop as the zoom becomes 0.8 with "zoom: 1; transition: zoom 400ms;"
+   0 of 3 passed: should keep the number that is reached in a list with loop as the zoom becomes 1.5 with "zoom: 1; transition: zoom 400ms;"
+## firefox | worktree | stalled | no mutation
+   20 of 20 passed: should follow a smooth scroll that comes during the field's own way
+   20 of 20 passed: should follow a instant scroll that comes during the field's own way
+   20 of 20 passed: should count the steps of a wheel before and after a pause of the page as one movement
+   20 of 20 passed: should go on at once after a last step of 10 pixels to the place that the notch asked for
+   20 of 20 passed: should keep its number when the page pauses before the older scroll turns back
+## firefox | worktree | stalled | no mutation
+   20 of 20 passed: should keep the number that is reached when the page pauses before the scroll goes on
+## firefox | worktree | stalled | mutation: one timer of 200ms
+   0 of 5 passed: should count the steps of a wheel before and after a pause of the page as one movement
+   0 of 5 passed: should keep its number when the page pauses before the older scroll turns back
+## firefox | worktree | stalled | mutation: one timer of 200ms
+   0 of 5 passed: should keep the number that is reached when the page pauses before the scroll goes on
+
+# 4. The keys that turn back, with the same `whenFree`
+## firefox | worktree | gap | no mutation
+   40 of 40 passed: should follow a turn back in the middle of its way
+   34 runs had the gap
+## firefox | worktree | stalled | no mutation
+   20 of 20 passed: should follow a turn back in the middle of its way
+## firefox | worktree | blocked | no mutation
+   10 of 10 passed: should follow a turn back in the middle of its way
+## firefox | worktree | undisturbed | mutation: the field never waits for an older scroll
+   3 of 10 passed: should follow a turn back in the middle of its way
+## chromium | worktree | undisturbed | no mutation
+   10 of 10 passed: should follow a turn back in the middle of its way
+## chromium | worktree | blocked | no mutation
+   10 of 10 passed: should follow a turn back in the middle of its way
+## webkit | worktree | undisturbed | no mutation
+   10 of 10 passed: should follow a turn back in the middle of its way
+## webkit | worktree | blocked | no mutation
+   10 of 10 passed: should follow a turn back in the middle of its way
+QUEUE DONE
+
+# 5. The runs without a `change` in WebKit: each scroll event that the field ignored because it still held its first number, as
+# "time distance from that number". A run that passes has one, at 0. The five that fail have the scrolls of the test, at 10 to 14
+## webkit | worktree | busy60 | mutation: trace of the hold
+   10 of 10 passed: should keep the number that is reached in a list from 0 to 10000 as the zoom becomes 0.8 with ""
+   9 of 10 passed: should keep the number that is reached in a list from 0 to 10000 as the zoom becomes 1.5 with ""
+   7 of 10 passed: should keep the number that is reached in a list from 0 to 10000 as the zoom becomes 0.8 with "zoom: 1; transition: zoom 400ms;"
+   9 of 10 passed: should keep the number that is reached in a list from 0 to 10000 as the zoom becomes 1.5 with "zoom: 1; transition: zoom 400ms;"
+      Error: Test timed out in 15000ms.
+   LEFT at a hold 4643 0 | LEFT at a hold 6838 0 | LEFT at a hold 8975 0 | LEFT at a hold 11520 0 | LEFT at a hold 13799 0 | LEFT at a hold 16077 0 | LEFT at a hold 18152 0 | LEFT at a hold 20607 0 | LEFT at a hold 22992 0 | LEFT at a hold 25617 0 | LEFT at a hold 25973 13 | LEFT at a hold 26079 13 | LEFT at a hold 26120 13 | LEFT at a hold 26149 13 | LEFT at a hold 26180 13 | LEFT at a hold 26236 13 | LEFT at a hold 26271 13 | LEFT at a hold 26339 13 | LEFT at a hold 26391 13 | LEFT at a hold 26415 13 | LEFT at a hold 26449 13 | LEFT at a hold 26466 13 | LEFT at a hold 26485 0 | LEFT at a hold 41683 0 | LEFT at a hold 42086 13 | LEFT at a hold 42103 13 | LEFT at a hold 42159 13 | LEFT at a hold 42201 13 | LEFT at a hold 42255 13 | LEFT at a hold 42331 12 | LEFT at a hold 42408 11 | LEFT at a hold 42469 11 | LEFT at a hold 42578 11 | LEFT at a hold 42649 11 | LEFT at a hold 42691 12 | LEFT at a hold 42742 12 | LEFT at a hold 42792 0 | LEFT at a hold 57185 0 | LEFT at a hold 59774 0 | LEFT at a hold 62643 0 | LEFT at a hold 64756 0 | LEFT at a hold 67308 0 | LEFT at a hold 69357 0 | LEFT at a hold 71636 0 | LEFT at a hold 73492 0 | LEFT at a hold 76003 0 | LEFT at a hold 78183 0 | LEFT at a hold 80580 0 | LEFT at a hold 82560 0 | LEFT at a hold 84755 0 | LEFT at a hold 86774 0 | LEFT at a hold 89323 0 | LEFT at a hold 91335 0 | LEFT at a hold 91690 13 | LEFT at a hold 91748 13 | LEFT at a hold 91771 13 | LEFT at a hold 91810 13 | LEFT at a hold 91841 13 | LEFT at a hold 91889 11 | LEFT at a hold 91919 11 | LEFT at a hold 91961 10 | LEFT at a hold 92018 12 | LEFT at a hold 92083 10 | LEFT at a hold 92165 10 | LEFT at a hold 92231 11 | LEFT at a hold 92287 -1 | LEFT at a hold 106758 0 | LEFT at a hold 108798 0 | LEFT at a hold 111265 0 | LEFT at a hold 113067 0 | LEFT at a hold 113478 13 | LEFT at a hold 113528 13 | LEFT at a hold 113559 13 | LEFT at a hold 113601 13 | LEFT at a hold 113616 13 | LEFT at a hold 113650 13 | LEFT at a hold 113731 11 | LEFT at a hold 113796 11 | LEFT at a hold 113887 11 | LEFT at a hold 113975 10 | LEFT at a hold 114035 11 | LEFT at a hold 114103 12 | LEFT at a hold 114170 0 | LEFT at a hold 128561 0 | LEFT at a hold 128879 13 | LEFT at a hold 128933 13 | LEFT at a hold 128992 13 | LEFT at a hold 129010 13 | LEFT at a hold 129044 13 | LEFT at a hold 129076 14 | LEFT at a hold 129150 13 | LEFT at a hold 129170 13 | LEFT at a hold 129211 13 | LEFT at a hold 129267 12 | LEFT at a hold 129331 13 | LEFT at a hold 129395 12 | LEFT at a hold 129430 0 | LEFT at a hold 129484 1 | LEFT at a hold 129565 0 | LEFT at a hold 143781 0 | LEFT at a hold 145736 0 | LEFT at a hold 147552 0 | LEFT at a hold 149610 0 | LEFT at a hold 151810 0 | LEFT at a hold 153810 0 | LEFT at a hold 155712 0 | LEFT at a hold 157659 0
+
+# 6. After `whenFree` got two timers of 200ms
+## webkit | worktree | busy60 | no mutation
+   12 of 12 passed: should keep the number that is reached in a list from 0 to 10000 as the zoom becomes 0.8 with ""
+   12 of 12 passed: should keep the number that is reached in a list from 0 to 10000 as the zoom becomes 1.5 with ""
+   12 of 12 passed: should keep the number that is reached in a list from 0 to 10000 as the zoom becomes 0.8 with "zoom: 1; transition: zoom 400ms;"
+   12 of 12 passed: should keep the number that is reached in a list from 0 to 10000 as the zoom becomes 1.5 with "zoom: 1; transition: zoom 400ms;"
+   12 of 12 passed: should keep the number that is reached in a list with loop as the zoom becomes 0.8 with ""
+   12 of 12 passed: should keep the number that is reached in a list with loop as the zoom becomes 1.5 with ""
+   12 of 12 passed: should keep the number that is reached in a list with loop as the zoom becomes 0.8 with "zoom: 1; transition: zoom 400ms;"
+   12 of 12 passed: should keep the number that is reached in a list with loop as the zoom becomes 1.5 with "zoom: 1; transition: zoom 400ms;"
+## webkit | worktree | late48 | no mutation
+   12 of 12 passed: should keep the number that is reached in a list from 0 to 10000 as the zoom becomes 0.8 with ""
+   12 of 12 passed: should keep the number that is reached in a list from 0 to 10000 as the zoom becomes 1.5 with ""
+   12 of 12 passed: should keep the number that is reached in a list from 0 to 10000 as the zoom becomes 0.8 with "zoom: 1; transition: zoom 400ms;"
+   12 of 12 passed: should keep the number that is reached in a list from 0 to 10000 as the zoom becomes 1.5 with "zoom: 1; transition: zoom 400ms;"
+   12 of 12 passed: should keep the number that is reached in a list with loop as the zoom becomes 0.8 with ""
+   12 of 12 passed: should keep the number that is reached in a list with loop as the zoom becomes 1.5 with ""
+   12 of 12 passed: should keep the number that is reached in a list with loop as the zoom becomes 0.8 with "zoom: 1; transition: zoom 400ms;"
+   12 of 12 passed: should keep the number that is reached in a list with loop as the zoom becomes 1.5 with "zoom: 1; transition: zoom 400ms;"
+## webkit | worktree | busy60 | no mutation
+   12 of 12 passed: should keep the number that is reached in a list from 0 to 10000 as the zoom becomes 0.8 with ""
+   12 of 12 passed: should keep the number that is reached in a list from 0 to 10000 as the zoom becomes 1.5 with ""
+   12 of 12 passed: should keep the number that is reached in a list from 0 to 10000 as the zoom becomes 0.8 with "zoom: 1; transition: zoom 400ms;"
+   12 of 12 passed: should keep the number that is reached in a list from 0 to 10000 as the zoom becomes 1.5 with "zoom: 1; transition: zoom 400ms;"
+   12 of 12 passed: should keep the number that is reached in a list with loop as the zoom becomes 0.8 with ""
+   12 of 12 passed: should keep the number that is reached in a list with loop as the zoom becomes 1.5 with ""
+   12 of 12 passed: should keep the number that is reached in a list with loop as the zoom becomes 0.8 with "zoom: 1; transition: zoom 400ms;"
+   12 of 12 passed: should keep the number that is reached in a list with loop as the zoom becomes 1.5 with "zoom: 1; transition: zoom 400ms;"
+QUEUE DONE
+
+# 7. The final rows: every test in packages/material-x/tests/scroll-field, without the visual ones
+== chromium, the whole folder
+ Test Files  5 passed (5)
+      Tests  385 passed (385)
+== webkit, the whole folder
+ Test Files  5 passed (5)
+      Tests  343 passed | 38 skipped (381)
+== firefox, the whole folder
+ Test Files  5 passed (5)
+      Tests  360 passed | 23 skipped (383)
+
+# 8. The final rows once more
+## chromium | worktree | blocked | no mutation
+   3 of 3 passed: should go 4 after 70 small steps of 3 pixels
+   3 of 3 passed: should go 4 after 26 small steps of 8 pixels
+   3 of 3 passed: should go 1 after 1 small steps of 3 pixels
+   3 of 3 passed: should go -1 after 1 small steps of -3 pixels
+   3 of 3 passed: should follow a smooth scroll that comes during the field's own way
+   3 of 3 passed: should follow a instant scroll that comes during the field's own way
+   3 of 3 passed: should count the steps of a wheel before and after a pause of the page as one movement
+   3 of 3 passed: should go the whole way of a notch that comes during the field's own way
+   3 of 3 passed: should not hold the change back while it stays down
+   3 of 3 passed: should not hold the change back while it moves on
+   3 of 3 passed: should follow it back from a number that the page keeps
+   3 of 3 passed: should stay on the number that is reached when the page changes the zoom
+   3 of 3 passed: should go as far with a wheel as the browser when the page changes the highest number
+   3 of 3 passed: should go as far with a wheel as the browser when the page changes the lowest number
+   3 of 3 passed: should go as far with a wheel as the browser when the page changes the repetition
+   3 of 3 passed: should go on at once after a last step of 10 pixels to the place that the notch asked for
+   3 of 3 passed: should round 40 quick notches once
+   3 of 3 passed: should go on at once after a notch that the browser glides although the page prevents it
+   3 of 3 passed: should follow a turn back in the middle of its way
+   3 of 3 passed: should keep its number when the page pauses before the older scroll turns back
+   LEFT at 34.04, 24px from a half | LEFT at 34.04, 24px from a half | LEFT at 34.04, 24px from a half
+## webkit | worktree | blocked | no mutation
+   3 of 3 passed: should go 4 after 70 small steps of 3 pixels
+   3 of 3 passed: should go 4 after 26 small steps of 8 pixels
+   3 of 3 passed: should go 1 after 1 small steps of 3 pixels
+   3 of 3 passed: should go -1 after 1 small steps of -3 pixels
+   3 of 3 passed: should follow a smooth scroll that comes during the field's own way
+   3 of 3 passed: should follow a instant scroll that comes during the field's own way
+   3 of 3 passed: should count the steps of a wheel before and after a pause of the page as one movement
+   3 of 3 passed: should go the whole way of a notch that comes during the field's own way
+   3 of 3 passed: should go as far with a wheel as the browser when the page changes the highest number
+   3 of 3 passed: should go as far with a wheel as the browser when the page changes the lowest number
+   3 of 3 passed: should go as far with a wheel as the browser when the page changes the repetition
+   3 of 3 passed: should go on at once after a last step of 10 pixels to the place that the notch asked for
+   3 of 3 passed: should round 40 quick notches once
+   3 of 3 passed: should go on at once after a notch that the browser glides although the page prevents it
+   3 of 3 passed: should follow a turn back in the middle of its way
+   3 of 3 passed: should keep its number when the page pauses before the older scroll turns back
+## firefox | worktree | blocked | no mutation
+   3 of 3 passed: should go 4 after 70 small steps of 3 pixels
+   3 of 3 passed: should go 4 after 26 small steps of 8 pixels
+   3 of 3 passed: should go 1 after 1 small steps of 3 pixels
+   3 of 3 passed: should go -1 after 1 small steps of -3 pixels
+   3 of 3 passed: should follow a smooth scroll that comes during the field's own way
+   3 of 3 passed: should follow a instant scroll that comes during the field's own way
+   3 of 3 passed: should count the steps of a wheel before and after a pause of the page as one movement
+   3 of 3 passed: should go the whole way of a notch that comes during the field's own way
+   3 of 3 passed: should go as far with a wheel as the browser when the page changes the highest number
+   3 of 3 passed: should go as far with a wheel as the browser when the page changes the lowest number
+   3 of 3 passed: should go as far with a wheel as the browser when the page changes the repetition
+   3 of 3 passed: should go on at once after a last step of 10 pixels to the place that the notch asked for
+   3 of 3 passed: should round 40 quick notches once
+   3 of 3 passed: should go on at once after a notch that the browser glides although the page prevents it
+   3 of 3 passed: should follow a turn back in the middle of its way
+   3 of 3 passed: should keep its number when the page pauses before the older scroll turns back
+## firefox | worktree | stalled | no mutation
+   5 of 5 passed: should follow a smooth scroll that comes during the field's own way
+   5 of 5 passed: should follow a instant scroll that comes during the field's own way
+   5 of 5 passed: should count the steps of a wheel before and after a pause of the page as one movement
+   5 of 5 passed: should go on at once after a last step of 10 pixels to the place that the notch asked for
+   5 of 5 passed: should follow a turn back in the middle of its way
+   5 of 5 passed: should keep its number when the page pauses before the older scroll turns back
+QUEUE DONE
