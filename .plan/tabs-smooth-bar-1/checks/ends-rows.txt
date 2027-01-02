@@ -1,0 +1,134 @@
+The rows of #1378 revision 4 on the source and the rows of cd32dbf15, by the implementer on 2027-01-02, one run at a time.
+
+##### 1. The tabs' behavior and spec files and the two carousel files that the unit changes, unmutated, with `just test`
+
+=== firefox
+ 05:38:43 up 1 day,  7:07,  0 users,  load average: 38.62, 37.56, 34.78
+exit 0
+ Test Files  7 passed (7)
+      Tests  433 passed | 8 skipped (441)
+
+=== chromium
+ 05:41:40 up 1 day,  7:10,  0 users,  load average: 31.34, 34.85, 34.22
+exit 0
+ Test Files  7 passed (7)
+      Tests  441 passed (441)
+
+=== webkit
+ 05:43:16 up 1 day,  7:12,  0 users,  load average: 30.20, 33.55, 33.82
+exit 0
+ Test Files  7 passed (7)
+      Tests  378 passed | 63 skipped (441)
+
+##### 2. The ten rows of #1378, with probes/ends-mutations.config.mts.txt
+none: no mutation. main: the bar's call of main. exact: the repair only where the distance is 0. always: the repair without the condition on
+scroll-behavior. oldplace: the last move goes to the bar's old place. firefox main ran three times and failed the same six rows each time. The
+output of the first time isn't kept. vitest prints one message for equal errors.
+
+=== firefox none
+ Test Files  1 passed (1)
+      Tests  10 passed | 130 skipped (140)
+
+=== chromium none
+ Test Files  1 passed (1)
+      Tests  10 passed | 130 skipped (140)
+
+=== webkit none
+ Test Files  1 passed (1)
+      Tests  10 passed | 130 skipped (140)
+
+=== firefox exact
+       × should show the whole last tab when the page selects it 20ms after one far along the bar, while the bar is still at its end 4910ms
+       × should show the whole last tab when the page selects it 20ms after one far along the bar, while the bar is still at its end 3965ms
+AssertionError: expected 93 to be +0 // Object.is equality
+AssertionError: expected 113 to be +0 // Object.is equality
+ Test Files  1 failed (1)
+      Tests  2 failed | 8 passed | 130 skipped (140)
+[exit 1]
+
+=== firefox always
+     × should stay still and send no scroll event when the page selects a tab that is in view, where the page's part bar has no smooth scroll (#1378) 1789ms
+     × should stay still and send no scroll event when the page selects a tab that is in view, where the page's part bar has no smooth scroll (#1378) 1216ms
+AssertionError: expected { place: 200, scrolls: 1 } to deeply equal { place: 200, scrolls: +0 }
+ Test Files  1 failed (1)
+      Tests  2 failed | 8 passed | 130 skipped (140)
+[exit 1]
+
+=== firefox oldplace
+       × should show the whole of a tab that is half a pixel out of view when the page selects it 1296ms
+       × should show the whole of a tab that is half a pixel out of view when the page selects it 1042ms
+AssertionError: expected -0.5 to be greater than or equal to 0
+AssertionError: expected -0.5 to be greater than or equal to 0
+ Test Files  1 failed (1)
+      Tests  2 failed | 8 passed | 130 skipped (140)
+[exit 1]
+
+=== firefox main exit 1 mutated 1 | load average: 25.79, 31.04, 34.42
+       × should show the whole first tab when the page selects it 20ms after one far along the bar, while the bar is still at its start 4629ms
+       × should show the whole last tab when the page selects it 20ms after one far along the bar, while the bar is still at its end 4310ms
+       × should show the whole of the first tab that it shows whole once it has moved by 100px, when the page selects that tab after one far along the bar 4533ms
+       × should show the whole first tab when the page selects it 20ms after one far along the bar, while the bar is still at its start 4127ms
+       × should show the whole last tab when the page selects it 20ms after one far along the bar, while the bar is still at its end 4609ms
+       × should show the whole of the first tab that it shows whole once it has moved by 100px, when the page selects that tab after one far along the bar 4922ms
+AssertionError: expected 96 to be +0 // Object.is equality
+AssertionError: expected 186 to be +0 // Object.is equality
+AssertionError: expected 100 to be +0 // Object.is equality
+AssertionError: expected 119 to be +0 // Object.is equality
+AssertionError: expected 129 to be +0 // Object.is equality
+AssertionError: expected 73 to be +0 // Object.is equality
+ Test Files  1 failed (1)
+      Tests  6 failed | 4 passed | 130 skipped (140)
+
+=== firefox main exit 1 mutated 1 | load average: 29.39, 31.21, 34.30
+       × should show the whole first tab when the page selects it 20ms after one far along the bar, while the bar is still at its start 4832ms
+       × should show the whole last tab when the page selects it 20ms after one far along the bar, while the bar is still at its end 4545ms
+       × should show the whole of the first tab that it shows whole once it has moved by 100px, when the page selects that tab after one far along the bar 4643ms
+       × should show the whole first tab when the page selects it 20ms after one far along the bar, while the bar is still at its start 4343ms
+       × should show the whole last tab when the page selects it 20ms after one far along the bar, while the bar is still at its end 4320ms
+       × should show the whole of the first tab that it shows whole once it has moved by 100px, when the page selects that tab after one far along the bar 4512ms
+AssertionError: expected 110 to be +0 // Object.is equality
+AssertionError: expected 120 to be +0 // Object.is equality
+AssertionError: expected 281 to be +0 // Object.is equality
+AssertionError: expected 121 to be +0 // Object.is equality
+AssertionError: expected 114 to be +0 // Object.is equality
+AssertionError: expected 85 to be +0 // Object.is equality
+ Test Files  1 failed (1)
+      Tests  6 failed | 4 passed | 130 skipped (140)
+
+=== chromium always exit 1 mutated 1 | load average: 28.67, 30.85, 34.07
+     × should stay still and send no scroll event when the page selects a tab that is in view, where the page's part bar has no smooth scroll (#1378) 1274ms
+     × should stay still and send no scroll event when the page selects a tab that is in view, where the page's part bar has no smooth scroll (#1378) 858ms
+AssertionError: expected { place: 200, scrolls: 1 } to deeply equal { place: 200, scrolls: +0 }
+ Test Files  1 failed (1)
+      Tests  2 failed | 8 passed | 130 skipped (140)
+
+=== webkit always exit 1 mutated 1 | load average: 30.06, 30.93, 33.96
+     × should stay still and send no scroll event when the page selects a tab that is in view, where the page's part bar has no smooth scroll (#1378) 1552ms
+     × should stay still and send no scroll event when the page selects a tab that is in view, where the page's part bar has no smooth scroll (#1378) 806ms
+AssertionError: expected { place: 200, scrolls: 1 } to deeply equal { place: 200, scrolls: +0 }
+AssertionError: expected { place: 200, scrolls: 1 } to deeply equal { place: 200, scrolls: +0 }
+ Test Files  1 failed (1)
+      Tests  2 failed | 8 passed | 130 skipped (140)
+
+=== chromium oldplace exit 1 mutated 1 | load average: 31.08, 31.07, 33.89
+       × should show the whole of a tab that is half a pixel out of view when the page selects it 1067ms
+       × should show the whole of a tab that is half a pixel out of view when the page selects it 796ms
+AssertionError: expected -0.5 to be greater than or equal to 0
+ Test Files  1 failed (1)
+      Tests  2 failed | 8 passed | 130 skipped (140)
+
+=== webkit oldplace exit 1 mutated 1 | load average: 32.54, 31.47, 33.91
+       × should show the whole of a tab that is half a pixel out of view when the page selects it 1077ms
+       × should show the whole of a tab that is half a pixel out of view when the page selects it 929ms
+AssertionError: expected -0.5 to be greater than or equal to 0
+AssertionError: expected -0.5 to be greater than or equal to 0
+ Test Files  1 failed (1)
+      Tests  2 failed | 8 passed | 130 skipped (140)
+
+=== chromium main exit 0 mutated 1 | load average: 36.38, 32.47, 34.15
+ Test Files  1 passed (1)
+      Tests  10 passed | 130 skipped (140)
+
+=== webkit main exit 0 mutated 1 | load average: 36.93, 33.09, 34.29
+ Test Files  1 passed (1)
+      Tests  10 passed | 130 skipped (140)

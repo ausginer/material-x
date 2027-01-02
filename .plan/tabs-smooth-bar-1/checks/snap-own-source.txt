@@ -1,0 +1,21 @@
+probes/snap-own-source.mjs.txt in Firefox, at cd32dbf15, by the implementer on 2027-01-02. The load was 33 to 40 on 12 cores.
+"own" is the unit's source as it is, and "pixel" a control in the same run: the same source with moves of one pixel to each side.
+Each cell has the bars whose second tab is cut off at rest, of those in which it was in view at the second selection, and the largest cut in
+pixels. 1029 is the whole way to the other end. "near" selects the first tab that the bar shows whole once it has moved by 100px. The cuts of
+3.2px come with the alignment end, whose snap position cuts off that much.
+With snapping, a cut of more than 3.2px: own 0 of 1197, pixel 16 of 1173.
+
+firefox none - pixel  0>19>0: 0/75 | 19>0>19: 0/78 | near: 0/48 | at rest moved by 0.00
+firefox none - own    0>19>0: 0/79 | 19>0>19: 0/78 | near: 0/48 | at rest moved by 0.00
+firefox proximity start pixel  0>19>0: 0/78 | 19>0>19: 6/85 max 1029 | near: 1/48 max 894.6 | at rest moved by 0.00
+firefox proximity start own    0>19>0: 0/81 | 19>0>19: 0/84 | near: 0/48 | at rest moved by 0.00
+firefox proximity center pixel  0>19>0: 0/64 | 19>0>19: 0/66 | near: 0/48 | at rest moved by 0.00
+firefox proximity center own    0>19>0: 0/73 | 19>0>19: 0/87 | near: 0/48 | at rest moved by 0.00
+firefox proximity end pixel  0>19>0: 0/70 | 19>0>19: 0/78 | near: 32/48 max 3.2 | at rest moved by 0.00
+firefox proximity end own    0>19>0: 0/68 | 19>0>19: 0/76 | near: 33/48 max 3.2 | at rest moved by 0.00
+firefox mandatory start pixel  0>19>0: 3/69 max 1029 | 19>0>19: 0/76 | near: 0/48 | at rest moved by 0.00
+firefox mandatory start own    0>19>0: 0/72 | 19>0>19: 0/68 | near: 0/48 | at rest moved by 0.00
+firefox mandatory center pixel  0>19>0: 4/78 max 1029 | 19>0>19: 0/74 | near: 0/48 | at rest moved by 0.00
+firefox mandatory center own    0>19>0: 0/80 | 19>0>19: 0/76 | near: 0/48 | at rest moved by 0.00
+firefox mandatory end pixel  0>19>0: 0/69 | 19>0>19: 2/78 max 1029 | near: 32/48 max 3.2 | at rest moved by 0.00
+firefox mandatory end own    0>19>0: 0/75 | 19>0>19: 0/69 | near: 24/48 max 3.2 | at rest moved by 0.00
