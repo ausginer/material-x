@@ -1,0 +1,19 @@
+# The reviewer's ../../reviews/scroll-field-keys-1/probes/real-keys.ts, mode aimed, with probes/pause-ways.patch.txt at
+# 62a2fba95, 2027-01-01, at a load of 40 to 64 on 12 cores. none is the field as it is, split50 waits 150ms and then 50ms.
+# split50t and split50u have a further rule, which wasn't needed.
+
+firefox none aimed arrows: 29/30, paused in 30  wrong: due 48 got 49, 0 events after
+firefox split50 aimed arrows: 40/40, paused in 40
+firefox split50 aimed arrows: 60/60, paused in 60
+chromium none aimed flingUp: 5/12, paused in 9  wrong: due 57 got 60, 2 events after; due 48 got 50, 2 events after; due 48 got 50, 2 events after; due 45 got 47, 2 events after; due 48 got 52, 2 events after; due 53 got 58, 2 events after; due 52 got 56, 2 events after
+chromium none aimed flingPage: 3/12, paused in 10  wrong: due 38 got 50, 2 events after; due 45 got 57, 2 events after; due 39 got 50, 2 events after; due 42 got 53, 2 events after; due 40 got 51, 2 events after; due 40 got 52, 2 events after; due 40 got 53, 2 events after; due 40 got 52, 2 events after; due 40 got 52, 2 events after
+chromium split50 aimed flingUp: 12/12, paused in 10
+chromium split50 aimed flingPage: 12/12, paused in 10
+chromium split50t aimed flingUp: 12/12, paused in 11
+chromium split50t aimed flingPage: 12/12, paused in 11
+chromium split50u aimed flingUp: 12/12, paused in 8
+chromium split50u aimed flingPage: 12/12, paused in 11
+
+# The field's files without the visual one, in Chromium, with split50 in every row (load up to 83)
+ Test Files  8 passed (8)
+      Tests  454 passed (454)

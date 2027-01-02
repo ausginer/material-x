@@ -15,10 +15,12 @@ const SCOPE = '@ydinjs/';
 
 /**
  * The specifier of each import of a built file. The build starts each
- * statement at the start of a line, which no line of a comment matches.
+ * statement at the start of a line, which no line of a comment matches. An
+ * `import()` can be anywhere in a line, so a comment's line is left out: a
+ * JSDoc's example can name a type with `import('…')`.
  */
 const IMPORTS =
-  /^(?:import|export)\b[^'"`;]*?\bfrom\s*["'](?<from>[^"']+)["']|^import\s*["'](?<bare>[^"']+)["']|\bimport\(\s*["'](?<dynamic>[^"']+)["']/gmu;
+  /^(?:import|export)\b[^'"`;]*?\bfrom\s*["'](?<from>[^"']+)["']|^import\s*["'](?<bare>[^"']+)["']|(?<!^[ \t]*(?:\/?\*|\/\/).*)\bimport\(\s*["'](?<dynamic>[^"']+)["']/gmu;
 
 async function readExports(directory: string): Promise<Exports> {
   const text = await readFile(

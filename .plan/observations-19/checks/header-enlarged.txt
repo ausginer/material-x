@@ -1,0 +1,92 @@
+The header's lines with every text enlarged, in Chromium, in a window 412px wide. Distances are in px from the dialog's top edge.
+probes/header-enlarged.browser.test.ts.txt and probes/header-enlarged-range.browser.test.ts.txt. Playwright 1.65: Chromium 158.0.8127.18, Firefox 159.0, WebKit 27.2. Linux, 2027-01-02.
+
+##### one date, 34fe9658f #####
+100% 412x780: apart and inside | small text 18-34, headline 69-107, toolbar from 120, scrolls by 0
+100% 412x570: apart and inside | small text 18-34, headline 69-107, toolbar from 120, scrolls by 0
+100% 412x520: apart and inside | small text 18-34, headline 69-107, toolbar from 120, scrolls by 0
+100% 412x460: apart and inside | small text 18-34, headline 69-107, toolbar from 120, scrolls by 0
+100% 412x400: apart and inside | small text 18-34, headline 69-107, toolbar from 120, scrolls by 0
+100% 412x300: apart and inside | small text 18-34, headline 69-107, toolbar from 120, scrolls by 92
+130% 412x780: apart and inside | small text 12-33, headline 57-106, toolbar from 120, scrolls by 0
+130% 412x570: apart and inside | small text 12-33, headline 57-106, toolbar from 120, scrolls by 0
+130% 412x520: apart and inside | small text 12-33, headline 57-106, toolbar from 120, scrolls by 0
+130% 412x460: apart and inside | small text 12-33, headline 57-106, toolbar from 120, scrolls by 0
+130% 412x400: apart and inside | small text 12-33, headline 57-106, toolbar from 120, scrolls by 0
+130% 412x300: apart and inside | small text 12-33, headline 57-106, toolbar from 120, scrolls by 92
+200% 412x780: apart and inside | small text 3-36, headline 42-117, toolbar from 132, scrolls by 0
+200% 412x570: apart and inside | small text 3-36, headline 42-117, toolbar from 132, scrolls by 0
+200% 412x520: apart and inside | small text 3-36, headline 42-117, toolbar from 132, scrolls by 0
+200% 412x460: apart and inside | small text 3-36, headline 42-117, toolbar from 132, scrolls by 0
+200% 412x400: apart and inside | small text 3-36, headline 42-117, toolbar from 132, scrolls by 4
+200% 412x300: apart and inside | small text 3-36, headline 42-117, toolbar from 132, scrolls by 104
+
+##### one date, 34fe9658f with probes/row-minimum.patch.txt #####
+100% 412x780: apart and inside | small text 18-34, headline 69-107, toolbar from 120, scrolls by 0
+100% 412x570: apart and inside | small text 18-34, headline 69-107, toolbar from 120, scrolls by 0
+100% 412x520: apart and inside | small text 18-34, headline 69-107, toolbar from 120, scrolls by 0
+100% 412x460: apart and inside | small text 18-34, headline 69-107, toolbar from 120, scrolls by 0
+100% 412x400: apart and inside | small text 18-34, headline 69-107, toolbar from 120, scrolls by 52
+100% 412x300: apart and inside | small text 18-34, headline 69-107, toolbar from 120, scrolls by 152
+130% 412x780: apart and inside | small text 12-33, headline 57-106, toolbar from 120, scrolls by 0
+130% 412x570: apart and inside | small text 12-33, headline 57-106, toolbar from 120, scrolls by 0
+130% 412x520: apart and inside | small text 12-33, headline 57-106, toolbar from 120, scrolls by 0
+130% 412x460: apart and inside | small text 12-33, headline 57-106, toolbar from 120, scrolls by 0
+130% 412x400: apart and inside | small text 12-33, headline 57-106, toolbar from 120, scrolls by 52
+130% 412x300: apart and inside | small text 12-33, headline 57-106, toolbar from 120, scrolls by 152
+200% 412x780: apart and inside | small text 3-36, headline 42-117, toolbar from 132, scrolls by 0
+200% 412x570: apart and inside | small text 2-35, headline 36-111, toolbar from 126, scrolls by 0
+200% 412x520: NOT apart or not inside | small text -1-32, headline 30-105, toolbar from 120, scrolls by 0
+200% 412x460: NOT apart or not inside | small text -1-32, headline 30-105, toolbar from 120, scrolls by 0
+200% 412x400: NOT apart or not inside | small text -1-32, headline 30-105, toolbar from 120, scrolls by 52
+200% 412x300: NOT apart or not inside | small text -1-32, headline 30-105, toolbar from 120, scrolls by 152
+
+##### a range, 34fe9658f #####
+basic, 100% 412x780: apart and inside | small text 18-34, headline 79-104, calendar from 128, scrolls by 0
+basic, 100% 412x590: apart and inside | small text 18-34, headline 79-104, calendar from 128, scrolls by 0
+basic, 100% 412x570: apart and inside | small text 18-34, headline 79-104, calendar from 128, scrolls by 0
+basic, 100% 412x520: apart and inside | small text 18-34, headline 79-104, calendar from 128, scrolls by 0
+basic, 100% 412x460: apart and inside | small text 18-34, headline 79-104, calendar from 128, scrolls by 0
+basic, 100% 412x400: apart and inside | small text 18-34, headline 79-104, calendar from 128, scrolls by 0
+basic, 100% 412x300: apart and inside | small text 18-34, headline 79-104, calendar from 128, scrolls by 32
+basic, 100% 412x260: apart and inside | small text 18-34, headline 79-104, calendar from 128, scrolls by 72
+basic, 130% 412x780: apart and inside | small text 12-33, headline 71-105, calendar from 128, scrolls by 0
+basic, 130% 412x590: apart and inside | small text 12-33, headline 71-105, calendar from 128, scrolls by 0
+basic, 130% 412x570: apart and inside | small text 12-33, headline 71-105, calendar from 128, scrolls by 0
+basic, 130% 412x520: apart and inside | small text 12-33, headline 71-105, calendar from 128, scrolls by 0
+basic, 130% 412x460: apart and inside | small text 12-33, headline 71-105, calendar from 128, scrolls by 0
+basic, 130% 412x400: apart and inside | small text 12-33, headline 71-105, calendar from 128, scrolls by 0
+basic, 130% 412x300: apart and inside | small text 12-33, headline 71-105, calendar from 128, scrolls by 32
+basic, 130% 412x260: apart and inside | small text 12-33, headline 71-105, calendar from 128, scrolls by 72
+basic, 200% 412x780: apart and inside | small text 3-36, headline 56-108, calendar from 132, scrolls by 0
+basic, 200% 412x590: apart and inside | small text 3-36, headline 56-108, calendar from 132, scrolls by 0
+basic, 200% 412x570: apart and inside | small text 3-36, headline 56-108, calendar from 132, scrolls by 0
+basic, 200% 412x520: apart and inside | small text 3-36, headline 56-108, calendar from 132, scrolls by 0
+basic, 200% 412x460: apart and inside | small text 3-36, headline 56-108, calendar from 132, scrolls by 0
+basic, 200% 412x400: apart and inside | small text 3-36, headline 56-108, calendar from 132, scrolls by 0
+basic, 200% 412x300: NOT apart or not inside | small text -1-32, headline 52-104, calendar from 128, scrolls by 32
+basic, 200% 412x260: NOT apart or not inside | small text -1-32, headline 52-104, calendar from 128, scrolls by 72
+full-screen, 100% 412x780: apart and inside | small text 58-74, headline 85-110, calendar from 128, scrolls by 0
+full-screen, 100% 412x590: apart and inside | small text 58-74, headline 85-110, calendar from 128, scrolls by 0
+full-screen, 100% 412x570: apart and inside | small text 58-74, headline 85-110, calendar from 128, scrolls by 0
+full-screen, 100% 412x520: apart and inside | small text 58-74, headline 85-110, calendar from 128, scrolls by 0
+full-screen, 100% 412x460: apart and inside | small text 58-74, headline 85-110, calendar from 128, scrolls by 0
+full-screen, 100% 412x400: apart and inside | small text 58-74, headline 85-110, calendar from 128, scrolls by 0
+full-screen, 100% 412x300: apart and inside | small text 58-74, headline 85-110, calendar from 128, scrolls by 0
+full-screen, 100% 412x260: apart and inside | small text 58-74, headline 85-110, calendar from 128, scrolls by 12
+full-screen, 130% 412x780: apart and inside | small text 58-79, headline 83-117, calendar from 134, scrolls by 0
+full-screen, 130% 412x590: apart and inside | small text 58-79, headline 83-117, calendar from 134, scrolls by 0
+full-screen, 130% 412x570: apart and inside | small text 58-79, headline 83-117, calendar from 134, scrolls by 0
+full-screen, 130% 412x520: apart and inside | small text 58-79, headline 83-117, calendar from 134, scrolls by 0
+full-screen, 130% 412x460: apart and inside | small text 58-79, headline 83-117, calendar from 134, scrolls by 0
+full-screen, 130% 412x400: apart and inside | small text 58-79, headline 83-117, calendar from 134, scrolls by 0
+full-screen, 130% 412x300: apart and inside | small text 58-79, headline 83-117, calendar from 134, scrolls by 0
+full-screen, 130% 412x260: apart and inside | small text 52-73, headline 77-111, calendar from 128, scrolls by 12
+full-screen, 200% 412x780: apart and inside | small text 59-92, headline 98-150, calendar from 168, scrolls by 0
+full-screen, 200% 412x590: apart and inside | small text 59-92, headline 98-150, calendar from 168, scrolls by 0
+full-screen, 200% 412x570: apart and inside | small text 59-92, headline 98-150, calendar from 168, scrolls by 0
+full-screen, 200% 412x520: apart and inside | small text 59-92, headline 98-150, calendar from 168, scrolls by 0
+full-screen, 200% 412x460: apart and inside | small text 59-92, headline 98-150, calendar from 168, scrolls by 0
+full-screen, 200% 412x400: apart and inside | small text 59-92, headline 98-150, calendar from 168, scrolls by 0
+full-screen, 200% 412x300: apart and inside | small text 53-86, headline 86-138, calendar from 156, scrolls by 0
+full-screen, 200% 412x260: NOT apart or not inside | small text 39-72, headline 58-110, calendar from 128, scrolls by 12
