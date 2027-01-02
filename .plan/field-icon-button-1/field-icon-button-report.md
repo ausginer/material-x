@@ -61,6 +61,48 @@ The typecheck and lint pass, and the legacy scan finds nothing. The visual rows 
 
 - **A field with room for one character in a line,** which that branch gives up, is read beside a native `textarea` ([readings](checks/narrow.txt), [probe](probes/narrow.browser.test.ts.txt)). Revision 3 of #1370 accepts it.
 
+## After the feature proof
+
+The plan's [list](field-icon-button-plan.md#after-the-feature-proof) after the [feature proof](../reviews/field-icon-button-1/feature-proof-claude.md), at revision 2 of #1400, in `ce0e08a10`.
+
+- **button-1 is repaired.** The grid has a new row `h` between the value's row and the flexible row `r`. It is as high as the slots' content needs beyond the rows above it. The slots end at `h`, and every other part keeps its rows. So a field whose height the page fixes gives the content its room too, and its supporting text stays below the container. The rules are those of the plan's trial, so its [readings](checks/fixed-height.txt) are this sheet's, and weren't read again.
+- **button-2 has a row,** and the pull request's description names the change.
+- **button-3 is repaired.** The comment on the slots says what holds the content at each height, and which parts stay in place: the label, the value and the other slot. The comments of the grid name the new row.
+
+**The two new rows** are in `field-icon-button.browser.test.ts`, each for the three elements, both styles and each slot:
+
+- A box of 72px at `block-size: 56px` is inside its container, and the supporting text is below it.
+- Two icon buttons in one slot stand side by side where an icon stands, and the field is as high as with an icon.
+
+**A row on a multiline field that scrolls isn't added,** because four rows of `field-press.browser.test.ts` fail when the container grows by its lines.
+
+**Mutations** ([rows that fail](checks/mutations-fixed-height.txt)):
+
+| Mutation | Chromium | Firefox | WebKit | What fails |
+| --- | --: | --: | --: | --- |
+| The slots end at the flexible row, as at `ae0695ecf` | 10 | 10 | 10 | The new row on a fixed height, alone |
+| The slots as a block and not in a row | 110 | 87 | 87 | The rows on an icon's and a button's place, and the new row on two buttons, among others |
+| The flexible row with a smallest height of its content | 4 | 4 | 4 | The rows on a press in a scrolled multiline field |
+
+**The behavior and spec rows** of `text-field`, `select`, `search` and `date-picker`, and `axe`, one engine after another:
+
+| Engine   | Passed | Skipped | Failed |
+| -------- | -----: | ------: | -----: |
+| Chromium |   2923 |      14 |      0 |
+| Firefox  |   2517 |     420 |      0 |
+| WebKit   |   2508 |     429 |      0 |
+
+The typecheck and lint pass. The visual rows run only in CI, and no image should change: the new row has no height in a field without content in the slots, and with an icon the field is as high as before.
+
+### A prefix or a suffix higher than the container
+
+Read beside the unit, with a box of 72px in `prefix` and in `suffix`, in the three engines ([readings](checks/fixed-height-affix.txt), [probe](probes/fixed-height-affix.browser.test.ts.txt)):
+
+- **It isn't cut, and it is outside the container.** At a height of 40 to 100px that the page fixes, its lower part is drawn below the container, over the supporting text. In a field at its own height, or 200px high, it is inside.
+- **The repair doesn't hold it,** because a prefix and a suffix still end at the flexible row.
+- **`main` has it too,** in the same 32 of 48 cases. So it isn't this unit's, and it isn't repaired here.
+- **A small change would hold it.** In a trial, a prefix and a suffix that end at the row `h` are inside in each case, and a field without them doesn't change. The rows weren't run with the trial.
+
 ## Limits
 
 - **Where a button stands in the direction of the text is unchanged.** Its box is as far from the field's edge as an icon's, so its own icon is 8px further in than an icon without a button.

@@ -1,0 +1,95 @@
+The rows that fail with each mutation of field.styles.css, at ce0e08a10, in tests/text-field/field-icon-button, field-enlarged, field-press and field-higher. "*" stands for the style and the element, and for the slot where the title has it, so a count adds up those rows.
+- flexslot: the slots end at the flexible row r, as at ae0695ecf ("grid-row: b / r")
+- block: the slots are a block and not a row ("display: block")
+- minrow: the row r has a smallest height of its content ("minmax(min-content, 1fr)")
+
+## flexslot chromium: Tests  10 failed | 448 passed | 6 skipped (464)
+
+10 x tests/text-field/field-icon-button.browser.test.ts:157 > * (#1400) > should hold a box higher than its container above its supporting text at a fixed height
+
+## flexslot firefox: Tests  10 failed | 318 passed | 136 skipped (464)
+
+10 x tests/text-field/field-icon-button.browser.test.ts:157 > * (#1400) > should hold a box higher than its container above its supporting text at a fixed height
+
+## flexslot webkit: Tests  10 failed | 320 passed | 134 skipped (464)
+
+10 x tests/text-field/field-icon-button.browser.test.ts:157 > * (#1400) > should hold a box higher than its container above its supporting text at a fixed height
+
+## block chromium: Tests  110 failed | 348 passed | 6 skipped (464)
+
+6 x tests/text-field/field-enlarged.browser.test.ts:186 > fields with every text enlarged (#1347) > * > should have its icons and its label at rest in its middle at 200%, with a value
+6 x tests/text-field/field-enlarged.browser.test.ts:186 > fields with every text enlarged (#1347) > * > should have its icons and its label at rest in its middle at 200%, without a value
+6 x tests/text-field/field-enlarged.browser.test.ts:204 > fields with every text enlarged (#1347) > * > should have its parts in their middles at 200% with an input line height of 30px
+6 x tests/text-field/field-enlarged.browser.test.ts:361 > * with content that is no icon (#1347) > should have the middle of a leading box of 20px where an icon has it (#1400)
+10 x tests/text-field/field-icon-button.browser.test.ts:117 > * (#1400) > should have an icon in the middle of its container
+10 x tests/text-field/field-icon-button.browser.test.ts:128 > * (#1400) > should have an icon button where an icon is, and be as high as with it, at its own height
+10 x tests/text-field/field-icon-button.browser.test.ts:128 > * (#1400) > should have an icon button where an icon is, and be as high as with it, at a container height of 40px
+10 x tests/text-field/field-icon-button.browser.test.ts:128 > * (#1400) > should have an icon button where an icon is, and be as high as with it, at a container height of 72px
+10 x tests/text-field/field-icon-button.browser.test.ts:138 > * (#1400) > with enlarged text > should have an icon button where an icon is, and be as high as with it, at 200%
+10 x tests/text-field/field-icon-button.browser.test.ts:144 > * (#1400) > should grow by a box higher than its container, and hold the whole box
+10 x tests/text-field/field-icon-button.browser.test.ts:157 > * (#1400) > should hold a box higher than its container above its supporting text at a fixed height
+10 x tests/text-field/field-icon-button.browser.test.ts:173 > * (#1400) > should have two icon buttons side by side where an icon is, and be as high as with it
+2 x tests/text-field/field-icon-button.browser.test.ts:193 > * 120px high with a box of 72px in lead (#1400) > should keep its height and start the box at its top edge
+2 x tests/text-field/field-icon-button.browser.test.ts:193 > * 120px high with a box of 72px in trail (#1400) > should keep its height and start the box at its top edge
+2 x tests/text-field/field-icon-button.browser.test.ts:210 > * pressed in the column of an icon in trail (#1370) > should put the caret by a press above the icon at the start
+
+## block firefox: Tests  87 failed | 241 passed | 136 skipped (464)
+
+6 x tests/text-field/field-enlarged.browser.test.ts:361 > * with content that is no icon (#1347) > should have the middle of a leading box of 20px where an icon has it (#1400)
+1 x tests/text-field/field-enlarged.browser.test.ts:444 > mx-select in a row aligned to the baseline (#1347) > should start a outlined container 1px above where the container of a * starts
+10 x tests/text-field/field-icon-button.browser.test.ts:117 > * (#1400) > should have an icon in the middle of its container
+10 x tests/text-field/field-icon-button.browser.test.ts:128 > * (#1400) > should have an icon button where an icon is, and be as high as with it, at its own height
+10 x tests/text-field/field-icon-button.browser.test.ts:128 > * (#1400) > should have an icon button where an icon is, and be as high as with it, at a container height of 40px
+10 x tests/text-field/field-icon-button.browser.test.ts:128 > * (#1400) > should have an icon button where an icon is, and be as high as with it, at a container height of 72px
+10 x tests/text-field/field-icon-button.browser.test.ts:144 > * (#1400) > should grow by a box higher than its container, and hold the whole box
+10 x tests/text-field/field-icon-button.browser.test.ts:157 > * (#1400) > should hold a box higher than its container above its supporting text at a fixed height
+10 x tests/text-field/field-icon-button.browser.test.ts:173 > * (#1400) > should have two icon buttons side by side where an icon is, and be as high as with it
+2 x tests/text-field/field-icon-button.browser.test.ts:193 > * 120px high with a box of 72px in lead (#1400) > should keep its height and start the box at its top edge
+2 x tests/text-field/field-icon-button.browser.test.ts:193 > * 120px high with a box of 72px in trail (#1400) > should keep its height and start the box at its top edge
+1 x tests/text-field/field-icon-button.browser.test.ts:210 > * pressed in the column of an icon in lead (#1370) > should put the caret by a press below the icon at the end
+1 x tests/text-field/field-press.browser.test.ts:193 > * pressed beside its value (#1370) > should put the caret of a field without the focus by a press on the leading icon at the start
+1 x tests/text-field/field-press.browser.test.ts:203 > * pressed beside its value (#1370) > should move the caret of a focused field by a press on the leading icon to the start
+1 x tests/text-field/field-press.browser.test.ts:251 > * pressed beside its value (#1370) > with a line of 40px > should put the caret at the start by a press on the leading icon's top
+1 x tests/text-field/field-press.browser.test.ts:468 > mx-multiline-text-field pressed beside an empty, free or scrolled line (#1370) > scrolled, with a zoom of 1 > should put the caret at the start of a line that the control's top cuts by a press on the leading icon's top
+1 x tests/text-field/field-press.browser.test.ts:468 > mx-multiline-text-field pressed beside an empty, free or scrolled line (#1370) > scrolled, with a zoom of 2 > should put the caret at the start of a line that the control's top cuts by a press on the leading icon's top
+
+## block webkit: Tests  87 failed | 243 passed | 134 skipped (464)
+
+6 x tests/text-field/field-enlarged.browser.test.ts:361 > * with content that is no icon (#1347) > should have the middle of a leading box of 20px where an icon has it (#1400)
+1 x tests/text-field/field-enlarged.browser.test.ts:444 > mx-select in a row aligned to the baseline (#1347) > should start a outlined container 1px above where the container of a * starts
+10 x tests/text-field/field-icon-button.browser.test.ts:117 > * (#1400) > should have an icon in the middle of its container
+10 x tests/text-field/field-icon-button.browser.test.ts:128 > * (#1400) > should have an icon button where an icon is, and be as high as with it, at its own height
+10 x tests/text-field/field-icon-button.browser.test.ts:128 > * (#1400) > should have an icon button where an icon is, and be as high as with it, at a container height of 40px
+10 x tests/text-field/field-icon-button.browser.test.ts:128 > * (#1400) > should have an icon button where an icon is, and be as high as with it, at a container height of 72px
+10 x tests/text-field/field-icon-button.browser.test.ts:144 > * (#1400) > should grow by a box higher than its container, and hold the whole box
+10 x tests/text-field/field-icon-button.browser.test.ts:157 > * (#1400) > should hold a box higher than its container above its supporting text at a fixed height
+10 x tests/text-field/field-icon-button.browser.test.ts:173 > * (#1400) > should have two icon buttons side by side where an icon is, and be as high as with it
+2 x tests/text-field/field-icon-button.browser.test.ts:193 > * 120px high with a box of 72px in lead (#1400) > should keep its height and start the box at its top edge
+2 x tests/text-field/field-icon-button.browser.test.ts:193 > * 120px high with a box of 72px in trail (#1400) > should keep its height and start the box at its top edge
+1 x tests/text-field/field-icon-button.browser.test.ts:210 > * pressed in the column of an icon in lead (#1370) > should put the caret by a press below the icon at the end
+1 x tests/text-field/field-press.browser.test.ts:193 > * pressed beside its value (#1370) > should put the caret of a field without the focus by a press on the leading icon at the start
+1 x tests/text-field/field-press.browser.test.ts:203 > * pressed beside its value (#1370) > should move the caret of a focused field by a press on the leading icon to the start
+1 x tests/text-field/field-press.browser.test.ts:251 > * pressed beside its value (#1370) > with a line of 40px > should put the caret at the start by a press on the leading icon's top
+1 x tests/text-field/field-press.browser.test.ts:468 > mx-multiline-text-field pressed beside an empty, free or scrolled line (#1370) > scrolled, with a zoom of 1 > should put the caret at the start of a line that the control's top cuts by a press on the leading icon's top
+1 x tests/text-field/field-press.browser.test.ts:468 > mx-multiline-text-field pressed beside an empty, free or scrolled line (#1370) > scrolled, with a zoom of 2 > should put the caret at the start of a line that the control's top cuts by a press on the leading icon's top
+
+## minrow chromium: Tests  4 failed | 454 passed | 6 skipped (464)
+
+1 x tests/text-field/field-press.browser.test.ts:458 > mx-multiline-text-field pressed beside an empty, free or scrolled line (#1370) > scrolled, with a zoom of 1 > should put the caret at the start of a line by a press before it
+1 x tests/text-field/field-press.browser.test.ts:458 > mx-multiline-text-field pressed beside an empty, free or scrolled line (#1370) > scrolled, with a zoom of 2 > should put the caret at the start of a line by a press before it
+1 x tests/text-field/field-press.browser.test.ts:468 > mx-multiline-text-field pressed beside an empty, free or scrolled line (#1370) > scrolled, with a zoom of 1 > should put the caret at the start of a line that the control's top cuts by a press on the leading icon's top
+1 x tests/text-field/field-press.browser.test.ts:468 > mx-multiline-text-field pressed beside an empty, free or scrolled line (#1370) > scrolled, with a zoom of 2 > should put the caret at the start of a line that the control's top cuts by a press on the leading icon's top
+
+## minrow firefox: Tests  4 failed | 324 passed | 136 skipped (464)
+
+1 x tests/text-field/field-press.browser.test.ts:458 > mx-multiline-text-field pressed beside an empty, free or scrolled line (#1370) > scrolled, with a zoom of 1 > should put the caret at the start of a line by a press before it
+1 x tests/text-field/field-press.browser.test.ts:458 > mx-multiline-text-field pressed beside an empty, free or scrolled line (#1370) > scrolled, with a zoom of 2 > should put the caret at the start of a line by a press before it
+1 x tests/text-field/field-press.browser.test.ts:468 > mx-multiline-text-field pressed beside an empty, free or scrolled line (#1370) > scrolled, with a zoom of 1 > should put the caret at the start of a line that the control's top cuts by a press on the leading icon's top
+1 x tests/text-field/field-press.browser.test.ts:468 > mx-multiline-text-field pressed beside an empty, free or scrolled line (#1370) > scrolled, with a zoom of 2 > should put the caret at the start of a line that the control's top cuts by a press on the leading icon's top
+
+## minrow webkit: Tests  4 failed | 326 passed | 134 skipped (464)
+
+1 x tests/text-field/field-press.browser.test.ts:458 > mx-multiline-text-field pressed beside an empty, free or scrolled line (#1370) > scrolled, with a zoom of 1 > should put the caret at the start of a line by a press before it
+1 x tests/text-field/field-press.browser.test.ts:458 > mx-multiline-text-field pressed beside an empty, free or scrolled line (#1370) > scrolled, with a zoom of 2 > should put the caret at the start of a line by a press before it
+1 x tests/text-field/field-press.browser.test.ts:468 > mx-multiline-text-field pressed beside an empty, free or scrolled line (#1370) > scrolled, with a zoom of 1 > should put the caret at the start of a line that the control's top cuts by a press on the leading icon's top
+1 x tests/text-field/field-press.browser.test.ts:468 > mx-multiline-text-field pressed beside an empty, free or scrolled line (#1370) > scrolled, with a zoom of 2 > should put the caret at the start of a line that the control's top cuts by a press on the leading icon's top
