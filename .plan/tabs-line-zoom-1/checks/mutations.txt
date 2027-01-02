@@ -1,0 +1,187 @@
+== chromium, the sheet of e464a5256
+Tests  8 failed | 309 passed (317)
+FAIL  |browser (chromium)| tests/tabs/tabs-divider.browser.test.ts:86 > mx-tabs divider > layout undefined > should draw the divider right below the indicator at every position, zoom 0.5
+FAIL  |browser (chromium)| tests/tabs/tabs-divider.browser.test.ts:86 > mx-tabs divider > layout undefined > should draw the divider right below the indicator at every position, zoom 0.9
+FAIL  |browser (chromium)| tests/tabs/tabs-divider.browser.test.ts:86 > mx-tabs divider > layout scrollable > should draw the divider right below the indicator at every position, zoom 0.5
+FAIL  |browser (chromium)| tests/tabs/tabs-divider.browser.test.ts:86 > mx-tabs divider > layout scrollable > should draw the divider right below the indicator at every position, zoom 0.9
+FAIL  |browser (chromium)| tests/tabs/tabs-divider.browser.test.ts:119 > mx-tabs divider > layout undefined > should draw the divider across the bar at both ends of its scroll, with a background on the part
+FAIL  |browser (chromium)| tests/tabs/tabs-divider.browser.test.ts:119 > mx-tabs divider > layout undefined > should draw the divider across the bar at both ends of its scroll, with no background image on the part
+FAIL  |browser (chromium)| tests/tabs/tabs-divider.browser.test.ts:119 > mx-tabs divider > layout scrollable > should draw the divider across the bar at both ends of its scroll, with a background on the part
+FAIL  |browser (chromium)| tests/tabs/tabs-divider.browser.test.ts:119 > mx-tabs divider > layout scrollable > should draw the divider across the bar at both ends of its scroll, with no background image on the part
+
+== chromium, a divider that is one pixel of the screen thick at every zoom
+Tests  6 failed | 311 passed (317)
+FAIL  |browser (chromium)| tests/tabs/tabs-divider.browser.test.ts:86 > mx-tabs divider > layout undefined > should draw the divider right below the indicator at every position, zoom 1.1
+FAIL  |browser (chromium)| tests/tabs/tabs-divider.browser.test.ts:86 > mx-tabs divider > layout scrollable > should draw the divider right below the indicator at every position, zoom 1.1
+FAIL  |browser (chromium)| tests/tabs/tabs-divider.browser.test.ts:86 > mx-tabs divider > layout undefined > should draw the divider right below the indicator at every position, zoom 1.25
+FAIL  |browser (chromium)| tests/tabs/tabs-divider.browser.test.ts:86 > mx-tabs divider > layout scrollable > should draw the divider right below the indicator at every position, zoom 1.25
+FAIL  |browser (chromium)| tests/tabs/tabs-reduced-motion.browser.test.ts:1466 > mx-tabs forced colors > should draw the divider right below the indicator at every position, zoom 1.25, layout undefined (repo:RD-291)
+FAIL  |browser (chromium)| tests/tabs/tabs-reduced-motion.browser.test.ts:1466 > mx-tabs forced colors > should draw the divider right below the indicator at every position, zoom 1.25, layout scrollable (repo:RD-291)
+
+== chromium, a divider in a color that the page does not change
+Tests  43 failed | 274 passed (317)
+FAIL  |browser (chromium)| tests/tabs/tabs-divider.browser.test.ts:86 > mx-tabs divider > layout undefined > should draw the divider right below the indicator at every position, zoom 0.5
+FAIL  |browser (chromium)| tests/tabs/tabs-divider.browser.test.ts:86 > mx-tabs divider > layout undefined > should draw the divider right below the indicator at every position, zoom 0.9
+FAIL  |browser (chromium)| tests/tabs/tabs-divider.browser.test.ts:86 > mx-tabs divider > layout scrollable > should draw the divider right below the indicator at every position, zoom 0.5
+FAIL  |browser (chromium)| tests/tabs/tabs-divider.browser.test.ts:86 > mx-tabs divider > layout scrollable > should draw the divider right below the indicator at every position, zoom 0.9
+FAIL  |browser (chromium)| tests/tabs/tabs-divider.browser.test.ts:86 > mx-tabs divider > layout undefined > should draw the divider right below the indicator at every position, zoom 1.1
+FAIL  |browser (chromium)| tests/tabs/tabs-divider.browser.test.ts:86 > mx-tabs divider > layout undefined > should draw the divider right below the indicator at every position, zoom 1.25
+FAIL  |browser (chromium)| tests/tabs/tabs-divider.browser.test.ts:86 > mx-tabs divider > layout scrollable > should draw the divider right below the indicator at every position, zoom 1.1
+FAIL  |browser (chromium)| tests/tabs/tabs-divider.browser.test.ts:86 > mx-tabs divider > layout scrollable > should draw the divider right below the indicator at every position, zoom 1.25
+FAIL  |browser (chromium)| tests/tabs/tabs-divider.browser.test.ts:100 > mx-tabs divider > layout undefined > should draw no divider when the page makes the divider's color transparent on the part
+FAIL  |browser (chromium)| tests/tabs/tabs-divider.browser.test.ts:100 > mx-tabs divider > layout scrollable > should draw no divider when the page makes the divider's color transparent on the part
+FAIL  |browser (chromium)| tests/tabs/tabs-divider.browser.test.ts:119 > mx-tabs divider > layout undefined > should draw the divider across the bar at both ends of its scroll, with no style on the part
+FAIL  |browser (chromium)| tests/tabs/tabs-divider.browser.test.ts:119 > mx-tabs divider > layout undefined > should draw the divider across the bar at both ends of its scroll, with no style, right to left on the part
+FAIL  |browser (chromium)| tests/tabs/tabs-divider.browser.test.ts:119 > mx-tabs divider > layout undefined > should draw the divider across the bar at both ends of its scroll, with no style, in link tabs on the part
+FAIL  |browser (chromium)| tests/tabs/tabs-divider.browser.test.ts:119 > mx-tabs divider > layout undefined > should draw the divider across the bar at both ends of its scroll, with a background on the part
+FAIL  |browser (chromium)| tests/tabs/tabs-divider.browser.test.ts:119 > mx-tabs divider > layout undefined > should draw the divider across the bar at both ends of its scroll, with no background image on the part
+FAIL  |browser (chromium)| tests/tabs/tabs-divider.browser.test.ts:119 > mx-tabs divider > layout undefined > should draw the divider across the bar at both ends of its scroll, with a border on the part
+FAIL  |browser (chromium)| tests/tabs/tabs-divider.browser.test.ts:119 > mx-tabs divider > layout undefined > should draw the divider across the bar at both ends of its scroll, with an inline padding on the part
+FAIL  |browser (chromium)| tests/tabs/tabs-divider.browser.test.ts:119 > mx-tabs divider > layout undefined > should draw the divider across the bar at both ends of its scroll, with an ::after on the part
+FAIL  |browser (chromium)| tests/tabs/tabs-divider.browser.test.ts:119 > mx-tabs divider > layout scrollable > should draw the divider across the bar at both ends of its scroll, with no style on the part
+FAIL  |browser (chromium)| tests/tabs/tabs-divider.browser.test.ts:119 > mx-tabs divider > layout scrollable > should draw the divider across the bar at both ends of its scroll, with no style, right to left on the part
+FAIL  |browser (chromium)| tests/tabs/tabs-divider.browser.test.ts:119 > mx-tabs divider > layout scrollable > should draw the divider across the bar at both ends of its scroll, with no style, in link tabs on the part
+FAIL  |browser (chromium)| tests/tabs/tabs-divider.browser.test.ts:119 > mx-tabs divider > layout scrollable > should draw the divider across the bar at both ends of its scroll, with a background on the part
+FAIL  |browser (chromium)| tests/tabs/tabs-divider.browser.test.ts:119 > mx-tabs divider > layout scrollable > should draw the divider across the bar at both ends of its scroll, with no background image on the part
+FAIL  |browser (chromium)| tests/tabs/tabs-divider.browser.test.ts:119 > mx-tabs divider > layout scrollable > should draw the divider across the bar at both ends of its scroll, with a border on the part
+FAIL  |browser (chromium)| tests/tabs/tabs-divider.browser.test.ts:119 > mx-tabs divider > layout scrollable > should draw the divider across the bar at both ends of its scroll, with an inline padding on the part
+FAIL  |browser (chromium)| tests/tabs/tabs-divider.browser.test.ts:119 > mx-tabs divider > layout scrollable > should draw the divider across the bar at both ends of its scroll, with an ::after on the part
+FAIL  |browser (chromium)| tests/tabs/tabs-reduced-motion.browser.test.ts:1376 > mx-tabs forced colors > should keep the bar's background and draw the divider across the bar, with no style (repo:RD-291)
+FAIL  |browser (chromium)| tests/tabs/tabs-reduced-motion.browser.test.ts:1376 > mx-tabs forced colors > should keep the bar's background and draw the divider across the bar, with a background on the part (repo:RD-291)
+FAIL  |browser (chromium)| tests/tabs/tabs-reduced-motion.browser.test.ts:1376 > mx-tabs forced colors > should keep the bar's background and draw the divider across the bar, with a transparent background on the part (repo:RD-291)
+FAIL  |browser (chromium)| tests/tabs/tabs-reduced-motion.browser.test.ts:1376 > mx-tabs forced colors > should keep the bar's background and draw the divider across the bar, with no border on the part (repo:RD-291)
+FAIL  |browser (chromium)| tests/tabs/tabs-reduced-motion.browser.test.ts:1376 > mx-tabs forced colors > should keep the bar's background and draw the divider across the bar, with a scrollable bar and its padding (repo:RD-291)
+FAIL  |browser (chromium)| tests/tabs/tabs-reduced-motion.browser.test.ts:1376 > mx-tabs forced colors > should keep the bar's background and draw the divider across the bar, with a scrollable bar right to left (repo:RD-291)
+FAIL  |browser (chromium)| tests/tabs/tabs-reduced-motion.browser.test.ts:1376 > mx-tabs forced colors > should keep the bar's background and draw the divider across the bar, with a scrollable bar and the page's own box… (repo:RD-291)
+FAIL  |browser (chromium)| tests/tabs/tabs-reduced-motion.browser.test.ts:1376 > mx-tabs forced colors > should keep the bar's background and draw the divider across the bar, with a system color on the part (repo:RD-291)
+FAIL  |browser (chromium)| tests/tabs/tabs-reduced-motion.browser.test.ts:1376 > mx-tabs forced colors > should keep the bar's background and draw the divider across the bar, with a transparent container on a system col… (repo:RD-291)
+FAIL  |browser (chromium)| tests/tabs/tabs-reduced-motion.browser.test.ts:1376 > mx-tabs forced colors > should keep the bar's background and draw the divider across the bar, with the part out of forced colors (repo:RD-291)
+FAIL  |browser (chromium)| tests/tabs/tabs-reduced-motion.browser.test.ts:1376 > mx-tabs forced colors > should keep the bar's background and draw the divider across the bar, with the host out of forced colors (repo:RD-291)
+FAIL  |browser (chromium)| tests/tabs/tabs-reduced-motion.browser.test.ts:1466 > mx-tabs forced colors > should draw the divider right below the indicator at every position, zoom 0.5, layout undefined (repo:RD-291)
+FAIL  |browser (chromium)| tests/tabs/tabs-reduced-motion.browser.test.ts:1466 > mx-tabs forced colors > should draw the divider right below the indicator at every position, zoom 0.5, layout scrollable (repo:RD-291)
+FAIL  |browser (chromium)| tests/tabs/tabs-reduced-motion.browser.test.ts:1466 > mx-tabs forced colors > should draw the divider right below the indicator at every position, zoom 0.9, layout undefined (repo:RD-291)
+FAIL  |browser (chromium)| tests/tabs/tabs-reduced-motion.browser.test.ts:1466 > mx-tabs forced colors > should draw the divider right below the indicator at every position, zoom 0.9, layout scrollable (repo:RD-291)
+FAIL  |browser (chromium)| tests/tabs/tabs-reduced-motion.browser.test.ts:1466 > mx-tabs forced colors > should draw the divider right below the indicator at every position, zoom 1.25, layout undefined (repo:RD-291)
+FAIL  |browser (chromium)| tests/tabs/tabs-reduced-motion.browser.test.ts:1466 > mx-tabs forced colors > should draw the divider right below the indicator at every position, zoom 1.25, layout scrollable (repo:RD-291)
+
+== chromium, a divider that ends at the ends of the scrolled box
+Tests  11 failed | 306 passed (317)
+FAIL  |browser (chromium)| tests/tabs/tabs-divider.browser.test.ts:119 > mx-tabs divider > layout scrollable > should draw the divider across the bar at both ends of its scroll, with no style on the part
+FAIL  |browser (chromium)| tests/tabs/tabs-divider.browser.test.ts:119 > mx-tabs divider > layout scrollable > should draw the divider across the bar at both ends of its scroll, with no style, right to left on the part
+FAIL  |browser (chromium)| tests/tabs/tabs-divider.browser.test.ts:119 > mx-tabs divider > layout scrollable > should draw the divider across the bar at both ends of its scroll, with no style, in link tabs on the part
+FAIL  |browser (chromium)| tests/tabs/tabs-divider.browser.test.ts:119 > mx-tabs divider > layout scrollable > should draw the divider across the bar at both ends of its scroll, with a background on the part
+FAIL  |browser (chromium)| tests/tabs/tabs-divider.browser.test.ts:119 > mx-tabs divider > layout scrollable > should draw the divider across the bar at both ends of its scroll, with no background image on the part
+FAIL  |browser (chromium)| tests/tabs/tabs-divider.browser.test.ts:119 > mx-tabs divider > layout scrollable > should draw the divider across the bar at both ends of its scroll, with a border on the part
+FAIL  |browser (chromium)| tests/tabs/tabs-divider.browser.test.ts:119 > mx-tabs divider > layout scrollable > should draw the divider across the bar at both ends of its scroll, with an ::after on the part
+FAIL  |browser (chromium)| tests/tabs/tabs-divider.browser.test.ts:119 > mx-tabs divider > layout scrollable > should draw the divider across the bar at both ends of its scroll, with an inline padding on the part
+FAIL  |browser (chromium)| tests/tabs/tabs-reduced-motion.browser.test.ts:1376 > mx-tabs forced colors > should keep the bar's background and draw the divider across the bar, with a scrollable bar and its padding (repo:RD-291)
+FAIL  |browser (chromium)| tests/tabs/tabs-reduced-motion.browser.test.ts:1376 > mx-tabs forced colors > should keep the bar's background and draw the divider across the bar, with a scrollable bar right to left (repo:RD-291)
+FAIL  |browser (chromium)| tests/tabs/tabs-reduced-motion.browser.test.ts:1376 > mx-tabs forced colors > should keep the bar's background and draw the divider across the bar, with a scrollable bar and the page's own box… (repo:RD-291)
+
+== chromium, the divider on the bar's ::after
+Tests  20 failed | 297 passed (317)
+FAIL  |browser (chromium)| tests/tabs/tabs-divider.browser.test.ts:119 > mx-tabs divider > layout undefined > should draw the divider across the bar at both ends of its scroll, with an ::after on the part
+FAIL  |browser (chromium)| tests/tabs/tabs-divider.browser.test.ts:119 > mx-tabs divider > layout scrollable > should draw the divider across the bar at both ends of its scroll, with an ::after on the part
+FAIL  |browser (chromium)| tests/tabs/tabs-reduced-motion.browser.test.ts:1376 > mx-tabs forced colors > should keep the bar's background and draw the divider across the bar, with no style (repo:RD-291)
+FAIL  |browser (chromium)| tests/tabs/tabs-reduced-motion.browser.test.ts:1376 > mx-tabs forced colors > should keep the bar's background and draw the divider across the bar, with a background on the part (repo:RD-291)
+FAIL  |browser (chromium)| tests/tabs/tabs-reduced-motion.browser.test.ts:1376 > mx-tabs forced colors > should keep the bar's background and draw the divider across the bar, with a transparent background on the part (repo:RD-291)
+FAIL  |browser (chromium)| tests/tabs/tabs-reduced-motion.browser.test.ts:1376 > mx-tabs forced colors > should keep the bar's background and draw the divider across the bar, with no border on the part (repo:RD-291)
+FAIL  |browser (chromium)| tests/tabs/tabs-reduced-motion.browser.test.ts:1376 > mx-tabs forced colors > should keep the bar's background and draw the divider across the bar, with a scrollable bar and its padding (repo:RD-291)
+FAIL  |browser (chromium)| tests/tabs/tabs-reduced-motion.browser.test.ts:1376 > mx-tabs forced colors > should keep the bar's background and draw the divider across the bar, with a scrollable bar right to left (repo:RD-291)
+FAIL  |browser (chromium)| tests/tabs/tabs-reduced-motion.browser.test.ts:1376 > mx-tabs forced colors > should keep the bar's background and draw the divider across the bar, with a system color on the part (repo:RD-291)
+FAIL  |browser (chromium)| tests/tabs/tabs-reduced-motion.browser.test.ts:1376 > mx-tabs forced colors > should keep the bar's background and draw the divider across the bar, with a transparent container on a system col… (repo:RD-291)
+FAIL  |browser (chromium)| tests/tabs/tabs-reduced-motion.browser.test.ts:1376 > mx-tabs forced colors > should keep the bar's background and draw the divider across the bar, with the part out of forced colors (repo:RD-291)
+FAIL  |browser (chromium)| tests/tabs/tabs-reduced-motion.browser.test.ts:1376 > mx-tabs forced colors > should keep the bar's background and draw the divider across the bar, with the host out of forced colors (repo:RD-291)
+FAIL  |browser (chromium)| tests/tabs/tabs-reduced-motion.browser.test.ts:1376 > mx-tabs forced colors > should keep the bar's background and draw the divider across the bar, with a scrollable bar and the page's own box… (repo:RD-291)
+FAIL  |browser (chromium)| tests/tabs/tabs-reduced-motion.browser.test.ts:1428 > mx-tabs forced colors > should draw a scrollable bar beside the page's own box on the part as without that box (repo:RD-291)
+FAIL  |browser (chromium)| tests/tabs/tabs-reduced-motion.browser.test.ts:1466 > mx-tabs forced colors > should draw the divider right below the indicator at every position, zoom 0.5, layout undefined (repo:RD-291)
+FAIL  |browser (chromium)| tests/tabs/tabs-reduced-motion.browser.test.ts:1466 > mx-tabs forced colors > should draw the divider right below the indicator at every position, zoom 0.5, layout scrollable (repo:RD-291)
+FAIL  |browser (chromium)| tests/tabs/tabs-reduced-motion.browser.test.ts:1466 > mx-tabs forced colors > should draw the divider right below the indicator at every position, zoom 0.9, layout undefined (repo:RD-291)
+FAIL  |browser (chromium)| tests/tabs/tabs-reduced-motion.browser.test.ts:1466 > mx-tabs forced colors > should draw the divider right below the indicator at every position, zoom 0.9, layout scrollable (repo:RD-291)
+FAIL  |browser (chromium)| tests/tabs/tabs-reduced-motion.browser.test.ts:1466 > mx-tabs forced colors > should draw the divider right below the indicator at every position, zoom 1.25, layout undefined (repo:RD-291)
+FAIL  |browser (chromium)| tests/tabs/tabs-reduced-motion.browser.test.ts:1466 > mx-tabs forced colors > should draw the divider right below the indicator at every position, zoom 1.25, layout scrollable (repo:RD-291)
+
+== chromium, contain: layout on the bar
+Tests  6 failed | 311 passed (317)
+FAIL  |browser (chromium)| tests/tabs/tabs-divider.browser.test.ts:149 > mx-tabs divider > layout undefined > should keep the place of a page's title on the tabs' baseline
+FAIL  |browser (chromium)| tests/tabs/tabs-divider.browser.test.ts:149 > mx-tabs divider > layout scrollable > should keep the place of a page's title on the tabs' baseline
+FAIL  |browser (chromium)| tests/tabs/tabs-divider.browser.test.ts:173 > mx-tabs divider > layout undefined > should let the box that scrolls reach tabs that are wider than it
+FAIL  |browser (chromium)| tests/tabs/tabs-divider.browser.test.ts:198 > mx-tabs divider > layout undefined > should leave a page's fixed box in a tab where the page puts it
+FAIL  |browser (chromium)| tests/tabs/tabs-divider.browser.test.ts:198 > mx-tabs divider > layout scrollable > should leave a page's fixed box in a tab where the page puts it
+FAIL  |browser (chromium)| tests/tabs/tabs-reduced-motion.browser.test.ts:1335 > mx-tabs forced colors > should keep how far a page's own box scrolls to tabs wider than the bar (repo:RD-291)
+
+== chromium, will-change: transform on the bar
+Tests  2 failed | 315 passed (317)
+FAIL  |browser (chromium)| tests/tabs/tabs-divider.browser.test.ts:198 > mx-tabs divider > layout undefined > should leave a page's fixed box in a tab where the page puts it
+FAIL  |browser (chromium)| tests/tabs/tabs-divider.browser.test.ts:198 > mx-tabs divider > layout scrollable > should leave a page's fixed box in a tab where the page puts it
+
+== chromium, a divider that takes presses
+Tests  16 failed | 301 passed (317)
+FAIL  |browser (chromium)| tests/tabs/tabs-reduced-motion.browser.test.ts:1353 > mx-tabs forced colors > mx-tabs > should click the tab above the divider, and none below the bar, variant undefined, layout undefined (repo:RD-291)
+FAIL  |browser (chromium)| tests/tabs/tabs-reduced-motion.browser.test.ts:1353 > mx-tabs forced colors > mx-tabs > should click the tab above the divider, and none below the bar, variant undefined, layout scrollable (repo:RD-291)
+FAIL  |browser (chromium)| tests/tabs/tabs-reduced-motion.browser.test.ts:1353 > mx-tabs forced colors > mx-tabs > should click the tab above the divider, and none below the bar, variant secondary, layout undefined (repo:RD-291)
+FAIL  |browser (chromium)| tests/tabs/tabs-reduced-motion.browser.test.ts:1353 > mx-tabs forced colors > mx-tabs > should click the tab above the divider, and none below the bar, variant secondary, layout scrollable (repo:RD-291)
+FAIL  |browser (chromium)| tests/tabs/tabs-reduced-motion.browser.test.ts:1353 > mx-tabs forced colors > mx-link-tabs > should click the tab above the divider, and none below the bar, variant undefined, layout undefined (repo:RD-291)
+FAIL  |browser (chromium)| tests/tabs/tabs-reduced-motion.browser.test.ts:1353 > mx-tabs forced colors > mx-link-tabs > should click the tab above the divider, and none below the bar, variant undefined, layout scrollable (repo:RD-291)
+FAIL  |browser (chromium)| tests/tabs/tabs-reduced-motion.browser.test.ts:1353 > mx-tabs forced colors > mx-link-tabs > should click the tab above the divider, and none below the bar, variant secondary, layout undefined (repo:RD-291)
+FAIL  |browser (chromium)| tests/tabs/tabs-reduced-motion.browser.test.ts:1353 > mx-tabs forced colors > mx-link-tabs > should click the tab above the divider, and none below the bar, variant secondary, layout scrollable (repo:RD-291)
+FAIL  |browser (chromium)| tests/tabs/tabs.browser.test.ts:924 > mx-tabs presses on the divider (repo:RD-291) > should click the tab above the divider, and none below the bar, variant undefined, layout undefined
+FAIL  |browser (chromium)| tests/tabs/tabs.browser.test.ts:924 > mx-tabs presses on the divider (repo:RD-291) > should click the tab above the divider, and none below the bar, variant undefined, layout scrollable
+FAIL  |browser (chromium)| tests/tabs/tabs.browser.test.ts:924 > mx-tabs presses on the divider (repo:RD-291) > should click the tab above the divider, and none below the bar, variant secondary, layout undefined
+FAIL  |browser (chromium)| tests/tabs/tabs.browser.test.ts:924 > mx-tabs presses on the divider (repo:RD-291) > should click the tab above the divider, and none below the bar, variant secondary, layout scrollable
+FAIL  |browser (chromium)| tests/tabs/tabs.browser.test.ts:924 > mx-link-tabs presses on the divider (repo:RD-291) > should click the tab above the divider, and none below the bar, variant undefined, layout undefined
+FAIL  |browser (chromium)| tests/tabs/tabs.browser.test.ts:924 > mx-link-tabs presses on the divider (repo:RD-291) > should click the tab above the divider, and none below the bar, variant undefined, layout scrollable
+FAIL  |browser (chromium)| tests/tabs/tabs.browser.test.ts:924 > mx-link-tabs presses on the divider (repo:RD-291) > should click the tab above the divider, and none below the bar, variant secondary, layout undefined
+FAIL  |browser (chromium)| tests/tabs/tabs.browser.test.ts:924 > mx-link-tabs presses on the divider (repo:RD-291) > should click the tab above the divider, and none below the bar, variant secondary, layout scrollable
+
+== chromium, the divider's own color in forced colors
+Tests  17 failed | 300 passed (317)
+FAIL  |browser (chromium)| tests/tabs/tabs-reduced-motion.browser.test.ts:1376 > mx-tabs forced colors > should keep the bar's background and draw the divider across the bar, with no style (repo:RD-291)
+FAIL  |browser (chromium)| tests/tabs/tabs-reduced-motion.browser.test.ts:1376 > mx-tabs forced colors > should keep the bar's background and draw the divider across the bar, with a background on the part (repo:RD-291)
+FAIL  |browser (chromium)| tests/tabs/tabs-reduced-motion.browser.test.ts:1376 > mx-tabs forced colors > should keep the bar's background and draw the divider across the bar, with a transparent background on the part (repo:RD-291)
+FAIL  |browser (chromium)| tests/tabs/tabs-reduced-motion.browser.test.ts:1376 > mx-tabs forced colors > should keep the bar's background and draw the divider across the bar, with no border on the part (repo:RD-291)
+FAIL  |browser (chromium)| tests/tabs/tabs-reduced-motion.browser.test.ts:1376 > mx-tabs forced colors > should keep the bar's background and draw the divider across the bar, with a scrollable bar and its padding (repo:RD-291)
+FAIL  |browser (chromium)| tests/tabs/tabs-reduced-motion.browser.test.ts:1376 > mx-tabs forced colors > should keep the bar's background and draw the divider across the bar, with a scrollable bar right to left (repo:RD-291)
+FAIL  |browser (chromium)| tests/tabs/tabs-reduced-motion.browser.test.ts:1376 > mx-tabs forced colors > should keep the bar's background and draw the divider across the bar, with a scrollable bar and the page's own box… (repo:RD-291)
+FAIL  |browser (chromium)| tests/tabs/tabs-reduced-motion.browser.test.ts:1376 > mx-tabs forced colors > should keep the bar's background and draw the divider across the bar, with a system color on the part (repo:RD-291)
+FAIL  |browser (chromium)| tests/tabs/tabs-reduced-motion.browser.test.ts:1376 > mx-tabs forced colors > should keep the bar's background and draw the divider across the bar, with a transparent container on a system col… (repo:RD-291)
+FAIL  |browser (chromium)| tests/tabs/tabs-reduced-motion.browser.test.ts:1376 > mx-tabs forced colors > should keep the bar's background and draw the divider across the bar, with the part out of forced colors (repo:RD-291)
+FAIL  |browser (chromium)| tests/tabs/tabs-reduced-motion.browser.test.ts:1376 > mx-tabs forced colors > should keep the bar's background and draw the divider across the bar, with the host out of forced colors (repo:RD-291)
+FAIL  |browser (chromium)| tests/tabs/tabs-reduced-motion.browser.test.ts:1466 > mx-tabs forced colors > should draw the divider right below the indicator at every position, zoom 0.5, layout undefined (repo:RD-291)
+FAIL  |browser (chromium)| tests/tabs/tabs-reduced-motion.browser.test.ts:1466 > mx-tabs forced colors > should draw the divider right below the indicator at every position, zoom 0.5, layout scrollable (repo:RD-291)
+FAIL  |browser (chromium)| tests/tabs/tabs-reduced-motion.browser.test.ts:1466 > mx-tabs forced colors > should draw the divider right below the indicator at every position, zoom 0.9, layout undefined (repo:RD-291)
+FAIL  |browser (chromium)| tests/tabs/tabs-reduced-motion.browser.test.ts:1466 > mx-tabs forced colors > should draw the divider right below the indicator at every position, zoom 0.9, layout scrollable (repo:RD-291)
+FAIL  |browser (chromium)| tests/tabs/tabs-reduced-motion.browser.test.ts:1466 > mx-tabs forced colors > should draw the divider right below the indicator at every position, zoom 1.25, layout undefined (repo:RD-291)
+FAIL  |browser (chromium)| tests/tabs/tabs-reduced-motion.browser.test.ts:1466 > mx-tabs forced colors > should draw the divider right below the indicator at every position, zoom 1.25, layout scrollable (repo:RD-291)
+
+== chromium, a divider that forced colors force
+Tests  317 passed (317)
+
+== firefox, the sheet of e464a5256
+Tests  8 failed | 302 passed | 7 skipped (317)
+FAIL  |browser/firefox (firefox)| tests/tabs/tabs-divider.browser.test.ts:86 > mx-tabs divider > layout undefined > should draw the divider right below the indicator at every position, zoom 0.5
+FAIL  |browser/firefox (firefox)| tests/tabs/tabs-divider.browser.test.ts:86 > mx-tabs divider > layout scrollable > should draw the divider right below the indicator at every position, zoom 0.5
+FAIL  |browser/firefox (firefox)| tests/tabs/tabs-divider.browser.test.ts:86 > mx-tabs divider > layout undefined > should draw the divider right below the indicator at every position, zoom 0.9
+FAIL  |browser/firefox (firefox)| tests/tabs/tabs-divider.browser.test.ts:86 > mx-tabs divider > layout scrollable > should draw the divider right below the indicator at every position, zoom 0.9
+FAIL  |browser/firefox (firefox)| tests/tabs/tabs-divider.browser.test.ts:119 > mx-tabs divider > layout undefined > should draw the divider across the bar at both ends of its scroll, with a background on the part
+FAIL  |browser/firefox (firefox)| tests/tabs/tabs-divider.browser.test.ts:119 > mx-tabs divider > layout undefined > should draw the divider across the bar at both ends of its scroll, with no background image on the part
+FAIL  |browser/firefox (firefox)| tests/tabs/tabs-divider.browser.test.ts:119 > mx-tabs divider > layout scrollable > should draw the divider across the bar at both ends of its scroll, with a background on the part
+FAIL  |browser/firefox (firefox)| tests/tabs/tabs-divider.browser.test.ts:119 > mx-tabs divider > layout scrollable > should draw the divider across the bar at both ends of its scroll, with no background image on the part
+
+== webkit, the sheet of e464a5256
+Tests  6 failed | 265 passed | 46 skipped (317)
+FAIL  |browser/webkit (webkit)| tests/tabs/tabs-divider.browser.test.ts:86 > mx-tabs divider > layout undefined > should draw the divider right below the indicator at every position, zoom 1.1
+FAIL  |browser/webkit (webkit)| tests/tabs/tabs-divider.browser.test.ts:86 > mx-tabs divider > layout scrollable > should draw the divider right below the indicator at every position, zoom 1.1
+FAIL  |browser/webkit (webkit)| tests/tabs/tabs-divider.browser.test.ts:119 > mx-tabs divider > layout undefined > should draw the divider across the bar at both ends of its scroll, with a background on the part
+FAIL  |browser/webkit (webkit)| tests/tabs/tabs-divider.browser.test.ts:119 > mx-tabs divider > layout undefined > should draw the divider across the bar at both ends of its scroll, with no background image on the part
+FAIL  |browser/webkit (webkit)| tests/tabs/tabs-divider.browser.test.ts:119 > mx-tabs divider > layout scrollable > should draw the divider across the bar at both ends of its scroll, with a background on the part
+FAIL  |browser/webkit (webkit)| tests/tabs/tabs-divider.browser.test.ts:119 > mx-tabs divider > layout scrollable > should draw the divider across the bar at both ends of its scroll, with no background image on the part
+
+== firefox, a divider that forced colors force
+Tests  5 failed | 305 passed | 7 skipped (317)
+FAIL  |browser/firefox (firefox)| tests/tabs/tabs-reduced-motion.browser.test.ts:1376 > mx-tabs forced colors > should keep the bar's background and draw the divider across the bar, with a scrollable bar and its padding (repo:RD-291)
+FAIL  |browser/firefox (firefox)| tests/tabs/tabs-reduced-motion.browser.test.ts:1376 > mx-tabs forced colors > should keep the bar's background and draw the divider across the bar, with a scrollable bar right to left (repo:RD-291)
+FAIL  |browser/firefox (firefox)| tests/tabs/tabs-reduced-motion.browser.test.ts:1376 > mx-tabs forced colors > should keep the bar's background and draw the divider across the bar, with a scrollable bar and the page's own box… (repo:RD-291)
+FAIL  |browser/firefox (firefox)| tests/tabs/tabs-reduced-motion.browser.test.ts:1466 > mx-tabs forced colors > should draw the divider right below the indicator at every position, zoom 1.25, layout undefined (repo:RD-291)
+FAIL  |browser/firefox (firefox)| tests/tabs/tabs-reduced-motion.browser.test.ts:1466 > mx-tabs forced colors > should draw the divider right below the indicator at every position, zoom 1.25, layout scrollable (repo:RD-291)
+

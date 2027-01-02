@@ -1,0 +1,181 @@
+The architect's readings for #1353, 2027-01-01, on e464a5256, in Playwright's engines, with
+probes/page.browser.test.ts.txt. "same" is a reading that is the same with the sheet of
+e464a5256 (current) and with the divider's box outside forced colors (box).
+
+style     the divider's pixels, as row:count, at the scroll's start and end, with a page's
+          style on the part `bar`. The bar is 300px wide and 48px tall, in a white box with
+          20px around it, so a count over 300 or a row over 47 is outside the bar, but where
+          the bar is taller (border, flex-wrap).
+around    baseline: a title's top from the tabs' top in a row aligned to the baseline.
+          scroll: how far a page's own box scrolls. fixed: a page's fixed box in a tab.
+          pulled: four pixels of a later box that a page pulls 10px over the bar.
+token     the rows of the tabs that --md-sys-color-outline-variant: transparent on the part
+          changes
+
+## chromium
+chromium around fixed {"current":{"baseline":-1,"scroll":[300,0],"fixed":[9,7],"pulled":["0 0 255","0 0 255","0 0 255","0 0 255"]},"box":{"baseline":-1,"scroll":[300,0],"fixed":[9,7],"pulled":["249 250 239","249 250 239","197 200 186","0 0 255"]}}
+chromium around scrollable {"current":{"baseline":-1,"scroll":[0,0],"fixed":[9,7],"pulled":["0 0 255","0 0 255","0 0 255","0 0 255"]},"box":{"baseline":-1,"scroll":[0,0],"fixed":[9,7],"pulled":["249 250 239","249 250 239","197 200 186","0 0 255"]}}
+chromium style background fixed ltr {"current":{"h":48,"over":0,"overBlock":0,"start":"no line","end":"no line"},"box":{"h":48,"over":0,"overBlock":0,"start":"47:300","end":"47:300"}}
+chromium style background fixed rtl {"current":{"h":48,"over":0,"overBlock":0,"start":"no line","end":"no line"},"box":{"h":48,"over":0,"overBlock":0,"start":"47:300","end":"47:300"}}
+chromium style background scrollable ltr {"current":{"h":48,"over":278,"overBlock":0,"start":"no line","end":"no line"},"box":{"h":48,"over":278,"overBlock":0,"start":"47:300","end":"47:300"}}
+chromium style background scrollable rtl {"current":{"h":48,"over":278,"overBlock":0,"start":"no line","end":"no line"},"box":{"h":48,"over":278,"overBlock":0,"start":"47:300","end":"47:300"}}
+chromium style border fixed ltr {"same":{"h":52,"over":0,"overBlock":0,"start":"47:300","end":"47:300"}}
+chromium style border fixed rtl {"same":{"h":52,"over":0,"overBlock":0,"start":"47:300","end":"47:300"}}
+chromium style border scrollable ltr {"same":{"h":52,"over":278,"overBlock":0,"start":"47:300","end":"47:300"}}
+chromium style border scrollable rtl {"same":{"h":52,"over":278,"overBlock":0,"start":"47:300","end":"47:300"}}
+chromium style flex-wrap fixed ltr {"same":{"h":48,"over":0,"overBlock":0,"start":"47:300","end":"47:300"}}
+chromium style flex-wrap fixed rtl {"same":{"h":48,"over":0,"overBlock":0,"start":"47:300","end":"47:300"}}
+chromium style flex-wrap scrollable ltr {"same":{"h":95,"over":0,"overBlock":0,"start":"94:300","end":"94:300"}}
+chromium style flex-wrap scrollable rtl {"same":{"h":95,"over":0,"overBlock":0,"start":"94:300","end":"94:300"}}
+chromium style image none fixed ltr {"current":{"h":48,"over":0,"overBlock":0,"start":"no line","end":"no line"},"box":{"h":48,"over":0,"overBlock":0,"start":"47:300","end":"47:300"}}
+chromium style image none fixed rtl {"current":{"h":48,"over":0,"overBlock":0,"start":"no line","end":"no line"},"box":{"h":48,"over":0,"overBlock":0,"start":"47:300","end":"47:300"}}
+chromium style image none scrollable ltr {"current":{"h":48,"over":278,"overBlock":0,"start":"no line","end":"no line"},"box":{"h":48,"over":278,"overBlock":0,"start":"47:300","end":"47:300"}}
+chromium style image none scrollable rtl {"current":{"h":48,"over":278,"overBlock":0,"start":"no line","end":"no line"},"box":{"h":48,"over":278,"overBlock":0,"start":"47:300","end":"47:300"}}
+chromium style inline padding fixed ltr {"same":{"h":48,"over":0,"overBlock":0,"start":"47:300","end":"47:300"}}
+chromium style inline padding fixed rtl {"same":{"h":48,"over":0,"overBlock":0,"start":"47:300","end":"47:300"}}
+chromium style inline padding scrollable ltr {"same":{"h":48,"over":350,"overBlock":0,"start":"47:300","end":"47:300"}}
+chromium style inline padding scrollable rtl {"same":{"h":48,"over":350,"overBlock":0,"start":"47:300","end":"47:300"}}
+chromium style none fixed ltr {"same":{"h":48,"over":0,"overBlock":0,"start":"47:300","end":"47:300"}}
+chromium style none fixed rtl {"same":{"h":48,"over":0,"overBlock":0,"start":"47:300","end":"47:300"}}
+chromium style none scrollable ltr {"same":{"h":48,"over":278,"overBlock":0,"start":"47:300","end":"47:300"}}
+chromium style none scrollable rtl {"same":{"h":48,"over":278,"overBlock":0,"start":"47:300","end":"47:300"}}
+chromium style overflow visible fixed ltr {"same":{"h":48,"over":0,"overBlock":0,"start":"47:300","end":"47:300"}}
+chromium style overflow visible fixed rtl {"same":{"h":48,"over":0,"overBlock":0,"start":"47:300","end":"47:300"}}
+chromium style overflow visible scrollable ltr {"current":{"h":48,"over":278,"overBlock":0,"start":"47:300","end":"47:300"},"box":{"h":48,"over":278,"overBlock":0,"start":"47:340","end":"47:340"}}
+chromium style overflow visible scrollable rtl {"current":{"h":48,"over":278,"overBlock":0,"start":"47:300","end":"47:300"},"box":{"h":48,"over":278,"overBlock":0,"start":"47:340","end":"47:340"}}
+chromium style own after fixed ltr {"current":{"h":48,"over":0,"overBlock":0,"start":"47:280","end":"47:280"},"box":{"h":48,"over":0,"overBlock":0,"start":"47:260","end":"47:260"}}
+chromium style own after fixed rtl {"current":{"h":48,"over":0,"overBlock":0,"start":"47:280","end":"47:280"},"box":{"h":48,"over":0,"overBlock":0,"start":"47:260","end":"47:260"}}
+chromium style own after scrollable ltr {"current":{"h":48,"over":278,"overBlock":0,"start":"47:280","end":"47:280"},"box":{"h":48,"over":278,"overBlock":0,"start":"47:260","end":"47:278"}}
+chromium style own after scrollable rtl {"current":{"h":48,"over":278,"overBlock":0,"start":"47:280","end":"47:280"},"box":{"h":48,"over":278,"overBlock":0,"start":"47:260","end":"47:300"}}
+chromium style relative fixed ltr {"same":{"h":48,"over":0,"overBlock":0,"start":"47:300","end":"47:300"}}
+chromium style relative fixed rtl {"same":{"h":48,"over":0,"overBlock":0,"start":"47:300","end":"47:300"}}
+chromium style relative scrollable ltr {"same":{"h":48,"over":278,"overBlock":0,"start":"47:300","end":"47:300"}}
+chromium style relative scrollable rtl {"same":{"h":48,"over":278,"overBlock":0,"start":"47:300","end":"47:300"}}
+chromium style static fixed ltr {"current":{"h":48,"over":0,"overBlock":0,"start":"47:300","end":"47:300"},"box":{"h":48,"over":0,"overBlock":0,"start":"67:340","end":"67:340"}}
+chromium style static fixed rtl {"current":{"h":48,"over":0,"overBlock":0,"start":"47:300","end":"47:300"},"box":{"h":48,"over":0,"overBlock":0,"start":"67:340","end":"67:340"}}
+chromium style static scrollable ltr {"current":{"h":48,"over":278,"overBlock":0,"start":"47:300","end":"47:300"},"box":{"h":48,"over":278,"overBlock":0,"start":"67:340","end":"67:340"}}
+chromium style static scrollable rtl {"current":{"h":48,"over":278,"overBlock":0,"start":"47:300","end":"47:300"},"box":{"h":48,"over":278,"overBlock":0,"start":"67:340","end":"67:340"}}
+chromium style sticky fixed ltr {"same":{"h":48,"over":0,"overBlock":0,"start":"47:300","end":"47:300"}}
+chromium style sticky fixed rtl {"same":{"h":48,"over":0,"overBlock":0,"start":"47:300","end":"47:300"}}
+chromium style sticky scrollable ltr {"same":{"h":48,"over":278,"overBlock":0,"start":"47:300","end":"47:300"}}
+chromium style sticky scrollable rtl {"same":{"h":48,"over":278,"overBlock":0,"start":"47:300","end":"47:300"}}
+chromium style token on the part fixed ltr {"same":{"h":48,"over":0,"overBlock":0,"start":"no line","end":"no line"}}
+chromium style token on the part fixed rtl {"same":{"h":48,"over":0,"overBlock":0,"start":"no line","end":"no line"}}
+chromium style token on the part scrollable ltr {"same":{"h":48,"over":278,"overBlock":0,"start":"no line","end":"no line"}}
+chromium style token on the part scrollable rtl {"same":{"h":48,"over":278,"overBlock":0,"start":"no line","end":"no line"}}
+chromium token primary {"height":72,"rowsThatDiffer":[71]}
+chromium token secondary {"height":48,"rowsThatDiffer":[47]}
+
+## firefox
+firefox around fixed {"current":{"baseline":-1,"scroll":[300,0],"fixed":[9,7],"pulled":["0 0 255","0 0 255","0 0 255","0 0 255"]},"box":{"baseline":-1,"scroll":[300,0],"fixed":[9,7],"pulled":["249 250 239","249 250 239","197 200 186","0 0 255"]}}
+firefox around scrollable {"current":{"baseline":-1,"scroll":[0,0],"fixed":[9,7],"pulled":["0 0 255","0 0 255","0 0 255","0 0 255"]},"box":{"baseline":-1,"scroll":[0,0],"fixed":[9,7],"pulled":["249 250 239","249 250 239","197 200 186","0 0 255"]}}
+firefox style background fixed ltr {"current":{"h":48,"over":0,"overBlock":0,"start":"no line","end":"no line"},"box":{"h":48,"over":0,"overBlock":0,"start":"47:300","end":"47:300"}}
+firefox style background fixed rtl {"current":{"h":48,"over":0,"overBlock":0,"start":"no line","end":"no line"},"box":{"h":48,"over":0,"overBlock":0,"start":"47:300","end":"47:300"}}
+firefox style background scrollable ltr {"current":{"h":48,"over":278,"overBlock":0,"start":"no line","end":"no line"},"box":{"h":48,"over":278,"overBlock":0,"start":"47:300","end":"47:300"}}
+firefox style background scrollable rtl {"current":{"h":48,"over":278,"overBlock":0,"start":"no line","end":"no line"},"box":{"h":48,"over":278,"overBlock":0,"start":"47:300","end":"47:300"}}
+firefox style border fixed ltr {"same":{"h":52,"over":0,"overBlock":0,"start":"47:300","end":"47:300"}}
+firefox style border fixed rtl {"same":{"h":52,"over":0,"overBlock":0,"start":"47:300","end":"47:300"}}
+firefox style border scrollable ltr {"same":{"h":52,"over":278,"overBlock":0,"start":"47:300","end":"47:300"}}
+firefox style border scrollable rtl {"same":{"h":52,"over":278,"overBlock":0,"start":"47:300","end":"47:300"}}
+firefox style flex-wrap fixed ltr {"same":{"h":48,"over":0,"overBlock":0,"start":"47:300","end":"47:300"}}
+firefox style flex-wrap fixed rtl {"same":{"h":48,"over":0,"overBlock":0,"start":"47:300","end":"47:300"}}
+firefox style flex-wrap scrollable ltr {"same":{"h":95,"over":0,"overBlock":0,"start":"94:300","end":"94:300"}}
+firefox style flex-wrap scrollable rtl {"same":{"h":95,"over":0,"overBlock":0,"start":"94:300","end":"94:300"}}
+firefox style image none fixed ltr {"current":{"h":48,"over":0,"overBlock":0,"start":"no line","end":"no line"},"box":{"h":48,"over":0,"overBlock":0,"start":"47:300","end":"47:300"}}
+firefox style image none fixed rtl {"current":{"h":48,"over":0,"overBlock":0,"start":"no line","end":"no line"},"box":{"h":48,"over":0,"overBlock":0,"start":"47:300","end":"47:300"}}
+firefox style image none scrollable ltr {"current":{"h":48,"over":278,"overBlock":0,"start":"no line","end":"no line"},"box":{"h":48,"over":278,"overBlock":0,"start":"47:300","end":"47:300"}}
+firefox style image none scrollable rtl {"current":{"h":48,"over":278,"overBlock":0,"start":"no line","end":"no line"},"box":{"h":48,"over":278,"overBlock":0,"start":"47:300","end":"47:300"}}
+firefox style inline padding fixed ltr {"same":{"h":48,"over":0,"overBlock":0,"start":"47:300","end":"47:300"}}
+firefox style inline padding fixed rtl {"same":{"h":48,"over":0,"overBlock":0,"start":"47:300","end":"47:300"}}
+firefox style inline padding scrollable ltr {"same":{"h":48,"over":350,"overBlock":0,"start":"47:300","end":"47:300"}}
+firefox style inline padding scrollable rtl {"same":{"h":48,"over":350,"overBlock":0,"start":"47:300","end":"47:300"}}
+firefox style none fixed ltr {"same":{"h":48,"over":0,"overBlock":0,"start":"47:300","end":"47:300"}}
+firefox style none fixed rtl {"same":{"h":48,"over":0,"overBlock":0,"start":"47:300","end":"47:300"}}
+firefox style none scrollable ltr {"same":{"h":48,"over":278,"overBlock":0,"start":"47:300","end":"47:300"}}
+firefox style none scrollable rtl {"same":{"h":48,"over":278,"overBlock":0,"start":"47:300","end":"47:300"}}
+firefox style overflow visible fixed ltr {"same":{"h":48,"over":0,"overBlock":0,"start":"47:300","end":"47:300"}}
+firefox style overflow visible fixed rtl {"same":{"h":48,"over":0,"overBlock":0,"start":"47:300","end":"47:300"}}
+firefox style overflow visible scrollable ltr {"current":{"h":48,"over":278,"overBlock":0,"start":"47:300","end":"47:300"},"box":{"h":48,"over":278,"overBlock":0,"start":"47:340","end":"47:340"}}
+firefox style overflow visible scrollable rtl {"current":{"h":48,"over":278,"overBlock":0,"start":"47:300","end":"47:300"},"box":{"h":48,"over":278,"overBlock":0,"start":"47:340","end":"47:340"}}
+firefox style own after fixed ltr {"current":{"h":48,"over":0,"overBlock":0,"start":"47:280","end":"47:280"},"box":{"h":48,"over":0,"overBlock":0,"start":"47:260","end":"47:260"}}
+firefox style own after fixed rtl {"current":{"h":48,"over":0,"overBlock":0,"start":"47:280","end":"47:280"},"box":{"h":48,"over":0,"overBlock":0,"start":"47:260","end":"47:260"}}
+firefox style own after scrollable ltr {"current":{"h":48,"over":278,"overBlock":0,"start":"47:280","end":"47:280"},"box":{"h":48,"over":278,"overBlock":0,"start":"47:260","end":"47:278"}}
+firefox style own after scrollable rtl {"current":{"h":48,"over":278,"overBlock":0,"start":"47:280","end":"47:280"},"box":{"h":48,"over":278,"overBlock":0,"start":"47:260","end":"47:300"}}
+firefox style relative fixed ltr {"same":{"h":48,"over":0,"overBlock":0,"start":"47:300","end":"47:300"}}
+firefox style relative fixed rtl {"same":{"h":48,"over":0,"overBlock":0,"start":"47:300","end":"47:300"}}
+firefox style relative scrollable ltr {"same":{"h":48,"over":278,"overBlock":0,"start":"47:300","end":"47:300"}}
+firefox style relative scrollable rtl {"same":{"h":48,"over":278,"overBlock":0,"start":"47:300","end":"47:300"}}
+firefox style static fixed ltr {"current":{"h":48,"over":0,"overBlock":0,"start":"47:300","end":"47:300"},"box":{"h":48,"over":0,"overBlock":0,"start":"67:340","end":"67:340"}}
+firefox style static fixed rtl {"current":{"h":48,"over":0,"overBlock":0,"start":"47:300","end":"47:300"},"box":{"h":48,"over":0,"overBlock":0,"start":"67:340","end":"67:340"}}
+firefox style static scrollable ltr {"current":{"h":48,"over":278,"overBlock":0,"start":"47:300","end":"47:300"},"box":{"h":48,"over":278,"overBlock":0,"start":"67:340","end":"67:340"}}
+firefox style static scrollable rtl {"current":{"h":48,"over":278,"overBlock":0,"start":"47:300","end":"47:300"},"box":{"h":48,"over":278,"overBlock":0,"start":"67:340","end":"67:340"}}
+firefox style sticky fixed ltr {"same":{"h":48,"over":0,"overBlock":0,"start":"47:300","end":"47:300"}}
+firefox style sticky fixed rtl {"same":{"h":48,"over":0,"overBlock":0,"start":"47:300","end":"47:300"}}
+firefox style sticky scrollable ltr {"same":{"h":48,"over":278,"overBlock":0,"start":"47:300","end":"47:300"}}
+firefox style sticky scrollable rtl {"same":{"h":48,"over":278,"overBlock":0,"start":"47:300","end":"47:300"}}
+firefox style token on the part fixed ltr {"same":{"h":48,"over":0,"overBlock":0,"start":"no line","end":"no line"}}
+firefox style token on the part fixed rtl {"same":{"h":48,"over":0,"overBlock":0,"start":"no line","end":"no line"}}
+firefox style token on the part scrollable ltr {"same":{"h":48,"over":278,"overBlock":0,"start":"no line","end":"no line"}}
+firefox style token on the part scrollable rtl {"same":{"h":48,"over":278,"overBlock":0,"start":"no line","end":"no line"}}
+firefox token primary {"height":72,"rowsThatDiffer":[71]}
+firefox token secondary {"height":48,"rowsThatDiffer":[47]}
+
+## webkit
+webkit around fixed {"current":{"baseline":32,"scroll":[300,0],"fixed":[9,7],"pulled":["0 0 255","0 0 255","0 0 255","0 0 255"]},"box":{"baseline":32,"scroll":[300,0],"fixed":[9,7],"pulled":["249 250 239","249 250 239","197 200 186","0 0 255"]}}
+webkit around scrollable {"current":{"baseline":32,"scroll":[0,0],"fixed":[9,7],"pulled":["0 0 255","0 0 255","0 0 255","0 0 255"]},"box":{"baseline":32,"scroll":[0,0],"fixed":[9,7],"pulled":["249 250 239","249 250 239","197 200 186","0 0 255"]}}
+webkit style background fixed ltr {"current":{"h":48,"over":0,"overBlock":0,"start":"no line","end":"no line"},"box":{"h":48,"over":0,"overBlock":0,"start":"47:300","end":"47:300"}}
+webkit style background fixed rtl {"current":{"h":48,"over":0,"overBlock":0,"start":"no line","end":"no line"},"box":{"h":48,"over":0,"overBlock":0,"start":"47:300","end":"47:300"}}
+webkit style background scrollable ltr {"current":{"h":48,"over":278,"overBlock":0,"start":"no line","end":"no line"},"box":{"h":48,"over":278,"overBlock":0,"start":"47:300","end":"47:300"}}
+webkit style background scrollable rtl {"current":{"h":48,"over":278,"overBlock":0,"start":"no line","end":"no line"},"box":{"h":48,"over":278,"overBlock":0,"start":"47:300","end":"47:300"}}
+webkit style border fixed ltr {"same":{"h":52,"over":0,"overBlock":0,"start":"47:300","end":"47:300"}}
+webkit style border fixed rtl {"same":{"h":52,"over":0,"overBlock":0,"start":"47:300","end":"47:300"}}
+webkit style border scrollable ltr {"same":{"h":52,"over":278,"overBlock":0,"start":"47:300","end":"47:300"}}
+webkit style border scrollable rtl {"same":{"h":52,"over":278,"overBlock":0,"start":"47:300","end":"47:300"}}
+webkit style flex-wrap fixed ltr {"same":{"h":48,"over":0,"overBlock":0,"start":"47:300","end":"47:300"}}
+webkit style flex-wrap fixed rtl {"same":{"h":48,"over":0,"overBlock":0,"start":"47:300","end":"47:300"}}
+webkit style flex-wrap scrollable ltr {"same":{"h":95,"over":0,"overBlock":0,"start":"94:300","end":"94:300"}}
+webkit style flex-wrap scrollable rtl {"same":{"h":95,"over":0,"overBlock":0,"start":"94:300","end":"94:300"}}
+webkit style image none fixed ltr {"current":{"h":48,"over":0,"overBlock":0,"start":"no line","end":"no line"},"box":{"h":48,"over":0,"overBlock":0,"start":"47:300","end":"47:300"}}
+webkit style image none fixed rtl {"current":{"h":48,"over":0,"overBlock":0,"start":"no line","end":"no line"},"box":{"h":48,"over":0,"overBlock":0,"start":"47:300","end":"47:300"}}
+webkit style image none scrollable ltr {"current":{"h":48,"over":278,"overBlock":0,"start":"no line","end":"no line"},"box":{"h":48,"over":278,"overBlock":0,"start":"47:300","end":"47:300"}}
+webkit style image none scrollable rtl {"current":{"h":48,"over":278,"overBlock":0,"start":"no line","end":"no line"},"box":{"h":48,"over":278,"overBlock":0,"start":"47:300","end":"47:300"}}
+webkit style inline padding fixed ltr {"same":{"h":48,"over":0,"overBlock":0,"start":"47:300","end":"47:300"}}
+webkit style inline padding fixed rtl {"same":{"h":48,"over":0,"overBlock":0,"start":"47:300","end":"47:300"}}
+webkit style inline padding scrollable ltr {"same":{"h":48,"over":350,"overBlock":0,"start":"47:300","end":"47:300"}}
+webkit style inline padding scrollable rtl {"same":{"h":48,"over":350,"overBlock":0,"start":"47:300","end":"47:300"}}
+webkit style none fixed ltr {"same":{"h":48,"over":0,"overBlock":0,"start":"47:300","end":"47:300"}}
+webkit style none fixed rtl {"same":{"h":48,"over":0,"overBlock":0,"start":"47:300","end":"47:300"}}
+webkit style none scrollable ltr {"same":{"h":48,"over":278,"overBlock":0,"start":"47:300","end":"47:300"}}
+webkit style none scrollable rtl {"same":{"h":48,"over":278,"overBlock":0,"start":"47:300","end":"47:300"}}
+webkit style overflow visible fixed ltr {"same":{"h":48,"over":0,"overBlock":0,"start":"47:300","end":"47:300"}}
+webkit style overflow visible fixed rtl {"same":{"h":48,"over":0,"overBlock":0,"start":"47:300","end":"47:300"}}
+webkit style overflow visible scrollable ltr {"current":{"h":48,"over":278,"overBlock":0,"start":"47:300","end":"47:300"},"box":{"h":48,"over":278,"overBlock":0,"start":"47:340","end":"47:340"}}
+webkit style overflow visible scrollable rtl {"current":{"h":48,"over":278,"overBlock":0,"start":"47:300","end":"47:300"},"box":{"h":48,"over":278,"overBlock":0,"start":"47:340","end":"47:340"}}
+webkit style own after fixed ltr {"current":{"h":48,"over":0,"overBlock":0,"start":"47:280","end":"47:280"},"box":{"h":48,"over":0,"overBlock":0,"start":"47:260","end":"47:260"}}
+webkit style own after fixed rtl {"current":{"h":48,"over":0,"overBlock":0,"start":"47:280","end":"47:280"},"box":{"h":48,"over":0,"overBlock":0,"start":"47:260","end":"47:260"}}
+webkit style own after scrollable ltr {"current":{"h":48,"over":278,"overBlock":0,"start":"47:280","end":"47:280"},"box":{"h":48,"over":278,"overBlock":0,"start":"47:260","end":"47:278"}}
+webkit style own after scrollable rtl {"current":{"h":48,"over":278,"overBlock":0,"start":"47:280","end":"47:280"},"box":{"h":48,"over":278,"overBlock":0,"start":"47:260","end":"47:300"}}
+webkit style relative fixed ltr {"same":{"h":48,"over":0,"overBlock":0,"start":"47:300","end":"47:300"}}
+webkit style relative fixed rtl {"same":{"h":48,"over":0,"overBlock":0,"start":"47:300","end":"47:300"}}
+webkit style relative scrollable ltr {"same":{"h":48,"over":278,"overBlock":0,"start":"47:300","end":"47:300"}}
+webkit style relative scrollable rtl {"same":{"h":48,"over":278,"overBlock":0,"start":"47:300","end":"47:300"}}
+webkit style static fixed ltr {"current":{"h":48,"over":0,"overBlock":0,"start":"47:300","end":"47:300"},"box":{"h":48,"over":0,"overBlock":0,"start":"67:340","end":"67:340"}}
+webkit style static fixed rtl {"current":{"h":48,"over":0,"overBlock":0,"start":"47:300","end":"47:300"},"box":{"h":48,"over":0,"overBlock":0,"start":"67:340","end":"67:340"}}
+webkit style static scrollable ltr {"current":{"h":48,"over":278,"overBlock":0,"start":"47:300","end":"47:300"},"box":{"h":48,"over":278,"overBlock":0,"start":"67:340","end":"67:340"}}
+webkit style static scrollable rtl {"current":{"h":48,"over":278,"overBlock":0,"start":"47:300","end":"47:300"},"box":{"h":48,"over":278,"overBlock":0,"start":"67:340","end":"67:340"}}
+webkit style sticky fixed ltr {"same":{"h":48,"over":0,"overBlock":0,"start":"47:300","end":"47:300"}}
+webkit style sticky fixed rtl {"same":{"h":48,"over":0,"overBlock":0,"start":"47:300","end":"47:300"}}
+webkit style sticky scrollable ltr {"same":{"h":48,"over":278,"overBlock":0,"start":"47:300","end":"47:300"}}
+webkit style sticky scrollable rtl {"same":{"h":48,"over":278,"overBlock":0,"start":"47:300","end":"47:300"}}
+webkit style token on the part fixed ltr {"same":{"h":48,"over":0,"overBlock":0,"start":"no line","end":"no line"}}
+webkit style token on the part fixed rtl {"same":{"h":48,"over":0,"overBlock":0,"start":"no line","end":"no line"}}
+webkit style token on the part scrollable ltr {"same":{"h":48,"over":278,"overBlock":0,"start":"no line","end":"no line"}}
+webkit style token on the part scrollable rtl {"same":{"h":48,"over":278,"overBlock":0,"start":"no line","end":"no line"}}
+webkit token primary {"height":72,"rowsThatDiffer":[71]}
+webkit token secondary {"height":48,"rowsThatDiffer":[47]}
+
+# The existing rows with the form
+In Chromium, with the form written into the bar's sheet for one run and the sheet restored:
+the five behavior and spec files of packages/material-x/tests/tabs, 354 rows passed.
+tests/axe.browser.test.ts gave no reading: its setup took longer than its 30s with the form
+and also with the sheet of e464a5256, at a load average of 65.

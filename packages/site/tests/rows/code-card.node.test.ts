@@ -7,6 +7,7 @@ import { access, readdir, readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { parseFragment, serializeOuter } from 'parse5';
 import type { Browser, Locator, Page } from 'playwright';
+import { PNG } from 'pngjs';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import '../support/require-build.ts';
 import { HERO_SNIPPETS, snippetText } from '../../src/code/snippets.ts';
@@ -134,6 +135,54 @@ describe('CC1: tabs', () => {
       await page.context().close();
     }
   });
+});
+
+describe('#1353: the line under the tabs', () => {
+  for (const path of CONTENT_PAGES) {
+    it(`should draw no line under the tabs of each card on /${path}`, async () => {
+      const page = await open(path);
+
+      try {
+        const sets = await page.locator('.code-card mx-tabs').all();
+
+        expect(sets).not.toEqual([]);
+
+        for (const tabs of sets) {
+          // oxlint-disable-next-line no-await-in-loop -- one page
+          const clip = await tabs.evaluate((element) => {
+            element.scrollIntoView({ block: 'center', behavior: 'instant' });
+            const { left, right, top, bottom } = element
+              .shadowRoot!.querySelector('[part="bar"]')!
+              .getBoundingClientRect();
+            const [x, y] = [Math.round(left), Math.round(top)];
+
+            return {
+              x,
+              y,
+              width: Math.round(right) - x,
+              height: Math.round(bottom) - y,
+            };
+          });
+          const { data, width, height } = PNG.sync.read(
+            // oxlint-disable-next-line no-await-in-loop -- one page
+            await page.screenshot({ clip }),
+          );
+          const colorAt = (x: number, y: number) =>
+            data.readUInt32BE((y * width + x) * 4);
+
+          // The bar is transparent, so its end has the card's color. Its start is
+          // above the card's round corner.
+          expect(
+            new Set(
+              Array.from({ length: width }, (_, x) => colorAt(x, height - 1)),
+            ),
+          ).toEqual(new Set([colorAt(width - 1, 0)]));
+        }
+      } finally {
+        await page.context().close();
+      }
+    });
+  }
 });
 
 describe('CC2: copy', () => {

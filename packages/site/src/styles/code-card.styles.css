@@ -22,8 +22,9 @@
     /* The card's two colors divide the bar from the snippet. The bar ends
      * before the copy button. */
     &::part(bar) {
+      --md-sys-color-outline-variant: transparent;
+
       margin-inline: -16px 28px;
-      background-image: none;
     }
   }
 

@@ -1,0 +1,15 @@
+The rows of packages/site/tests/rows/code-card.node.test.ts in Chromium, 2027-01-02, against a fresh build of
+material-x with the unit's sheet of the bar, and of the site.
+
+== the unit's sheet of the code card
+Tests  26 passed (26)
+
+== the code card's sheet of e464a5256, the rows of #1353 alone
+FAIL  |rows| tests/rows/code-card.node.test.ts:142 > #1353: the line under the tabs > should draw no line under the tabs of each card on /material-x/
+FAIL  |rows| tests/rows/code-card.node.test.ts:142 > #1353: the line under the tabs > should draw no line under the tabs of each card on /material-x/get-started/
+AssertionError: expected Set{ 3318266623 } to deeply equal Set{ 4193972223 }
+Test Files  1 failed (1)
+Tests  2 failed | 24 skipped (26)
+
+That last row of the bar was #c5c8ba, the divider's color. The run was before the row took the card's color from the
+bar's end and not from its start, which is over the card's round corner, so its expected color is the page's.

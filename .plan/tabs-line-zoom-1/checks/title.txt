@@ -1,0 +1,17 @@
+The implementer's readings for #1353, 2027-01-02, in Playwright's engines, with probes/title.browser.test.ts.txt.
+A title stands beside the tabs in a row with align-items: baseline, in the labels' font. title and label are the
+tops of the two texts from the tabs' top, in pixels. They are equal when both are on one baseline.
+head is the unit's sheet of the bar, and e464a5256 the one before it.
+
+head chromium fixed {"title":1,"label":16}
+head chromium scrollable {"title":1,"label":16}
+head firefox fixed {"title":1,"label":15.5}
+head firefox scrollable {"title":1,"label":15.5}
+head webkit fixed {"title":34,"label":16}
+head webkit scrollable {"title":34,"label":16}
+e464a5256 chromium fixed {"title":1,"label":16}
+e464a5256 chromium scrollable {"title":1,"label":16}
+e464a5256 firefox fixed {"title":1,"label":15.5}
+e464a5256 firefox scrollable {"title":1,"label":15.5}
+e464a5256 webkit fixed {"title":34,"label":16}
+e464a5256 webkit scrollable {"title":34,"label":16}

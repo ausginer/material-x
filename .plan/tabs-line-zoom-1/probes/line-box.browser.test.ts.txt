@@ -1,0 +1,62 @@
+import { expect, it } from 'vitest';
+import { server } from 'vitest/browser';
+import { capture, nextFrame, whenFontsReady } from './browser.ts';
+import { barOf, createTabs, indicatorOf } from './tabs/tabs.fixtures.ts';
+const out = (k: string, v: unknown) => console.log('PROBE ' + server.browser + ' ' + k + ' ' + JSON.stringify(v));
+const LAB = ['First destination', 'Second destination', 'Third destination', 'Fourth destination'];
+const px = (im: ImageData, x: number, y: number) => [...im.data.slice((y * im.width + x) * 4, (y * im.width + x) * 4 + 3)].join(' ');
+const hash = (d: Uint8ClampedArray) => { let h = 5381; for (const v of d) h = ((h * 33) ^ v) >>> 0; return h.toString(16); };
+const BOX = `.bar { position: relative; background-image: none; }
+.divider { display: block; position: absolute; inset: auto 0 0; box-sizing: border-box; block-size: var(--_divider-thickness); border-block-end: var(--_divider-thickness) solid; border-image: linear-gradient(var(--_divider-color) 0 0) fill 0 / 0; pointer-events: none; }
+:host([layout='scrollable']) .divider { border-image-outset: 0 100000px; }`;
+const FORMS: Record<string, string> = {
+  current: '',
+  box: BOX,
+  'repeat-x': '.bar { background-repeat: repeat-x; }',
+  radial: '.bar { background-image: radial-gradient(var(--_divider-color) 0 0); }',
+};
+const add = (host: Element, css: string) => { if (!css) return; const s = new CSSStyleSheet(); s.replaceSync(css); host.shadowRoot!.adoptedStyleSheets.push(s); };
+const applied = (host: Element) => { const b = getComputedStyle(barOf(host as never)); return [getComputedStyle(host.shadowRoot!.querySelector('.divider')!).display, b.backgroundImage.slice(0, 16), b.backgroundRepeat].join(' '); };
+for (const [form, css] of Object.entries(FORMS)) {
+  it.each(form === 'current' || form === 'box' ? [0.5, 0.67, 0.8, 0.9, 1, 1.1, 1.25, 1.5, 1.75] : [0.5, 0.8, 0.9])(form + ' %s', { tags: ['playwright'] }, async (zoom) => {
+    for (const layout of [undefined, 'scrollable'] as const) {
+      const seen: string[] = [];
+      for (let i = 0; i < 10; i++) {
+        const wrap = document.createElement('div'); wrap.style.cssText = 'padding: 20px; inline-size: 440px; background: Canvas'; document.body.append(wrap);
+        const { tabs, items } = await createTabs({ layout, width: 200, labels: LAB, selected: 0, panels: 0, parent: wrap });
+        add(tabs, css);
+        tabs.style.zoom = String(zoom); tabs.style.marginTop = i / 10 / zoom + 'px'; await nextFrame();
+        const im = await capture(wrap); const h = 20 + 48 * zoom; const w = wrap.getBoundingClientRect();
+        const ind = indicatorOf(items[0]!).getBoundingClientRect(); const b = barOf(tabs).getBoundingClientRect();
+        const xi = Math.round((ind.left + ind.right) / 2 - w.left); const xe = Math.round(b.right - w.left) - 5;
+        const bar = px(im, xe, Math.round(h) - 6);
+        let line = 0; let top = -1; for (let y = Math.round(h) - 4; y < h + 4 && y < im.height; y++) if (px(im, xe, y) !== bar && px(im, xe, y) !== px(im, 2, y)) { line++; if (top < 0) top = y; }
+        let gap = 0; if (top > 0) for (let y = top - 1; y > top - 4 && px(im, xi, y) === bar; y--) gap++;
+        if (i === 0 && !layout && zoom === 0.5) out('applied ' + form, applied(tabs));
+        seen.push(line + (gap ? 'g' + gap : ''));
+        wrap.remove();
+      }
+      out(form + ' ' + zoom + ' ' + (layout ?? 'fixed'), seen.join(' '));
+    }
+    expect(true).toBe(true);
+  });
+}
+it('hash', { tags: ['playwright'] }, async () => {
+  for (const form of ['current', 'box']) { const res: string[] = [];
+  for (const variant of [undefined, 'secondary'] as const) for (const layout of [undefined, 'scrollable'] as const) for (const icon of [undefined, 'flight']) for (const scroll of [0, 60]) {
+    const { tabs } = await createTabs({ variant, layout, icon, labels: LAB, width: 300, selected: 1 }); add(tabs, FORMS[form]!); await whenFontsReady(); barOf(tabs).scrollLeft = scroll; await nextFrame(); res.push(hash((await capture(tabs)).data)); tabs.remove(); }
+  out('hash ' + form, res.join(' ')); }
+  expect(true).toBe(true);
+});
+
+it('hide', { tags: ['playwright'] }, async () => {
+  const PAGE: Record<string, string> = { none: '', image: 'mx-tabs::part(bar) { background-image: none; }', token: 'mx-tabs::part(bar) { --md-sys-color-outline-variant: transparent; }', static: 'mx-tabs::part(bar) { position: static; }', visible: 'mx-tabs::part(bar) { overflow: visible; }' };
+  for (const form of ['current', 'box']) for (const [name, css] of Object.entries(PAGE)) for (const layout of [undefined, 'scrollable'] as const) {
+    const style = document.createElement('style'); style.textContent = css; document.head.append(style);
+    const { tabs } = await createTabs({ layout, labels: LAB, width: 300, selected: 1, panels: 0 }); add(tabs, FORMS[form]!); await whenFontsReady(); await nextFrame();
+    const im = await capture(tabs); const y = Math.round(barOf(tabs).getBoundingClientRect().height) - 1;
+    out('hide ' + form + ' ' + name + ' ' + (layout ?? 'fixed'), [2, 150, 295].map((x) => (px(im, x, y) === px(im, 2, 3) ? 'none' : 'line')).join(' '));
+    tabs.remove(); style.remove();
+  }
+  expect(true).toBe(true);
+});

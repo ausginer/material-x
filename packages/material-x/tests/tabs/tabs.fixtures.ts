@@ -6,6 +6,7 @@ import '../../src/tabs/tab-panel.ts';
 import '../../src/tabs/tab.ts';
 import '../../src/tabs/tabs.ts';
 import { type ControlledElement, internals } from '@ydinjs/core/element.js';
+import { expect, onTestFinished } from 'vitest';
 import { commands } from 'vitest/browser';
 import {
   capture,
@@ -52,6 +53,14 @@ export const LABELS: readonly string[] = [
   'Trips',
   'Explore',
   'More',
+];
+
+/** Labels whose tabs are together wider than a bar of 300px. */
+export const LONG_LABELS: readonly string[] = [
+  'First destination',
+  'Second destination',
+  'Third destination',
+  'Fourth destination',
 ];
 
 /** The modules that define each container and its tab. */
@@ -214,6 +223,114 @@ export const DIVIDER_OPTIONS: readonly TabsOptions[] = (
 ).flatMap((variant) =>
   ([undefined, 'scrollable'] as const).map((layout) => ({ variant, layout })),
 );
+
+/** Adds a page's style sheet for the row that calls it. */
+export function addPageStyle(css: string): void {
+  const sheet = document.createElement('style');
+  sheet.textContent = css;
+  document.head.append(sheet);
+  onTestFinished(() => sheet.remove());
+}
+
+/** The color of a pixel of `image`, without its alpha. */
+export function colorAt(
+  image: ImageData,
+  x: number,
+  y: number,
+): readonly number[] {
+  const index = (y * image.width + x) * 4;
+  return [...image.data.slice(index, index + 3)];
+}
+
+/** The computed colors in which a page draws the two lines of a bar. */
+export type LineColors = Readonly<{ divider: string; indicator: string }>;
+
+/** What {@link readDividerAt} reads of a bar. */
+type ZoomedDivider = Readonly<{
+  /** The rows of pixels that the divider has at the bar's right end. */
+  thickness: number;
+  /** Whether the pixel above it is the indicator's, at the indicator's center. */
+  isUnderIndicator: boolean;
+}>;
+
+/**
+ * Draws a bar with a selected first tab under `zoom`, `offset` pixels of the
+ * screen below a whole one, and reads the divider.
+ */
+async function readDividerAt(
+  zoom: number,
+  offset: number,
+  layout: 'scrollable' | undefined,
+  colors: LineColors,
+): Promise<ZoomedDivider> {
+  const box = document.createElement('div');
+  box.style.cssText = 'padding: 20px; inline-size: 440px';
+  document.body.append(box);
+  const { tabs, items } = await createTabs({
+    layout,
+    width: 200,
+    labels: LONG_LABELS,
+    selected: 0,
+    panels: 0,
+    parent: box,
+  });
+  tabs.style.zoom = `${zoom}`;
+  tabs.style.marginBlockStart = `${offset / zoom}px`;
+  await nextFrame();
+  const image = await capture(box);
+  const origin = box.getBoundingClientRect();
+  const bar = barOf(tabs).getBoundingClientRect();
+  const indicator = indicatorOf(items[0]!).getBoundingClientRect();
+  box.remove();
+  const isDrawnIn = (color: string, x: number, y: number) => {
+    const channels = srgb(color);
+
+    return colorAt(image, Math.round(x - origin.left), y).every(
+      (channel, index) => channel === channels[index],
+    );
+  };
+  // The labels end higher than these rows, at every zoom that is read.
+  const bottom = Math.round(bar.bottom - origin.top);
+  const rows = [-3, -2, -1, 0, 1]
+    .map((row) => bottom + row)
+    .filter((y) => isDrawnIn(colors.divider, bar.right - 5, y));
+
+  return {
+    thickness: rows.length,
+    isUnderIndicator:
+      rows.length > 0 &&
+      isDrawnIn(
+        colors.indicator,
+        (indicator.left + indicator.right) / 2,
+        rows[0]! - 1,
+      ),
+  };
+}
+
+/**
+ * Expects the divider right below the indicator at ten positions of the bar,
+ * 0.1px of the screen apart. Under a `zoom` below 1 it is one pixel thick, and
+ * otherwise one or two, as the position rounds it.
+ */
+export async function expectDividerAtEveryPosition(
+  zoom: number,
+  layout: 'scrollable' | undefined,
+  colors: LineColors,
+): Promise<void> {
+  const readings: ZoomedDivider[] = [];
+
+  for (let step = 0; step < 10; step++) {
+    // oxlint-disable-next-line no-await-in-loop -- one bar at a time is in the page
+    readings.push(await readDividerAt(zoom, step / 10, layout, colors));
+  }
+
+  expect(readings).toEqual(
+    readings.map(() => ({
+      thickness: zoom < 1 ? 1 : expect.toBeOneOf([1, 2]),
+      isUnderIndicator: true,
+    })),
+  );
+}
 
 /** What {@link createSlottedBars} returns. */
 export type SlottedBars = Readonly<{

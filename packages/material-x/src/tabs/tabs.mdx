@@ -55,6 +55,9 @@ export const iconOnlySnippet = `<mx-tab aria-label="Flights">
 export const colorSnippet = `mx-tabs {
   --md-tabs-container-color: var(--md-sys-color-surface-container);
 }`;
+export const dividerSnippet = `mx-tabs::part(bar) {
+  --md-sys-color-outline-variant: transparent;
+}`;
 
 <Meta of={Stories} />
 
@@ -168,6 +171,10 @@ Link tabs lead to destinations. For the sections of one page, the page sets `ari
 Uses Material 3 Expressive primary and secondary navigation tab tokens and works with the global Storybook light/dark theme toggle. `--md-tabs-container-color` on a container colors its bar.
 
 <Source code={colorSnippet} language="css" />
+
+To hide the divider, make its color transparent on the part `bar`. In forced colors the divider stays.
+
+<Source code={dividerSnippet} language="css" />
 
 <ThemeToggleLink>{THEME_TOGGLE_LABEL}</ThemeToggleLink>
 

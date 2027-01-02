@@ -1,0 +1,16 @@
+import { expect, it } from 'vitest';
+import { server } from 'vitest/browser';
+import { nextFrame } from './browser.ts';
+import { createTabs } from './tabs/tabs.fixtures.ts';
+// Where a title on the tabs' baseline is beside the tabs' labels: the title has the labels' font, so
+// two texts on one baseline start at one height.
+it('title', async () => {
+  for (const layout of [undefined, 'scrollable'] as const) {
+    const row = document.createElement('div'); row.style.cssText = 'display: flex; align-items: baseline';
+    const title = document.createElement('span'); title.textContent = 'Orders'; title.style.font = '500 14px / 20px Roboto'; row.append(title); document.body.append(row);
+    const { tabs, items } = await createTabs({ layout, width: 600, panels: 0, parent: row }); await nextFrame();
+    const topOf = (e: Element) => { const r = document.createRange(); r.selectNodeContents(e); return r.getBoundingClientRect().top - tabs.getBoundingClientRect().top; };
+    console.log('PROBE ' + server.browser + ' ' + (layout ?? 'fixed') + ' ' + JSON.stringify({ title: topOf(title), label: topOf(items[0]!) })); row.remove();
+  }
+  expect(true).toBe(true);
+});

@@ -1,0 +1,6 @@
+The implementer's run of the row hash of probes/line-box.browser.test.ts.txt on the finished sheet, 2027-01-02.
+Each line is the same as the architect's reading "current" of that engine in line-box.txt, which is of e464a5256.
+
+chromium 9c586f14 9c586f14 1c66cbff 1c66cbff fe441918 dee23b11 7ee5ee43 3b1cf6af 2111f5da 2111f5da 7d11e8e4 7d11e8e4 4648d90c 9bfc0705 47151a82 3b68fd88
+firefox 726c5437 726c5437 96902ecd 96902ecd dac8b5e7 198ff7d3 d20d6293 ab0f712a 2dea003e 2dea003e 781836ec 781836ec 8355fc35 e6d15681 1f7db4fa acb0464c
+webkit 46766218 46766218 efde082f efde082f ac952dd3 bf06abd3 e72263e8 60abe973 e9f53b35 e9f53b35 440234dc 440234dc 8dcf8fac 3f2181ec 27ce7f3 e3989ac5
