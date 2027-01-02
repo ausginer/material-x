@@ -65,3 +65,16 @@ It had one point, which it called borderline: _"A released touch leaves too, and
 - Safari on a device, and a real touch that moves in Firefox and WebKit.
 - An assistive tool that sends a `click` with a `detail` above 0 and no `pointerdown`.
 - **Baselines:** no proposal exists and none is owed. The unit changes no resting look, and `verify` passes. The `baselines` pass wasn't launched.
+
+## The recheck after the merges, at `2141964fe`
+
+**Verdict: accepted at `2141964fe`, with no finding.** Read on 2027-01-02, for the merges of `80dc04b90` and of `main` (`d4c773baf`) and for `2141964fe`, which removes the second `pointerleave` listener that the merge left.
+
+- **The unit's change is the one that the proof read.** `git diff 80dc04b90 778bfb415` and `git diff 2166f0616 2141964fe`, without the records, are the same 408 lines but for the blobs' ids and the line numbers. They change `ripple.ts` and `ripple.browser.test.ts` alone. `981d45702`, the merged commit of `main`, differs from `2166f0616` only in records.
+- **One `pointerleave` listener is left,** the unit's. The one that is gone ended a press in two states of the three that the unit's ends, so it did nothing more.
+- **`main`'s `isInArea` and the unit's listeners fit together.** `main` has it in place of `pressArea`, with `moveHost`.
+  - A release outside the area still ends the wave before the unit's code is reached, and leaves no released touch. So a later `click` is read as before.
+  - After a release in the area whose `click` never comes, the next `click` elsewhere in the host ends that state and starts no wave. That is so for two ripples on one host too, as in the date dialog.
+  - `useItemRipple` calls every `click` outside. A tap on a day or a year shows its wave at the release, and its own `click` starts none. `moveHost` runs only after a press on an item, so it always has one.
+- **The runs:** `tests/core/animations`, `tests/date-picker`, `tests/list` and `tests/chip`, 28 files without the visual ones, one engine at a time. Chromium 2188 passed. Firefox 2116 passed, 72 skipped. WebKit 2098 passed, 90 skipped. `verify` passes on this head, in Chromium.
+- **Not repeated:** the mutations, because the change is the same, and the `comments` pass, because no comment of the unit differs. No baselines proposal exists, and none is owed.
