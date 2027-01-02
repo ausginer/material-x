@@ -1,0 +1,16 @@
+node .plan/tabs-scroll-2/probes/page-move-site.ts <dist>, 2027-01-02, on the site's build of slot c, whose code is that of c164c0f07.
+
+webkit 27.2
+  1280px, scrolled to 0.25: 0 code cards above the view, page 552 -> 552, content moved 0
+  1280px, scrolled to 0.5: 1 code cards above the view, page 1104 -> 1104, content moved 0
+  1280px, scrolled to 0.75: 3 code cards above the view, page 1656 -> 1760, content moved -104
+  360px, scrolled to 0.25: 0 code cards above the view, page 1006 -> 1006, content moved 0
+  360px, scrolled to 0.5: 2 code cards above the view, page 2013 -> 2013, content moved 0
+  360px, scrolled to 0.75: 4 code cards above the view, page 3020 -> 4027, content moved -1007
+chromium 158.0.8127.18
+  1280px, scrolled to 0.25: 0 code cards above the view, page 552 -> 552, content moved 0
+  1280px, scrolled to 0.5: 1 code cards above the view, page 1104 -> 1104, content moved 0
+  1280px, scrolled to 0.75: 3 code cards above the view, page 1656 -> 1656, content moved 0
+  360px, scrolled to 0.25: 0 code cards above the view, page 995 -> 995, content moved 0
+  360px, scrolled to 0.5: 2 code cards above the view, page 1990 -> 1990, content moved 0
+  360px, scrolled to 0.75: 4 code cards above the view, page 2985 -> 2985, content moved 0
