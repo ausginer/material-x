@@ -111,7 +111,29 @@ async function openSheet(
     .toBe(0);
 }
 
-/** Follows a link of the open sheet, and waits until the sheet is closed. */
+/**
+ * Waits until the page has stayed in its place for ten frames, so that no
+ * movement goes on.
+ */
+const settle = (page: Page) =>
+  page.evaluate(async () => {
+    let still = 0;
+    let place = scrollY;
+
+    while (still < 10) {
+      // oxlint-disable-next-line no-await-in-loop -- one frame at a time
+      await new Promise((resolve) => {
+        requestAnimationFrame(resolve);
+      });
+      still = scrollY === place ? still + 1 : 0;
+      place = scrollY;
+    }
+  });
+
+/**
+ * Follows a link of the open sheet, and waits until the sheet is closed and the
+ * page has moved.
+ */
 async function follow(
   page: Page,
   selector: string,
@@ -119,6 +141,7 @@ async function follow(
 ): Promise<void> {
   await pressLink(page, selector, press);
   await expect.poll(() => isOpen(page)).toBe(false);
+  await settle(page);
 }
 
 /** The boxes of the open sheet's parts and of its displayed links. */
@@ -907,10 +930,13 @@ describe('A link of the sheet that stays on the page (repo:RD-294)', () => {
     }
   }
 
-  /** The place, the section that is shown and the tab that is selected. */
+  /**
+   * The place, the section that is shown and the tab that is selected. Firefox
+   * restores a place to half a pixel.
+   */
   const readView = (page: Page) =>
     page.evaluate(() => [
-      scrollY,
+      Math.round(scrollY),
       ...[...document.querySelectorAll('.component-section')]
         .filter((each) => each.checkVisibility())
         .map(({ id }) => id),
@@ -1015,4 +1041,464 @@ describe('A link of the sheet that stays on the page (repo:RD-294)', () => {
       }
     });
   }
+});
+
+describe('The movement to a place on the page (repo:RD-294)', () => {
+  const COLUMN = [1280, 900] as const;
+  const PHONE = [390, 844] as const;
+  const inColumn = (id: string) => `.spec-tree .tree-sections a[href="#${id}"]`;
+
+  /**
+   * Starts to record the distance of the element with `id` from the window's
+   * top, after each frame that changes it. The distance and not the page's place,
+   * because an image that loads can move the element.
+   */
+  const recordTops = (page: Page, id: string) =>
+    page.evaluate((name) => {
+      const target = document.getElementById(name)!;
+      const tops: number[] = [];
+      const read = () => {
+        const { top } = target.getBoundingClientRect();
+
+        if (top !== tops.at(-1)) {
+          tops.push(top);
+        }
+      };
+      const record = () => {
+        // After the frame's other callbacks, and after it is drawn.
+        setTimeout(read);
+        requestAnimationFrame(record);
+      };
+      read();
+      record();
+      Object.assign(window, { __tops: tops });
+    }, id);
+
+  const readTops = (page: Page) =>
+    page.evaluate(() => (window as unknown as { __tops: number[] }).__tops);
+
+  /**
+   * The tops that a press gives, once the page is still. The first is the one
+   * before the press, and the last is the element's place.
+   */
+  async function readMovement(
+    page: Page,
+    id: string,
+    press: () => Promise<void>,
+  ): Promise<readonly number[]> {
+    await recordTops(page, id);
+    await press();
+    await expect
+      .poll(async () => (await readTops(page)).length)
+      .toBeGreaterThan(1);
+    await settle(page);
+
+    return await readTops(page);
+  }
+
+  /** Expects a movement of at most two windows, which only gets nearer. */
+  function expectMovement(tops: readonly number[], height: number): void {
+    const end = tops.at(-1)!;
+    const way = tops.slice(1).map((top) => Math.abs(top - end));
+
+    expect(way.length, String(tops)).toBeGreaterThan(1);
+    expect(way[0], String(tops)).toBeLessThanOrEqual(2 * height + 1);
+    expect(
+      way.filter((distance, index) => index > 0 && distance >= way[index - 1]!),
+      String(tops),
+    ).toEqual([]);
+    expect(
+      new Set(tops.slice(0, -1).map((top) => Math.sign(top - end))).size,
+      String(tops),
+    ).toBe(1);
+  }
+
+  for (const [start, place] of [
+    ['top', 0],
+    ['end', 1e9],
+  ] as const) {
+    it(`should lead from the ${start} of a spec page to a section, by a link of the sheet`, async () => {
+      const page = await open(SPEC.path, ...PHONE);
+
+      try {
+        await scrollPage(page, place);
+        await openSheet(page, place ? BUTTON : SUMMARY);
+        const tops = await readMovement(page, 'guidelines', () =>
+          follow(page, section('guidelines')),
+        );
+
+        expectMovement(tops, PHONE[1]);
+        expect(Math.round(tops.at(-1)!)).toBe(64);
+      } finally {
+        await page.context().close();
+      }
+    });
+
+    it(`should lead from the ${start} of a spec page to a section, by a link of the column`, async () => {
+      const page = await open(SPEC.path, ...COLUMN);
+
+      try {
+        await scrollPage(page, place);
+        const tops = await readMovement(page, 'guidelines', () =>
+          page.locator(inColumn('guidelines')).click(),
+        );
+
+        expectMovement(tops, COLUMN[1]);
+        expect(Math.round(tops.at(-1)!)).toBe(64);
+        expect(new URL(page.url()).hash).toBe('#guidelines');
+      } finally {
+        await page.context().close();
+      }
+    });
+  }
+
+  it('should lead to a section by a link of a tree that is open in place', async () => {
+    const page = await open(SPEC.path, ...PHONE);
+
+    try {
+      await page.evaluate(() => {
+        document.querySelector<HTMLDetailsElement>('.spec-tree')!.open = true;
+      });
+      const tops = await readMovement(page, 'guidelines', () =>
+        page.locator(inColumn('guidelines')).click(),
+      );
+
+      expectMovement(tops, PHONE[1]);
+      expect(Math.round(tops.at(-1)!)).toBe(64);
+    } finally {
+      await page.context().close();
+    }
+  });
+
+  for (const path of [SPEC.path, COMPONENT.path, `${COMPONENT.path}#tokens`]) {
+    it(`should lead to the start of /material-x/${path} by the current page's link and by the round button alone`, async () => {
+      const page = await open(path, ...PHONE);
+
+      try {
+        await scrollPage(page, 1e9);
+        await openSheet(page);
+        expectMovement(
+          await readMovement(page, 'page-start', () => follow(page, CURRENT)),
+          PHONE[1],
+        );
+        await expect(readY(page)).resolves.toBe(0);
+
+        // The sheet can't be loaded, so the button leads to the start.
+        await page
+          .context()
+          .route('**/tree-sheet*.js', (request) => request.abort());
+        await page.reload();
+        await page.waitForFunction(() =>
+          customElements.get('mx-link-icon-button'),
+        );
+        await scrollPage(page, 1500);
+        await page.locator(BUTTON).waitFor();
+        expectMovement(
+          await readMovement(page, 'page-start', () =>
+            page.locator(BUTTON).click(),
+          ),
+          PHONE[1],
+        );
+        await expect(readY(page)).resolves.toBe(0);
+      } finally {
+        await page.context().close();
+      }
+    });
+  }
+
+  for (const component of ['date-pickers', 'icon-buttons', 'badges']) {
+    for (const id of ['specs', 'guidelines', 'accessibility']) {
+      for (const [start, place] of [
+        ['top', 0],
+        ['end', 1e9],
+      ] as const) {
+        it(`should end at #${id} of the ${component} page from its ${start}, also when images without a height load on the way`, async () => {
+          const page = await open(`spec/components/${component}`, ...COLUMN);
+
+          try {
+            let images = 0;
+            await page.context().route('**/*', async (request) => {
+              if (request.request().resourceType() === 'image') {
+                images += 1;
+                const delay = 150 + 100 * (images % 4);
+                await new Promise((resolve) => {
+                  setTimeout(resolve, delay);
+                });
+              }
+
+              await request.fallback();
+            });
+            await scrollPage(page, place);
+            await page.locator(inColumn(id)).click();
+            await page.waitForTimeout(1500);
+            await settle(page);
+            expect(
+              Math.abs(
+                (await page
+                  .locator(`[id="${id}"]`)
+                  .evaluate((heading) => heading.getBoundingClientRect().top)) -
+                  64,
+              ),
+            ).toBeLessThanOrEqual(1);
+          } finally {
+            await page.context().close();
+          }
+        });
+      }
+    }
+  }
+
+  it('should jump with reduced motion', async () => {
+    const [narrow, wide] = await Promise.all([
+      open(SPEC.path, ...PHONE, { reducedMotion: 'reduce' }),
+      open(SPEC.path, ...COLUMN, { reducedMotion: 'reduce' }),
+    ]);
+
+    try {
+      await openSheet(narrow, SUMMARY);
+
+      for (const [page, press] of [
+        [narrow, () => follow(narrow, section('guidelines'))],
+        [wide, () => wide.locator(inColumn('guidelines')).click()],
+      ] as const) {
+        // oxlint-disable-next-line no-await-in-loop -- one page at a time
+        const tops = await readMovement(page, 'guidelines', press);
+
+        expect(tops, String(tops)).toHaveLength(2);
+        expect(Math.round(tops[1]!)).toBe(64);
+      }
+    } finally {
+      await Promise.all([narrow.context().close(), wide.context().close()]);
+    }
+  });
+
+  /**
+   * Presses the link at `selector`, runs `act` in the page `delay` ms later, and
+   * returns the place at that time. The times are the page's own, because a
+   * message to a busy browser can take longer than the movement.
+   */
+  const interrupt = (
+    page: Page,
+    selector: string,
+    delay: number,
+    act: 'back' | 'open' | 'wheel' | 'touchstart' | 'keydown',
+  ) =>
+    page.evaluate(
+      async ([link, ms, name]) => {
+        document.querySelector<HTMLElement>(link)!.click();
+        await new Promise((resolve) => {
+          setTimeout(resolve, ms);
+        });
+        const place = scrollY;
+
+        if (name === 'back') {
+          history.back();
+        } else if (name === 'open') {
+          document.querySelector<HTMLElement>('.tree-button')!.click();
+        } else {
+          document.body.dispatchEvent(new Event(name, { bubbles: true }));
+        }
+
+        return place;
+      },
+      [selector, delay, act] as const,
+    );
+
+  for (const [name, path, size, link, id] of [
+    [
+      'in the sheet of a spec page',
+      SPEC.path,
+      PHONE,
+      section('accessibility'),
+      'accessibility',
+    ],
+    [
+      'in the column of a spec page',
+      SPEC.path,
+      COLUMN,
+      inColumn('accessibility'),
+      'accessibility',
+    ],
+    [
+      'in the sheet of a component page',
+      `${COMPONENT.path}#tokens`,
+      PHONE,
+      CURRENT,
+      'page-start',
+    ],
+  ] as const) {
+    it(`should end at Back, which leads to the place of the press, ${name}`, async () => {
+      const page = await open(path, size[0], size[1]);
+      const readPlace = async () => Math.round(await readY(page));
+
+      try {
+        for (const delay of [60, 250]) {
+          // oxlint-disable-next-line no-await-in-loop -- one press at a time
+          await scrollPage(page, 3000);
+
+          if (size === PHONE) {
+            // oxlint-disable-next-line no-await-in-loop -- one press at a time
+            await openSheet(page);
+          }
+
+          // oxlint-disable-next-line no-await-in-loop -- one press at a time
+          const way = await interrupt(page, link, delay, 'back');
+
+          // The page was on its way.
+          expect(way).not.toBe(3000);
+          // oxlint-disable-next-line no-await-in-loop -- one press at a time
+          await expect.poll(readPlace).toBe(3000);
+          // oxlint-disable-next-line no-await-in-loop -- one press at a time
+          await page.waitForTimeout(1000);
+          // oxlint-disable-next-line no-await-in-loop -- one press at a time
+          await expect(readPlace()).resolves.toBe(3000);
+        }
+
+        // After a movement that has ended, Back jumps.
+        if (size === PHONE) {
+          await openSheet(page);
+          await follow(page, link);
+        } else {
+          await page.locator(link).click();
+          await settle(page);
+        }
+
+        const tops = await readMovement(page, id, async () => {
+          await page.goBack();
+        });
+
+        expect(tops, String(tops)).toHaveLength(2);
+        await expect(readPlace()).resolves.toBe(3000);
+      } finally {
+        await page.context().close();
+      }
+    });
+  }
+
+  const readHeading = (page: Page) =>
+    page.evaluate(
+      () => document.getElementById('guidelines')!.getBoundingClientRect().top,
+    );
+
+  for (const act of ['wheel', 'touchstart', 'keydown'] as const) {
+    it(`should end at the reader's ${act}, and leave the page to them`, async () => {
+      const page = await open(SPEC.path, ...COLUMN);
+
+      try {
+        const place = await interrupt(page, inColumn('guidelines'), 100, act);
+        await page.waitForTimeout(1000);
+        const top = await readHeading(page);
+
+        expect(top).toBeGreaterThan(65);
+        await expect(readY(page)).resolves.toBe(place);
+
+        await page.mouse.move(700, 400);
+        await page.mouse.wheel(0, -200);
+        await expect
+          .poll(async () => Math.round(await readHeading(page)))
+          .toBe(Math.round(top + 200));
+      } finally {
+        await page.context().close();
+      }
+    });
+  }
+
+  it('should end when the sheet opens, and leave the page where it is', async () => {
+    const page = await open(SPEC.path, ...PHONE);
+
+    try {
+      await scrollPage(page, 3000);
+      await openSheet(page);
+      const place = await interrupt(page, section('guidelines'), 100, 'open');
+      await expect.poll(() => isOpen(page)).toBe(true);
+      const opened = await readY(page);
+      expect(opened).toBeGreaterThanOrEqual(place);
+      expect(await readHeading(page)).toBeGreaterThan(65);
+
+      await page.waitForTimeout(1000);
+      await expect(readY(page)).resolves.toBe(opened);
+      await page.keyboard.press('Escape');
+      await expect.poll(() => isOpen(page)).toBe(false);
+      await settle(page);
+      await expect(readY(page)).resolves.toBe(opened);
+    } finally {
+      await page.context().close();
+    }
+  });
+
+  it('should not start at a load, a reload, a return, a link from another page or an edited address', async () => {
+    const page = await open(SPEC.path, ...COLUMN);
+
+    try {
+      // In each document, from its first frame on.
+      await page.context().addInitScript(() => {
+        const places: number[] = [];
+        const record = () => {
+          if (scrollY !== places.at(-1)) {
+            places.push(scrollY);
+          }
+
+          requestAnimationFrame(record);
+        };
+        record();
+        Object.assign(window, { __places: places });
+      });
+      const address = `${server.url}material-x/${SPEC.path}/`;
+      const steps: ReadonlyArray<readonly [string, () => Promise<unknown>]> = [
+        // From another page, so that the address isn't a step on this one.
+        ['load', () => page.goto(`${address}#specs`)],
+        ['reload', () => page.reload()],
+        ['return', () => leaveAndReturn(page)],
+        [
+          'link from another page',
+          async () => {
+            await page.goto(`${server.url}material-x/`);
+            await page.evaluate((href) => {
+              const link = document.createElement('a');
+              link.href = href;
+              document.body.append(link);
+              link.click();
+            }, `${address}#specs`);
+            await page.waitForURL(/#specs$/u);
+          },
+        ],
+        [
+          'edited address',
+          () =>
+            page.evaluate(() => {
+              location.hash = '#guidelines';
+            }),
+        ],
+      ];
+      await page.goto(`${server.url}material-x/`);
+
+      for (const [name, step] of steps) {
+        // oxlint-disable-next-line no-await-in-loop -- one step at a time
+        await step();
+        // oxlint-disable-next-line no-await-in-loop -- one step at a time
+        await page.waitForLoadState();
+        // oxlint-disable-next-line no-await-in-loop -- one step at a time
+        await page.waitForTimeout(800);
+        // oxlint-disable-next-line no-await-in-loop -- one step at a time
+        const places = await page.evaluate(() => {
+          const { __places } = window as unknown as { __places: number[] };
+
+          return __places.splice(0, __places.length, scrollY);
+        });
+        const [start, end] = [places[0]!, places.at(-1)!];
+
+        expect(end, name).toBeGreaterThan(1000);
+        // The page's layout can change by some pixels while it loads.
+        expect(
+          places.filter(
+            (place) =>
+              Math.abs(place - start) > 64 && Math.abs(place - end) > 64,
+          ),
+          `${name}: ${String(places)}`,
+        ).toEqual([]);
+      }
+    } finally {
+      await page.context().close();
+    }
+  });
 });

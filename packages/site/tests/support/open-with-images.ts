@@ -7,6 +7,7 @@ import { attribute, findAll, PAGES, readSpecPage } from './spec.ts';
 export type OpenOptions = Readonly<{
   javaScriptEnabled?: boolean;
   colorScheme?: 'light' | 'dark';
+  reducedMotion?: 'reduce';
   /** What happens to each of the page's scripts. */
   scripts?: 'held' | 'failed';
 }>;
@@ -22,13 +23,19 @@ export async function openWithImages(
   path: string,
   width: number,
   height: number,
-  { javaScriptEnabled = true, colorScheme, scripts }: OpenOptions = {},
+  {
+    javaScriptEnabled = true,
+    colorScheme,
+    reducedMotion,
+    scripts,
+  }: OpenOptions = {},
 ): Promise<Page> {
   const page = await openPage(browser, {
     viewport: { width, height },
     javaScriptEnabled,
     permissions: CLIPBOARD_PERMISSIONS,
     ...(colorScheme && { colorScheme }),
+    ...(reducedMotion && { reducedMotion }),
   });
   const [route, fragment] = path.split('#');
   const copied = PAGES.find(({ address }) => `spec/${address}` === route);

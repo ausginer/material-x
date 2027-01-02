@@ -4,7 +4,12 @@
  * one isn't in view. Each press loads the sheet's module, once, and opens the
  * tree in it. In the HTML the controls are a disclosure and a link to the page's
  * start, and they do what those do when the module can't be loaded.
+ *
+ * The page moves to the place of a section's link in the tree, here where the
+ * tree is in the page, and in `tree-sheet.ts` where it is in the sheet.
  */
+import { moveTo } from './movement.ts';
+import { opensElsewhere } from './opens-elsewhere.ts';
 
 /** The top app bar covers this part of the window, `--site-top-bar-height`. */
 const COVERED_MARGIN = '-64px 0px 0px';
@@ -76,14 +81,26 @@ export function setUpTreeControls(document: Document): void {
   });
 
   button.addEventListener('click', (event) => {
-    // With one of these keys, the link opens elsewhere or downloads.
-    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) {
+    if (opensElsewhere(event)) {
       return;
     }
 
     event.preventDefault();
     openTree(button, () => {
-      location.assign(button.getAttribute('href')!);
+      moveTo(button.getAttribute('href')!);
     });
+  });
+
+  tree.addEventListener('click', (event) => {
+    const link = (event.target as Element).closest<HTMLAnchorElement>(
+      '.tree-sections a',
+    );
+
+    if (!link || opensElsewhere(event)) {
+      return;
+    }
+
+    event.preventDefault();
+    moveTo(link.hash);
   });
 }

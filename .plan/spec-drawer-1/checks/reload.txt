@@ -1,0 +1,43 @@
+Why is a component page at the section's start after Back and a reload in Firefox and WebKit, and not at the reader's place?
+probes/reload.ts.txt, 2027-01-02, by the implementer, on the build of 435c72712 with the movement and without the repair, on a busy machine.
+
+Each line is one load of /material-x/components/buttons/?x#tokens whose step has the kept place, "want". The list has [ms, place] for
+each frame with a new place, and the place at each event: interactive and complete are readystatechange, DCL is DOMContentLoaded,
+and end is scrollend with the step's state at that time.
+
+"as is" is the page as it was. "C" also scrolls to the kept place at DOMContentLoaded and at load.
+
+chromium as is reload want 1511 [[[74,0],"interactive0","scroll1511","end1511{\"place\":1511}",[279,1511],"DCL1511","complete1511","load1511"],{"place":1511},"manual"]
+chromium as is reload want 1511 [[[102,0],"interactive0","scroll1511","end1511{\"place\":1511}",[304,1511],"DCL1511","complete1511","load1511"],{"place":1511},"manual"]
+chromium as is return want 1511 [[[149,0],"interactive0","scroll1511","end1511{\"place\":1511}",[471,1511],"DCL1511","complete1511","load1511"],{"place":1511},"manual"]
+chromium C reload want 1511 [[[241,0],"interactive0","scroll1511","end1511{\"place\":1511}",[485,1511],"DCL1511","complete1511","load1511"],{"place":1511},"manual"]
+chromium C reload want 1511 [[[99,0],"interactive0","scroll1511","end1511{\"place\":1511}",[276,1511],"DCL1511","complete1511","load1511"],{"place":1511},"manual"]
+chromium C return want 1511 [[[149,0],"interactive0","scroll1511","end1511{\"place\":1511}",[413,1511],"DCL1511","complete1511","load1511"],{"place":1511},"manual"]
+firefox as is reload want 1528 [[[138,0],"interactive0","scroll1128.5","end1128.5{\"place\":1528}",[572,1128.5],[679,1128],"scroll1128","end1128{\"place\":1128.5}","end1128{\"place\":1128}","DCL1128","complete1128","load1128"],{"place":1128},"manual"]
+firefox as is reload want 1528 [[[83,0],"interactive0","scroll1128.5","end1128.5{\"place\":1528}",[349,1128.5],[374,1128],"scroll1128","end1128{\"place\":1128.5}","DCL1128","complete1128","load1128"],{"place":1128},"manual"]
+firefox as is return want 1528 [[[154,0],"interactive0","scroll1528","end1528{\"place\":1528}",[659,1528],[729,1527.5],"scroll1527.5","end1527.5{\"place\":1528}","DCL1527.5","complete1527.5","load1527.5"],{"place":1527.5},"manual"]
+firefox C reload want 1528 [[[229,0],"interactive0","scroll1128","end1128{\"place\":1528}",[826,1128],"DCL1128","complete1128","load1128"],{"place":1128},"manual"]
+firefox C reload want 1528 [[[138,0],"interactive0","scroll1128.5","end1128.5{\"place\":1528}",[604,1128.5],[709,1128],"scroll1128","end1128{\"place\":1128.5}","DCL1128","complete1128","load1128"],{"place":1128},"manual"]
+firefox C return want 1528 [[[81,0],"interactive0","scroll1528","end1528{\"place\":1528}",[478,1527.5],"scroll1527.5","end1527.5{\"place\":1528}","DCL1527.5","complete1527.5","load1527.5"],{"place":1527.5},"manual"]
+webkit as is reload want 1520 [[[73,0],"interactive0","scroll1520","end1520{\"place\":1520}",[784,1520],"DCL1520","complete1120","load1120","scroll1120","end1120{\"place\":1520}",[1666,1120]],{"place":1120},"manual"]
+webkit as is reload want 1520 [[[52,0],"interactive0","scroll1520","end1520{\"place\":1520}",[836,1520],"DCL1520","complete1120","load1120","scroll1120","end1120{\"place\":1520}",[1539,1120]],{"place":1120},"manual"]
+webkit as is return want 1520 [[[56,0],"interactive0","scroll1520","end1520{\"place\":1520}",[881,1520],"DCL1520","complete1120","load1120","scroll1120","end1120{\"place\":1520}",[1742,1120]],{"place":1120},"manual"]
+webkit C reload want 1520 [[[40,0],"interactive0","scroll1520","end1520{\"place\":1520}",[551,1520],"DCL1520","complete1120","load1120","scroll1520","end1520{\"place\":1520}","scroll1120","end1120{\"place\":1520}",[1242,1120]],{"place":1120},"manual"]
+webkit C reload want 1520 [[[53,0],"interactive0","scroll1520","end1520{\"place\":1520}",[581,1520],"DCL1520","complete1120","load1120","scroll1520","end1520{\"place\":1520}","scroll1120","end1120{\"place\":1520}",[1375,1120]],{"place":1120},"manual"]
+webkit C return want 1520 [[[48,0],"interactive0","scroll1520","end1520{\"place\":1520}",[943,1520],"DCL1520","complete1120","load1120","scroll1520","end1520{\"place\":1520}","scroll1120","end1120{\"place\":1520}",[1734,1120]],{"place":1120},"manual"]
+What it says:
+
+- Firefox scrolls to the section after readystatechange and before the next frame, at a reload alone. The page's own scrollend listener
+  then keeps the wrong place.
+- WebKit scrolls to the section before the document is complete, and once more after the load event, at a reload and at a return.
+- Scrolling again at both events repairs neither.
+
+With the step's address without its fragment until the load event ("hash" is in the state), before Firefox's own repair:
+
+firefox as is reload want 1528 [[[84,0],"interactive0","scroll1128.5","end1128.5{\"place\":1528,\"hash\":\"#tokens\"}",[443,1128.5],[539,1128],"scroll1128","end1128{\"place\":1128.5,\"hash\":\"#tokens\"}","end1128{\"place\":1128,\"hash\":\"#tokens\"}","DCL1128","complete1128","load1128"],{"place":1128},"manual"]
+firefox as is return want 1528 [[[76,0],"interactive0","scroll1528","end1528{\"place\":1528,\"hash\":\"#tokens\"}",[387,1528],[449,1527.5],"scroll1527.5","end1527.5{\"place\":1528,\"hash\":\"#tokens\"}","DCL1527.5","complete1527.5","load1527.5"],{"place":1527.5},"manual"]
+webkit as is reload want 1520 [[[161,0],"interactive0","scroll1520","end1520{\"place\":1520,\"hash\":\"#tokens\"}",[1233,1520],"DCL1520","complete1520","load1520"],{"place":1520},"manual"]
+webkit as is return want 1520 [[[76,0],"interactive0","scroll1520","end1520{\"place\":1520,\"hash\":\"#tokens\"}",[959,1520],"DCL1520","complete1520","load1520"],{"place":1520},"manual"]
+
+WebKit is at the place in each frame. Firefox has read the fragment before a script runs, so its scroll stays, and the page scrolls to the
+place in the next frame, before that is drawn.

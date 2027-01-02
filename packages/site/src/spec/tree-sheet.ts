@@ -5,6 +5,8 @@
  * to its column when the window becomes wide.
  */
 import '@ydinjs/material-x/side-sheet/side-sheet.js';
+import { moveTo, stopMovement } from './movement.ts';
+import { opensElsewhere } from './opens-elsewhere.ts';
 import { START_ID } from './page-start.ts';
 import { showCurrentPage } from './show-current-page.ts';
 
@@ -60,13 +62,7 @@ export function createTreeSheet(
     const link = (event.target as Element).closest('a');
 
     // A link to another page, or one that opens elsewhere, is the browser's.
-    if (
-      link?.pathname !== location.pathname ||
-      event.ctrlKey ||
-      event.metaKey ||
-      event.shiftKey ||
-      event.altKey
-    ) {
+    if (link?.pathname !== location.pathname || opensElsewhere(event)) {
       return;
     }
 
@@ -75,7 +71,7 @@ export function createTreeSheet(
     // and the step then moves the place from which Tab goes on.
     sheet.close();
     keepPlace(document);
-    location.assign(link.hash || `#${START_ID}`);
+    moveTo(link.hash || `#${START_ID}`);
   });
   wide.addEventListener('change', () => {
     if (wide.matches && nav.parentElement === sheet) {
@@ -99,6 +95,8 @@ export function createTreeSheet(
       tree.open = false;
     }
 
+    // The sheet opens over the page at the place that the reader sees.
+    stopMovement();
     // Read before the lock, which takes the scrollbar away.
     const { clientWidth } = root;
     root.classList.add(LOCKED_CLASS);

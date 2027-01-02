@@ -1,0 +1,23 @@
+/**
+ * Run from packages/site, as tests/reload.ts beside its support files, on a built site: node tests/reload.ts.
+ * Its question and its output are in ../checks/reload.txt. SITE_ENGINE is the engine.
+ */
+import { serveSite } from './support/serve.ts';
+import { DIST, ENGINE, launchBrowser } from './support/site.ts';
+import { openWithImages } from './support/open-with-images.ts';
+const b = await launchBrowser(); const s = await serveSite(DIST);
+for (const variant of ['as is','C']) for (const way of ['reload','reload','return']) {
+  const page = await openWithImages(b, s, 'components/buttons', 390, 844);
+  await page.context().addInitScript(() => { const T = (window as any).T = [] as any[]; let last = -1; const f = () => { if (scrollY !== last) { last = scrollY; T.push([Math.round(performance.now()), scrollY]); } requestAnimationFrame(f); }; f(); const L = (n: string) => () => T.push(n + scrollY); document.addEventListener('readystatechange', () => T.push(document.readyState + scrollY)); document.addEventListener('DOMContentLoaded', L('DCL')); addEventListener('load', L('load')); addEventListener('scroll', L('scroll')); addEventListener('scrollend', () => T.push('end' + scrollY + JSON.stringify(history.state))); });
+  await page.context().addInitScript((v) => { if (v === 'as is') return;
+    const again = () => { const p = (history.state as any)?.place; if (p !== undefined) scrollTo(0, p); }; document.addEventListener('DOMContentLoaded', again); addEventListener('load', again); }, variant);
+  await page.goto(s.url + 'material-x/components/buttons/?x#tokens'); await page.waitForTimeout(800);
+  const y = Math.round(await page.evaluate(() => scrollY)) + 400;
+  if (way !== 'plain reload') await page.evaluate(() => { history.replaceState({ place: scrollY }, ''); history.scrollRestoration = 'manual'; });
+  await page.evaluate((y) => scrollTo(0, y), y); await page.waitForTimeout(500);
+  if (way.includes('reload')) await page.reload(); else { await page.goto(s.url + 'material-x/'); await page.goBack(); }
+  await page.waitForTimeout(1500);
+  console.log(ENGINE, variant, way, 'want', y, JSON.stringify(await page.evaluate(() => [(window as any).T, history.state, history.scrollRestoration])));
+  await page.context().close();
+}
+await b.close(); await s.close(); process.exit(0);
