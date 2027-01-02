@@ -1,0 +1,32 @@
+// Takes each repair out of the built site in turn and runs the rows that must then fail.
+// Run in packages/site after a build of the site, from a copy of this file there: BUILD=<a copy of dist> CONFIG=<a Vitest config whose global setup builds nothing> node part-3-mutate.ts [first] [last]
+import { execFileSync, spawnSync } from 'node:child_process';
+import { readdir, readFile, writeFile } from 'node:fs/promises';
+
+const { BUILD, CONFIG } = process.env;
+const [first = 0, last = Infinity] = process.argv.slice(2).map(Number);
+const mutations: ReadonlyArray<readonly [name: string, rows: string, from: string | RegExp, to: string]> = [
+  ["the size chart's names do not widen their columns", 'ET5', 'grid-template-columns:minmax(auto,1fr)', 'grid-template-columns:minmax(0,1fr)'],
+  ["the closing band's column is as wide as its content", 'ET5', /(\.home-closing\{[^}]*?)grid-template-columns:minmax\(0,1fr\);/gu, '$1'],
+  ["the spec band's column is as wide as its content", 'ET5', /(div:first-child\{)grid-template-columns:minmax\(0,1fr\);/gu, '$1'],
+  ["the facts card's column is as wide as its content", 'ET5', /(\.component-header\{[^}]*?)grid-template-columns:minmax\(0,1fr\);/gu, '$1'],
+  ['main hides what does not fit, in place of the title, count and variants repairs', 'ET[125]', /main :is\(h1,h2,h3\)\{overflow-wrap:break-word\}/gu, 'main{overflow-x:hidden}'],
+  ["the size chart's names have a margin and a padding", 'ET5', /(size-chart\{[^}]*?\}?[^}]*\}&? ?code\{)/gu, '$1margin-inline:-4px;padding-inline:min(4px,100%);'],
+  ["the table's rows are a grid of two columns", 'ET11', '.home-packages tbody tr{border-block-start', '.home-packages tbody tr{display:grid!important;grid-template-columns:minmax(0,1fr) auto}.home-packages tbody tr :is(th,td:nth-of-type(2)){order:0!important}.home-packages tbody tr td:nth-of-type(1){grid-column:1/-1;grid-row:2}.home-packages tbody tr{border-block-start'],
+  ["the fade's rule is in the shared sheet alone", 'PC3', /<style>\s*@media \(prefers-reduced-motion: no-preference\) \{\s*@view-transition[\s\S]*?<\/style>/gu, ''],
+];
+const files = (await readdir('dist', { recursive: true })).filter((file) => /\.(?:css|html|js)$/u.test(file) && !file.startsWith('pagefind'));
+
+for (const [name, rows, from, to] of mutations.slice(first, last)) {
+  const changed: string[] = [];
+  for (const file of files) {
+    const text = await readFile('dist/' + file, 'utf8');
+    const next = text.replaceAll(from, to);
+    if (next !== text) { changed.push(file); await writeFile('dist/' + file, next); }
+  }
+  if (!changed.length) { console.log('NOT FOUND', name); continue; }
+  const { stdout, stderr } = spawnSync('aube', ['exec', 'vitest', 'run', '-c', CONFIG!, 'tests/rows/enlarged-text.node.test.ts', 'tests/rows/page-change.node.test.ts', '-t', rows], { encoding: 'utf8', env: { ...process.env, NO_COLOR: '1' } });
+  const failed = new Set([...(stdout + stderr).matchAll(/FAIL .*?:\d+ > (.*)/gu)].map(([, row]) => row));
+  console.log((failed.size ? 'CAUGHT ' : 'MISSED ') + name + ' (' + changed.length + ' files; ' + rows + ')\n   ' + (/Tests .*/u.exec(stdout)?.[0] ?? 'NO RESULT') + '\n   ' + [...failed].join('\n   '));
+  for (const file of changed) execFileSync('cp', [BUILD + '/' + file, 'dist/' + file]);
+}

@@ -2,7 +2,7 @@
 
 The implementer's report for [#1339](https://github.com/ausginer/material-x/issues/1339) r1, on `repo/enlarged-text-1` from `7fbba234d`, 2026-12-31. The [plan](enlarged-text-plan.md) has the approach, and [`repo:RD-292`](../decisions/RD-292.md) the properties.
 
-**The second part is [below](#the-second-part),** and it changes some of what the first one says.
+**The second part is [below](#the-second-part), and so is [the third](#the-third-part).** Each changes some of what the parts before it say.
 
 ## What is done
 
@@ -72,3 +72,29 @@ All in Chromium.
 - **#1324 with #1367:** none.
 
 **Not read:** a real phone, and the second part in Firefox and WebKit.
+
+## The third part
+
+On 2027-01-02, for #1339 r4, after the [feature proof](../reviews/enlarged-text-1/feature-proof-claude.md) at `56a1ad94c`. `main` is merged up to `3d36aef06`, and the code is `8d637b7e9`.
+
+- **The fade's rule is in a `<style>` in the `<head>` of `Page.astro`,** and no longer in `chrome.styles.css`. The shared sheet is still a file, of 4,256 bytes.
+- **The names of the size chart** have no margin and no padding.
+- **A row of the table of packages** wraps under 840px, so a badge that doesn't fit beside the name is under it.
+- **The comment on the buttons' height** names `chrome.styles.css`, and `CoverageGlyphs.astro` is formatted.
+
+### The rows
+
+- **ET5 reads each line of text** in Home's bands and in the facts card, with the limits of property 2, and the space between two names of the size chart, also at 340px with the text at 200%.
+- **It found a word that the reading of boxes had missed:** _m3.material.io_ in the facts card ends 3.4px into the padding at 320px and 200%. The architect [ruled](enlarged-text-plan.md#rulings-on-the-feature-proof) that it stays, with a limit of 4px.
+- **ET11 is witness 11.** Witness 12 is PC3, in `page-change.node.test.ts`, beside the rows PC2.
+
+### Readings
+
+- **[The mutations](checks/part-3-mutations.txt)** of witnesses 5, 11 and 12, in Chromium: each of eight fails a row.
+- **[Home at its own size](checks/part-3-own-size.txt), witness 9,** in the three engines: no line of text differs. The size chart moves by up to 3.23px at 1200px and 1.67px at 1224px, and by nothing over 0.2px at 1250px.
+- **[The fade](checks/part-3-cross-fade.txt):** the rows PC2 pass 20 times in a row in Chromium, and once in WebKit.
+- **The site's whole suite,** in Chromium, on a machine with a load of about 45: 1525 of 1530 rows pass. Five failed on a limit of time:
+  - **PL-7,** _should serialize the site to the same bytes with the network available_, reached its 240 seconds. It passed in a run of the snapshot's file with PL-7 alone.
+  - **Four rows of FN3,** the text within 1 s with scripts disabled. They passed in three more runs on this branch and in three on a build of `main`'s site, in turn, with a load of 33 to 38.
+
+**Not read:** a real phone, and the new rows in Firefox and WebKit.

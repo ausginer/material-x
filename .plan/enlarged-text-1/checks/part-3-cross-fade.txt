@@ -1,0 +1,4 @@
+The rows PC2 on the build of 8d637b7e9, 2027-01-02. The shared sheet is a file there, Page.*.css, of 4,256 bytes.
+
+Chromium: 20 runs in a row, each with its 3 rows passed, with a load of 19 to 23 on 12 processors.
+WebKit: one run, with its 3 rows passed.
