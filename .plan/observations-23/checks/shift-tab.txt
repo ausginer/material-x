@@ -1,0 +1,207 @@
+Read 2027-01-02 by the architect at cd950d10b, in Playwright's three engines, for what the recheck of #1195 saw beside the unit:
+in Firefox, Shift+Tab in the full-screen mx-search-view goes from the page's start back to the field, and not to the last result.
+
+It isn't a fault of the view, and no finding is registered. The skip comes only from how Playwright sends a key.
+
+- When the focus leaves the page, a person's next key goes to Firefox's toolbar (part 3). Playwright sends its next key to the page, which has no focus
+  then ("body"), and Firefox goes on at the input of the shadow tree. It does so in both directions, and passes over every stop on the way.
+- A plain shadow tree with an input before its slot does the same, without a component and without a dialog (parts 1 and 2).
+- When Firefox gives the focus back to the page from its toolbar, backward, the last result gets it, and the next keys reach every stop (part 3).
+- From an element after it in the page, Shift+Tab is right in the three engines, also for list items with actions and for mx-bottom-sheet (part 2).
+
+A test that presses Tab past the end of the page in Firefox doesn't read what a person gets.
+
+"host" and "dialog" are the native dialog, "body" a page without a focus, "r1" to "r3", "i1" and "i2" the results, "[...]" an element of Firefox's toolbar.
+An input in the view or in the plain tree is "Field".
+
+##### 1. Keys that Playwright sends, in a page and in a frame: ../probes/shift-tab-page.mjs.txt #####
+
+#### firefox 159.0
+page | view | Shift+Tab | Field > Back > host > body > Field > Back > host > body > Field > Back
+page | view | Tab | Field > Clear > r1 > r2 > r3 > r3 > body > Field > Clear > r1
+page | view | from a result, Shift+Tab | r2 > r1 > Clear > Field > Back > host
+page | view docked | Shift+Tab | Field > Back > host > body > Field > Back > host > body > Field > Back
+page | view docked | Tab | Field > Clear > r1 > r2 > r3 > r3 > body > Field > Clear > r1
+page | view list | Shift+Tab | Field > Back > host > body > Field > Back > host > body > Field > Back
+page | view list | Tab | Field > Clear > i1 > i1 > body > Field > Clear > i1 > body > Field
+page | view list | from a result, Shift+Tab | i1 > Clear > Field > Back > host > body
+page | view bare | Shift+Tab | Field > host > body > Field > host > body > Field > host > body > Field
+page | view bare | Tab | Field > r1 > r2 > r3 > r3 > body > Field > r1 > r2 > r3
+page | raw,delegates | Shift+Tab | Field > Back > dialog > body > Field > Back > dialog > body > Field > Back
+page | raw,delegates | Tab | Field > Clear > r1 > r2 > r3 > r3 > body > Field > Clear > r1
+page | raw | Shift+Tab | Field > Back > dialog > body > Field > Back > dialog > body > Field > Back
+page | raw | Tab | Field > Clear > r1 > r2 > r3 > r3 > body > Field > Clear > r1
+page | raw,delegates,noautofocus | Shift+Tab | Field > Back > dialog > body > Field > Back > dialog > body > Field > Back
+page | raw,delegates,noautofocus | Tab | Field > Clear > r1 > r2 > r3 > r3 > body > Field > Clear > r1
+page | raw,delegates,nonmodal | Shift+Tab | Field > Back > dialog > opener > body > Field > Back > dialog > opener > body
+page | raw,delegates,nonmodal | Tab | Field > Clear > r1 > r2 > r3 > r3 > body > Field > Clear > r1
+page | raw,delegates,nodialog | Shift+Tab | Field > Back > opener > body > Field > Back > opener > body > Field > Back
+page | raw,delegates,nodialog | Tab | Field > Clear > r1 > r2 > r3 > r3 > body > Field > Clear > r1
+page | raw,nodialog | Shift+Tab | Field > Back > opener > body > Field > Back > opener > body > Field > Back
+page | raw,nodialog | Tab | Field > Clear > r1 > r2 > r3 > r3 > body > Field > Clear > r1
+page | raw,delegates,contents | Shift+Tab | Field > Back > dialog > body > Field > Back > dialog > body > Field > Back
+page | raw,delegates,contents | Tab | Field > Clear > r1 > r2 > r3 > r3 > body > Field > Clear > r1
+page | raw,delegates,noinput | Shift+Tab | dialog > body > r3 > r2 > r1 > Clear > Back > dialog > body > r3
+page | raw,delegates,noinput | Tab | dialog > Back > Clear > r1 > r2 > r3 > r3 > body > dialog > Back
+page | raw,delegates,visible | Shift+Tab | Field > Back > dialog > body > Field > Back > dialog > body > Field > Back
+page | raw,delegates,visible | Tab | Field > Clear > r1 > r2 > r3 > r3 > body > Field > Clear > r1
+frame | view | Shift+Tab | Field > Back > host > body > Field > Back > host > body > Field > Back
+frame | view | Tab | Field > Clear > r1 > r2 > r3 > r3 > body > Field > Clear > r1
+frame | view | from a result, Shift+Tab | r2 > r1 > Clear > Field > Back > host
+frame | view docked | Shift+Tab | Field > Back > host > body > Field > Back > host > body > Field > Back
+frame | view docked | Tab | Field > Clear > r1 > r2 > r3 > r3 > body > Field > Clear > r1
+frame | view list | Shift+Tab | Field > Back > host > body > Field > Back > host > body > Field > Back
+frame | view list | Tab | Field > Clear > i1 > i1 > body > Field > Clear > i1 > i1 > body
+frame | view list | from a result, Shift+Tab | i1 > Clear > Field > Back > host > body
+frame | view bare | Shift+Tab | Field > host > body > Field > host > body > Field > host > body > Field
+frame | view bare | Tab | Field > r1 > r2 > r3 > r3 > body > Field > r1 > r2 > r3
+frame | raw,delegates | Shift+Tab | Field > Back > dialog > body > Field > Back > dialog > body > Field > Back
+frame | raw,delegates | Tab | Field > Clear > r1 > r2 > r3 > r3 > body > Field > Clear > r1
+#### chromium 158.0.8127.18
+page | view | Shift+Tab | Field > Back > body > r3 > r2 > r1 > Clear > Field > Back > body
+page | view | Tab | Field > Clear > r1 > r2 > r3 > body > Back > Field > Clear > r1
+page | view | from a result, Shift+Tab | r2 > r1 > Clear > Field > Back > body
+page | view docked | Shift+Tab | Field > Back > body > r3 > r2 > r1 > Clear > Field > Back > body
+page | view docked | Tab | Field > Clear > r1 > r2 > r3 > body > Back > Field > Clear > r1
+page | view list | Shift+Tab | Field > Back > body > i1 > Clear > Field > Back > body > i1 > Clear
+page | view list | Tab | Field > Clear > i1 > body > Back > Field > Clear > i1 > body > Back
+page | view list | from a result, Shift+Tab | i1 > Clear > Field > Back > body > i1
+page | view bare | Shift+Tab | Field > body > r3 > r2 > r1 > Field > body > r3 > r2 > r1
+page | view bare | Tab | Field > r1 > r2 > r3 > body > Field > r1 > r2 > r3 > body
+page | raw,delegates | Shift+Tab | Field > Back > body > r3 > r2 > r1 > Clear > Field > Back > body
+page | raw,delegates | Tab | Field > Clear > r1 > r2 > r3 > body > Back > Field > Clear > r1
+page | raw | Shift+Tab | Field > Back > body > r3 > r2 > r1 > Clear > Field > Back > body
+page | raw | Tab | Field > Clear > r1 > r2 > r3 > body > Back > Field > Clear > r1
+page | raw,delegates,noautofocus | Shift+Tab | Field > Back > body > r3 > r2 > r1 > Clear > Field > Back > body
+page | raw,delegates,noautofocus | Tab | Field > Clear > r1 > r2 > r3 > body > Back > Field > Clear > r1
+page | raw,delegates,nonmodal | Shift+Tab | Field > Back > opener > body > r3 > r2 > r1 > Clear > Field > Back
+page | raw,delegates,nonmodal | Tab | Field > Clear > r1 > r2 > r3 > body > opener > Back > Field > Clear
+page | raw,delegates,nodialog | Shift+Tab | Field > Back > opener > body > r3 > r2 > r1 > Clear > Field > Back
+page | raw,delegates,nodialog | Tab | Field > Clear > r1 > r2 > r3 > body > opener > Back > Field > Clear
+page | raw,nodialog | Shift+Tab | Field > Back > opener > body > r3 > r2 > r1 > Clear > Field > Back
+page | raw,nodialog | Tab | Field > Clear > r1 > r2 > r3 > body > opener > Back > Field > Clear
+page | raw,delegates,contents | Shift+Tab | Field > Back > body > r3 > r2 > r1 > Clear > Field > Back > body
+page | raw,delegates,contents | Tab | Field > Clear > r1 > r2 > r3 > body > Back > Field > Clear > r1
+page | raw,delegates,noinput | Shift+Tab | Back > body > r3 > r2 > r1 > Clear > Back > body > r3 > r2
+page | raw,delegates,noinput | Tab | Back > Clear > r1 > r2 > r3 > body > Back > Clear > r1 > r2
+page | raw,delegates,visible | Shift+Tab | Field > Back > body > r3 > r2 > r1 > Clear > Field > Back > body
+page | raw,delegates,visible | Tab | Field > Clear > r1 > r2 > r3 > body > Back > Field > Clear > r1
+frame | view | Shift+Tab | Field > Back > body > r3 > r2 > r1 > Clear > Field > Back > body
+frame | view | Tab | Field > Clear > r1 > r2 > r3 > body > Back > Field > Clear > r1
+frame | view | from a result, Shift+Tab | r2 > r1 > Clear > Field > Back > body
+frame | view docked | Shift+Tab | Field > Back > body > r3 > r2 > r1 > Clear > Field > Back > body
+frame | view docked | Tab | Field > Clear > r1 > r2 > r3 > body > Back > Field > Clear > r1
+frame | view list | Shift+Tab | Field > Back > body > i1 > Clear > Field > Back > body > i1 > Clear
+frame | view list | Tab | Field > Clear > i1 > body > Back > Field > Clear > i1 > body > Back
+frame | view list | from a result, Shift+Tab | i1 > Clear > Field > Back > body > i1
+frame | view bare | Shift+Tab | Field > body > r3 > r2 > r1 > Field > body > r3 > r2 > r1
+frame | view bare | Tab | Field > r1 > r2 > r3 > body > Field > r1 > r2 > r3 > body
+frame | raw,delegates | Shift+Tab | Field > Back > body > r3 > r2 > r1 > Clear > Field > Back > body
+frame | raw,delegates | Tab | Field > Clear > r1 > r2 > r3 > body > Back > Field > Clear > r1
+#### webkit 27.2
+page | view | Shift+Tab | Field > Back > host > body > r3 > r2 > r1 > Clear > Field > Back
+page | view | Tab | Field > Clear > r1 > r2 > r3 > body > host > Back > Field > Clear
+page | view | from a result, Shift+Tab | r2 > r1 > Clear > Field > Back > host
+page | view docked | Shift+Tab | Field > Back > host > body > r3 > r2 > r1 > Clear > Field > Back
+page | view docked | Tab | Field > Clear > r1 > r2 > r3 > body > host > Back > Field > Clear
+page | view list | Shift+Tab | Field > Back > host > body > i1 > Clear > Field > Back > host > body
+page | view list | Tab | Field > Clear > i1 > body > host > Back > Field > Clear > i1 > body
+page | view list | from a result, Shift+Tab | i1 > Clear > Field > Back > host > body
+page | view bare | Shift+Tab | Field > host > body > r3 > r2 > r1 > Field > host > body > r3
+page | view bare | Tab | Field > r1 > r2 > r3 > body > host > Field > r1 > r2 > r3
+page | raw,delegates | Shift+Tab | Field > Back > dialog > body > r3 > r2 > r1 > Clear > Field > Back
+page | raw,delegates | Tab | Field > Clear > r1 > r2 > r3 > body > dialog > Back > Field > Clear
+page | raw | Shift+Tab | Field > Back > dialog > body > r3 > r2 > r1 > Clear > Field > Back
+page | raw | Tab | Field > Clear > r1 > r2 > r3 > body > dialog > Back > Field > Clear
+page | raw,delegates,noautofocus | Shift+Tab | Field > Back > dialog > body > r3 > r2 > r1 > Clear > Field > Back
+page | raw,delegates,noautofocus | Tab | Field > Clear > r1 > r2 > r3 > body > dialog > Back > Field > Clear
+page | raw,delegates,nonmodal | Shift+Tab | Field > Back > dialog > opener > body > r3 > r2 > r1 > Clear > Field
+page | raw,delegates,nonmodal | Tab | Field > Clear > r1 > r2 > r3 > body > opener > dialog > Back > Field
+page | raw,delegates,nodialog | Shift+Tab | Field > Back > opener > body > r3 > r2 > r1 > Clear > Field > Back
+page | raw,delegates,nodialog | Tab | Field > Clear > r1 > r2 > r3 > body > opener > Back > Field > Clear
+page | raw,nodialog | Shift+Tab | Field > Back > opener > body > r3 > r2 > r1 > Clear > Field > Back
+page | raw,nodialog | Tab | Field > Clear > r1 > r2 > r3 > body > opener > Back > Field > Clear
+page | raw,delegates,contents | Shift+Tab | Field > Back > dialog > body > r3 > r2 > r1 > Clear > Field > Back
+page | raw,delegates,contents | Tab | Field > Clear > r1 > r2 > r3 > body > dialog > Back > Field > Clear
+page | raw,delegates,noinput | Shift+Tab | dialog > body > r3 > r2 > r1 > Clear > Back > dialog > body > r3
+page | raw,delegates,noinput | Tab | dialog > Back > Clear > r1 > r2 > r3 > body > dialog > Back > Clear
+page | raw,delegates,visible | Shift+Tab | Field > Back > dialog > body > r3 > r2 > r1 > Clear > Field > Back
+page | raw,delegates,visible | Tab | Field > Clear > r1 > r2 > r3 > body > dialog > Back > Field > Clear
+frame | view | Shift+Tab | Field > Back > host > body > r3 > r2 > r1 > Clear > Field > Back
+frame | view | Tab | Field > Clear > r1 > r2 > r3 > body > host > Back > Field > Clear
+frame | view | from a result, Shift+Tab | r2 > r1 > Clear > Field > Back > host
+frame | view docked | Shift+Tab | Field > Back > host > body > r3 > r2 > r1 > Clear > Field > Back
+frame | view docked | Tab | Field > Clear > r1 > r2 > r3 > body > host > Back > Field > Clear
+frame | view list | Shift+Tab | Field > Back > host > body > i1 > Clear > Field > Back > host > body
+frame | view list | Tab | Field > Clear > i1 > body > host > Back > Field > Clear > i1 > body
+frame | view list | from a result, Shift+Tab | i1 > Clear > Field > Back > host > body
+frame | view bare | Shift+Tab | Field > host > body > r3 > r2 > r1 > Field > host > body > r3
+frame | view bare | Tab | Field > r1 > r2 > r3 > body > host > Field > r1 > r2 > r3
+frame | raw,delegates | Shift+Tab | Field > Back > dialog > body > r3 > r2 > r1 > Clear > Field > Back
+frame | raw,delegates | Tab | Field > Clear > r1 > r2 > r3 > body > dialog > Back > Field > Clear
+
+##### 2. From an element after it in the page: ../probes/shift-tab-into.mjs.txt #####
+
+#### firefox 159.0
+own, slot | Shift+Tab: after > s2 > s1 > Field > before > body > Field > before | Tab: before > Field > s1 > s2 > after > after > body > Field
+slot alone | Shift+Tab: after > s2 > s1 > before > body > after > s2 > s1 | Tab: before > s1 > s2 > after > after > body > before > s1
+slot, own | Shift+Tab: after > Field > s2 > s1 > before > body > Field > s2 | Tab: before > s1 > s2 > Field > after > after > body > Field
+own, slot, own | Shift+Tab: after > Field2 > s2 > s1 > Field > before > body > Field | Tab: before > Field > s1 > s2 > Field2 > after > after > body
+own tabindex 0, slot | Shift+Tab: after > s2 > s1 > Field > before > body > after > s2 | Tab: before > Field > s1 > s2 > after > after > body > before
+own with no focus, slot | Shift+Tab: after > s2 > s1 > before > body > after > s2 > s1 | Tab: before > s1 > s2 > after > after > body > before > s1
+own in its own shadow tree, slot | Shift+Tab: after > s2 > s1 > Field > before > body > Field > before | Tab: before > Field > s1 > s2 > after > after > body > Field
+own, slot in a nested element | Shift+Tab: after > s2 > s1 > Field > before > body > Field > before | Tab: before > Field > s1 > s2 > after > after > body > Field
+own, slot in a scroller | Shift+Tab: after > s2 > s1 > scroller > Field > before > body > Field | Tab: before > Field > scroller > s1 > s2 > after > after > body
+list items with actions | Shift+Tab: after > act2b > act2a > item2 > act1b > act1a > item1 > before | Tab: before > item1 > act1a > act1b > item2 > act2a > act2b > after
+list link items with actions | Shift+Tab: after > act2b > act2a > item2 > act1b > act1a > item1 > before | Tab: before > item1 > act1a > act1b > item2 > act2a > act2b > after
+bottom sheet modal | Shift+Tab: s1 > sheet.host > body > s2 > s1 > sheet.host > body > s2 > s1 | Tab: s1 > s2 > s2 > body > sheet.host > s1 > s2 > body > sheet.host
+bottom sheet standard | Shift+Tab: after > s2 > s1 > sheet.host > before > body > after > s2 > s1 | Tab: s1 > s2 > after > after > body > before > sheet.host > s1 > s2
+#### chromium 158.0.8127.18
+own, slot | Shift+Tab: after > s2 > s1 > Field > before > body > after > s2 | Tab: before > Field > s1 > s2 > after > body > before > Field
+slot alone | Shift+Tab: after > s2 > s1 > before > body > after > s2 > s1 | Tab: before > s1 > s2 > after > body > before > s1 > s2
+slot, own | Shift+Tab: after > Field > s2 > s1 > before > body > after > Field | Tab: before > s1 > s2 > Field > after > body > before > s1
+own, slot, own | Shift+Tab: after > Field2 > s2 > s1 > Field > before > body > after | Tab: before > Field > s1 > s2 > Field2 > after > body > before
+own tabindex 0, slot | Shift+Tab: after > s2 > s1 > Field > before > body > after > s2 | Tab: before > Field > s1 > s2 > after > body > before > Field
+own with no focus, slot | Shift+Tab: after > s2 > s1 > before > body > after > s2 > s1 | Tab: before > s1 > s2 > after > body > before > s1 > s2
+own in its own shadow tree, slot | Shift+Tab: after > s2 > s1 > Field > before > body > after > s2 | Tab: before > Field > s1 > s2 > after > body > before > Field
+own, slot in a nested element | Shift+Tab: after > s2 > s1 > Field > before > body > after > s2 | Tab: before > Field > s1 > s2 > after > body > before > Field
+own, slot in a scroller | Shift+Tab: after > s2 > s1 > Field > before > body > after > s2 | Tab: before > Field > s1 > s2 > after > body > before > Field
+list items with actions | Shift+Tab: after > act2b > act2a > item2 > act1b > act1a > item1 > before | Tab: before > item1 > act1a > act1b > item2 > act2a > act2b > after
+list link items with actions | Shift+Tab: after > act2b > act2a > item2 > act1b > act1a > item1 > before | Tab: before > item1 > act1a > act1b > item2 > act2a > act2b > after
+bottom sheet modal | Shift+Tab: s1 > body > s2 > s1 > body > s2 > s1 > body > s2 | Tab: s1 > s2 > body > s1 > s2 > body > s1 > s2 > body
+bottom sheet standard | Shift+Tab: after > s2 > s1 > before > body > after > s2 > s1 > before | Tab: s1 > s2 > after > body > before > s1 > s2 > after > body
+#### webkit 27.2
+own, slot | Shift+Tab: after > s2 > s1 > Field > before > body > after > s2 | Tab: before > Field > s1 > s2 > after > body > before > Field
+slot alone | Shift+Tab: after > s2 > s1 > before > body > after > s2 > s1 | Tab: before > s1 > s2 > after > body > before > s1 > s2
+slot, own | Shift+Tab: after > Field > s2 > s1 > before > body > after > Field | Tab: before > s1 > s2 > Field > after > body > before > s1
+own, slot, own | Shift+Tab: after > Field2 > s2 > s1 > Field > before > body > after | Tab: before > Field > s1 > s2 > Field2 > after > body > before
+own tabindex 0, slot | Shift+Tab: after > s2 > s1 > Field > before > body > after > s2 | Tab: before > Field > s1 > s2 > after > body > before > Field
+own with no focus, slot | Shift+Tab: after > s2 > s1 > before > body > after > s2 > s1 | Tab: before > s1 > s2 > after > body > before > s1 > s2
+own in its own shadow tree, slot | Shift+Tab: after > s2 > s1 > Field > before > body > after > s2 | Tab: before > Field > s1 > s2 > after > body > before > Field
+own, slot in a nested element | Shift+Tab: after > s2 > s1 > Field > before > body > after > s2 | Tab: before > Field > s1 > s2 > after > body > before > Field
+own, slot in a scroller | Shift+Tab: after > s2 > s1 > Field > before > body > after > s2 | Tab: before > Field > s1 > s2 > after > body > before > Field
+list items with actions | Shift+Tab: after > act2b > act2a > item2 > act1b > act1a > item1 > before | Tab: before > item1 > act1a > act1b > item2 > act2a > act2b > after
+list link items with actions | Shift+Tab: after > act2b > act2a > item2 > act1b > act1a > item1 > before | Tab: before > item1 > act1a > act1b > item2 > act2a > act2b > after
+bottom sheet modal | Shift+Tab: s1 > sheet.host > body > s2 > s1 > sheet.host > body > s2 > s1 | Tab: s1 > s2 > body > sheet.host > s1 > s2 > body > sheet.host > s1
+bottom sheet standard | Shift+Tab: after > s2 > s1 > sheet.host > before > body > after > s2 > s1 | Tab: s1 > s2 > after > body > before > sheet.host > s1 > s2 > after
+
+##### 3. Keys sent to Firefox's window, with its toolbar: ../probes/shift-tab-toolbar.mjs.txt #####
+The way back from the toolbar isn't a key here. In this build the focus stays at the toolbar's last stop, with a display and without one. So the probe
+asks the focus manager for the page's last stop, or for its root, which is taken to be what Firefox does when a key leaves the toolbar. Each other step
+is a key. The toolbar's buttons are no stops (browser.toolbars.keyboard_navigation is off). Not read: the whole way by keys, and Firefox as Mozilla ships it.
+
+#### firefox 159.0 Firefox
+view | Shift+Tab | Field > Back > host > [urlbar-input] > (from the toolbar, backward) r3 > r2 > r1 > Clear > Field > Back > host > [urlbar-input]
+view | Tab | Field > Clear > r1 > r2 > r3 > [tablist-keyboard-focus-297931] > (from the toolbar, forward) html > host > Back > Field > Clear > r1 > r2 > r3 > [tablist-keyboard-focus-297931]
+view docked | Shift+Tab | Field > Back > host > [urlbar-input] > (from the toolbar, backward) r3 > r2 > r1 > Clear > Field > Back > host > [urlbar-input]
+view docked | Tab | Field > Clear > r1 > r2 > r3 > [tablist-keyboard-focus-297931] > (from the toolbar, forward) html > host > Back > Field > Clear > r1 > r2 > r3 > [tablist-keyboard-focus-297931]
+view list | Shift+Tab | Field > Back > host > [urlbar-input] > (from the toolbar, backward) i1 > Clear > Field > Back > host > [urlbar-input]
+view list | Tab | Field > Clear > i1 > [tablist-keyboard-focus-297931] > (from the toolbar, forward) html > host > Back > Field > Clear > i1 > [tablist-keyboard-focus-297931]
+view bare | Shift+Tab | Field > host > [urlbar-input] > (from the toolbar, backward) r3 > r2 > r1 > Field > host > [urlbar-input]
+view bare | Tab | Field > r1 > r2 > r3 > [tablist-keyboard-focus-297931] > (from the toolbar, forward) html > host > Field > r1 > r2 > r3 > [tablist-keyboard-focus-297931]
+raw,delegates | Shift+Tab | Field > Back > dialog > [urlbar-input] > (from the toolbar, backward) r3 > r2 > r1 > Clear > Field > Back > dialog > [urlbar-input]
+raw,delegates | Tab | Field > Clear > r1 > r2 > r3 > [tablist-keyboard-focus-297931] > (from the toolbar, forward) html > dialog > Back > Field > Clear > r1 > r2 > r3 > [tablist-keyboard-focus-297931]
+raw | Shift+Tab | Field > Back > dialog > [urlbar-input] > (from the toolbar, backward) r3 > r2 > r1 > Clear > Field > Back > dialog > [urlbar-input]
+raw | Tab | Field > Clear > r1 > r2 > r3 > [tablist-keyboard-focus-297931] > (from the toolbar, forward) html > dialog > Back > Field > Clear > r1 > r2 > r3 > [tablist-keyboard-focus-297931]
+raw,nodialog | Shift+Tab | Field > Back > opener > [urlbar-input] > (from the toolbar, backward) r3 > r2 > r1 > Clear > Field > Back > opener > [urlbar-input]
+raw,nodialog | Tab | Field > Clear > r1 > r2 > r3 > [tablist-keyboard-focus-297931] > (from the toolbar, forward) html > opener > Back > Field > Clear > r1 > r2 > r3 > [tablist-keyboard-focus-297931]
