@@ -1,0 +1,41 @@
+import { afterAll, describe, it } from 'vitest';
+import { server } from 'vitest/browser';
+import '../../src/button/icon-button.ts';
+import '../../src/icon/icon.ts';
+import '../../src/select/select.ts';
+import '../../src/text-field/multiline-text-field.ts';
+import '../../src/text-field/text-field.ts';
+import { nextPaint, settleAnimations } from '../browser.ts';
+import { enlargeText, restoreText } from '../enlarged-text.fixtures.ts';
+const rows: string[] = [];
+afterAll(() => { throw new Error('\n## geo\n' + rows.join('\n')); });
+const I = (s: string) => '<mx-icon slot="' + s + '">close</mx-icon>';
+const B = (s: string, z = '') => '<mx-icon-button slot="' + s + '" ' + (z ? 'size="' + z + '"' : '') + ' aria-label="c"><mx-icon>close</mx-icon></mx-icon-button>';
+const D = (s: string, w: number, h: number) => '<div slot="' + s + '" style="inline-size:' + w + 'px;block-size:' + h + 'px"></div>';
+const C: Record<string, (t: boolean) => string> = {
+  none: () => '', icons: (t) => I('lead') + (t ? I('trail') : ''), button: (t) => B('lead') + (t ? B('trail') : ''), xsmall: (t) => B('lead', 'xsmall') + (t ? B('trail', 'xsmall') : ''), medium: (t) => B('lead', 'medium') + (t ? B('trail', 'medium') : ''), large: (t) => B('lead', 'large'),
+  'two icons': (t) => I(t ? 'trail' : 'lead') + I(t ? 'trail' : 'lead'), 'two buttons': (t) => B(t ? 'trail' : 'lead') + B(t ? 'trail' : 'lead'), 'two boxes': (t) => D(t ? 'trail' : 'lead', 24, 24) + D(t ? 'trail' : 'lead', 24, 24), hidden: (t) => '<mx-icon-button hidden slot="' + (t ? 'trail' : 'lead') + '" aria-label="c"></mx-icon-button>',
+  'text': (t) => '<span slot="' + (t ? 'trail' : 'lead') + '" style="font-size:16px;line-height:20px">Show it</span>', img: (t) => '<img alt="" width="30" height="20" slot="' + (t ? 'trail' : 'lead') + '">', wide: (t) => D(t ? 'trail' : 'lead', 100, 30),
+};
+const S: Record<string, string> = { own: '', 'h100': 'block-size:100px', stretch: 'STRETCH', ch32: '--md-text-field-container-height:32px', ch40: '--md-text-field-container-height:40px', ch72: '--md-text-field-container-height:72px', ch120: '--md-text-field-container-height:120px', lh40: '--md-text-field-input-line-height:40px', is40: '--md-text-field-leading-icon-size:40px;--md-text-field-trailing-icon-size:40px', zoom: 'zoom:1.5', rtl: 'direction:rtl', auto: 'inline-size:auto;display:inline-grid', narrow: 'inline-size:120px' };
+const r = (n: number) => Math.round(n * 10) / 10;
+describe('geo', () => {
+  const pcs = server.browser === 'chromium' ? [100, 200] : [100];
+  for (const pc of pcs) for (const tag of ['mx-text-field', 'mx-multiline-text-field', 'mx-select']) for (const [sn, st] of Object.entries(S)) it([pc, tag, sn].join(), async () => {
+    if (pc !== 100) await enlargeText(pc);
+    for (const outlined of [false, true]) for (const label of [false, true]) for (const extra of [false, true]) for (const [cn, c] of Object.entries(C)) {
+      const f: any = document.createElement(tag); f.toggleAttribute('outlined', outlined); if (st.includes('rtl')) f.dir = 'rtl';
+      f.style.cssText = 'inline-size:300px;' + (st === 'STRETCH' ? '' : st);
+      f.innerHTML = (label ? '<span slot="label">Name</span>' : '') + c(tag !== 'mx-select') + (extra ? (tag === 'mx-select' ? '' : '<span slot="prefix">$</span>') + '<span slot="support">Support</span>' : '') + (tag === 'mx-select' ? '<mx-option>Ann</mx-option>' : '');
+      const w = document.createElement('div'); w.style.cssText = 'display:flex;position:absolute;top:0;left:0;align-items:' + (st === 'STRETCH' ? 'stretch;block-size:110px' : 'baseline');
+      const base = document.createElement('span'); base.textContent = 'x'; w.append(base, f); document.body.replaceChildren(w); f.value = 'Ann';
+      await nextPaint();
+      const o = f.shadowRoot.querySelector('.notched-outline').getBoundingClientRect();
+      const box = (e: Element | null) => { if (!e) return '-'; let q = e.getBoundingClientRect(); const b = e.shadowRoot?.querySelector('button'); if (b) q = b.getBoundingClientRect(); return [q.left - o.left, q.top - o.top, q.width, q.height].map(r).join(' '); };
+      const fb = f.getBoundingClientRect();
+      const out = ['c ' + [o.width, o.height].map(r).join(' '), 'f ' + [fb.width, fb.height].map(r).join(' '), 'base ' + r(base.getBoundingClientRect().top - o.top), 'in ' + box(f.shadowRoot.querySelector('.input')), ...[...f.children].filter((x) => x.slot).map((x) => x.slot + ' ' + box(x))];
+      rows.push('G|' + [server.browser, pc, tag, sn, outlined ? 'out' : 'fill', label ? 'label' : 'plain', extra ? 'extra' : '-', cn].join(',') + '|' + out.join(';'));
+    }
+    if (pc !== 100) await restoreText();
+  }, 180000);
+});
