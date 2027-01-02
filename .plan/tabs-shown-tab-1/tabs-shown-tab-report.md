@@ -6,9 +6,9 @@ Contract: [#1328](https://github.com/ausginer/material-x/issues/1328) at revisio
 
 [`useBarScroll.ts`](../../packages/material-x/src/tabs/hooks/useBarScroll.ts) gives `scrollTo` the place to which `scrollBy` would go. WebKit then also goes to the bar's start after a new first tab has joined. Why its `scrollBy` doesn't is still unknown.
 
-**A bar that the page makes scroll smoothly,** which the finding didn't read: in the three engines, in both directions, the bar reaches the new first tab, and a tab that the page selects 120ms into the scroll to another one. `scrollTo` and `scrollBy` differ only in the finding's case ([readings](checks/smooth.txt), [probe](probes/smooth.browser.test.ts.txt)).
+**A bar that the page makes scroll smoothly,** which the finding didn't read: in the three engines, in both directions, the bar reaches the new first tab. It also reaches a tab that the page selects 120ms into the scroll to another one, with one exception: in Firefox, right to left, the scroll had reached only 20px after those 120ms, and the tab ended cut off by 115px, by the older fault below. `scrollTo` and `scrollBy` differ only in the finding's case ([readings](checks/smooth.txt), [probe](probes/smooth.browser.test.ts.txt)).
 
-**An older fault in Firefox, not repaired:** when the page selects a second tab within about 80ms after the first, while the smooth scroll has just begun, the bar can stop where the second tab is cut off, by 8px to 160px. It happens with `scrollBy` as often as with `scrollTo`, never in Chromium or WebKit, and only where the page sets `scroll-behavior: smooth` on the part `bar`.
+**An older fault in Firefox, not repaired:** when the page selects a second tab while the smooth scroll to the first has just begun, the bar can stop where the second tab is cut off. No time after the first selection is safe, because a busy machine delays the start of the scroll. The cut has no known limit: the [feature proof](../reviews/tabs-shown-tab-1/feature-proof-claude.md#the-tab-that-firefox-leaves-cut-off) read up to 429px. It happens with `scrollBy` as often as with `scrollTo`, never in Chromium or WebKit, and only where the page sets `scroll-behavior: smooth` on the part `bar`.
 
 ## #1327: the tab asks for its container before it reports its selection
 
@@ -43,7 +43,7 @@ Twenty-six rows are new in the tabs' files, thirteen for each of the two element
 | Two fixed bars, and the page moves the slot and then selects the tab, in both ways (#1327) | Fail in the three engines |
 | Two fixed bars, and the page selects the tab and then moves the slot (#1327) | The `name` fails in the three engines, and the `<slot>` element in Firefox |
 | The slot comes from a plain element | Fails in the three engines |
-| A tab that the page adds selected, as markup: two in fixed bars and one in a scrolled bar | Pass. They are a guard, and fail when the tab announces itself before its first connection |
+| A tab that the page adds selected, as markup: two in fixed bars and one in a scrolled bar | Pass. They are a guard. Four of the six fail when the tab announces itself before its first connection. The two whose markup has `slot` after `selected` fail only when a change of `slot` also no longer ends the motion |
 
 The tabs' three behavior files, unmutated ([readings](checks/rows.txt), [script](probes/run.mjs)):
 
@@ -62,8 +62,8 @@ Failing rows of the same three files ([readings](checks/mutations.txt)):
 | Mutation | Failing rows |
 | --- | --: |
 | The source of `2992e0828` | 12 in Chromium, 14 in Firefox, 18 in WebKit |
-| The tab doesn't announce itself before its selection | 24, some of #1281's among them |
-| The tab announces itself before its first connection too | 8: the guard, and older rows of a declarative root |
+| The tab announces itself before its first connection, and not before a later selection | 24: the 8 of the next row, and 16 that fail without the later announcement alone, some of #1281's among them |
+| The tab announces itself before its first connection too | 8: four of the guard's six, and four older rows of a declarative root |
 | The tab's motion goes on when its container releases it | 2 in Chromium and WebKit, 4 in Firefox: the selection before the move |
 | The tab's motion goes on when its `slot` attribute moves it | 2: another slot of the same bar |
 | The bar reads the property of a tab that joins, and not its state | 16 |
