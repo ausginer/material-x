@@ -1,0 +1,34 @@
+probes/rest.mjs.txt: a bar at rest, and the page selects another tab in view. 2027-01-02, 66ff01abb's source.
+For each of mx-tabs and mx-link-tabs, in both directions, with the bar at its start, in its middle and at its end: 12 cases.
+"smooth" and "none" are the page's scroll-behavior on the part bar. Each place is the distance from the bar's place before the selection.
+"calls" are the bar's scrollTo calls, "sync" the place right after the selection, "events" the events and the IntersectionObserver's reports,
+"frames" the places that the frames of 600ms read, and "times" a ScrollTimeline's readings in them ("undefined" where there is none).
+
+firefox smooth main {"calls":["0.00-"],"sync":"0.00","events":[],"frames":["0.00"],"times":["undefined"]}  <=  all 12 cases
+firefox smooth repair {"calls":["-1.00instant","1.00instant","0.00instant"],"sync":"0.00","events":["scroll:0.00","scrollend:0.00"],"frames":["0.00"],"times":["undefined"]}  <=  all 12 cases
+firefox none main {"calls":["0.00-"],"sync":"0.00","events":[],"frames":["0.00"],"times":["undefined"]}  <=  all 12 cases
+firefox none repair {"calls":["0.00-"],"sync":"0.00","events":[],"frames":["0.00"],"times":["undefined"]}  <=  all 12 cases
+chromium smooth main {"calls":["0.00-"],"sync":"0.00","events":[],"frames":["0.00"],"times":["0.000"]}  <=  tabs/ltr/start tabs/rtl/start link-tabs/ltr/start link-tabs/rtl/start
+chromium smooth main {"calls":["0.00-"],"sync":"0.00","events":[],"frames":["0.00"],"times":["36.390"]}  <=  tabs/ltr/middle tabs/rtl/middle link-tabs/ltr/middle link-tabs/rtl/middle
+chromium smooth main {"calls":["0.00-"],"sync":"0.00","events":[],"frames":["0.00"],"times":["100.000"]}  <=  tabs/ltr/end tabs/rtl/end link-tabs/ltr/end link-tabs/rtl/end
+chromium smooth repair {"calls":["-1.00instant","1.00instant","0.00instant"],"sync":"0.00","events":["scroll:0.00","scrollend:0.00"],"frames":["0.00"],"times":["0.000"]}  <=  tabs/ltr/start tabs/rtl/start link-tabs/ltr/start link-tabs/rtl/start
+chromium smooth repair {"calls":["-1.00instant","1.00instant","0.00instant"],"sync":"0.00","events":["scroll:0.00","scrollend:0.00"],"frames":["0.00"],"times":["36.390"]}  <=  tabs/ltr/middle tabs/rtl/middle link-tabs/ltr/middle link-tabs/rtl/middle
+chromium smooth repair {"calls":["-1.00instant","1.00instant","0.00instant"],"sync":"0.00","events":["scroll:0.00","scrollend:0.00"],"frames":["0.00"],"times":["100.000"]}  <=  tabs/ltr/end tabs/rtl/end link-tabs/ltr/end link-tabs/rtl/end
+chromium none main {"calls":["0.00-"],"sync":"0.00","events":[],"frames":["0.00"],"times":["0.000"]}  <=  tabs/ltr/start tabs/rtl/start link-tabs/ltr/start link-tabs/rtl/start
+chromium none main {"calls":["0.00-"],"sync":"0.00","events":[],"frames":["0.00"],"times":["36.390"]}  <=  tabs/ltr/middle tabs/rtl/middle link-tabs/ltr/middle link-tabs/rtl/middle
+chromium none main {"calls":["0.00-"],"sync":"0.00","events":[],"frames":["0.00"],"times":["100.000"]}  <=  tabs/ltr/end tabs/rtl/end link-tabs/ltr/end link-tabs/rtl/end
+chromium none repair {"calls":["0.00-"],"sync":"0.00","events":[],"frames":["0.00"],"times":["0.000"]}  <=  tabs/ltr/start tabs/rtl/start link-tabs/ltr/start link-tabs/rtl/start
+chromium none repair {"calls":["0.00-"],"sync":"0.00","events":[],"frames":["0.00"],"times":["36.390"]}  <=  tabs/ltr/middle tabs/rtl/middle link-tabs/ltr/middle link-tabs/rtl/middle
+chromium none repair {"calls":["0.00-"],"sync":"0.00","events":[],"frames":["0.00"],"times":["100.000"]}  <=  tabs/ltr/end tabs/rtl/end link-tabs/ltr/end link-tabs/rtl/end
+webkit smooth main {"calls":["0.00-"],"sync":"0.00","events":[],"frames":["0.00"],"times":["0.000"]}  <=  tabs/ltr/start tabs/rtl/start link-tabs/ltr/start link-tabs/rtl/start
+webkit smooth main {"calls":["0.00-"],"sync":"0.00","events":[],"frames":["0.00"],"times":["33.179"]}  <=  tabs/ltr/middle tabs/rtl/middle link-tabs/ltr/middle link-tabs/rtl/middle
+webkit smooth main {"calls":["0.00-"],"sync":"0.00","events":[],"frames":["0.00"],"times":["100.000"]}  <=  tabs/ltr/end tabs/rtl/end link-tabs/ltr/end link-tabs/rtl/end
+webkit smooth repair {"calls":["-1.00instant","1.00instant","0.00instant"],"sync":"0.00","events":["scroll:0.00","scrollend:0.00"],"frames":["0.00"],"times":["0.000"]}  <=  tabs/ltr/start tabs/rtl/start link-tabs/ltr/start link-tabs/rtl/start
+webkit smooth repair {"calls":["-1.00instant","1.00instant","0.00instant"],"sync":"0.00","events":["scroll:0.00","scrollend:0.00"],"frames":["0.00"],"times":["33.179"]}  <=  tabs/ltr/middle tabs/rtl/middle link-tabs/ltr/middle link-tabs/rtl/middle
+webkit smooth repair {"calls":["-1.00instant","1.00instant","0.00instant"],"sync":"0.00","events":["scroll:0.00","scrollend:0.00"],"frames":["0.00"],"times":["100.000"]}  <=  tabs/ltr/end tabs/rtl/end link-tabs/ltr/end link-tabs/rtl/end
+webkit none main {"calls":["0.00-"],"sync":"0.00","events":[],"frames":["0.00"],"times":["0.000"]}  <=  tabs/ltr/start tabs/rtl/start link-tabs/ltr/start link-tabs/rtl/start
+webkit none main {"calls":["0.00-"],"sync":"0.00","events":[],"frames":["0.00"],"times":["33.179"]}  <=  tabs/ltr/middle tabs/rtl/middle link-tabs/ltr/middle link-tabs/rtl/middle
+webkit none main {"calls":["0.00-"],"sync":"0.00","events":[],"frames":["0.00"],"times":["100.000"]}  <=  tabs/ltr/end tabs/rtl/end link-tabs/ltr/end link-tabs/rtl/end
+webkit none repair {"calls":["0.00-"],"sync":"0.00","events":[],"frames":["0.00"],"times":["0.000"]}  <=  tabs/ltr/start tabs/rtl/start link-tabs/ltr/start link-tabs/rtl/start
+webkit none repair {"calls":["0.00-"],"sync":"0.00","events":[],"frames":["0.00"],"times":["33.179"]}  <=  tabs/ltr/middle tabs/rtl/middle link-tabs/ltr/middle link-tabs/rtl/middle
+webkit none repair {"calls":["0.00-"],"sync":"0.00","events":[],"frames":["0.00"],"times":["100.000"]}  <=  tabs/ltr/end tabs/rtl/end link-tabs/ltr/end link-tabs/rtl/end

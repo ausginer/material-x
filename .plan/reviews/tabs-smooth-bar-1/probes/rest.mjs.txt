@@ -1,0 +1,26 @@
+import {serve,open} from './harness.mjs';
+const engine=process.argv[2]; const s=await serve();
+for (const css of ['::part(bar){scroll-behavior:smooth}','']) for (const variant of ['main','repair']) {
+  const {b,p}=await open(engine,s.url,{css,variant});
+  for (const kind of ['tabs','link-tabs']) for (const dir of ['ltr','rtl']) for (const where of ['start','middle','end']) {
+    const r=await p.evaluate(async({kind,dir,where})=>{
+      const {t,items,bar}=await make({kind,dir,selected:where==='end'?19:0});
+      if(where==='middle'){bar.scrollTo({left:dir==='rtl'?-500:500,behavior:'instant'}); await rest(bar);}
+      await wait(100);
+      const inView=items.map((c,i)=>[i,cut(bar,c)]).filter(([,c])=>c===0).map(([i])=>i);
+      const log=[]; const at=bar.scrollLeft; const rec=n=>e=>log.push(n+':'+(bar.scrollLeft-at).toFixed(2));
+      bar.addEventListener('scroll',rec('scroll')); bar.addEventListener('scrollend',rec('scrollend'));
+      document.addEventListener('scroll',rec('doc-scroll'),true); window.addEventListener('scroll',rec('win-scroll'),true);
+      const calls=[]; const to=bar.scrollTo.bind(bar); bar.scrollTo=o=>{calls.push((o.left-at).toFixed(2)+(o.behavior??'-'));to(o);};
+      const io=new IntersectionObserver(es=>{for(const e of es) log.push('io:'+e.intersectionRatio.toFixed(4));},{root:bar,threshold:Array.from({length:1001},(_,i)=>i/1000)});
+      const edge=items[inView[0]].shadowRoot.querySelector('.host'); io.observe(edge); const edge2=items[Math.max(0,inView[0]-1)].shadowRoot.querySelector('.host'); if(edge2!==edge) io.observe(edge2);
+      await frame(); await frame(); await wait(50); const first=log.length;
+      let tl=null; try{ tl=new ScrollTimeline({source:bar,axis:'x'}); }catch{}
+      const frames=new Set(), times=new Set(); let on=true; (async()=>{while(on){await frame(); frames.add((bar.scrollLeft-at).toFixed(2)); if(tl) times.add(String(tl.currentTime?.value?.toFixed?.(3)));}})();
+      await frame(); sel(items,inView[1]); const sync=(bar.scrollLeft-at).toFixed(2);
+      await wait(600); on=false; await frame(); io.disconnect(); const res={calls,sync,events:log.slice(first),frames:[...frames],times:[...times]}; t.remove(); return res; },{kind,dir,where});
+    console.log(engine,css?'smooth':'none  ',variant,kind,dir,where,JSON.stringify(r));
+  }
+  await b.close();
+}
+await s.close(); process.exit(0);

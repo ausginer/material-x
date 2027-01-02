@@ -1,0 +1,11 @@
+import {serve,open} from './harness.mjs';
+const s=await serve();
+for (const [name,css] of [['none',''],['proximity','scroll-snap-type:x proximity'],['mandatory','scroll-snap-type:x mandatory']]) {
+  const {b,p}=await open('firefox',s.url,{variant:'repair',css:'::part(bar){scroll-behavior:smooth;'+css+'} ::part(impl){scroll-snap-align:start}'});
+  let n=0,c=0,max=0; const where=[];
+  for (let g=0;g<20;g++) for (const [from,far] of [[0,19],[19,0]]) for (const dir of ['ltr','rtl']) for (const w of [{ms:20},{frames:1},{frames:2}]) {
+    const rs=await p.evaluate(async([a,w])=>Promise.all([0,1].map(()=>pair({...a,...w}))),[{from,far,next:from,dir,label:'Tab '},w]);
+    for (const r of rs) if(r.inView){n++; if(r.cut>=1){c++;max=Math.max(max,r.cut);where.push(JSON.stringify(w)+dir+from);}} }
+  console.log('firefox repair snap '+name+': '+c+'/'+n+' cut, max '+max+' '+where.join(' ')); await b.close();
+}
+await s.close(); process.exit(0);

@@ -1,0 +1,116 @@
+probes/mut.config.mts.txt, on tests/tabs/tabs.browser.test.ts at 9f441cddd, whose sources and rows are those of 66ff01abb. 2027-01-02.
+main: the bar's call of main. exact: the repair only where the distance is 0. left, right: the move away to that side only.
+noshift: the last move goes to the old place and not to the tab's. always: the repair without the condition on scroll-behavior.
+The first four run the rows of #1378, and the last two the whole file.
+
+=== firefox main exit 1 head 9f441cddd dirty [] mutated 1
+      1        × should show the whole fifth tab when the page selects it after one far along the bar, once the bar has moved by 100px 4148ms
+      1        × should show the whole fifth tab when the page selects it after one far along the bar, once the bar has moved by 100px 4752ms
+      1        × should show the whole first tab when the page selects it 20ms after one far along the bar, while the bar is still at its start 4561ms
+      1        × should show the whole first tab when the page selects it 20ms after one far along the bar, while the bar is still at its start 4907ms
+      1        × should show the whole last tab when the page selects it 20ms after one far along the bar, while the bar is still at its end 4700ms
+      1        × should show the whole last tab when the page selects it 20ms after one far along the bar, while the bar is still at its end 4709ms
+      1       Tests  6 failed | 130 skipped (136)
+      1 AssertionError: expected 105 to be +0 // Object.is equality
+      1 AssertionError: expected 116 to be +0 // Object.is equality
+      1 AssertionError: expected 120 to be +0 // Object.is equality
+      1 AssertionError: expected 128 to be +0 // Object.is equality
+      1 AssertionError: expected 146 to be +0 // Object.is equality
+      1 AssertionError: expected 8 to be +0 // Object.is equality
+=== firefox exact exit 1 head 9f441cddd dirty [] mutated 1
+      1        × should show the whole last tab when the page selects it 20ms after one far along the bar, while the bar is still at its end 3906ms
+      1        × should show the whole last tab when the page selects it 20ms after one far along the bar, while the bar is still at its end 4641ms
+      1       Tests  2 failed | 4 passed | 130 skipped (136)
+      1 AssertionError: expected 105 to be +0 // Object.is equality
+      1 AssertionError: expected 81 to be +0 // Object.is equality
+=== firefox left exit 0 head 9f441cddd dirty [] mutated 1
+      1       Tests  6 passed | 130 skipped (136)
+=== firefox right exit 0 head 9f441cddd dirty [] mutated 1
+      1       Tests  6 passed | 130 skipped (136)
+=== firefox noshift exit 0 head 9f441cddd dirty [] mutated 1
+      1       Tests  131 passed | 5 skipped (136)
+=== firefox always exit 0 head 9f441cddd dirty [] mutated 1
+      1       Tests  131 passed | 5 skipped (136)
+=== chromium main exit 0 head 9f441cddd dirty [] mutated 1
+      1       Tests  6 passed | 130 skipped (136)
+=== chromium exact exit 0 head 9f441cddd dirty [] mutated 1
+      1       Tests  6 passed | 130 skipped (136)
+=== chromium left exit 0 head 9f441cddd dirty [] mutated 1
+      1       Tests  6 passed | 130 skipped (136)
+=== chromium right exit 0 head 9f441cddd dirty [] mutated 1
+      1       Tests  6 passed | 130 skipped (136)
+=== chromium noshift exit 0 head 9f441cddd dirty [] mutated 1
+      1       Tests  136 passed (136)
+=== chromium always exit 0 head 9f441cddd dirty [] mutated 1
+      1       Tests  136 passed (136)
+=== webkit main exit 0 head 9f441cddd dirty [] mutated 1
+      1       Tests  4 passed | 132 skipped (136)
+=== webkit exact exit 0 head 9f441cddd dirty [] mutated 1
+      1       Tests  4 passed | 132 skipped (136)
+=== webkit left exit 0 head 9f441cddd dirty [] mutated 1
+      1       Tests  4 passed | 132 skipped (136)
+=== webkit right exit 0 head 9f441cddd dirty [] mutated 1
+      1       Tests  4 passed | 132 skipped (136)
+=== webkit noshift exit 0 head 9f441cddd dirty [] mutated 1
+      1       Tests  129 passed | 7 skipped (136)
+=== webkit always exit 0 head 9f441cddd dirty [] mutated 1
+      1       Tests  129 passed | 7 skipped (136)
+
+##### The call of main in Firefox, five times more. The first of them, before this list, had 5 failed and 1 passed: the fifth tab of mx-link-tabs passed.
+
+== 1 mutated 1 load average: 26.29, 22.59, 26.23
+       × should show the whole first tab when the page selects it 20ms after one far along the bar, while the bar is still at its start 5141ms
+       × should show the whole last tab when the page selects it 20ms after one far along the bar, while the bar is still at its end 4387ms
+       × should show the whole fifth tab when the page selects it after one far along the bar, once the bar has moved by 100px 4713ms
+       × should show the whole first tab when the page selects it 20ms after one far along the bar, while the bar is still at its start 4304ms
+       × should show the whole last tab when the page selects it 20ms after one far along the bar, while the bar is still at its end 4222ms
+       × should show the whole fifth tab when the page selects it after one far along the bar, once the bar has moved by 100px 4739ms
+AssertionError: expected 166 to be +0 // Object.is equality
+AssertionError: expected 149 to be +0 // Object.is equality
+AssertionError: expected 189 to be +0 // Object.is equality
+AssertionError: expected 124 to be +0 // Object.is equality
+AssertionError: expected 126 to be +0 // Object.is equality
+AssertionError: expected 185 to be +0 // Object.is equality
+      Tests  6 failed | 130 skipped (136)
+== 2 mutated 1 load average: 42.58, 28.24, 27.93
+       × should show the whole first tab when the page selects it 20ms after one far along the bar, while the bar is still at its start 7520ms
+       × should show the whole last tab when the page selects it 20ms after one far along the bar, while the bar is still at its end 5958ms
+       × should show the whole fifth tab when the page selects it after one far along the bar, once the bar has moved by 100px 5792ms
+       × should show the whole first tab when the page selects it 20ms after one far along the bar, while the bar is still at its start 5219ms
+       × should show the whole last tab when the page selects it 20ms after one far along the bar, while the bar is still at its end 6176ms
+       × should show the whole fifth tab when the page selects it after one far along the bar, once the bar has moved by 100px 6249ms
+AssertionError: expected 432 to be +0 // Object.is equality
+AssertionError: expected 146 to be +0 // Object.is equality
+AssertionError: expected 353 to be +0 // Object.is equality
+AssertionError: expected 276 to be +0 // Object.is equality
+AssertionError: expected 131 to be +0 // Object.is equality
+AssertionError: expected 456 to be +0 // Object.is equality
+      Tests  6 failed | 130 skipped (136)
+== 3 mutated 1 load average: 42.52, 30.85, 28.85
+       × should show the whole first tab when the page selects it 20ms after one far along the bar, while the bar is still at its start 5511ms
+       × should show the whole last tab when the page selects it 20ms after one far along the bar, while the bar is still at its end 4771ms
+       × should show the whole fifth tab when the page selects it after one far along the bar, once the bar has moved by 100px 5937ms
+       × should show the whole first tab when the page selects it 20ms after one far along the bar, while the bar is still at its start 6205ms
+       × should show the whole last tab when the page selects it 20ms after one far along the bar, while the bar is still at its end 6420ms
+       × should show the whole fifth tab when the page selects it after one far along the bar, once the bar has moved by 100px 6594ms
+AssertionError: expected 213 to be +0 // Object.is equality
+AssertionError: expected 160 to be +0 // Object.is equality
+AssertionError: expected 267 to be +0 // Object.is equality
+AssertionError: expected 162 to be +0 // Object.is equality
+AssertionError: expected 229 to be +0 // Object.is equality
+AssertionError: expected 424 to be +0 // Object.is equality
+      Tests  6 failed | 130 skipped (136)
+== 4 mutated 1 load average: 43.40, 33.20, 29.78
+       × should show the whole first tab when the page selects it 20ms after one far along the bar, while the bar is still at its start 6259ms
+       × should show the whole last tab when the page selects it 20ms after one far along the bar, while the bar is still at its end 5534ms
+       × should show the whole fifth tab when the page selects it after one far along the bar, once the bar has moved by 100px 6089ms
+       × should show the whole first tab when the page selects it 20ms after one far along the bar, while the bar is still at its start 5356ms
+       × should show the whole last tab when the page selects it 20ms after one far along the bar, while the bar is still at its end 5411ms
+       × should show the whole fifth tab when the page selects it after one far along the bar, once the bar has moved by 100px 6959ms
+AssertionError: expected 815 to be +0 // Object.is equality
+AssertionError: expected 188 to be +0 // Object.is equality
+AssertionError: expected 333 to be +0 // Object.is equality
+AssertionError: expected 281 to be +0 // Object.is equality
+AssertionError: expected 273 to be +0 // Object.is equality
+AssertionError: expected 248 to be +0 // Object.is equality
+      Tests  6 failed | 130 skipped (136)

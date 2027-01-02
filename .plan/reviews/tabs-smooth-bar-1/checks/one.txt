@@ -1,0 +1,27 @@
+probes/one.mjs.txt: the bar at rest, and the page selects a tab that is out of view by a few pixels, with the repair. 2027-01-02.
+"before" and "after" are how much the bar cuts off, and "calls" the behavior of each of the bar's scrollTo calls.
+
+firefox ltr tab out of view by 0.5 {"before":0.5,"after":0,"calls":"instant,instant,instant"}
+firefox ltr tab out of view by 1 {"before":1,"after":0,"calls":"instant,instant,instant"}
+firefox ltr tab out of view by 2 {"before":2,"after":0,"calls":"-"}
+firefox ltr tab out of view by 5 {"before":5,"after":0,"calls":"-"}
+firefox rtl tab out of view by 0.5 {"before":0.5,"after":0,"calls":"instant,instant,instant"}
+firefox rtl tab out of view by 1 {"before":1,"after":0,"calls":"instant,instant,instant"}
+firefox rtl tab out of view by 2 {"before":2,"after":0,"calls":"-"}
+firefox rtl tab out of view by 5 {"before":5,"after":0,"calls":"-"}
+chromium ltr tab out of view by 0.5 {"before":0.016,"after":0,"calls":"instant,instant,instant"}
+chromium ltr tab out of view by 1 {"before":1.016,"after":0,"calls":"-"}
+chromium ltr tab out of view by 2 {"before":2.016,"after":0,"calls":"-"}
+chromium ltr tab out of view by 5 {"before":5.016,"after":0,"calls":"-"}
+chromium rtl tab out of view by 0.5 {"before":0.016,"after":0,"calls":"instant,instant,instant"}
+chromium rtl tab out of view by 1 {"before":1.016,"after":0,"calls":"-"}
+chromium rtl tab out of view by 2 {"before":2.016,"after":0,"calls":"-"}
+chromium rtl tab out of view by 5 {"before":5.016,"after":0,"calls":"-"}
+webkit ltr tab out of view by 0.5 {"before":0.063,"after":0,"calls":"instant,instant,instant"}
+webkit ltr tab out of view by 1 {"before":0.063,"after":0,"calls":"instant,instant,instant"}
+webkit ltr tab out of view by 2 {"before":1.063,"after":0,"calls":"-"}
+webkit ltr tab out of view by 5 {"before":4.063,"after":0,"calls":"-"}
+webkit rtl tab out of view by 0.5 {"before":0.063,"after":0,"calls":"instant,instant,instant"}
+webkit rtl tab out of view by 1 {"before":0.063,"after":0,"calls":"instant,instant,instant"}
+webkit rtl tab out of view by 2 {"before":1.063,"after":0,"calls":"-"}
+webkit rtl tab out of view by 5 {"before":4.063,"after":0,"calls":"-"}

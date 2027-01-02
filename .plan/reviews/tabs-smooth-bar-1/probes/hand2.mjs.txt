@@ -1,0 +1,25 @@
+import {serve,open,sleep} from './harness.mjs';
+const s=await serve();
+const prep=async p=>{ await p.evaluate(async()=>{ document.getElementById('root').replaceChildren(); const m=await make({}); window.m=m; m.bar.scrollTo({left:300,behavior:'instant'}); await rest(m.bar); }); };
+// Chromium: a finger that drags, a selection in the middle, and the drag goes on.
+for (const css of ['::part(bar){scroll-behavior:smooth}','']) for (const variant of ['none','main','repair']) { if(!css&&variant==='repair') continue;
+  const {b,c,p}=await open('chromium',s.url,{css,variant,context:{hasTouch:true,isMobile:false}}); const cdp=await c.newCDPSession(p);
+  for (const lift of [false,true]) for(let k=0;k<3;k++){ await prep(p);
+    await p.evaluate(()=>{ window.log=[]; window.on=true; (async()=>{let q; while(window.on){await frame(); const x=Math.round(m.bar.scrollLeft); if(x!==q) log.push(q=x);}})(); });
+    const ev=(type,x)=>cdp.send('Input.dispatchTouchEvent',{type,touchPoints:type==='touchEnd'?[]:[{x,y:20}]});
+    const step=lift?25:8; let x=380; await ev('touchStart',x); for(let i=0;i<10;i++){x-=step;await ev('touchMove',x);await sleep(10);}
+    const pickSel=()=>p.evaluate(doSel=>{ const iv=m.items.map((c,i)=>[i,cut(m.bar,c)]).filter(([,c])=>c<1).map(([i])=>i); const a=m.bar.scrollLeft; if(doSel) sel(m.items,iv.at(-1)); log.push('S'); return Math.round(a); },variant!=='none');
+    if(lift){ await ev('touchEnd'); const at=await pickSel(); console.log('chromium',css?'smooth':'none',lift?'fling':'drag ',variant,'at',at, await fin()); }
+    else { const at=await pickSel(); for(let i=0;i<10;i++){x-=step;await ev('touchMove',x);await sleep(10);} await sleep(100); await ev('touchEnd'); console.log('chromium',css?'smooth':'none',lift?'fling':'drag ',variant,'at',at, await fin()); }
+  }
+  async function fin(){ return p.evaluate(async()=>{ await rest(m.bar); await wait(300); window.on=false; const l=log; return 'end '+Math.round(m.bar.scrollLeft)+' | '+(l.length>40?l.slice(0,40).join(' ')+' …':l.join(' ')); }); }
+  await b.close(); }
+// Firefox: a wheel whose scroll is animated.
+const prefs={'general.smoothScroll':true,'general.smoothScroll.mouseWheel':true,'general.smoothScroll.pixels':true,'general.smoothScroll.pixels.durationMinMS':400,'general.smoothScroll.pixels.durationMaxMS':400,'general.smoothScroll.mouseWheel.durationMinMS':400,'general.smoothScroll.mouseWheel.durationMaxMS':400,'general.smoothScroll.msdPhysics.enabled':false,'ui.prefersReducedMotion':0};
+for (const css of ['::part(bar){scroll-behavior:smooth}','']) for (const variant of ['none','main','repair']) { if(!css&&variant==='repair') continue;
+  const {b,p}=await open('firefox',s.url,{css,variant,launch:{firefoxUserPrefs:prefs}});
+  for(let k=0;k<5;k++){ await prep(p); await p.mouse.move(200,20);
+    const read=p.evaluate(async(doSel)=>{ const {items,bar}=m; const seq=[]; let n=0; while(bar.scrollLeft<310&&n++<300) await frame(); const at=Math.round(bar.scrollLeft); const iv=items.map((c,i)=>[i,cut(bar,c)]).filter(([,c])=>c<1).map(([i])=>i); if(doSel) sel(items,iv.at(-1)); let prev; for(let st=0;st<40;st++){await frame(); const x=Math.round(bar.scrollLeft); if(x!==prev){st=0;seq.push(prev=x);}} return 'at '+at+' end '+prev+' cut '+Math.round(cut(bar,items[iv.at(-1)]))+' | '+seq.slice(0,20).join(' '); },variant!=='none');
+    await sleep(60); await p.mouse.wheel(400,0); console.log('firefox',css?'smooth':'none',variant,await read); }
+  await b.close(); }
+await s.close(); process.exit(0);

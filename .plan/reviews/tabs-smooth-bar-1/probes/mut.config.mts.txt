@@ -1,0 +1,7 @@
+import { createMaterialXTestConfig } from '/workspaces/worktrees/f/.scripts/vitest/vitest-config.ts';
+import { materialXBrowserCommands } from '/workspaces/worktrees/f/packages/material-x/tests/support/commands.node.ts';
+const C='Math.abs(shift) <= 1 &&', L='        bar.scrollLeft - 1,\n', R='        bar.scrollLeft + 1,\n', Z='        bar.scrollLeft + shift,\n', Y="getComputedStyle(bar).scrollBehavior === 'smooth'";
+const M: Record<string, [string,string]> = { main:[C,'false &&'], exact:[C,'shift === 0 &&'], left:[R,''], right:[L,''], noshift:[Z,'        bar.scrollLeft,\n'], always:[Y,'true'], none:['',''] };
+const m = M[process.env.MUT!]!;
+const plugin = { name:'mut', enforce:'pre' as const, transform(code: string, id: string) { if(!id.includes('tabs/hooks/useBarScroll.ts')) return; if(m[0] && code.split(m[0]).length!==2) throw new Error('mutation not applied'); console.error('MUTATED '+process.env.MUT); return m[0]?code.replace(m[0],m[1]):code; } };
+export default async (env: any) => { const c: any = await createMaterialXTestConfig(env, new URL('file:///workspaces/worktrees/f/packages/material-x/'), materialXBrowserCommands); c.root='/workspaces/worktrees/f/packages/material-x'; for (const p of c.test.projects) (p.plugins ??= []).push(plugin); return c; };

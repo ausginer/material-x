@@ -1,0 +1,15 @@
+probes/zoom.mjs.txt: the call of main, on a page without a smooth scroll, under a CSS zoom on the element. 2027-01-02.
+How many pixels of the last tab are out of view at rest, when the page selects it later and when it is the first selected tab.
+
+firefox css zoom 0.5 no smooth scroll, main: {"selectedLater":376,"selectedFirst":376}
+firefox css zoom 0.75 no smooth scroll, main: {"selectedLater":282,"selectedFirst":282}
+firefox css zoom 1 no smooth scroll, main: {"selectedLater":0,"selectedFirst":0}
+firefox css zoom 1.5 no smooth scroll, main: {"selectedLater":0,"selectedFirst":0}
+chromium css zoom 0.5 no smooth scroll, main: {"selectedLater":343,"selectedFirst":343}
+chromium css zoom 0.75 no smooth scroll, main: {"selectedLater":258,"selectedFirst":258}
+chromium css zoom 1 no smooth scroll, main: {"selectedLater":0,"selectedFirst":0}
+chromium css zoom 1.5 no smooth scroll, main: {"selectedLater":0,"selectedFirst":0}
+webkit css zoom 0.5 no smooth scroll, main: {"selectedLater":376,"selectedFirst":376}
+webkit css zoom 0.75 no smooth scroll, main: {"selectedLater":283,"selectedFirst":283}
+webkit css zoom 1 no smooth scroll, main: {"selectedLater":0,"selectedFirst":0}
+webkit css zoom 1.5 no smooth scroll, main: {"selectedLater":0,"selectedFirst":0}
