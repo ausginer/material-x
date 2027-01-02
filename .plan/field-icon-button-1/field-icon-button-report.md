@@ -46,7 +46,22 @@ The row on the select's arrow came after these runs. Its file passes with it in 
 
 The typecheck and lint pass, and the legacy scan finds nothing. The visual rows run only in CI, and the sizes weren't read.
 
+## With the repair of #1381
+
+`material-x/higher-text-field-1` is merged in at `dfb7b9486`, without a conflict. `usePressBesideText` has both changes: that branch's search for the caret, and this unit's condition that a press on a slot's own room isn't beside the line. Read at the merge, `f8b225f8a`:
+
+- **The scan of each pixel** of that branch, with an `mx-icon-button` in `lead` or `trail` and an icon in the other slot ([readings](checks/scan-button.txt), [probe](probes/scan-button.browser.test.ts.txt)), finds each place right in the three engines, and a press on the button leaves the caret alone. The one difference is at the exact lower edge of a scaled field, as in that branch's own scan.
+- **The behavior and spec rows** of `text-field`, `select`, `search` and `date-picker`, and `axe`, one engine after another:
+
+  | Engine   | Passed | Skipped | Failed |
+  | -------- | -----: | ------: | -----: |
+  | Chromium |   2903 |      14 |      0 |
+  | Firefox  |   2497 |     420 |      0 |
+  | WebKit   |   2488 |     429 |      0 |
+
+- **A field with room for one character in a line,** which that branch gives up, is read beside a native `textarea` ([readings](checks/narrow.txt), [probe](probes/narrow.browser.test.ts.txt)). Revision 3 of #1370 accepts it.
+
 ## Limits
 
 - **Where a button stands in the direction of the text is unchanged.** Its box is as far from the field's edge as an icon's, so its own icon is 8px further in than an icon without a button.
-- **#1381 changes `usePressBesideText` too.** This unit merges that branch in when it moves.
+- **In a field with room for one character in a line,** a press beside a line can put the caret at another place, as [#1370](https://github.com/ausginer/material-x/issues/1370) allows since its revision 3.

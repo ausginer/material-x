@@ -1,0 +1,57 @@
+The caret after a press before and after each line of an mx-multiline-text-field so narrow that its width ends the lines, beside a native textarea, at f8b225f8a (#1370).
+By probes/narrow.browser.test.ts.txt, which runs as a file in packages/material-x/tests/text-field/.
+
+Chromium, Firefox and WebKit have the same readings in each of the 50 cases. The field is filled, its text is 16px, and each press is a real one with the mouse.
+Each line is a case: the value, the slots, the field's width, the width of its text, the number of lines. Then, for each line from 0, the place of the caret after a press before it and after it. The place in the native textarea is in brackets where it is another one.
+Values: digits "12345", two lines "1\n2345", cjk four ideographs, words "a b c d", emoji three emoji.
+
+digits | no icon | field 42px | text 10px | lines 5 | 0 before 0, 0 after 1, 1 before 5 (native 1-1), 1 after 2, 2 before 5 (native 2-2), 2 after 3, 3 before 5 (native 3-3), 3 after 4, 4 before 5 (native 4-4), 4 after 5
+digits | no icon | field 48px | text 16px | lines 5 | 0 before 0, 0 after 1, 1 before 5 (native 1-1), 1 after 2, 2 before 5 (native 2-2), 2 after 3, 3 before 5 (native 3-3), 3 after 4, 4 before 5 (native 4-4), 4 after 5
+digits | no icon | field 52px | text 20px | lines 3 | 0 before 0, 0 after 2, 1 before 2, 1 after 4, 2 before 4, 2 after 5
+digits | no icon | field 60px | text 28px | lines 3 | 0 before 0, 0 after 2, 1 before 2, 1 after 4, 2 before 4, 2 after 5
+digits | no icon | field 72px | text 40px | lines 2 | 0 before 0, 0 after 4, 1 before 4, 1 after 5
+digits | both icons | field 114px | text 10px | lines 5 | 0 before 0, 0 after 1, 1 before 5 (native 1-1), 1 after 2, 2 before 5 (native 2-2), 2 after 3, 3 before 5 (native 3-3), 3 after 4, 4 before 5 (native 4-4), 4 after 5
+digits | both icons | field 120px | text 16px | lines 5 | 0 before 0, 0 after 1, 1 before 5 (native 1-1), 1 after 2, 2 before 5 (native 2-2), 2 after 3, 3 before 5 (native 3-3), 3 after 4, 4 before 5 (native 4-4), 4 after 5
+digits | both icons | field 124px | text 20px | lines 3 | 0 before 0, 0 after 2, 1 before 2, 1 after 4, 2 before 4, 2 after 5
+digits | both icons | field 132px | text 28px | lines 3 | 0 before 0, 0 after 2, 1 before 2, 1 after 4, 2 before 4, 2 after 5
+digits | both icons | field 144px | text 40px | lines 2 | 0 before 0, 0 after 4, 1 before 4, 1 after 5
+two lines | no icon | field 42px | text 10px | lines 5 | 0 before 0, 0 after 1, 1 before 2, 1 after 3, 2 before 3, 2 after 4, 3 before 4, 3 after 5, 4 before 5, 4 after 6
+two lines | no icon | field 48px | text 16px | lines 5 | 0 before 0, 0 after 1, 1 before 2, 1 after 3, 2 before 3, 2 after 4, 3 before 4, 3 after 5, 4 before 5, 4 after 6
+two lines | no icon | field 52px | text 20px | lines 3 | 0 before 0, 0 after 1, 1 before 2, 1 after 4, 2 before 4, 2 after 6
+two lines | no icon | field 60px | text 28px | lines 3 | 0 before 0, 0 after 1, 1 before 2, 1 after 4, 2 before 4, 2 after 6
+two lines | no icon | field 72px | text 40px | lines 2 | 0 before 0, 0 after 1, 1 before 2, 1 after 6
+two lines | both icons | field 114px | text 10px | lines 5 | 0 before 0, 0 after 1, 1 before 2, 1 after 3, 2 before 3, 2 after 4, 3 before 4, 3 after 5, 4 before 5, 4 after 6
+two lines | both icons | field 120px | text 16px | lines 5 | 0 before 0, 0 after 1, 1 before 2, 1 after 3, 2 before 3, 2 after 4, 3 before 4, 3 after 5, 4 before 5, 4 after 6
+two lines | both icons | field 124px | text 20px | lines 3 | 0 before 0, 0 after 1, 1 before 2, 1 after 4, 2 before 4, 2 after 6
+two lines | both icons | field 132px | text 28px | lines 3 | 0 before 0, 0 after 1, 1 before 2, 1 after 4, 2 before 4, 2 after 6
+two lines | both icons | field 144px | text 40px | lines 2 | 0 before 0, 0 after 1, 1 before 2, 1 after 6
+cjk | no icon | field 42px | text 10px | lines 4 | 0 before 0, 0 after 1, 1 before 4 (native 1-1), 1 after 2, 2 before 4 (native 2-2), 2 after 3, 3 before 4 (native 3-3), 3 after 4
+cjk | no icon | field 48px | text 16px | lines 4 | 0 before 0, 0 after 1, 1 before 4 (native 1-1), 1 after 2, 2 before 4 (native 2-2), 2 after 3, 3 before 4 (native 3-3), 3 after 4
+cjk | no icon | field 52px | text 20px | lines 4 | 0 before 0, 0 after 1, 1 before 4 (native 1-1), 1 after 2, 2 before 4 (native 2-2), 2 after 3, 3 before 4 (native 3-3), 3 after 4
+cjk | no icon | field 60px | text 28px | lines 4 | 0 before 0, 0 after 1, 1 before 4 (native 1-1), 1 after 2, 2 before 4 (native 2-2), 2 after 3, 3 before 4 (native 3-3), 3 after 4
+cjk | no icon | field 72px | text 40px | lines 2 | 0 before 0, 0 after 2, 1 before 2, 1 after 4
+cjk | both icons | field 114px | text 10px | lines 4 | 0 before 0, 0 after 1, 1 before 4 (native 1-1), 1 after 2, 2 before 4 (native 2-2), 2 after 3, 3 before 4 (native 3-3), 3 after 4
+cjk | both icons | field 120px | text 16px | lines 4 | 0 before 0, 0 after 1, 1 before 4 (native 1-1), 1 after 2, 2 before 4 (native 2-2), 2 after 3, 3 before 4 (native 3-3), 3 after 4
+cjk | both icons | field 124px | text 20px | lines 4 | 0 before 0, 0 after 1, 1 before 4 (native 1-1), 1 after 2, 2 before 4 (native 2-2), 2 after 3, 3 before 4 (native 3-3), 3 after 4
+cjk | both icons | field 132px | text 28px | lines 4 | 0 before 0, 0 after 1, 1 before 4 (native 1-1), 1 after 2, 2 before 4 (native 2-2), 2 after 3, 3 before 4 (native 3-3), 3 after 4
+cjk | both icons | field 144px | text 40px | lines 2 | 0 before 0, 0 after 2, 1 before 2, 1 after 4
+words | no icon | field 42px | text 10px | lines 4 | 0 before 0, 0 after 1 (native 2-2), 1 before 2, 1 after 3 (native 4-4), 2 before 4, 2 after 5 (native 6-6), 3 before 6, 3 after 7
+words | no icon | field 48px | text 16px | lines 4 | 0 before 0, 0 after 2, 1 before 2, 1 after 4, 2 before 4, 2 after 6, 3 before 6, 3 after 7
+words | no icon | field 52px | text 20px | lines 4 | 0 before 0, 0 after 2, 1 before 2, 1 after 4, 2 before 4, 2 after 6, 3 before 6, 3 after 7
+words | no icon | field 60px | text 28px | lines 2 | 0 before 0, 0 after 4, 1 before 4, 1 after 7
+words | no icon | field 72px | text 40px | lines 2 | 0 before 0, 0 after 6, 1 before 6, 1 after 7
+words | both icons | field 114px | text 10px | lines 4 | 0 before 0, 0 after 1 (native 2-2), 1 before 2, 1 after 3 (native 4-4), 2 before 4, 2 after 5 (native 6-6), 3 before 6, 3 after 7
+words | both icons | field 120px | text 16px | lines 4 | 0 before 0, 0 after 2, 1 before 2, 1 after 4, 2 before 4, 2 after 6, 3 before 6, 3 after 7
+words | both icons | field 124px | text 20px | lines 4 | 0 before 0, 0 after 2, 1 before 2, 1 after 4, 2 before 4, 2 after 6, 3 before 6, 3 after 7
+words | both icons | field 132px | text 28px | lines 2 | 0 before 0, 0 after 4, 1 before 4, 1 after 7
+words | both icons | field 144px | text 40px | lines 2 | 0 before 0, 0 after 6, 1 before 6, 1 after 7
+emoji | no icon | field 42px | text 10px | lines 3 | 0 before 0, 0 after 0 (native 2-2), 1 before 2, 1 after 2 (native 4-4), 2 before 4, 2 after 4 (native 6-6)
+emoji | no icon | field 48px | text 16px | lines 3 | 0 before 0, 0 after 2, 1 before 2, 1 after 4, 2 before 4, 2 after 6
+emoji | no icon | field 52px | text 20px | lines 3 | 0 before 0, 0 after 2, 1 before 2, 1 after 4, 2 before 4, 2 after 6
+emoji | no icon | field 60px | text 28px | lines 3 | 0 before 0, 0 after 2, 1 before 2, 1 after 4, 2 before 4, 2 after 6
+emoji | no icon | field 72px | text 40px | lines 3 | 0 before 0, 0 after 2, 1 before 2, 1 after 4, 2 before 4, 2 after 6
+emoji | both icons | field 114px | text 10px | lines 3 | 0 before 0, 0 after 0 (native 2-2), 1 before 2, 1 after 2 (native 4-4), 2 before 4, 2 after 4 (native 6-6)
+emoji | both icons | field 120px | text 16px | lines 3 | 0 before 0, 0 after 2, 1 before 2, 1 after 4, 2 before 4, 2 after 6
+emoji | both icons | field 124px | text 20px | lines 3 | 0 before 0, 0 after 2, 1 before 2, 1 after 4, 2 before 4, 2 after 6
+emoji | both icons | field 132px | text 28px | lines 3 | 0 before 0, 0 after 2, 1 before 2, 1 after 4, 2 before 4, 2 after 6
+emoji | both icons | field 144px | text 40px | lines 3 | 0 before 0, 0 after 2, 1 before 2, 1 after 4, 2 before 4, 2 after 6

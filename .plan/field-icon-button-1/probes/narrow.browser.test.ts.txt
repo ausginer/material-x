@@ -1,0 +1,33 @@
+import { afterAll, describe, it } from 'vitest';
+import { commands, server } from 'vitest/browser';
+import '../../src/icon/icon.ts';
+import '../../src/text-field/multiline-text-field.ts';
+import { nextFrame, nextPaint, settleAnimations } from '../browser.ts';
+// A press before and after each line of a field so narrow that its width ends
+// the lines, beside a native textarea of the same width with a padding.
+const rows: string[] = [];
+afterAll(() => { throw new Error('\n## ' + server.browser + '\n' + rows.join('\n')); });
+const ICONS = '<mx-icon slot="lead">sell</mx-icon><mx-icon slot="trail">close</mx-icon>';
+describe('narrow', () => {
+  for (const [vn, value] of Object.entries({ digits: '12345', 'two lines': '1\n2345', 'cjk': '漢字仮名', 'words': 'a b c d', emoji: '😀😀😀' })) for (const icons of [false, true]) for (const text of [10, 16, 20, 28, 40]) it([vn, icons, text].join(), async () => {
+    const f: any = document.createElement('mx-multiline-text-field'); f.style.cssText = 'margin:10px;inline-size:200px';
+    f.innerHTML = '<span slot="label">N</span>' + (icons ? ICONS : ''); document.body.replaceChildren(f); f.value = value;
+    await nextPaint(); const c = f.shadowRoot.querySelector('.input');
+    f.style.inlineSize = 200 - c.clientWidth + text + 'px'; await nextPaint(); await settleAnimations(f);
+    const style = getComputedStyle(c);
+    const n = document.createElement('textarea'); n.style.cssText = 'display:block;box-sizing:content-box;border:0;margin:10px;padding:20px;resize:none;overflow:hidden;overflow-wrap:break-word;inline-size:' + c.clientWidth + 'px;block-size:' + c.clientHeight + 'px;font:' + style.font + ';line-height:' + style.lineHeight + ';letter-spacing:' + style.letterSpacing;
+    n.value = value; document.body.append(n); await nextPaint();
+    const lh = parseFloat(style.lineHeight); const out: string[] = [];
+    for (let i = 0; (i + 0.5) * lh < c.clientHeight; i++) for (const side of ['before', 'after']) {
+      const at: number[] = [];
+      for (const [e, pad] of [[c, 6], [n, 10]] as const) {
+        const r = e.getBoundingClientRect(); const own = e === n ? 20 : 0;
+        e.setSelectionRange(0, 0);
+        await commands.pointerPress(side === 'before' ? r.left + own - pad : r.right - own + pad, r.top + own + (i + 0.5) * lh);
+        await commands.pointerRelease(); await nextFrame(); at.push(e.selectionStart, e.selectionEnd);
+      }
+      out.push(i + ' ' + side + ' ' + at[0] + (at[0] === at[1] ? '' : '-' + at[1]) + (at[0] === at[2] && at[1] === at[3] ? '' : ' (native ' + at[2] + '-' + at[3] + ')'));
+    }
+    rows.push([server.browser, vn, icons ? 'both icons' : 'no icon', 'field ' + Math.round(f.getBoundingClientRect().width) + 'px', 'text ' + c.clientWidth + 'px', 'lines ' + Math.round(c.scrollHeight / lh), out.join(', ')].join(' | '));
+  }, 60000);
+});

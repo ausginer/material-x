@@ -1,0 +1,64 @@
+import { afterAll, afterEach, describe, it } from 'vitest';
+import { server } from 'vitest/browser';
+import '../../src/button/icon-button.ts';
+import '../../src/icon/icon.ts';
+import '../../src/text-field/multiline-text-field.ts';
+import '../../src/text-field/text-field.ts';
+import { nextPaint, settleAnimations } from '../browser.ts';
+import { enlargeText, restoreText } from '../enlarged-text.fixtures.ts';
+// The scan of .plan/higher-text-field-1/probes/scan.browser.test.ts.txt, with a
+// button in one slot and an icon in the other. Each press goes to the element
+// that the browser finds at its point, so the room of a slot is pressed too.
+const rows: string[] = [];
+const seen: Record<string, number> = {};
+afterAll(() => { throw new Error('\n## ' + server.browser + ', presses by place ' + JSON.stringify(seen) + '\n' + rows.join('\n')); });
+afterEach(async () => { if (server.browser === 'chromium') await restoreText(); });
+const long = Array.from({ length: 12 }, (_, i) => 'l' + i).join('\n');
+const V: Record<string, string> = { one: '12345', empty: '', 'last empty': 'aaaa\nbbbb\n', 'a+nl': 'a\n', nl: '\n', nls: '\n\n\n', 'first empty': '\nbbbb', 'two empty first': '\n\nbbbb\n\n', long, 'long nl': long + '\n', rtl: 'אבג\nדהו\n' };
+const S: Record<string, [string, number]> = { own: ['', 0], high: ['block-size:260px', 0], 'scroll 0': ['block-size:110px', 0], 'scroll 60': ['block-size:110px', 60], 'scroll 70': ['block-size:110px', 70], 'scroll end': ['block-size:110px', 9999], lh30: ['--md-text-field-input-line-height:30px', 0], lh40: ['--md-text-field-input-line-height:40px', 0], 'lh40 high': ['--md-text-field-input-line-height:40px;block-size:260px', 0], 'lh40 scrolled': ['--md-text-field-input-line-height:40px;block-size:130px', 50], lh20: ['--md-text-field-input-line-height:20px;', 0], ch: ['--md-text-field-container-height:80px', 0], zoom: ['zoom:1.5;block-size:150px', 0], 'zoom scrolled': ['zoom:1.5;block-size:110px', 30], scale: ['transform:scale(1.25);transform-origin:0 0;block-size:150px', 0] };
+const icon = (slot: string) => '<mx-icon slot="' + slot + '">sell</mx-icon>';
+const button = (slot: string) => '<mx-icon-button slot="' + slot + '" aria-label="x"><mx-icon>close</mx-icon></mx-icon-button>';
+describe('scan', () => {
+  const pcs = server.browser === 'chromium' ? [100, 150, 200] : [100];
+  for (const pc of pcs) for (const outlined of [false, true]) for (const withButton of ['lead', 'trail']) for (const [sn, [style, scroll]] of Object.entries(S)) it([pc, outlined, withButton, sn].join(), async () => {
+    if (pc !== 100) await enlargeText(pc);
+    for (const tag of ['mx-multiline-text-field', 'mx-text-field']) for (const [vn, value] of Object.entries(V)) {
+      if (tag === 'mx-text-field' && value.includes('\n')) continue;
+      const f: any = document.createElement(tag); f.toggleAttribute('outlined', outlined); f.dir = vn === 'rtl' ? 'rtl' : 'ltr';
+      f.style.cssText = 'inline-size:300px;margin:10px;' + style; f.innerHTML = '<span slot="label">Name</span>' + ['lead', 'trail'].map((s) => (s === withButton ? button(s) : icon(s))).join('');
+      document.body.replaceChildren(f); f.value = value; await nextPaint(); await settleAnimations(f);
+      const root = f.shadowRoot; const c = root.querySelector('.input'); const b = root.querySelector('.notched-outline').getBoundingClientRect(); const multi = tag !== 'mx-text-field';
+      c.scrollTop = scroll; const st = c.scrollTop;
+      const r = c.getBoundingClientRect(); const k = r.height / c.offsetHeight;
+      const lh = multi ? parseFloat(getComputedStyle(c).lineHeight) * k : r.height;
+      const lines = value.split('\n'); const bad: Record<string, string> = {};
+      const rtl = f.dir === 'rtl';
+      const want = (y: number, side: 'start' | 'end', beside: boolean) => {
+        if (!beside && y < r.top) return 0; if (!beside && y >= r.bottom) return value.length;
+        const at = Math.min(Math.max(y, r.top + 1), r.bottom - 1); const i = Math.floor((at - r.top + st * k) / lh); if (i >= lines.length) return value.length;
+        const s = lines.slice(0, i).reduce((n, l) => n + l.length + 1, 0); return side === 'start' ? s : s + lines[i]!.length;
+      };
+      const press = (x: number, y: number, side: 'start' | 'end', name: string) => {
+        let target: any = document.elementFromPoint(x, y);
+        if (!target) return;
+        const light = target !== f && f.contains(target) ? target.closest('[slot]') : null;
+        for (let inner; target.shadowRoot && (inner = target.shadowRoot.elementFromPoint(x, y)) && inner !== target; ) target = inner;
+        if (target === c) return;
+        const kind = light ? (light.slot === 'label' ? 'label' : light.localName === 'mx-icon' ? 'icon' : 'button') : target.localName === 'slot' ? 'slot room' : 'field';
+        seen[kind] = (seen[kind] ?? 0) + 1;
+        const before = value.length > 2 ? 2 : 0;
+        c.setSelectionRange(before, before); c.scrollTop = st;
+        target.dispatchEvent(new MouseEvent('mousedown', { bubbles: true, composed: true, cancelable: true, clientX: x, clientY: y, button: 0 }));
+        const wanted = kind === 'button' ? before : want(y, side, kind === 'icon');
+        if (c.selectionStart !== wanted || c.selectionEnd !== wanted) { const at = name + ' ' + kind; bad[at] = (bad[at] ?? '') + ' ' + Math.round((y - r.top) * 10) / 10 + ':' + c.selectionStart + '/' + wanted; }
+      };
+      const centre = (slot: string) => { const e = f.querySelector('[slot=' + slot + ']'); const q = (e.shadowRoot.querySelector('button') ?? e).getBoundingClientRect(); return (q.left + q.right) / 2; };
+      for (let y = Math.ceil(b.top) + 0.5; y < b.bottom; y += 1) {
+        press(b.left + 3, y, rtl ? 'end' : 'start', 'L'); press(b.right - 3, y, rtl ? 'start' : 'end', 'R');
+        press(centre('lead'), y, 'start', 'lead'); press(centre('trail'), y, 'end', 'trail');
+      }
+      if (Object.keys(bad).length) rows.push([server.browser, pc, outlined ? 'outlined' : 'filled', 'button in ' + withButton, tag, sn, vn, 'lh ' + lh, 'h ' + r.height, JSON.stringify(bad).slice(0, 330)].join(' | '));
+    }
+    seen.done = (seen.done ?? 0) + 1;
+  }, 180000);
+});

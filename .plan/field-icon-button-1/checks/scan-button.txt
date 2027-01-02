@@ -1,0 +1,67 @@
+The readings of a press at each pixel of the height beside the text, with an mx-icon-button in one slot and an mx-icon in the other, at f8b225f8a, which has #1381 merged at dfb7b9486.
+By probes/scan-button.browser.test.ts.txt, which runs as a file in packages/material-x/tests/text-field/.
+
+It is the scan of .plan/higher-text-field-1/probes/scan.browser.test.ts.txt, with its 15 states of the field and its 11 values, for a button in lead and for one in trail. Each press is a mousedown that the probe dispatches, at the container's left and right edge and in the middle of both slots' content, and it goes to the element that the browser finds at that point.
+The place wanted after a press on a slot's own room, above or below its content, is that of a press on the field: the start of the text above its first line, the end below its last line, and the start or the end of the line beside one. A press on the button must leave the caret where it was.
+The first line of an engine counts the presses by what they hit, and "done" counts the combinations of size of the text, variant, slot and state. Chromium reads the text at 100%, 150% and 200%.
+A line below is a field with a difference: height of the press in the control, place of the caret / place wanted.
+
+## firefox, presses by place {"field":396640,"slot room":32744,"button":39585,"icon":20280,"done":60,"label":2415}
+firefox | 100 | filled | button in lead | mx-multiline-text-field | scale | long | lh 30 | h 147.5 | {"L field":" 147.5:12/37","R field":" 147.5:14/37","lead field":" 147.5:12/37","trail field":" 147.5:14/37"}
+firefox | 100 | filled | button in lead | mx-multiline-text-field | scale | long nl | lh 30 | h 147.5 | {"L field":" 147.5:12/38","R field":" 147.5:14/38","lead field":" 147.5:12/38","trail field":" 147.5:14/38"}
+firefox | 100 | filled | button in trail | mx-multiline-text-field | scale | long | lh 30 | h 147.5 | {"L field":" 147.5:12/37","R field":" 147.5:14/37","lead field":" 147.5:12/37","trail field":" 147.5:14/37"}
+firefox | 100 | filled | button in trail | mx-multiline-text-field | scale | long nl | lh 30 | h 147.5 | {"L field":" 147.5:12/38","R field":" 147.5:14/38","lead field":" 147.5:12/38","trail field":" 147.5:14/38"}
+firefox | 100 | outlined | button in lead | mx-multiline-text-field | scale | long | lh 30 | h 147.5 | {"L field":" 147.5:12/37","R field":" 147.5:14/37","lead field":" 147.5:12/37","trail field":" 147.5:14/37"}
+firefox | 100 | outlined | button in lead | mx-multiline-text-field | scale | long nl | lh 30 | h 147.5 | {"L field":" 147.5:12/38","R field":" 147.5:14/38","lead field":" 147.5:12/38","trail field":" 147.5:14/38"}
+firefox | 100 | outlined | button in trail | mx-multiline-text-field | scale | long | lh 30 | h 147.5 | {"L field":" 147.5:12/37","R field":" 147.5:14/37","lead field":" 147.5:12/37","trail field":" 147.5:14/37"}
+firefox | 100 | outlined | button in trail | mx-multiline-text-field | scale | long nl | lh 30 | h 147.5 | {"L field":" 147.5:12/38","R field":" 147.5:14/38","lead field":" 147.5:12/38","trail field":" 147.5:14/38"}
+
+## webkit, presses by place {"field":396640,"slot room":31287,"button":40103,"icon":21060,"done":60,"label":2574}
+webkit | 100 | filled | button in lead | mx-multiline-text-field | scale | long | lh 30 | h 147.5 | {"L field":" 147.5:12/37","R field":" 147.5:14/37","lead field":" 147.5:12/37","trail field":" 147.5:14/37"}
+webkit | 100 | filled | button in lead | mx-multiline-text-field | scale | long nl | lh 30 | h 147.5 | {"L field":" 147.5:12/38","R field":" 147.5:14/38","lead field":" 147.5:12/38","trail field":" 147.5:14/38"}
+webkit | 100 | filled | button in trail | mx-multiline-text-field | scale | long | lh 30 | h 147.5 | {"L field":" 147.5:12/37","R field":" 147.5:14/37","lead field":" 147.5:12/37","trail field":" 147.5:14/37"}
+webkit | 100 | filled | button in trail | mx-multiline-text-field | scale | long nl | lh 30 | h 147.5 | {"L field":" 147.5:12/38","R field":" 147.5:14/38","lead field":" 147.5:12/38","trail field":" 147.5:14/38"}
+webkit | 100 | outlined | button in lead | mx-multiline-text-field | scale | long | lh 30 | h 147.5 | {"L field":" 147.5:12/37","R field":" 147.5:14/37","lead field":" 147.5:12/37","trail field":" 147.5:14/37"}
+webkit | 100 | outlined | button in lead | mx-multiline-text-field | scale | long nl | lh 30 | h 147.5 | {"L field":" 147.5:12/38","R field":" 147.5:14/38","lead field":" 147.5:12/38","trail field":" 147.5:14/38"}
+webkit | 100 | outlined | button in trail | mx-multiline-text-field | scale | long | lh 30 | h 147.5 | {"L field":" 147.5:12/37","R field":" 147.5:14/37","lead field":" 147.5:12/37","trail field":" 147.5:14/37"}
+webkit | 100 | outlined | button in trail | mx-multiline-text-field | scale | long nl | lh 30 | h 147.5 | {"L field":" 147.5:12/38","R field":" 147.5:14/38","lead field":" 147.5:12/38","trail field":" 147.5:14/38"}
+
+## chromium, presses by place {"field":1262256,"slot room":178777,"button":121348,"icon":63076,"done":180,"label":10791}
+chromium | 100 | filled | button in lead | mx-multiline-text-field | scale | long | lh 30 | h 147.5 | {"L field":" 147.5:12/37","R field":" 147.5:14/37","lead field":" 147.5:12/37","trail field":" 147.5:14/37"}
+chromium | 100 | filled | button in lead | mx-multiline-text-field | scale | long nl | lh 30 | h 147.5 | {"L field":" 147.5:12/38","R field":" 147.5:14/38","lead field":" 147.5:12/38","trail field":" 147.5:14/38"}
+chromium | 100 | filled | button in trail | mx-multiline-text-field | scale | long | lh 30 | h 147.5 | {"L field":" 147.5:12/37","R field":" 147.5:14/37","lead field":" 147.5:12/37","trail field":" 147.5:14/37"}
+chromium | 100 | filled | button in trail | mx-multiline-text-field | scale | long nl | lh 30 | h 147.5 | {"L field":" 147.5:12/38","R field":" 147.5:14/38","lead field":" 147.5:12/38","trail field":" 147.5:14/38"}
+chromium | 100 | outlined | button in lead | mx-multiline-text-field | scale | long | lh 30 | h 147.5 | {"L field":" 147.5:12/37","R field":" 147.5:14/37","lead field":" 147.5:12/37","trail field":" 147.5:14/37"}
+chromium | 100 | outlined | button in lead | mx-multiline-text-field | scale | long nl | lh 30 | h 147.5 | {"L field":" 147.5:12/38","R field":" 147.5:14/38","lead field":" 147.5:12/38","trail field":" 147.5:14/38"}
+chromium | 100 | outlined | button in trail | mx-multiline-text-field | scale | long | lh 30 | h 147.5 | {"L field":" 147.5:12/37","R field":" 147.5:14/37","lead field":" 147.5:12/37","trail field":" 147.5:14/37"}
+chromium | 100 | outlined | button in trail | mx-multiline-text-field | scale | long nl | lh 30 | h 147.5 | {"L field":" 147.5:12/38","R field":" 147.5:14/38","lead field":" 147.5:12/38","trail field":" 147.5:14/38"}
+chromium | 150 | filled | button in lead | mx-multiline-text-field | scale | two empty first | lh 45 | h 137.5 | {"L field":" 137.5:7/8","R field":" 137.5:7/8","lead field":" 137.5:7/8","trail field":" 137.5:7/8"}
+chromium | 150 | filled | button in lead | mx-multiline-text-field | scale | long | lh 45 | h 137.5 | {"L field":" 137.5:9/37","R field":" 137.5:11/37","lead field":" 137.5:9/37","trail field":" 137.5:11/37"}
+chromium | 150 | filled | button in lead | mx-multiline-text-field | scale | long nl | lh 45 | h 137.5 | {"L field":" 137.5:9/38","R field":" 137.5:11/38","lead field":" 137.5:9/38","trail field":" 137.5:11/38"}
+chromium | 150 | filled | button in trail | mx-multiline-text-field | scale | two empty first | lh 45 | h 137.5 | {"L field":" 137.5:7/8","R field":" 137.5:7/8","lead field":" 137.5:7/8","trail field":" 137.5:7/8"}
+chromium | 150 | filled | button in trail | mx-multiline-text-field | scale | long | lh 45 | h 137.5 | {"L field":" 137.5:9/37","R field":" 137.5:11/37","lead field":" 137.5:9/37","trail field":" 137.5:11/37"}
+chromium | 150 | filled | button in trail | mx-multiline-text-field | scale | long nl | lh 45 | h 137.5 | {"L field":" 137.5:9/38","R field":" 137.5:11/38","lead field":" 137.5:9/38","trail field":" 137.5:11/38"}
+chromium | 150 | outlined | button in lead | mx-multiline-text-field | scale | two empty first | lh 45 | h 147.5 | {"L field":" 147.5:7/8","R field":" 147.5:7/8","lead field":" 147.5:7/8","trail field":" 147.5:7/8"}
+chromium | 150 | outlined | button in lead | mx-multiline-text-field | scale | long | lh 45 | h 147.5 | {"L field":" 147.5:9/37","R field":" 147.5:11/37","lead field":" 147.5:9/37","trail field":" 147.5:11/37"}
+chromium | 150 | outlined | button in lead | mx-multiline-text-field | scale | long nl | lh 45 | h 147.5 | {"L field":" 147.5:9/38","R field":" 147.5:11/38","lead field":" 147.5:9/38","trail field":" 147.5:11/38"}
+chromium | 150 | outlined | button in trail | mx-multiline-text-field | scale | two empty first | lh 45 | h 147.5 | {"L field":" 147.5:7/8","R field":" 147.5:7/8","lead field":" 147.5:7/8","trail field":" 147.5:7/8"}
+chromium | 150 | outlined | button in trail | mx-multiline-text-field | scale | long | lh 45 | h 147.5 | {"L field":" 147.5:9/37","R field":" 147.5:11/37","lead field":" 147.5:9/37","trail field":" 147.5:11/37"}
+chromium | 150 | outlined | button in trail | mx-multiline-text-field | scale | long nl | lh 45 | h 147.5 | {"L field":" 147.5:9/38","R field":" 147.5:11/38","lead field":" 147.5:9/38","trail field":" 147.5:11/38"}
+chromium | 200 | filled | button in lead | mx-multiline-text-field | scale | nls | lh 60 | h 127.5 | {"L field":" 127.5:2/3","R field":" 127.5:2/3","lead field":" 127.5:2/3","trail field":" 127.5:2/3"}
+chromium | 200 | filled | button in lead | mx-multiline-text-field | scale | two empty first | lh 60 | h 127.5 | {"L field":" 127.5:2/8","R field":" 127.5:6/8","lead field":" 127.5:2/8","trail field":" 127.5:6/8"}
+chromium | 200 | filled | button in lead | mx-multiline-text-field | scale | long | lh 60 | h 127.5 | {"L field":" 127.5:6/37","R field":" 127.5:8/37","lead field":" 127.5:6/37","trail field":" 127.5:8/37"}
+chromium | 200 | filled | button in lead | mx-multiline-text-field | scale | long nl | lh 60 | h 127.5 | {"L field":" 127.5:6/38","R field":" 127.5:8/38","lead field":" 127.5:6/38","trail field":" 127.5:8/38"}
+chromium | 200 | filled | button in trail | mx-multiline-text-field | scale | nls | lh 60 | h 127.5 | {"L field":" 127.5:2/3","R field":" 127.5:2/3","lead field":" 127.5:2/3","trail field":" 127.5:2/3"}
+chromium | 200 | filled | button in trail | mx-multiline-text-field | scale | two empty first | lh 60 | h 127.5 | {"L field":" 127.5:2/8","R field":" 127.5:6/8","lead field":" 127.5:2/8","trail field":" 127.5:6/8"}
+chromium | 200 | filled | button in trail | mx-multiline-text-field | scale | long | lh 60 | h 127.5 | {"L field":" 127.5:6/37","R field":" 127.5:8/37","lead field":" 127.5:6/37","trail field":" 127.5:8/37"}
+chromium | 200 | filled | button in trail | mx-multiline-text-field | scale | long nl | lh 60 | h 127.5 | {"L field":" 127.5:6/38","R field":" 127.5:8/38","lead field":" 127.5:6/38","trail field":" 127.5:8/38"}
+chromium | 200 | outlined | button in lead | mx-multiline-text-field | scale | nls | lh 60 | h 147.5 | {"L field":" 147.5:2/3","R field":" 147.5:2/3","lead field":" 147.5:2/3","trail field":" 147.5:2/3"}
+chromium | 200 | outlined | button in lead | mx-multiline-text-field | scale | two empty first | lh 60 | h 147.5 | {"L field":" 147.5:2/8","R field":" 147.5:6/8","lead field":" 147.5:2/8","trail field":" 147.5:6/8"}
+chromium | 200 | outlined | button in lead | mx-multiline-text-field | scale | long | lh 60 | h 147.5 | {"L field":" 147.5:6/37","R field":" 147.5:8/37","lead field":" 147.5:6/37","trail field":" 147.5:8/37"}
+chromium | 200 | outlined | button in lead | mx-multiline-text-field | scale | long nl | lh 60 | h 147.5 | {"L field":" 147.5:6/38","R field":" 147.5:8/38","lead field":" 147.5:6/38","trail field":" 147.5:8/38"}
+chromium | 200 | outlined | button in trail | mx-multiline-text-field | scale | nls | lh 60 | h 147.5 | {"L field":" 147.5:2/3","R field":" 147.5:2/3","lead field":" 147.5:2/3","trail field":" 147.5:2/3"}
+chromium | 200 | outlined | button in trail | mx-multiline-text-field | scale | two empty first | lh 60 | h 147.5 | {"L field":" 147.5:2/8","R field":" 147.5:6/8","lead field":" 147.5:2/8","trail field":" 147.5:6/8"}
+chromium | 200 | outlined | button in trail | mx-multiline-text-field | scale | long | lh 60 | h 147.5 | {"L field":" 147.5:6/37","R field":" 147.5:8/37","lead field":" 147.5:6/37","trail field":" 147.5:8/37"}
+chromium | 200 | outlined | button in trail | mx-multiline-text-field | scale | long nl | lh 60 | h 147.5 | {"L field":" 147.5:6/38","R field":" 147.5:8/38","lead field":" 147.5:6/38","trail field":" 147.5:8/38"}
+
+Each difference is at the exact lower edge of a scaled control, where the event rounds the coordinate into the control. The scan of #1381 has the same one without a button, and it isn't a fault of the hook.
