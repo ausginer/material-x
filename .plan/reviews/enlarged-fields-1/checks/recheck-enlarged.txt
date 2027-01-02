@@ -1,0 +1,520 @@
+At e988fa232, in Chromium.
+
+[probes/recheck-line-heights.mts.txt. BAD is a middle that is off by more than 0.6px, or a part that a page's pseudo-element moves]
+BAD 100 mx-text-field filled lh16 value: box 0..59 label 10..22 value 24..43 lead 16..40 trail 16..40 | lead off -1.50; trail off -1.50
+BAD 100 mx-text-field filled lh16 rest: box 0..59 label 20..36 value 24..43 lead 16..40 trail 16..40 | lead off -1.50; trail off -1.50; rest label off -1.50
+ok  100 mx-text-field filled lh18 value: box 0..56 label 9.3..22.8 value 24..42 lead 16..40 trail 16..40
+ok  100 mx-text-field filled lh18 rest: box 0..56 label 19..37 value 24..42 lead 16..40 trail 16..40
+ok  100 mx-text-field filled lh20 value: box 0..56 label 8.5..23.5 value 24..44 lead 16..40 trail 16..40
+ok  100 mx-text-field filled lh20 rest: box 0..56 label 18..38 value 24..44 lead 16..40 trail 16..40
+ok  100 mx-text-field filled lh21 value: box 0..56 label 8.1..23.9 value 24..45 lead 16..40 trail 16..40
+ok  100 mx-text-field filled lh21 rest: box 0..56 label 17.5..38.5 value 24..45 lead 16..40 trail 16..40
+ok  100 mx-text-field filled lh24 value: box 0..56 label 7..25 value 24..48 lead 16..40 trail 16..40
+ok  100 mx-text-field filled lh24 rest: box 0..56 label 16..40 value 24..48 lead 16..40 trail 16..40
+ok  100 mx-text-field filled lh27 value: box 0..56 label 4.4..24.6 value 22.5..49.5 lead 16..40 trail 16..40
+ok  100 mx-text-field filled lh27 rest: box 0..56 label 14.5..41.5 value 22.5..49.5 lead 16..40 trail 16..40
+ok  100 mx-text-field filled lh30 value: box 0..56 label 1.8..24.3 value 21..51 lead 16..40 trail 16..40
+ok  100 mx-text-field filled lh30 rest: box 0..56 label 13..43 value 21..51 lead 16..40 trail 16..40
+ok  100 mx-text-field filled lh36 value: box 0..56 label -3.5..23.5 value 18..54 lead 16..40 trail 16..40
+ok  100 mx-text-field filled lh36 rest: box 0..56 label 10..46 value 18..54 lead 16..40 trail 16..40
+ok  100 mx-text-field filled lh40 value: box 0..56 label -7..23 value 16..56 lead 16..40 trail 16..40
+ok  100 mx-text-field filled lh40 rest: box 0..56 label 8..48 value 16..56 lead 16..40 trail 16..40
+ok  100 mx-text-field filled page none value: box 0..56 label 7..25 value 24..48 lead 16..40 trail 16..40
+ok  100 mx-text-field filled page none rest: box 0..56 label 16..40 value 24..48 lead 16..40 trail 16..40
+ok  100 mx-text-field filled page abs-b value: box 0..56 label 7..25 value 24..48 lead 16..40 trail 16..40
+ok  100 mx-text-field filled page abs-b rest: box 0..56 label 16..40 value 24..48 lead 16..40 trail 16..40
+ok  100 mx-text-field filled page abs-a value: box 0..56 label 7..25 value 24..48 lead 16..40 trail 16..40
+ok  100 mx-text-field filled page abs-a rest: box 0..56 label 16..40 value 24..48 lead 16..40 trail 16..40
+ok  100 mx-text-field filled page flow-b value: box 0..56 label 7..25 value 24..48 lead 16..40 trail 16..40
+ok  100 mx-text-field filled page flow-b rest: box 0..56 label 16..40 value 24..48 lead 16..40 trail 16..40
+BAD 100 mx-text-field outlined lh16 value: box 0..59 label -6..6 value 20..39 lead 16..40 trail 16..40 | lead off -1.50; trail off -1.50
+BAD 100 mx-text-field outlined lh16 rest: box 0..59 label 20..36 value 20..39 lead 16..40 trail 16..40 | lead off -1.50; trail off -1.50; rest label off -1.50
+ok  100 mx-text-field outlined lh18 value: box 0..56 label -6.7..6.8 value 19..37 lead 16..40 trail 16..40
+ok  100 mx-text-field outlined lh18 rest: box 0..56 label 19..37 value 19..37 lead 16..40 trail 16..40
+ok  100 mx-text-field outlined lh20 value: box 0..56 label -7.5..7.5 value 18..38 lead 16..40 trail 16..40
+ok  100 mx-text-field outlined lh20 rest: box 0..56 label 18..38 value 18..38 lead 16..40 trail 16..40
+ok  100 mx-text-field outlined lh21 value: box 0..56 label -7.9..7.9 value 17.5..38.5 lead 16..40 trail 16..40
+ok  100 mx-text-field outlined lh21 rest: box 0..56 label 17.5..38.5 value 17.5..38.5 lead 16..40 trail 16..40
+ok  100 mx-text-field outlined lh24 value: box 0..56 label -9..9 value 16..40 lead 16..40 trail 16..40
+ok  100 mx-text-field outlined lh24 rest: box 0..56 label 16..40 value 16..40 lead 16..40 trail 16..40
+ok  100 mx-text-field outlined lh27 value: box 0..56 label -10.1..10.1 value 14.5..41.5 lead 16..40 trail 16..40
+ok  100 mx-text-field outlined lh27 rest: box 0..56 label 14.5..41.5 value 14.5..41.5 lead 16..40 trail 16..40
+ok  100 mx-text-field outlined lh30 value: box 0..56 label -11.2..11.3 value 13..43 lead 16..40 trail 16..40
+ok  100 mx-text-field outlined lh30 rest: box 0..56 label 13..43 value 13..43 lead 16..40 trail 16..40
+ok  100 mx-text-field outlined lh36 value: box 0..56 label -13.5..13.5 value 10..46 lead 16..40 trail 16..40
+ok  100 mx-text-field outlined lh36 rest: box 0..56 label 10..46 value 10..46 lead 16..40 trail 16..40
+ok  100 mx-text-field outlined lh40 value: box 0..56 label -15..15 value 8..48 lead 16..40 trail 16..40
+ok  100 mx-text-field outlined lh40 rest: box 0..56 label 8..48 value 8..48 lead 16..40 trail 16..40
+ok  100 mx-text-field outlined page none value: box 0..56 label -9..9 value 16..40 lead 16..40 trail 16..40
+ok  100 mx-text-field outlined page none rest: box 0..56 label 16..40 value 16..40 lead 16..40 trail 16..40
+ok  100 mx-text-field outlined page abs-b value: box 0..56 label -9..9 value 16..40 lead 16..40 trail 16..40
+ok  100 mx-text-field outlined page abs-b rest: box 0..56 label 16..40 value 16..40 lead 16..40 trail 16..40
+ok  100 mx-text-field outlined page abs-a value: box 0..56 label -9..9 value 16..40 lead 16..40 trail 16..40
+ok  100 mx-text-field outlined page abs-a rest: box 0..56 label 16..40 value 16..40 lead 16..40 trail 16..40
+ok  100 mx-text-field outlined page flow-b value: box 0..56 label -9..9 value 16..40 lead 16..40 trail 16..40
+ok  100 mx-text-field outlined page flow-b rest: box 0..56 label 16..40 value 16..40 lead 16..40 trail 16..40
+ok  100 mx-multiline-text-field filled lh16 value: box 0..56 label 10..22 value 24..40 lead 16..40 trail 16..40
+ok  100 mx-multiline-text-field filled lh16 rest: box 0..56 label 20..36 value 24..40 lead 16..40 trail 16..40
+ok  100 mx-multiline-text-field filled lh18 value: box 0..56 label 9.3..22.8 value 24..42 lead 16..40 trail 16..40
+ok  100 mx-multiline-text-field filled lh18 rest: box 0..56 label 19..37 value 24..42 lead 16..40 trail 16..40
+ok  100 mx-multiline-text-field filled lh20 value: box 0..56 label 8.5..23.5 value 24..44 lead 16..40 trail 16..40
+ok  100 mx-multiline-text-field filled lh20 rest: box 0..56 label 18..38 value 24..44 lead 16..40 trail 16..40
+ok  100 mx-multiline-text-field filled lh21 value: box 0..56 label 8.1..23.9 value 24..45 lead 16..40 trail 16..40
+ok  100 mx-multiline-text-field filled lh21 rest: box 0..56 label 17.5..38.5 value 24..45 lead 16..40 trail 16..40
+ok  100 mx-multiline-text-field filled lh24 value: box 0..56 label 7..25 value 24..48 lead 16..40 trail 16..40
+ok  100 mx-multiline-text-field filled lh24 rest: box 0..56 label 16..40 value 24..48 lead 16..40 trail 16..40
+ok  100 mx-multiline-text-field filled lh27 value: box 0..56 label 4.4..24.6 value 22.5..49.5 lead 16..40 trail 16..40
+ok  100 mx-multiline-text-field filled lh27 rest: box 0..56 label 14.5..41.5 value 22.5..49.5 lead 16..40 trail 16..40
+ok  100 mx-multiline-text-field filled lh30 value: box 0..56 label 1.8..24.3 value 21..51 lead 16..40 trail 16..40
+ok  100 mx-multiline-text-field filled lh30 rest: box 0..56 label 13..43 value 21..51 lead 16..40 trail 16..40
+ok  100 mx-multiline-text-field filled lh36 value: box 0..56 label -3.5..23.5 value 18..54 lead 16..40 trail 16..40
+ok  100 mx-multiline-text-field filled lh36 rest: box 0..56 label 10..46 value 18..54 lead 16..40 trail 16..40
+ok  100 mx-multiline-text-field filled lh40 value: box 0..56 label -7..23 value 16..56 lead 16..40 trail 16..40
+ok  100 mx-multiline-text-field filled lh40 rest: box 0..56 label 8..48 value 16..56 lead 16..40 trail 16..40
+ok  100 mx-multiline-text-field filled page none value: box 0..56 label 7..25 value 24..48 lead 16..40 trail 16..40
+ok  100 mx-multiline-text-field filled page none rest: box 0..56 label 16..40 value 24..48 lead 16..40 trail 16..40
+ok  100 mx-multiline-text-field filled page abs-b value: box 0..56 label 7..25 value 24..48 lead 16..40 trail 16..40
+ok  100 mx-multiline-text-field filled page abs-b rest: box 0..56 label 16..40 value 24..48 lead 16..40 trail 16..40
+ok  100 mx-multiline-text-field filled page abs-a value: box 0..56 label 7..25 value 24..48 lead 16..40 trail 16..40
+ok  100 mx-multiline-text-field filled page abs-a rest: box 0..56 label 16..40 value 24..48 lead 16..40 trail 16..40
+ok  100 mx-multiline-text-field filled page flow-b value: box 0..56 label 7..25 value 24..48 lead 16..40 trail 16..40
+ok  100 mx-multiline-text-field filled page flow-b rest: box 0..56 label 16..40 value 24..48 lead 16..40 trail 16..40
+ok  100 mx-multiline-text-field outlined lh16 value: box 0..56 label -6..6 value 20..36 lead 16..40 trail 16..40
+ok  100 mx-multiline-text-field outlined lh16 rest: box 0..56 label 20..36 value 20..36 lead 16..40 trail 16..40
+ok  100 mx-multiline-text-field outlined lh18 value: box 0..56 label -6.7..6.8 value 19..37 lead 16..40 trail 16..40
+ok  100 mx-multiline-text-field outlined lh18 rest: box 0..56 label 19..37 value 19..37 lead 16..40 trail 16..40
+ok  100 mx-multiline-text-field outlined lh20 value: box 0..56 label -7.5..7.5 value 18..38 lead 16..40 trail 16..40
+ok  100 mx-multiline-text-field outlined lh20 rest: box 0..56 label 18..38 value 18..38 lead 16..40 trail 16..40
+ok  100 mx-multiline-text-field outlined lh21 value: box 0..56 label -7.9..7.9 value 17.5..38.5 lead 16..40 trail 16..40
+ok  100 mx-multiline-text-field outlined lh21 rest: box 0..56 label 17.5..38.5 value 17.5..38.5 lead 16..40 trail 16..40
+ok  100 mx-multiline-text-field outlined lh24 value: box 0..56 label -9..9 value 16..40 lead 16..40 trail 16..40
+ok  100 mx-multiline-text-field outlined lh24 rest: box 0..56 label 16..40 value 16..40 lead 16..40 trail 16..40
+ok  100 mx-multiline-text-field outlined lh27 value: box 0..56 label -10.1..10.1 value 14.5..41.5 lead 16..40 trail 16..40
+ok  100 mx-multiline-text-field outlined lh27 rest: box 0..56 label 14.5..41.5 value 14.5..41.5 lead 16..40 trail 16..40
+ok  100 mx-multiline-text-field outlined lh30 value: box 0..56 label -11.2..11.3 value 13..43 lead 16..40 trail 16..40
+ok  100 mx-multiline-text-field outlined lh30 rest: box 0..56 label 13..43 value 13..43 lead 16..40 trail 16..40
+ok  100 mx-multiline-text-field outlined lh36 value: box 0..56 label -13.5..13.5 value 10..46 lead 16..40 trail 16..40
+ok  100 mx-multiline-text-field outlined lh36 rest: box 0..56 label 10..46 value 10..46 lead 16..40 trail 16..40
+ok  100 mx-multiline-text-field outlined lh40 value: box 0..56 label -15..15 value 8..48 lead 16..40 trail 16..40
+ok  100 mx-multiline-text-field outlined lh40 rest: box 0..56 label 8..48 value 8..48 lead 16..40 trail 16..40
+ok  100 mx-multiline-text-field outlined page none value: box 0..56 label -9..9 value 16..40 lead 16..40 trail 16..40
+ok  100 mx-multiline-text-field outlined page none rest: box 0..56 label 16..40 value 16..40 lead 16..40 trail 16..40
+ok  100 mx-multiline-text-field outlined page abs-b value: box 0..56 label -9..9 value 16..40 lead 16..40 trail 16..40
+ok  100 mx-multiline-text-field outlined page abs-b rest: box 0..56 label 16..40 value 16..40 lead 16..40 trail 16..40
+ok  100 mx-multiline-text-field outlined page abs-a value: box 0..56 label -9..9 value 16..40 lead 16..40 trail 16..40
+ok  100 mx-multiline-text-field outlined page abs-a rest: box 0..56 label 16..40 value 16..40 lead 16..40 trail 16..40
+ok  100 mx-multiline-text-field outlined page flow-b value: box 0..56 label -9..9 value 16..40 lead 16..40 trail 16..40
+ok  100 mx-multiline-text-field outlined page flow-b rest: box 0..56 label 16..40 value 16..40 lead 16..40 trail 16..40
+ok  100 mx-select filled lh16 value: box 0..56 label 10..22 value 24..40 lead 16..40 arrow 16..40
+ok  100 mx-select filled lh16 rest: box 0..56 label 20..36 value 24..40 lead 16..40 arrow 16..40
+ok  100 mx-select filled lh18 value: box 0..56 label 9.3..22.8 value 24..42 lead 16..40 arrow 16..40
+ok  100 mx-select filled lh18 rest: box 0..56 label 19..37 value 24..42 lead 16..40 arrow 16..40
+ok  100 mx-select filled lh20 value: box 0..56 label 8.5..23.5 value 24..44 lead 16..40 arrow 16..40
+ok  100 mx-select filled lh20 rest: box 0..56 label 18..38 value 24..44 lead 16..40 arrow 16..40
+ok  100 mx-select filled lh21 value: box 0..56 label 8.1..23.9 value 24..45 lead 16..40 arrow 16..40
+ok  100 mx-select filled lh21 rest: box 0..56 label 17.5..38.5 value 24..45 lead 16..40 arrow 16..40
+ok  100 mx-select filled lh24 value: box 0..56 label 7..25 value 24..48 lead 16..40 arrow 16..40
+ok  100 mx-select filled lh24 rest: box 0..56 label 16..40 value 24..48 lead 16..40 arrow 16..40
+ok  100 mx-select filled lh27 value: box 0..56 label 4.4..24.6 value 22.5..49.5 lead 16..40 arrow 16..40
+ok  100 mx-select filled lh27 rest: box 0..56 label 14.5..41.5 value 22.5..49.5 lead 16..40 arrow 16..40
+ok  100 mx-select filled lh30 value: box 0..56 label 1.8..24.3 value 21..51 lead 16..40 arrow 16..40
+ok  100 mx-select filled lh30 rest: box 0..56 label 13..43 value 21..51 lead 16..40 arrow 16..40
+ok  100 mx-select filled lh36 value: box 0..56 label -3.5..23.5 value 18..54 lead 16..40 arrow 16..40
+ok  100 mx-select filled lh36 rest: box 0..56 label 10..46 value 18..54 lead 16..40 arrow 16..40
+ok  100 mx-select filled lh40 value: box 0..56 label -7..23 value 16..56 lead 16..40 arrow 16..40
+ok  100 mx-select filled lh40 rest: box 0..56 label 8..48 value 16..56 lead 16..40 arrow 16..40
+ok  100 mx-select filled page none value: box 0..56 label 7..25 value 24..48 lead 16..40 arrow 16..40
+ok  100 mx-select filled page none rest: box 0..56 label 16..40 value 24..48 lead 16..40 arrow 16..40
+ok  100 mx-select filled page abs-b value: box 0..56 label 7..25 value 24..48 lead 16..40 arrow 16..40
+ok  100 mx-select filled page abs-b rest: box 0..56 label 16..40 value 24..48 lead 16..40 arrow 16..40
+ok  100 mx-select filled page flow-b value: box 0..56 label 7..25 value 24..48 lead 16..40 arrow 16..40
+ok  100 mx-select filled page flow-b rest: box 0..56 label 16..40 value 24..48 lead 16..40 arrow 16..40
+ok  100 mx-select outlined lh16 value: box 0..56 label -6..6 value 20..36 lead 16..40 arrow 16..40
+ok  100 mx-select outlined lh16 rest: box 0..56 label 20..36 value 20..36 lead 16..40 arrow 16..40
+ok  100 mx-select outlined lh18 value: box 0..56 label -6.7..6.8 value 19..37 lead 16..40 arrow 16..40
+ok  100 mx-select outlined lh18 rest: box 0..56 label 19..37 value 19..37 lead 16..40 arrow 16..40
+ok  100 mx-select outlined lh20 value: box 0..56 label -7.5..7.5 value 18..38 lead 16..40 arrow 16..40
+ok  100 mx-select outlined lh20 rest: box 0..56 label 18..38 value 18..38 lead 16..40 arrow 16..40
+ok  100 mx-select outlined lh21 value: box 0..56 label -7.9..7.9 value 17.5..38.5 lead 16..40 arrow 16..40
+ok  100 mx-select outlined lh21 rest: box 0..56 label 17.5..38.5 value 17.5..38.5 lead 16..40 arrow 16..40
+ok  100 mx-select outlined lh24 value: box 0..56 label -9..9 value 16..40 lead 16..40 arrow 16..40
+ok  100 mx-select outlined lh24 rest: box 0..56 label 16..40 value 16..40 lead 16..40 arrow 16..40
+ok  100 mx-select outlined lh27 value: box 0..56 label -10.1..10.1 value 14.5..41.5 lead 16..40 arrow 16..40
+ok  100 mx-select outlined lh27 rest: box 0..56 label 14.5..41.5 value 14.5..41.5 lead 16..40 arrow 16..40
+ok  100 mx-select outlined lh30 value: box 0..56 label -11.2..11.3 value 13..43 lead 16..40 arrow 16..40
+ok  100 mx-select outlined lh30 rest: box 0..56 label 13..43 value 13..43 lead 16..40 arrow 16..40
+ok  100 mx-select outlined lh36 value: box 0..56 label -13.5..13.5 value 10..46 lead 16..40 arrow 16..40
+ok  100 mx-select outlined lh36 rest: box 0..56 label 10..46 value 10..46 lead 16..40 arrow 16..40
+ok  100 mx-select outlined lh40 value: box 0..56 label -15..15 value 8..48 lead 16..40 arrow 16..40
+ok  100 mx-select outlined lh40 rest: box 0..56 label 8..48 value 8..48 lead 16..40 arrow 16..40
+ok  100 mx-select outlined page none value: box 0..56 label -9..9 value 16..40 lead 16..40 arrow 16..40
+ok  100 mx-select outlined page none rest: box 0..56 label 16..40 value 16..40 lead 16..40 arrow 16..40
+ok  100 mx-select outlined page abs-b value: box 0..56 label -9..9 value 16..40 lead 16..40 arrow 16..40
+ok  100 mx-select outlined page abs-b rest: box 0..56 label 16..40 value 16..40 lead 16..40 arrow 16..40
+ok  100 mx-select outlined page flow-b value: box 0..56 label -9..9 value 16..40 lead 16..40 arrow 16..40
+ok  100 mx-select outlined page flow-b rest: box 0..56 label 16..40 value 16..40 lead 16..40 arrow 16..40
+BAD 130 mx-text-field filled lh16 value: box 0..68.8 label 10.6..26.2 value 28.8..52.8 lead 20.8..44.8 trail 20.8..44.8 | lead off -1.60; trail off -1.60
+BAD 130 mx-text-field filled lh16 rest: box 0..68.8 label 22.4..43.2 value 28.8..52.8 lead 20.8..44.8 trail 20.8..44.8 | lead off -1.60; trail off -1.60; rest label off -1.59
+ok  130 mx-text-field filled lh18 value: box 0..66.2 label 9.6..27.2 value 28.8..52.2 lead 21.1..45.1 trail 21.1..45.1
+ok  130 mx-text-field filled lh18 rest: box 0..66.2 label 21.4..44.8 value 28.8..52.2 lead 21.1..45.1 trail 21.1..45.1
+ok  130 mx-text-field filled lh20 value: box 0..66.8 label 8.7..28.2 value 28.8..54.8 lead 21.4..45.4 trail 21.4..45.4
+ok  130 mx-text-field filled lh20 rest: box 0..66.8 label 20.4..46.4 value 28.8..54.8 lead 21.4..45.4 trail 21.4..45.4
+ok  130 mx-text-field filled lh21 value: box 0..67.1 label 8.2..28.6 value 28.8..56.1 lead 21.5..45.5 trail 21.5..45.5
+ok  130 mx-text-field filled lh21 rest: box 0..67.1 label 19.9..47.2 value 28.8..56.1 lead 21.5..45.5 trail 21.5..45.5
+ok  130 mx-text-field filled lh24 value: box 0..68 label 6.7..30.1 value 28.8..60 lead 22..46 trail 22..46
+ok  130 mx-text-field filled lh24 rest: box 0..68 label 18.4..49.6 value 28.8..60 lead 22..46 trail 22..46
+ok  130 mx-text-field filled lh27 value: box 0..68.9 label 3.7..30.1 value 27.3..62.4 lead 22.5..46.5 trail 22.5..46.5
+ok  130 mx-text-field filled lh27 rest: box 0..68.9 label 16.9..52 value 27.3..62.4 lead 22.5..46.5 trail 22.5..46.5
+ok  130 mx-text-field filled lh30 value: box 0..69.8 label 0.8..30 value 25.8..64.8 lead 22.9..46.9 trail 22.9..46.9
+ok  130 mx-text-field filled lh30 rest: box 0..69.8 label 15.4..54.4 value 25.8..64.8 lead 22.9..46.9 trail 22.9..46.9
+ok  130 mx-text-field filled lh36 value: box 0..71.6 label -5.1..30 value 22.8..69.6 lead 23.8..47.8 trail 23.8..47.8
+ok  130 mx-text-field filled lh36 rest: box 0..71.6 label 12.4..59.2 value 22.8..69.6 lead 23.8..47.8 trail 23.8..47.8
+ok  130 mx-text-field filled lh40 value: box 0..72.8 label -9.1..29.9 value 20.8..72.8 lead 24.4..48.4 trail 24.4..48.4
+ok  130 mx-text-field filled lh40 rest: box 0..72.8 label 10.4..62.4 value 20.8..72.8 lead 24.4..48.4 trail 24.4..48.4
+ok  130 mx-text-field filled page none value: box 0..68 label 6.7..30.1 value 28.8..60 lead 22..46 trail 22..46
+ok  130 mx-text-field filled page none rest: box 0..68 label 18.4..49.6 value 28.8..60 lead 22..46 trail 22..46
+ok  130 mx-text-field filled page abs-b value: box 0..68 label 6.7..30.1 value 28.8..60 lead 22..46 trail 22..46
+ok  130 mx-text-field filled page abs-b rest: box 0..68 label 18.4..49.6 value 28.8..60 lead 22..46 trail 22..46
+ok  130 mx-text-field filled page abs-a value: box 0..68 label 6.7..30.1 value 28.8..60 lead 22..46 trail 22..46
+ok  130 mx-text-field filled page abs-a rest: box 0..68 label 18.4..49.6 value 28.8..60 lead 22..46 trail 22..46
+ok  130 mx-text-field filled page flow-b value: box 0..68 label 6.7..30.1 value 28.8..60 lead 22..46 trail 22..46
+ok  130 mx-text-field filled page flow-b rest: box 0..68 label 18.4..49.6 value 28.8..60 lead 22..46 trail 22..46
+BAD 130 mx-text-field outlined lh16 value: box 0..64 label -7.8..7.8 value 20..44 lead 18.4..42.4 trail 18.4..42.4 | lead off -1.59; trail off -1.59
+BAD 130 mx-text-field outlined lh16 rest: box 0..64 label 20..40.8 value 20..44 lead 18.4..42.4 trail 18.4..42.4 | lead off -1.59; trail off -1.59; rest label off -1.60
+ok  130 mx-text-field outlined lh18 value: box 0..61.4 label -8.8..8.8 value 19..42.4 lead 18.7..42.7 trail 18.7..42.7
+ok  130 mx-text-field outlined lh18 rest: box 0..61.4 label 19..42.4 value 19..42.4 lead 18.7..42.7 trail 18.7..42.7
+ok  130 mx-text-field outlined lh20 value: box 0..62 label -9.7..9.8 value 18..44 lead 19..43 trail 19..43
+ok  130 mx-text-field outlined lh20 rest: box 0..62 label 18..44 value 18..44 lead 19..43 trail 19..43
+ok  130 mx-text-field outlined lh21 value: box 0..62.3 label -10.2..10.2 value 17.5..44.8 lead 19.2..43.2 trail 19.2..43.2
+ok  130 mx-text-field outlined lh21 rest: box 0..62.3 label 17.5..44.8 value 17.5..44.8 lead 19.2..43.2 trail 19.2..43.2
+ok  130 mx-text-field outlined lh24 value: box 0..63.2 label -11.7..11.7 value 16..47.2 lead 19.6..43.6 trail 19.6..43.6
+ok  130 mx-text-field outlined lh24 rest: box 0..63.2 label 16..47.2 value 16..47.2 lead 19.6..43.6 trail 19.6..43.6
+ok  130 mx-text-field outlined lh27 value: box 0..64.1 label -13.2..13.2 value 14.5..49.6 lead 20..44 trail 20..44
+ok  130 mx-text-field outlined lh27 rest: box 0..64.1 label 14.5..49.6 value 14.5..49.6 lead 20..44 trail 20..44
+ok  130 mx-text-field outlined lh30 value: box 0..65 label -14.6..14.6 value 13..52 lead 20.5..44.5 trail 20.5..44.5
+ok  130 mx-text-field outlined lh30 rest: box 0..65 label 13..52 value 13..52 lead 20.5..44.5 trail 20.5..44.5
+ok  130 mx-text-field outlined lh36 value: box 0..66.8 label -17.5..17.5 value 10..56.8 lead 21.4..45.4 trail 21.4..45.4
+ok  130 mx-text-field outlined lh36 rest: box 0..66.8 label 10..56.8 value 10..56.8 lead 21.4..45.4 trail 21.4..45.4
+ok  130 mx-text-field outlined lh40 value: box 0..68 label -19.5..19.5 value 8..60 lead 22..46 trail 22..46
+ok  130 mx-text-field outlined lh40 rest: box 0..68 label 8..60 value 8..60 lead 22..46 trail 22..46
+ok  130 mx-text-field outlined page none value: box 0..63.2 label -11.7..11.7 value 16..47.2 lead 19.6..43.6 trail 19.6..43.6
+ok  130 mx-text-field outlined page none rest: box 0..63.2 label 16..47.2 value 16..47.2 lead 19.6..43.6 trail 19.6..43.6
+ok  130 mx-text-field outlined page abs-b value: box 0..63.2 label -11.7..11.7 value 16..47.2 lead 19.6..43.6 trail 19.6..43.6
+ok  130 mx-text-field outlined page abs-b rest: box 0..63.2 label 16..47.2 value 16..47.2 lead 19.6..43.6 trail 19.6..43.6
+ok  130 mx-text-field outlined page abs-a value: box 0..63.2 label -11.7..11.7 value 16..47.2 lead 19.6..43.6 trail 19.6..43.6
+ok  130 mx-text-field outlined page abs-a rest: box 0..63.2 label 16..47.2 value 16..47.2 lead 19.6..43.6 trail 19.6..43.6
+ok  130 mx-text-field outlined page flow-b value: box 0..63.2 label -11.7..11.7 value 16..47.2 lead 19.6..43.6 trail 19.6..43.6
+ok  130 mx-text-field outlined page flow-b rest: box 0..63.2 label 16..47.2 value 16..47.2 lead 19.6..43.6 trail 19.6..43.6
+ok  130 mx-multiline-text-field filled lh16 value: box 0..65.6 label 10.6..26.2 value 28.8..49.6 lead 20.8..44.8 trail 20.8..44.8
+ok  130 mx-multiline-text-field filled lh16 rest: box 0..65.6 label 22.4..43.2 value 28.8..49.6 lead 20.8..44.8 trail 20.8..44.8
+ok  130 mx-multiline-text-field filled lh18 value: box 0..66.2 label 9.6..27.2 value 28.8..52.2 lead 21.1..45.1 trail 21.1..45.1
+ok  130 mx-multiline-text-field filled lh18 rest: box 0..66.2 label 21.4..44.8 value 28.8..52.2 lead 21.1..45.1 trail 21.1..45.1
+ok  130 mx-multiline-text-field filled lh20 value: box 0..66.8 label 8.7..28.2 value 28.8..54.8 lead 21.4..45.4 trail 21.4..45.4
+ok  130 mx-multiline-text-field filled lh20 rest: box 0..66.8 label 20.4..46.4 value 28.8..54.8 lead 21.4..45.4 trail 21.4..45.4
+ok  130 mx-multiline-text-field filled lh21 value: box 0..67.1 label 8.2..28.6 value 28.8..56.1 lead 21.5..45.5 trail 21.5..45.5
+ok  130 mx-multiline-text-field filled lh21 rest: box 0..67.1 label 19.9..47.2 value 28.8..56.1 lead 21.5..45.5 trail 21.5..45.5
+ok  130 mx-multiline-text-field filled lh24 value: box 0..68 label 6.7..30.1 value 28.8..60 lead 22..46 trail 22..46
+ok  130 mx-multiline-text-field filled lh24 rest: box 0..68 label 18.4..49.6 value 28.8..60 lead 22..46 trail 22..46
+ok  130 mx-multiline-text-field filled lh27 value: box 0..68.9 label 3.7..30.1 value 27.3..62.4 lead 22.5..46.5 trail 22.5..46.5
+ok  130 mx-multiline-text-field filled lh27 rest: box 0..68.9 label 16.9..52 value 27.3..62.4 lead 22.5..46.5 trail 22.5..46.5
+ok  130 mx-multiline-text-field filled lh30 value: box 0..69.8 label 0.8..30 value 25.8..64.8 lead 22.9..46.9 trail 22.9..46.9
+ok  130 mx-multiline-text-field filled lh30 rest: box 0..69.8 label 15.4..54.4 value 25.8..64.8 lead 22.9..46.9 trail 22.9..46.9
+ok  130 mx-multiline-text-field filled lh36 value: box 0..71.6 label -5.1..30 value 22.8..69.6 lead 23.8..47.8 trail 23.8..47.8
+ok  130 mx-multiline-text-field filled lh36 rest: box 0..71.6 label 12.4..59.2 value 22.8..69.6 lead 23.8..47.8 trail 23.8..47.8
+ok  130 mx-multiline-text-field filled lh40 value: box 0..72.8 label -9.1..29.9 value 20.8..72.8 lead 24.4..48.4 trail 24.4..48.4
+ok  130 mx-multiline-text-field filled lh40 rest: box 0..72.8 label 10.4..62.4 value 20.8..72.8 lead 24.4..48.4 trail 24.4..48.4
+ok  130 mx-multiline-text-field filled page none value: box 0..68 label 6.7..30.1 value 28.8..60 lead 22..46 trail 22..46
+ok  130 mx-multiline-text-field filled page none rest: box 0..68 label 18.4..49.6 value 28.8..60 lead 22..46 trail 22..46
+ok  130 mx-multiline-text-field filled page abs-b value: box 0..68 label 6.7..30.1 value 28.8..60 lead 22..46 trail 22..46
+ok  130 mx-multiline-text-field filled page abs-b rest: box 0..68 label 18.4..49.6 value 28.8..60 lead 22..46 trail 22..46
+ok  130 mx-multiline-text-field filled page abs-a value: box 0..68 label 6.7..30.1 value 28.8..60 lead 22..46 trail 22..46
+ok  130 mx-multiline-text-field filled page abs-a rest: box 0..68 label 18.4..49.6 value 28.8..60 lead 22..46 trail 22..46
+ok  130 mx-multiline-text-field filled page flow-b value: box 0..68 label 6.7..30.1 value 28.8..60 lead 22..46 trail 22..46
+ok  130 mx-multiline-text-field filled page flow-b rest: box 0..68 label 18.4..49.6 value 28.8..60 lead 22..46 trail 22..46
+ok  130 mx-multiline-text-field outlined lh16 value: box 0..60.8 label -7.8..7.8 value 20..40.8 lead 18.4..42.4 trail 18.4..42.4
+ok  130 mx-multiline-text-field outlined lh16 rest: box 0..60.8 label 20..40.8 value 20..40.8 lead 18.4..42.4 trail 18.4..42.4
+ok  130 mx-multiline-text-field outlined lh18 value: box 0..61.4 label -8.8..8.8 value 19..42.4 lead 18.7..42.7 trail 18.7..42.7
+ok  130 mx-multiline-text-field outlined lh18 rest: box 0..61.4 label 19..42.4 value 19..42.4 lead 18.7..42.7 trail 18.7..42.7
+ok  130 mx-multiline-text-field outlined lh20 value: box 0..62 label -9.7..9.8 value 18..44 lead 19..43 trail 19..43
+ok  130 mx-multiline-text-field outlined lh20 rest: box 0..62 label 18..44 value 18..44 lead 19..43 trail 19..43
+ok  130 mx-multiline-text-field outlined lh21 value: box 0..62.3 label -10.2..10.2 value 17.5..44.8 lead 19.2..43.2 trail 19.2..43.2
+ok  130 mx-multiline-text-field outlined lh21 rest: box 0..62.3 label 17.5..44.8 value 17.5..44.8 lead 19.2..43.2 trail 19.2..43.2
+ok  130 mx-multiline-text-field outlined lh24 value: box 0..63.2 label -11.7..11.7 value 16..47.2 lead 19.6..43.6 trail 19.6..43.6
+ok  130 mx-multiline-text-field outlined lh24 rest: box 0..63.2 label 16..47.2 value 16..47.2 lead 19.6..43.6 trail 19.6..43.6
+ok  130 mx-multiline-text-field outlined lh27 value: box 0..64.1 label -13.2..13.2 value 14.5..49.6 lead 20..44 trail 20..44
+ok  130 mx-multiline-text-field outlined lh27 rest: box 0..64.1 label 14.5..49.6 value 14.5..49.6 lead 20..44 trail 20..44
+ok  130 mx-multiline-text-field outlined lh30 value: box 0..65 label -14.6..14.6 value 13..52 lead 20.5..44.5 trail 20.5..44.5
+ok  130 mx-multiline-text-field outlined lh30 rest: box 0..65 label 13..52 value 13..52 lead 20.5..44.5 trail 20.5..44.5
+ok  130 mx-multiline-text-field outlined lh36 value: box 0..66.8 label -17.5..17.5 value 10..56.8 lead 21.4..45.4 trail 21.4..45.4
+ok  130 mx-multiline-text-field outlined lh36 rest: box 0..66.8 label 10..56.8 value 10..56.8 lead 21.4..45.4 trail 21.4..45.4
+ok  130 mx-multiline-text-field outlined lh40 value: box 0..68 label -19.5..19.5 value 8..60 lead 22..46 trail 22..46
+ok  130 mx-multiline-text-field outlined lh40 rest: box 0..68 label 8..60 value 8..60 lead 22..46 trail 22..46
+ok  130 mx-multiline-text-field outlined page none value: box 0..63.2 label -11.7..11.7 value 16..47.2 lead 19.6..43.6 trail 19.6..43.6
+ok  130 mx-multiline-text-field outlined page none rest: box 0..63.2 label 16..47.2 value 16..47.2 lead 19.6..43.6 trail 19.6..43.6
+ok  130 mx-multiline-text-field outlined page abs-b value: box 0..63.2 label -11.7..11.7 value 16..47.2 lead 19.6..43.6 trail 19.6..43.6
+ok  130 mx-multiline-text-field outlined page abs-b rest: box 0..63.2 label 16..47.2 value 16..47.2 lead 19.6..43.6 trail 19.6..43.6
+ok  130 mx-multiline-text-field outlined page abs-a value: box 0..63.2 label -11.7..11.7 value 16..47.2 lead 19.6..43.6 trail 19.6..43.6
+ok  130 mx-multiline-text-field outlined page abs-a rest: box 0..63.2 label 16..47.2 value 16..47.2 lead 19.6..43.6 trail 19.6..43.6
+ok  130 mx-multiline-text-field outlined page flow-b value: box 0..63.2 label -11.7..11.7 value 16..47.2 lead 19.6..43.6 trail 19.6..43.6
+ok  130 mx-multiline-text-field outlined page flow-b rest: box 0..63.2 label 16..47.2 value 16..47.2 lead 19.6..43.6 trail 19.6..43.6
+ok  130 mx-select filled lh16 value: box 0..65.6 label 10.6..26.2 value 28.8..49.6 lead 20.8..44.8 arrow 20.8..44.8
+ok  130 mx-select filled lh16 rest: box 0..65.6 label 22.4..43.2 value 28.8..49.6 lead 20.8..44.8 arrow 20.8..44.8
+ok  130 mx-select filled lh18 value: box 0..66.2 label 9.6..27.2 value 28.8..52.2 lead 21.1..45.1 arrow 21.1..45.1
+ok  130 mx-select filled lh18 rest: box 0..66.2 label 21.4..44.8 value 28.8..52.2 lead 21.1..45.1 arrow 21.1..45.1
+ok  130 mx-select filled lh20 value: box 0..66.8 label 8.7..28.2 value 28.8..54.8 lead 21.4..45.4 arrow 21.4..45.4
+ok  130 mx-select filled lh20 rest: box 0..66.8 label 20.4..46.4 value 28.8..54.8 lead 21.4..45.4 arrow 21.4..45.4
+ok  130 mx-select filled lh21 value: box 0..67.1 label 8.2..28.6 value 28.8..56.1 lead 21.5..45.5 arrow 21.5..45.5
+ok  130 mx-select filled lh21 rest: box 0..67.1 label 19.9..47.2 value 28.8..56.1 lead 21.5..45.5 arrow 21.5..45.5
+ok  130 mx-select filled lh24 value: box 0..68 label 6.7..30.1 value 28.8..60 lead 22..46 arrow 22..46
+ok  130 mx-select filled lh24 rest: box 0..68 label 18.4..49.6 value 28.8..60 lead 22..46 arrow 22..46
+ok  130 mx-select filled lh27 value: box 0..68.9 label 3.7..30.1 value 27.3..62.4 lead 22.4..46.4 arrow 22.4..46.4
+ok  130 mx-select filled lh27 rest: box 0..68.9 label 16.9..52 value 27.3..62.4 lead 22.4..46.4 arrow 22.4..46.4
+ok  130 mx-select filled lh30 value: box 0..69.8 label 0.8..30 value 25.8..64.8 lead 22.9..46.9 arrow 22.9..46.9
+ok  130 mx-select filled lh30 rest: box 0..69.8 label 15.4..54.4 value 25.8..64.8 lead 22.9..46.9 arrow 22.9..46.9
+ok  130 mx-select filled lh36 value: box 0..71.6 label -5.1..30 value 22.8..69.6 lead 23.8..47.8 arrow 23.8..47.8
+ok  130 mx-select filled lh36 rest: box 0..71.6 label 12.4..59.2 value 22.8..69.6 lead 23.8..47.8 arrow 23.8..47.8
+ok  130 mx-select filled lh40 value: box 0..72.8 label -9.1..29.9 value 20.8..72.8 lead 24.4..48.4 arrow 24.4..48.4
+ok  130 mx-select filled lh40 rest: box 0..72.8 label 10.4..62.4 value 20.8..72.8 lead 24.4..48.4 arrow 24.4..48.4
+ok  130 mx-select filled page none value: box 0..68 label 6.7..30.1 value 28.8..60 lead 22..46 arrow 22..46
+ok  130 mx-select filled page none rest: box 0..68 label 18.4..49.6 value 28.8..60 lead 22..46 arrow 22..46
+ok  130 mx-select filled page abs-b value: box 0..68 label 6.7..30.1 value 28.8..60 lead 22..46 arrow 22..46
+ok  130 mx-select filled page abs-b rest: box 0..68 label 18.4..49.6 value 28.8..60 lead 22..46 arrow 22..46
+ok  130 mx-select filled page flow-b value: box 0..68 label 6.7..30.1 value 28.8..60 lead 22..46 arrow 22..46
+ok  130 mx-select filled page flow-b rest: box 0..68 label 18.4..49.6 value 28.8..60 lead 22..46 arrow 22..46
+ok  130 mx-select outlined lh16 value: box 0..60.8 label -7.8..7.8 value 20..40.8 lead 18.4..42.4 arrow 18.4..42.4
+ok  130 mx-select outlined lh16 rest: box 0..60.8 label 20..40.8 value 20..40.8 lead 18.4..42.4 arrow 18.4..42.4
+ok  130 mx-select outlined lh18 value: box 0..61.4 label -8.8..8.8 value 19..42.4 lead 18.7..42.7 arrow 18.7..42.7
+ok  130 mx-select outlined lh18 rest: box 0..61.4 label 19..42.4 value 19..42.4 lead 18.7..42.7 arrow 18.7..42.7
+ok  130 mx-select outlined lh20 value: box 0..62 label -9.7..9.8 value 18..44 lead 19..43 arrow 19..43
+ok  130 mx-select outlined lh20 rest: box 0..62 label 18..44 value 18..44 lead 19..43 arrow 19..43
+ok  130 mx-select outlined lh21 value: box 0..62.3 label -10.2..10.2 value 17.5..44.8 lead 19.1..43.1 arrow 19.1..43.1
+ok  130 mx-select outlined lh21 rest: box 0..62.3 label 17.5..44.8 value 17.5..44.8 lead 19.1..43.1 arrow 19.1..43.1
+ok  130 mx-select outlined lh24 value: box 0..63.2 label -11.7..11.7 value 16..47.2 lead 19.6..43.6 arrow 19.6..43.6
+ok  130 mx-select outlined lh24 rest: box 0..63.2 label 16..47.2 value 16..47.2 lead 19.6..43.6 arrow 19.6..43.6
+ok  130 mx-select outlined lh27 value: box 0..64.1 label -13.2..13.2 value 14.5..49.6 lead 20..44 arrow 20..44
+ok  130 mx-select outlined lh27 rest: box 0..64.1 label 14.5..49.6 value 14.5..49.6 lead 20..44 arrow 20..44
+ok  130 mx-select outlined lh30 value: box 0..65 label -14.6..14.6 value 13..52 lead 20.5..44.5 arrow 20.5..44.5
+ok  130 mx-select outlined lh30 rest: box 0..65 label 13..52 value 13..52 lead 20.5..44.5 arrow 20.5..44.5
+ok  130 mx-select outlined lh36 value: box 0..66.8 label -17.5..17.5 value 10..56.8 lead 21.4..45.4 arrow 21.4..45.4
+ok  130 mx-select outlined lh36 rest: box 0..66.8 label 10..56.8 value 10..56.8 lead 21.4..45.4 arrow 21.4..45.4
+ok  130 mx-select outlined lh40 value: box 0..68 label -19.5..19.5 value 8..60 lead 22..46 arrow 22..46
+ok  130 mx-select outlined lh40 rest: box 0..68 label 8..60 value 8..60 lead 22..46 arrow 22..46
+ok  130 mx-select outlined page none value: box 0..63.2 label -11.7..11.7 value 16..47.2 lead 19.6..43.6 arrow 19.6..43.6
+ok  130 mx-select outlined page none rest: box 0..63.2 label 16..47.2 value 16..47.2 lead 19.6..43.6 arrow 19.6..43.6
+ok  130 mx-select outlined page abs-b value: box 0..63.2 label -11.7..11.7 value 16..47.2 lead 19.6..43.6 arrow 19.6..43.6
+ok  130 mx-select outlined page abs-b rest: box 0..63.2 label 16..47.2 value 16..47.2 lead 19.6..43.6 arrow 19.6..43.6
+ok  130 mx-select outlined page flow-b value: box 0..63.2 label -11.7..11.7 value 16..47.2 lead 19.6..43.6 arrow 19.6..43.6
+ok  130 mx-select outlined page flow-b rest: box 0..63.2 label 16..47.2 value 16..47.2 lead 19.6..43.6 arrow 19.6..43.6
+BAD 200 mx-text-field filled lh16 value: box 0..94 label 12..36 value 40..78 lead 32..56 trail 32..56 | lead off -3.00; trail off -3.00
+BAD 200 mx-text-field filled lh16 rest: box 0..94 label 28..60 value 40..78 lead 32..56 trail 32..56 | lead off -3.00; trail off -3.00; rest label off -3.00
+ok  200 mx-text-field filled lh18 value: box 0..90 label 10.5..37.5 value 40..76 lead 33..57 trail 33..57
+ok  200 mx-text-field filled lh18 rest: box 0..90 label 27..63 value 40..76 lead 33..57 trail 33..57
+ok  200 mx-text-field filled lh20 value: box 0..92 label 9..39 value 40..80 lead 34..58 trail 34..58
+ok  200 mx-text-field filled lh20 rest: box 0..92 label 26..66 value 40..80 lead 34..58 trail 34..58
+ok  200 mx-text-field filled lh21 value: box 0..93 label 8.3..39.8 value 40..82 lead 34.5..58.5 trail 34.5..58.5
+ok  200 mx-text-field filled lh21 rest: box 0..93 label 25.5..67.5 value 40..82 lead 34.5..58.5 trail 34.5..58.5
+ok  200 mx-text-field filled lh24 value: box 0..96 label 6..42 value 40..88 lead 36..60 trail 36..60
+ok  200 mx-text-field filled lh24 rest: box 0..96 label 24..72 value 40..88 lead 36..60 trail 36..60
+ok  200 mx-text-field filled lh27 value: box 0..99 label 2.3..42.8 value 38.5..92.5 lead 37.5..61.5 trail 37.5..61.5
+ok  200 mx-text-field filled lh27 rest: box 0..99 label 22.5..76.5 value 38.5..92.5 lead 37.5..61.5 trail 37.5..61.5
+ok  200 mx-text-field filled lh30 value: box 0..102 label -1.5..43.5 value 37..97 lead 39..63 trail 39..63
+ok  200 mx-text-field filled lh30 rest: box 0..102 label 21..81 value 37..97 lead 39..63 trail 39..63
+ok  200 mx-text-field filled lh36 value: box 0..108 label -9..45 value 34..106 lead 42..66 trail 42..66
+ok  200 mx-text-field filled lh36 rest: box 0..108 label 18..90 value 34..106 lead 42..66 trail 42..66
+ok  200 mx-text-field filled lh40 value: box 0..112 label -14..46 value 32..112 lead 44..68 trail 44..68
+ok  200 mx-text-field filled lh40 rest: box 0..112 label 16..96 value 32..112 lead 44..68 trail 44..68
+ok  200 mx-text-field filled page none value: box 0..96 label 6..42 value 40..88 lead 36..60 trail 36..60
+ok  200 mx-text-field filled page none rest: box 0..96 label 24..72 value 40..88 lead 36..60 trail 36..60
+ok  200 mx-text-field filled page abs-b value: box 0..96 label 6..42 value 40..88 lead 36..60 trail 36..60
+ok  200 mx-text-field filled page abs-b rest: box 0..96 label 24..72 value 40..88 lead 36..60 trail 36..60
+ok  200 mx-text-field filled page abs-a value: box 0..96 label 6..42 value 40..88 lead 36..60 trail 36..60
+ok  200 mx-text-field filled page abs-a rest: box 0..96 label 24..72 value 40..88 lead 36..60 trail 36..60
+ok  200 mx-text-field filled page flow-b value: box 0..96 label 6..42 value 40..88 lead 36..60 trail 36..60
+ok  200 mx-text-field filled page flow-b rest: box 0..96 label 24..72 value 40..88 lead 36..60 trail 36..60
+BAD 200 mx-text-field outlined lh16 value: box 0..78 label -12..12 value 20..58 lead 24..48 trail 24..48 | lead off -3.00; trail off -3.00
+BAD 200 mx-text-field outlined lh16 rest: box 0..78 label 20..52 value 20..58 lead 24..48 trail 24..48 | lead off -3.00; trail off -3.00; rest label off -3.00
+ok  200 mx-text-field outlined lh18 value: box 0..74 label -13.5..13.5 value 19..55 lead 25..49 trail 25..49
+ok  200 mx-text-field outlined lh18 rest: box 0..74 label 19..55 value 19..55 lead 25..49 trail 25..49
+ok  200 mx-text-field outlined lh20 value: box 0..76 label -15..15 value 18..58 lead 26..50 trail 26..50
+ok  200 mx-text-field outlined lh20 rest: box 0..76 label 18..58 value 18..58 lead 26..50 trail 26..50
+ok  200 mx-text-field outlined lh21 value: box 0..77 label -15.7..15.8 value 17.5..59.5 lead 26.5..50.5 trail 26.5..50.5
+ok  200 mx-text-field outlined lh21 rest: box 0..77 label 17.5..59.5 value 17.5..59.5 lead 26.5..50.5 trail 26.5..50.5
+ok  200 mx-text-field outlined lh24 value: box 0..80 label -18..18 value 16..64 lead 28..52 trail 28..52
+ok  200 mx-text-field outlined lh24 rest: box 0..80 label 16..64 value 16..64 lead 28..52 trail 28..52
+ok  200 mx-text-field outlined lh27 value: box 0..83 label -20.2..20.3 value 14.5..68.5 lead 29.5..53.5 trail 29.5..53.5
+ok  200 mx-text-field outlined lh27 rest: box 0..83 label 14.5..68.5 value 14.5..68.5 lead 29.5..53.5 trail 29.5..53.5
+ok  200 mx-text-field outlined lh30 value: box 0..86 label -22.5..22.5 value 13..73 lead 31..55 trail 31..55
+ok  200 mx-text-field outlined lh30 rest: box 0..86 label 13..73 value 13..73 lead 31..55 trail 31..55
+ok  200 mx-text-field outlined lh36 value: box 0..92 label -27..27 value 10..82 lead 34..58 trail 34..58
+ok  200 mx-text-field outlined lh36 rest: box 0..92 label 10..82 value 10..82 lead 34..58 trail 34..58
+ok  200 mx-text-field outlined lh40 value: box 0..96 label -30..30 value 8..88 lead 36..60 trail 36..60
+ok  200 mx-text-field outlined lh40 rest: box 0..96 label 8..88 value 8..88 lead 36..60 trail 36..60
+ok  200 mx-text-field outlined page none value: box 0..80 label -18..18 value 16..64 lead 28..52 trail 28..52
+ok  200 mx-text-field outlined page none rest: box 0..80 label 16..64 value 16..64 lead 28..52 trail 28..52
+ok  200 mx-text-field outlined page abs-b value: box 0..80 label -18..18 value 16..64 lead 28..52 trail 28..52
+ok  200 mx-text-field outlined page abs-b rest: box 0..80 label 16..64 value 16..64 lead 28..52 trail 28..52
+ok  200 mx-text-field outlined page abs-a value: box 0..80 label -18..18 value 16..64 lead 28..52 trail 28..52
+ok  200 mx-text-field outlined page abs-a rest: box 0..80 label 16..64 value 16..64 lead 28..52 trail 28..52
+ok  200 mx-text-field outlined page flow-b value: box 0..80 label -18..18 value 16..64 lead 28..52 trail 28..52
+ok  200 mx-text-field outlined page flow-b rest: box 0..80 label 16..64 value 16..64 lead 28..52 trail 28..52
+ok  200 mx-multiline-text-field filled lh16 value: box 0..88 label 12..36 value 40..72 lead 32..56 trail 32..56
+ok  200 mx-multiline-text-field filled lh16 rest: box 0..88 label 28..60 value 40..72 lead 32..56 trail 32..56
+ok  200 mx-multiline-text-field filled lh18 value: box 0..90 label 10.5..37.5 value 40..76 lead 33..57 trail 33..57
+ok  200 mx-multiline-text-field filled lh18 rest: box 0..90 label 27..63 value 40..76 lead 33..57 trail 33..57
+ok  200 mx-multiline-text-field filled lh20 value: box 0..92 label 9..39 value 40..80 lead 34..58 trail 34..58
+ok  200 mx-multiline-text-field filled lh20 rest: box 0..92 label 26..66 value 40..80 lead 34..58 trail 34..58
+ok  200 mx-multiline-text-field filled lh21 value: box 0..93 label 8.3..39.8 value 40..82 lead 34.5..58.5 trail 34.5..58.5
+ok  200 mx-multiline-text-field filled lh21 rest: box 0..93 label 25.5..67.5 value 40..82 lead 34.5..58.5 trail 34.5..58.5
+ok  200 mx-multiline-text-field filled lh24 value: box 0..96 label 6..42 value 40..88 lead 36..60 trail 36..60
+ok  200 mx-multiline-text-field filled lh24 rest: box 0..96 label 24..72 value 40..88 lead 36..60 trail 36..60
+ok  200 mx-multiline-text-field filled lh27 value: box 0..99 label 2.3..42.8 value 38.5..92.5 lead 37.5..61.5 trail 37.5..61.5
+ok  200 mx-multiline-text-field filled lh27 rest: box 0..99 label 22.5..76.5 value 38.5..92.5 lead 37.5..61.5 trail 37.5..61.5
+ok  200 mx-multiline-text-field filled lh30 value: box 0..102 label -1.5..43.5 value 37..97 lead 39..63 trail 39..63
+ok  200 mx-multiline-text-field filled lh30 rest: box 0..102 label 21..81 value 37..97 lead 39..63 trail 39..63
+ok  200 mx-multiline-text-field filled lh36 value: box 0..108 label -9..45 value 34..106 lead 42..66 trail 42..66
+ok  200 mx-multiline-text-field filled lh36 rest: box 0..108 label 18..90 value 34..106 lead 42..66 trail 42..66
+ok  200 mx-multiline-text-field filled lh40 value: box 0..112 label -14..46 value 32..112 lead 44..68 trail 44..68
+ok  200 mx-multiline-text-field filled lh40 rest: box 0..112 label 16..96 value 32..112 lead 44..68 trail 44..68
+ok  200 mx-multiline-text-field filled page none value: box 0..96 label 6..42 value 40..88 lead 36..60 trail 36..60
+ok  200 mx-multiline-text-field filled page none rest: box 0..96 label 24..72 value 40..88 lead 36..60 trail 36..60
+ok  200 mx-multiline-text-field filled page abs-b value: box 0..96 label 6..42 value 40..88 lead 36..60 trail 36..60
+ok  200 mx-multiline-text-field filled page abs-b rest: box 0..96 label 24..72 value 40..88 lead 36..60 trail 36..60
+ok  200 mx-multiline-text-field filled page abs-a value: box 0..96 label 6..42 value 40..88 lead 36..60 trail 36..60
+ok  200 mx-multiline-text-field filled page abs-a rest: box 0..96 label 24..72 value 40..88 lead 36..60 trail 36..60
+ok  200 mx-multiline-text-field filled page flow-b value: box 0..96 label 6..42 value 40..88 lead 36..60 trail 36..60
+ok  200 mx-multiline-text-field filled page flow-b rest: box 0..96 label 24..72 value 40..88 lead 36..60 trail 36..60
+ok  200 mx-multiline-text-field outlined lh16 value: box 0..72 label -12..12 value 20..52 lead 24..48 trail 24..48
+ok  200 mx-multiline-text-field outlined lh16 rest: box 0..72 label 20..52 value 20..52 lead 24..48 trail 24..48
+ok  200 mx-multiline-text-field outlined lh18 value: box 0..74 label -13.5..13.5 value 19..55 lead 25..49 trail 25..49
+ok  200 mx-multiline-text-field outlined lh18 rest: box 0..74 label 19..55 value 19..55 lead 25..49 trail 25..49
+ok  200 mx-multiline-text-field outlined lh20 value: box 0..76 label -15..15 value 18..58 lead 26..50 trail 26..50
+ok  200 mx-multiline-text-field outlined lh20 rest: box 0..76 label 18..58 value 18..58 lead 26..50 trail 26..50
+ok  200 mx-multiline-text-field outlined lh21 value: box 0..77 label -15.7..15.8 value 17.5..59.5 lead 26.5..50.5 trail 26.5..50.5
+ok  200 mx-multiline-text-field outlined lh21 rest: box 0..77 label 17.5..59.5 value 17.5..59.5 lead 26.5..50.5 trail 26.5..50.5
+ok  200 mx-multiline-text-field outlined lh24 value: box 0..80 label -18..18 value 16..64 lead 28..52 trail 28..52
+ok  200 mx-multiline-text-field outlined lh24 rest: box 0..80 label 16..64 value 16..64 lead 28..52 trail 28..52
+ok  200 mx-multiline-text-field outlined lh27 value: box 0..83 label -20.2..20.3 value 14.5..68.5 lead 29.5..53.5 trail 29.5..53.5
+ok  200 mx-multiline-text-field outlined lh27 rest: box 0..83 label 14.5..68.5 value 14.5..68.5 lead 29.5..53.5 trail 29.5..53.5
+ok  200 mx-multiline-text-field outlined lh30 value: box 0..86 label -22.5..22.5 value 13..73 lead 31..55 trail 31..55
+ok  200 mx-multiline-text-field outlined lh30 rest: box 0..86 label 13..73 value 13..73 lead 31..55 trail 31..55
+ok  200 mx-multiline-text-field outlined lh36 value: box 0..92 label -27..27 value 10..82 lead 34..58 trail 34..58
+ok  200 mx-multiline-text-field outlined lh36 rest: box 0..92 label 10..82 value 10..82 lead 34..58 trail 34..58
+ok  200 mx-multiline-text-field outlined lh40 value: box 0..96 label -30..30 value 8..88 lead 36..60 trail 36..60
+ok  200 mx-multiline-text-field outlined lh40 rest: box 0..96 label 8..88 value 8..88 lead 36..60 trail 36..60
+ok  200 mx-multiline-text-field outlined page none value: box 0..80 label -18..18 value 16..64 lead 28..52 trail 28..52
+ok  200 mx-multiline-text-field outlined page none rest: box 0..80 label 16..64 value 16..64 lead 28..52 trail 28..52
+ok  200 mx-multiline-text-field outlined page abs-b value: box 0..80 label -18..18 value 16..64 lead 28..52 trail 28..52
+ok  200 mx-multiline-text-field outlined page abs-b rest: box 0..80 label 16..64 value 16..64 lead 28..52 trail 28..52
+ok  200 mx-multiline-text-field outlined page abs-a value: box 0..80 label -18..18 value 16..64 lead 28..52 trail 28..52
+ok  200 mx-multiline-text-field outlined page abs-a rest: box 0..80 label 16..64 value 16..64 lead 28..52 trail 28..52
+ok  200 mx-multiline-text-field outlined page flow-b value: box 0..80 label -18..18 value 16..64 lead 28..52 trail 28..52
+ok  200 mx-multiline-text-field outlined page flow-b rest: box 0..80 label 16..64 value 16..64 lead 28..52 trail 28..52
+ok  200 mx-select filled lh16 value: box 0..88 label 12..36 value 40..72 lead 32..56 arrow 32..56
+ok  200 mx-select filled lh16 rest: box 0..88 label 28..60 value 40..72 lead 32..56 arrow 32..56
+ok  200 mx-select filled lh18 value: box 0..90 label 10.5..37.5 value 40..76 lead 33..57 arrow 33..57
+ok  200 mx-select filled lh18 rest: box 0..90 label 27..63 value 40..76 lead 33..57 arrow 33..57
+ok  200 mx-select filled lh20 value: box 0..92 label 9..39 value 40..80 lead 34..58 arrow 34..58
+ok  200 mx-select filled lh20 rest: box 0..92 label 26..66 value 40..80 lead 34..58 arrow 34..58
+ok  200 mx-select filled lh21 value: box 0..93 label 8.3..39.8 value 40..82 lead 34.5..58.5 arrow 34.5..58.5
+ok  200 mx-select filled lh21 rest: box 0..93 label 25.5..67.5 value 40..82 lead 34.5..58.5 arrow 34.5..58.5
+ok  200 mx-select filled lh24 value: box 0..96 label 6..42 value 40..88 lead 36..60 arrow 36..60
+ok  200 mx-select filled lh24 rest: box 0..96 label 24..72 value 40..88 lead 36..60 arrow 36..60
+ok  200 mx-select filled lh27 value: box 0..99 label 2.3..42.8 value 38.5..92.5 lead 37.5..61.5 arrow 37.5..61.5
+ok  200 mx-select filled lh27 rest: box 0..99 label 22.5..76.5 value 38.5..92.5 lead 37.5..61.5 arrow 37.5..61.5
+ok  200 mx-select filled lh30 value: box 0..102 label -1.5..43.5 value 37..97 lead 39..63 arrow 39..63
+ok  200 mx-select filled lh30 rest: box 0..102 label 21..81 value 37..97 lead 39..63 arrow 39..63
+ok  200 mx-select filled lh36 value: box 0..108 label -9..45 value 34..106 lead 42..66 arrow 42..66
+ok  200 mx-select filled lh36 rest: box 0..108 label 18..90 value 34..106 lead 42..66 arrow 42..66
+ok  200 mx-select filled lh40 value: box 0..112 label -14..46 value 32..112 lead 44..68 arrow 44..68
+ok  200 mx-select filled lh40 rest: box 0..112 label 16..96 value 32..112 lead 44..68 arrow 44..68
+ok  200 mx-select filled page none value: box 0..96 label 6..42 value 40..88 lead 36..60 arrow 36..60
+ok  200 mx-select filled page none rest: box 0..96 label 24..72 value 40..88 lead 36..60 arrow 36..60
+ok  200 mx-select filled page abs-b value: box 0..96 label 6..42 value 40..88 lead 36..60 arrow 36..60
+ok  200 mx-select filled page abs-b rest: box 0..96 label 24..72 value 40..88 lead 36..60 arrow 36..60
+ok  200 mx-select filled page flow-b value: box 0..96 label 6..42 value 40..88 lead 36..60 arrow 36..60
+ok  200 mx-select filled page flow-b rest: box 0..96 label 24..72 value 40..88 lead 36..60 arrow 36..60
+ok  200 mx-select outlined lh16 value: box 0..72 label -12..12 value 20..52 lead 24..48 arrow 24..48
+ok  200 mx-select outlined lh16 rest: box 0..72 label 20..52 value 20..52 lead 24..48 arrow 24..48
+ok  200 mx-select outlined lh18 value: box 0..74 label -13.5..13.5 value 19..55 lead 25..49 arrow 25..49
+ok  200 mx-select outlined lh18 rest: box 0..74 label 19..55 value 19..55 lead 25..49 arrow 25..49
+ok  200 mx-select outlined lh20 value: box 0..76 label -15..15 value 18..58 lead 26..50 arrow 26..50
+ok  200 mx-select outlined lh20 rest: box 0..76 label 18..58 value 18..58 lead 26..50 arrow 26..50
+ok  200 mx-select outlined lh21 value: box 0..77 label -15.7..15.8 value 17.5..59.5 lead 26.5..50.5 arrow 26.5..50.5
+ok  200 mx-select outlined lh21 rest: box 0..77 label 17.5..59.5 value 17.5..59.5 lead 26.5..50.5 arrow 26.5..50.5
+ok  200 mx-select outlined lh24 value: box 0..80 label -18..18 value 16..64 lead 28..52 arrow 28..52
+ok  200 mx-select outlined lh24 rest: box 0..80 label 16..64 value 16..64 lead 28..52 arrow 28..52
+ok  200 mx-select outlined lh27 value: box 0..83 label -20.2..20.3 value 14.5..68.5 lead 29.5..53.5 arrow 29.5..53.5
+ok  200 mx-select outlined lh27 rest: box 0..83 label 14.5..68.5 value 14.5..68.5 lead 29.5..53.5 arrow 29.5..53.5
+ok  200 mx-select outlined lh30 value: box 0..86 label -22.5..22.5 value 13..73 lead 31..55 arrow 31..55
+ok  200 mx-select outlined lh30 rest: box 0..86 label 13..73 value 13..73 lead 31..55 arrow 31..55
+ok  200 mx-select outlined lh36 value: box 0..92 label -27..27 value 10..82 lead 34..58 arrow 34..58
+ok  200 mx-select outlined lh36 rest: box 0..92 label 10..82 value 10..82 lead 34..58 arrow 34..58
+ok  200 mx-select outlined lh40 value: box 0..96 label -30..30 value 8..88 lead 36..60 arrow 36..60
+ok  200 mx-select outlined lh40 rest: box 0..96 label 8..88 value 8..88 lead 36..60 arrow 36..60
+ok  200 mx-select outlined page none value: box 0..80 label -18..18 value 16..64 lead 28..52 arrow 28..52
+ok  200 mx-select outlined page none rest: box 0..80 label 16..64 value 16..64 lead 28..52 arrow 28..52
+ok  200 mx-select outlined page abs-b value: box 0..80 label -18..18 value 16..64 lead 28..52 arrow 28..52
+ok  200 mx-select outlined page abs-b rest: box 0..80 label 16..64 value 16..64 lead 28..52 arrow 28..52
+ok  200 mx-select outlined page flow-b value: box 0..80 label -18..18 value 16..64 lead 28..52 arrow 28..52
+ok  200 mx-select outlined page flow-b rest: box 0..80 label 16..64 value 16..64 lead 28..52 arrow 28..52
+cases 152 bad 12
+
+[probes/enlarged-and-baseline.mts.txt: the boxes at 200%, then the row aligned to the baseline at 100%, before and after]
+mx-text-field filled plain: host 132; box 0 96 0 260; label 6 42 16 81.3; input 40 88 16 244; lead null; trail null; notch  0 95 0 0 /  0 96 0 0 /  0 96 0 260; support 102 130 16 102.8
+mx-text-field filled full: host 132; box 0 96 0 260; label 6 42 52 117.3; input 40 88 72.5 171; lead 36 60 12 36; trail 36 60 224 248; notch  0 95 0 0 /  0 96 0 0 /  0 96 0 260; support 102 130 16 102.8
+mx-text-field filled rtl: host 132; box 0 96 0 260; label 6 42 142.8 208; input 40 88 89 187.5; lead 36 60 224 248; trail 36 60 12 36; notch  0 95 260 260 /  0 96 260 260 /  0 96 0 260; support 102 130 157.2 244
+mx-text-field filled rest: host 132; box 0 96 0 260; label 24 72 52 139; input 40 88 72.5 171; lead 36 60 12 36; trail 36 60 224 248; notch  0 95 0 0 /  0 96 0 0 /  0 96 0 260; support 102 130 16 102.8
+mx-text-field filled h100: host 100; box 0 96 0 260; label 6 42 52 117.3; input 40 88 72.5 171; lead 36 60 12 36; trail 36 60 224 248; notch  0 95 0 0 /  0 96 0 0 /  0 96 0 260; support 102 130 16 102.8
+mx-text-field filled h180: host 180; box 0 144 0 260; label 6 42 52 117.3; input 40 136 72.5 171; lead 36 60 12 36; trail 36 60 224 248; notch  0 143 0 0 /  0 144 0 0 /  0 144 0 260; support 150 178 16 102.8
+mx-text-field filled c40: host 116; box 0 80 0 260; label -2 34 52 117.3; input 32 80 72.5 171; lead 28 52 12 36; trail 28 52 224 248; notch  0 79 0 0 /  0 80 0 0 /  0 80 0 260; support 86 114 16 102.8
+mx-text-field filled c72: host 148; box 0 112 0 260; label 6 42 52 117.3; input 40 88 72.5 171; lead 44 68 12 36; trail 44 68 224 248; notch  0 111 0 0 /  0 112 0 0 /  0 112 0 260; support 118 146 16 102.8
+mx-text-field outlined plain: host 116; box 0 80 0 260; label -18 18 20 85.3; input 16 64 16 244; lead null; trail null; notch  0 80 0 16 /  0 80 16 89.3 /  0 80 89.3 260; support 86 114 16 102.8
+mx-text-field outlined full: host 116; box 0 80 0 260; label -18 18 16 81.3; input 16 64 72.5 171; lead 28 52 12 36; trail 28 52 224 248; notch  0 80 0 12 /  0 80 12 85.3 /  0 80 85.3 260; support 86 114 16 102.8
+mx-text-field outlined rtl: host 116; box 0 80 0 260; label -18 18 178.8 244; input 16 64 89 187.5; lead 28 52 224 248; trail 28 52 12 36; notch  0 80 248 260 /  0 80 174.8 248 /  0 80 0 174.8; support 86 114 157.2 244
+mx-text-field outlined rest: host 116; box 0 80 0 260; label 16 64 52 139; input 16 64 72.5 171; lead 28 52 12 36; trail 28 52 224 248; notch  0 80 0 12 /  0 80 12 85.3 /  0 80 85.3 260; support 86 114 16 102.8
+mx-text-field outlined h100: host 100; box 0 80 0 260; label -18 18 16 81.3; input 16 64 72.5 171; lead 28 52 12 36; trail 28 52 224 248; notch  0 80 0 12 /  0 80 12 85.3 /  0 80 85.3 260; support 86 114 16 102.8
+mx-text-field outlined h180: host 180; box 0 144 0 260; label -18 18 16 81.3; input 16 128 72.5 171; lead 28 52 12 36; trail 28 52 224 248; notch  0 144 0 12 /  0 144 12 85.3 /  0 144 85.3 260; support 150 178 16 102.8
+mx-text-field outlined c40: host 100; box 0 64 0 260; label -18 18 16 81.3; input 8 56 72.5 171; lead 20 44 12 36; trail 20 44 224 248; notch  0 64 0 12 /  0 64 12 85.3 /  0 64 85.3 260; support 70 98 16 102.8
+mx-text-field outlined c72: host 132; box 0 96 0 260; label -18 18 16 81.3; input 24 72 72.5 171; lead 36 60 12 36; trail 36 60 224 248; notch  0 96 0 12 /  0 96 12 85.3 /  0 96 85.3 260; support 102 130 16 102.8
+mx-multiline-text-field filled plain: host 132; box 0 96 0 260; label 6 42 16 81.3; input 40 88 16 244; lead null; trail null; notch  0 95 0 0 /  0 96 0 0 /  0 96 0 260; support 102 130 16 102.8
+mx-multiline-text-field filled full: host 180; box 0 144 0 260; label 6 42 52 117.3; input 40 136 72.5 171; lead 36 60 12 36; trail 36 60 224 248; notch  0 143 0 0 /  0 144 0 0 /  0 144 0 260; support 150 178 16 102.8
+mx-multiline-text-field filled rtl: host 132; box 0 96 0 260; label 6 42 142.8 208; input 40 88 89 187.5; lead 36 60 224 248; trail 36 60 12 36; notch  0 95 260 260 /  0 96 260 260 /  0 96 0 260; support 102 130 157.2 244
+mx-multiline-text-field filled rest: host 132; box 0 96 0 260; label 24 72 52 139; input 40 88 72.5 171; lead 36 60 12 36; trail 36 60 224 248; notch  0 95 0 0 /  0 96 0 0 /  0 96 0 260; support 102 130 16 102.8
+mx-multiline-text-field filled h100: host 100; box 0 96 0 260; label 6 42 52 117.3; input 40 88 72.5 171; lead 36 60 12 36; trail 36 60 224 248; notch  0 95 0 0 /  0 96 0 0 /  0 96 0 260; support 102 130 16 102.8
+mx-multiline-text-field filled h180: host 180; box 0 144 0 260; label 6 42 52 117.3; input 40 136 72.5 171; lead 36 60 12 36; trail 36 60 224 248; notch  0 143 0 0 /  0 144 0 0 /  0 144 0 260; support 150 178 16 102.8
+mx-multiline-text-field filled c40: host 116; box 0 80 0 260; label -2 34 52 117.3; input 32 80 72.5 171; lead 28 52 12 36; trail 28 52 224 248; notch  0 79 0 0 /  0 80 0 0 /  0 80 0 260; support 86 114 16 102.8
+mx-multiline-text-field filled c72: host 148; box 0 112 0 260; label 6 42 52 117.3; input 40 88 72.5 171; lead 36 60 12 36; trail 36 60 224 248; notch  0 111 0 0 /  0 112 0 0 /  0 112 0 260; support 118 146 16 102.8
+mx-multiline-text-field outlined plain: host 116; box 0 80 0 260; label -18 18 20 85.3; input 16 64 16 244; lead null; trail null; notch  0 80 0 16 /  0 80 16 89.3 /  0 80 89.3 260; support 86 114 16 102.8
+mx-multiline-text-field outlined full: host 164; box 0 128 0 260; label -18 18 16 81.3; input 16 112 72.5 171; lead 28 52 12 36; trail 28 52 224 248; notch  0 128 0 12 /  0 128 12 85.3 /  0 128 85.3 260; support 134 162 16 102.8
+mx-multiline-text-field outlined rtl: host 116; box 0 80 0 260; label -18 18 178.8 244; input 16 64 89 187.5; lead 28 52 224 248; trail 28 52 12 36; notch  0 80 248 260 /  0 80 174.8 248 /  0 80 0 174.8; support 86 114 157.2 244
+mx-multiline-text-field outlined rest: host 116; box 0 80 0 260; label 16 64 52 139; input 16 64 72.5 171; lead 28 52 12 36; trail 28 52 224 248; notch  0 80 0 12 /  0 80 12 85.3 /  0 80 85.3 260; support 86 114 16 102.8
+mx-multiline-text-field outlined h100: host 100; box 0 80 0 260; label -18 18 16 81.3; input 16 64 72.5 171; lead 28 52 12 36; trail 28 52 224 248; notch  0 80 0 12 /  0 80 12 85.3 /  0 80 85.3 260; support 86 114 16 102.8
+mx-multiline-text-field outlined h180: host 180; box 0 144 0 260; label -18 18 16 81.3; input 16 128 72.5 171; lead 28 52 12 36; trail 28 52 224 248; notch  0 144 0 12 /  0 144 12 85.3 /  0 144 85.3 260; support 150 178 16 102.8
+mx-multiline-text-field outlined c40: host 100; box 0 64 0 260; label -18 18 16 81.3; input 8 56 72.5 171; lead 20 44 12 36; trail 20 44 224 248; notch  0 64 0 12 /  0 64 12 85.3 /  0 64 85.3 260; support 70 98 16 102.8
+mx-multiline-text-field outlined c72: host 132; box 0 96 0 260; label -18 18 16 81.3; input 16 64 72.5 171; lead 28 52 12 36; trail 28 52 224 248; notch  0 96 0 12 /  0 96 12 85.3 /  0 96 85.3 260; support 102 130 16 102.8
+mx-select filled plain: host 132; box 0 96 0 260; label 6 42 16 81.3; input 40 88 16 208; lead null; trail null; notch  0 95 0 0 /  0 96 0 0 /  0 96 0 260; support 102 130 16 102.8
+mx-select filled full: host 132; box 0 96 0 260; label 6 42 52 117.3; input 40 88 52 208; lead 36 60 12 36; trail null; notch  0 95 0 0 /  0 96 0 0 /  0 96 0 260; support 102 130 16 102.8
+mx-select filled rtl: host 132; box 0 96 0 260; label 6 42 142.8 208; input 40 88 52 208; lead 36 60 224 248; trail null; notch  0 95 260 260 /  0 96 260 260 /  0 96 0 260; support 102 130 157.2 244
+mx-select filled rest: host 132; box 0 96 0 260; label 24 72 52 139; input 40 88 52 208; lead 36 60 12 36; trail null; notch  0 95 0 0 /  0 96 0 0 /  0 96 0 260; support 102 130 16 102.8
+mx-select filled h100: host 100; box 0 96 0 260; label 6 42 52 117.3; input 40 88 52 208; lead 36 60 12 36; trail null; notch  0 95 0 0 /  0 96 0 0 /  0 96 0 260; support 102 130 16 102.8
+mx-select filled h180: host 180; box 0 144 0 260; label 6 42 52 117.3; input 40 88 52 208; lead 36 60 12 36; trail null; notch  0 143 0 0 /  0 144 0 0 /  0 144 0 260; support 150 178 16 102.8
+mx-select filled c40: host 116; box 0 80 0 260; label -2 34 52 117.3; input 32 80 52 208; lead 28 52 12 36; trail null; notch  0 79 0 0 /  0 80 0 0 /  0 80 0 260; support 86 114 16 102.8
+mx-select filled c72: host 148; box 0 112 0 260; label 6 42 52 117.3; input 40 88 52 208; lead 44 68 12 36; trail null; notch  0 111 0 0 /  0 112 0 0 /  0 112 0 260; support 118 146 16 102.8
+mx-select outlined plain: host 116; box 0 80 0 260; label -18 18 20 85.3; input 16 64 16 208; lead null; trail null; notch  0 80 0 16 /  0 80 16 89.3 /  0 80 89.3 260; support 86 114 16 102.8
+mx-select outlined full: host 116; box 0 80 0 260; label -18 18 16 81.3; input 16 64 52 208; lead 28 52 12 36; trail null; notch  0 80 0 12 /  0 80 12 85.3 /  0 80 85.3 260; support 86 114 16 102.8
+mx-select outlined rtl: host 116; box 0 80 0 260; label -18 18 178.8 244; input 16 64 52 208; lead 28 52 224 248; trail null; notch  0 80 248 260 /  0 80 174.8 248 /  0 80 0 174.8; support 86 114 157.2 244
+mx-select outlined rest: host 116; box 0 80 0 260; label 16 64 52 139; input 16 64 52 208; lead 28 52 12 36; trail null; notch  0 80 0 12 /  0 80 12 85.3 /  0 80 85.3 260; support 86 114 16 102.8
+mx-select outlined h100: host 100; box 0 80 0 260; label -18 18 16 81.3; input 16 64 52 208; lead 28 52 12 36; trail null; notch  0 80 0 12 /  0 80 12 85.3 /  0 80 85.3 260; support 86 114 16 102.8
+mx-select outlined h180: host 180; box 0 144 0 260; label -18 18 16 81.3; input 16 64 52 208; lead 28 52 12 36; trail null; notch  0 144 0 12 /  0 144 12 85.3 /  0 144 85.3 260; support 150 178 16 102.8
+mx-select outlined c40: host 100; box 0 64 0 260; label -18 18 16 81.3; input 8 56 52 208; lead 20 44 12 36; trail null; notch  0 64 0 12 /  0 64 12 85.3 /  0 64 85.3 260; support 70 98 16 102.8
+mx-select outlined c72: host 132; box 0 96 0 260; label -18 18 16 81.3; input 24 72 52 208; lead 36 60 12 36; trail null; notch  0 96 0 12 /  0 96 12 85.3 /  0 96 85.3 260; support 102 130 16 102.8
+before span 81..100, mx-text-field 41..97, mx-select 41..97, mx-select 40..96
+after span 81..100, mx-text-field 41..97, mx-select 41..97, mx-select 40..96
+
+[probes/recheck-noise.mts.txt: how often two drawings of the same case differ, in the same build and between the two]
+after-before | icon button: 50 of 256 pairs differ, by 42 pixels and 36 of 255 at most [icon button | mx-text-field filled rtl; icon button | mx-multiline-text-field filled rtl; icon button | mx-multiline-text-field filled rtl 2 lines; icon button | mx-multiline-text-field outlined ltr; icon button | mx-text-field outlined ltr; icon button | mx-multiline-text-field filled ltr; icon button | mx-multiline-text-field filled ltr 2 lines]
+after-before | icon: 0 of 256 pairs differ, by 0 pixels and 0 of 255 at most
+before-before | icon button: 24 of 96 pairs differ, by 32 pixels and 36 of 255 at most [icon button | mx-text-field outlined ltr; icon button | mx-multiline-text-field filled ltr; icon button | mx-multiline-text-field filled rtl; icon button | mx-multiline-text-field filled rtl 2 lines; icon button | mx-multiline-text-field outlined ltr; icon button | mx-text-field filled rtl; icon button | mx-multiline-text-field filled ltr 2 lines]
+before-before | icon: 0 of 96 pairs differ, by 0 pixels and 0 of 255 at most
+after-after | icon button: 18 of 96 pairs differ, by 42 pixels and 36 of 255 at most [icon button | mx-text-field filled rtl; icon button | mx-text-field outlined ltr; icon button | mx-multiline-text-field filled rtl; icon button | mx-multiline-text-field filled rtl 2 lines; icon button | mx-multiline-text-field outlined ltr]
+after-after | icon: 0 of 96 pairs differ, by 0 pixels and 0 of 255 at most

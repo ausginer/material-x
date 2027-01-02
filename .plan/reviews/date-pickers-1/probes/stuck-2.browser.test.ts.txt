@@ -1,0 +1,12 @@
+import { it } from 'vitest';
+import { commands, server, userEvent } from 'vitest/browser';
+import { nextFrame, centreOf } from '../browser.ts';
+import { LOW, PHONE, monthName, nativeButton, openPicker, part, shownMonth } from './modal-date-picker.fixtures.ts';
+const wait = async (ms: number) => { await new Promise((r) => setTimeout(r, ms)); };
+const off = (p: any) => Math.round(shownMonth(p).getBoundingClientRect().left - part(p, '.months').getBoundingClientRect().left);
+for (const [w, win] of [['PHONE', PHONE], ['LOW', LOW]] as const) for (const lag of [0, 50, 100, 200]) it(w + ' wheel down ' + lag + 'ms after next', async ({ task }) => { const o: unknown[] = [];
+  for (let r = 0; r < 4; r += 1) { const p = await openPicker({ attributes: { value: '2025-08-17' }, window: win }); const sc = part(p, '.months'); const ev: string[] = []; sc.addEventListener('scrollend', () => ev.push('scrollend at ' + off(p))); let whl = ''; sc.addEventListener('wheel', () => { whl = 'wheel at ' + off(p); }, { passive: true });
+    nativeButton(p, '.next').click(); if (lag) await wait(lag); await userEvent.wheel(sc, { delta: { y: 60 } }); await wait(4000);
+    const a = [whl, 'after 4s', monthName(p), off(p), sc.className, ev.length]; await commands.pointerRelease().catch(() => {}); 
+    nativeButton(p, '.next').click(); await wait(1500); o.push([...a, 'next again', monthName(p), off(p), sc.className]); p.host.remove(); p.opener.remove(); }
+  (task.meta as any).probe = o.map((l) => JSON.stringify(l)).join('\n'); }, 29000);

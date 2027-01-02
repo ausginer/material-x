@@ -1,0 +1,43 @@
+A plain page with a scroll container as the picker's, 2026-12-28, by the session Mx Architect Explainer, in Playwright's three engines. Probes ../probes/repair-10/plain-one-target.cjs.txt and plain-direction.cjs.txt. The page isn't the picker.
+
+# 1. What a change of dir does to the position, in months from the start
+snap: with the browser's snapping. free: without it. once: dir changes. back: it changes and changes back in one task. mid: after the first change. later: 600ms after.
+chromium free ltr once {"mid":0,"end":0,"later":0,"evBeforeFirstFrame":1,"ev":[0]}
+webkit free ltr once {"mid":0,"end":0,"later":0,"evBeforeFirstFrame":1,"ev":[0]}
+chromium free ltr back {"mid":0,"end":0,"later":0,"evBeforeFirstFrame":1,"ev":[0]}
+webkit free ltr back {"mid":0,"end":0,"later":0,"evBeforeFirstFrame":1,"ev":[0]}
+chromium free rtl once {"mid":0,"end":0,"later":0,"evBeforeFirstFrame":1,"ev":[0]}
+webkit free rtl once {"mid":0,"end":0,"later":0,"evBeforeFirstFrame":1,"ev":[0]}
+chromium free rtl back {"mid":0,"end":0,"later":0,"evBeforeFirstFrame":1,"ev":[0]}
+firefox free ltr once {"mid":0,"end":0,"later":0,"evBeforeFirstFrame":0,"ev":[]}
+chromium snap ltr once {"mid":-1507,"end":-1507,"later":-1507,"evBeforeFirstFrame":1,"ev":[-1507]}
+webkit free rtl back {"mid":0,"end":0,"later":0,"evBeforeFirstFrame":1,"ev":[0]}
+firefox free ltr back {"mid":0,"end":0,"later":0,"evBeforeFirstFrame":0,"ev":[]}
+chromium snap ltr back {"mid":-1507,"end":1507,"later":1507,"evBeforeFirstFrame":1,"ev":[1507]}
+webkit snap ltr once {"mid":-1506,"end":-1506,"later":-1506,"evBeforeFirstFrame":1,"ev":[-1506]}
+firefox free rtl once {"mid":0,"end":0,"later":0,"evBeforeFirstFrame":0,"ev":[]}
+chromium snap rtl once {"mid":1507,"end":1507,"later":1507,"evBeforeFirstFrame":1,"ev":[1507]}
+webkit snap ltr back {"mid":-1506,"end":1506,"later":1506,"evBeforeFirstFrame":1,"ev":[1506]}
+chromium snap rtl back {"mid":1507,"end":-1507,"later":-1507,"evBeforeFirstFrame":1,"ev":[-1507]}
+firefox free rtl back {"mid":0,"end":0,"later":0,"evBeforeFirstFrame":0,"ev":[]}
+webkit snap rtl once {"mid":1506,"end":1506,"later":1506,"evBeforeFirstFrame":1,"ev":[1506]}
+firefox snap ltr once {"mid":-1505.9998263888888,"end":-1505.9998263888888,"later":-1505.9998263888888,"evBeforeFirstFrame":1,"ev":[-1505.9998263888888]}
+webkit snap rtl back {"mid":1506,"end":-1506,"later":-1506,"evBeforeFirstFrame":1,"ev":[-1506]}
+firefox snap ltr back {"mid":-1505.9998263888888,"end":1505.9998263888888,"later":1505.9998263888888,"evBeforeFirstFrame":1,"ev":[1505.9998263888888]}
+firefox snap rtl once {"mid":1505.9998263888888,"end":1505.9998263888888,"later":1505.9998263888888,"evBeforeFirstFrame":1,"ev":[1505.9998263888888]}
+firefox snap rtl back {"mid":1505.9998263888888,"end":-1505.9998263888888,"later":-1505.9998263888888,"evBeforeFirstFrame":1,"ev":[-1505.9998263888888]}
+
+# 2. Three snap targets (all) and one at rest (one), 4 tries each
+A number is how many months the container moved; "a/b" lists different tries. The wheel's counts come from this page's own script and say nothing about the picker. The finger ran in chromium alone, so its 0 in the other two is no reading.
+chromium all ltr | dir there and back, read: 0 | dir back next frame: 0 | dir once: 0 | hide+show one task: 0 | scrollBy next: 1 | wheel 0.7: 1 | wheel 0.3: 0 | touch 0.6 (chromium): 1
+webkit all ltr | dir there and back, read: -1 | dir back next frame: -2 | dir once: -1 | hide+show one task: 0 | scrollBy next: 1 | wheel 0.7: 3!off109/3!off138/4!off-150/3!off152 | wheel 0.3: 2!off83/2!off102/2!off114/2!off88 | touch 0.6 (chromium): 0
+firefox all ltr | dir there and back, read: -1 | dir back next frame: 0 | dir once: -1 | hide+show one task: 0 | scrollBy next: 1 | wheel 0.7: 6 | wheel 0.3: 3 | touch 0.6 (chromium): 0
+chromium all rtl | dir there and back, read: 0 | dir back next frame: 0 | dir once: 0 | hide+show one task: 0 | scrollBy next: 1 | wheel 0.7: 1 | wheel 0.3: 0 | touch 0.6 (chromium): 1
+webkit all rtl | dir there and back, read: -1 | dir back next frame: -2 | dir once: -1 | hide+show one task: 0 | scrollBy next: 1 | wheel 0.7: 3!off122/3!off111/3!off108/3!off126 | wheel 0.3: 2!off84/2!off89/2!off60/2!off62 | touch 0.6 (chromium): 0
+firefox all rtl | dir there and back, read: -1 | dir back next frame: 0 | dir once: -1 | hide+show one task: 0 | scrollBy next: 1 | wheel 0.7: 6 | wheel 0.3: 3 | touch 0.6 (chromium): 0
+chromium one ltr | dir there and back, read: 0 | dir back next frame: 0 | dir once: 0 | hide+show one task: 0 | scrollBy next: 0 | wheel 0.7: 1 | wheel 0.3: 0 | touch 0.6 (chromium): 1
+webkit one ltr | dir there and back, read: 0 | dir back next frame: 0 | dir once: 0 | hide+show one task: 0 | scrollBy next: 0 | wheel 0.7: 3 | wheel 0.3: 2 | touch 0.6 (chromium): 0
+firefox one ltr | dir there and back, read: 0 | dir back next frame: 0 | dir once: 0 | hide+show one task: 0 | scrollBy next: 0 | wheel 0.7: 5 | wheel 0.3: 2 | touch 0.6 (chromium): 0
+chromium one rtl | dir there and back, read: 0 | dir back next frame: 0 | dir once: 0 | hide+show one task: 0 | scrollBy next: 0 | wheel 0.7: 1 | wheel 0.3: 0 | touch 0.6 (chromium): 1
+webkit one rtl | dir there and back, read: 0 | dir back next frame: 0 | dir once: 0 | hide+show one task: 0 | scrollBy next: 0 | wheel 0.7: 3 | wheel 0.3: 2 | touch 0.6 (chromium): 0
+firefox one rtl | dir there and back, read: 0 | dir back next frame: 0 | dir once: 0 | hide+show one task: 0 | scrollBy next: 0 | wheel 0.7: 5 | wheel 0.3: 2 | touch 0.6 (chromium): 0

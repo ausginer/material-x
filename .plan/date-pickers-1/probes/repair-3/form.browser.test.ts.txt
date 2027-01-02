@@ -1,0 +1,50 @@
+import { it } from 'vitest';
+import { commands, server, userEvent } from 'vitest/browser';
+import { nextFrame } from '../browser.ts';
+import { LOW, PHONE, monthName, nativeButton, openPicker, part, shownMonth } from './modal-date-picker.fixtures.ts';
+const wait = async (ms: number) => { await new Promise((r) => setTimeout(r, ms)); };
+const frames = async (n: number) => { for (let i = 0; i < n; i += 1) await nextFrame(); };
+const off = (p: any) => Math.round(shownMonth(p).getBoundingClientRect().left - part(p, '.months').getBoundingClientRect().left);
+const frame = () => window.frameElement as HTMLElement; const css0 = frame().style.cssText;
+const setSize = (w: number, h: number) => { frame().style.width = w + 'px'; frame().style.height = h + 'px'; };
+const inView = (p: any) => { const s = part(p, '.months').getBoundingClientRect(); return [...part(p, '.months').querySelectorAll('.month')].filter((m) => { const b = m.getBoundingClientRect(); return b.width && b.right > s.left + 1 && b.left < s.right - 1; }).map((m) => m.ariaLabel).join('+') || 'none'; };
+const NAMES = ['July 2025', 'August 2025', 'September 2025', 'October 2025', 'November 2025', 'December 2025'];
+const V = { value: '2025-08-17' };
+const watch = async (p: any, ms: number) => { const seen: string[] = []; const t = performance.now(); while (performance.now() - t < ms) { await nextFrame(); const v = inView(p); if (seen.at(-1) !== v) seen.push(v); } return seen; };
+const short = (s: string[]) => (s.length > 6 ? [...s.slice(0, 3), '…', ...s.slice(-2)] : s);
+type Act = (p: any, sg: number) => Promise<void>;
+const go = (name: string, want: string[], act: Act, { dir = 'ltr', from = PHONE, to = null, reps = 4, ms = 1800, width = '' }: any = {}) => {
+  it(name, async ({ task }) => { const out: unknown[] = []; let bad = 0; const st = document.createElement('style'); st.textContent = width && 'mx-modal-date-picker::part(impl){inline-size:' + width + '}'; document.head.append(st);
+    for (let r = 0; r < reps; r += 1) { const p = await openPicker({ attributes: { ...V, dir }, window: from as any }); await frames(4);
+      let ends = 0; part(p, '.months').addEventListener('scrollend', () => { ends += 1; });
+      await act(p, dir === 'rtl' ? -1 : 1); if (to) setSize(to[0], to[1]); const s = await watch(p, ms);
+      const isBad = !want.includes(monthName(p)) || off(p) !== 0 || inView(p) !== monthName(p) || part(p, '.months').classList.contains('free') || s.some((x) => x === 'none' || x.split('+').some((y) => !NAMES.includes(y)));
+      if (isBad) { bad += 1; out.push([monthName(p), off(p), part(p, '.months').className, 'ends ' + ends, short(s)]); } else if (!r) out.push(['ok', monthName(p), short(s)]);
+      frame().style.cssText = css0; p.host.remove(); p.opener.remove(); }
+    st.remove(); (task.meta as any).probe = bad + '/' + reps + ' bad ' + JSON.stringify(out.slice(0, 2)); }, 60000); };
+const press = (p: any, n = 1) => { for (let i = 0; i < n; i += 1) nativeButton(p, '.next').click(); };
+const wheel = (q: number): Act => async (p, sg) => { const sc = part(p, '.months'); await userEvent.wheel(sc, { delta: { x: sg * sc.clientWidth * q } }); };
+const [A, S, O, N] = ['August 2025', 'September 2025', 'October 2025', 'November 2025'] as const;
+for (const width of ['320px', '320.4px', '341.5px', '300.75px', '307.2px']) for (const dir of ['ltr', 'rtl']) { const o = { width, dir, reps: 1 };
+  go(['width', width, dir, 'open'].join(' '), [A], async () => {}, o);
+  go(['width', width, dir, 'next'].join(' '), [S], async (p) => press(p), o);
+  go(['width', width, dir, 'next x3'].join(' '), [N], async (p) => press(p, 3), o);
+  go(['width', width, dir, 'wheel 0.8'].join(' '), [S], wheel(0.8), o); }
+const TURNS = [['on its side', PHONE, LOW], ['upright', LOW, PHONE], ['lower', LOW, [871, 331]], ['narrower', PHONE, [320, 780]], ['wider', [320, 780], PHONE]] as const;
+for (const dir of ['ltr', 'rtl']) for (const [n, from, to] of TURNS) { const o = { dir, from, to, reps: 3 }; const T = 'turn ' + n + ' ' + dir + ' ';
+  go(T + 'at rest', [A], async () => { await frames(5); }, o);
+  go(T + 'next', [S], async (p) => { press(p); await frames(4); }, o);
+  go(T + 'next x3', [N], async (p) => { press(p, 3); await frames(6); }, o);
+  for (const w of [1, 5, 12]) go(T + 'wheel 0.8, ' + w, [A, S], async (p, sg) => { await wheel(0.8)(p, sg); await frames(w); }, o);
+  if (server.browser === 'chromium') {
+    const at = (p: any, sg: number, q: number) => { const x = part(p, '.months').getBoundingClientRect(); return [sg < 0 ? x.left + 15 + q * x.width : x.right - 15 - q * x.width, x.top + 150] as [number, number]; };
+    const drag = async (p: any, sg: number, b: number, k: number) => { await commands.touch('touchStart', at(p, sg, 0)); for (let i = 1; i <= k; i += 1) { await commands.touch('touchMove', at(p, sg, (b * i) / k)); await nextFrame(); } };
+    for (const w of [1, 5]) { go(T + 'finger off at 0.6, ' + w, [A, S], async (p, sg) => { await drag(p, sg, 0.6, 8); await commands.touch('touchEnd'); await frames(w); }, o);
+      go(T + 'fling at 0.35, ' + w, [A, S, O], async (p, sg) => { await drag(p, sg, 0.35, 2); await commands.touch('touchEnd'); await frames(w); }, o); }
+    go(T + 'finger stays at 0.6', [A, S], async (p, sg) => { await drag(p, sg, 0.6, 8); setSize(to[0], to[1]); await frames(6); await commands.touch('touchEnd'); }, o);
+    go(T + 'next, then a finger that rests', [A, S], async (p, sg) => { press(p); await frames(4); await commands.touch('touchStart', at(p, sg, 0)); await wait(300); await commands.touch('touchEnd'); }, o);
+  } }
+for (const dir of ['ltr', 'rtl']) for (const [n, from] of [['PHONE', PHONE], ['LOW', LOW]] as const) { const o = { dir, from, ms: 3000 };
+  for (const lag of [0, 50, 100, 200]) go('wheel down ' + n + ' ' + dir + ' ' + lag + 'ms after next', [S], async (p) => { press(p); if (lag) await wait(lag); await userEvent.wheel(part(p, '.months'), { delta: { y: 60 } }); }, o);
+  for (const lag of [0, 100]) go('wheel across ' + n + ' ' + dir + ' ' + lag + 'ms after next', [A, S, O], async (p, sg) => { press(p); if (lag) await wait(lag); await wheel(0.2)(p, sg); }, o);
+}

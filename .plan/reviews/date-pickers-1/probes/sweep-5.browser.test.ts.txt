@@ -1,0 +1,22 @@
+import { it } from 'vitest';
+import { userEvent } from 'vitest/browser';
+import { frames, monthName, monthsInView, nativeButton, offsetOfMonth, openPicker, part, turnAcross, valueOf, wait } from './modal-date-picker.fixtures.ts';
+// Right after the opening, while the snapping is off: a wheel across by `share`, and a wheel downward `delay` ms after the page heard of the first.
+const FILE = import.meta.url.includes('sweep-b') ? 1 : 0;
+for (const share of [0.4, 0.8]) for (let delay = 140 + FILE * 10; delay <= 460; delay += 20) it(share + ', down after ' + delay + 'ms', async ({ task }) => {
+  const ends: unknown[] = []; let bad = 0;
+  for (let n = 0; n < 5; n += 1) {
+    const dir = n % 2 ? 'rtl' : 'ltr'; const picker = await openPicker({ attributes: { value: '2025-08-17', dir } }); const sc = part(picker, '.months'); await frames(2);
+    const log: unknown[] = [['free before', sc.classList.contains('free')]]; const z = performance.now(); const at = () => Math.round(performance.now() - z); const own = sc.scrollTo.bind(sc);
+    (sc as any).scrollTo = (o: any) => { log.push([at(), 'picker scrollTo ' + Math.round(o.left) + ' ' + o.behavior + ' from ' + Math.round(sc.scrollLeft)]); own(o); };
+    let done: Promise<unknown> = Promise.resolve(); let isFirst = true;
+    sc.addEventListener('wheel', (e) => { log.push([at(), 'wheel ' + Math.round(e.deltaX) + '/' + Math.round(e.deltaY)]); if (isFirst) { isFirst = false; done = wait(delay).then(async () => { log.push([at(), 'down is sent']); await userEvent.wheel(sc, { delta: { y: 60 } }); }); } }, { passive: true, capture: true });
+    for (const t of ['scroll', 'scrollend']) sc.addEventListener(t, () => { log.push([at(), t + ' ' + Math.round(sc.scrollLeft)]); });
+    new MutationObserver(() => { log.push([at(), sc.classList.contains('free') ? 'free on' : 'free off', Math.round(sc.scrollLeft)]); }).observe(sc, { attributeFilter: ['class'] });
+    await turnAcross(picker, dir, share); await done; await wait(1500);
+    const state = () => [monthName(picker), Math.round(offsetOfMonth(picker) * 10) / 10, sc.classList.contains('free') ? 'free' : 'snaps', monthsInView(picker).join('+')];
+    if (Math.abs(offsetOfMonth(picker)) >= 1) { bad += 1; const early = state(); const trace = log.slice(0, 40); await wait(5000); const late = state(); nativeButton(picker, '.next').click(); await wait(1500); const next = state(); nativeButton(picker, '.confirm').click(); await frames(2); ends.push(['BAD', ...early, { dir, after6500: late, thenNext: next, thenOK: valueOf(picker), trace }]); } else ends.push(['ok', monthName(picker), n === 0 ? log.slice(0, 12) : '']);
+    picker.host.remove(); picker.opener.remove();
+  }
+  (task.meta as any).probe = { bad, ends };
+}, 120000);

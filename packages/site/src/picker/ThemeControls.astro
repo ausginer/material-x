@@ -7,6 +7,7 @@ import {
   STARTING_VARIANT,
   VARIANTS,
 } from '../theme/seeds.ts';
+import Swatch from './Swatch.astro';
 
 /*
  * The picker's controls, which the popover and Home's recolor bar hold
@@ -58,20 +59,16 @@ const variant = VARIANTS.find(({ id }) => id === STARTING_VARIANT)!;
   <div class="seeds" role="radiogroup" aria-label="Seed color">
     {/* `controls.ts` shows the chosen seed's `data-color` and `data-source`. */}
     {swatches.map(({ id, hex, label, color, source }) => (
-      <label class="swatch" style={`--seed: ${hex}`}>
-        <input
-          type="radio"
-          name={radioName}
-          value={id}
-          checked={id === starting.id}
-          autocomplete="off"
-          aria-label={label}
-          data-color={color}
-          data-source={source}
-        />
-        <span class="shape" />
-        <mx-icon aria-hidden="true">check</mx-icon>
-      </label>
+      <Swatch
+        color={hex}
+        name={radioName}
+        value={id}
+        checked={id === starting.id}
+        autocomplete="off"
+        aria-label={label}
+        data-color={color}
+        data-source={source}
+      />
     ))}
   </div>
   <mx-connected-button-group aria-label="Scheme" value={variant.id}>

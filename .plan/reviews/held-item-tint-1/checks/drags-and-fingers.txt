@@ -1,0 +1,29 @@
+Chromium, a real touch.
+
+=== A drag in a sortable list, at ad6b34b38 (probes/held-probe.browser.test.ts.txt) ===
+"held" and "after" are the width of the wave and the number of the ripple's animations, or the color drawn on the item.
+one move past the delay, release: {"dragged":true,"held":"4px 2","after":"0px 0","drag":false}
+one move past the delay, Escape, then release: {"dragged":true,"held":"4px 2","after":"0px 0","drag":false}
+one move past the delay, Escape, then a move, then release: {"dragged":true,"held":"0px 0","after":"0px 0","drag":false}
+one move during the delay, release: {"dragged":true,"held":"4px 2","after":"0px 0","drag":false}
+one move during the delay, Escape, then release: {"dragged":true,"held":"4px 2","after":"0px 0","drag":false}
+one move during the delay, Escape, then a move, then release: {"dragged":true,"held":"0px 0","after":"0px 0","drag":false}
+mx-list-button-item, touch of 300: {"rest":"249,250,239","lifted":"171,220,215","held":"171,220,215","after":"249,250,239","wave":"0px 0"}
+mx-list-button-item, touch of 30: {"rest":"249,250,239","lifted":"171,220,215","held":"171,220,215","after":"249,250,239","wave":"0px 0"}
+mx-list-button-item by a button, touch of 300: {"rest":"249,250,239","lifted":"171,220,215","held":"171,220,215","after":"249,250,239","wave":"0px 0"}
+mx-list-button-item by a button, touch of 30: {"rest":"249,250,239","lifted":"171,220,215","held":"171,220,215","after":"249,250,239","wave":"0px 0"}
+mouse, Escape: {"held":"171,220,215","after":"249,250,239","wave":"0px 0"}
+
+=== Two fingers on a button, and one finger that slides off it (probes/two-fingers.browser.test.ts.txt) ===
+Each number is the ripple's animations. "mutant" is ad6b34b38 without the listener's check of the pointer's id.
+head: {"tag":"two fingers","name":"","held":2,"afterSecond":2,"end":2,"log":"pointerdowntrue pointerdownfalse pointerupfalse lostpointercapturefalse pointeruptrue lostpointercapturetrue"}
+head: {"tag":"slides off","name":"","held":2,"end":2,"log":"pointerdowntrue pointeruptrue lostpointercapturetrue"}
+mutant: {"tag":"two fingers","name":"","held":2,"afterSecond":0,"end":0,"log":"pointerdowntrue pointerdownfalse pointerupfalse lostpointercapturefalse pointeruptrue lostpointercapturetrue"}
+mutant: {"tag":"slides off","name":"","held":2,"end":2,"log":"pointerdowntrue pointeruptrue lostpointercapturetrue"}
+base: {"tag":"two fingers","name":"","held":2,"afterSecond":2,"end":2,"log":"pointerdowntrue pointerdownfalse pointerupfalse lostpointercapturefalse pointeruptrue lostpointercapturetrue"}
+base: {"tag":"slides off","name":"","held":2,"end":2,"log":"pointerdowntrue pointeruptrue lostpointercapturetrue"}
+
+=== The events of a real tap on a button in a shadow root (probes/tap.mjs.txt) ===
+chromium 158.0.8127.18 pointerdown(touch) gotpointercapture(touch) pointerup(touch) lostpointercapture(touch) pointerleave(touch) click(touch)
+firefox 159.0 pointerdown(touch) gotpointercapture(touch) pointerup(touch) lostpointercapture(touch) pointerleave(touch) click(touch)
+webkit 27.2 pointerdown(touch) gotpointercapture(touch) pointerup(touch) lostpointercapture(touch) pointerleave(touch) click(mouse)

@@ -1,0 +1,184 @@
+Read 2027-01-01 by the architect, with ../probes/host-has-change.ts.txt, on the sheets of main at 27b0238aa. The sheets of the tabs, the field, the list,
+the slider and the switch have a :has(), and each line changes a state of one element there and back. "to B" and "to A" count the pixels that differ from
+an element that is built in the state, and 0 is right. "A-B" counts the pixels between the two states.
+
+The two CONTROL lines are the form that property 1 forbids and the one that it asks for. The one difference in Chromium isn't of a :has():
+../../forced-adjust-1/ has its reading.
+
+firefox 159.0
+ok   mx-text-field lead | A-B 842 | to B 0 | to A 0
+ok   mx-text-field trail | A-B 576 | to B 0 | to A 0
+ok   mx-text-field prefix | A-B 222 | to B 0 | to A 0
+ok   mx-text-field suffix | A-B 160 | to B 0 | to A 0
+ok   mx-text-field support | A-B 106 | to B 0 | to A 0
+ok   mx-text-field counter | A-B 112 | to B 0 | to A 0
+ok   mx-text-field label | A-B 178 | to B 0 | to A 0
+ok   mx-text-field label, empty | A-B 160 | to B 0 | to A 0
+ok   mx-text-field outlined lead | A-B 830 | to B 0 | to A 0
+ok   mx-text-field outlined trail | A-B 576 | to B 0 | to A 0
+ok   mx-text-field outlined prefix | A-B 222 | to B 0 | to A 0
+ok   mx-text-field outlined suffix | A-B 160 | to B 0 | to A 0
+ok   mx-text-field outlined support | A-B 106 | to B 0 | to A 0
+ok   mx-text-field outlined counter | A-B 112 | to B 0 | to A 0
+ok   mx-text-field outlined label | A-B 125 | to B 0 | to A 0
+ok   mx-text-field outlined label, empty | A-B 160 | to B 0 | to A 0
+ok   mx-multiline-text-field lead | A-B 842 | to B 0 | to A 0
+ok   mx-multiline-text-field trail | A-B 576 | to B 0 | to A 0
+ok   mx-multiline-text-field prefix | A-B 222 | to B 0 | to A 0
+ok   mx-multiline-text-field suffix | A-B 160 | to B 0 | to A 0
+ok   mx-multiline-text-field support | A-B 106 | to B 0 | to A 0
+ok   mx-multiline-text-field counter | A-B 112 | to B 0 | to A 0
+ok   mx-multiline-text-field label | A-B 178 | to B 0 | to A 0
+ok   mx-multiline-text-field label, empty | A-B 160 | to B 0 | to A 0
+ok   mx-multiline-text-field outlined lead | A-B 830 | to B 0 | to A 0
+ok   mx-multiline-text-field outlined trail | A-B 576 | to B 0 | to A 0
+ok   mx-multiline-text-field outlined prefix | A-B 222 | to B 0 | to A 0
+ok   mx-multiline-text-field outlined suffix | A-B 160 | to B 0 | to A 0
+ok   mx-multiline-text-field outlined support | A-B 106 | to B 0 | to A 0
+ok   mx-multiline-text-field outlined counter | A-B 112 | to B 0 | to A 0
+ok   mx-multiline-text-field outlined label | A-B 125 | to B 0 | to A 0
+ok   mx-multiline-text-field outlined label, empty | A-B 160 | to B 0 | to A 0
+ok   mx-text-field outlined, with a label | A-B 16855 | to B 0 | to A 0
+ok   mx-multiline-text-field outlined, with a label | A-B 16855 | to B 0 | to A 0
+ok   mx-select outlined, with a label | A-B 16724 | to B 0 | to A 0
+ok   mx-select lead | A-B 884 | to B 0 | to A 0
+ok   mx-select label | A-B 160 | to B 0 | to A 0
+ok   mx-select support | A-B 106 | to B 0 | to A 0
+ok   mx-select outlined lead | A-B 884 | to B 0 | to A 0
+ok   mx-select outlined label | A-B 160 | to B 0 | to A 0
+ok   mx-select outlined support | A-B 106 | to B 0 | to A 0
+ok   mx-list-item overline | A-B 6635 | to B 0 | to A 0
+ok   mx-list-item support | A-B 6559 | to B 0 | to A 0
+ok   mx-list-item lead | A-B 799 | to B 0 | to A 0
+ok   mx-list-item trail | A-B 576 | to B 0 | to A 0
+ok   mx-list-item actions | A-B 576 | to B 0 | to A 0
+ok   mx-list-button-item overline | A-B 6635 | to B 0 | to A 0
+ok   mx-list-button-item support | A-B 6559 | to B 0 | to A 0
+ok   mx-list-button-item lead | A-B 799 | to B 0 | to A 0
+ok   mx-list-button-item trail | A-B 576 | to B 0 | to A 0
+ok   mx-list-button-item actions | A-B 576 | to B 0 | to A 0
+ok   mx-list-link-item overline | A-B 6635 | to B 0 | to A 0
+ok   mx-list-link-item support | A-B 6559 | to B 0 | to A 0
+ok   mx-list-link-item lead | A-B 799 | to B 0 | to A 0
+ok   mx-list-link-item trail | A-B 576 | to B 0 | to A 0
+ok   mx-list-link-item actions | A-B 576 | to B 0 | to A 0
+ok   mx-list-item support, with an overline | A-B 6698 | to B 0 | to A 0
+ok   mx-switch unselected-icon | A-B 575 | to B 0 | to A 0
+ok   mx-switch checked, unselected-icon | A-B 576 | to B 0 | to A 0
+ok   mx-tab primary icon | A-B 7517 | to B 0 | to A 0
+ok   mx-tab primary icon, with a badge | A-B 7803 | to B 0 | to A 0
+ok   mx-tab primary badge, with an icon | A-B 162 | to B 0 | to A 0
+ok   mx-link-tab primary icon | A-B 7517 | to B 0 | to A 0
+ok   mx-link-tab primary icon, with a badge | A-B 7803 | to B 0 | to A 0
+ok   mx-link-tab primary badge, with an icon | A-B 162 | to B 0 | to A 0
+ok   mx-tab secondary icon | A-B 788 | to B 0 | to A 0
+ok   mx-tab secondary icon, with a badge | A-B 1028 | to B 0 | to A 0
+ok   mx-tab secondary badge, with an icon | A-B 1147 | to B 0 | to A 0
+ok   mx-link-tab secondary icon | A-B 788 | to B 0 | to A 0
+ok   mx-link-tab secondary icon, with a badge | A-B 1028 | to B 0 | to A 0
+ok   mx-link-tab secondary badge, with an icon | A-B 1147 | to B 0 | to A 0
+ok   mx-tabs variant, with an icon and a badge | A-B 8356 | to B 0 | to A 0
+ok   mx-slider disabled | A-B 4678 | to B 0 | to A 0
+ok   mx-slider keyboard focus | A-B 494 | to B 0 | to A 0
+DIFF CONTROL :host([l]) .host:has()::after | A-B 9500 | to B 9500 | to A 0
+ok   CONTROL .host:has()::after | A-B 9500 | to B 0 | to A 0
+ok   mx-list-button-item selected actions, forced colors | A-B 576 | to B 0 | to A 0
+ok   mx-list-button-item disabled actions, forced colors | A-B 21625 | to B 0 | to A 0
+ok   mx-list-button-item selected disabled actions, forced colors | A-B 635 | to B 0 | to A 0
+ok   mx-list-link-item selected actions, forced colors | A-B 576 | to B 0 | to A 0
+ok   mx-list-link-item disabled actions, forced colors | A-B 6 | to B 0 | to A 0
+ok   mx-list-link-item selected disabled actions, forced colors | A-B 635 | to B 0 | to A 0
+ok   mx-list-button-item with actions selected, forced colors | A-B 21543 | to B 0 | to A 0
+ok   mx-list-button-item with actions disabled, forced colors | A-B 165 | to B 0 | to A 0
+ok   mx-list-button-item with actions and selected, disabled, forced colors | A-B 20968 | to B 0 | to A 0
+ok   mx-slider disabled, forced colors | A-B 4682 | to B 0 | to A 0
+ok   mx-slider keyboard focus, forced colors | A-B 493 | to B 0 | to A 0
+
+chromium 158.0.8127.18
+ok   mx-text-field lead | A-B 817 | to B 0 | to A 0
+ok   mx-text-field trail | A-B 576 | to B 0 | to A 0
+ok   mx-text-field prefix | A-B 199 | to B 0 | to A 0
+ok   mx-text-field suffix | A-B 150 | to B 0 | to A 0
+ok   mx-text-field support | A-B 97 | to B 0 | to A 0
+ok   mx-text-field counter | A-B 94 | to B 0 | to A 0
+ok   mx-text-field label | A-B 164 | to B 0 | to A 0
+ok   mx-text-field label, empty | A-B 142 | to B 0 | to A 0
+ok   mx-text-field outlined lead | A-B 815 | to B 0 | to A 0
+ok   mx-text-field outlined trail | A-B 576 | to B 0 | to A 0
+ok   mx-text-field outlined prefix | A-B 199 | to B 0 | to A 0
+ok   mx-text-field outlined suffix | A-B 150 | to B 0 | to A 0
+ok   mx-text-field outlined support | A-B 97 | to B 0 | to A 0
+ok   mx-text-field outlined counter | A-B 94 | to B 0 | to A 0
+ok   mx-text-field outlined label | A-B 116 | to B 0 | to A 0
+ok   mx-text-field outlined label, empty | A-B 142 | to B 0 | to A 0
+ok   mx-multiline-text-field lead | A-B 817 | to B 0 | to A 0
+ok   mx-multiline-text-field trail | A-B 576 | to B 0 | to A 0
+ok   mx-multiline-text-field prefix | A-B 199 | to B 0 | to A 0
+ok   mx-multiline-text-field suffix | A-B 150 | to B 0 | to A 0
+ok   mx-multiline-text-field support | A-B 97 | to B 0 | to A 0
+ok   mx-multiline-text-field counter | A-B 94 | to B 0 | to A 0
+ok   mx-multiline-text-field label | A-B 164 | to B 0 | to A 0
+ok   mx-multiline-text-field label, empty | A-B 142 | to B 0 | to A 0
+ok   mx-multiline-text-field outlined lead | A-B 815 | to B 0 | to A 0
+ok   mx-multiline-text-field outlined trail | A-B 576 | to B 0 | to A 0
+ok   mx-multiline-text-field outlined prefix | A-B 199 | to B 0 | to A 0
+ok   mx-multiline-text-field outlined suffix | A-B 150 | to B 0 | to A 0
+ok   mx-multiline-text-field outlined support | A-B 97 | to B 0 | to A 0
+ok   mx-multiline-text-field outlined counter | A-B 94 | to B 0 | to A 0
+ok   mx-multiline-text-field outlined label | A-B 116 | to B 0 | to A 0
+ok   mx-multiline-text-field outlined label, empty | A-B 142 | to B 0 | to A 0
+ok   mx-text-field outlined, with a label | A-B 16850 | to B 0 | to A 0
+ok   mx-multiline-text-field outlined, with a label | A-B 16850 | to B 0 | to A 0
+ok   mx-select outlined, with a label | A-B 16725 | to B 0 | to A 0
+ok   mx-select lead | A-B 866 | to B 0 | to A 0
+ok   mx-select label | A-B 142 | to B 0 | to A 0
+ok   mx-select support | A-B 97 | to B 0 | to A 0
+ok   mx-select outlined lead | A-B 866 | to B 0 | to A 0
+ok   mx-select outlined label | A-B 142 | to B 0 | to A 0
+ok   mx-select outlined support | A-B 97 | to B 0 | to A 0
+ok   mx-list-item overline | A-B 6594 | to B 0 | to A 0
+ok   mx-list-item support | A-B 6512 | to B 0 | to A 0
+ok   mx-list-item lead | A-B 791 | to B 0 | to A 0
+ok   mx-list-item trail | A-B 576 | to B 0 | to A 0
+ok   mx-list-item actions | A-B 576 | to B 0 | to A 0
+ok   mx-list-button-item overline | A-B 6594 | to B 0 | to A 0
+ok   mx-list-button-item support | A-B 6512 | to B 0 | to A 0
+ok   mx-list-button-item lead | A-B 791 | to B 0 | to A 0
+ok   mx-list-button-item trail | A-B 576 | to B 0 | to A 0
+ok   mx-list-button-item actions | A-B 576 | to B 0 | to A 0
+ok   mx-list-link-item overline | A-B 6594 | to B 0 | to A 0
+ok   mx-list-link-item support | A-B 6512 | to B 0 | to A 0
+ok   mx-list-link-item lead | A-B 791 | to B 0 | to A 0
+ok   mx-list-link-item trail | A-B 576 | to B 0 | to A 0
+ok   mx-list-link-item actions | A-B 576 | to B 0 | to A 0
+ok   mx-list-item support, with an overline | A-B 6617 | to B 0 | to A 0
+ok   mx-switch unselected-icon | A-B 575 | to B 0 | to A 0
+ok   mx-switch checked, unselected-icon | A-B 576 | to B 0 | to A 0
+ok   mx-tab primary icon | A-B 7475 | to B 0 | to A 0
+ok   mx-tab primary icon, with a badge | A-B 7769 | to B 0 | to A 0
+ok   mx-tab primary badge, with an icon | A-B 171 | to B 0 | to A 0
+ok   mx-link-tab primary icon | A-B 7475 | to B 0 | to A 0
+ok   mx-link-tab primary icon, with a badge | A-B 7769 | to B 0 | to A 0
+ok   mx-link-tab primary badge, with an icon | A-B 171 | to B 0 | to A 0
+ok   mx-tab secondary icon | A-B 760 | to B 0 | to A 0
+ok   mx-tab secondary icon, with a badge | A-B 1041 | to B 0 | to A 0
+ok   mx-tab secondary badge, with an icon | A-B 1089 | to B 0 | to A 0
+ok   mx-link-tab secondary icon | A-B 760 | to B 0 | to A 0
+ok   mx-link-tab secondary icon, with a badge | A-B 1041 | to B 0 | to A 0
+ok   mx-link-tab secondary badge, with an icon | A-B 1089 | to B 0 | to A 0
+ok   mx-tabs variant, with an icon and a badge | A-B 8313 | to B 0 | to A 0
+ok   mx-slider disabled | A-B 4677 | to B 0 | to A 0
+ok   mx-slider keyboard focus | A-B 496 | to B 0 | to A 0
+ok   CONTROL :host([l]) .host:has()::after | A-B 9500 | to B 0 | to A 0
+ok   CONTROL .host:has()::after | A-B 9500 | to B 0 | to A 0
+ok   mx-list-button-item selected actions, forced colors | A-B 576 | to B 0 | to A 0
+ok   mx-list-button-item disabled actions, forced colors | A-B 4 | to B 0 | to A 0
+ok   mx-list-button-item selected disabled actions, forced colors | A-B 634 | to B 0 | to A 0
+ok   mx-list-link-item selected actions, forced colors | A-B 576 | to B 0 | to A 0
+ok   mx-list-link-item disabled actions, forced colors | A-B 4 | to B 0 | to A 0
+ok   mx-list-link-item selected disabled actions, forced colors | A-B 634 | to B 0 | to A 0
+DIFF mx-list-button-item with actions selected, forced colors | A-B 21552 | to B 576 | to A 0
+ok   mx-list-button-item with actions disabled, forced colors | A-B 141 | to B 0 | to A 0
+ok   mx-list-button-item with actions and selected, disabled, forced colors | A-B 20935 | to B 0 | to A 0
+ok   mx-slider disabled, forced colors | A-B 4678 | to B 0 | to A 0
+ok   mx-slider keyboard focus, forced colors | A-B 496 | to B 0 | to A 0

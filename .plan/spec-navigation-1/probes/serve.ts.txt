@@ -1,0 +1,5 @@
+import { createServer } from 'node:http'; import { readFile } from 'node:fs/promises'; import { extname, join } from 'node:path';
+const T:Record<string,string>={'.html':'text/html','.css':'text/css','.js':'text/javascript','.json':'application/json','.svg':'image/svg+xml','.woff2':'font/woff2'};
+/** Serves `dir` on a free port and resolves with its origin and a closer. */
+export async function serve(dir:string){const s=createServer(async(q,r)=>{try{let p=decodeURIComponent(new URL(q.url!,'http://x').pathname);if(p.endsWith('/'))p+='index.html';const b=await readFile(join(dir,p));r.writeHead(200,{'content-type':T[extname(p)]??'application/octet-stream'});r.end(b);}catch{r.writeHead(404);r.end();}});
+await new Promise<void>(d=>s.listen(0,'127.0.0.1',d));return{origin:'http://127.0.0.1:'+(s.address() as any).port,close:()=>s.close()};}

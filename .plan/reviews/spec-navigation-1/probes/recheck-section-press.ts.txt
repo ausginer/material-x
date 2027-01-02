@@ -1,0 +1,51 @@
+/**
+ * Back after a press on the button, when the address already names a section and the reader has read on from it.
+ * Buttons at 390x844. Each image is answered with one of its size, so the page's load event fires.
+ * Run: node section-press.ts <packages/site> <dist> [images: answered|held]
+ */
+import { createRequire } from 'node:module';
+import { pathToFileURL } from 'node:url';
+const root = process.argv[2]!;
+const held = process.argv[4] === 'held';
+const pw = createRequire(root + '/package.json')('playwright');
+const { serveSite } = await import(pathToFileURL(root + '/tests/support/serve.ts').href);
+const s = await serveSite(process.argv[3]!);
+const PATH = 'material-x/spec/components/buttons/';
+const html = await (await fetch(s.url + PATH)).text();
+const sizes = new Map([...html.matchAll(/<img [^>]*>/g)].map(([t]) => { const a = (n: string) => new RegExp(' ' + n + '="([^"]*)"').exec(t)?.[1]; return [a('src')!.replaceAll('&amp;', '&'), [a('width') ?? '600', a('height') ?? '600']]; }));
+const ready = (p: any) => p.waitForFunction((h: boolean) => customElements.get('mx-link-card') && !document.documentElement.hasAttribute('data-fonts') && (h || document.readyState === 'complete'), held);
+const y = (p: any) => p.evaluate(() => Math.round(scrollY) + location.hash);
+const wait = (p: any, ms = 700) => p.waitForTimeout(ms);
+const starts: Record<string, (p: any) => Promise<void>> = {
+  'no fragment': async (p) => { await p.goto(s.url + PATH, { waitUntil: 'domcontentloaded' }); await ready(p); },
+  "opened at #specs": async (p) => { await p.goto(s.url + PATH + '#specs', { waitUntil: 'domcontentloaded' }); await ready(p); },
+  "a press on the section's link": async (p) => { await p.goto(s.url + PATH, { waitUntil: 'domcontentloaded' }); await ready(p); await p.locator('.spec-tree > summary').click(); await p.locator('.tree-sections a[href="#specs"]').click(); },
+};
+const moves: Record<string, (p: any) => Promise<void>> = {
+  script: (p) => p.evaluate(() => scrollBy(0, 1500)),
+  wheel: async (p) => { await p.mouse.move(150, 400); for (let i = 0; i < 5; i++) { await p.mouse.wheel(0, 300); await wait(p, 120); } },
+  keys: async (p) => { for (let i = 0; i < 3; i++) { await p.keyboard.press('PageDown'); await wait(p, 300); } },
+};
+for (const name of ['chromium', 'firefox', 'webkit']) {
+  const b = await pw[name].launch(name === 'chromium' ? { channel: 'chromium' } : {});
+  console.log(name, b.version(), held ? 'images held' : 'images answered');
+  for (const [start, open] of Object.entries(starts)) for (const [by, move] of Object.entries(moves)) {
+    const c = await b.newContext({ viewport: { width: 390, height: 844 } });
+    await c.route((u: URL) => u.protocol.startsWith('http') && u.hostname !== '127.0.0.1', (r: any) => { if (held) return; const [w, h] = sizes.get(r.request().url()) ?? ['1', '1']; return r.fulfill({ contentType: 'image/svg+xml', body: `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}"/>` }); });
+    const p = await c.newPage(); const out: string[] = [];
+    try {
+      await p.goto(s.url + 'roadmap/', { waitUntil: 'domcontentloaded' });
+      await open(p); await wait(p); out.push('at ' + await y(p));
+      if (start === 'no fragment') { await p.evaluate(() => scrollTo(0, 2000)); await wait(p); }
+      await move(p); await wait(p); out.push('read on to ' + await y(p));
+      await p.locator('.to-top a').click(); await wait(p); out.push('press ' + await y(p));
+      await p.goBack({ waitUntil: 'commit' }); await wait(p); out.push('Back ' + await y(p));
+      await p.evaluate(() => scrollBy(0, 700)); await wait(p); out.push('then at ' + await y(p));
+      await p.locator('.to-top a').click(); await wait(p); await p.goBack({ waitUntil: 'commit' }); await wait(p); out.push('press, Back ' + await y(p));
+    } catch (e) { out.push('ERROR ' + String(e).split('\n')[0]); }
+    console.log(' ', start.padEnd(30), by.padEnd(7), out.join(' | '));
+    await c.close();
+  }
+  await b.close();
+}
+await s.close(); process.exit(0);

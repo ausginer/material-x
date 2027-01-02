@@ -1,0 +1,17 @@
+A real page zoom in Chromium, with the form of ../probes/repair-3/form.patch.txt, by ../probes/repair-3/zoom.ts.txt, 2026-12-28.
+Each line: the browser's window and its zoom; the page's width, the device's pixels for one of the page's, the calendar's width; then the month that the header names and how far it is from its place, in px, in the first frame, after 1.6s, after a press on next and after five quick ones; and the container's classes.
+At 67%, 0.61px of the page are less than one pixel of the device.
+
+1366 0.5 2732 | 0.50 | 360 | first | August 2025 0 | 1.6s | August 2025 0 | next | September 2025 0 | 5 next | February 2026 0 | view months
+1366 0.67 2038 | 0.67 | 359.9813232421875 | first | August 2025 0.61 | 1.6s | August 2025 0.61 | next | September 2025 -0.61 | 5 next | February 2026 -0.61 | view months
+1366 0.9 1517 | 0.90 | 360.0000305175781 | first | August 2025 0 | 1.6s | August 2025 0 | next | September 2025 0 | 5 next | February 2026 0 | view months
+1366 1.1 1242 | 1.10 | 360 | first | August 2025 0 | 1.6s | August 2025 0 | next | September 2025 0 | 5 next | February 2026 0 | view months
+1366 1.25 1093 | 1.25 | 360 | first | August 2025 0 | 1.6s | August 2025 0 | next | September 2025 0 | 5 next | February 2026 0 | view months
+1366 1.5 911 | 1.50 | 336 | first | August 2025 0 | 1.6s | August 2025 0 | next | September 2025 0 | 5 next | February 2026 0 | view months
+1366 1.75 780 | 1.75 | 336 | first | August 2025 0 | 1.6s | August 2025 0 | next | September 2025 0 | 5 next | February 2026 0 | view months
+1366 3 455 | 3.00 | 360 | first | August 2025 0 | 1.6s | August 2025 0 | next | September 2025 0 | 5 next | February 2026 0 | view months
+1366 4 341 | 4.00 | 341.5 | first | August 2025 0 | 1.6s | August 2025 0 | next | September 2025 0 | 5 next | February 2026 0 | view months
+1280 3 426 | 3.00 | 360 | first | August 2025 0 | 1.6s | August 2025 0 | next | September 2025 0 | 5 next | February 2026 0 | view months
+1280 4 320 | 4.00 | 320 | first | August 2025 0 | 1.6s | August 2025 0 | next | September 2025 0 | 5 next | February 2026 0 | view months
+1280 5 256 | 5.00 | 256 | first | August 2025 0 | 1.6s | August 2025 0 | next | September 2025 0 | 5 next | February 2026 0 | view months
+1536 5 307 | 5.00 | 307.20001220703125 | first | August 2025 0 | 1.6s | August 2025 0 | next | September 2025 0 | 5 next | February 2026 0 | view months

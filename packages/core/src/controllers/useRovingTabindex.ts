@@ -29,8 +29,8 @@ export type RovingEnd = 'first' | 'last';
 export interface RovingTabindexOptions<T extends HTMLElement> {
   /**
    * Returns the component's current item, such as its selected one, or nothing.
-   * It is called with the items each time the tab stop is chosen, except while
-   * the tab stop goes to an item that has focus and can take it.
+   * It is the tab stop while focus is in no item, unless it can't take focus.
+   * Run the component's {@link RovingTabStopUpdate} when it changes.
    */
   readonly getCurrent?: (items: readonly T[]) => T | null | undefined;
   /**
@@ -56,22 +56,31 @@ export interface RovingTabindexOptions<T extends HTMLElement> {
    */
   readonly onEnd?: (end: RovingEnd, event: KeyboardEvent) => void;
   /**
-   * Applies the tab stop in place of the controller. Each time the tab stop is
-   * chosen, it is called once for each item that the component's function
-   * returns then, in that order, with whether that item is the tab stop. The
-   * controller writes no `tabindex` on any item and gives none back.
+   * Applies the tab stop in place of the hook, for items that write their own
+   * `tabindex`, such as custom elements whose button is in their shadow tree.
+   * Each time the tab stop is chosen, it is called once for each item, in the
+   * items' order, with whether that item is the tab stop. The hook then writes
+   * no `tabindex` on any item and gives none back.
    *
-   * No call tells the function that an element stopped being an item. The
-   * element keeps what the function applied until the component undoes it.
+   * The component undoes what the function applied to an element that stops
+   * being an item, because no call tells the function of it.
    */
   readonly applyTabStop?: (item: T, isTabStop: boolean) => void;
 }
 
 /**
- * Says that the component's items, its current item, an item's `hidden` or
- * `disabled`, or the `hidden` of a `<slot>` that passes items on may have
- * changed. The tab stop is chosen again in a microtask,
- * once for all the calls of one task.
+ * Tells {@link useRovingTabindex} to choose the tab stop again. Call it after
+ * each change of the component's items, of its current item, of an item's
+ * `hidden` or `disabled` attribute, and of the `hidden` attribute of a `<slot>`
+ * that passes items on. Without the call, the tab stop can stay on an item that
+ * has left or can't take focus.
+ *
+ * The tab stop is chosen in a microtask, once for all the calls of one task,
+ * and a call reads no style. So call it at each change, without collecting
+ * them. Without {@link RovingTabindexOptions.applyTabStop}, an element that is
+ * no longer an item then gets back the `tabindex` attribute that it had before
+ * the hook first wrote on it, or none. With it, the component undoes what that
+ * function applied to the element.
  */
 export type RovingTabStopUpdate = () => void;
 
@@ -314,63 +323,72 @@ class RovingItems<T extends HTMLElement> {
 }
 
 /**
- * Registers roving focus over the items of a composite, such as a radio group,
- * tabs or a toolbar.
+ * Makes the items of a composite, such as a radio group, tabs or a toolbar, one
+ * stop of the Tab key, and moves focus between them with the arrow keys, `Home`
+ * and `End`. Use it so that a keyboard user passes the whole composite with one
+ * press of Tab, and not with one for each item.
  *
- * The items are the elements that `getItems` returns, in tree order, from the
- * host's slots or its shadow tree. The controller calls it at each choice of the
- * tab stop and at each key, finds no item in a slot itself and observes nothing.
- * A component whose items are the elements of a slot gets the function from
- * `trackSlottedItems` in `@ydinjs/core/utils/slottedItems.js`.
+ * In this example, the constructor of a tab bar does this for the tabs that a
+ * page puts in its slot, and Tab enters the bar at the selected tab. `host` is
+ * the tab bar, and `slot` is in its shadow root:
  *
- * An item can take focus when it has no `disabled` attribute, and neither it
- * nor an element between it and the host has a `hidden` attribute or a computed
- * `display` of `none`. For an item that a page's own element around the host
- * passes on, the `<slot>` that does so is such an element, with an open or a
- * closed shadow root. At most one item is the tab stop. By default, the
- * controller gives the tab stop `tabIndex` 0 and every other item -1. An element
- * that stops being an item then gets back the `tabindex` attribute that it had
- * before the controller first wrote on it, or none, at the next choice that the
- * component asks for.
- * With `options.applyTabStop`, the component applies the tab stop instead, and
- * the controller writes no `tabindex`.
+ * ```ts given host: import('../element.ts').ControlledElement, slot: HTMLSlotElement
+ * import { trackSlottedItems } from '@ydinjs/core/utils/slottedItems.js';
  *
- * While focus is in an item that can take focus, or in an element slotted into
- * it, that item is the tab stop. Otherwise, it is the first of these that can
- * take focus: the current item that `options.getCurrent` returns; the item that
- * focus was in last, while it is an item; the first item. When no item can take
- * focus, it is the first of the same three that a computed `display` alone
- * hides, because an engine can keep a former `display` in a part of the page that
- * isn't rendered. When there is none, no item is the tab stop. The tab stop is
- * chosen again when focus enters or leaves an item, when the host connects, and
- * when the component calls the returned function. The component calls it after
- * each change of its items, of its current item, of an item's `hidden` or
- * `disabled` attribute, and of `hidden` on a `<slot>` that passes items on. The
- * calls of one task make one choice, in a microtask, and a call reads no style.
+ * const getTabs = trackSlottedItems(slot, () => updateTabStop());
  *
- * `Home` and `End` move focus to the first and the last item that can take
- * focus, and the arrows of `options.getAxis` to the previous and the next one,
- * wrapping at both ends. With `options.stopAtEnds`, an arrow that would move
- * past an end moves nothing, prevents nothing, and calls `options.onEnd`. A key
- * acts only when it has no modifier (`Shift`, `Alt`, `Ctrl`, `Meta`), its
- * default isn't prevented, and it comes from inside an item, which it moves
- * from. A key that moves focus prevents its default, and then calls
- * `options.onKeyFocus`.
+ * const updateTabStop: RovingTabStopUpdate = useRovingTabindex(host, getTabs, {
+ *   getCurrent: (tabs) => tabs.find((tab) => tab.ariaSelected === 'true'),
+ *   getAxis: () => 'horizontal',
+ * });
+ * ```
  *
- * The controller writes no ARIA and changes no selection.
+ * `trackSlottedItems` calls `updateTabStop` when the tabs change. The tab bar
+ * also calls it itself, after it selects another tab.
  *
- * @remarks Hide an item with its `hidden` attribute: when a style change alone
- * hides or shows an item, the keys follow it at once, and the tab stop is
- * chosen again only at the next choice.
+ * - **The tab stop** is the item that focus is in. While focus is in none, it
+ *   is the current item that `options.getCurrent` returns, else the item that
+ *   focus was in last, else the first item. An item that can't take focus is
+ *   passed over, and when none can, Tab doesn't reach the items. The hook gives
+ *   the tab stop `tabIndex` 0 and every other item -1, unless
+ *   `options.applyTabStop` applies the tab stop.
+ * - **An item can take focus** when it has no `disabled` attribute, and neither
+ *   it nor an element between it and the host has a `hidden` attribute or a
+ *   computed `display` of `none`. When a page's own element around the host
+ *   passes the item on, the `<slot>` that does so is one of these elements.
+ * - **The keys:** `Home` and `End` move focus to the first and the last item
+ *   that can take focus. The arrows of `options.getAxis` move it to the
+ *   previous and the next one, and wrap at both ends unless
+ *   `options.stopAtEnds` is set. A key that moves focus prevents its default. A
+ *   key does nothing when it has a modifier (`Shift`, `Alt`, `Ctrl`, `Meta`),
+ *   when its default is already prevented, or when it doesn't come from inside
+ *   an item. So an item that needs an arrow key for itself prevents the key's
+ *   default.
+ *
+ * The caller makes sure that:
+ *
+ * - It runs the returned function after each change that
+ *   {@link RovingTabStopUpdate} names, because the hook observes neither the
+ *   items nor their attributes. It follows only focus and the host's connection
+ *   itself.
+ * - An item is hidden with its `hidden` attribute. When a style change alone
+ *   hides or shows an item, the keys follow it at once, but the tab stop stays
+ *   as it is until it is chosen again.
+ * - The items have their roles and their ARIA states, and the selection changes
+ *   where it has to, such as in `options.onKeyFocus`. The hook writes no ARIA
+ *   and changes no selection.
  *
  * @typeParam T - The component's items.
  * @param host - Host element of the items. It must have an open shadow root
- *   when this function is called, also when no item is in it: the controller
- *   follows the items' focus there.
- * @param getItems - Returns the component's items now, in tree order.
+ *   when this function is called, also when no item is in it: the hook follows
+ *   the items' focus there.
+ * @param getItems - Returns the component's items now, in tree order, from the
+ *   host's slots or its shadow tree. It is called at each key and each time the
+ *   tab stop is chosen. For the elements of a slot, `trackSlottedItems` in
+ *   `@ydinjs/core/utils/slottedItems.js` gives this function.
  * @param options - The component's current item, axis, ends, selection and tab
  *   stop.
- * @returns The function that asks for a choice of the tab stop.
+ * @returns The function that tells the hook to choose the tab stop again.
  */
 export function useRovingTabindex<T extends HTMLElement = HTMLElement>(
   host: ControlledElement,

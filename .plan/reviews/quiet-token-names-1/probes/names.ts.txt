@@ -1,0 +1,43 @@
+// Run in packages/site from a copy there: node names.ts <engine> <directory for the pictures>
+// It reads dist, and zz-base, a build of the base's sources.
+import * as pw from 'playwright';
+import { readdirSync, readFileSync } from 'node:fs';
+import { serveSite } from './tests/support/serve.ts';
+const engine = process.argv[2] as 'chromium'|'firefox'|'webkit';
+const head = await serveSite('dist'), base = await serveSite('zz-base');
+const browser = await (pw as any)[engine].launch(engine==='chromium'?{channel:'chromium'}:{});
+const pages = readdirSync('dist/material-x/components',{recursive:true}).map(String).filter(f=>f.endsWith('index.html')&&readFileSync('dist/material-x/components/'+f,'utf8').includes('token-table')).map(f=>'material-x/components/'+f.replace('index.html',''));
+const open = async (scheme: string, width=1280) => { const c = await browser.newContext({colorScheme:scheme,viewport:{width,height:900},deviceScaleFactor:1}); await c.route((u:URL)=>u.hostname!=='127.0.0.1',(r:any)=>r.abort()); return c.newPage(); };
+const read = () => {
+  const lum=(c:number[])=>{const [r,g,b]=c.map(v=>{v/=255;return v<=.04045?v/12.92:((v+.055)/1.055)**2.4}) as [number,number,number];return .2126*r+.7152*g+.0722*b};
+  const rgb=(s:string)=>s.match(/[\d.]+/g)!.slice(0,3).map(Number);
+  const probe=document.createElement('span');probe.style.color='var(--md-sys-color-outline)';document.body.append(probe);const outline=getComputedStyle(probe).color;probe.remove();
+  const sel=getSelection()!; const copied:string[]=[]; Object.defineProperty(navigator,'clipboard',{configurable:true,value:{writeText:(v:string)=>{copied.push(v);return Promise.resolve()}}});
+  const bad:any[]=[]; const colors=new Set<string>(); let n=0, hidden=0, minC=99, maxC=0;
+  const codes=[...document.querySelectorAll<HTMLElement>('.token-table tbody td:first-child code')];
+  for(const code of codes){ n++; const part=code.querySelector<HTMLElement>('.token-set-part')!; const b=code.querySelector('button')!; const name=b.dataset['token']!;
+    if(!part||!part.checkVisibility()){hidden++;continue;}
+    let bg='',e:Element|null=code; while(e){const c=getComputedStyle(e).backgroundColor; if(c!=='rgba(0, 0, 0, 0)'&&c!=='transparent'){bg=c;break;} e=e.parentElement;}
+    const q=getComputedStyle(part).color,r=getComputedStyle(code).color; colors.add([q,r,bg].join(' | '));
+    const cr=(a:string,z:string)=>{const [x,y]=[lum(rgb(a)),lum(rgb(z))].sort((m,k)=>k-m) as [number,number];return (x+.05)/(y+.05)}; const k=cr(q,bg); minC=Math.min(minC,k);maxC=Math.max(maxC,k);
+    if(q!==outline||q===r) bad.push(['color',name,q,r]);
+    sel.selectAllChildren(code); if(sel.toString()!==name) bad.push(['select',name,sel.toString()]);
+    b.click(); if(copied.at(-1)!==name) bad.push(['copy',name,copied.at(-1)]);
+    sel.removeAllRanges(); const found=(window as any).find(name,true); if(!found||sel.toString()!==name) bad.push(['find',name,found,sel.toString()]);
+  }
+  const outside=[...document.querySelectorAll('.token-set-part')].filter(p=>!p.closest('.token-table td:first-child')).length;
+  const layout=[...document.querySelectorAll<HTMLElement>('.token-table td')].map(t=>{const r=t.getBoundingClientRect();return [r.width,r.height].map(v=>Math.round(v*100)/100).join('x')}).join();
+  return {n,hidden,bad,outside,colors:[...colors],minC,maxC,layout};
+};
+for (const scheme of ['light','dark']) { const p=await open(scheme); let n=0,hidden=0,outside=0; const bad:any[]=[]; const colors=new Set<string>(); let lo=99,hi=0;
+  for(const path of pages){ await p.goto('about:blank'); await p.goto(head.url+path+'#tokens'); await p.waitForFunction(()=>document.readyState==='complete'&&!document.documentElement.hasAttribute('data-fonts')); const r=await p.evaluate(read); n+=r.n;hidden+=r.hidden;outside+=r.outside;r.colors.forEach((c:string)=>colors.add(c));lo=Math.min(lo,r.minC);hi=Math.max(hi,r.maxC);bad.push(...r.bad.map((b:any)=>[path,...b])); }
+  console.log(engine,scheme,JSON.stringify({pages:pages.length,names:n,hidden,outside,bad:bad.length,first:bad.slice(0,5),colors:[...colors],contrast:[lo,hi].map(v=>v.toFixed(2))})); await p.context().close(); }
+for (const width of [360,700,1280]) { const p=await open('light',width); let differ=0;
+  for(const path of pages){ const l:string[]=[]; for(const s of [base,head]){ await p.goto('about:blank'); await p.goto(s.url+path+'#tokens'); await p.waitForFunction(()=>document.readyState==='complete'&&!document.documentElement.hasAttribute('data-fonts')); await p.evaluate(()=>document.fonts.ready); l.push(await p.evaluate(()=>[...document.querySelectorAll<HTMLElement>('.token-table td')].map(t=>{const r=t.getBoundingClientRect();return [r.width,r.height].map(v=>Math.round(v*100)/100).join('x')}).join())); } if(l[0]!==l[1]){differ++; console.log('layout',path,l[0]!.slice(0,60),l[1]!.slice(0,60));} }
+  console.log(engine,width,'pages whose token cells differ in size from the base:',differ,'of',pages.length); await p.context().close(); }
+for (const s of [base,head]) { const p=await open('light'); await p.goto(s.url+'material-x/components/buttons/#tokens'); await p.waitForTimeout(1500); const c=p.locator('.token-table tbody td:first-child code').first(); await c.scrollIntoViewIfNeeded(); const b=(await c.boundingBox())!; const out:string[]=[];
+  for(const x of [20,b.width/2]){ await p.mouse.dblclick(b.x+x,b.y+b.height/2); out.push(await p.evaluate(()=>getSelection()!.toString())); } await p.mouse.click(b.x+20,b.y+b.height/2,{clickCount:3}); out.push(await p.evaluate(()=>getSelection()!.toString().trim()));
+  console.log(engine,s===base?'base':'head','double, double, triple click',JSON.stringify(out),JSON.stringify(await p.locator('.token-table tbody tr').first().ariaSnapshot()));
+  if(s===head) { for(const sc of ['light','dark']) for(const [pg,w] of [['buttons',1280],['dialogs',1280],['buttons',390]] as const){ const q=await open(sc,w); await q.goto(head.url+'material-x/components/'+pg+'/#tokens'); await q.waitForTimeout(1500); await q.locator('.token-table').first().scrollIntoViewIfNeeded(); await q.screenshot({path:process.argv[3]+'/shot-'+engine+'-'+pg+'-'+w+'-'+sc+'.png'}); await q.context().close(); } }
+  await p.context().close(); }
+await browser.close(); await head.close(); await base.close();

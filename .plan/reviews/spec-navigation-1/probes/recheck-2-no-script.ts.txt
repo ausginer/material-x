@@ -1,0 +1,33 @@
+/**
+ * Back from the button to the top with scripts disabled. Buttons at 390x844, one press, then a second press after Back.
+ * Run: node no-script.ts <packages/site> <dist>
+ */
+import { createRequire } from 'node:module';
+import { pathToFileURL } from 'node:url';
+const root = process.argv[2]!;
+const pw = createRequire(root + '/package.json')('playwright');
+const { serveSite } = await import(pathToFileURL(root + '/tests/support/serve.ts').href);
+const s = await serveSite(process.argv[3]!);
+const PATH = 'material-x/spec/components/buttons/';
+const y = (p: any) => p.evaluate(() => Math.round(scrollY) + location.hash);
+for (const name of ['chromium', 'firefox', 'webkit']) {
+  const b = await pw[name].launch(name === 'chromium' ? { channel: 'chromium' } : {});
+  console.log(name, b.version());
+  for (const fragment of ['', '#specs', '#page-start']) {
+    const c = await b.newContext({ viewport: { width: 390, height: 844 }, javaScriptEnabled: false });
+    await c.route((u: URL) => u.protocol.startsWith('http') && u.hostname !== '127.0.0.1', (r: any) => r.abort());
+    const p = await c.newPage(); const out: string[] = [];
+    try {
+      await p.goto(s.url + 'roadmap/');
+      await p.goto(s.url + PATH + fragment); await p.waitForTimeout(700); out.push('at ' + await y(p));
+      await p.evaluate(() => scrollBy(0, 1500)); await p.waitForTimeout(700); out.push('read on to ' + await y(p));
+      const box = await p.locator('.to-top a').boundingBox();
+      await p.mouse.click(box.x + box.width / 2, box.y + box.height / 2); await p.waitForTimeout(700); out.push('press ' + await y(p));
+      await p.goBack({ waitUntil: 'commit' }); await p.waitForTimeout(700); out.push('Back ' + new URL(p.url()).pathname.slice(-12) + ' ' + await y(p));
+    } catch (e) { out.push('ERROR ' + String(e).split('\n')[0]); }
+    console.log(' ', (fragment || 'no fragment').padEnd(12), out.join(' | '));
+    await c.close();
+  }
+  await b.close();
+}
+await s.close(); process.exit(0);

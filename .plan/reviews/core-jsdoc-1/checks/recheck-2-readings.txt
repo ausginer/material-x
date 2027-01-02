@@ -1,0 +1,25 @@
+The probe of the second recheck, packages/core at da540eecb (probes/recheck-2.browser.test.ts.txt), as tests/zz-recheck2.browser.test.ts,
+one engine at a time. Chromium, Firefox and WebKit print the same 19 lines.
+Each pair is the target's aria-describedby, and the ids of its ariaDescribedByElements:
+
+once, host without the attribute: ["",["note"]]
+once, reconnect, host without the attribute: ["",["note"]]
+once, after a change of the host: ["x",[]]
+written again after the change: ["",["note"]]
+after a reconnect with no change: ["x",[]]
+written in the task of the change: ["",["note"]]
+the same, after the microtask: ["y",[]]
+follows, connect: ["",["note"]]
+follows, change: ["",["note"]]
+follows, change while disconnected: ["",["note"]]
+follows, reconnect: ["",["note"]]
+follows, the host loses it: ["",["note"]]
+callback registered before useARIA, connect: ["x",[]]
+connected true at once false after a microtask true
+own value after a reconnect, host has one: true
+own value after the loss and a reconnect: false
+connected false at once false after a microtask true
+own value after a reconnect, host has one: true
+own value after the loss and a reconnect: false
+
+useARIA.ts at 813458112 and da540eecb, printed by TypeScript without comments: equal. A control with one added statement differs.

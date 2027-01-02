@@ -1,0 +1,14 @@
+import { expect, it } from 'vitest';
+import { nativeButton, openPicker, part } from './modal-date-picker.fixtures.ts';
+
+/** The confirm button while the page excludes the selected date. */
+it.each(['calendar', 'input'])('confirm action in the view %s', async (mode) => {
+  const picker = await openPicker({ attributes: { value: '2025-08-17', max: '2025-08-10', mode } });
+  const confirm = nativeButton(picker, '.confirm');
+  const before = confirm.disabled;
+  confirm.click();
+  await new Promise((resolve) => { setTimeout(resolve, 300); });
+  const { host } = picker as unknown as { host: HTMLElement & { open: boolean } };
+  console.log('PROBE', mode, 'disabled', before, 'open after the click', host.open, 'dialog', part(picker, '.host').className);
+  expect(before).toBe(true);
+});

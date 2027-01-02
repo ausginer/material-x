@@ -1,0 +1,185 @@
+diff --git a/packages/material-x/src/date-picker/hooks/useScrollPool.ts b/packages/material-x/src/date-picker/hooks/useScrollPool.ts
+index ec1b6b326..343d8825f 100644
+--- a/packages/material-x/src/date-picker/hooks/useScrollPool.ts
++++ b/packages/material-x/src/date-picker/hooks/useScrollPool.ts
+@@ -54,7 +54,8 @@ const TOLERANCE = 0.5;
+  *
+  * The place of a row depends on its index alone, so a new size of the container
+  * moves no row and changes no scroll. A container that is drawn again, after a
+- * view or the page hid it, gets its row placed again.
++ * view or the page hid it, gets its row placed again, and so does a horizontal
++ * one whose direction changes.
+  *
+  * A horizontal container snaps to a row that has an element, and one rule ends
+  * its every scroll, whoever started it and whatever stopped it: rows that stand
+@@ -101,6 +102,19 @@ export function useScrollPool(
+    * place that isn't the target's, which can take the focus away.
+    */
+   let isFocusLost = false;
++  /** Whether the columns have come to rest, and nobody has moved them since. */
++  let isResting = false;
++  const mode = () => document.documentElement.dataset['form'];
++  const rest = () => {
++    isResting = true;
++    if (mode() === 'one') scroller.classList.add('resting');
++  };
++  const wake = () => {
++    isResting = false;
++    scroller.classList.remove('resting');
++  };
++  /** Whether the scroll position is one of right-to-left columns. */
++  let isRTL = false;
+ 
+   const getPosition = () =>
+     Math.abs(horizontal ? scroller.scrollLeft : scroller.scrollTop) / rowSize;
+@@ -159,10 +173,10 @@ export function useScrollPool(
+ 
+   const moveTo = (row: number, behavior: 'instant' | 'smooth') => {
+     const offset = row * rowSize;
++    isRTL = horizontal && host.matches(':dir(rtl)');
+ 
+     scroller.scrollTo({
+-      [horizontal ? 'left' : 'top']:
+-        horizontal && host.matches(':dir(rtl)') ? -offset : offset,
++      [horizontal ? 'left' : 'top']: isRTL ? -offset : offset,
+       behavior,
+     });
+   };
+@@ -173,6 +187,7 @@ export function useScrollPool(
+ 
+     if (horizontal) {
+       target = row;
++      wake();
+       scroller.classList.add('free');
+     }
+ 
+@@ -201,8 +216,15 @@ export function useScrollPool(
+    */
+   const settle = () => {
+     // The end of the touch starts the time again, and so does the next drawing
+-    // of a container that isn't drawn, which has no position.
+-    if (isTouched || !scroller.clientHeight) {
++    // of a container that isn't drawn.
++    if (isTouched || !isDrawn) {
++      return;
++    }
++
++    // What `content-visibility` hides has no position either, and no event or
++    // observer tells when it is back.
++    if (!scroller.clientHeight) {
++      watch();
+       return;
+     }
+ 
+@@ -221,6 +243,7 @@ export function useScrollPool(
+ 
+     target = null;
+     scroller.classList.remove('free');
++    if (horizontal) rest();
+ 
+     if (isFocusLost) {
+       isFocusLost = false;
+@@ -256,8 +279,32 @@ export function useScrollPool(
+ 
+     watch();
+     sentFrom = NaN;
++
++    // Another direction counts the position from the other side, so a browser
++    // can't keep the rows in place. The first row stands at 0 in both.
++    if (mode() !== 'solo' && horizontal && isRTL !== host.matches(':dir(rtl)')) {
++      isRTL = !isRTL;
++
++      if (placed || target !== null) {
++        scrollTo(target ?? shown, 'instant');
++        return;
++      }
++    }
++
+     const position = getPosition();
+     const row = horizontal ? Math.round(position) : Math.floor(position + 0.01);
++
++    if (horizontal && isResting) {
++      if ((mode() === 'back' || mode() === 'solo') && Math.abs(position - shown) > 0.5) {
++        moveTo(shown, 'instant');
++        return;
++      }
++
++      if (Math.abs(position - shown) * rowSize > TOLERANCE) {
++        wake();
++      }
++    }
++
+     const hadFocus = hasFocus();
+ 
+     // A column that leaves is inert once another is shown, so the shown one
+@@ -283,6 +330,7 @@ export function useScrollPool(
+     ({ deltaX, shiftKey }) => {
+       if (deltaX || shiftKey) {
+         target = null;
++        wake();
+         watch();
+       }
+     },
+@@ -293,12 +341,17 @@ export function useScrollPool(
+     () => {
+       isTouched = true;
+       target = null;
++      wake();
+     },
+     { passive: true },
+   );
+ 
+   const releaseTouch = ({ touches }: TouchEvent) => {
+-    isTouched = touches.length > 0;
++    // A finger elsewhere on the screen holds no rows.
++    isTouched = [...touches].some(({ target }) =>
++      // oxlint-disable-next-line typescript/no-unsafe-type-assertion
++      scroller.contains(target as Node),
++    );
+     watch();
+   };
+   scroller.addEventListener('touchend', releaseTouch);
+diff --git a/packages/material-x/src/date-picker/styles/main.styles.css b/packages/material-x/src/date-picker/styles/main.styles.css
+index 3b10fe2b8..e89e2af5e 100644
+--- a/packages/material-x/src/date-picker/styles/main.styles.css
++++ b/packages/material-x/src/date-picker/styles/main.styles.css
+@@ -199,12 +199,12 @@
+  * every window, so a new width of the calendar moves none of them. Where the
+  * calendar is narrower, the rest is empty space between them, which only a
+  * scroll shows. The track ends with the last month, so that one can stand at the
+- * start too. */
++ * start too. No size here is in container units: with them, WebKit goes to
++ * another month when the page zooms or draws the picker again. */
+ .months {
+   /* `MONTH_DISTANCE` of `useDateDialog`. */
+   --_month-distance: 360px;
+ 
+-  container-type: inline-size;
+   justify-self: center;
+   inline-size: 100%;
+   max-inline-size: var(--_month-distance);
+@@ -220,7 +220,7 @@
+ 
+   .track {
+     block-size: 100%;
+-    inline-size: calc((var(--_rows) - 1) * var(--_month-distance) + 100cqi);
++    inline-size: calc((var(--_rows) - 1) * var(--_month-distance) + 100%);
+   }
+ }
+ 
+@@ -229,9 +229,14 @@
+   inset-block: 0;
+   inset-inline-start: calc(var(--_row) * var(--_month-distance));
+   box-sizing: border-box;
+-  inline-size: 100cqi;
++  /* As wide as the calendar: the track without the other months' distances. */
++  inline-size: calc(100% - (var(--_rows) - 1) * var(--_month-distance));
+   padding-inline: 12px;
+   scroll-snap-align: start;
++
++  .months.resting &[inert] {
++    scroll-snap-align: none;
++  }
+ }
+ 
+ /* It clips a ripple that stays where the last press was, which would scroll the

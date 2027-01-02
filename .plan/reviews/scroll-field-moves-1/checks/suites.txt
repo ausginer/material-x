@@ -1,0 +1,17 @@
+At 8c92a11df, one engine at a time: the scrolling, typing, zoom, behavior and spec files of tests/scroll-field, and tests/fieldset-disabled.browser.test.ts.
+
+== chromium load 1.85
+exit 0 load 5.59
+      Tests  381 passed (381)
+ Test Files  6 passed (6)
+== firefox load 5.59
+exit 0 load 2.33
+      Tests  362 passed | 17 skipped (379)
+ Test Files  6 passed (6)
+== webkit load 2.33
+exit 0 load 5.59
+      Tests  345 passed | 31 skipped (376)
+ Test Files  6 passed (6)
+
+The visual rows, in verify's job chromium of run 52891777504 at 8c92a11df:
+  visual/material-x (chromium) tests/scroll-field/scroll-field.visual.browser.test.ts, 8 tests, passed

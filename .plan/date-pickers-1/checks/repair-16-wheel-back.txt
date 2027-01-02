@@ -1,0 +1,125 @@
+DP-64, "should leave the button's scroll for a wheel that turns the months back" (proof-27), 2026-12-31, over 631dd338a, on 12 cores. No code of the picker changed.
+"load" is the load of one minute at the start and at the end of a run. "loops" is the number of busy loops of the run's own; the rest is the other sessions'.
+A time is the one from the last scroll event before the wheel's event to that event, in ms. The row as it was repeats a try of 200ms or more, up to nine times.
+
+# 1. The row as it was, WebKit, its tries recorded (each group is one row, l is left to right, r is right to left)
+loops=30 load=70.24 -> 63.67: 14 rows, 0 failed
+  l131 l335,159 l150 l142 l431,490,89 l147 l693,752,607,219,187 r501,525,528,555,428,250,738,18 r414,498,167 r8 r628,318,164 r665,174 r196 r643,513,472,201,393,598,486,167
+loops=60 load=56.04 -> 90.98: 10 rows, 3 failed, each at expect(time).toBeLessThan(STILL_TIME) after ten late tries
+  l587,759,88 l991,495,270,260,174 l495,721,421,772,982,769,754,783,728,1487 l432,529,1099,649,910,844,963,92 l770,660,907,2107,961,223,842,180 r171 r1136,868,1280,660,922,973,731,541,516,372 r621,670,925,1385,586,882,827,624,282,999 r775,751,767,200,181 r544,367,348,1113,10
+  expectTurnedBack@zz-row.browser.test.ts:126:27
+  expectTurnedBack@zz-row.browser.test.ts:126:27
+  expectTurnedBack@zz-row.browser.test.ts:126:27
+
+# 2. A late try, without the row's repeat, WebKit (../probes/repair-16/turned-back.browser.test.ts.txt)
+No loops, load=5.57 -> 9.44: 80 tries, 0 late, 0 ended at September, 0 with no scroll event before the wheel
+loops=36 load=9.16 -> 59.23: 80 tries, 51 late, 2 ended at September (both late), 0 with no scroll event before the wheel
+loops=30 load=65.27 -> 59.35: 50 tries, 34 late, 0 ended at September
+The first two are of an earlier form of the probe, which recorded less.
+
+# 3. The same with Vitest's fake timers until the wheel's event, WebKit
+They don't hold the picker's time: Vitest moves them on by 50ms every 50ms while it sends a wheel. After the wheel's event, the timers are the browser's.
+loops=30 load=49.01 -> 68.57: 90 tries, 5 ended at September. An earlier form of the row with these timers failed in 1 of 40, in expectEnd, and its stack starts with "@[native code]".
+Each line: ms since the press (the event's own time), what, the place in px from August, the month in the header, the class "free" if it is on.
+  ltr 10
+    0 press @0.0 Aug free
+    0 scrollTo 360 smooth @0.0 Aug free
+    374(372) scroll @360.0 Sep free
+    414(414) scrollend @360.0 Sep free
+    421 send wheel @360.0 Sep free
+    711(696) wheel -324 @360.0 Sep
+    723 wheel sent @360.0 Sep
+    918 scrollTo 360 instant @0.0 Sep
+    918(918) scroll @360.0 Sep
+    918(918) scrollend @360.0 Sep
+    978(978) scroll @360.0 Sep
+    978(978) scrollend @360.0 Sep
+    1323 end @360.0 Sep
+  rtl 13
+    1 press @0.0 Aug free
+    6 scrollTo 360 smooth @0.0 Aug free
+    309(308) scroll @360.0 Sep free
+    330(330) scrollend @360.0 Sep free
+    333 send wheel @360.0 Sep free
+    559(557) wheel 324 @360.0 Sep
+    568 wheel sent @360.0 Sep
+    574(573) scroll @343.0 Sep
+    775 scrollTo 360 smooth @343.0 Sep free
+    858(858) scroll @360.0 Sep free
+    858(858) scrollend @360.0 Sep free
+    1264 end @360.0 Sep
+  rtl 15
+    0 press @0.0 Aug free
+    1 scrollTo 360 smooth @0.0 Aug free
+    310(307) scroll @360.0 Sep free
+    326(326) scrollend @360.0 Sep free
+    331 send wheel @360.0 Sep free
+    555(554) wheel 324 @360.0 Sep
+    563 wheel sent @360.0 Sep
+    571(571) scroll @340.0 Sep
+    771 scrollTo 360 smooth @340.0 Sep free
+    946(946) scroll @360.0 Sep free
+    946(946) scrollend @360.0 Sep free
+    1494 end @360.0 Sep
+  rtl 18
+    0 press @0.0 Aug free
+    1 scrollTo 360 smooth @0.0 Aug free
+    615(614) scroll @360.0 Sep free
+    695(695) scrollend @360.0 Sep free
+    697 send wheel @360.0 Sep free
+    1702(1701) wheel 324 @360.0 Sep
+    1723 wheel sent @360.0 Sep
+    1731(1731) scroll @301.0 Sep
+    1931 scrollTo 360 smooth @301.0 Sep free
+    1993(1993) scroll @360.0 Sep free
+    1993(1993) scrollend @360.0 Sep free
+    2497 end @360.0 Sep
+  rtl 29
+    0 press @0.0 Aug free
+    1 scrollTo 360 smooth @0.0 Aug free
+    456(455) scroll @360.0 Sep free
+    483(483) scrollend @360.0 Sep free
+    492 send wheel @360.0 Sep free
+    1367(1365) wheel 324 @360.0 Sep
+    1369 wheel sent @360.0 Sep
+    1420(1420) scroll @206.0 Sep
+    1621 scrollTo 360 smooth @206.0 Sep free
+    1654(1654) scroll @252.0 Sep free
+    1854 scrollTo 360 smooth @252.0 Sep free
+    2039(2038) scroll @360.0 Sep free
+    2039(2039) scrollend @360.0 Sep free
+    2611 end @360.0 Sep
+
+# 4. The row as it is now
+WebKit, loops=30 load=19.07 -> 65.27: 60 rows, 0 failed
+WebKit, loops=30 load=34.58 -> 51.10: 80 rows, 0 failed (the spy returned 0 and not undefined)
+Chromium, 20 runs, with the row with Shift and two rows of DP-37 that the name matches. loops=36 until about run 19:
+  run 1 exit 0 load 27.27 |  Tests 5 passed | 94 skipped (99)
+  run 2 exit 0 load 81.05 |  Tests 5 passed | 94 skipped (99)
+  run 3 exit 0 load 91.55 |  Tests 5 passed | 94 skipped (99)
+  run 4 exit 0 load 97.13 |  Tests 5 passed | 94 skipped (99)
+  run 5 exit 0 load 102.28 |  Tests 5 passed | 94 skipped (99)
+  run 6 exit 0 load 100.16 |  Tests 5 passed | 94 skipped (99)
+  run 7 exit 0 load 88.85 |  Tests 5 passed | 94 skipped (99)
+  run 8 exit 0 load 80.15 |  Tests 5 passed | 94 skipped (99)
+  run 9 exit 0 load 71.54 |  Tests 5 passed | 94 skipped (99)
+  run 10 exit 0 load 58.57 |  Tests 5 passed | 94 skipped (99)
+  run 11 exit 0 load 47.19 |  Tests 5 passed | 94 skipped (99)
+  run 12 exit 0 load 39.30 |  Tests 5 passed | 94 skipped (99)
+  run 13 exit 0 load 36.75 |  Tests 5 passed | 94 skipped (99)
+  run 14 exit 0 load 34.04 |  Tests 5 passed | 94 skipped (99)
+  run 15 exit 0 load 32.60 |  Tests 5 passed | 94 skipped (99)
+  run 16 exit 0 load 28.09 |  Tests 5 passed | 94 skipped (99)
+  run 17 exit 0 load 28.64 |  Tests 5 passed | 94 skipped (99)
+  run 18 exit 0 load 27.43 |  Tests 5 passed | 94 skipped (99)
+  run 19 exit 0 load 25.89 |  Tests 5 passed | 94 skipped (99)
+  run 20 exit 0 load 22.36 |  Tests 5 passed | 94 skipped (99)
+
+# 5. Changes that the row must fail, each alone, restored after
+m64: a wheel keeps the month that the button named. noWheel: no wheel takes the scroll over. noShift: no wheel with Shift does. The last row of Chromium is the one with Shift.
+  m64-chromium: failed, failed, failed
+  m64-webkit: failed, failed
+  noWheel-chromium: failed, failed, failed
+  noWheel-webkit: failed, failed
+  noShift-chromium: passed, passed, failed
+  noShift-webkit: passed, passed

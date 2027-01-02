@@ -1,0 +1,98 @@
+
+import { afterEach, describe, expect, it } from 'vitest';
+import { commands, page, server, userEvent } from 'vitest/browser';
+import { clickCentre, nextFrame, setReducedMotion } from '../browser.ts';
+import { createPicker, dayOf, deepActiveElement, hasBox, LOW, monthName, nativeButton, nativeInput, open, openPicker, part, PHONE, selectedDays, shownDays, shownMonth, valueOf, scrolled } from './modal-date-picker.fixtures.ts';
+const V={value:'2025-08-17'};
+const out=(n:string,v:unknown)=>{ expect.soft(0,'PROBE '+n+' '+JSON.stringify(v)).toBe(1); };
+const head=(p:any)=>[part(p,'.date').hidden?null:part(p,'.date').textContent, nativeButton(p,'.confirm').disabled];
+describe('probe',()=>{
+ it('selection made unselectable by min while open',async()=>{
+  const p=await openPicker({attributes:V}); await clickCentre(dayOf(p,5)); p.host.min='2025-08-10';
+  const d=[head(p),selectedDays(p),dayOf(p,5).ariaDisabled]; await clickCentre(nativeButton(p,'.confirm')); await nextFrame();
+  out('min',{drawn:d,value:valueOf(p),events:p.events,open:p.host.open});
+ });
+ it('by rule',async()=>{
+  const p=await openPicker({attributes:V}); await clickCentre(dayOf(p,5)); p.host.isDateDisabled=({day}:any)=>day===5;
+  const d=[head(p),selectedDays(p),dayOf(p,5).ariaDisabled]; await userEvent.keyboard('{Enter}'); await nextFrame();
+  out('rule-enter',{drawn:d,value:valueOf(p),events:p.events,open:p.host.open});
+ });
+ it('initial value unselectable',async()=>{
+  const p=await openPicker({attributes:{...V,min:'2025-08-20'}});
+  const d=[head(p),selectedDays(p)]; await clickCentre(nativeButton(p,'.confirm')); await nextFrame();
+  out('initial',{drawn:d,value:valueOf(p),events:p.events,open:p.host.open});
+ });
+ it('initial value unselectable, input view',async()=>{
+  const p=await openPicker({attributes:{...V,min:'2025-08-20',mode:'input'}});
+  const d=head(p); await userEvent.keyboard('{Enter}'); await nextFrame();
+  out('initial-input',{drawn:d,after:head(p),value:valueOf(p),events:p.events,open:p.host.open,error:!part(p,'.error').hidden});
+ });
+ it.each(['01/15/1850','06/20/2150'])('typed outside default years %s',async(text)=>{
+  const p=await openPicker({attributes:{...V,mode:'input'}}); await userEvent.fill(nativeInput(p),text); const h=head(p);
+  await clickCentre(nativeButton(p,'.switch')); await nextFrame();
+  const a={month:monthName(p),sel:selectedDays(p),head:head(p),focus:deepActiveElement()?.ariaLabel,prev:nativeButton(p,'.previous').disabled,next:nativeButton(p,'.next').disabled,tab:shownDays(p).filter(d=>d.tabIndex===0).map(d=>d.ariaLabel)};
+  await clickCentre(nativeButton(p,'.confirm')); await nextFrame(); const v=valueOf(p); if(!p.host.open) await open(p);
+  out('typed '+text,{typed:h,a,value:v,reopened:[p.host.getAttribute('mode'),nativeInput(p).value]});
+ });
+ it.each([['.confirm','{Enter}'],['.cancel','{Enter}'],['.confirm',' '],['.cancel',' ']])('key on %s',async(sel,key)=>{
+  const p=await createPicker({attributes:V}); let n=0; p.opener.addEventListener('click',()=>{n+=1;p.host.showModal();});
+  p.opener.focus(); await userEvent.keyboard('{Enter}'); await nextFrame(); nativeButton(p,sel).focus(); await userEvent.keyboard(key); await new Promise(r=>setTimeout(r,300));
+  out('key '+sel+' '+JSON.stringify(key),{open:p.host.open,clicks:n,events:p.events,active:document.activeElement===p.opener});
+ });
+ it('Enter on a day, a page opener button',async()=>{
+  const p=await createPicker({attributes:V}); let n=0; p.opener.addEventListener('click',()=>{n+=1;p.host.showModal();});
+  await userEvent.keyboard('{Enter}'); await nextFrame(); await userEvent.keyboard('{Enter}'); await new Promise(r=>setTimeout(r,300));
+  out('day enter',{open:p.host.open,clicks:n,events:p.events});
+ });
+ it('text field change and input reach the host',async()=>{
+  const p=await openPicker({attributes:{...V,mode:'input'}}); const ev:string[]=[]; for(const t of ['input','change']) document.addEventListener(t,(e)=>ev.push(t+':'+(e.target as Element).localName));
+  await userEvent.fill(nativeInput(p),'08/05/2025'); await userEvent.keyboard('{Tab}'); await nextFrame(); await clickCentre(nativeButton(p,'.switch'));
+  out('inner events',ev);
+ });
+ it.each(['en-US-u-fw-mon','de-u-fw-sun',''])('lang %s',async(lang)=>{
+  const p=await openPicker({attributes:{...V,lang}});
+  out('lang '+lang,{first:shownMonth(p).querySelector('.weekday')!.ariaLabel,month:monthName(p)});
+ });
+ it('aligned after the window turns',async()=>{
+  const p=await openPicker({attributes:V}); nativeButton(p,'.next').click(); await scrolled(p); const r:any[]=[];
+  for(const [w,h] of [LOW,PHONE,[300,700],PHONE] as const){ await page.viewport(w,h); await nextFrame(); await new Promise(x=>setTimeout(x,400)); r.push([w,h,monthName(p),shownMonth(p).ariaLabel,Math.round(shownMonth(p).getBoundingClientRect().left-part(p,'.months').getBoundingClientRect().left)]); }
+  out('turn',r);
+ });
+ it.each([[1,LOW],[2,LOW],[3,LOW],[2,[300,700]]] as const)('turn during a smooth scroll %s %s',async(n,win)=>{
+  const p=await openPicker({attributes:V}); for(let i=0;i<n;i++) nativeButton(p,'.next').click(); await nextFrame(); await nextFrame(); await page.viewport(win[0],win[1]);
+  const snap=()=>{const s=part(p,'.months');return {name:monthName(p),free:s.classList.contains('free'),left:Math.round(s.scrollLeft),w:s.clientWidth,months:[...p.host.shadowRoot!.querySelectorAll<HTMLElement>('.month')].map(m=>[m.ariaLabel,m.inert,Math.round(m.getBoundingClientRect().left-s.getBoundingClientRect().left)]),focus:deepActiveElement()?.ariaLabel??deepActiveElement()?.localName};};
+  const a=snap(); await new Promise(x=>setTimeout(x,2500)); const b=snap(); nativeButton(p,'.next').click(); await new Promise(x=>setTimeout(x,1500)); out('turn-mid '+n+' '+win,{at:a,after:b,next:snap()});
+ });
+ it('previous and next targets',async()=>{
+  const p=await openPicker({attributes:V}); const a=nativeButton(p,'.previous').getBoundingClientRect(),b=nativeButton(p,'.next').getBoundingClientRect(); const r:any[]=[];
+  for(const x of [a.right-6,a.right-3,a.right-1,b.left+1]){ const q=await openPicker({attributes:V}); await commands.pointerPress(x,a.top+a.height/2); await commands.pointerRelease(); await nextFrame(); r.push([x-a.right,monthName(q)]); q.host.remove(); }
+  out('targets',{prev:[a.left,a.right],next:[b.left,b.right],r});
+ });
+ it('wheel during a button scroll',async()=>{
+  const p=await openPicker({attributes:V}); for(let i=0;i<3;i++) nativeButton(p,'.next').click(); await nextFrame(); await userEvent.wheel(part(p,'.months'),{delta:{x:200}}); await new Promise(x=>setTimeout(x,1500));
+  out('wheel-mid',[monthName(p),shownMonth(p).ariaLabel,Math.round(shownMonth(p).getBoundingClientRect().left-part(p,'.months').getBoundingClientRect().left),part(p,'.months').className,shownDays(p).filter(d=>d.tabIndex===0).length]);
+ });
+ it('month names while a one-month calendar',async()=>{
+  const p=await openPicker({attributes:{...V,min:'2025-08-01',max:'2025-09-30'}}); nativeButton(p,'.next').click(); await scrolled(p); await userEvent.keyboard('{Shift>}{Tab}{/Shift}');
+  out('two months',[monthName(p),[...p.host.shadowRoot!.querySelectorAll('.month')].map((m:any)=>[m.hidden,m.inert,m.ariaLabel])]);
+ });
+ it.each(['ja','ko','de','ar-EG','th','fa','ru','zh-Hant-TW','bg','he'])('hint %s',async(lang)=>{
+  const p=await openPicker({attributes:{...V,lang,mode:'input'}}); const t=nativeInput(p).value; await userEvent.fill(nativeInput(p),''); await userEvent.fill(nativeInput(p),t); await userEvent.keyboard('{Enter}'); await nextFrame();
+  out('hint '+lang,[part(p,'.hint').textContent,t,valueOf(p),p.host.open]);
+ });
+ it('focus after the switch back',async()=>{
+  const p=await openPicker({attributes:V}); nativeButton(p,'.switch').focus(); await userEvent.keyboard('{Enter}'); const a=deepActiveElement()===nativeInput(p); await clickCentre(nativeButton(p,'.switch'));
+  out('switch focus',[a,(deepActiveElement() as any)?.ariaLabel,document.activeElement?.localName]);
+ });
+ it('error live',async()=>{
+  const p=await openPicker({attributes:{mode:'input'}}); await userEvent.fill(nativeInput(p),'soon'); await userEvent.keyboard('{Enter}'); const e1=!part(p,'.error').hidden; p.host.isDateDisabled=()=>false; const e2=!part(p,'.error').hidden; p.host.lang='de'; out('error keeps',[e1,e2,!part(p,'.error').hidden,part(p,'.hint').hidden,nativeInput(p).value]);
+ });
+ it('label text changed while open',async()=>{
+  const p=await openPicker({attributes:{mode:'input'}}); p.host.querySelector('[slot=label]')!.textContent='New'; await nextFrame(); out('label',part(p,'.field-label').textContent);
+ });
+ it('empty language apart',async()=>{
+  const lang=''; const d=new Intl.DateTimeFormat(undefined).resolvedOptions(); out('empty A',[d.locale,d.calendar,navigator.language]);
+  const el=document.createElement('mx-modal-date-picker'); el.setAttribute('lang',lang); document.body.append(el); out('empty B',1); el.showModal(); out('empty C',el.shadowRoot!.querySelector('.month-label')!.textContent);
+ });
+ it('week info',()=>{ out('fw',['en-US-u-fw-mon','de-u-fw-sun','en-US'].map(l=>(new Intl.Locale(l) as any).getWeekInfo().firstDay)); });
+});

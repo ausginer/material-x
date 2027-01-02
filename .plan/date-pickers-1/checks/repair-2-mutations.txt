@@ -1,0 +1,57 @@
+The mutations of the month in a calendar of a new size, 2026-12-28, over the rule of RD-218 property 17 as amended. Each was made alone in packages/material-x/src/date-picker/hooks/useScrollPool.ts and restored. The rows DP-37 and DP-61 ran in each engine: 11 in Chromium, and 9 in Firefox and WebKit, where the two of the swipe don't run.
+
+the month placed at every new size, also a new height during a swipe
+    - size !== width || target !== null
+    + size
+  chromium: 1 of 11 rows fail
+    - should go on with the swipe when the window gets lower
+  firefox: 0 of 9 rows fail
+  webkit: 0 of 9 rows fail
+
+a new width places the month only while a scroll of a button runs
+    - size !== width || target !== null
+    + target !== null
+  chromium: 1 of 11 rows fail
+    - should place the month that the header names when the window turns upright
+  firefox: 1 of 9 rows fail
+    - should show that month alone when the window turns on its side in two steps
+  webkit: 0 of 9 rows fail
+
+a new height places nothing during a scroll of a button
+    - size !== width || target !== null
+    + size !== width
+  chromium: 0 of 11 rows fail
+  firefox: 2 of 9 rows fail
+    - should show the month that the button named, and no other, when it turns upright
+    - should show that month alone when the window turns upright in two steps
+  webkit: 0 of 9 rows fail
+
+the month placed in a calendar that isn’t drawn
+    - if (!size) {\n
+    + if (!size) {\n          scrollTo(target ?? shown, 'instant');\n
+  chromium: 1 of 11 rows fail
+    - should raise no error when a closed picker joins the page, and joins it again
+  firefox: 1 of 9 rows fail
+    - should raise no error when a closed picker joins the page, and joins it again
+  webkit: 1 of 9 rows fail
+    - should raise no error when a closed picker joins the page, and joins it again
+
+no month placed at any new size
+    - scrollTo(target ?? shown, 'instant');
+    + 
+  chromium: 5 of 11 rows fail
+    - should show the month that the button named, and no other, when it turns on its side
+    - should show the month that the button named, and no other, when it turns upright
+    - should show that month alone when the window turns on its side in two steps
+    - should show that month alone when the window turns upright in two steps
+    - should place the month that the header names when the window turns upright
+  firefox: 4 of 9 rows fail
+    - should show the month that the button named, and no other, when it turns on its side
+    - should show the month that the button named, and no other, when it turns upright
+    - should show that month alone when the window turns on its side in two steps
+    - should show that month alone when the window turns upright in two steps
+  webkit: 4 of 9 rows fail
+    - should show the month that the button named, and no other, when it turns on its side
+    - should show the month that the button named, and no other, when it turns upright
+    - should show that month alone when the window turns on its side in two steps
+    - should show that month alone when the window turns upright in two steps

@@ -1,0 +1,412 @@
+The readings of the feature proof of #1388, at e09a1e518, 2027-01-01 and 2027-01-02, on 12 cores shared with other sessions.
+The probe is probes/rows.config.mts.txt: the author's, with the cases "unpainted" and "latemd" added. "base" is the rows' files at 6f0d77d17.
+The Firefox run of the eight files made every build of the site. Each later run read those builds, and the setup in it provides null for the builds that fail on purpose.
+
+== times and load
+start plain-firefox 21:43:03 load 42.14
+end plain-firefox exit 1 22:34:39 load 36.22
+start plain-webkit 22:34:40 load 36.22
+end plain-webkit exit 1 23:07:33 load 37.05
+start plain-chromium 23:07:34 load 37.05
+end plain-chromium exit 1 23:23:36 load 24.79
+start late-firefox 23:23:41 load 22.96
+end late-firefox exit 0 23:25:42 load 38.84
+start baselate-firefox 23:25:42 load 38.84
+end baselate-firefox exit 1 23:26:30 load 38.23
+start never-firefox 23:26:31 load 38.23
+end never-firefox exit 1 23:29:20 load 35.65
+start basenever-firefox 23:29:20 load 35.65
+end basenever-firefox exit 1 23:29:58 load 33.09
+start late-webkit 23:29:58 load 33.64
+end late-webkit exit 0 23:32:10 load 49.14
+start baselate-webkit 23:32:11 load 49.14
+end baselate-webkit exit 1 23:33:14 load 43.93
+start never-webkit 23:33:14 load 43.93
+end never-webkit exit 1 23:36:00 load 34.39
+start basenever-webkit 23:36:01 load 34.39
+end basenever-webkit exit 1 23:36:34 load 28.72
+start late-chromium 23:36:35 load 28.72
+end late-chromium exit 0 23:38:36 load 29.89
+start baselate-chromium 23:38:36 load 29.89
+end baselate-chromium exit 1 23:39:30 load 35.41
+start never-chromium 23:39:30 load 35.41
+end never-chromium exit 1 23:42:36 load 65.79
+start basenever-chromium 23:42:37 load 65.79
+end basenever-chromium exit 1 23:43:46 load 69.15
+start pc1-cut-webkit 23:43:46 load 69.15
+end pc1-cut-webkit exit 1 23:44:24 load 64.24
+start pc1-cut-base-webkit 23:44:25 load 64.24
+end pc1-cut-base-webkit exit 1 23:45:01 load 61.02
+start pc1-unpainted-webkit 23:45:01 load 61.02
+end pc1-unpainted-webkit exit 1 23:45:39 load 51.94
+start pc1-unpainted-base-webkit 23:45:39 load 51.94
+end pc1-unpainted-base-webkit exit 1 23:46:12 load 43.25
+start pc1-cut-chromium 23:46:13 load 43.25
+end pc1-cut-chromium exit 1 23:46:48 load 39.56
+start pc1-cut-base-chromium 23:46:49 load 39.56
+end pc1-cut-base-chromium exit 1 23:47:23 load 42.08
+start pc1-unpainted-chromium 23:47:24 load 42.08
+end pc1-unpainted-chromium exit 1 23:48:00 load 38.06
+start pc1-unpainted-base-chromium 23:48:00 load 38.06
+end pc1-unpainted-base-chromium exit 1 23:48:34 load 36.04
+start latemd-chromium 23:48:35 load 36.04
+end latemd-chromium exit 1 23:49:16 load 33.62
+start sp16-head-1 23:49:21 load 32.05
+end sp16-head-1 exit 0 23:50:34 load 30.82
+start sp16-base-1 23:50:35 load 30.82
+end sp16-base-1 exit 0 23:51:59 load 44.90
+start sp16-head-2 23:52:00 load 44.90
+end sp16-head-2 exit 0 23:53:32 load 49.57
+start sp16-base-2 23:53:33 load 49.57
+end sp16-base-2 exit 0 23:55:04 load 50.37
+start sh5-webkit-head 23:55:04 load 50.37
+end sh5-webkit-head exit 0 23:55:15 load 51.44
+start sh5-webkit-base 23:55:15 load 51.44
+end sh5-webkit-base exit 0 23:55:25 load 48.82
+start sp13-late-firefox 23:55:28 load 48.82
+end sp13-late-firefox exit 0 23:56:20 load 47.84
+start sp13-base-late-firefox 23:56:21 load 47.84
+end sp13-base-late-firefox exit 1 23:56:44 load 49.07
+start sp13-never-firefox 23:56:44 load 49.07
+end sp13-never-firefox exit 1 23:57:34 load 50.62
+start sp13-late-webkit 23:57:34 load 50.62
+end sp13-late-webkit exit 0 23:58:21 load 48.18
+start sp13-base-late-webkit 23:58:21 load 48.18
+end sp13-base-late-webkit exit 1 23:58:39 load 47.19
+start sp13-never-webkit 23:58:39 load 47.19
+end sp13-never-webkit exit 1 23:59:25 load 46.00
+start sp13-late-chromium 23:59:26 load 46.00
+end sp13-late-chromium exit 0 00:00:10 load 40.29
+start sp13-base-late-chromium 00:00:10 load 40.29
+end sp13-base-late-chromium exit 1 00:00:27 load 42.64
+start sp13-never-chromium 00:00:28 load 47.56
+end sp13-never-chromium exit 1 00:01:15 load 42.18
+start times-firefox 00:01:15 load 42.18
+end times-firefox exit 0 00:02:27 load 47.79
+start times-webkit 00:02:27 load 47.79
+end times-webkit exit 0 00:03:47 load 47.73
+
+== plain-firefox
+      Tests  12 failed | 583 passed | 7 skipped (602)
+     × should draw as selected only the tab of the section shown in each frame of a load of #accessibility-title that arrives in parts, with the script held 4500ms
+     × should draw as selected only the tab of the section shown in each frame of a load of #accessibility-title that arrives in parts, with the script refused 5899ms
+     × should draw as selected only the tab of the section shown in each frame of a load of #accessibility-title that arrives in parts, with the script served 6122ms
+     × should draw as selected only the tab of the section shown in each frame of a load of #playground-title that arrives in parts, with the script served 5916ms
+     × should draw as selected only the tab of the section shown in each frame of a load of #tokens that arrives in parts, with the script held 4594ms
+     × should draw as selected only the tab of the section shown in each frame of a load of #tokens that arrives in parts, with the script served 9089ms
+     × should draw as selected only the tab of the section shown in each frame of a load of the bare address that arrives in parts, with the script held 6636ms
+     × should draw as selected only the tab of the section shown in each frame of a load of the bare address that arrives in parts, with the script refused 5678ms
+     × should draw as selected only the tab of the section shown in each frame of a load of the bare address that arrives in parts, with the script served 6166ms
+     × should draw no tab while the page of #tokens stalls inside the section bar's script, and then as selected only the tab of the section shown, with the script served 9022ms
+     × should draw the section's elements on /material-x/spec/components/navigation-rail/ at 1280px, held, as upgraded 83097ms
+     × should draw the section's elements on /material-x/spec/components/navigation-rail/ at 1280px, off, as upgraded 88049ms
+AssertionError: expected [] to not deeply equal []
+AssertionError: expected false to be true // Object.is equality
+AssertionError: expected { animations: [], …(2) } to deeply equal { animations: [], boxes: [], …(1) }
+
+== plain-webkit
+      Tests  5 failed | 587 passed | 10 skipped (602)
+     × should draw as selected only the tab of the section shown in each frame of a load of #tokens that arrives in parts, with the script served 3746ms
+     × should fail the build for a story file that is named after no element 1ms
+     × should fail the build on two entries with one issue 8ms
+     × should fail the build without the entries, naming the component and the file 1ms
+     × should request the highlighted file when Markdown is first chosen, once, and the .md file never 7111ms
+AssertionError: expected false to be true // Object.is equality
+      3 AssertionError: the given combination of arguments (null and string) is invalid for this assertion. You can use an array, a map, an object, a set, a string, or a weakset instead of a string
+Error: expect.poll() function didn't resolve in time.
+
+== plain-chromium
+      Tests  3 failed | 599 passed (602)
+     × should fail the build for a story file that is named after no element 3ms
+     × should fail the build on two entries with one issue 16ms
+     × should fail the build without the entries, naming the component and the file 1ms
+      3 AssertionError: the given combination of arguments (null and string) is invalid for this assertion. You can use an array, a map, an object, a set, a string, or a weakset instead of a string
+
+== late-firefox
+      Tests  14 passed | 525 skipped (539)
+
+== sp13-late-firefox
+      Tests  2 passed | 131 skipped (133)
+
+== late-webkit
+      Tests  14 passed | 525 skipped (539)
+
+== sp13-late-webkit
+      Tests  2 passed | 131 skipped (133)
+
+== late-chromium
+      Tests  15 passed | 524 skipped (539)
+
+== sp13-late-chromium
+      Tests  2 passed | 131 skipped (133)
+
+== baselate-firefox
+      Tests  13 failed | 1 passed | 525 skipped (539)
+     × should find "Storybook", which is in every page's chrome, only in the content that has it 2780ms
+     × should find /material-x/components/buttons/ by a word of its summary, in the section Components 7253ms
+     × should find /roadmap/ by a word of an entry's summary alone, in the section Roadmap 6881ms
+     × should find a page by a word of its content, as a link under the base with its title, section and excerpt 7824ms
+     × should find a word that is only in Get started's pnpm tab 2484ms
+     × should find a word that is only in Home's Why band 2640ms
+     × should find no component page by a word of its code or its token tables 3935ms
+     × should find the page by a package that it lists, with the label API 7092ms
+     × should let search find a word of the code and show its line unbroken 7250ms
+     × should list /material-x/components/button-groups/ for segmented buttons 2494ms
+     × should list /material-x/components/navigation-rail/ for navigation drawer 2604ms
+     × should load the first result on Enter in the field 3076ms
+     × should show markup in the content as text, with no element for it 2994ms
+      3 AssertionError: expected '' to be '1 result' // Object.is equality
+      2 AssertionError: expected '' to match /result/u
+      3 AssertionError: expected '' to match /results?$/u
+AssertionError: expected [] to deeply equal [ 'API' ]
+AssertionError: expected [] to deeply equal [ StringContaining{…} ]
+AssertionError: promise rejected "AssertionError: expected '' to match /res… { …(4) }" instead of resolving
+
+== sp13-base-late-firefox
+      Tests  2 failed | 131 skipped (133)
+     × should find a page by the full name of a token in a table, and of one that a table leaves out (repo:RD-289) 4139ms
+     × should find navigation-rail by a word of its article alone, in the section Spec 6728ms
+      2 AssertionError: promise rejected "AssertionError: expected '' to match /res… { …(4) }" instead of resolving
+
+== baselate-webkit
+      Tests  13 failed | 1 passed | 525 skipped (539)
+     × should find "Storybook", which is in every page's chrome, only in the content that has it 3312ms
+     × should find /material-x/components/buttons/ by a word of its summary, in the section Components 6749ms
+     × should find /roadmap/ by a word of an entry's summary alone, in the section Roadmap 4803ms
+     × should find a page by a word of its content, as a link under the base with its title, section and excerpt 12988ms
+     × should find a word that is only in Get started's pnpm tab 2896ms
+     × should find a word that is only in Home's Why band 3537ms
+     × should find no component page by a word of its code or its token tables 5689ms
+     × should find the page by a package that it lists, with the label API 4381ms
+     × should let search find a word of the code and show its line unbroken 5787ms
+     × should list /material-x/components/button-groups/ for segmented buttons 3143ms
+     × should list /material-x/components/navigation-rail/ for navigation drawer 3534ms
+     × should load the first result on Enter in the field 7369ms
+     × should show markup in the content as text, with no element for it 2556ms
+      3 AssertionError: expected '' to be '1 result' // Object.is equality
+      2 AssertionError: expected '' to match /result/u
+      3 AssertionError: expected '' to match /results?$/u
+AssertionError: expected [] to deeply equal [ 'API' ]
+AssertionError: expected [] to deeply equal [ StringContaining{…} ]
+AssertionError: promise rejected "AssertionError: expected '' to match /res… { …(4) }" instead of resolving
+
+== sp13-base-late-webkit
+      Tests  2 failed | 131 skipped (133)
+     × should find a page by the full name of a token in a table, and of one that a table leaves out (repo:RD-289) 3147ms
+     × should find navigation-rail by a word of its article alone, in the section Spec 2404ms
+      2 AssertionError: promise rejected "AssertionError: expected '' to match /res… { …(4) }" instead of resolving
+
+== baselate-chromium
+      Tests  13 failed | 2 passed | 524 skipped (539)
+     × should find "Storybook", which is in every page's chrome, only in the content that has it 2680ms
+     × should find /material-x/components/buttons/ by a word of its summary, in the section Components 3705ms
+     × should find /roadmap/ by a word of an entry's summary alone, in the section Roadmap 3458ms
+     × should find a page by a word of its content, as a link under the base with its title, section and excerpt 5854ms
+     × should find a word that is only in Get started's pnpm tab 2063ms
+     × should find a word that is only in Home's Why band 2010ms
+     × should find no component page by a word of its code or its token tables 3012ms
+     × should find the page by a package that it lists, with the label API 3315ms
+     × should let search find a word of the code and show its line unbroken 3472ms
+     × should list /material-x/components/button-groups/ for segmented buttons 1987ms
+     × should list /material-x/components/navigation-rail/ for navigation drawer 2367ms
+     × should load the first result on Enter in the field 3751ms
+     × should show markup in the content as text, with no element for it 1939ms
+      3 AssertionError: expected '' to be '1 result' // Object.is equality
+      2 AssertionError: expected '' to match /result/u
+      3 AssertionError: expected '' to match /results?$/u
+AssertionError: expected [] to deeply equal [ 'API' ]
+AssertionError: expected [] to deeply equal [ StringContaining{…} ]
+AssertionError: promise rejected "AssertionError: expected '' to match /res… { …(4) }" instead of resolving
+
+== sp13-base-late-chromium
+      Tests  2 failed | 131 skipped (133)
+     × should find a page by the full name of a token in a table, and of one that a table leaves out (repo:RD-289) 3921ms
+     × should find navigation-rail by a word of its article alone, in the section Spec 2852ms
+      2 AssertionError: promise rejected "AssertionError: expected '' to match /res… { …(4) }" instead of resolving
+
+== never-firefox
+      Tests  14 failed | 525 skipped (539)
+     × should find "Storybook", which is in every page's chrome, only in the content that has it 17532ms
+     × should find /material-x/components/buttons/ by a word of its summary, in the section Components 23147ms
+     × should find /roadmap/ by a word of an entry's summary alone, in the section Roadmap 24301ms
+     × should find a page by a word of its content, as a link under the base with its title, section and excerpt 25206ms
+     × should find a word that is only in Get started's pnpm tab 16399ms
+     × should find a word that is only in Home's Why band 17096ms
+     × should find no component page by a word of its code or its token tables 17860ms
+     × should find the page by a package that it lists, with the label API 23565ms
+     × should let search find a word of the code and show its line unbroken 24456ms
+     × should list /material-x/components/button-groups/ for segmented buttons 16644ms
+     × should list /material-x/components/navigation-rail/ for navigation drawer 16099ms
+     × should load the first result on Enter in the field 17735ms
+     × should show markup in the content as text, with no element for it 17387ms
+     × should stay on the page on an Enter that only its key code gives to a composition (#1095) 17894ms
+      3 AssertionError: expected '' to be '1 result' // Object.is equality
+AssertionError: expected '' to match /result/u
+      3 AssertionError: expected '' to match /results?$/u
+AssertionError: expected [] to deeply equal [ 'API' ]
+AssertionError: expected [] to deeply equal [ StringContaining{…} ]
+      3 AssertionError: promise rejected "AssertionError: expected '' to match /res… { …(4) }" instead of resolving
+
+== sp13-never-firefox
+      Tests  2 failed | 131 skipped (133)
+     × should find a page by the full name of a token in a table, and of one that a table leaves out (repo:RD-289) 17701ms
+     × should find navigation-rail by a word of its article alone, in the section Spec 20271ms
+      2 AssertionError: promise rejected "AssertionError: expected '' to match /res… { …(4) }" instead of resolving
+
+== never-webkit
+      Tests  14 failed | 525 skipped (539)
+     × should find "Storybook", which is in every page's chrome, only in the content that has it 16899ms
+     × should find /material-x/components/buttons/ by a word of its summary, in the section Components 23394ms
+     × should find /roadmap/ by a word of an entry's summary alone, in the section Roadmap 17578ms
+     × should find a page by a word of its content, as a link under the base with its title, section and excerpt 22818ms
+     × should find a word that is only in Get started's pnpm tab 17294ms
+     × should find a word that is only in Home's Why band 16315ms
+     × should find no component page by a word of its code or its token tables 20096ms
+     × should find the page by a package that it lists, with the label API 19280ms
+     × should let search find a word of the code and show its line unbroken 19404ms
+     × should list /material-x/components/button-groups/ for segmented buttons 16474ms
+     × should list /material-x/components/navigation-rail/ for navigation drawer 16482ms
+     × should load the first result on Enter in the field 17990ms
+     × should show markup in the content as text, with no element for it 16514ms
+     × should stay on the page on an Enter that only its key code gives to a composition (#1095) 18866ms
+      3 AssertionError: expected '' to be '1 result' // Object.is equality
+AssertionError: expected '' to match /result/u
+      3 AssertionError: expected '' to match /results?$/u
+AssertionError: expected [] to deeply equal [ 'API' ]
+AssertionError: expected [] to deeply equal [ StringContaining{…} ]
+      3 AssertionError: promise rejected "AssertionError: expected '' to match /res… { …(4) }" instead of resolving
+
+== sp13-never-webkit
+      Tests  2 failed | 131 skipped (133)
+     × should find a page by the full name of a token in a table, and of one that a table leaves out (repo:RD-289) 17108ms
+     × should find navigation-rail by a word of its article alone, in the section Spec 16677ms
+      2 AssertionError: promise rejected "AssertionError: expected '' to match /res… { …(4) }" instead of resolving
+
+== never-chromium
+      Tests  15 failed | 524 skipped (539)
+     × should find "Storybook", which is in every page's chrome, only in the content that has it 16406ms
+     × should find /material-x/components/buttons/ by a word of its summary, in the section Components 17972ms
+     × should find /roadmap/ by a word of an entry's summary alone, in the section Roadmap 17262ms
+     × should find a page by a word of its content, as a link under the base with its title, section and excerpt 18775ms
+     × should find a word that is only in Get started's pnpm tab 17074ms
+     × should find a word that is only in Home's Why band 17882ms
+     × should find no component page by a word of its code or its token tables 19275ms
+     × should find the page by a package that it lists, with the label API 17839ms
+     × should let search find a word of the code and show its line unbroken 17135ms
+     × should list /material-x/components/button-groups/ for segmented buttons 17770ms
+     × should list /material-x/components/navigation-rail/ for navigation drawer 17406ms
+     × should load the first result on Enter in the field 18719ms
+     × should show markup in the content as text, with no element for it 17530ms
+     × should stay on the page on Enter during a composition, and load the first result on Enter after it (#1095) 18123ms
+     × should stay on the page on an Enter that only its key code gives to a composition (#1095) 21263ms
+      3 AssertionError: expected '' to be '1 result' // Object.is equality
+AssertionError: expected '' to match /result/u
+      3 AssertionError: expected '' to match /results?$/u
+AssertionError: expected [] to deeply equal [ 'API' ]
+AssertionError: expected [] to deeply equal [ StringContaining{…} ]
+      4 AssertionError: promise rejected "AssertionError: expected '' to match /res… { …(4) }" instead of resolving
+
+== sp13-never-chromium
+      Tests  2 failed | 131 skipped (133)
+     × should find a page by the full name of a token in a table, and of one that a table leaves out (repo:RD-289) 17456ms
+     × should find navigation-rail by a word of its article alone, in the section Spec 17403ms
+      2 AssertionError: promise rejected "AssertionError: expected '' to match /res… { …(4) }" instead of resolving
+
+== basenever-firefox
+      Tests  1 failed | 17 skipped (18)
+     × should stay on the page on an Enter that only its key code gives to a composition (#1095) 30025ms
+Error: Test timed out in 30000ms.
+
+== basenever-webkit
+      Tests  1 failed | 17 skipped (18)
+     × should stay on the page on an Enter that only its key code gives to a composition (#1095) 30010ms
+Error: Test timed out in 30000ms.
+
+== basenever-chromium
+      Tests  2 failed | 16 skipped (18)
+     × should stay on the page on Enter during a composition, and load the first result on Enter after it (#1095) 30013ms
+     × should stay on the page on an Enter that only its key code gives to a composition (#1095) 30002ms
+      2 Error: Test timed out in 30000ms.
+
+== pc1-cut-webkit
+      Tests  1 failed | 3 skipped (4)
+     × should draw a page whose HTML pauses just before </main> only after the pause 31346ms
+TimeoutError: page.goto: Timeout 30000ms exceeded.
+
+== pc1-cut-base-webkit
+      Tests  1 failed | 3 skipped (4)
+     × should draw a page whose HTML pauses just before </main> only after the pause 30024ms
+Error: Test timed out in 30000ms.
+
+== pc1-unpainted-webkit
+      Tests  1 failed | 3 skipped (4)
+     × should draw a page whose HTML pauses just before </main> only after the pause 32459ms
+TimeoutError: page.waitForFunction: Timeout 30000ms exceeded.
+
+== pc1-unpainted-base-webkit
+      Tests  1 failed | 3 skipped (4)
+     × should draw a page whose HTML pauses just before </main> only after the pause 30007ms
+Error: Test timed out in 30000ms.
+
+== pc1-cut-chromium
+      Tests  1 failed | 3 skipped (4)
+     × should draw a page whose HTML pauses just before </main> only after the pause 30438ms
+TimeoutError: page.goto: Timeout 30000ms exceeded.
+
+== pc1-cut-base-chromium
+      Tests  1 failed | 3 skipped (4)
+     × should draw a page whose HTML pauses just before </main> only after the pause 30022ms
+Error: Test timed out in 30000ms.
+
+== pc1-unpainted-chromium
+      Tests  1 failed | 3 skipped (4)
+     × should draw a page whose HTML pauses just before </main> only after the pause 31941ms
+TimeoutError: page.waitForFunction: Timeout 30000ms exceeded.
+
+== pc1-unpainted-base-chromium
+      Tests  1 failed | 3 skipped (4)
+     × should draw a page whose HTML pauses just before </main> only after the pause 30007ms
+Error: Test timed out in 30000ms.
+
+== times-firefox
+      Tests  4 passed | 55 skipped (59)
+ ✓ |rows/firefox| tests/rows/spec-rendering.node.test.ts:1303 > Rows, images, videos and labels in the browser (repo:RD-283) > should draw each label's line under its image or video and as wide as it, with its colors' contrast, in the dark scheme and a window of 1440px 16508ms
+ ✓ |rows/firefox| tests/rows/spec-rendering.node.test.ts:1303 > Rows, images, videos and labels in the browser (repo:RD-283) > should draw each label's line under its image or video and as wide as it, with its colors' contrast, in the dark scheme and a window of 2560px 14699ms
+ ✓ |rows/firefox| tests/rows/spec-rendering.node.test.ts:1303 > Rows, images, videos and labels in the browser (repo:RD-283) > should draw each label's line under its image or video and as wide as it, with its colors' contrast, in the light scheme and a window of 1440px 12913ms
+ ✓ |rows/firefox| tests/rows/spec-rendering.node.test.ts:1303 > Rows, images, videos and labels in the browser (repo:RD-283) > should draw each label's line under its image or video and as wide as it, with its colors' contrast, in the light scheme and a window of 2560px 14267ms
+
+== times-webkit
+      Tests  5 passed | 58 skipped (63)
+ ✓ |rows/webkit| tests/rows/page-change.node.test.ts:59 > PC1: the first frame > should draw a page whose HTML pauses just before </main> only after the pause 8573ms
+ ✓ |rows/webkit| tests/rows/spec-rendering.node.test.ts:1303 > Rows, images, videos and labels in the browser (repo:RD-283) > should draw each label's line under its image or video and as wide as it, with its colors' contrast, in the dark scheme and a window of 1440px 16226ms
+ ✓ |rows/webkit| tests/rows/spec-rendering.node.test.ts:1303 > Rows, images, videos and labels in the browser (repo:RD-283) > should draw each label's line under its image or video and as wide as it, with its colors' contrast, in the dark scheme and a window of 2560px 17313ms
+ ✓ |rows/webkit| tests/rows/spec-rendering.node.test.ts:1303 > Rows, images, videos and labels in the browser (repo:RD-283) > should draw each label's line under its image or video and as wide as it, with its colors' contrast, in the light scheme and a window of 1440px 14549ms
+ ✓ |rows/webkit| tests/rows/spec-rendering.node.test.ts:1303 > Rows, images, videos and labels in the browser (repo:RD-283) > should draw each label's line under its image or video and as wide as it, with its colors' contrast, in the light scheme and a window of 2560px 19080ms
+
+== sp16-head-1
+      Tests  8 passed | 125 skipped (133)
+
+== sp16-base-1
+      Tests  8 passed | 125 skipped (133)
+
+== sp16-head-2
+      Tests  8 passed | 125 skipped (133)
+
+== sp16-base-2
+      Tests  8 passed | 125 skipped (133)
+
+== sh5-webkit-head
+      Tests  4 passed | 60 skipped (64)
+
+== sh5-webkit-base
+      Tests  4 passed | 60 skipped (64)
+
+== latemd-chromium
+      Tests  4 failed | 12 passed | 181 skipped (197)
+     × should copy the file’s text as Markdown after Markdown was chosen 1957ms
+     × should request the highlighted file when Markdown is first chosen, once, and the .md file never 2930ms
+     × should show the Markdown file in the article’s place, and bring the article back 2170ms
+     × should show the raw HTML of a page as text 2160ms
+AssertionError: expected '' not to be '' // Object.is equality
+AssertionError: expected '' to be '# Fixture\n\nThis is a copy. The offi…' // Object.is equality
+      2 AssertionError: expected '' to be '# Navigation rail\n\nThis is a copy. …' // Object.is equality

@@ -1,0 +1,199 @@
+Read 2027-01-02 by the architect at 9d47100f7, in Playwright's engines with emulated forced colors. Computed colors, named by the system colors with that value:
+both emulated themes give Canvas and HighlightText one value. "rest" is an element that isn't selected.
+
+##### 1. `color: inherit` under the media query alone: ../probes/page-inherit.browser.test.ts.txt #####
+"icon" is a colored mx-icon and "span" a colored element in the slot, "deep" a colored element inside an assigned one that the page doesn't color.
+A selected filter chip draws no icon slot (display: none), so its "deep" line there is of content that nobody sees.
+
+##### chromium {"Canvas":"rgb(255, 255, 255)","CanvasText":"rgb(0, 0, 0)","Highlight":"rgba(5, 0, 73, 0.8)","HighlightText":"rgb(255, 255, 255)","GrayText":"rgb(96, 0, 0)","LinkText":"rgb(0, 0, 159)","ButtonText":"rgb(0, 0, 0)"}
+mx-list-button-item | default | icon | rest: CanvasText/ButtonText | selected: Canvas/HighlightText | selected disabled: Canvas/HighlightText
+mx-list-button-item | default | span | rest: CanvasText/ButtonText | selected: Canvas/HighlightText | selected disabled: Canvas/HighlightText
+mx-list-button-item | default | deep | rest: CanvasText/ButtonText | selected: Canvas/HighlightText | selected disabled: Canvas/HighlightText
+mx-list-button-item | lead | icon | rest: CanvasText/ButtonText | selected: Canvas/HighlightText | selected disabled: Canvas/HighlightText
+mx-list-button-item | lead | span | rest: CanvasText/ButtonText | selected: Canvas/HighlightText | selected disabled: Canvas/HighlightText
+mx-list-button-item | lead | deep | rest: CanvasText/ButtonText | selected: Canvas/HighlightText | selected disabled: Canvas/HighlightText
+mx-list-button-item | overline | icon | rest: CanvasText/ButtonText | selected: Canvas/HighlightText | selected disabled: Canvas/HighlightText
+mx-list-button-item | overline | span | rest: CanvasText/ButtonText | selected: Canvas/HighlightText | selected disabled: Canvas/HighlightText
+mx-list-button-item | overline | deep | rest: CanvasText/ButtonText | selected: Canvas/HighlightText | selected disabled: Canvas/HighlightText
+mx-list-button-item | support | icon | rest: CanvasText/ButtonText | selected: Canvas/HighlightText | selected disabled: Canvas/HighlightText
+mx-list-button-item | support | span | rest: CanvasText/ButtonText | selected: Canvas/HighlightText | selected disabled: Canvas/HighlightText
+mx-list-button-item | support | deep | rest: CanvasText/ButtonText | selected: Canvas/HighlightText | selected disabled: Canvas/HighlightText
+mx-list-button-item | trail | icon | rest: CanvasText/ButtonText | selected: Canvas/HighlightText | selected disabled: Canvas/HighlightText
+mx-list-button-item | trail | span | rest: CanvasText/ButtonText | selected: Canvas/HighlightText | selected disabled: Canvas/HighlightText
+mx-list-button-item | trail | deep | rest: CanvasText/ButtonText | selected: Canvas/HighlightText | selected disabled: Canvas/HighlightText
+mx-list-link-item | default | icon | rest: LinkText | selected: Canvas/HighlightText | selected disabled: Canvas/HighlightText
+mx-list-link-item | default | span | rest: LinkText | selected: Canvas/HighlightText | selected disabled: Canvas/HighlightText
+mx-list-link-item | default | deep | rest: LinkText | selected: Canvas/HighlightText | selected disabled: Canvas/HighlightText
+mx-list-link-item | lead | icon | rest: LinkText | selected: Canvas/HighlightText | selected disabled: Canvas/HighlightText
+mx-list-link-item | lead | span | rest: LinkText | selected: Canvas/HighlightText | selected disabled: Canvas/HighlightText
+mx-list-link-item | lead | deep | rest: LinkText | selected: Canvas/HighlightText | selected disabled: Canvas/HighlightText
+mx-list-link-item | trail | icon | rest: LinkText | selected: Canvas/HighlightText | selected disabled: Canvas/HighlightText
+mx-list-link-item | trail | span | rest: LinkText | selected: Canvas/HighlightText | selected disabled: Canvas/HighlightText
+mx-list-link-item | trail | deep | rest: LinkText | selected: Canvas/HighlightText | selected disabled: Canvas/HighlightText
+mx-switch-button | default | icon | rest: CanvasText/ButtonText | checked: Canvas/HighlightText | checked disabled: Canvas/HighlightText
+mx-switch-button | default | span | rest: CanvasText/ButtonText | checked: Canvas/HighlightText | checked disabled: Canvas/HighlightText
+mx-switch-button | default | deep | rest: CanvasText/ButtonText | checked: Canvas/HighlightText | checked disabled: Canvas/HighlightText
+mx-switch-button | icon | icon | rest: CanvasText/ButtonText | checked: Canvas/HighlightText | checked disabled: Canvas/HighlightText
+mx-switch-button | icon | span | rest: CanvasText/ButtonText | checked: Canvas/HighlightText | checked disabled: Canvas/HighlightText
+mx-switch-button | icon | deep | rest: CanvasText/ButtonText | checked: Canvas/HighlightText | checked disabled: Canvas/HighlightText
+mx-switch-icon-button | default | icon | rest: CanvasText/ButtonText | checked: Canvas/HighlightText | checked disabled: Canvas/HighlightText
+mx-switch-icon-button | default | span | rest: CanvasText/ButtonText | checked: Canvas/HighlightText | checked disabled: Canvas/HighlightText
+mx-switch-icon-button | default | deep | rest: CanvasText/ButtonText | checked: Canvas/HighlightText | checked disabled: Canvas/HighlightText
+mx-filter-chip | default | icon | rest: CanvasText/ButtonText | selected: Canvas/HighlightText | selected disabled: Canvas/HighlightText
+mx-filter-chip | default | span | rest: CanvasText/ButtonText | selected: Canvas/HighlightText | selected disabled: Canvas/HighlightText
+mx-filter-chip | default | deep | rest: CanvasText/ButtonText | selected: Canvas/HighlightText | selected disabled: Canvas/HighlightText
+mx-filter-chip | icon | icon | rest: CanvasText/ButtonText | selected: Canvas/HighlightText | selected disabled: Canvas/HighlightText
+mx-filter-chip | icon | span | rest: CanvasText/ButtonText | selected: Canvas/HighlightText | selected disabled: Canvas/HighlightText
+mx-filter-chip | icon | deep | rest: CanvasText/ButtonText | selected: rgb(64, 74, 51) | selected disabled: GrayText
+mx-navigation-item | icon | icon | rest: LinkText | selected: Canvas/HighlightText | selected disabled: Canvas/HighlightText
+mx-navigation-item | icon | span | rest: LinkText | selected: Canvas/HighlightText | selected disabled: Canvas/HighlightText
+mx-navigation-item | icon | deep | rest: LinkText | selected: Canvas/HighlightText | selected disabled: Canvas/HighlightText
+horizontal mx-navigation-item | default | icon | rest: LinkText | selected: Canvas/HighlightText | selected disabled: Canvas/HighlightText
+horizontal mx-navigation-item | default | span | rest: LinkText | selected: Canvas/HighlightText | selected disabled: Canvas/HighlightText
+horizontal mx-navigation-item | default | deep | rest: LinkText | selected: Canvas/HighlightText | selected disabled: Canvas/HighlightText
+mx-option | default | icon | rest: CanvasText/ButtonText | selected: Canvas/HighlightText | selected disabled: Canvas/HighlightText
+mx-option | default | span | rest: CanvasText/ButtonText | selected: Canvas/HighlightText | selected disabled: Canvas/HighlightText
+mx-option | default | deep | rest: CanvasText/ButtonText | selected: Canvas/HighlightText | selected disabled: Canvas/HighlightText
+mx-option | lead | icon | rest: CanvasText/ButtonText | selected: Canvas/HighlightText | selected disabled: Canvas/HighlightText
+mx-option | lead | span | rest: CanvasText/ButtonText | selected: Canvas/HighlightText | selected disabled: Canvas/HighlightText
+mx-option | lead | deep | rest: CanvasText/ButtonText | selected: Canvas/HighlightText | selected disabled: Canvas/HighlightText
+mx-option | trail | icon | rest: CanvasText/ButtonText | selected: Canvas/HighlightText | selected disabled: Canvas/HighlightText
+mx-option | trail | span | rest: CanvasText/ButtonText | selected: Canvas/HighlightText | selected disabled: Canvas/HighlightText
+mx-option | trail | deep | rest: CanvasText/ButtonText | selected: Canvas/HighlightText | selected disabled: Canvas/HighlightText
+avatar in mx-list-button-item | rest: CanvasText/ButtonText
+avatar in mx-list-button-item | selected: CanvasText/ButtonText
+avatar in mx-list-button-item | selected disabled: CanvasText/ButtonText
+
+##### firefox {"Canvas":"rgb(255, 255, 255)","CanvasText":"rgb(0, 0, 0)","Highlight":"rgb(51, 153, 255)","HighlightText":"rgb(255, 255, 255)","GrayText":"rgb(109, 109, 109)","LinkText":"rgb(0, 0, 238)","ButtonText":"rgb(0, 0, 0)"}
+mx-list-button-item | default | icon | rest: CanvasText/ButtonText | selected: Canvas/HighlightText | selected disabled: Canvas/HighlightText
+mx-list-button-item | default | span | rest: CanvasText/ButtonText | selected: Canvas/HighlightText | selected disabled: Canvas/HighlightText
+mx-list-button-item | default | deep | rest: CanvasText/ButtonText | selected: Canvas/HighlightText | selected disabled: Canvas/HighlightText
+mx-list-button-item | lead | icon | rest: CanvasText/ButtonText | selected: Canvas/HighlightText | selected disabled: Canvas/HighlightText
+mx-list-button-item | lead | span | rest: CanvasText/ButtonText | selected: Canvas/HighlightText | selected disabled: Canvas/HighlightText
+mx-list-button-item | lead | deep | rest: CanvasText/ButtonText | selected: Canvas/HighlightText | selected disabled: Canvas/HighlightText
+mx-list-button-item | overline | icon | rest: CanvasText/ButtonText | selected: Canvas/HighlightText | selected disabled: Canvas/HighlightText
+mx-list-button-item | overline | span | rest: CanvasText/ButtonText | selected: Canvas/HighlightText | selected disabled: Canvas/HighlightText
+mx-list-button-item | overline | deep | rest: CanvasText/ButtonText | selected: Canvas/HighlightText | selected disabled: Canvas/HighlightText
+mx-list-button-item | support | icon | rest: CanvasText/ButtonText | selected: Canvas/HighlightText | selected disabled: Canvas/HighlightText
+mx-list-button-item | support | span | rest: CanvasText/ButtonText | selected: Canvas/HighlightText | selected disabled: Canvas/HighlightText
+mx-list-button-item | support | deep | rest: CanvasText/ButtonText | selected: Canvas/HighlightText | selected disabled: Canvas/HighlightText
+mx-list-button-item | trail | icon | rest: CanvasText/ButtonText | selected: Canvas/HighlightText | selected disabled: Canvas/HighlightText
+mx-list-button-item | trail | span | rest: CanvasText/ButtonText | selected: Canvas/HighlightText | selected disabled: Canvas/HighlightText
+mx-list-button-item | trail | deep | rest: CanvasText/ButtonText | selected: Canvas/HighlightText | selected disabled: Canvas/HighlightText
+mx-list-link-item | default | icon | rest: LinkText | selected: Canvas/HighlightText | selected disabled: Canvas/HighlightText
+mx-list-link-item | default | span | rest: LinkText | selected: Canvas/HighlightText | selected disabled: Canvas/HighlightText
+mx-list-link-item | default | deep | rest: LinkText | selected: Canvas/HighlightText | selected disabled: Canvas/HighlightText
+mx-list-link-item | lead | icon | rest: LinkText | selected: Canvas/HighlightText | selected disabled: Canvas/HighlightText
+mx-list-link-item | lead | span | rest: LinkText | selected: Canvas/HighlightText | selected disabled: Canvas/HighlightText
+mx-list-link-item | lead | deep | rest: LinkText | selected: Canvas/HighlightText | selected disabled: Canvas/HighlightText
+mx-list-link-item | trail | icon | rest: LinkText | selected: Canvas/HighlightText | selected disabled: Canvas/HighlightText
+mx-list-link-item | trail | span | rest: LinkText | selected: Canvas/HighlightText | selected disabled: Canvas/HighlightText
+mx-list-link-item | trail | deep | rest: LinkText | selected: Canvas/HighlightText | selected disabled: Canvas/HighlightText
+mx-switch-button | default | icon | rest: CanvasText/ButtonText | checked: Canvas/HighlightText | checked disabled: Canvas/HighlightText
+mx-switch-button | default | span | rest: CanvasText/ButtonText | checked: Canvas/HighlightText | checked disabled: Canvas/HighlightText
+mx-switch-button | default | deep | rest: CanvasText/ButtonText | checked: Canvas/HighlightText | checked disabled: Canvas/HighlightText
+mx-switch-button | icon | icon | rest: CanvasText/ButtonText | checked: Canvas/HighlightText | checked disabled: Canvas/HighlightText
+mx-switch-button | icon | span | rest: CanvasText/ButtonText | checked: Canvas/HighlightText | checked disabled: Canvas/HighlightText
+mx-switch-button | icon | deep | rest: CanvasText/ButtonText | checked: Canvas/HighlightText | checked disabled: Canvas/HighlightText
+mx-switch-icon-button | default | icon | rest: CanvasText/ButtonText | checked: Canvas/HighlightText | checked disabled: Canvas/HighlightText
+mx-switch-icon-button | default | span | rest: CanvasText/ButtonText | checked: Canvas/HighlightText | checked disabled: Canvas/HighlightText
+mx-switch-icon-button | default | deep | rest: CanvasText/ButtonText | checked: Canvas/HighlightText | checked disabled: Canvas/HighlightText
+mx-filter-chip | default | icon | rest: CanvasText/ButtonText | selected: Canvas/HighlightText | selected disabled: Canvas/HighlightText
+mx-filter-chip | default | span | rest: CanvasText/ButtonText | selected: Canvas/HighlightText | selected disabled: Canvas/HighlightText
+mx-filter-chip | default | deep | rest: CanvasText/ButtonText | selected: Canvas/HighlightText | selected disabled: Canvas/HighlightText
+mx-filter-chip | icon | icon | rest: CanvasText/ButtonText | selected: Canvas/HighlightText | selected disabled: Canvas/HighlightText
+mx-filter-chip | icon | span | rest: CanvasText/ButtonText | selected: Canvas/HighlightText | selected disabled: Canvas/HighlightText
+mx-filter-chip | icon | deep | rest: CanvasText/ButtonText | selected: rgb(64, 74, 51) | selected disabled: GrayText
+mx-navigation-item | icon | icon | rest: CanvasText/ButtonText | selected: Canvas/HighlightText | selected disabled: Canvas/HighlightText
+mx-navigation-item | icon | span | rest: CanvasText/ButtonText | selected: Canvas/HighlightText | selected disabled: Canvas/HighlightText
+mx-navigation-item | icon | deep | rest: CanvasText/ButtonText | selected: Canvas/HighlightText | selected disabled: Canvas/HighlightText
+horizontal mx-navigation-item | default | icon | rest: CanvasText/ButtonText | selected: Canvas/HighlightText | selected disabled: Canvas/HighlightText
+horizontal mx-navigation-item | default | span | rest: CanvasText/ButtonText | selected: Canvas/HighlightText | selected disabled: Canvas/HighlightText
+horizontal mx-navigation-item | default | deep | rest: CanvasText/ButtonText | selected: Canvas/HighlightText | selected disabled: Canvas/HighlightText
+mx-option | default | icon | rest: CanvasText/ButtonText | selected: Canvas/HighlightText | selected disabled: Canvas/HighlightText
+mx-option | default | span | rest: CanvasText/ButtonText | selected: Canvas/HighlightText | selected disabled: Canvas/HighlightText
+mx-option | default | deep | rest: CanvasText/ButtonText | selected: Canvas/HighlightText | selected disabled: Canvas/HighlightText
+mx-option | lead | icon | rest: CanvasText/ButtonText | selected: Canvas/HighlightText | selected disabled: Canvas/HighlightText
+mx-option | lead | span | rest: CanvasText/ButtonText | selected: Canvas/HighlightText | selected disabled: Canvas/HighlightText
+mx-option | lead | deep | rest: CanvasText/ButtonText | selected: Canvas/HighlightText | selected disabled: Canvas/HighlightText
+mx-option | trail | icon | rest: CanvasText/ButtonText | selected: Canvas/HighlightText | selected disabled: Canvas/HighlightText
+mx-option | trail | span | rest: CanvasText/ButtonText | selected: Canvas/HighlightText | selected disabled: Canvas/HighlightText
+mx-option | trail | deep | rest: CanvasText/ButtonText | selected: Canvas/HighlightText | selected disabled: Canvas/HighlightText
+avatar in mx-list-button-item | rest: CanvasText/ButtonText
+avatar in mx-list-button-item | selected: CanvasText/ButtonText
+avatar in mx-list-button-item | selected disabled: CanvasText/ButtonText
+
+##### 2. With `background: none` too, for text on a background of the page: ../probes/page-background.browser.test.ts.txt #####
+The lines on uncolored content of a filter chip are there because of the "deep" line above. Its icon slot isn't drawn while it is selected.
+
+##### chromium
+{"Canvas":"rgb(255, 255, 255)","CanvasText":"rgb(0, 0, 0)","Highlight":"rgba(5, 0, 73, 0.8)","HighlightText":"rgb(255, 255, 255)","GrayText":"rgb(96, 0, 0)"}
+--- uncolored content of a filter chip
+mx-icon in icon | rest | color CanvasText, background rgba(255, 255, 255, 0), adjust auto, container rgba(255, 255, 255, 0)
+mx-icon in icon | selected | color rgb(64, 74, 51), background rgba(0, 0, 0, 0), adjust none, container Highlight
+mx-icon in icon | disabled | color GrayText, background rgba(255, 255, 255, 0), adjust auto, container rgba(255, 255, 255, 0)
+mx-icon in icon | selected disabled | color GrayText, background rgba(0, 0, 0, 0), adjust none, container GrayText
+span in icon | rest | color CanvasText, background rgba(255, 255, 255, 0), adjust auto, container rgba(255, 255, 255, 0)
+span in icon | selected | color rgb(64, 74, 51), background rgba(0, 0, 0, 0), adjust none, container Highlight
+span in icon | disabled | color GrayText, background rgba(255, 255, 255, 0), adjust auto, container rgba(255, 255, 255, 0)
+span in icon | selected disabled | color GrayText, background rgba(0, 0, 0, 0), adjust none, container GrayText
+svg in icon | rest | color CanvasText, background rgba(255, 255, 255, 0), adjust auto, container rgba(255, 255, 255, 0)
+svg in icon | selected | color CanvasText, background rgba(255, 255, 255, 0), adjust auto, container Highlight
+svg in icon | disabled | color GrayText, background rgba(255, 255, 255, 0), adjust auto, container rgba(255, 255, 255, 0)
+svg in icon | selected disabled | color GrayText, background rgba(255, 255, 255, 0), adjust auto, container GrayText
+span in the label | rest | color CanvasText, background rgba(255, 255, 255, 0), adjust auto, container rgba(255, 255, 255, 0)
+span in the label | selected | color Canvas/HighlightText, background rgba(0, 0, 0, 0), adjust none, container Highlight
+span in the label | disabled | color GrayText, background rgba(255, 255, 255, 0), adjust auto, container rgba(255, 255, 255, 0)
+span in the label | selected disabled | color Canvas/HighlightText, background rgba(0, 0, 0, 0), adjust none, container GrayText
+--- text on a background of the page, with the pair
+span in mx-list-button-item | rest | color CanvasText, background rgba(255, 255, 255, 0), adjust auto
+span in mx-list-button-item | selected | color Canvas/HighlightText, background rgba(0, 0, 0, 0), adjust none
+span in mx-list-button-item | selected disabled | color Canvas/HighlightText, background rgba(0, 0, 0, 0), adjust none
+the avatar itself in mx-list-button-item | rest | color CanvasText, background rgba(255, 255, 255, 0), adjust auto
+the avatar itself in mx-list-button-item | selected | color Canvas/HighlightText, background rgba(0, 0, 0, 0), adjust none
+the avatar itself in mx-list-button-item | selected disabled | color Canvas/HighlightText, background rgba(0, 0, 0, 0), adjust none
+inside an avatar in mx-list-button-item | rest | color CanvasText, background rgba(255, 255, 255, 0), adjust auto
+inside an avatar in mx-list-button-item | selected | color CanvasText, background rgba(0, 0, 0, 0), adjust none
+inside an avatar in mx-list-button-item | selected disabled | color CanvasText, background rgba(0, 0, 0, 0), adjust none
+span in mx-switch-button | rest | color CanvasText, background rgba(255, 255, 255, 0), adjust auto
+span in mx-switch-button | selected | color Canvas/HighlightText, background rgba(0, 0, 0, 0), adjust none
+span in mx-switch-button | selected disabled | color Canvas/HighlightText, background rgba(0, 0, 0, 0), adjust none
+span in mx-option | rest | color CanvasText, background rgba(255, 255, 255, 0), adjust auto
+span in mx-option | selected | color Canvas/HighlightText, background rgba(0, 0, 0, 0), adjust none
+span in mx-option | selected disabled | color Canvas/HighlightText, background rgba(0, 0, 0, 0), adjust none
+
+##### firefox
+{"Canvas":"rgb(255, 255, 255)","CanvasText":"rgb(0, 0, 0)","Highlight":"rgb(51, 153, 255)","HighlightText":"rgb(255, 255, 255)","GrayText":"rgb(109, 109, 109)"}
+--- uncolored content of a filter chip
+mx-icon in icon | rest | color CanvasText, background rgba(0, 0, 0, 0), adjust auto, container rgba(0, 0, 0, 0)
+mx-icon in icon | selected | color rgb(64, 74, 51), background rgba(0, 0, 0, 0), adjust none, container Highlight
+mx-icon in icon | disabled | color GrayText, background rgba(0, 0, 0, 0), adjust auto, container color(srgb 0 0 0 / 0)
+mx-icon in icon | selected disabled | color GrayText, background rgba(0, 0, 0, 0), adjust none, container GrayText
+span in icon | rest | color CanvasText, background rgba(0, 0, 0, 0), adjust auto, container rgba(0, 0, 0, 0)
+span in icon | selected | color rgb(64, 74, 51), background rgba(0, 0, 0, 0), adjust none, container Highlight
+span in icon | disabled | color GrayText, background rgba(0, 0, 0, 0), adjust auto, container color(srgb 0 0 0 / 0)
+span in icon | selected disabled | color GrayText, background rgba(0, 0, 0, 0), adjust none, container GrayText
+svg in icon | rest | color CanvasText, background rgba(0, 0, 0, 0), adjust auto, container rgba(0, 0, 0, 0)
+svg in icon | selected | color Canvas/HighlightText, background rgba(0, 0, 0, 0), adjust auto, container Highlight
+svg in icon | disabled | color GrayText, background rgba(0, 0, 0, 0), adjust auto, container color(srgb 0 0 0 / 0)
+svg in icon | selected disabled | color GrayText, background rgba(0, 0, 0, 0), adjust auto, container GrayText
+span in the label | rest | color CanvasText, background rgba(0, 0, 0, 0), adjust auto, container rgba(0, 0, 0, 0)
+span in the label | selected | color Canvas/HighlightText, background rgba(0, 0, 0, 0), adjust none, container Highlight
+span in the label | disabled | color GrayText, background rgba(0, 0, 0, 0), adjust auto, container color(srgb 0 0 0 / 0)
+span in the label | selected disabled | color Canvas/HighlightText, background rgba(0, 0, 0, 0), adjust none, container GrayText
+--- text on a background of the page, with the pair
+span in mx-list-button-item | rest | color CanvasText, background rgba(0, 0, 0, 0), adjust auto
+span in mx-list-button-item | selected | color Canvas/HighlightText, background rgba(0, 0, 0, 0), adjust none
+span in mx-list-button-item | selected disabled | color Canvas/HighlightText, background rgba(0, 0, 0, 0), adjust none
+the avatar itself in mx-list-button-item | rest | color CanvasText, background rgba(0, 0, 0, 0), adjust auto
+the avatar itself in mx-list-button-item | selected | color Canvas/HighlightText, background rgba(0, 0, 0, 0), adjust none
+the avatar itself in mx-list-button-item | selected disabled | color Canvas/HighlightText, background rgba(0, 0, 0, 0), adjust none
+inside an avatar in mx-list-button-item | rest | color CanvasText, background rgba(0, 0, 0, 0), adjust auto
+inside an avatar in mx-list-button-item | selected | color CanvasText, background rgba(0, 0, 0, 0), adjust none
+inside an avatar in mx-list-button-item | selected disabled | color CanvasText, background rgba(0, 0, 0, 0), adjust none
+span in mx-switch-button | rest | color CanvasText, background rgba(0, 0, 0, 0), adjust auto
+span in mx-switch-button | selected | color Canvas/HighlightText, background rgba(0, 0, 0, 0), adjust none
+span in mx-switch-button | selected disabled | color Canvas/HighlightText, background rgba(0, 0, 0, 0), adjust none
+span in mx-option | rest | color CanvasText, background rgba(0, 0, 0, 0), adjust auto
+span in mx-option | selected | color Canvas/HighlightText, background rgba(0, 0, 0, 0), adjust none
+span in mx-option | selected disabled | color Canvas/HighlightText, background rgba(0, 0, 0, 0), adjust none

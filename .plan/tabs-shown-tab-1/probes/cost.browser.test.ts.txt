@@ -1,0 +1,30 @@
+/* What the tabs cost in the usual case. Each test passes, and its `meta.read` has the medians and the least, in ms. */
+import { it } from 'vitest';
+import { nextFrame } from '../browser.ts';
+import { createTabs, select } from './tabs.fixtures.ts';
+
+const median = (times: number[]) => times.sort((a, b) => a - b)[times.length >> 1]!.toFixed(1) + ' (least ' + times[0]!.toFixed(1) + ')';
+
+it('cost', async ({ task }) => {
+  const markup = '<mx-tabs>' + Array.from({ length: 1000 }, (_, index) => '<mx-tab' + (index ? '' : ' selected') + '>Tab</mx-tab>').join('') + '</mx-tabs>';
+  const add: number[] = [];
+  for (let run = 0; run < 100; run++) {
+    const box = document.createElement('div');
+    document.body.append(box);
+    const start = performance.now();
+    box.innerHTML = markup;
+    add.push(performance.now() - start);
+    await nextFrame();
+    box.remove();
+    await nextFrame();
+  }
+  const { items } = await createTabs({ selected: 0 });
+  const change: number[] = [];
+  for (let run = 0; run < 40; run++) {
+    const start = performance.now();
+    for (let index = 0; index < 200; index++) select(items, items[index % 4]!);
+    change.push(performance.now() - start);
+    await nextFrame();
+  }
+  (task.meta as { read?: string }).read = 'a bar with 1000 tabs: ' + median(add) + '; 200 selections: ' + median(change);
+}, 120_000);

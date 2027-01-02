@@ -1,0 +1,234 @@
+Where the user's own scroll of the months ends when something stops it, 2026-12-28, at 841283e43.
+Each case opens a picker with 2025-08-17 in a window of 412 by 780, acts, and reads each frame until the months have stood still. The number after "after" is the frames between the two acts.
+"wheel 0.4" turns the wheel across by 0.4 of 360px, "finger 0.6" swipes by 0.6 of a month and leaves, "fling 0.35" by 0.35 at speed. A case is bad when the calendar ends on another month than the act allows, off its place, or with the class "free".
+A bad try reads: the month that the header names, its distance from its place in pixels, the class, and the months in view one after another.
+The runs of the three engines overlapped in time in part 2, and other sessions used the machine throughout.
+
+# 1. Stuck: each try is read for 5s after the act, and a stuck one gets a press on "next". Chromium. Probe ../probes/ends-3-stuck.browser.test.ts.txt
+wheel 0.4, wheel down after 2 | ltr: 3/8 bad ["ok","August 2025",0,"scrollends 3"] ["BAD","August 2025",15,"scrollends 3","next: September 2025 0"] ["ok","August 2025",0,"scrollends 3"] ["ok","August 2025",0,"scrollends 3"] ["ok","August 2025",0,"scrollends 3"] ["ok","August 2025",0,"scrollends 3"] ["BAD","August 2025",6,"scrollends 3","next: September 2025 0"] ["BAD","August 2025",29,"scrollends 3","next: September 2025 0"]
+wheel 0.4, wheel down after 2 | rtl: 5/8 bad ["BAD","August 2025",-29,"scrollends 3","next: September 2025 0"] ["BAD","August 2025",-15,"scrollends 3","next: September 2025 0"] ["ok","August 2025",0,"scrollends 3"] ["BAD","August 2025",-47,"scrollends 3","next: September 2025 0"] ["BAD","August 2025",-29,"scrollends 3","next: September 2025 0"] ["ok","August 2025",0,"scrollends 1"] ["ok","August 2025",0,"scrollends 3"] ["BAD","August 2025",-29,"scrollends 3","next: September 2025 0"]
+wheel 0.4, wheel down after 5 | ltr: 2/8 bad ["ok","August 2025",0,"scrollends 1"] ["ok","August 2025",0,"scrollends 3"] ["ok","August 2025",0,"scrollends 2"] ["ok","August 2025",0,"scrollends 1"] ["ok","August 2025",0,"scrollends 2"] ["BAD","August 2025",1,"scrollends 3","next: September 2025 0"] ["ok","August 2025",0,"scrollends 2"] ["BAD","August 2025",6,"scrollends 3","next: September 2025 0"]
+wheel 0.4, wheel down after 5 | rtl: 6/8 bad ["BAD","August 2025",-5,"scrollends 3","next: September 2025 0"] ["ok","August 2025",0,"scrollends 2"] ["BAD","August 2025",-15,"scrollends 3","next: September 2025 0"] ["BAD","August 2025",-15,"scrollends 3","next: September 2025 0"] ["BAD","August 2025",-1,"scrollends 3","next: September 2025 0"] ["BAD","August 2025",-1,"scrollends 3","next: September 2025 0"] ["BAD","August 2025",-15,"scrollends 3","next: September 2025 0"] ["ok","August 2025",0,"scrollends 2"]
+wheel 0.4, wheel down after 8 | ltr: 0/8 bad ["ok","August 2025",0,"scrollends 1"] ["ok","August 2025",0,"scrollends 1"] ["ok","August 2025",0,"scrollends 3"] ["ok","August 2025",0,"scrollends 2"] ["ok","August 2025",0,"scrollends 2"] ["ok","August 2025",0,"scrollends 2"] ["ok","August 2025",0,"scrollends 1"] ["ok","August 2025",0,"scrollends 3"]
+wheel 0.4, wheel down after 8 | rtl: 0/8 bad ["ok","August 2025",0,"scrollends 3"] ["ok","August 2025",0,"scrollends 3"] ["ok","August 2025",0,"scrollends 1"] ["ok","August 2025",0,"scrollends 1"] ["ok","August 2025",0,"scrollends 1"] ["ok","August 2025",0,"scrollends 3"] ["ok","August 2025",0,"scrollends 3"] ["ok","August 2025",0,"scrollends 1"]
+wheel 0.8, wheel down after 5 | ltr: 0/8 bad ["ok","September 2025",0,"scrollends 3"] ["ok","September 2025",0,"scrollends 3"] ["ok","September 2025",0,"scrollends 2"] ["ok","September 2025",0,"scrollends 3"] ["ok","September 2025",0,"scrollends 3"] ["ok","September 2025",0,"scrollends 3"] ["ok","September 2025",0,"scrollends 3"] ["ok","September 2025",0,"scrollends 3"]
+wheel 0.8, wheel down after 5 | rtl: 0/8 bad ["ok","September 2025",0,"scrollends 3"] ["ok","September 2025",0,"scrollends 3"] ["ok","September 2025",0,"scrollends 2"] ["ok","September 2025",0,"scrollends 3"] ["ok","September 2025",0,"scrollends 3"] ["ok","September 2025",0,"scrollends 3"] ["ok","September 2025",0,"scrollends 3"] ["ok","September 2025",0,"scrollends 3"]
+finger 0.6, Shift+PageDown after 3 | ltr: 0/8 bad ["ok","September 2026",0,"scrollends 3"] ["ok","September 2026",0,"scrollends 3"] ["ok","September 2026",0,"scrollends 3"] ["ok","September 2026",0,"scrollends 3"] ["ok","September 2026",0,"scrollends 3"] ["ok","September 2026",0,"scrollends 3"] ["ok","September 2026",0,"scrollends 3"] ["ok","September 2026",0,"scrollends 3"]
+finger 0.6, Shift+PageDown after 3 | rtl: 0/8 bad ["ok","September 2026",0,"scrollends 3"] ["ok","September 2026",0,"scrollends 3"] ["ok","September 2026",0,"scrollends 3"] ["ok","September 2026",0,"scrollends 3"] ["ok","September 2026",0,"scrollends 3"] ["ok","September 2026",0,"scrollends 3"] ["ok","September 2026",0,"scrollends 3"] ["ok","September 2026",0,"scrollends 3"]
+
+# 2. Until the months stand still for 3s. Probe ../probes/ends-3-engines.browser.test.ts.txt
+## chromium
+wheel 0.8, alone | ltr: 0/4 bad
+wheel 0.8, alone | rtl: 0/4 bad
+wheel 0.8, wheel down after 5 | ltr: 0/4 bad
+wheel 0.8, wheel down after 5 | rtl: 0/4 bad
+wheel 0.8, Shift+PageDown after 5 | ltr: 0/4 bad
+wheel 0.8, Shift+PageDown after 5 | rtl: 0/4 bad
+wheel 0.8, value written after 1 | ltr: 0/4 bad
+wheel 0.8, value written after 1 | rtl: 0/4 bad
+wheel 0.8, value written after 5 | ltr: 0/4 bad
+wheel 0.8, value written after 5 | rtl: 0/4 bad
+wheel 0.4, alone | ltr: 0/4 bad
+wheel 0.4, alone | rtl: 0/4 bad
+wheel 0.4, wheel down after 5 | ltr: 2/4 bad ["BAD","August 2025",6,["July 2025+August 2025"]] ["BAD","August 2025",6,["July 2025+August 2025"]]
+wheel 0.4, wheel down after 5 | rtl: 0/4 bad
+wheel 0.4, Shift+PageDown after 5 | ltr: 0/4 bad
+wheel 0.4, Shift+PageDown after 5 | rtl: 0/4 bad
+wheel 0.4, value written after 1 | ltr: 4/4 bad ["BAD","February 2027",0,["February 2027+March 2027","February 2027"]] ["BAD","February 2027",0,["February 2027+March 2027","February 2027"]] ["BAD","February 2027",0,["February 2027+March 2027","February 2027"]] ["BAD","February 2027",0,["February 2027+March 2027","February 2027"]]
+wheel 0.4, value written after 1 | rtl: 4/4 bad ["BAD","February 2027",0,["February 2027+March 2027","February 2027"]] ["BAD","February 2027",0,["February 2027+March 2027","February 2027"]] ["BAD","February 2027",0,["February 2027+March 2027","February 2027"]] ["BAD","February 2027",0,["February 2027+March 2027","February 2027"]]
+wheel 0.4, value written after 5 | ltr: 4/4 bad ["BAD","February 2027",0,["February 2027"]] ["BAD","February 2027",0,["February 2027+March 2027","February 2027"]] ["BAD","February 2027",0,["February 2027+March 2027","February 2027"]] ["BAD","February 2027",0,["February 2027+March 2027","February 2027"]]
+wheel 0.4, value written after 5 | rtl: 4/4 bad ["BAD","February 2027",0,["February 2027+March 2027","February 2027"]] ["BAD","February 2027",0,["February 2027+March 2027","February 2027"]] ["BAD","February 2027",0,["February 2027+March 2027","February 2027"]] ["BAD","February 2027",0,["February 2027+March 2027","February 2027"]]
+finger 0.6, alone | ltr: 0/4 bad
+finger 0.6, alone | rtl: 0/4 bad
+finger 0.6, wheel down after 5 | ltr: 0/4 bad
+finger 0.6, wheel down after 5 | rtl: 0/4 bad
+finger 0.6, Shift+PageDown after 5 | ltr: 1/4 bad ["BAD","September 2025",0,["August 2025+September 2025","September 2025"]]
+finger 0.6, Shift+PageDown after 5 | rtl: 0/4 bad
+finger 0.6, value written after 1 | ltr: 1/4 bad ["BAD","September 2025",0,["April 2027+March 2027","August 2025+September 2025","September 2025"]]
+finger 0.6, value written after 1 | rtl: 0/4 bad
+finger 0.6, value written after 5 | ltr: 0/4 bad
+finger 0.6, value written after 5 | rtl: 2/4 bad ["BAD","September 2025",0,["April 2027+March 2027","August 2025+September 2025","September 2025"]] ["BAD","September 2025",0,["April 2027+March 2027","August 2025+September 2025","September 2025"]]
+fling 0.35, alone | ltr: 0/4 bad
+fling 0.35, alone | rtl: 0/4 bad
+fling 0.35, wheel down after 5 | ltr: 0/4 bad
+fling 0.35, wheel down after 5 | rtl: 0/4 bad
+fling 0.35, Shift+PageDown after 5 | ltr: 0/4 bad
+fling 0.35, Shift+PageDown after 5 | rtl: 0/4 bad
+fling 0.35, value written after 1 | ltr: 4/4 bad ["BAD","February 2027",0,["March 2027","February 2027"]] ["BAD","February 2027",0,["March 2027","February 2027"]] ["BAD","February 2027",0,["March 2027","February 2027"]] ["BAD","February 2027",0,["March 2027","February 2027+March 2027","February 2027"]]
+fling 0.35, value written after 1 | rtl: 4/4 bad ["BAD","February 2027",0,["February 2027+March 2027","February 2027"]] ["BAD","February 2027",0,["February 2027+March 2027","February 2027"]] ["BAD","February 2027",0,["February 2027+March 2027","February 2027"]] ["BAD","February 2027",0,["February 2027+March 2027","February 2027"]]
+fling 0.35, value written after 5 | ltr: 4/4 bad ["BAD","February 2027",0,["February 2027+March 2027","February 2027"]] ["BAD","February 2027",0,["February 2027+March 2027","February 2027"]] ["BAD","February 2027",0,["February 2027+March 2027","February 2027"]] ["BAD","February 2027",0,["February 2027+March 2027","February 2027"]]
+fling 0.35, value written after 5 | rtl: 4/4 bad ["BAD","February 2027",0,["February 2027+March 2027","February 2027"]] ["BAD","February 2027",0,["February 2027+March 2027","February 2027"]] ["BAD","February 2027",0,["February 2027+March 2027","February 2027"]] ["BAD","February 2027",0,["February 2027+March 2027","February 2027"]]
+trackpad 12 x 30 across, then 6 x 30 down | ltr: 0/4 bad
+trackpad 12 x 30 across, then 6 x 30 down | rtl: 0/4 bad
+## firefox (the two "trackpad" cases gave an error of the wheel command, and no reading)
+wheel 0.8, alone | ltr: 0/4 bad
+wheel 0.8, alone | rtl: 0/4 bad
+wheel 0.8, wheel down after 5 | ltr: 0/4 bad
+wheel 0.8, wheel down after 5 | rtl: 0/4 bad
+wheel 0.8, Shift+PageDown after 5 | ltr: 0/4 bad
+wheel 0.8, Shift+PageDown after 5 | rtl: 0/4 bad
+wheel 0.8, value written after 1 | ltr: 0/4 bad
+wheel 0.8, value written after 1 | rtl: 0/4 bad
+wheel 0.8, value written after 5 | ltr: 0/4 bad
+wheel 0.8, value written after 5 | rtl: 0/4 bad
+wheel 0.4, alone | ltr: 0/4 bad
+wheel 0.4, alone | rtl: 0/4 bad
+wheel 0.4, wheel down after 5 | ltr: 0/4 bad
+wheel 0.4, wheel down after 5 | rtl: 0/4 bad
+wheel 0.4, Shift+PageDown after 5 | ltr: 0/4 bad
+wheel 0.4, Shift+PageDown after 5 | rtl: 0/4 bad
+wheel 0.4, value written after 1 | ltr: 0/4 bad
+wheel 0.4, value written after 1 | rtl: 0/4 bad
+wheel 0.4, value written after 5 | ltr: 0/4 bad
+wheel 0.4, value written after 5 | rtl: 0/4 bad
+trackpad 12 x 30 across, then 6 x 30 down | ltr: failed
+trackpad 12 x 30 across, then 6 x 30 down | rtl: failed
+## webkit (the "trackpad" cases end in January 2026, in its place: each small wheel moves this WebKit by a month)
+wheel 0.8, alone | ltr: 0/4 bad
+wheel 0.8, alone | rtl: 0/4 bad
+wheel 0.8, wheel down after 5 | ltr: 0/4 bad
+wheel 0.8, wheel down after 5 | rtl: 0/4 bad
+wheel 0.8, Shift+PageDown after 5 | ltr: 0/4 bad
+wheel 0.8, Shift+PageDown after 5 | rtl: 0/4 bad
+wheel 0.8, value written after 1 | ltr: 0/4 bad
+wheel 0.8, value written after 1 | rtl: 0/4 bad
+wheel 0.8, value written after 5 | ltr: 0/4 bad
+wheel 0.8, value written after 5 | rtl: 0/4 bad
+wheel 0.4, alone | ltr: 0/4 bad
+wheel 0.4, alone | rtl: 0/4 bad
+wheel 0.4, wheel down after 5 | ltr: 0/4 bad
+wheel 0.4, wheel down after 5 | rtl: 0/4 bad
+wheel 0.4, Shift+PageDown after 5 | ltr: 0/4 bad
+wheel 0.4, Shift+PageDown after 5 | rtl: 0/4 bad
+wheel 0.4, value written after 1 | ltr: 0/4 bad
+wheel 0.4, value written after 1 | rtl: 0/4 bad
+wheel 0.4, value written after 5 | ltr: 0/4 bad
+wheel 0.4, value written after 5 | rtl: 0/4 bad
+trackpad 12 x 30 across, then 6 x 30 down | ltr: 4/4 bad ["BAD","January 2026",0,["January 2026"]] ["BAD","January 2026",0,["January 2026"]] ["BAD","November 2025",0,["November 2025"]] ["BAD","December 2025",0,["December 2025"]]
+trackpad 12 x 30 across, then 6 x 30 down | rtl: 4/4 bad ["BAD","January 2026",0,["January 2026"]] ["BAD","November 2025",0,["November 2025"]] ["BAD","November 2025",0,["November 2025"]] ["BAD","October 2025",0,["October 2025"]]
+
+# 3. The same probe over src/date-picker of 7c7e30f5a, the code before this repair, until the months stand still for 1.5s. Chromium
+wheel 0.8, alone | ltr: 0/3 bad
+wheel 0.8, alone | rtl: 0/3 bad
+wheel 0.8, wheel down after 5 | ltr: 0/3 bad
+wheel 0.8, wheel down after 5 | rtl: 0/3 bad
+wheel 0.8, Shift+PageDown after 5 | ltr: 0/3 bad
+wheel 0.8, Shift+PageDown after 5 | rtl: 0/3 bad
+wheel 0.8, value written after 1 | ltr: 0/3 bad
+wheel 0.8, value written after 1 | rtl: 0/3 bad
+wheel 0.8, value written after 5 | ltr: 0/3 bad
+wheel 0.8, value written after 5 | rtl: 0/3 bad
+wheel 0.4, alone | ltr: 0/3 bad
+wheel 0.4, alone | rtl: 0/3 bad
+wheel 0.4, wheel down after 5 | ltr: 0/3 bad
+wheel 0.4, wheel down after 5 | rtl: 1/3 bad ["BAD","August 2025",-5,["July 2025+August 2025"]]
+wheel 0.4, Shift+PageDown after 5 | ltr: 0/3 bad
+wheel 0.4, Shift+PageDown after 5 | rtl: 0/3 bad
+wheel 0.4, value written after 1 | ltr: 3/3 bad ["BAD","February 2027",0,["February 2027+March 2027","February 2027"]] ["BAD","February 2027",0,["February 2027+March 2027","February 2027"]] ["BAD","February 2027",0,["February 2027+March 2027","February 2027"]]
+wheel 0.4, value written after 1 | rtl: 3/3 bad ["BAD","February 2027",0,["February 2027+March 2027","February 2027"]] ["BAD","February 2027",0,["February 2027+March 2027","February 2027"]] ["BAD","February 2027",0,["February 2027+March 2027","February 2027"]]
+wheel 0.4, value written after 5 | ltr: 3/3 bad ["BAD","February 2027",0,["February 2027+March 2027","February 2027"]] ["BAD","February 2027",0,["February 2027+March 2027","February 2027"]] ["BAD","February 2027",0,["February 2027+March 2027","February 2027"]]
+wheel 0.4, value written after 5 | rtl: 3/3 bad ["BAD","February 2027",0,["February 2027+March 2027","February 2027"]] ["BAD","February 2027",0,["February 2027+March 2027","February 2027"]] ["BAD","February 2027",0,["February 2027+March 2027","February 2027"]]
+finger 0.6, alone | ltr: 0/3 bad
+finger 0.6, alone | rtl: 0/3 bad
+finger 0.6, wheel down after 5 | ltr: 0/3 bad
+finger 0.6, wheel down after 5 | rtl: 0/3 bad
+finger 0.6, Shift+PageDown after 5 | ltr: 0/3 bad
+finger 0.6, Shift+PageDown after 5 | rtl: 0/3 bad
+finger 0.6, value written after 1 | ltr: 1/3 bad ["BAD","September 2025",0,["April 2027+March 2027","August 2025+September 2025","September 2025"]]
+finger 0.6, value written after 1 | rtl: 0/3 bad
+finger 0.6, value written after 5 | ltr: 2/3 bad ["BAD","September 2025",0,["April 2027+March 2027","August 2025+September 2025","September 2025"]] ["BAD","September 2025",0,["April 2027+March 2027","August 2025+September 2025","September 2025"]]
+finger 0.6, value written after 5 | rtl: 0/3 bad
+fling 0.35, alone | ltr: 0/3 bad
+fling 0.35, alone | rtl: 0/3 bad
+fling 0.35, wheel down after 5 | ltr: 3/3 bad ["BAD","August 2025",2,["July 2025+August 2025"]] ["BAD","August 2025",14,["July 2025+August 2025"]] ["BAD","August 2025",26,["July 2025+August 2025"]]
+fling 0.35, wheel down after 5 | rtl: 1/3 bad ["BAD","August 2025",-6,["July 2025+August 2025"]]
+fling 0.35, Shift+PageDown after 5 | ltr: 0/3 bad
+fling 0.35, Shift+PageDown after 5 | rtl: 0/3 bad
+fling 0.35, value written after 1 | ltr: 3/3 bad ["BAD","February 2027",0,["February 2027+March 2027","February 2027"]] ["BAD","February 2027",0,["February 2027+March 2027","February 2027"]] ["BAD","February 2027",0,["February 2027+March 2027","February 2027"]]
+fling 0.35, value written after 1 | rtl: 3/3 bad ["BAD","February 2027",0,["February 2027+March 2027","February 2027"]] ["BAD","February 2027",0,["February 2027+March 2027","February 2027"]] ["BAD","February 2027",0,["February 2027+March 2027","February 2027"]]
+fling 0.35, value written after 5 | ltr: 3/3 bad ["BAD","February 2027",0,["February 2027+March 2027","February 2027"]] ["BAD","February 2027",0,["February 2027+March 2027","February 2027"]] ["BAD","February 2027",0,["February 2027+March 2027","February 2027"]]
+fling 0.35, value written after 5 | rtl: 3/3 bad ["BAD","February 2027",0,["February 2027+March 2027","February 2027"]] ["BAD","September 2025",0,["April 2027+March 2027","August 2025+September 2025","September 2025"]] ["BAD","February 2027",0,["February 2027+March 2027","February 2027"]]
+trackpad 12 x 30 across, then 6 x 30 down | ltr: 0/3 bad
+trackpad 12 x 30 across, then 6 x 30 down | rtl: 0/3 bad
+
+# 4. The first, wider probe, until the months stand still for 0.9s only. Chromium. Many of its cases off their place settle later, as part 2 shows, so its count isn't one of stuck calendars. Probe ../probes/ends-3-wide.browser.test.ts.txt
+220 cases, 79 with a bad try. The bad ones:
+wheel 0.8, min written after 1 | rtl: 4/4 bad ["BAD","March 2000",0,["October 2025+September 2025","January 2000","March 2000"]] ["BAD","March 2000",0,["October 2025+September 2025","January 2000","March 2000"]] ["BAD","March 2000",0,["October 2025+September 2025","January 2000","March 2000"]] ["BAD","March 2000",0,["October 2025+September 2025","January 2000","March 2000"]]
+wheel 0.8, turn and wheel down after 1 | ltr: 1/4 bad ["BAD","September 2025",-17,["September 2025"]]
+wheel 0.8, wheel down after 5 | ltr: 4/4 bad ["BAD","September 2025",-4,["October 2025+September 2025"]] ["BAD","September 2025",-4,["October 2025+September 2025"]] ["BAD","September 2025",-4,["October 2025+September 2025"]] ["BAD","September 2025",-1,["September 2025"]]
+wheel 0.8, wheel down after 5 | rtl: 2/4 bad ["BAD","September 2025",9,["October 2025+September 2025"]] ["BAD","September 2025",4,["October 2025+September 2025"]]
+wheel 0.8, Shift+PageDown after 5 | ltr: 4/4 bad ["BAD","September 2026",-36,["October 2026+September 2026"]] ["BAD","September 2026",-26,["October 2026+September 2026"]] ["BAD","September 2026",-36,["October 2026+September 2026"]] ["BAD","September 2026",-26,["October 2026+September 2026"]]
+wheel 0.8, Shift+PageDown after 5 | rtl: 4/4 bad ["BAD","September 2026",36,["October 2026+September 2026"]] ["BAD","September 2026",36,["October 2026+September 2026"]] ["BAD","September 2026",26,["October 2026+September 2026"]] ["BAD","September 2026",36,["October 2026+September 2026"]]
+wheel 0.8, value written after 5 | ltr: 4/4 bad ["BAD","March 2027",-36,["April 2027+March 2027"]] ["BAD","March 2027",-36,["April 2027+March 2027"]] ["BAD","March 2027",-36,["April 2027+March 2027"]] ["BAD","March 2027",-36,["April 2027+March 2027"]]
+wheel 0.8, value written after 5 | rtl: 4/4 bad ["BAD","March 2027",36,["April 2027+March 2027"]] ["BAD","March 2027",36,["April 2027+March 2027"]] ["BAD","March 2027",36,["April 2027+March 2027"]] ["BAD","March 2027",36,["April 2027+March 2027"]]
+wheel 0.8, min written after 5 | ltr: 4/4 bad ["BAD","September 2025",-36,["October 2025+September 2025"]] ["BAD","September 2025",-36,["October 2025+September 2025"]] ["BAD","September 2025",-36,["October 2025+September 2025"]] ["BAD","September 2025",-36,["October 2025+September 2025"]]
+wheel 0.8, min written after 5 | rtl: 4/4 bad ["BAD","January 2000",0,["October 2025+September 2025","January 2000"]] ["BAD","January 2000",0,["October 2025+September 2025","January 2000"]] ["BAD","September 2025",26,["October 2025+September 2025"]] ["BAD","January 2000",0,["October 2025+September 2025","January 2000"]]
+wheel 0.8, turn and wheel down after 5 | ltr: 3/4 bad ["BAD","September 2025",-4,["September 2025"]] ["BAD","September 2025",-1,["September 2025"]] ["BAD","September 2025",-1,["September 2025"]]
+wheel 0.8, turn and wheel down after 5 | rtl: 4/4 bad ["BAD","September 2025",4,["September 2025"]] ["BAD","September 2025",4,["September 2025"]] ["BAD","September 2025",4,["September 2025"]] ["BAD","September 2025",1,["September 2025"]]
+wheel 0.4, wheel down after 1 | rtl: 1/4 bad ["BAD","August 2025",-47,["July 2025+August 2025"]]
+wheel 0.4, Shift+PageDown after 1 | ltr: 4/4 bad ["BAD","August 2026",108,["July 2026+August 2026"]] ["BAD","August 2026",108,["July 2026+August 2026"]] ["BAD","August 2026",124,["July 2026+August 2026"]] ["BAD","August 2026",108,["July 2026+August 2026"]]
+wheel 0.4, Shift+PageDown after 1 | rtl: 4/4 bad ["BAD","August 2026",-124,["July 2026+August 2026"]] ["BAD","August 2026",-135,["July 2026+August 2026"]] ["BAD","August 2026",-135,["July 2026+August 2026"]] ["BAD","August 2026",-135,["July 2026+August 2026"]]
+wheel 0.4, value written after 1 | ltr: 4/4 bad ["BAD","March 2027",135,["February 2027+March 2027"]] ["BAD","March 2027",135,["February 2027+March 2027"]] ["BAD","March 2027",135,["February 2027+March 2027"]] ["BAD","March 2027",135,["February 2027+March 2027"]]
+wheel 0.4, value written after 1 | rtl: 4/4 bad ["BAD","March 2027",-135,["February 2027+March 2027"]] ["BAD","March 2027",-135,["February 2027+March 2027"]] ["BAD","March 2027",-135,["February 2027+March 2027"]] ["BAD","March 2027",-135,["February 2027+March 2027"]]
+wheel 0.4, min written after 1 | ltr: 4/4 bad ["BAD","August 2025",135,["July 2025+August 2025"]] ["BAD","August 2025",135,["July 2025+August 2025"]] ["BAD","August 2025",135,["July 2025+August 2025"]] ["BAD","August 2025",135,["July 2025+August 2025"]]
+wheel 0.4, min written after 1 | rtl: 4/4 bad ["BAD","January 2000",0,["July 2025+August 2025","January 2000"]] ["BAD","January 2000",0,["July 2025+August 2025","January 2000"]] ["BAD","January 2000",0,["July 2025+August 2025","January 2000"]] ["BAD","January 2000",0,["July 2025+August 2025","January 2000"]]
+wheel 0.4, turn and wheel down after 1 | ltr: 3/4 bad ["BAD","August 2025",15,["August 2025"]] ["BAD","August 2025",29,["July 2025+August 2025"]] ["BAD","August 2025",29,["July 2025+August 2025"]]
+wheel 0.4, turn and wheel down after 1 | rtl: 4/4 bad ["BAD","August 2025",-15,["August 2025"]] ["BAD","August 2025",-1,["August 2025"]] ["BAD","August 2025",-29,["July 2025+August 2025"]] ["BAD","August 2025",-29,["July 2025+August 2025"]]
+wheel 0.4, wheel down after 5 | ltr: 3/4 bad ["BAD","August 2025",6,["July 2025+August 2025"]] ["BAD","August 2025",15,["July 2025+August 2025"]] ["BAD","August 2025",1,["August 2025"]]
+wheel 0.4, wheel down after 5 | rtl: 4/4 bad ["BAD","August 2025",-5,["July 2025+August 2025"]] ["BAD","August 2025",-15,["July 2025+August 2025"]] ["BAD","August 2025",-15,["July 2025+August 2025"]] ["BAD","August 2025",-5,["July 2025+August 2025"]]
+wheel 0.4, Shift+PageDown after 5 | ltr: 4/4 bad ["BAD","August 2026",68,["July 2026+August 2026"]] ["BAD","August 2026",68,["July 2026+August 2026"]] ["BAD","August 2026",68,["July 2026+August 2026"]] ["BAD","August 2026",68,["July 2026+August 2026"]]
+wheel 0.4, Shift+PageDown after 5 | rtl: 4/4 bad ["BAD","August 2026",-68,["July 2026+August 2026"]] ["BAD","August 2026",-68,["July 2026+August 2026"]] ["BAD","August 2026",-68,["July 2026+August 2026"]] ["BAD","August 2026",-68,["July 2026+August 2026"]]
+wheel 0.4, value written after 5 | ltr: 4/4 bad ["BAD","March 2027",68,["February 2027+March 2027"]] ["BAD","March 2027",68,["February 2027+March 2027"]] ["BAD","March 2027",68,["February 2027+March 2027"]] ["BAD","March 2027",68,["February 2027+March 2027"]]
+wheel 0.4, value written after 5 | rtl: 4/4 bad ["BAD","March 2027",-68,["February 2027+March 2027"]] ["BAD","March 2027",-68,["February 2027+March 2027"]] ["BAD","March 2027",-68,["February 2027+March 2027"]] ["BAD","March 2027",-68,["February 2027+March 2027"]]
+wheel 0.4, min written after 5 | ltr: 4/4 bad ["BAD","August 2025",68,["July 2025+August 2025"]] ["BAD","August 2025",68,["July 2025+August 2025"]] ["BAD","August 2025",68,["August 2025","July 2025+August 2025"]] ["BAD","August 2025",68,["July 2025+August 2025"]]
+wheel 0.4, min written after 5 | rtl: 4/4 bad ["BAD","January 2000",0,["July 2025+August 2025","January 2000"]] ["BAD","January 2000",0,["July 2025+August 2025","January 2000"]] ["BAD","January 2000",0,["July 2025+August 2025","January 2000"]] ["BAD","January 2000",0,["July 2025+August 2025","January 2000"]]
+wheel 0.4, turn and wheel down after 5 | ltr: 2/4 bad ["BAD","August 2025",1,["August 2025"]] ["BAD","August 2025",1,["August 2025"]]
+wheel 0.4, turn and wheel down after 5 | rtl: 1/4 bad ["BAD","August 2025",-5,["August 2025"]]
+finger 0.6, wheel down after 1 | rtl: 1/4 bad ["BAD","September 2025",47,["October 2025+September 2025"]]
+finger 0.6, Shift+PageDown after 1 | ltr: 4/4 bad ["BAD","September 2026",-127,["October 2026+September 2026"]] ["BAD","September 2026",-149,["October 2026+September 2026"]] ["BAD","September 2026",-149,["October 2026+September 2026"]] ["BAD","September 2025",0,["August 2025+September 2025","September 2025"]]
+finger 0.6, Shift+PageDown after 1 | rtl: 4/4 bad ["BAD","September 2026",137,["October 2026+September 2026"]] ["BAD","September 2026",145,["October 2026+September 2026"]] ["BAD","September 2026",149,["October 2026+September 2026"]] ["BAD","September 2026",137,["October 2026+September 2026"]]
+finger 0.6, value written after 1 | ltr: 4/4 bad ["BAD","September 2025",0,["April 2027+March 2027","August 2025+September 2025","September 2025"]] ["BAD","September 2025",0,["April 2027+March 2027","August 2025+September 2025","September 2025"]] ["BAD","March 2027",-157,["April 2027+March 2027"]] ["BAD","March 2027",-147,["April 2027+March 2027"]]
+finger 0.6, value written after 1 | rtl: 4/4 bad ["BAD","September 2025",0,["April 2027+March 2027","August 2025+September 2025","September 2025"]] ["BAD","September 2025",0,["April 2027+March 2027","August 2025+September 2025","September 2025"]] ["BAD","March 2027",138,["April 2027+March 2027"]] ["BAD","March 2027",139,["April 2027+March 2027"]]
+finger 0.6, min written after 1 | ltr: 4/4 bad ["BAD","September 2025",-146,["October 2025+September 2025"]] ["BAD","September 2025",-145,["October 2025+September 2025"]] ["BAD","September 2025",-146,["October 2025+September 2025"]] ["BAD","December 2100",0,["October 2025+September 2025","December 2100"]]
+finger 0.6, min written after 1 | rtl: 4/4 bad ["BAD","January 2000",0,["October 2025+September 2025","January 2000"]] ["BAD","January 2000",0,["October 2025+September 2025","January 2000"]] ["BAD","January 2000",0,["October 2025+September 2025","January 2000"]] ["BAD","January 2000",0,["October 2025+September 2025","January 2000"]]
+finger 0.6, turn and wheel down after 1 | rtl: 2/4 bad ["BAD","September 2025",47,["October 2025+September 2025"]] ["BAD","September 2025",47,["October 2025+September 2025"]]
+finger 0.6, wheel down after 5 | rtl: 2/4 bad ["BAD","September 2025",5,["October 2025+September 2025"]] ["BAD","September 2025",5,["October 2025+September 2025"]]
+finger 0.6, Shift+PageDown after 5 | ltr: 4/4 bad ["BAD","September 2026",-90,["October 2026+September 2026"]] ["BAD","September 2026",-68,["October 2026+September 2026"]] ["BAD","September 2025",0,["August 2025+September 2025","September 2025"]] ["BAD","September 2025",0,["August 2025+September 2025","September 2025"]]
+finger 0.6, Shift+PageDown after 5 | rtl: 4/4 bad ["BAD","September 2026",90,["October 2026+September 2026"]] ["BAD","September 2025",0,["August 2025+September 2025","September 2025"]] ["BAD","September 2025",0,["August 2025+September 2025","September 2025"]] ["BAD","September 2025",0,["August 2025+September 2025","September 2025"]]
+finger 0.6, value written after 5 | ltr: 4/4 bad ["BAD","March 2027",-69,["April 2027+March 2027"]] ["BAD","March 2027",-90,["April 2027+March 2027"]] ["BAD","March 2027",-96,["April 2027+March 2027"]] ["BAD","March 2027",-72,["April 2027+March 2027"]]
+finger 0.6, value written after 5 | rtl: 4/4 bad ["BAD","March 2027",72,["April 2027+March 2027"]] ["BAD","March 2027",68,["April 2027+March 2027"]] ["BAD","September 2025",0,["April 2027+March 2027","August 2025+September 2025","September 2025"]] ["BAD","March 2027",69,["April 2027+March 2027"]]
+finger 0.6, min written after 5 | ltr: 4/4 bad ["BAD","September 2025",-68,["October 2025+September 2025"]] ["BAD","December 2100",0,["October 2025+September 2025","December 2100"]] ["BAD","September 2025",-109,["October 2025+September 2025"]] ["BAD","September 2025",-69,["October 2025+September 2025"]]
+finger 0.6, min written after 5 | rtl: 4/4 bad ["BAD","January 2000",0,["September 2025","January 2000"]] ["BAD","January 2000",0,["October 2025+September 2025","January 2000"]] ["BAD","January 2000",0,["October 2025+September 2025","January 2000"]] ["BAD","January 2000",0,["October 2025+September 2025","January 2000"]]
+finger 0.6, turn and wheel down after 5 | ltr: 2/4 bad ["BAD","September 2025",-5,["September 2025"]] ["BAD","September 2025",-5,["September 2025"]]
+finger 0.6, turn and wheel down after 5 | rtl: 2/4 bad ["BAD","September 2025",14,["September 2025"]] ["BAD","September 2025",14,["September 2025"]]
+finger 0.6, Shift+PageDown after 12 | ltr: 1/4 bad ["BAD","September 2025",0,["August 2025+September 2025","September 2025"]]
+finger 0.6, value written after 12 | ltr: 2/4 bad ["BAD","March 2027",-1,["March 2027"]] ["BAD","September 2025",0,["April 2027+March 2027","August 2025+September 2025","September 2025"]]
+finger 0.6, value written after 12 | rtl: 1/4 bad ["BAD","September 2025",0,["April 2027+March 2027","August 2025+September 2025","September 2025"]]
+finger 0.6, min written after 12 | ltr: 1/4 bad ["BAD","December 2100",0,["October 2025+September 2025","December 2100"]]
+fling 0.35, wheel down after 1 | rtl: 1/4 bad ["BAD","August 2025",-40,["July 2025+August 2025"]]
+fling 0.35, Shift+PageDown after 1 | ltr: 4/4 bad ["BAD","August 2026",111,["July 2026+August 2026"]] ["BAD","August 2026",110,["July 2026+August 2026"]] ["BAD","September 2025",0,["August 2025+September 2025","September 2025"]] ["BAD","August 2026",105,["July 2026+August 2026"]]
+fling 0.35, Shift+PageDown after 1 | rtl: 4/4 bad ["BAD","September 2025",0,["August 2025+September 2025","September 2025"]] ["BAD","September 2025",0,["August 2025+September 2025","September 2025"]] ["BAD","September 2025",0,["August 2025+September 2025","September 2025"]] ["BAD","August 2026",-111,["July 2026+August 2026"]]
+fling 0.35, value written after 1 | ltr: 4/4 bad ["BAD","May 2027",0,["April 2027+March 2027","April 2027+May 2027","May 2027"]] ["BAD","September 2025",0,["April 2027+March 2027","August 2025+September 2025","September 2025"]] ["BAD","September 2025",0,["April 2027+March 2027","August 2025+September 2025","September 2025"]] ["BAD","May 2027",0,["April 2027+March 2027","April 2027+May 2027","May 2027"]]
+fling 0.35, value written after 1 | rtl: 4/4 bad ["BAD","March 2027",-111,["February 2027+March 2027"]] ["BAD","March 2027",-111,["February 2027+March 2027"]] ["BAD","March 2027",-111,["February 2027+March 2027"]] ["BAD","March 2027",-111,["February 2027+March 2027"]]
+fling 0.35, min written after 1 | ltr: 4/4 bad ["BAD","August 2025",111,["July 2025+August 2025"]] ["BAD","August 2025",111,["July 2025+August 2025"]] ["BAD","August 2025",111,["July 2025+August 2025"]] ["BAD","August 2025",110,["July 2025+August 2025"]]
+fling 0.35, min written after 1 | rtl: 3/4 bad ["BAD","January 2000",0,["July 2025+August 2025","January 2000"]] ["BAD","January 2000",0,["July 2025+August 2025","January 2000"]] ["BAD","January 2000",0,["July 2025+August 2025","January 2000"]]
+fling 0.35, turn and wheel down after 1 | rtl: 2/4 bad ["BAD","November 2025",0,["October 2025+September 2025","October 2025","October 2025+November 2025","November 2025"]] ["BAD","August 2025",-40,["July 2025+August 2025"]]
+fling 0.35, wheel down after 5 | rtl: 1/4 bad ["BAD","August 2025",-14,["July 2025+August 2025"]]
+fling 0.35, Shift+PageDown after 5 | ltr: 4/4 bad ["BAD","August 2026",85,["July 2026+August 2026"]] ["BAD","September 2025",0,["August 2025+September 2025","September 2025"]] ["BAD","August 2026",71,["July 2026+August 2026"]] ["BAD","August 2026",85,["July 2026+August 2026"]]
+fling 0.35, Shift+PageDown after 5 | rtl: 4/4 bad ["BAD","August 2026",-85,["July 2026+August 2026"]] ["BAD","August 2026",-85,["July 2026+August 2026"]] ["BAD","August 2026",-85,["July 2026+August 2026"]] ["BAD","September 2025",0,["August 2025+September 2025","September 2025"]]
+fling 0.35, value written after 5 | ltr: 4/4 bad ["BAD","March 2027",85,["February 2027+March 2027"]] ["BAD","March 2027",85,["February 2027+March 2027"]] ["BAD","March 2027",85,["February 2027+March 2027"]] ["BAD","March 2027",85,["February 2027+March 2027"]]
+fling 0.35, value written after 5 | rtl: 4/4 bad ["BAD","September 2025",0,["April 2027+March 2027","August 2025+September 2025","September 2025"]] ["BAD","March 2027",-85,["February 2027+March 2027"]] ["BAD","March 2027",-85,["February 2027+March 2027"]] ["BAD","September 2025",0,["April 2027+March 2027","August 2025+September 2025","September 2025"]]
+fling 0.35, min written after 5 | ltr: 4/4 bad ["BAD","August 2025",85,["July 2025+August 2025"]] ["BAD","August 2025",85,["July 2025+August 2025"]] ["BAD","December 2100",0,["October 2025+September 2025","December 2100"]] ["BAD","August 2025",85,["July 2025+August 2025"]]
+fling 0.35, min written after 5 | rtl: 4/4 bad ["BAD","January 2000",0,["July 2025+August 2025","January 2000"]] ["BAD","January 2000",0,["July 2025+August 2025","January 2000"]] ["BAD","January 2000",0,["July 2025+August 2025","January 2000"]] ["BAD","January 2000",0,["July 2025+August 2025","January 2000"]]
+fling 0.35, turn and wheel down after 5 | ltr: 3/4 bad ["BAD","August 2025",6,["August 2025"]] ["BAD","August 2025",6,["August 2025"]] ["BAD","August 2025",14,["August 2025"]]
+fling 0.35, turn and wheel down after 5 | rtl: 1/4 bad ["BAD","August 2025",-6,["August 2025"]]
+fling 0.35, wheel down after 12 | ltr: 1/4 bad ["BAD","September 2025",6,["August 2025+September 2025"]]
+fling 0.35, Shift+PageDown after 12 | ltr: 2/4 bad ["BAD","August 2026",2,["July 2026+August 2026"]] ["BAD","August 2026",2,["July 2026+August 2026"]]
+fling 0.35, Shift+PageDown after 12 | rtl: 4/4 bad ["BAD","September 2026",-104,["August 2026+September 2026"]] ["BAD","August 2026",-1,["August 2026"]] ["BAD","September 2025",0,["August 2025+September 2025","September 2025"]] ["BAD","August 2026",-1,["August 2026"]]
+fling 0.35, value written after 12 | ltr: 4/4 bad ["BAD","March 2027",2,["February 2027+March 2027"]] ["BAD","March 2027",2,["February 2027+March 2027"]] ["BAD","March 2027",2,["February 2027+March 2027"]] ["BAD","March 2027",2,["February 2027+March 2027"]]
+fling 0.35, value written after 12 | rtl: 2/4 bad ["BAD","March 2027",-1,["March 2027"]] ["BAD","March 2027",-1,["March 2027"]]
+fling 0.35, min written after 12 | ltr: 4/4 bad ["BAD","August 2025",2,["July 2025+August 2025"]] ["BAD","November 2025",0,["October 2025+September 2025","October 2025+November 2025","November 2025"]] ["BAD","December 2100",0,["October 2025+September 2025","December 2100"]] ["BAD","August 2025",2,["July 2025+August 2025"]]
+fling 0.35, min written after 12 | rtl: 3/4 bad ["BAD","January 2000",0,["August 2025","January 2000"]] ["BAD","August 2025",-1,["August 2025"]] ["BAD","August 2025",-1,["August 2025"]]
+fling 0.35, turn and wheel down after 12 | rtl: 1/4 bad ["BAD","September 2025",-2,["September 2025"]]
+host not drawn for 300ms, after next | ltr: 4/4 bad ["BAD","September 2025",325,"free",["August 2025+September 2025"]] ["BAD","September 2025",325,"free",["August 2025+September 2025"]] ["BAD","September 2025",325,"free",["August 2025+September 2025"]] ["BAD","September 2025",325,"free",["August 2025+September 2025"]]
+host not drawn for 300ms, after next | rtl: 4/4 bad ["BAD","September 2025",-325,"free",["August 2025+September 2025"]] ["BAD","September 2025",-325,"free",["August 2025+September 2025"]] ["BAD","September 2025",-325,"free",["August 2025+September 2025"]] ["BAD","September 2025",-325,"free",["August 2025+September 2025"]]

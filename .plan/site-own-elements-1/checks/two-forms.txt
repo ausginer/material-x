@@ -1,0 +1,62 @@
+node .plan/site-own-elements-1/probes/two-forms.ts <engine>, with core built at cef71505a, in Playwright's engines, 2026-12-30.
+
+chromium, light, press
+  found from the host before the upgrade: true
+  before: {"defined":false,"checked":"blue","focused":"blue","focusVisible":false}
+  after:  {"defined":true,"checked":"blue","focused":"blue","focusVisible":false}
+  change at the host: ["input"]
+chromium, light, arrow key
+  found from the host before the upgrade: true
+  before: {"defined":false,"checked":"blue","focused":"blue","focusVisible":true}
+  after:  {"defined":true,"checked":"blue","focused":"blue","focusVisible":true}
+  change at the host: ["input"]
+chromium, shadow, press
+  found from the host before the upgrade: false
+  before: {"defined":false,"checked":"blue","focused":"blue","focusVisible":false}
+  after:  {"defined":true,"checked":"green","focused":"blue","focusVisible":false}
+  change at the host: []
+chromium, shadow, arrow key
+  found from the host before the upgrade: false
+  before: {"defined":false,"checked":"blue","focused":"blue","focusVisible":true}
+  after:  {"defined":true,"checked":"green","focused":"blue","focusVisible":true}
+  change at the host: []
+firefox, light, press
+  found from the host before the upgrade: true
+  before: {"defined":false,"checked":"blue","focused":"blue","focusVisible":false}
+  after:  {"defined":true,"checked":"blue","focused":"blue","focusVisible":false}
+  change at the host: ["input"]
+firefox, light, arrow key
+  found from the host before the upgrade: true
+  before: {"defined":false,"checked":"blue","focused":"blue","focusVisible":true}
+  after:  {"defined":true,"checked":"blue","focused":"blue","focusVisible":true}
+  change at the host: ["input"]
+firefox, shadow, press
+  found from the host before the upgrade: false
+  before: {"defined":false,"checked":"blue","focused":"blue","focusVisible":false}
+  after:  {"defined":true,"checked":"green","focused":"blue","focusVisible":false}
+  change at the host: []
+firefox, shadow, arrow key
+  found from the host before the upgrade: false
+  before: {"defined":false,"checked":"blue","focused":"blue","focusVisible":true}
+  after:  {"defined":true,"checked":"green","focused":"blue","focusVisible":true}
+  change at the host: []
+webkit, light, press
+  found from the host before the upgrade: true
+  before: {"defined":false,"checked":"blue","focused":"blue","focusVisible":false}
+  after:  {"defined":true,"checked":"blue","focused":"blue","focusVisible":false}
+  change at the host: ["input"]
+webkit, light, arrow key
+  found from the host before the upgrade: true
+  before: {"defined":false,"checked":"blue","focused":"blue","focusVisible":false}
+  after:  {"defined":true,"checked":"blue","focused":"blue","focusVisible":false}
+  change at the host: ["input"]
+webkit, shadow, press
+  found from the host before the upgrade: false
+  before: {"defined":false,"checked":"blue","focused":"blue","focusVisible":false}
+  after:  {"defined":true,"checked":"green","focused":"blue","focusVisible":false}
+  change at the host: []
+webkit, shadow, arrow key
+  found from the host before the upgrade: false
+  before: {"defined":false,"checked":"blue","focused":"blue","focusVisible":false}
+  after:  {"defined":true,"checked":"green","focused":"blue","focusVisible":true}
+  change at the host: []

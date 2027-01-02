@@ -1,0 +1,447 @@
+The first opening, the sizes and the toolbar, in Chromium, 2026-12-28, at 7c7e30f5a, by ../probes/size-2.browser.test.ts.txt.
+In the lines of a turn, the first entry of the months in view is read before the frame's observers, so a "none" there isn't drawn. turns-2.txt reads them after.
+
+1 fraction 320.4px ::
+["fraction","320.4px",320,320.390625,"opened",["March 2033",-320.78,"April 2033(inert)"],"after next","April 2033",320.63,"March 2033(inert)"]
+    at http://127.0.0.1:23322/workspaces/worktrees/g/packages/material-x/tests/date-picker/zz-probe-size.browser.test.ts?import&browserv=1798434255562:47:71
+    at async http://127.0.0.1:23322/node_modules/.vite/vitest/ef98362b8a6b0c8cd804b0d227aa1ffeaba89786/deps/plugins.DPQHVT0p-fvszGaa0.js?v=c884a906:5247:20
+2 fraction 341.5px ::
+["fraction","341.5px",342,341.5,"opened",["April 2025",341.5,"March 2025(inert)"],"after next","May 2025",-342,"June 2025(inert)"]
+    at http://127.0.0.1:23322/workspaces/worktrees/g/packages/material-x/tests/date-picker/zz-probe-size.browser.test.ts?import&browserv=1798434255562:47:71
+    at async http://127.0.0.1:23322/node_modules/.vite/vitest/ef98362b8a6b0c8cd804b0d227aa1ffeaba89786/deps/plugins.DPQHVT0p-fvszGaa0.js?v=c884a906:5247:20
+3 fraction 300.75px ::
+["fraction","300.75px",301,300.75,"opened",["August 2025",-300.75,"September 2025(inert)"],"after next","September 2025",-301,"October 2025(inert)"]
+    at http://127.0.0.1:23322/workspaces/worktrees/g/packages/material-x/tests/date-picker/zz-probe-size.browser.test.ts?import&browserv=1798434255562:47:71
+    at async http://127.0.0.1:23322/node_modules/.vite/vitest/ef98362b8a6b0c8cd804b0d227aa1ffeaba89786/deps/plugins.DPQHVT0p-fvszGaa0.js?v=c884a906:5247:20
+4 fraction 320px ::
+["fraction","320px",320,320,"opened",["August 2025",0,"August 2025"],"after next","September 2025",0,"September 2025"]
+    at http://127.0.0.1:23322/workspaces/worktrees/g/packages/material-x/tests/date-picker/zz-probe-size.browser.test.ts?import&browserv=1798434255562:47:71
+    at async http://127.0.0.1:23322/node_modules/.vite/vitest/ef98362b8a6b0c8cd804b0d227aa1ffeaba89786/deps/plugins.DPQHVT0p-fvszGaa0.js?v=c884a906:5247:20
+5 zoom 1.1 ::
+["zoom","1.1",327,360,"opened",["August 2025",360.25,"July 2025(inert)"],"after next","September 2025",360.25,"August 2025(inert)"]
+    at http://127.0.0.1:23322/workspaces/worktrees/g/packages/material-x/tests/date-picker/zz-probe-size.browser.test.ts?import&browserv=1798434255562:47:71
+    at async http://127.0.0.1:23322/node_modules/.vite/vitest/ef98362b8a6b0c8cd804b0d227aa1ffeaba89786/deps/plugins.DPQHVT0p-fvszGaa0.js?v=c884a906:5247:20
+6 zoom 1.25 ::
+["zoom","1.25",288,360,"opened",["August 2025",0,"August 2025"],"after next","September 2025",0,"September 2025"]
+    at http://127.0.0.1:23322/workspaces/worktrees/g/packages/material-x/tests/date-picker/zz-probe-size.browser.test.ts?import&browserv=1798434255562:47:71
+    at async http://127.0.0.1:23322/node_modules/.vite/vitest/ef98362b8a6b0c8cd804b0d227aa1ffeaba89786/deps/plugins.DPQHVT0p-fvszGaa0.js?v=c884a906:5247:20
+7 zoom 1.5 ::
+["zoom","1.5",240,360,"opened",["August 2025",0,"August 2025"],"after next","September 2025",0,"September 2025"]
+    at http://127.0.0.1:23322/workspaces/worktrees/g/packages/material-x/tests/date-picker/zz-probe-size.browser.test.ts?import&browserv=1798434255562:47:71
+    at async http://127.0.0.1:23322/node_modules/.vite/vitest/ef98362b8a6b0c8cd804b0d227aa1ffeaba89786/deps/plugins.DPQHVT0p-fvszGaa0.js?v=c884a906:5247:20
+8 next ::
+["ltr","on its side","next","September 2025",0,["September 2025"],"view months"]
+    at http://127.0.0.1:23322/workspaces/worktrees/g/packages/material-x/tests/date-picker/zz-probe-size.browser.test.ts?import&browserv=1798434255562:47:71
+    at async http://127.0.0.1:23322/node_modules/.vite/vitest/ef98362b8a6b0c8cd804b0d227aa1ffeaba89786/deps/plugins.DPQHVT0p-fvszGaa0.js?v=c884a906:5247:20
+9 3 next ::
+["ltr","on its side","three presses of next","November 2025",0,["November 2025"],"view months"]
+    at http://127.0.0.1:23322/workspaces/worktrees/g/packages/material-x/tests/date-picker/zz-probe-size.browser.test.ts?import&browserv=1798434255562:47:71
+    at async http://127.0.0.1:23322/node_modules/.vite/vitest/ef98362b8a6b0c8cd804b0d227aa1ffeaba89786/deps/plugins.DPQHVT0p-fvszGaa0.js?v=c884a906:5247:20
+10 PageDown ::
+["ltr","on its side","PageDown","September 2025",0,["none","September 2025"],"Wednesday, September 17, 2025"]
+    at http://127.0.0.1:23322/workspaces/worktrees/g/packages/material-x/tests/date-picker/zz-probe-size.browser.test.ts?import&browserv=1798434255562:47:71
+    at async http://127.0.0.1:23322/node_modules/.vite/vitest/ef98362b8a6b0c8cd804b0d227aa1ffeaba89786/deps/plugins.DPQHVT0p-fvszGaa0.js?v=c884a906:5247:20
+11 wheel ::
+["ltr","on its side","wheel 0.8","September 2025",0,["none","October 2025(inert)+September 2025","September 2025"]]
+    at http://127.0.0.1:23322/workspaces/worktrees/g/packages/material-x/tests/date-picker/zz-probe-size.browser.test.ts?import&browserv=1798434255562:47:71
+    at async http://127.0.0.1:23322/node_modules/.vite/vitest/ef98362b8a6b0c8cd804b0d227aa1ffeaba89786/deps/plugins.DPQHVT0p-fvszGaa0.js?v=c884a906:5247:20
+12 next, wheel down ::
+["ltr","on its side","next, then a wheel down","September 2025",0,["none","September 2025"],"view months"]
+    at http://127.0.0.1:23322/workspaces/worktrees/g/packages/material-x/tests/date-picker/zz-probe-size.browser.test.ts?import&browserv=1798434255562:47:71
+    at async http://127.0.0.1:23322/node_modules/.vite/vitest/ef98362b8a6b0c8cd804b0d227aa1ffeaba89786/deps/plugins.DPQHVT0p-fvszGaa0.js?v=c884a906:5247:20
+13 finger left ::
+["ltr","on its side","a finger that left at 0.6","September 2025",0,["none","October 2025(inert)+September 2025","September 2025"]]
+    at http://127.0.0.1:23322/workspaces/worktrees/g/packages/material-x/tests/date-picker/zz-probe-size.browser.test.ts?import&browserv=1798434255562:47:71
+    at async http://127.0.0.1:23322/node_modules/.vite/vitest/ef98362b8a6b0c8cd804b0d227aa1ffeaba89786/deps/plugins.DPQHVT0p-fvszGaa0.js?v=c884a906:5247:20
+14 fling ::
+["ltr","on its side","a fling at 0.35","August 2025",0,["none","July 2025(inert)+August 2025","August 2025"]]
+    at http://127.0.0.1:23322/workspaces/worktrees/g/packages/material-x/tests/date-picker/zz-probe-size.browser.test.ts?import&browserv=1798434255562:47:71
+    at async http://127.0.0.1:23322/node_modules/.vite/vitest/ef98362b8a6b0c8cd804b0d227aa1ffeaba89786/deps/plugins.DPQHVT0p-fvszGaa0.js?v=c884a906:5247:20
+15 finger past half ::
+["ltr","on its side","a finger at 0.6 that stays","September 2025","after the change",["September 2025",0],"end","October 2025",0,["September 2025","October 2025(inert)+September 2025","October 2025+September 2025(inert)","October 2025"]]
+    at http://127.0.0.1:23322/workspaces/worktrees/g/packages/material-x/tests/date-picker/zz-probe-size.browser.test.ts?import&browserv=1798434255562:47:71
+    at async http://127.0.0.1:23322/node_modules/.vite/vitest/ef98362b8a6b0c8cd804b0d227aa1ffeaba89786/deps/plugins.DPQHVT0p-fvszGaa0.js?v=c884a906:5247:20
+16 height then width ::
+["ltr","on its side","a finger at 0.4, 30px lower, then the change",["August 2025",-138],["August 2025",0],"end","September 2025",0,["August 2025","August 2025+September 2025(inert)","August 2025(inert)+September 2025","September 2025"]]
+    at http://127.0.0.1:23322/workspaces/worktrees/g/packages/material-x/tests/date-picker/zz-probe-size.browser.test.ts?import&browserv=1798434255562:47:71
+    at async http://127.0.0.1:23322/node_modules/.vite/vitest/ef98362b8a6b0c8cd804b0d227aa1ffeaba89786/deps/plugins.DPQHVT0p-fvszGaa0.js?v=c884a906:5247:20
+17 next ::
+["ltr","upright","next","September 2025",0,["September 2025"],"view months"]
+    at http://127.0.0.1:23322/workspaces/worktrees/g/packages/material-x/tests/date-picker/zz-probe-size.browser.test.ts?import&browserv=1798434255562:47:71
+    at async http://127.0.0.1:23322/node_modules/.vite/vitest/ef98362b8a6b0c8cd804b0d227aa1ffeaba89786/deps/plugins.DPQHVT0p-fvszGaa0.js?v=c884a906:5247:20
+18 3 next ::
+["ltr","upright","three presses of next","November 2025",0,["November 2025"],"view months"]
+    at http://127.0.0.1:23322/workspaces/worktrees/g/packages/material-x/tests/date-picker/zz-probe-size.browser.test.ts?import&browserv=1798434255562:47:71
+    at async http://127.0.0.1:23322/node_modules/.vite/vitest/ef98362b8a6b0c8cd804b0d227aa1ffeaba89786/deps/plugins.DPQHVT0p-fvszGaa0.js?v=c884a906:5247:20
+19 PageDown ::
+["ltr","upright","PageDown","September 2025",0,["August 2025(inert)+September 2025","September 2025"],"Wednesday, September 17, 2025"]
+    at http://127.0.0.1:23322/workspaces/worktrees/g/packages/material-x/tests/date-picker/zz-probe-size.browser.test.ts?import&browserv=1798434255562:47:71
+    at async http://127.0.0.1:23322/node_modules/.vite/vitest/ef98362b8a6b0c8cd804b0d227aa1ffeaba89786/deps/plugins.DPQHVT0p-fvszGaa0.js?v=c884a906:5247:20
+20 wheel ::
+["ltr","upright","wheel 0.8","September 2025",0,["none","October 2025(inert)+September 2025","September 2025"]]
+    at http://127.0.0.1:23322/workspaces/worktrees/g/packages/material-x/tests/date-picker/zz-probe-size.browser.test.ts?import&browserv=1798434255562:47:71
+    at async http://127.0.0.1:23322/node_modules/.vite/vitest/ef98362b8a6b0c8cd804b0d227aa1ffeaba89786/deps/plugins.DPQHVT0p-fvszGaa0.js?v=c884a906:5247:20
+21 next, wheel down ::
+["ltr","upright","next, then a wheel down","September 2025",0,["none","September 2025"],"view months"]
+    at http://127.0.0.1:23322/workspaces/worktrees/g/packages/material-x/tests/date-picker/zz-probe-size.browser.test.ts?import&browserv=1798434255562:47:71
+    at async http://127.0.0.1:23322/node_modules/.vite/vitest/ef98362b8a6b0c8cd804b0d227aa1ffeaba89786/deps/plugins.DPQHVT0p-fvszGaa0.js?v=c884a906:5247:20
+22 finger left ::
+["ltr","upright","a finger that left at 0.6","April 2017",0,["none","October 2025(inert)+September 2025","April 2017+May 2017(inert)","April 2017"]]
+    at http://127.0.0.1:23322/workspaces/worktrees/g/packages/material-x/tests/date-picker/zz-probe-size.browser.test.ts?import&browserv=1798434255562:47:71
+    at async http://127.0.0.1:23322/node_modules/.vite/vitest/ef98362b8a6b0c8cd804b0d227aa1ffeaba89786/deps/plugins.DPQHVT0p-fvszGaa0.js?v=c884a906:5247:20
+23 fling ::
+["ltr","upright","a fling at 0.35","August 2025",0,["none","July 2025(inert)+August 2025","August 2025"]]
+    at http://127.0.0.1:23322/workspaces/worktrees/g/packages/material-x/tests/date-picker/zz-probe-size.browser.test.ts?import&browserv=1798434255562:47:71
+    at async http://127.0.0.1:23322/node_modules/.vite/vitest/ef98362b8a6b0c8cd804b0d227aa1ffeaba89786/deps/plugins.DPQHVT0p-fvszGaa0.js?v=c884a906:5247:20
+24 finger past half ::
+["ltr","upright","a finger at 0.6 that stays","September 2025","after the change",["September 2025",0],"end","August 2025",0,["September 2025","August 2025(inert)+September 2025","August 2025+September 2025(inert)","August 2025"]]
+    at http://127.0.0.1:23322/workspaces/worktrees/g/packages/material-x/tests/date-picker/zz-probe-size.browser.test.ts?import&browserv=1798434255562:47:71
+    at async http://127.0.0.1:23322/node_modules/.vite/vitest/ef98362b8a6b0c8cd804b0d227aa1ffeaba89786/deps/plugins.DPQHVT0p-fvszGaa0.js?v=c884a906:5247:20
+25 height then width ::
+["ltr","upright","a finger at 0.4, 30px lower, then the change",["August 2025",-120],["August 2025",0],"end","July 2025",0,["August 2025","July 2025(inert)+August 2025","July 2025+August 2025(inert)","July 2025"]]
+    at http://127.0.0.1:23322/workspaces/worktrees/g/packages/material-x/tests/date-picker/zz-probe-size.browser.test.ts?import&browserv=1798434255562:47:71
+    at async http://127.0.0.1:23322/node_modules/.vite/vitest/ef98362b8a6b0c8cd804b0d227aa1ffeaba89786/deps/plugins.DPQHVT0p-fvszGaa0.js?v=c884a906:5247:20
+26 next ::
+["ltr","lower","next","September 2025",0,["September 2025"],"view months"]
+    at http://127.0.0.1:23322/workspaces/worktrees/g/packages/material-x/tests/date-picker/zz-probe-size.browser.test.ts?import&browserv=1798434255562:47:71
+    at async http://127.0.0.1:23322/node_modules/.vite/vitest/ef98362b8a6b0c8cd804b0d227aa1ffeaba89786/deps/plugins.DPQHVT0p-fvszGaa0.js?v=c884a906:5247:20
+27 3 next ::
+["ltr","lower","three presses of next","November 2025",0,["November 2025"],"view months"]
+    at http://127.0.0.1:23322/workspaces/worktrees/g/packages/material-x/tests/date-picker/zz-probe-size.browser.test.ts?import&browserv=1798434255562:47:71
+    at async http://127.0.0.1:23322/node_modules/.vite/vitest/ef98362b8a6b0c8cd804b0d227aa1ffeaba89786/deps/plugins.DPQHVT0p-fvszGaa0.js?v=c884a906:5247:20
+28 PageDown ::
+["ltr","lower","PageDown","September 2025",0,["August 2025(inert)+September 2025","September 2025"],"Wednesday, September 17, 2025"]
+    at http://127.0.0.1:23322/workspaces/worktrees/g/packages/material-x/tests/date-picker/zz-probe-size.browser.test.ts?import&browserv=1798434255562:47:71
+    at async http://127.0.0.1:23322/node_modules/.vite/vitest/ef98362b8a6b0c8cd804b0d227aa1ffeaba89786/deps/plugins.DPQHVT0p-fvszGaa0.js?v=c884a906:5247:20
+29 wheel ::
+["ltr","lower","wheel 0.8","September 2025",0,["August 2025(inert)+September 2025","September 2025"]]
+    at http://127.0.0.1:23322/workspaces/worktrees/g/packages/material-x/tests/date-picker/zz-probe-size.browser.test.ts?import&browserv=1798434255562:47:71
+    at async http://127.0.0.1:23322/node_modules/.vite/vitest/ef98362b8a6b0c8cd804b0d227aa1ffeaba89786/deps/plugins.DPQHVT0p-fvszGaa0.js?v=c884a906:5247:20
+30 next, wheel down ::
+["ltr","lower","next, then a wheel down","September 2025",244,["August 2025(inert)+September 2025"],"view months free"]
+    at http://127.0.0.1:23322/workspaces/worktrees/g/packages/material-x/tests/date-picker/zz-probe-size.browser.test.ts?import&browserv=1798434255562:47:71
+    at async http://127.0.0.1:23322/node_modules/.vite/vitest/ef98362b8a6b0c8cd804b0d227aa1ffeaba89786/deps/plugins.DPQHVT0p-fvszGaa0.js?v=c884a906:5247:20
+31 finger left ::
+["ltr","lower","a finger that left at 0.6","September 2025",0,["August 2025(inert)+September 2025","September 2025"]]
+    at http://127.0.0.1:23322/workspaces/worktrees/g/packages/material-x/tests/date-picker/zz-probe-size.browser.test.ts?import&browserv=1798434255562:47:71
+    at async http://127.0.0.1:23322/node_modules/.vite/vitest/ef98362b8a6b0c8cd804b0d227aa1ffeaba89786/deps/plugins.DPQHVT0p-fvszGaa0.js?v=c884a906:5247:20
+32 fling ::
+["ltr","lower","a fling at 0.35","September 2025",0,["August 2025+September 2025(inert)","August 2025(inert)+September 2025","September 2025"]]
+    at http://127.0.0.1:23322/workspaces/worktrees/g/packages/material-x/tests/date-picker/zz-probe-size.browser.test.ts?import&browserv=1798434255562:47:71
+    at async http://127.0.0.1:23322/node_modules/.vite/vitest/ef98362b8a6b0c8cd804b0d227aa1ffeaba89786/deps/plugins.DPQHVT0p-fvszGaa0.js?v=c884a906:5247:20
+33 finger past half ::
+["ltr","lower","a finger at 0.6 that stays","September 2025","after the change",["September 2025",149],"end","September 2025",0,["August 2025(inert)+September 2025","September 2025"]]
+    at http://127.0.0.1:23322/workspaces/worktrees/g/packages/material-x/tests/date-picker/zz-probe-size.browser.test.ts?import&browserv=1798434255562:47:71
+    at async http://127.0.0.1:23322/node_modules/.vite/vitest/ef98362b8a6b0c8cd804b0d227aa1ffeaba89786/deps/plugins.DPQHVT0p-fvszGaa0.js?v=c884a906:5247:20
+34 height then width ::
+["ltr","lower","a finger at 0.4, 30px lower, then the change",["August 2025",-120],["August 2025",-120],"end","August 2025",0,["August 2025+September 2025(inert)","August 2025"]]
+    at http://127.0.0.1:23322/workspaces/worktrees/g/packages/material-x/tests/date-picker/zz-probe-size.browser.test.ts?import&browserv=1798434255562:47:71
+    at async http://127.0.0.1:23322/node_modules/.vite/vitest/ef98362b8a6b0c8cd804b0d227aa1ffeaba89786/deps/plugins.DPQHVT0p-fvszGaa0.js?v=c884a906:5247:20
+35 next ::
+["rtl","on its side","next","September 2025",0,["September 2025"],"view months"]
+    at http://127.0.0.1:23322/workspaces/worktrees/g/packages/material-x/tests/date-picker/zz-probe-size.browser.test.ts?import&browserv=1798434255562:47:71
+    at async http://127.0.0.1:23322/node_modules/.vite/vitest/ef98362b8a6b0c8cd804b0d227aa1ffeaba89786/deps/plugins.DPQHVT0p-fvszGaa0.js?v=c884a906:5247:20
+36 3 next ::
+["rtl","on its side","three presses of next","November 2025",0,["November 2025"],"view months"]
+    at http://127.0.0.1:23322/workspaces/worktrees/g/packages/material-x/tests/date-picker/zz-probe-size.browser.test.ts?import&browserv=1798434255562:47:71
+    at async http://127.0.0.1:23322/node_modules/.vite/vitest/ef98362b8a6b0c8cd804b0d227aa1ffeaba89786/deps/plugins.DPQHVT0p-fvszGaa0.js?v=c884a906:5247:20
+37 PageDown ::
+["rtl","on its side","PageDown","September 2025",0,["August 2025(inert)+September 2025","September 2025"],"Wednesday, September 17, 2025"]
+    at http://127.0.0.1:23322/workspaces/worktrees/g/packages/material-x/tests/date-picker/zz-probe-size.browser.test.ts?import&browserv=1798434255562:47:71
+    at async http://127.0.0.1:23322/node_modules/.vite/vitest/ef98362b8a6b0c8cd804b0d227aa1ffeaba89786/deps/plugins.DPQHVT0p-fvszGaa0.js?v=c884a906:5247:20
+38 wheel ::
+["rtl","on its side","wheel 0.8","June 2011",0,["none","October 2025(inert)+September 2025","April 2011(inert)+May 2011","June 2011"]]
+    at http://127.0.0.1:23322/workspaces/worktrees/g/packages/material-x/tests/date-picker/zz-probe-size.browser.test.ts?import&browserv=1798434255562:47:71
+    at async http://127.0.0.1:23322/node_modules/.vite/vitest/ef98362b8a6b0c8cd804b0d227aa1ffeaba89786/deps/plugins.DPQHVT0p-fvszGaa0.js?v=c884a906:5247:20
+39 next, wheel down ::
+["rtl","on its side","next, then a wheel down","September 2025",0,["none","September 2025"],"view months"]
+    at http://127.0.0.1:23322/workspaces/worktrees/g/packages/material-x/tests/date-picker/zz-probe-size.browser.test.ts?import&browserv=1798434255562:47:71
+    at async http://127.0.0.1:23322/node_modules/.vite/vitest/ef98362b8a6b0c8cd804b0d227aa1ffeaba89786/deps/plugins.DPQHVT0p-fvszGaa0.js?v=c884a906:5247:20
+40 finger left ::
+["rtl","on its side","a finger that left at 0.6","June 2011",0,["none","October 2025(inert)+September 2025","May 2011+June 2011(inert)","June 2011"]]
+    at http://127.0.0.1:23322/workspaces/worktrees/g/packages/material-x/tests/date-picker/zz-probe-size.browser.test.ts?import&browserv=1798434255562:47:71
+    at async http://127.0.0.1:23322/node_modules/.vite/vitest/ef98362b8a6b0c8cd804b0d227aa1ffeaba89786/deps/plugins.DPQHVT0p-fvszGaa0.js?v=c884a906:5247:20
+41 fling ::
+["rtl","on its side","a fling at 0.35","April 2020",0,["none","August 2025+September 2025(inert)","April 2020+May 2020(inert)","April 2020"]]
+    at http://127.0.0.1:23322/workspaces/worktrees/g/packages/material-x/tests/date-picker/zz-probe-size.browser.test.ts?import&browserv=1798434255562:47:71
+    at async http://127.0.0.1:23322/node_modules/.vite/vitest/ef98362b8a6b0c8cd804b0d227aa1ffeaba89786/deps/plugins.DPQHVT0p-fvszGaa0.js?v=c884a906:5247:20
+42 finger past half ::
+["rtl","on its side","a finger at 0.6 that stays","August 2025","after the change",["September 2025",0],"end","August 2025",0,["September 2025","August 2025(inert)+September 2025","August 2025+September 2025(inert)","August 2025"]]
+    at http://127.0.0.1:23322/workspaces/worktrees/g/packages/material-x/tests/date-picker/zz-probe-size.browser.test.ts?import&browserv=1798434255562:47:71
+    at async http://127.0.0.1:23322/node_modules/.vite/vitest/ef98362b8a6b0c8cd804b0d227aa1ffeaba89786/deps/plugins.DPQHVT0p-fvszGaa0.js?v=c884a906:5247:20
+43 height then width ::
+["rtl","on its side","a finger at 0.4, 30px lower, then the change",["August 2025",129],["August 2025",0],"end","July 2025",0,["August 2025","July 2025(inert)+August 2025","July 2025+August 2025(inert)","July 2025"]]
+    at http://127.0.0.1:23322/workspaces/worktrees/g/packages/material-x/tests/date-picker/zz-probe-size.browser.test.ts?import&browserv=1798434255562:47:71
+    at async http://127.0.0.1:23322/node_modules/.vite/vitest/ef98362b8a6b0c8cd804b0d227aa1ffeaba89786/deps/plugins.DPQHVT0p-fvszGaa0.js?v=c884a906:5247:20
+44 next ::
+["rtl","upright","next","September 2025",0,["September 2025"],"view months"]
+    at http://127.0.0.1:23322/workspaces/worktrees/g/packages/material-x/tests/date-picker/zz-probe-size.browser.test.ts?import&browserv=1798434255562:47:71
+    at async http://127.0.0.1:23322/node_modules/.vite/vitest/ef98362b8a6b0c8cd804b0d227aa1ffeaba89786/deps/plugins.DPQHVT0p-fvszGaa0.js?v=c884a906:5247:20
+45 3 next ::
+["rtl","upright","three presses of next","November 2025",0,["November 2025"],"view months"]
+    at http://127.0.0.1:23322/workspaces/worktrees/g/packages/material-x/tests/date-picker/zz-probe-size.browser.test.ts?import&browserv=1798434255562:47:71
+    at async http://127.0.0.1:23322/node_modules/.vite/vitest/ef98362b8a6b0c8cd804b0d227aa1ffeaba89786/deps/plugins.DPQHVT0p-fvszGaa0.js?v=c884a906:5247:20
+46 PageDown ::
+["rtl","upright","PageDown","September 2025",0,["none","September 2025"],"Wednesday, September 17, 2025"]
+    at http://127.0.0.1:23322/workspaces/worktrees/g/packages/material-x/tests/date-picker/zz-probe-size.browser.test.ts?import&browserv=1798434255562:47:71
+    at async http://127.0.0.1:23322/node_modules/.vite/vitest/ef98362b8a6b0c8cd804b0d227aa1ffeaba89786/deps/plugins.DPQHVT0p-fvszGaa0.js?v=c884a906:5247:20
+47 wheel ::
+["rtl","upright","wheel 0.8","September 2025",0,["none","October 2025(inert)+September 2025","September 2025"]]
+    at http://127.0.0.1:23322/workspaces/worktrees/g/packages/material-x/tests/date-picker/zz-probe-size.browser.test.ts?import&browserv=1798434255562:47:71
+    at async http://127.0.0.1:23322/node_modules/.vite/vitest/ef98362b8a6b0c8cd804b0d227aa1ffeaba89786/deps/plugins.DPQHVT0p-fvszGaa0.js?v=c884a906:5247:20
+48 next, wheel down ::
+["rtl","upright","next, then a wheel down","September 2025",0,["none","September 2025"],"view months"]
+    at http://127.0.0.1:23322/workspaces/worktrees/g/packages/material-x/tests/date-picker/zz-probe-size.browser.test.ts?import&browserv=1798434255562:47:71
+    at async http://127.0.0.1:23322/node_modules/.vite/vitest/ef98362b8a6b0c8cd804b0d227aa1ffeaba89786/deps/plugins.DPQHVT0p-fvszGaa0.js?v=c884a906:5247:20
+49 finger left ::
+["rtl","upright","a finger that left at 0.6","September 2030",0,["none","October 2025(inert)+September 2025","September 2030","October 2030(inert)+September 2030","September 2030"]]
+    at http://127.0.0.1:23322/workspaces/worktrees/g/packages/material-x/tests/date-picker/zz-probe-size.browser.test.ts?import&browserv=1798434255562:47:71
+    at async http://127.0.0.1:23322/node_modules/.vite/vitest/ef98362b8a6b0c8cd804b0d227aa1ffeaba89786/deps/plugins.DPQHVT0p-fvszGaa0.js?v=c884a906:5247:20
+50 fling ::
+["rtl","upright","a fling at 0.35","November 2038",0,["none","July 2025(inert)+August 2025","January 2039+December 2038(inert)","January 2039(inert)+December 2038","November 2038(inert)","November 2038"]]
+    at http://127.0.0.1:23322/workspaces/worktrees/g/packages/material-x/tests/date-picker/zz-probe-size.browser.test.ts?import&browserv=1798434255562:47:71
+    at async http://127.0.0.1:23322/node_modules/.vite/vitest/ef98362b8a6b0c8cd804b0d227aa1ffeaba89786/deps/plugins.DPQHVT0p-fvszGaa0.js?v=c884a906:5247:20
+51 finger past half ::
+["rtl","upright","a finger at 0.6 that stays","September 2025","after the change",["September 2025",0],"end","October 2025",0,["September 2025","October 2025(inert)+September 2025","October 2025+September 2025(inert)","October 2025"]]
+    at http://127.0.0.1:23322/workspaces/worktrees/g/packages/material-x/tests/date-picker/zz-probe-size.browser.test.ts?import&browserv=1798434255562:47:71
+    at async http://127.0.0.1:23322/node_modules/.vite/vitest/ef98362b8a6b0c8cd804b0d227aa1ffeaba89786/deps/plugins.DPQHVT0p-fvszGaa0.js?v=c884a906:5247:20
+52 height then width ::
+["rtl","upright","a finger at 0.4, 30px lower, then the change",["August 2025",119],["August 2025",0],"end","September 2025",0,["August 2025","August 2025+September 2025(inert)","August 2025(inert)+September 2025","September 2025"]]
+    at http://127.0.0.1:23322/workspaces/worktrees/g/packages/material-x/tests/date-picker/zz-probe-size.browser.test.ts?import&browserv=1798434255562:47:71
+    at async http://127.0.0.1:23322/node_modules/.vite/vitest/ef98362b8a6b0c8cd804b0d227aa1ffeaba89786/deps/plugins.DPQHVT0p-fvszGaa0.js?v=c884a906:5247:20
+53 next ::
+["rtl","lower","next","September 2025",0,["September 2025"],"view months"]
+    at http://127.0.0.1:23322/workspaces/worktrees/g/packages/material-x/tests/date-picker/zz-probe-size.browser.test.ts?import&browserv=1798434255562:47:71
+    at async http://127.0.0.1:23322/node_modules/.vite/vitest/ef98362b8a6b0c8cd804b0d227aa1ffeaba89786/deps/plugins.DPQHVT0p-fvszGaa0.js?v=c884a906:5247:20
+54 3 next ::
+["rtl","lower","three presses of next","November 2025",0,["November 2025"],"view months"]
+    at http://127.0.0.1:23322/workspaces/worktrees/g/packages/material-x/tests/date-picker/zz-probe-size.browser.test.ts?import&browserv=1798434255562:47:71
+    at async http://127.0.0.1:23322/node_modules/.vite/vitest/ef98362b8a6b0c8cd804b0d227aa1ffeaba89786/deps/plugins.DPQHVT0p-fvszGaa0.js?v=c884a906:5247:20
+55 PageDown ::
+["rtl","lower","PageDown","September 2025",0,["August 2025(inert)+September 2025","September 2025"],"Wednesday, September 17, 2025"]
+    at http://127.0.0.1:23322/workspaces/worktrees/g/packages/material-x/tests/date-picker/zz-probe-size.browser.test.ts?import&browserv=1798434255562:47:71
+    at async http://127.0.0.1:23322/node_modules/.vite/vitest/ef98362b8a6b0c8cd804b0d227aa1ffeaba89786/deps/plugins.DPQHVT0p-fvszGaa0.js?v=c884a906:5247:20
+56 wheel ::
+["rtl","lower","wheel 0.8","September 2025",0,["August 2025(inert)+September 2025","September 2025"]]
+    at http://127.0.0.1:23322/workspaces/worktrees/g/packages/material-x/tests/date-picker/zz-probe-size.browser.test.ts?import&browserv=1798434255562:47:71
+    at async http://127.0.0.1:23322/node_modules/.vite/vitest/ef98362b8a6b0c8cd804b0d227aa1ffeaba89786/deps/plugins.DPQHVT0p-fvszGaa0.js?v=c884a906:5247:20
+57 next, wheel down ::
+["rtl","lower","next, then a wheel down","September 2025",-244,["August 2025(inert)+September 2025"],"view months free"]
+    at http://127.0.0.1:23322/workspaces/worktrees/g/packages/material-x/tests/date-picker/zz-probe-size.browser.test.ts?import&browserv=1798434255562:47:71
+    at async http://127.0.0.1:23322/node_modules/.vite/vitest/ef98362b8a6b0c8cd804b0d227aa1ffeaba89786/deps/plugins.DPQHVT0p-fvszGaa0.js?v=c884a906:5247:20
+58 finger left ::
+["rtl","lower","a finger that left at 0.6","September 2025",0,["August 2025(inert)+September 2025","September 2025"]]
+    at http://127.0.0.1:23322/workspaces/worktrees/g/packages/material-x/tests/date-picker/zz-probe-size.browser.test.ts?import&browserv=1798434255562:47:71
+    at async http://127.0.0.1:23322/node_modules/.vite/vitest/ef98362b8a6b0c8cd804b0d227aa1ffeaba89786/deps/plugins.DPQHVT0p-fvszGaa0.js?v=c884a906:5247:20
+59 fling ::
+["rtl","lower","a fling at 0.35","August 2025",0,["August 2025+September 2025(inert)","August 2025"]]
+    at http://127.0.0.1:23322/workspaces/worktrees/g/packages/material-x/tests/date-picker/zz-probe-size.browser.test.ts?import&browserv=1798434255562:47:71
+    at async http://127.0.0.1:23322/node_modules/.vite/vitest/ef98362b8a6b0c8cd804b0d227aa1ffeaba89786/deps/plugins.DPQHVT0p-fvszGaa0.js?v=c884a906:5247:20
+60 finger past half ::
+["rtl","lower","a finger at 0.6 that stays","September 2025","after the change",["September 2025",-150],"end","September 2025",0,["August 2025(inert)+September 2025","September 2025"]]
+    at http://127.0.0.1:23322/workspaces/worktrees/g/packages/material-x/tests/date-picker/zz-probe-size.browser.test.ts?import&browserv=1798434255562:47:71
+    at async http://127.0.0.1:23322/node_modules/.vite/vitest/ef98362b8a6b0c8cd804b0d227aa1ffeaba89786/deps/plugins.DPQHVT0p-fvszGaa0.js?v=c884a906:5247:20
+61 height then width ::
+["rtl","lower","a finger at 0.4, 30px lower, then the change",["August 2025",119],["August 2025",119],"end","August 2025",0,["August 2025+September 2025(inert)","August 2025"]]
+    at http://127.0.0.1:23322/workspaces/worktrees/g/packages/material-x/tests/date-picker/zz-probe-size.browser.test.ts?import&browserv=1798434255562:47:71
+    at async http://127.0.0.1:23322/node_modules/.vite/vitest/ef98362b8a6b0c8cd804b0d227aa1ffeaba89786/deps/plugins.DPQHVT0p-fvszGaa0.js?v=c884a906:5247:20
+62 first opening ::
+["first opening",["August 2025",0,"August 2025",1],"then",["August 2025"],"scrollTo calls",2,"Sunday, August 17, 2025"]
+    at http://127.0.0.1:23322/workspaces/worktrees/g/packages/material-x/tests/date-picker/zz-probe-size.browser.test.ts?import&browserv=1798434255562:47:71
+    at async http://127.0.0.1:23322/node_modules/.vite/vitest/ef98362b8a6b0c8cd804b0d227aa1ffeaba89786/deps/plugins.DPQHVT0p-fvszGaa0.js?v=c884a906:5247:20
+63 first opening and next at once ::
+["first opening, next in the same task","September 2025",0,["September 2025"],"view months"]
+    at http://127.0.0.1:23322/workspaces/worktrees/g/packages/material-x/tests/date-picker/zz-probe-size.browser.test.ts?import&browserv=1798434255562:47:71
+    at async http://127.0.0.1:23322/node_modules/.vite/vitest/ef98362b8a6b0c8cd804b0d227aa1ffeaba89786/deps/plugins.DPQHVT0p-fvszGaa0.js?v=c884a906:5247:20
+64 connected and opened in one task ::
+["joined and opened in one task","August 2025",0,["August 2025"]]
+    at http://127.0.0.1:23322/workspaces/worktrees/g/packages/material-x/tests/date-picker/zz-probe-size.browser.test.ts?import&browserv=1798434255562:47:71
+    at async http://127.0.0.1:23322/node_modules/.vite/vitest/ef98362b8a6b0c8cd804b0d227aa1ffeaba89786/deps/plugins.DPQHVT0p-fvszGaa0.js?v=c884a906:5247:20
+65 first opening in input ::
+["first opening in the input view, a turn, the switch",["August 2025",0],["August 2025"]]
+    at http://127.0.0.1:23322/workspaces/worktrees/g/packages/material-x/tests/date-picker/zz-probe-size.browser.test.ts?import&browserv=1798434255562:47:71
+    at async http://127.0.0.1:23322/node_modules/.vite/vitest/ef98362b8a6b0c8cd804b0d227aa1ffeaba89786/deps/plugins.DPQHVT0p-fvszGaa0.js?v=c884a906:5247:20
+66 hidden parent ::
+["opened in a parent with no box, which is then drawn","August 2025",0,["August 2025"]]
+    at http://127.0.0.1:23322/workspaces/worktrees/g/packages/material-x/tests/date-picker/zz-probe-size.browser.test.ts?import&browserv=1798434255562:47:71
+    at async http://127.0.0.1:23322/node_modules/.vite/vitest/ef98362b8a6b0c8cd804b0d227aa1ffeaba89786/deps/plugins.DPQHVT0p-fvszGaa0.js?v=c884a906:5247:20
+67 close during scroll ::
+["closed in the scroll of next, a turn, opened",false,["August 2025",0],["August 2025"],"view months"]
+    at http://127.0.0.1:23322/workspaces/worktrees/g/packages/material-x/tests/date-picker/zz-probe-size.browser.test.ts?import&browserv=1798434255562:47:71
+    at async http://127.0.0.1:23322/node_modules/.vite/vitest/ef98362b8a6b0c8cd804b0d227aa1ffeaba89786/deps/plugins.DPQHVT0p-fvszGaa0.js?v=c884a906:5247:20
+68 turn while closing ::
+["a turn while the closing is drawn",["September 2025","none"],"opened","August 2025",0]
+    at http://127.0.0.1:23322/workspaces/worktrees/g/packages/material-x/tests/date-picker/zz-probe-size.browser.test.ts?import&browserv=1798434255562:47:71
+    at async http://127.0.0.1:23322/node_modules/.vite/vitest/ef98362b8a6b0c8cd804b0d227aa1ffeaba89786/deps/plugins.DPQHVT0p-fvszGaa0.js?v=c884a906:5247:20
+69 years during scroll ::
+["the years in the scroll of next, a turn, back",["September 2025",0],["September 2025"],"view months"]
+    at http://127.0.0.1:23322/workspaces/worktrees/g/packages/material-x/tests/date-picker/zz-probe-size.browser.test.ts?import&browserv=1798434255562:47:71
+    at async http://127.0.0.1:23322/node_modules/.vite/vitest/ef98362b8a6b0c8cd804b0d227aa1ffeaba89786/deps/plugins.DPQHVT0p-fvszGaa0.js?v=c884a906:5247:20
+70 narrow ::
+["toolbar","en-US","412x780","distance",48,"next from end",36,"name to previous target",96.77,"dialog scrolls sideways",false,"September 2025"]
+    at http://127.0.0.1:23322/workspaces/worktrees/g/packages/material-x/tests/date-picker/zz-probe-size.browser.test.ts?import&browserv=1798434255562:47:71
+    at async http://127.0.0.1:23322/node_modules/.vite/vitest/ef98362b8a6b0c8cd804b0d227aa1ffeaba89786/deps/plugins.DPQHVT0p-fvszGaa0.js?v=c884a906:5247:20
+71 narrow ::
+["toolbar","en-US","360x640","distance",48,"next from end",36,"name to previous target",96.77,"dialog scrolls sideways",false,"September 2025"]
+    at http://127.0.0.1:23322/workspaces/worktrees/g/packages/material-x/tests/date-picker/zz-probe-size.browser.test.ts?import&browserv=1798434255562:47:71
+    at async http://127.0.0.1:23322/node_modules/.vite/vitest/ef98362b8a6b0c8cd804b0d227aa1ffeaba89786/deps/plugins.DPQHVT0p-fvszGaa0.js?v=c884a906:5247:20
+72 narrow ::
+["toolbar","en-US","320x640","distance",48,"next from end",36,"name to previous target",56.77,"dialog scrolls sideways",false,"September 2025"]
+    at http://127.0.0.1:23322/workspaces/worktrees/g/packages/material-x/tests/date-picker/zz-probe-size.browser.test.ts?import&browserv=1798434255562:47:71
+    at async http://127.0.0.1:23322/node_modules/.vite/vitest/ef98362b8a6b0c8cd804b0d227aa1ffeaba89786/deps/plugins.DPQHVT0p-fvszGaa0.js?v=c884a906:5247:20
+73 narrow ::
+["toolbar","en-US","280x653","distance",48,"next from end",36,"name to previous target",16.77,"dialog scrolls sideways",false,"September 2025"]
+    at http://127.0.0.1:23322/workspaces/worktrees/g/packages/material-x/tests/date-picker/zz-probe-size.browser.test.ts?import&browserv=1798434255562:47:71
+    at async http://127.0.0.1:23322/node_modules/.vite/vitest/ef98362b8a6b0c8cd804b0d227aa1ffeaba89786/deps/plugins.DPQHVT0p-fvszGaa0.js?v=c884a906:5247:20
+74 narrow ::
+["toolbar","en-US","871x361","distance",48,"next from end",24,"name to previous target",96.77,"dialog scrolls sideways",false,"September 2025"]
+    at http://127.0.0.1:23322/workspaces/worktrees/g/packages/material-x/tests/date-picker/zz-probe-size.browser.test.ts?import&browserv=1798434255562:47:71
+    at async http://127.0.0.1:23322/node_modules/.vite/vitest/ef98362b8a6b0c8cd804b0d227aa1ffeaba89786/deps/plugins.DPQHVT0p-fvszGaa0.js?v=c884a906:5247:20
+75 narrow ::
+["toolbar","de","412x780","distance",48,"next from end",36,"name to previous target",96.77,"dialog scrolls sideways",false,"September 2025"]
+    at http://127.0.0.1:23322/workspaces/worktrees/g/packages/material-x/tests/date-picker/zz-probe-size.browser.test.ts?import&browserv=1798434255562:47:71
+    at async http://127.0.0.1:23322/node_modules/.vite/vitest/ef98362b8a6b0c8cd804b0d227aa1ffeaba89786/deps/plugins.DPQHVT0p-fvszGaa0.js?v=c884a906:5247:20
+76 narrow ::
+["toolbar","de","360x640","distance",48,"next from end",36,"name to previous target",96.77,"dialog scrolls sideways",false,"September 2025"]
+    at http://127.0.0.1:23322/workspaces/worktrees/g/packages/material-x/tests/date-picker/zz-probe-size.browser.test.ts?import&browserv=1798434255562:47:71
+    at async http://127.0.0.1:23322/node_modules/.vite/vitest/ef98362b8a6b0c8cd804b0d227aa1ffeaba89786/deps/plugins.DPQHVT0p-fvszGaa0.js?v=c884a906:5247:20
+77 narrow ::
+["toolbar","de","320x640","distance",48,"next from end",36,"name to previous target",56.77,"dialog scrolls sideways",false,"September 2025"]
+    at http://127.0.0.1:23322/workspaces/worktrees/g/packages/material-x/tests/date-picker/zz-probe-size.browser.test.ts?import&browserv=1798434255562:47:71
+    at async http://127.0.0.1:23322/node_modules/.vite/vitest/ef98362b8a6b0c8cd804b0d227aa1ffeaba89786/deps/plugins.DPQHVT0p-fvszGaa0.js?v=c884a906:5247:20
+78 narrow ::
+["toolbar","de","280x653","distance",48,"next from end",36,"name to previous target",16.77,"dialog scrolls sideways",false,"September 2025"]
+    at http://127.0.0.1:23322/workspaces/worktrees/g/packages/material-x/tests/date-picker/zz-probe-size.browser.test.ts?import&browserv=1798434255562:47:71
+    at async http://127.0.0.1:23322/node_modules/.vite/vitest/ef98362b8a6b0c8cd804b0d227aa1ffeaba89786/deps/plugins.DPQHVT0p-fvszGaa0.js?v=c884a906:5247:20
+79 narrow ::
+["toolbar","de","871x361","distance",48,"next from end",24,"name to previous target",96.77,"dialog scrolls sideways",false,"September 2025"]
+    at http://127.0.0.1:23322/workspaces/worktrees/g/packages/material-x/tests/date-picker/zz-probe-size.browser.test.ts?import&browserv=1798434255562:47:71
+    at async http://127.0.0.1:23322/node_modules/.vite/vitest/ef98362b8a6b0c8cd804b0d227aa1ffeaba89786/deps/plugins.DPQHVT0p-fvszGaa0.js?v=c884a906:5247:20
+80 narrow ::
+["toolbar","ru","412x780","distance",48,"next from end",36,"name to previous target",99,"dialog scrolls sideways",false,"сентябрь 2025 г."]
+    at http://127.0.0.1:23322/workspaces/worktrees/g/packages/material-x/tests/date-picker/zz-probe-size.browser.test.ts?import&browserv=1798434255562:47:71
+    at async http://127.0.0.1:23322/node_modules/.vite/vitest/ef98362b8a6b0c8cd804b0d227aa1ffeaba89786/deps/plugins.DPQHVT0p-fvszGaa0.js?v=c884a906:5247:20
+81 narrow ::
+["toolbar","ru","360x640","distance",48,"next from end",36,"name to previous target",99,"dialog scrolls sideways",false,"сентябрь 2025 г."]
+    at http://127.0.0.1:23322/workspaces/worktrees/g/packages/material-x/tests/date-picker/zz-probe-size.browser.test.ts?import&browserv=1798434255562:47:71
+    at async http://127.0.0.1:23322/node_modules/.vite/vitest/ef98362b8a6b0c8cd804b0d227aa1ffeaba89786/deps/plugins.DPQHVT0p-fvszGaa0.js?v=c884a906:5247:20
+82 narrow ::
+["toolbar","ru","320x640","distance",48,"next from end",36,"name to previous target",59,"dialog scrolls sideways",false,"сентябрь 2025 г."]
+    at http://127.0.0.1:23322/workspaces/worktrees/g/packages/material-x/tests/date-picker/zz-probe-size.browser.test.ts?import&browserv=1798434255562:47:71
+    at async http://127.0.0.1:23322/node_modules/.vite/vitest/ef98362b8a6b0c8cd804b0d227aa1ffeaba89786/deps/plugins.DPQHVT0p-fvszGaa0.js?v=c884a906:5247:20
+83 narrow ::
+["toolbar","ru","280x653","distance",48,"next from end",36,"name to previous target",19,"dialog scrolls sideways",false,"сентябрь 2025 г."]
+    at http://127.0.0.1:23322/workspaces/worktrees/g/packages/material-x/tests/date-picker/zz-probe-size.browser.test.ts?import&browserv=1798434255562:47:71
+    at async http://127.0.0.1:23322/node_modules/.vite/vitest/ef98362b8a6b0c8cd804b0d227aa1ffeaba89786/deps/plugins.DPQHVT0p-fvszGaa0.js?v=c884a906:5247:20
+84 narrow ::
+["toolbar","ru","871x361","distance",48,"next from end",24,"name to previous target",99,"dialog scrolls sideways",false,"сентябрь 2025 г."]
+    at http://127.0.0.1:23322/workspaces/worktrees/g/packages/material-x/tests/date-picker/zz-probe-size.browser.test.ts?import&browserv=1798434255562:47:71
+    at async http://127.0.0.1:23322/node_modules/.vite/vitest/ef98362b8a6b0c8cd804b0d227aa1ffeaba89786/deps/plugins.DPQHVT0p-fvszGaa0.js?v=c884a906:5247:20
+85 narrow ::
+["toolbar","el","412x780","distance",48,"next from end",36,"name to previous target",94.56,"dialog scrolls sideways",false,"Σεπτέμβριος 2025"]
+    at http://127.0.0.1:23322/workspaces/worktrees/g/packages/material-x/tests/date-picker/zz-probe-size.browser.test.ts?import&browserv=1798434255562:47:71
+    at async http://127.0.0.1:23322/node_modules/.vite/vitest/ef98362b8a6b0c8cd804b0d227aa1ffeaba89786/deps/plugins.DPQHVT0p-fvszGaa0.js?v=c884a906:5247:20
+86 narrow ::
+["toolbar","el","360x640","distance",48,"next from end",36,"name to previous target",94.56,"dialog scrolls sideways",false,"Σεπτέμβριος 2025"]
+    at http://127.0.0.1:23322/workspaces/worktrees/g/packages/material-x/tests/date-picker/zz-probe-size.browser.test.ts?import&browserv=1798434255562:47:71
+    at async http://127.0.0.1:23322/node_modules/.vite/vitest/ef98362b8a6b0c8cd804b0d227aa1ffeaba89786/deps/plugins.DPQHVT0p-fvszGaa0.js?v=c884a906:5247:20
+87 narrow ::
+["toolbar","el","320x640","distance",48,"next from end",36,"name to previous target",54.56,"dialog scrolls sideways",false,"Σεπτέμβριος 2025"]
+    at http://127.0.0.1:23322/workspaces/worktrees/g/packages/material-x/tests/date-picker/zz-probe-size.browser.test.ts?import&browserv=1798434255562:47:71
+    at async http://127.0.0.1:23322/node_modules/.vite/vitest/ef98362b8a6b0c8cd804b0d227aa1ffeaba89786/deps/plugins.DPQHVT0p-fvszGaa0.js?v=c884a906:5247:20
+88 narrow ::
+["toolbar","el","280x653","distance",48,"next from end",36,"name to previous target",14.56,"dialog scrolls sideways",false,"Σεπτέμβριος 2025"]
+    at http://127.0.0.1:23322/workspaces/worktrees/g/packages/material-x/tests/date-picker/zz-probe-size.browser.test.ts?import&browserv=1798434255562:47:71
+    at async http://127.0.0.1:23322/node_modules/.vite/vitest/ef98362b8a6b0c8cd804b0d227aa1ffeaba89786/deps/plugins.DPQHVT0p-fvszGaa0.js?v=c884a906:5247:20
+89 narrow ::
+["toolbar","el","871x361","distance",48,"next from end",24,"name to previous target",94.56,"dialog scrolls sideways",false,"Σεπτέμβριος 2025"]
+    at http://127.0.0.1:23322/workspaces/worktrees/g/packages/material-x/tests/date-picker/zz-probe-size.browser.test.ts?import&browserv=1798434255562:47:71
+    at async http://127.0.0.1:23322/node_modules/.vite/vitest/ef98362b8a6b0c8cd804b0d227aa1ffeaba89786/deps/plugins.DPQHVT0p-fvszGaa0.js?v=c884a906:5247:20
+90 narrow ::
+["toolbar","ka","412x780","distance",48,"next from end",36,"name to previous target",96.77,"dialog scrolls sideways",false,"September 2025"]
+    at http://127.0.0.1:23322/workspaces/worktrees/g/packages/material-x/tests/date-picker/zz-probe-size.browser.test.ts?import&browserv=1798434255562:47:71
+    at async http://127.0.0.1:23322/node_modules/.vite/vitest/ef98362b8a6b0c8cd804b0d227aa1ffeaba89786/deps/plugins.DPQHVT0p-fvszGaa0.js?v=c884a906:5247:20
+91 narrow ::
+["toolbar","ka","360x640","distance",48,"next from end",36,"name to previous target",96.77,"dialog scrolls sideways",false,"September 2025"]
+    at http://127.0.0.1:23322/workspaces/worktrees/g/packages/material-x/tests/date-picker/zz-probe-size.browser.test.ts?import&browserv=1798434255562:47:71
+    at async http://127.0.0.1:23322/node_modules/.vite/vitest/ef98362b8a6b0c8cd804b0d227aa1ffeaba89786/deps/plugins.DPQHVT0p-fvszGaa0.js?v=c884a906:5247:20
+92 narrow ::
+["toolbar","ka","320x640","distance",48,"next from end",36,"name to previous target",56.77,"dialog scrolls sideways",false,"September 2025"]
+    at http://127.0.0.1:23322/workspaces/worktrees/g/packages/material-x/tests/date-picker/zz-probe-size.browser.test.ts?import&browserv=1798434255562:47:71
+    at async http://127.0.0.1:23322/node_modules/.vite/vitest/ef98362b8a6b0c8cd804b0d227aa1ffeaba89786/deps/plugins.DPQHVT0p-fvszGaa0.js?v=c884a906:5247:20
+93 narrow ::
+["toolbar","ka","280x653","distance",48,"next from end",36,"name to previous target",16.77,"dialog scrolls sideways",false,"September 2025"]
+    at http://127.0.0.1:23322/workspaces/worktrees/g/packages/material-x/tests/date-picker/zz-probe-size.browser.test.ts?import&browserv=1798434255562:47:71
+    at async http://127.0.0.1:23322/node_modules/.vite/vitest/ef98362b8a6b0c8cd804b0d227aa1ffeaba89786/deps/plugins.DPQHVT0p-fvszGaa0.js?v=c884a906:5247:20
+94 narrow ::
+["toolbar","ka","871x361","distance",48,"next from end",24,"name to previous target",96.77,"dialog scrolls sideways",false,"September 2025"]
+    at http://127.0.0.1:23322/workspaces/worktrees/g/packages/material-x/tests/date-picker/zz-probe-size.browser.test.ts?import&browserv=1798434255562:47:71
+    at async http://127.0.0.1:23322/node_modules/.vite/vitest/ef98362b8a6b0c8cd804b0d227aa1ffeaba89786/deps/plugins.DPQHVT0p-fvszGaa0.js?v=c884a906:5247:20
+95 narrow ::
+["toolbar","ta","412x780","distance",48,"next from end",36,"name to previous target",104.48,"dialog scrolls sideways",false,"செப்டம்பர் 2025"]
+    at http://127.0.0.1:23322/workspaces/worktrees/g/packages/material-x/tests/date-picker/zz-probe-size.browser.test.ts?import&browserv=1798434255562:47:71
+    at async http://127.0.0.1:23322/node_modules/.vite/vitest/ef98362b8a6b0c8cd804b0d227aa1ffeaba89786/deps/plugins.DPQHVT0p-fvszGaa0.js?v=c884a906:5247:20
+96 narrow ::
+["toolbar","ta","360x640","distance",48,"next from end",36,"name to previous target",104.48,"dialog scrolls sideways",false,"செப்டம்பர் 2025"]
+    at http://127.0.0.1:23322/workspaces/worktrees/g/packages/material-x/tests/date-picker/zz-probe-size.browser.test.ts?import&browserv=1798434255562:47:71
+    at async http://127.0.0.1:23322/node_modules/.vite/vitest/ef98362b8a6b0c8cd804b0d227aa1ffeaba89786/deps/plugins.DPQHVT0p-fvszGaa0.js?v=c884a906:5247:20
+97 narrow ::
+["toolbar","ta","320x640","distance",48,"next from end",36,"name to previous target",64.48,"dialog scrolls sideways",false,"செப்டம்பர் 2025"]
+    at http://127.0.0.1:23322/workspaces/worktrees/g/packages/material-x/tests/date-picker/zz-probe-size.browser.test.ts?import&browserv=1798434255562:47:71
+    at async http://127.0.0.1:23322/node_modules/.vite/vitest/ef98362b8a6b0c8cd804b0d227aa1ffeaba89786/deps/plugins.DPQHVT0p-fvszGaa0.js?v=c884a906:5247:20
+98 narrow ::
+["toolbar","ta","280x653","distance",48,"next from end",36,"name to previous target",24.48,"dialog scrolls sideways",false,"செப்டம்பர் 2025"]
+    at http://127.0.0.1:23322/workspaces/worktrees/g/packages/material-x/tests/date-picker/zz-probe-size.browser.test.ts?import&browserv=1798434255562:47:71
+    at async http://127.0.0.1:23322/node_modules/.vite/vitest/ef98362b8a6b0c8cd804b0d227aa1ffeaba89786/deps/plugins.DPQHVT0p-fvszGaa0.js?v=c884a906:5247:20
+99 narrow ::
+["toolbar","ta","871x361","distance",48,"next from end",24,"name to previous target",104.48,"dialog scrolls sideways",false,"செப்டம்பர் 2025"]
+    at http://127.0.0.1:23322/workspaces/worktrees/g/packages/material-x/tests/date-picker/zz-probe-size.browser.test.ts?import&browserv=1798434255562:47:71
+    at async http://127.0.0.1:23322/node_modules/.vite/vitest/ef98362b8a6b0c8cd804b0d227aa1ffeaba89786/deps/plugins.DPQHVT0p-fvszGaa0.js?v=c884a906:5247:20
+100 narrow ::
+["toolbar","hy","412x780","distance",48,"next from end",36,"name to previous target",96.77,"dialog scrolls sideways",false,"September 2025"]
+    at http://127.0.0.1:23322/workspaces/worktrees/g/packages/material-x/tests/date-picker/zz-probe-size.browser.test.ts?import&browserv=1798434255562:47:71
+    at async http://127.0.0.1:23322/node_modules/.vite/vitest/ef98362b8a6b0c8cd804b0d227aa1ffeaba89786/deps/plugins.DPQHVT0p-fvszGaa0.js?v=c884a906:5247:20
+101 narrow ::
+["toolbar","hy","360x640","distance",48,"next from end",36,"name to previous target",96.77,"dialog scrolls sideways",false,"September 2025"]
+    at http://127.0.0.1:23322/workspaces/worktrees/g/packages/material-x/tests/date-picker/zz-probe-size.browser.test.ts?import&browserv=1798434255562:47:71
+    at async http://127.0.0.1:23322/node_modules/.vite/vitest/ef98362b8a6b0c8cd804b0d227aa1ffeaba89786/deps/plugins.DPQHVT0p-fvszGaa0.js?v=c884a906:5247:20
+102 narrow ::
+["toolbar","hy","320x640","distance",48,"next from end",36,"name to previous target",56.77,"dialog scrolls sideways",false,"September 2025"]
+    at http://127.0.0.1:23322/workspaces/worktrees/g/packages/material-x/tests/date-picker/zz-probe-size.browser.test.ts?import&browserv=1798434255562:47:71
+    at async http://127.0.0.1:23322/node_modules/.vite/vitest/ef98362b8a6b0c8cd804b0d227aa1ffeaba89786/deps/plugins.DPQHVT0p-fvszGaa0.js?v=c884a906:5247:20
+103 narrow ::
+["toolbar","hy","280x653","distance",48,"next from end",36,"name to previous target",16.77,"dialog scrolls sideways",false,"September 2025"]
+    at http://127.0.0.1:23322/workspaces/worktrees/g/packages/material-x/tests/date-picker/zz-probe-size.browser.test.ts?import&browserv=1798434255562:47:71
+    at async http://127.0.0.1:23322/node_modules/.vite/vitest/ef98362b8a6b0c8cd804b0d227aa1ffeaba89786/deps/plugins.DPQHVT0p-fvszGaa0.js?v=c884a906:5247:20
+104 narrow ::
+["toolbar","hy","871x361","distance",48,"next from end",24,"name to previous target",96.77,"dialog scrolls sideways",false,"September 2025"]
+    at http://127.0.0.1:23322/workspaces/worktrees/g/packages/material-x/tests/date-picker/zz-probe-size.browser.test.ts?import&browserv=1798434255562:47:71
+    at async http://127.0.0.1:23322/node_modules/.vite/vitest/ef98362b8a6b0c8cd804b0d227aa1ffeaba89786/deps/plugins.DPQHVT0p-fvszGaa0.js?v=c884a906:5247:20
+105 narrow ::
+["toolbar","fa","412x780","distance",48,"next from end",36,"name to previous target",138.13,"dialog scrolls sideways",false,"۱۴۰۴ شهریور"]
+    at http://127.0.0.1:23322/workspaces/worktrees/g/packages/material-x/tests/date-picker/zz-probe-size.browser.test.ts?import&browserv=1798434255562:47:71
+    at async http://127.0.0.1:23322/node_modules/.vite/vitest/ef98362b8a6b0c8cd804b0d227aa1ffeaba89786/deps/plugins.DPQHVT0p-fvszGaa0.js?v=c884a906:5247:20
+106 narrow ::
+["toolbar","fa","360x640","distance",48,"next from end",36,"name to previous target",138.13,"dialog scrolls sideways",false,"۱۴۰۴ شهریور"]
+    at http://127.0.0.1:23322/workspaces/worktrees/g/packages/material-x/tests/date-picker/zz-probe-size.browser.test.ts?import&browserv=1798434255562:47:71
+    at async http://127.0.0.1:23322/node_modules/.vite/vitest/ef98362b8a6b0c8cd804b0d227aa1ffeaba89786/deps/plugins.DPQHVT0p-fvszGaa0.js?v=c884a906:5247:20
+107 narrow ::
+["toolbar","fa","320x640","distance",48,"next from end",36,"name to previous target",98.13,"dialog scrolls sideways",false,"۱۴۰۴ شهریور"]
+    at http://127.0.0.1:23322/workspaces/worktrees/g/packages/material-x/tests/date-picker/zz-probe-size.browser.test.ts?import&browserv=1798434255562:47:71
+    at async http://127.0.0.1:23322/node_modules/.vite/vitest/ef98362b8a6b0c8cd804b0d227aa1ffeaba89786/deps/plugins.DPQHVT0p-fvszGaa0.js?v=c884a906:5247:20
+108 narrow ::
+["toolbar","fa","280x653","distance",48,"next from end",36,"name to previous target",58.13,"dialog scrolls sideways",false,"۱۴۰۴ شهریور"]
+    at http://127.0.0.1:23322/workspaces/worktrees/g/packages/material-x/tests/date-picker/zz-probe-size.browser.test.ts?import&browserv=1798434255562:47:71
+    at async http://127.0.0.1:23322/node_modules/.vite/vitest/ef98362b8a6b0c8cd804b0d227aa1ffeaba89786/deps/plugins.DPQHVT0p-fvszGaa0.js?v=c884a906:5247:20
+109 narrow ::
+["toolbar","fa","871x361","distance",48,"next from end",24,"name to previous target",138.13,"dialog scrolls sideways",false,"۱۴۰۴ شهریور"]
+    at http://127.0.0.1:23322/workspaces/worktrees/g/packages/material-x/tests/date-picker/zz-probe-size.browser.test.ts?import&browserv=1798434255562:47:71
+    at async http://127.0.0.1:23322/node_modules/.vite/vitest/ef98362b8a6b0c8cd804b0d227aa1ffeaba89786/deps/plugins.DPQHVT0p-fvszGaa0.js?v=c884a906:5247:20
+
+# The color of OK in the row input-error, by ../probes/ripple-2.browser.test.ts.txt
+The pixel 8px inside its start edge: plain, hovered, after the row's press and its settle (from and to, in ms after the release), and a second later. In the image of #1179 it is 204/209/189.
+reads ::
+["plain","232/233/222","hovered","219/222/207","pressed, as the row","204/209/189",53.80000000074506,157.80000000074506,"a second later","219/222/207"]
+["plain","232/233/222","hovered","219/222/207","pressed, as the row","204/209/189",46,128,"a second later","219/222/207"]
+["plain","232/233/222","hovered","219/222/207","pressed, as the row","204/209/189",45.30000000074506,145.30000000074506,"a second later","219/222/207"]
+["plain","232/233/222","hovered","219/222/207","pressed, as the row","204/209/189",52.400000002235174,174.40000000223517,"a second later","219/222/207"]

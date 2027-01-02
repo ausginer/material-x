@@ -1,0 +1,40 @@
+const out: string[] = [];
+
+import { expect, it } from 'vitest';
+import { useAttributes } from '../src/controllers/useAttributes.ts';
+import { useRovingTabindex } from '../src/controllers/useRovingTabindex.ts';
+import { useDisableableLinkable, useLinkable } from '../src/traits/linkable.ts';
+import { AttributeClaimer } from '../src/utils/AttributeClaimer.ts';
+import { host as createHost } from './browser.ts';
+const task = () => new Promise((done) => { setTimeout(done, 20); });
+it('applyTabStop: an element that leaves keeps its tabindex', async () => {
+  const a = document.createElement('button'); const b = document.createElement('button');
+  a.setAttribute('tabindex', '5'); b.setAttribute('tabindex', '5');
+  let items = [a, b];
+  for (const own of [false, true]) {
+    a.setAttribute('tabindex', '5'); items = [a, b]; let update!: () => void;
+    const host = createHost((host) => { host.attachShadow({ mode: 'open' }).append(document.createElement('slot')); update = useRovingTabindex(host, () => items, own ? { applyTabStop: (i, s) => { i.tabIndex = s ? 0 : -1; } } : {}); });
+    host.append(a, b); document.body.append(host); await task();
+    items = [b]; update(); await task();
+    out.push(['applyTabStop', own, 'tabindex of the element that left:', a.getAttribute('tabindex')].join(' '));
+  }
+});
+it('claimer: a removal by the owner', async () => {
+  const el = document.createElement('span'); const c = new AttributeClaimer(el);
+  c.set({ role: 'button' }); await task(); el.removeAttribute('role'); await task(); const removed = el.getAttribute('role');
+  c.set({ role: 'button' }); out.push(['after the owner removed it:', removed, 'after the next set:', el.getAttribute('role')].join(' '));
+});
+it('linkable order', () => {
+  for (const first of ['useLinkable', 'useDisableableLinkable']) {
+    const anchor = document.createElement('a'); anchor.textContent = 'x';
+    const host = createHost((host) => { host.attachShadow({ mode: 'open' }).append(anchor);
+      let set: (d: boolean) => void;
+      if (first === 'useLinkable') { useLinkable(host, anchor); set = useDisableableLinkable(host, anchor); } else { set = useDisableableLinkable(host, anchor); useLinkable(host, anchor); }
+      useAttributes(host, { disabled: (_, v) => set(v !== null) });
+    }, { observed: ['href', 'target', 'disabled'] });
+    document.body.append(host); host.setAttribute('disabled', ''); host.setAttribute('href', '#later'); anchor.focus();
+    out.push(['first', first, anchor.outerHTML, 'focused:', host.shadowRoot!.activeElement === anchor].join(' '));
+  }
+});
+
+it('print', () => { expect(out).toEqual([]); });

@@ -7,7 +7,7 @@ This is a copy. The official page wins wherever this copy differs. Official page
 - Guidelines: <https://m3.material.io/components/split-button/guidelines>
 - Accessibility: <https://m3.material.io/components/split-button/accessibility>
 
-Material Design 3 content by Google LLC, from the official pages above, under CC BY 4.0 (<https://creativecommons.org/licenses/by/4.0/>). Modified: converted to Markdown, without the site's chrome, images and baseline content, and with token values from tproc's store at its release ⟨2026-12-01_23-50-07⟩. This project isn't affiliated with, sponsored by or endorsed by Google. Page release 2026-12-17_12-20-16, pulled on 2026-12-30.
+Material Design 3 content by Google LLC, from the official pages above, under CC BY 4.0 (<https://creativecommons.org/licenses/by/4.0/>). Modified: converted to Markdown, without the site's chrome, images and baseline content, and with token values from tproc's store at its release ⟨2026-12-17_12-20-16⟩. This project isn't affiliated with, sponsored by or endorsed by Google. Page release 2026-12-17_12-20-16, pulled on 2026-12-30.
 
 Left out of this copy:
 
@@ -90,7 +90,7 @@ Split buttons have the same five recommended sizes as label and icon buttons
 Use the table's menu to select a token set. Split button token sets are organized by size. [Learn about design tokens](../foundations/design-tokens.md#overview)
 
 <!-- m3-spec:tokens {"type":"TOKEN_TABLE","componentId":"624e8f2da4007fc8","sets":["Split button - Size - Xsmall","Split button - Size - Small","Split button - Size - Medium","Split button - Size - Large","Split button - Size - Xlarge"]} -->
-Token values from tproc's store at release 2026-12-01_23-50-07, in the rendered context.
+Token values from tproc's store at release 2026-12-17_12-20-16, in the rendered context.
 
 **Split button - Size - Xsmall** (`md.comp.split-button.xsmall`)
 
@@ -230,7 +230,7 @@ A: Unselected, B: Selected trailing icon
 <!-- /m3-spec:row -->
 
 <!-- m3-spec:tokens {"type":"TOKEN_TABLE","componentId":"624e8f2da4007fc8","sets":["Button - Color - Elevated","Button - Color - Filled","Button - Color - Tonal","Button - Color - Outlined"]} -->
-Token values from tproc's store at release 2026-12-01_23-50-07, in the rendered context.
+Token values from tproc's store at release 2026-12-17_12-20-16, in the rendered context.
 
 **Button - Color - Elevated** (`md.comp.button.elevated`)
 

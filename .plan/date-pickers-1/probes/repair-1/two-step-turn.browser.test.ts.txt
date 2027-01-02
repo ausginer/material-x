@@ -1,0 +1,29 @@
+
+import { expect, it } from 'vitest';
+import { page } from 'vitest/browser';
+import { nextFrame } from '../browser.ts';
+import { LOW, PHONE, monthName, nativeButton, openPicker, part } from './modal-date-picker.fixtures.ts';
+it('steps', async () => {
+  const out: unknown[] = [];
+  for (const [name, a, mid, b] of [
+    ['up-h-first', LOW, [871, 780], PHONE], ['up-w-first', LOW, [412, 361], PHONE],
+    ['side-h-first', PHONE, [412, 361], LOW], ['side-w-first', PHONE, [871, 780], LOW],
+    ['narrow', [412,780], [412,700], [330,700]], ['wide', [330,700],[330,760],[412,760]],
+  ] as const) for (const gap of [1, 2, 6]) for (let r = 0; r < 2; r += 1) {
+    const p = await openPicker({ attributes: { value: '2025-08-17' }, window: a as any });
+    const s = part(p, '.months'); const f = window.frameElement as HTMLElement;
+    await nextFrame(); await nextFrame();
+    nativeButton(p, '.next').click(); await nextFrame();
+    const old = f.style.cssText;
+    f.style.width = mid[0] + 'px'; f.style.height = mid[1] + 'px';
+    const size1 = [innerWidth, innerHeight];
+    for (let i = 0; i < gap; i += 1) await nextFrame();
+    f.style.width = b[0] + 'px'; f.style.height = b[1] + 'px';
+    await nextFrame(); await nextFrame();
+    const at = Math.round(s.scrollLeft / s.clientWidth * 100) / 100;
+    for (let i = 0; i < 50; i += 1) await nextFrame();
+    out.push([name, gap, size1.join('x'), innerWidth + 'x' + innerHeight, s.clientWidth, at, monthName(p)]);
+    f.style.cssText = old; p.host.remove(); p.opener.remove();
+  }
+  expect(0, 'PROBE ' + out.map((l) => JSON.stringify(l)).join('\n')).toBe(1);
+}, 120000);

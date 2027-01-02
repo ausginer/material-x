@@ -1,0 +1,158 @@
+The provisional form that the readings of repair 3 use, over d667c5075. It shows that the properties can be met. It is not the design.
+
+diff --git a/packages/material-x/src/date-picker/hooks/useDateDialog.ts b/packages/material-x/src/date-picker/hooks/useDateDialog.ts
+index e7eafc71f..ddb5b9948 100644
+--- a/packages/material-x/src/date-picker/hooks/useDateDialog.ts
++++ b/packages/material-x/src/date-picker/hooks/useDateDialog.ts
+@@ -181,6 +181,7 @@ export function useDateDialog(
+ 
+   const pool = useScrollPool(host, scroller, months, {
+     horizontal: true,
++    rowSize: 360,
+     getCount: () => getLastRow() + 1,
+     render(month, index) {
+       grid.render(month, getFirstMonth().add({ months: index }));
+diff --git a/packages/material-x/src/date-picker/hooks/useScrollPool.ts b/packages/material-x/src/date-picker/hooks/useScrollPool.ts
+index fca8e4ee3..c2d6e8043 100644
+--- a/packages/material-x/src/date-picker/hooks/useScrollPool.ts
++++ b/packages/material-x/src/date-picker/hooks/useScrollPool.ts
+@@ -1,4 +1,3 @@
+-import { useResizeObserver } from '@ydinjs/core/controllers/useResizeObserver.js';
+ import type { ControlledElement } from '@ydinjs/core/element.js';
+ 
+ export type ScrollPoolOptions = Readonly<{
+@@ -67,7 +66,7 @@ export function useScrollPool(
+   /** The row that a smooth scroll goes to, while it runs. */
+   let target: number | null = null;
+ 
+-  const getRowSize = () => (horizontal ? scroller.clientWidth : rowSize);
++  const getRowSize = () => rowSize;
+   const getPosition = () =>
+     Math.abs(horizontal ? scroller.scrollLeft : scroller.scrollTop) /
+     (getRowSize() || 1);
+@@ -144,6 +143,7 @@ export function useScrollPool(
+       behavior: isSmooth ? 'smooth' : 'instant',
+     });
+     show(row, false, hadFocus);
++    if (isSmooth) watch();
+   };
+ 
+   scroller.addEventListener('scroll', () => {
+@@ -169,58 +169,36 @@ export function useScrollPool(
+     }
+   });
+ 
+-  scroller.addEventListener('scrollend', () => {
+-    if (!scroller.classList.contains('free')) {
+-      return;
+-    }
+-
+-    const position = getPosition();
+-
+-    if (target !== null && Math.abs(position - target) < 0.02) {
+-      target = null;
+-      scroller.classList.remove('free');
+-    } else {
+-      // The user took the scroll over, or something else ended it.
+-      scrollTo(target ?? Math.round(position), 'smooth');
+-    }
+-  });
++  let touches = 0;
++  let isWatched = false;
++  const watch = () => {
++    if (isWatched) return;
++    isWatched = true;
++    let last = NaN;
++    let since = 0;
++    const step = (now: number) => {
++      if (!scroller.classList.contains('free')) { isWatched = false; return; }
++      if (!scroller.clientHeight) { target = null; scroller.classList.remove('free'); isWatched = false; return; }
++      const position = getPosition();
++      if (position !== last || touches) { last = position; since = now; }
++      else if (now - since >= 100) {
++        const row = target ?? Math.round(position);
++        if (Math.abs(position - row) < 0.02) { target = null; scroller.classList.remove('free'); isWatched = false; return; }
++        last = NaN;
++        scrollTo(row, 'smooth');
++      }
++      requestAnimationFrame(step);
++    };
++    requestAnimationFrame(step);
++  };
+ 
+   // The user's own scroll replaces the one that code started.
+   const release = () => {
+     target = null;
+   };
+ 
+-  // A new width moves every column, and the scroll position stays in pixels. A
+-  // smooth scroll goes on to the old place of its row, and Firefox can snap to
+-  // another row. A new height alone moves no column, so the user's own scroll
+-  // goes on. The observer runs before the new size is painted.
+-  if (horizontal) {
+-    /** The width of a row when the container was last drawn. */
+-    let width = 0;
+-
+-    useResizeObserver(
+-      host,
+-      () => {
+-        const size = getRowSize();
+-
+-        // A container that isn't drawn has no place for a row, and the caller
+-        // may have no rows yet.
+-        if (!size) {
+-          return;
+-        }
+-
+-        if (size !== width || target !== null) {
+-          scrollTo(target ?? shown, 'instant');
+-        }
+-
+-        width = size;
+-      },
+-      {},
+-      [scroller],
+-    );
+-  }
+-
+-  scroller.addEventListener('wheel', release, { passive: true });
++  scroller.addEventListener('wheel', (e) => { if (e.deltaX) release(); }, { passive: true });
++  for (const n of ['touchstart', 'touchend', 'touchcancel'] as const) scroller.addEventListener(n, (e) => { touches = e.touches.length; }, { passive: true });
+   scroller.addEventListener('touchstart', release, { passive: true });
+ 
+   return {
+diff --git a/packages/material-x/src/date-picker/styles/main.styles.css b/packages/material-x/src/date-picker/styles/main.styles.css
+index 1e40eb5d3..42b0ccbe0 100644
+--- a/packages/material-x/src/date-picker/styles/main.styles.css
++++ b/packages/material-x/src/date-picker/styles/main.styles.css
+@@ -205,7 +205,13 @@
+  * every month, and an element stands at the place of the month that it
+  * shows. */
+ .months {
++  --_pitch: 360px;
++
+   container-type: inline-size;
++  box-sizing: border-box;
++  inline-size: 100%;
++  max-inline-size: 360px;
++  justify-self: center;
+   block-size: var(--_month-size);
+   overflow: auto hidden;
+   overscroll-behavior: contain;
+@@ -218,14 +224,14 @@
+ 
+   .track {
+     block-size: 100%;
+-    inline-size: calc(var(--_rows) * 100cqi);
++    inline-size: calc((var(--_rows) - 1) * var(--_pitch) + 100cqi);
+   }
+ }
+ 
+ .month {
+   position: absolute;
+   inset-block: 0;
+-  inset-inline-start: calc(var(--_row) * 100cqi);
++  inset-inline-start: calc(var(--_row) * var(--_pitch));
+   box-sizing: border-box;
+   inline-size: 100cqi;
+   padding-inline: 12px;

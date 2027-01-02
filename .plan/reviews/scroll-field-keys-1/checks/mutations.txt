@@ -1,0 +1,149 @@
+# Mutations of useScrolling.ts at 62a2fba95, and the rows of "Many quick keys" and "A key while the field still scrolls"
+# that fail. M1 to M9 are the implementer's, R1 is the reviewer's. One engine at a time. The runner cuts long titles.
+
+chromium none: Tests  11 passed | 140 skipped (151)
+
+chromium M1, the older scroll is never waited for: Tests  5 failed | 6 passed | 140 skipped (151)
+  should keep its number while the user's scroll goes on before it turns back
+  should keep its number while the field's own way goes on before it turns back
+  should end on 50 after a scroll that goes on beyond its number and rests at 50
+  should end on 50 after a scroll that goes on beyond its number and rests at 50.25
+  should follow a scroll at once that goes on after the older one turned…
+
+chromium M2, a scroll that rests beyond is dropped: Tests  2 failed | 9 passed | 140 skipped (151)
+  should end on 50 after a scroll that goes on beyond its number and rests at 50
+  should end on 50 after a scroll that goes on beyond its number and rests at 50.25
+
+chromium M3, an event without a move counts as a turn: Tests  4 failed | 7 passed | 140 skipped (151)
+  should keep its number while the user's scroll goes on before it turns back
+  should keep its number while the field's own way goes on before it turns back
+  should end on 50 after a scroll that goes on beyond its number and rests at 50
+  should end on 50 after a scroll that goes on beyond its number and rests at 50.25
+
+chromium M4, the move before the key counts: Tests  1 failed | 10 passed | 140 skipped (151)
+  should go to its number when the browser drops the scroll to it
+
+chromium M5, a finger that is down is waited for: Tests  1 failed | 10 passed | 140 skipped (151)
+  should follow a finger that stays down, at once
+
+chromium M6, only the field's own way is waited for: Tests  4 failed | 7 passed | 140 skipped (151)
+  should keep its number while the user's scroll goes on before it turns back
+  should end on 50 after a scroll that goes on beyond its number and rests at 50
+  should end on 50 after a scroll that goes on beyond its number and rests at 50.25
+  should follow a scroll at once that goes on after the older one turned…
+
+chromium M7, the resting number is not taken: Tests  1 failed | 10 passed | 140 skipped (151)
+  should end on 50 after a scroll that goes on beyond its number and rests at 50
+
+chromium M8, the wait goes on after the turn: Tests  3 failed | 8 passed | 140 skipped (151)
+  should follow a scroll at once that goes on after the older one turned…
+  should follow a scroll at once that begins after a key at rest
+  should follow a finger that stays down, at once
+
+chromium M9, the way out counts in the distance: Tests  5 failed | 6 passed | 140 skipped (151)
+  should keep its number while the user's scroll goes on before it turns back
+  should keep its number while the field's own way goes on before it turns back
+  should end on 50 after a scroll that goes on beyond its number and rests at 50
+  should end on 50 after a scroll that goes on beyond its number and rests at 50.25
+  should follow a scroll at once that goes on after the older one turned…
+
+chromium R1, isMoving is read after place, as the comment warns: Tests  11 passed | 140 skipped (151)
+
+firefox none: Tests  11 passed | 138 skipped (149)
+
+firefox M1, the older scroll is never waited for: Tests  6 failed | 5 passed | 138 skipped (149)
+  should end on the number of one key that turns back
+  should keep its number while the user's scroll goes on before it turns back
+  should keep its number while the field's own way goes on before it turns back
+  should end on 50 after a scroll that goes on beyond its number and rests at 50
+  should end on 50 after a scroll that goes on beyond its number and rests at 50.25
+  should follow a scroll at once that goes on after the older one turned…
+
+firefox M2, a scroll that rests beyond is dropped: Tests  2 failed | 9 passed | 138 skipped (149)
+  should end on 50 after a scroll that goes on beyond its number and rests at 50
+  should end on 50 after a scroll that goes on beyond its number and rests at 50.25
+
+firefox M3, an event without a move counts as a turn: Tests  4 failed | 7 passed | 138 skipped (149)
+  should keep its number while the user's scroll goes on before it turns back
+  should keep its number while the field's own way goes on before it turns back
+  should end on 50 after a scroll that goes on beyond its number and rests at 50
+  should end on 50 after a scroll that goes on beyond its number and rests at 50.25
+
+firefox M4, the move before the key counts: Tests  1 failed | 10 passed | 138 skipped (149)
+  should go to its number when the browser drops the scroll to it
+
+firefox M5, a finger that is down is waited for: Tests  1 failed | 10 passed | 138 skipped (149)
+  should follow a finger that stays down, at once
+
+firefox M6, only the field's own way is waited for: Tests  4 failed | 7 passed | 138 skipped (149)
+  should keep its number while the user's scroll goes on before it turns back
+  should end on 50 after a scroll that goes on beyond its number and rests at 50
+  should end on 50 after a scroll that goes on beyond its number and rests at 50.25
+  should follow a scroll at once that goes on after the older one turned…
+
+firefox M7, the resting number is not taken: Tests  1 failed | 10 passed | 138 skipped (149)
+  should end on 50 after a scroll that goes on beyond its number and rests at 50
+
+firefox M8, the wait goes on after the turn: Tests  3 failed | 8 passed | 138 skipped (149)
+  should follow a scroll at once that goes on after the older one turned…
+  should follow a scroll at once that begins after a key at rest
+  should follow a finger that stays down, at once
+
+firefox M9, the way out counts in the distance: Tests  7 failed | 4 passed | 138 skipped (149)
+  should follow a turn back in the middle of its way
+  should end on the number of one key that turns back
+  should keep its number while the user's scroll goes on before it turns back
+  should keep its number while the field's own way goes on before it turns back
+  should end on 50 after a scroll that goes on beyond its number and rests at 50
+  should end on 50 after a scroll that goes on beyond its number and rests at 50.25
+  should follow a scroll at once that goes on after the older one turned…
+
+firefox R1, isMoving is read after place, as the comment warns: Tests  11 passed | 138 skipped (149)
+
+webkit none: Tests  11 passed | 136 skipped (147)
+
+webkit M1, the older scroll is never waited for: Tests  5 failed | 6 passed | 136 skipped (147)
+  should keep its number while the user's scroll goes on before it turns back
+  should keep its number while the field's own way goes on before it turns back
+  should end on 50 after a scroll that goes on beyond its number and rests at 50
+  should end on 50 after a scroll that goes on beyond its number and rests at 50.25
+  should follow a scroll at once that goes on after the older one turned…
+
+webkit M2, a scroll that rests beyond is dropped: Tests  2 failed | 9 passed | 136 skipped (147)
+  should end on 50 after a scroll that goes on beyond its number and rests at 50
+  should end on 50 after a scroll that goes on beyond its number and rests at 50.25
+
+webkit M3, an event without a move counts as a turn: Tests  4 failed | 7 passed | 136 skipped (147)
+  should keep its number while the user's scroll goes on before it turns back
+  should keep its number while the field's own way goes on before it turns back
+  should end on 50 after a scroll that goes on beyond its number and rests at 50
+  should end on 50 after a scroll that goes on beyond its number and rests at 50.25
+
+webkit M4, the move before the key counts: Tests  1 failed | 10 passed | 136 skipped (147)
+  should go to its number when the browser drops the scroll to it
+
+webkit M5, a finger that is down is waited for: Tests  1 failed | 10 passed | 136 skipped (147)
+  should follow a finger that stays down, at once
+
+webkit M6, only the field's own way is waited for: Tests  4 failed | 7 passed | 136 skipped (147)
+  should keep its number while the user's scroll goes on before it turns back
+  should end on 50 after a scroll that goes on beyond its number and rests at 50
+  should end on 50 after a scroll that goes on beyond its number and rests at 50.25
+  should follow a scroll at once that goes on after the older one turned…
+
+webkit M7, the resting number is not taken: Tests  1 failed | 10 passed | 136 skipped (147)
+  should end on 50 after a scroll that goes on beyond its number and rests at 50
+
+webkit M8, the wait goes on after the turn: Tests  3 failed | 8 passed | 136 skipped (147)
+  should follow a scroll at once that goes on after the older one turned…
+  should follow a scroll at once that begins after a key at rest
+  should follow a finger that stays down, at once
+
+webkit M9, the way out counts in the distance: Tests  5 failed | 6 passed | 136 skipped (147)
+  should keep its number while the user's scroll goes on before it turns back
+  should keep its number while the field's own way goes on before it turns back
+  should end on 50 after a scroll that goes on beyond its number and rests at 50
+  should end on 50 after a scroll that goes on beyond its number and rests at 50.25
+  should follow a scroll at once that goes on after the older one turned…
+
+webkit R1, isMoving is read after place, as the comment warns: Tests  11 passed | 136 skipped (147)

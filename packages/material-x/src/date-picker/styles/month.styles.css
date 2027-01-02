@@ -1,0 +1,156 @@
+/*
+ * A month: a row of weekdays over six weeks of days. A day is a cell of the
+ * grid, edge to edge with the next one, so the whole cell takes a press. Its
+ * circle is drawn by `::after`, with the selection and the state layer. A
+ * press is drawn by the ripple beside the months.
+ */
+.weekdays,
+.week {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+}
+
+.week[hidden] {
+  display: none;
+}
+
+.weekday,
+.day {
+  line-height: var(--_day-size);
+  text-align: center;
+}
+
+.weekday {
+  color: var(--_weekdays-label-text-color);
+  font-family: var(--_weekdays-label-text-font);
+  font-size: var(--_weekdays-label-text-size);
+  font-weight: var(--_weekdays-label-text-weight);
+  letter-spacing: var(--_weekdays-label-text-tracking);
+}
+
+.day {
+  --_state-color: var(--_date-unselected-hover-state-layer-color);
+  --_day-color: var(--_date-unselected-label-text-color);
+  --_day-circle-size: min(var(--_date-state-layer-height), var(--_day-size));
+
+  position: relative;
+  isolation: isolate;
+  block-size: var(--_day-size);
+  outline: none;
+  color: var(--_day-color);
+  font-family: var(--_date-label-text-font);
+  font-size: var(--_date-label-text-size);
+  font-weight: var(--_date-label-text-weight);
+  letter-spacing: var(--_date-label-text-tracking);
+  cursor: pointer;
+  user-select: none;
+
+  &::after {
+    --_day-state-layer: color-mix(
+      in srgb,
+      var(--_state-color) calc(var(--_day-state-opacity, 0) * 100%),
+      transparent
+    );
+
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset-block: calc((100% - var(--_day-circle-size)) / 2);
+    inset-inline: calc((100% - var(--_day-circle-size)) / 2);
+    border-radius: 50%;
+    box-sizing: border-box;
+    background-image: linear-gradient(
+      var(--_day-state-layer),
+      var(--_day-state-layer)
+    );
+  }
+
+  /* A cell beside the month. */
+  &.outside {
+    pointer-events: none;
+
+    &::after {
+      content: none;
+    }
+  }
+
+  &[aria-current] {
+    --_state-color: var(--_date-today-hover-state-layer-color);
+    --_day-color: var(--_date-today-label-text-color);
+
+    &::after {
+      border: var(--_date-today-container-outline-width) solid
+        var(--_date-today-container-outline-color);
+    }
+  }
+
+  &[aria-selected='true'] {
+    --_state-color: var(--_date-selected-hover-state-layer-color);
+    --_day-color: var(--_date-selected-label-text-color);
+
+    &::after {
+      background-color: var(--_date-selected-container-color);
+    }
+  }
+
+  /* Material draws no disabled date, so it has the opacity of Material's other
+   * disabled content. The color is the enabled day's, because `currentColor`
+   * would be the inherited one here. */
+  &[aria-disabled] {
+    color: color-mix(in srgb, var(--_day-color) 38%, transparent);
+    cursor: default;
+  }
+
+  &:not([aria-disabled]) {
+    &:hover {
+      --_day-state-opacity: var(--_date-hover-state-layer-opacity);
+    }
+
+    &:focus-visible {
+      --_day-state-opacity: var(--_date-focus-state-layer-opacity);
+    }
+  }
+
+  &:focus-visible::after {
+    outline: var(--_focus-indicator-thickness) solid
+      var(--_focus-indicator-color);
+    /* Inside the cell, because the scroll container clips. */
+    outline-offset: calc(
+      (var(--_day-size) - var(--_day-circle-size)) / 2 -
+        var(--_focus-indicator-thickness)
+    );
+  }
+}
+
+/* The selected day is drawn in system colors only, so its text takes no
+ * backplate, which would hide it on the fill. */
+@media (forced-colors: active) {
+  .day {
+    &[aria-disabled] {
+      color: GrayText;
+    }
+
+    &[aria-selected='true'] {
+      forced-color-adjust: none;
+      color: HighlightText;
+
+      &::after {
+        border-color: Highlight;
+        background-color: Highlight;
+        outline-color: CanvasText;
+      }
+    }
+  }
+}
+
+/* The private properties that this sheet reads and that the host doesn't
+ * always declare, unset so that no ancestor's value reaches them. */
+@layer {
+  :host {
+    --_day-circle-size: initial;
+    --_day-color: initial;
+    --_state-color: initial;
+    --_day-state-layer: initial;
+    --_day-state-opacity: initial;
+  }
+}

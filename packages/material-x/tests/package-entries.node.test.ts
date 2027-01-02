@@ -161,6 +161,7 @@ describe('shape files', () => {
     },
   );
 
+  // npm alone can take over 10 s on a busy machine.
   it('should pack every shape file', async () => {
     const stdout = await new Promise<string>((resolvePack, reject) => {
       execFile(
@@ -186,5 +187,5 @@ describe('shape files', () => {
         .filter((path) => path.startsWith('shape/'))
         .toSorted(),
     ).toEqual(names.map((name) => `shape/${name}`));
-  });
+  }, 30_000);
 });

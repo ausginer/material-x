@@ -1,0 +1,104 @@
+// The architect's probe, 2027-01-01: which inherited declaration, added to the rule that sets forced-color-adjust: none, makes an engine paint the
+// page's colors in an element that becomes selected. Copy this file to a name without .txt.
+// Run: node forced-adjust-declarations.ts <chromium|firefox> <checkout with its packages installed> <cache directory> [declaration, in place of the list]
+// Each cell is the number of pixels that differ between an element that becomes selected and one that is built selected, both with the declaration.
+// 0 is right. "inert" counts the pixels that the declaration itself changes in an element that is built selected, over all rows.
+import { createRequire } from 'node:module';
+import { resolve } from 'node:path';
+import { pathToFileURL } from 'node:url';
+
+const [engine, checkout, cacheDir] = process.argv.slice(2);
+const tree = resolve(checkout);
+const root = tree + '/packages/material-x/';
+const require = createRequire(tree + '/package.json');
+const pw = await import(pathToFileURL(require.resolve('playwright')).href);
+const { createServer } = await import(tree + '/node_modules/vite/dist/node/index.js');
+const server = await createServer({ configFile: root + 'vite.config.ts', configLoader: 'native', root, cacheDir: resolve(cacheDir), logLevel: 'error', server: { port: 0, fs: { strict: false }, hmr: false, watch: null } });
+await server.listen();
+const url = server.resolvedUrls.local[0];
+
+const MODULES = ['list/list', 'list/list-button-item', 'list/list-link-item', 'select/select', 'select/option', 'button/switch-button', 'button/switch-icon-button', 'navigation/navigation-bar', 'navigation/navigation-item', 'chip/filter-chip', 'icon/icon'];
+const at = (slot) => (slot ? ' slot="' + slot + '"' : '');
+const KIDS = {
+  icon: (s) => '<mx-icon' + at(s) + ' style="color:#f90">M</mx-icon>',
+  box: (s) => '<span' + at(s) + ' style="display:inline-block;background:#c00">MM</span>',
+  deep: (s) => '<span' + at(s) + '><b style="color:#ff0;background:#c00">MM</b></span>',
+};
+const FILLED = (s) => '<mx-icon' + at(s) + ' style="color:#f90;font-variation-settings:\'FILL\' 1">M</mx-icon>';
+const SVG = (s) => '<svg' + at(s) + ' width=24 height=24 viewBox="0 0 24 24"><path fill="#f90" d="M2 2h20v20H2z"/></svg>';
+const PRINT = (s) => '<span' + at(s) + ' style="print-color-adjust:exact"><b style="color:#ff0;background:#c00">MM</b></span>';
+const ROWS = [];
+const row = (name, html, state) => ROWS.push([name, html, state]);
+for (const [kind, kid] of Object.entries(KIDS)) {
+  row('list-button-item lead, ' + kind, '<mx-list><mx-list-button-item id=x>Item' + kid('lead') + '</mx-list-button-item></mx-list>', 'selected');
+  row('list-button-item label, ' + kind, '<mx-list><mx-list-button-item id=x>' + kid('') + '</mx-list-button-item></mx-list>', 'selected');
+  row('list-link-item lead, ' + kind, '<mx-list><mx-list-link-item href="#a" id=x>Item' + kid('lead') + '</mx-list-link-item></mx-list>', 'selected');
+  row('switch-button, ' + kind, '<mx-switch-button id=x>' + kid('') + '</mx-switch-button>', 'checked');
+  row('switch-icon-button, ' + kind, '<mx-switch-icon-button id=x aria-label=a>' + kid('') + '</mx-switch-icon-button>', 'checked');
+  row('option, ' + kind, '<mx-select id=x><mx-option value=a>A</mx-option><mx-option value=b>' + kid('') + '</mx-option></mx-select>', 'option');
+  row('navigation-item icon, ' + kind, '<mx-navigation-bar><mx-navigation-item id=x href="#a">' + kid('icon') + 'One</mx-navigation-item></mx-navigation-bar>', 'selected');
+  row('filter-chip label, ' + kind, '<mx-filter-chip id=x>' + kid('') + '</mx-filter-chip>', 'selected');
+  row('filter-chip label beside an icon, ' + kind, '<mx-filter-chip id=x><mx-icon slot=icon>M</mx-icon>' + kid('') + '</mx-filter-chip>', 'selected');
+  row('navigation-item label, horizontal, ' + kind, '<mx-navigation-bar layout=horizontal style="width:400px"><mx-navigation-item id=x href="#a"><mx-icon slot=icon>M</mx-icon>' + kid('') + '</mx-navigation-item></mx-navigation-bar>', 'selected');
+}
+row('navigation-item icon, icon with its own FILL', '<mx-navigation-bar><mx-navigation-item id=x href="#a">' + FILLED('icon') + 'One</mx-navigation-item></mx-navigation-bar>', 'selected');
+row('navigation-item label, horizontal, box with its own weight', '<mx-navigation-bar layout=horizontal style="width:400px"><mx-navigation-item id=x href="#a"><mx-icon slot=icon>M</mx-icon><span style="display:inline-block;background:#c00;font-weight:400">MM</span></mx-navigation-item></mx-navigation-bar>', 'selected');
+row('switch-icon-button, svg with its own fill', '<mx-switch-icon-button id=x aria-label=a>' + SVG('') + '</mx-switch-icon-button>', 'checked');
+row('list-button-item lead, deep under print-color-adjust', '<mx-list><mx-list-button-item id=x>Item' + PRINT('lead') + '</mx-list-button-item></mx-list>', 'selected');
+
+const ART = (s) => '<svg' + at(s) + ' width=40 height=24 viewBox="0 0 40 24"><linearGradient id=g><stop stop-color="#f00"/><stop offset=1 stop-color="#0f0"/></linearGradient><mask id=k><rect width=40 height=24 fill="url(#g)"/></mask><path fill="url(#g)" d="M0 0h40v12H0z"/><path fill="#00f" mask="url(#k)" d="M0 12h40v12H0z"/></svg>';
+row('list-button-item lead, svg with a gradient and a mask', '<mx-list><mx-list-button-item id=x>Item' + ART('lead') + '</mx-list-button-item></mx-list>', 'selected');
+row('switch-button, svg with a gradient and a mask', '<mx-switch-button id=x>' + ART('') + '</mx-switch-button>', 'checked');
+
+const CANDIDATES = process.argv[5] ? ['', ...process.argv.slice(5)] : ['', 'orphans: 1', 'font-kerning: normal', 'print-color-adjust: exact', 'color-interpolation: auto', 'paint-order: stroke', 'caret-shape: bar', 'text-underline-offset: 1px'];
+const browser = await (pw.default ?? pw)[engine].launch();
+console.log(engine, browser.version());
+const canvas = await browser.newPage();
+const diff = (p, q) => canvas.evaluate(async (d) => {
+  const [a, c] = await Promise.all(d.map(async (x) => { const i = new Image(); i.src = 'data:image/png;base64,' + x; await i.decode(); const g = new OffscreenCanvas(i.width, i.height).getContext('2d'); g.drawImage(i, 0, 0); return g.getImageData(0, 0, i.width, i.height).data; }));
+  let n = 0;
+  for (let k = 0; k < a.length; k += 4) if (Math.abs(a[k] - c[k]) + Math.abs(a[k + 1] - c[k + 1]) + Math.abs(a[k + 2] - c[k + 2]) > 12) n++;
+  return n;
+}, [p.toString('base64'), q.toString('base64')]);
+const context = await browser.newContext({ viewport: { width: 420, height: 200 }, reducedMotion: 'reduce', forcedColors: 'active' });
+const page = await context.newPage();
+await page.route(url + 'probe', (r) => r.fulfill({ contentType: 'text/html', body: '<!doctype html><meta charset=utf-8><style>body{margin:16px;font:16px sans-serif}mx-select{width:300px}</style><div id=m></div>' }));
+await page.goto(url + 'probe');
+await page.evaluate(async (modules) => {
+  for (const m of modules) await import('/src/' + m + '.ts');
+  window.extra = new CSSStyleSheet();
+  const adopt = (r) => { for (const e of r.querySelectorAll('*')) if (e.shadowRoot && !e.shadowRoot.adoptedStyleSheets.includes(extra)) { e.shadowRoot.adoptedStyleSheets = [...e.shadowRoot.adoptedStyleSheets, extra]; } };
+  window.put = (html, state, on) => {
+    m.innerHTML = html;
+    adopt(m);
+    window.turn = () => { if (state === 'option') x.value = 'b'; else x.toggleAttribute(state, true); };
+    if (state === 'option') x.value = 'a';
+    if (on) turn();
+  };
+}, MODULES);
+const settle = async () => { await page.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)))); await page.waitForTimeout(250); };
+const open = async (state) => { if (state === 'option') { await settle(); await page.evaluate(() => x.shadowRoot.querySelector('mx-menu').showPopover()); } };
+const shot = async () => { await settle(); return page.screenshot({ caret: 'hide' }); };
+const table = new Map(ROWS.map(([name]) => [name, []]));
+const plain = new Map();
+for (const css of CANDIDATES) {
+  await page.evaluate((css) => extra.replaceSync(css ? '@media (forced-colors: active) { :host(:is(:state(selected), :state(checked))) slot { ' + css + ' } }' : ''), css);
+  let inert = 0;
+  for (const [name, html, state] of ROWS) {
+    await page.evaluate(([h, s]) => put(h, s, true), [html, state]);
+    await open(state);
+    const built = await shot();
+    if (css) inert += await diff(plain.get(name), built); else plain.set(name, built);
+    await page.evaluate(([h, s]) => put(h, s, false), [html, state]);
+    await open(state);
+    await shot();
+    await page.evaluate(() => turn());
+    table.get(name).push(await diff(built, await shot()));
+  }
+  console.log('inert', css || '(nothing added)', inert);
+}
+console.log('columns: ' + CANDIDATES.map((c) => c || '(nothing added)').join(' | '));
+for (const [name, cells] of table) console.log(cells.map((c) => String(c).padStart(5)).join(' ') + '  ' + name);
+await browser.close();
+await server.close();
+process.exit(0);

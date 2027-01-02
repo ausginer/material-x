@@ -285,6 +285,13 @@
      */
     .host {
       forced-color-adjust: none;
+      /*
+       * Chromium doesn't paint the slotted content again when only its
+       * `forced-color-adjust` changes, and would keep the forced colors that it
+       * drew before the check. A change of this inherited property makes it
+       * paint, and the value draws nothing differently (`RD-299`).
+       */
+      color-interpolation: auto;
       background-color: Highlight;
       color: HighlightText;
       border-color: CanvasText;

@@ -1,0 +1,10 @@
+// Run in packages/site from a copy there: node clock.ts
+import { codeToTokensBase } from 'shiki';
+const src = (await import('node:fs')).readFileSync('src/code/highlight.ts','utf8');
+const scopes = eval('(' + /const SCOPES[^=]*= (\{[\s\S]*?\n\});/.exec(src)![1]!.replace('[PLAIN]','plain') + ')');
+const theme: any = { name:'site-syntax', fg:'plain', bg:'plain', settings: Object.entries(scopes).map(([k,s]: any)=>({scope:[...s],settings:{foreground:k}})) };
+const line = '<mx-button color="filled" size="large" disabled>Save</mx-button>';
+const real = Date.now;
+for (const limit of [undefined, 0]) for (const step of [0, 120, 200, 600]) { let now = real(); Date.now = () => (now += step);
+ const r = await codeToTokensBase(line, { lang:'html', theme, ...(limit===0?{tokenizeTimeLimit:0}:{}) }); Date.now = real;
+ console.log('limit', limit ?? 'default', 'step', step, JSON.stringify(r[0]!.map(({content,color})=>[content,color]))); }
