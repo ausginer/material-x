@@ -12,6 +12,7 @@ const DRAG = '@ydinjs/drag';
 const DRAGGING: readonly string[] = [
   'bottom-sheet/bottom-sheet',
   'list/sortable-list',
+  'time-picker/modal-time-picker',
 ];
 
 /** The specifiers of a module's static imports and re-exports. */

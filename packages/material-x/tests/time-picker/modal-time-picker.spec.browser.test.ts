@@ -180,7 +180,11 @@ describe('The sizes (T13)', () => {
           LITERALS.periodHeight.value,
         ],
         betweenPeriods: size('period-selector.gap'),
-        end: [size('padding.horizontal'), size('padding.horizontal')],
+        end: [
+          size('padding.horizontal'),
+          // Firefox gives the edges of a button that follows a text as floats.
+          expect.closeTo(size('padding.horizontal'), 3),
+        ],
         switch: [
           LITERALS.switchSize.value,
           LITERALS.switchSize.value,

@@ -160,6 +160,20 @@ describe('A press on the dial (T9)', () => {
   });
 });
 
+describe('The hour and the minute above the dial', () => {
+  it.each(['ltr', 'rtl'])(
+    'should stand left to right in a text that is %s',
+    async (dir) => {
+      const { host } = await openModalPicker({ attributes: { dir } });
+      const [hour, minute] = ['.hour-toggle', '.minute-toggle'].map((toggle) =>
+        part(host, toggle).getBoundingClientRect(),
+      );
+
+      expect(hour!.right).toBeLessThan(minute!.left);
+    },
+  );
+});
+
 describe('A drag on the dial (T9)', { tags: ['playwright'] }, () => {
   /** Presses the dial at 05 minutes and drags to 07, without a release. */
   async function dragToSeven(picker: Picker): Promise<void> {

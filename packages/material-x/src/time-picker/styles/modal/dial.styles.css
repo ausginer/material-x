@@ -152,8 +152,12 @@
       pointer-events: none;
     }
 
-    &:hover::before {
-      opacity: var(--_hovered-state-layer-opacity);
+    /* A touch would leave the hover on its number after the hand has gone to
+     * another one. */
+    @media (hover: hover) {
+      &:hover::before {
+        opacity: var(--_hovered-state-layer-opacity);
+      }
     }
 
     &:nth-child(n + 13) {
@@ -374,5 +378,20 @@
   .range:focus-visible ~ .hand .handle {
     background: Highlight;
     outline-color: CanvasText;
+  }
+}
+
+/* The private properties that this sheet reads and that the host doesn't
+ * declare, unset so that no ancestor's value reaches them. */
+@layer {
+  :host {
+    --_angle: initial;
+    --_distance: initial;
+    --_index: initial;
+    --_inner-radius: initial;
+    --_outer-radius: initial;
+    --_place: initial;
+    --_place-size: initial;
+    --_radius: initial;
   }
 }

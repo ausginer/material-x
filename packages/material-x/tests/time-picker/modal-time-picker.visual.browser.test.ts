@@ -1,7 +1,7 @@
 /** `repo:RD-219`: the visual rows of `mx-modal-time-picker` with the dial. */
 import { beforeAll, describe, expect, it } from 'vitest';
 import { commands, page, userEvent } from 'vitest/browser';
-import { nextPaint, whenFontsReady } from '../browser.ts';
+import { clickCentre, nextPaint, whenFontsReady } from '../browser.ts';
 import { TAB } from '../focus-indicator.ts';
 import iconsFontUrl from '../support/fonts/time-picker-icons.ttf?url';
 import {
@@ -67,7 +67,7 @@ describe('modal time picker visual regression', () => {
 
   it('should match the minutes, with the hand between two numbers', async () => {
     const picker = await openDial('vertical', { lang: 'de', value: '19:07' });
-    part(picker.host, '.minute-toggle').click();
+    await clickCentre(part(picker.host, '.minute-toggle'));
 
     await capture('modal-time-picker-dial-minutes', picker);
   });

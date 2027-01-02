@@ -49,6 +49,13 @@ const LITERALS = {
   horizontalPeriodHeight: inFigure(40, HORIZONTAL),
   outerRadius: inFigure(101, VERTICAL),
   innerRadius: inFigure(73, VERTICAL),
+  hover: {
+    value: 0.08,
+    source: `${PAGE}/specs, the figure of the dial's states, read in the spec copy at release 2026-12-17_12-20-16`,
+    reviewed: '2027-01-02',
+    reason:
+      'no token of `md.comp.time-pickers` gives the state layer’s opacity',
+  },
   focusRing: {
     width: {
       value: 3,
@@ -477,6 +484,30 @@ describe('The look of the dial (T13)', () => {
         color: expectedColor(token('item.selected.color')),
         outline: null,
       },
+    ]);
+  });
+
+  it('should draw the hover on a number, and on the hand’s handle', async () => {
+    const picker = await openDial('vertical');
+    const number = getNumber(picker, '3');
+    const handle = part(picker.host, '.handle');
+    const readHover = () => [
+      Number(getComputedStyle(number, '::before').opacity),
+      getComputedStyle(handle).backgroundImage !== 'none',
+    ];
+    await commands.pointerMove(0, 0, 1);
+    const states = [readHover()];
+
+    for (const element of [number, handle]) {
+      // oxlint-disable-next-line no-await-in-loop -- one place after another
+      await commands.pointerMove(...centreOf(element), 1);
+      states.push(readHover());
+    }
+
+    expect(states).toEqual([
+      [0, false],
+      [LITERALS.hover.value, false],
+      [0, true],
     ]);
   });
 
