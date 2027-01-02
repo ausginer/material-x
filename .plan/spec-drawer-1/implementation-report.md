@@ -57,7 +57,7 @@ Both engines scroll to the address's fragment after the page's script has run ([
 | The site's whole suite, before `main` was merged | Chromium | 1,467 of 1,467 pass |
 | The site's whole suite, at `da5d56527`, with `main` at `6f0d77d17` merged | Chromium | 1,460 of 1,473 pass, on a machine with a load of about 50 from other work. The other 13 are limits of time, and the row of the section bar (CC4) among them. All 13 passed when they ran again: 6 at once, the 7 with a limit of 1 second one at a time |
 
-- **The mutations** are in [checks/mutations.txt](checks/mutations.txt), and each fails the rows that it should. Some were read on a build without the snapshot, which the file marks.
+- **The mutations** are in [checks/mutations.txt](checks/mutations.txt), with those of the movement at its end, and each fails the rows that it should. Some were read on a build without the snapshot, which the file marks.
 - **The build's check** that no script changes a page at rest passes on all the pages (witness 9).
 
 ## To know

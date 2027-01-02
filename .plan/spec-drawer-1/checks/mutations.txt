@@ -295,3 +295,200 @@ components/section-bar.ts
   × should lead to the start with the first section, and back to the place and the section each time
   × should lead to the start with the first section, and back to the place and the section each time
   Tests  2 failed | 58 passed | 4 skipped (64)
+
+The mutations of the movement and of the place after a reload, 2027-01-02, by the implementer
+
+The rows are those of "The movement to a place on the page", in Chromium, and for the last two those of "the reader's last place after
+Back" in the engine that the title names. On a build without the snapshot, the unmutated source fails the row of witness 18 too, because
+the page's height changes while its elements upgrade. So that row says nothing in the lists of such builds, and "18, with the snapshot" reads it.
+
+## 0 The unmutated source, for the movement (no snapshot)
+  × should not start at a load, a reload, a return, a link from another page or an edited address
+      Tests  1 failed | 34 passed | 64 skipped (99)
+
+## 13a, 15 the jump, with no movement (no snapshot)
+spec/movement.ts
+  - if (reducedMotion.matches) {
+  + if (reducedMotion.matches || true) {
+  × should lead from the top of a spec page to a section, by a link of the sheet
+  × should lead from the top of a spec page to a section, by a link of the column
+  × should lead from the end of a spec page to a section, by a link of the sheet
+  × should lead from the end of a spec page to a section, by a link of the column
+  × should lead to a section by a link of a tree that is open in place
+  × should lead to the start of /material-x/spec/components/buttons by the current page's link and by the round button alone
+  × should lead to the start of /material-x/components/buttons by the current page's link and by the round button alone
+  × should lead to the start of /material-x/components/buttons#tokens by the current page's link and by the round button alone
+  × should end at the reader's wheel, and leave the page to them
+  × should end at the reader's touchstart, and leave the page to them
+  × should end at the reader's keydown, and leave the page to them
+  × should end when the sheet opens, and leave the page where it is
+  × should not start at a load, a reload, a return, a link from another page or an edited address
+      Tests  13 failed | 22 passed | 64 skipped (99)
+
+## 13b the whole way shown (no snapshot)
+spec/movement.ts
+  - const SHOWN_WINDOWS = 2;
+  + const SHOWN_WINDOWS = 1000;
+  × should lead from the top of a spec page to a section, by a link of the sheet
+  × should lead from the top of a spec page to a section, by a link of the column
+  × should lead from the end of a spec page to a section, by a link of the sheet
+  × should lead from the end of a spec page to a section, by a link of the column
+  × should lead to a section by a link of a tree that is open in place
+  × should lead to the start of /material-x/spec/components/buttons by the current page's link and by the round button alone
+  × should not start at a load, a reload, a return, a link from another page or an edited address
+      Tests  7 failed | 28 passed | 64 skipped (99)
+
+## 13c the movement started after a frame at the place (no snapshot)
+spec/movement.ts
+  - scrollBy(0, way);
+  - requestAnimationFrame(draw);
+  + setTimeout(() => { requestAnimationFrame(draw); }, 50);
+  × should lead from the top of a spec page to a section, by a link of the sheet
+  × should lead from the top of a spec page to a section, by a link of the column
+  × should lead from the end of a spec page to a section, by a link of the sheet
+  × should lead from the end of a spec page to a section, by a link of the column
+  × should lead to a section by a link of a tree that is open in place
+  × should lead to the start of /material-x/spec/components/buttons by the current page's link and by the round button alone
+  × should lead to the start of /material-x/components/buttons by the current page's link and by the round button alone
+  × should lead to the start of /material-x/components/buttons#tokens by the current page's link and by the round button alone
+  × should not start at a load, a reload, a return, a link from another page or an edited address
+      Tests  9 failed | 26 passed | 64 skipped (99)
+
+## 13d the column's links left out (no snapshot)
+spec/tree-controls.ts
+  - event.preventDefault();
+  - moveTo(link.hash);
+  × should lead from the top of a spec page to a section, by a link of the column
+  × should lead from the end of a spec page to a section, by a link of the column
+  × should lead to a section by a link of a tree that is open in place
+  × should end at the reader's wheel, and leave the page to them
+  × should end at the reader's touchstart, and leave the page to them
+  × should end at the reader's keydown, and leave the page to them
+  × should not start at a load, a reload, a return, a link from another page or an edited address
+      Tests  7 failed | 28 passed | 64 skipped (99)
+
+## 13e the movement's time counted from the press (no snapshot)
+spec/movement.ts
+  - let start: number | undefined;
+  + let start: number | undefined = performance.now();
+  × should lead from the top of a spec page to a section, by a link of the sheet
+  × should lead from the end of a spec page to a section, by a link of the sheet
+  × should lead from the end of a spec page to a section, by a link of the column
+  × should lead to a section by a link of a tree that is open in place
+  × should lead to the start of /material-x/spec/components/buttons by the current page's link and by the round button alone
+  × should lead to the start of /material-x/components/buttons by the current page's link and by the round button alone
+  × should lead to the start of /material-x/components/buttons#tokens by the current page's link and by the round button alone
+  × should not start at a load, a reload, a return, a link from another page or an edited address
+      Tests  8 failed | 27 passed | 64 skipped (99)
+
+## 14 one aim at the start (no snapshot)
+spec/movement.ts
+  - target.scrollIntoView();
+  - scrollBy(0, way * (1 - t * t * (3 - 2 * t)));
+  + scrollTo(0, aim + way * (1 - t * t * (3 - 2 * t)));
+  + const aim = scrollY;
+  × should end at #guidelines of the date-pickers page from its top, also when images without a height load on the way
+  × should end at #guidelines of the date-pickers page from its end, also when images without a height load on the way
+  × should end at #accessibility of the date-pickers page from its top, also when images without a height load on the way
+  × should end at #guidelines of the icon-buttons page from its top, also when images without a height load on the way
+  × should end at #guidelines of the icon-buttons page from its end, also when images without a height load on the way
+  × should end at #accessibility of the icon-buttons page from its top, also when images without a height load on the way
+  × should end at #accessibility of the badges page from its top, also when images without a height load on the way
+  × should end at #accessibility of the badges page from its end, also when images without a height load on the way
+  × should not start at a load, a reload, a return, a link from another page or an edited address
+      Tests  9 failed | 26 passed | 64 skipped (99)
+
+## 15 the setting of reduced motion not read (no snapshot)
+spec/movement.ts
+  - if (reducedMotion.matches) {
+  + if (reducedMotion.matches && false) {
+  × should jump with reduced motion
+  × should not start at a load, a reload, a return, a link from another page or an edited address
+      Tests  2 failed | 33 passed | 64 skipped (99)
+
+## 16 the movement not stopped by Back (no snapshot)
+spec/movement.ts
+  - navigation.addEventListener('navigate', stopMovement, { signal });
+  × should end at Back, which leads to the place of the press, in the sheet of a spec page
+  × should end at Back, which leads to the place of the press, in the column of a spec page
+  × should end at Back, which leads to the place of the press, in the sheet of a component page
+  × should not start at a load, a reload, a return, a link from another page or an edited address
+      Tests  4 failed | 31 passed | 64 skipped (99)
+
+## 17a the movement not stopped by the reader (no snapshot)
+spec/movement.ts
+  - ['wheel', 'touchstart', 'keydown']
+  + [] as string[]
+  × should end at the reader's wheel, and leave the page to them
+  × should end at the reader's touchstart, and leave the page to them
+  × should end at the reader's keydown, and leave the page to them
+  × should not start at a load, a reload, a return, a link from another page or an edited address
+      Tests  4 failed | 31 passed | 64 skipped (99)
+
+## 17b the movement not stopped by the sheet (no snapshot)
+spec/tree-sheet.ts
+  - stopMovement();
+  × should end when the sheet opens, and leave the page where it is
+  × should not start at a load, a reload, a return, a link from another page or an edited address
+      Tests  2 failed | 33 passed | 64 skipped (99)
+
+## 18 scroll-behavior: smooth on the root (no snapshot)
+styles/chrome.styles.css
+  - scroll-padding-block-start: var(--site-top-bar-height);
+  + scroll-padding-block-start: var(--site-top-bar-height);
+  + scroll-behavior: smooth;
+  × should lead from the top of a spec page to a section, by a link of the sheet
+  × should lead from the top of a spec page to a section, by a link of the column
+  × should lead from the end of a spec page to a section, by a link of the sheet
+  × should lead from the end of a spec page to a section, by a link of the column
+  × should lead to a section by a link of a tree that is open in place
+  × should lead to the start of /material-x/spec/components/buttons by the current page's link and by the round button alone
+  × should lead to the start of /material-x/components/buttons by the current page's link and by the round button alone
+  × should lead to the start of /material-x/components/buttons#tokens by the current page's link and by the round button alone
+  × should end at #specs of the date-pickers page from its top, also when images without a height load on the way
+  × should end at #specs of the date-pickers page from its end, also when images without a height load on the way
+  × should end at #guidelines of the date-pickers page from its top, also when images without a height load on the way
+  × should end at #guidelines of the date-pickers page from its end, also when images without a height load on the way
+  × should end at #accessibility of the date-pickers page from its top, also when images without a height load on the way
+  × should end at #accessibility of the date-pickers page from its end, also when images without a height load on the way
+  × should end at #specs of the icon-buttons page from its top, also when images without a height load on the way
+  × should end at #specs of the icon-buttons page from its end, also when images without a height load on the way
+  × should end at #guidelines of the icon-buttons page from its top, also when images without a height load on the way
+  × should end at #guidelines of the icon-buttons page from its end, also when images without a height load on the way
+  × should end at #accessibility of the icon-buttons page from its top, also when images without a height load on the way
+  × should end at #accessibility of the icon-buttons page from its end, also when images without a height load on the way
+  × should end at #specs of the badges page from its top, also when images without a height load on the way
+  × should end at #specs of the badges page from its end, also when images without a height load on the way
+  × should end at #guidelines of the badges page from its top, also when images without a height load on the way
+  × should end at #guidelines of the badges page from its end, also when images without a height load on the way
+  × should end at #accessibility of the badges page from its top, also when images without a height load on the way
+  × should end at #accessibility of the badges page from its end, also when images without a height load on the way
+  × should jump with reduced motion
+  × should end at Back, which leads to the place of the press, in the sheet of a spec page
+  × should end at Back, which leads to the place of the press, in the column of a spec page
+  × should end at Back, which leads to the place of the press, in the sheet of a component page
+  × should end at the reader's wheel, and leave the page to them
+  × should end at the reader's touchstart, and leave the page to them
+  × should end at the reader's keydown, and leave the page to them
+  × should not start at a load, a reload, a return, a link from another page or an edited address
+      Tests  34 failed | 1 passed | 64 skipped (99)
+
+## the fragment left in the address while the page loads; WebKit, with the snapshot
+components/section-bar.ts
+  - if (document.readyState === 'complete') {
+  + if (document.readyState) {
+  × on a component page, in Tokens, opened at its address > should be at the reader's last place after Back and a reload
+  × on a component page, in Tokens, opened at its address > should be at the reader's last place after Back and a return from another page
+  × on a component page, in Tokens, reached by its tab > should be at the reader's last place after Back and a reload
+  × on a component page, in Tokens, reached by its tab > should be at the reader's last place after Back and a return from another page
+      Tests  4 failed | 2 passed | 93 skipped (99)
+
+## no scroll in the next frame; Firefox, with the snapshot
+components/section-bar.ts
+  - requestAnimationFrame(() => {
+  - scrollTo(0, place);
+  - });
+  + scrollTo(0, place);
+  × on a component page, in Tokens, opened at its address > should be at the reader's last place after Back and a reload
+  × on a component page, in Tokens, reached by its tab > should be at the reader's last place after Back and a reload
+      Tests  2 failed | 4 passed | 93 skipped (99)

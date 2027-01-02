@@ -99,14 +99,15 @@ async function openSheet(
   await pressLink(page, selector, press);
   await expect.poll(() => isOpen(page)).toBe(true);
   await expect
-    .poll(() =>
-      page.evaluate(
-        () =>
-          document
-            .querySelector('.tree-sheet')!
-            .shadowRoot!.querySelector('dialog')!
-            .getAnimations().length,
-      ),
+    .poll(
+      () =>
+        page.evaluate(
+          () =>
+            document
+              .querySelector('.tree-sheet')!
+              .shadowRoot!.querySelector('dialog')!
+              .getAnimations().length,
+        ),
       // A busy machine can hold the motion's frames back.
       { timeout: 5000 },
     )
@@ -1205,7 +1206,7 @@ describe('The movement to a place on the page (repo:RD-294)', () => {
       } finally {
         await page.context().close();
       }
-    });
+    }, 60_000);
   }
 
   for (const component of ['date-pickers', 'icon-buttons', 'badges']) {
@@ -1502,5 +1503,5 @@ describe('The movement to a place on the page (repo:RD-294)', () => {
     } finally {
       await page.context().close();
     }
-  });
+  }, 60_000);
 });
