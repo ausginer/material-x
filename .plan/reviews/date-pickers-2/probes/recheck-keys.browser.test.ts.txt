@@ -26,7 +26,7 @@ it('range keys ' + wname + layout + dir, async () => {
       const days = drawnDays(p); const i = days.indexOf(el as HTMLElement);
       const nextName = days[i + 1]?.ariaLabel; const downName = days[i + 7]?.ariaLabel;
       // Leaves by Tab and comes back.
-      await userEvent.tab({ shift: true }); const left = name(); await userEvent.tab(); 
+      await userEvent.tab({ shift: true }); const left = name(); await userEvent.tab();
       if (name() !== before) bad.push(['Tab', left, name(), before]);
       await userEvent.keyboard(dir === 'rtl' ? '{ArrowLeft}' : '{ArrowRight}'); await stopped(p);
       if (name() !== nextName || !isInView(p, deepActiveElement()!)) bad.push(['next', at, before, name(), nextName, isInView(p, deepActiveElement()!)]);
@@ -68,7 +68,7 @@ it('one date keys', async () => {
       for (let i = 0; i < Math.abs(n); i += 1) { nativeButton(p, n > 0 ? '.next' : '.previous').click(); await frames(1); }
       await scrolled(p); await frames(3);
       const day = part(p, '.month:not([inert]) .day[tabindex="0"]');
-      day.focus({ preventScroll: true }); const before = name(); 
+      day.focus({ preventScroll: true }); const before = name();
       await userEvent.keyboard(sign < 0 ? '{ArrowLeft}' : '{ArrowRight}'); await scrolled(p);
       res.push([n, monthName(p), before, name()]);
     }
