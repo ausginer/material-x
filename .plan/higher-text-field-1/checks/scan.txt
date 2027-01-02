@@ -1,0 +1,57 @@
+The readings of a press at each pixel of the height beside the text, with the hook of the repair for the feature proof.
+By probes/scan.browser.test.ts.txt, which runs as a file in packages/material-x/tests/text-field/.
+
+Each press is a mousedown that the probe dispatches, at the container's left and right edge and on both icons. The probe computes the place that #1370 wants: the start or the end of the pressed line, the start above the text and the end below it.
+Fields: filled and outlined, in 15 states: at its own height, higher, scrolled, with a line height of 20, 30 and 40px, with a container height, with a CSS zoom and with a scale. Values: 11, with empty lines at the start and at the end, and one right-to-left. Chromium reads the text at 100%, 150% and 200% too.
+A line below is a field with a difference: height of the press in the control, place of the caret / place wanted. "done" counts the combinations of size of the text, variant and state.
+
+## chromium, done 90
+
+chromium | 100 | filled | mx-multiline-text-field | scale | long | lh 30 | h 147.5 | {"L":" 147.5:12/37","R":" 147.5:14/37"}
+chromium | 100 | filled | mx-multiline-text-field | scale | long nl | lh 30 | h 147.5 | {"L":" 147.5:12/38","R":" 147.5:14/38"}
+chromium | 100 | outlined | mx-multiline-text-field | scale | long | lh 30 | h 147.5 | {"L":" 147.5:12/37","R":" 147.5:14/37"}
+chromium | 100 | outlined | mx-multiline-text-field | scale | long nl | lh 30 | h 147.5 | {"L":" 147.5:12/38","R":" 147.5:14/38"}
+chromium | 150 | filled | mx-multiline-text-field | lh40 | long | lh 60 | h 720 | {"L":" 662.5:37/34 663.5:37/34 664.5:37/34 665.5:37/34 666.5:37/34 6
+chromium | 150 | filled | mx-multiline-text-field | lh40 | long nl | lh 60 | h 780 | {"L":" 662.5:38/34 663.5:38/34 664.5:38/34 665.5:38/34 666.5:38/3
+chromium | 150 | filled | mx-multiline-text-field | scale | two empty first | lh 45 | h 137.5 | {"L":" 137.5:7/8","R":" 137.5:7/8"}
+chromium | 150 | filled | mx-multiline-text-field | scale | long | lh 45 | h 137.5 | {"L":" 137.5:9/37","R":" 137.5:11/37"}
+chromium | 150 | filled | mx-multiline-text-field | scale | long nl | lh 45 | h 137.5 | {"L":" 137.5:9/38","R":" 137.5:11/38"}
+chromium | 150 | outlined | mx-multiline-text-field | lh40 | long | lh 60 | h 720 | {"L":" 678.5:37/34 679.5:37/34 680.5:37/34 681.5:37/34 682.5:37/34
+chromium | 150 | outlined | mx-multiline-text-field | lh40 | long nl | lh 60 | h 780 | {"L":" 678.5:38/34 679.5:38/34 680.5:38/34 681.5:38/34 682.5:38
+chromium | 150 | outlined | mx-multiline-text-field | scale | two empty first | lh 45 | h 147.5 | {"L":" 147.5:7/8","R":" 147.5:7/8"}
+chromium | 150 | outlined | mx-multiline-text-field | scale | long | lh 45 | h 147.5 | {"L":" 147.5:9/37","R":" 147.5:11/37"}
+chromium | 150 | outlined | mx-multiline-text-field | scale | long nl | lh 45 | h 147.5 | {"L":" 147.5:9/38","R":" 147.5:11/38"}
+chromium | 200 | filled | mx-multiline-text-field | lh30 | long | lh 60 | h 720 | {"L":" 660.5:37/34 661.5:37/34 662.5:37/34 663.5:37/34 664.5:37/34 6
+chromium | 200 | filled | mx-multiline-text-field | lh30 | long nl | lh 60 | h 780 | {"L":" 660.5:38/34 661.5:38/34 662.5:38/34 663.5:38/34 664.5:38/3
+chromium | 200 | filled | mx-multiline-text-field | lh40 | long | lh 80 | h 960 | {"L":" 654.5:37/24 655.5:37/24 656.5:37/24 657.5:37/24 658.5:37/24 6
+chromium | 200 | filled | mx-multiline-text-field | lh40 | long nl | lh 80 | h 1040 | {"L":" 654.5:38/24 655.5:38/24 656.5:38/24 657.5:38/24 658.5:38/
+chromium | 200 | filled | mx-multiline-text-field | scale | nls | lh 60 | h 127.5 | {"L":" 127.5:2/3","R":" 127.5:2/3"}
+chromium | 200 | filled | mx-multiline-text-field | scale | two empty first | lh 60 | h 127.5 | {"L":" 127.5:2/8","R":" 127.5:6/8"}
+chromium | 200 | filled | mx-multiline-text-field | scale | long | lh 60 | h 127.5 | {"L":" 127.5:6/37","R":" 127.5:8/37"}
+chromium | 200 | filled | mx-multiline-text-field | scale | long nl | lh 60 | h 127.5 | {"L":" 127.5:6/38","R":" 127.5:8/38"}
+chromium | 200 | outlined | mx-multiline-text-field | lh30 | long | lh 60 | h 720 | {"L":" 673.5:37/34 674.5:37/34 675.5:37/34 676.5:37/34 677.5:37/34
+chromium | 200 | outlined | mx-multiline-text-field | lh30 | long nl | lh 60 | h 780 | {"L":" 673.5:38/34 674.5:38/34 675.5:38/34 676.5:38/34 677.5:38
+chromium | 200 | outlined | mx-multiline-text-field | lh40 | long | lh 80 | h 960 | {"L":" 678.5:37/24 679.5:37/24 680.5:37/24 681.5:37/24 682.5:37/24
+chromium | 200 | outlined | mx-multiline-text-field | lh40 | long nl | lh 80 | h 1040 | {"L":" 678.5:38/24 679.5:38/24 680.5:38/24 681.5:38/24 682.5:3
+chromium | 200 | outlined | mx-multiline-text-field | scale | nls | lh 60 | h 147.5 | {"L":" 147.5:2/3","R":" 147.5:2/3"}
+chromium | 200 | outlined | mx-multiline-text-field | scale | two empty first | lh 60 | h 147.5 | {"L":" 147.5:2/8","R":" 147.5:6/8"}
+chromium | 200 | outlined | mx-multiline-text-field | scale | long | lh 60 | h 147.5 | {"L":" 147.5:6/37","R":" 147.5:8/37"}
+chromium | 200 | outlined | mx-multiline-text-field | scale | long nl | lh 60 | h 147.5 | {"L":" 147.5:6/38","R":" 147.5:8/38"}
+
+## firefox, done 30
+
+firefox | 100 | filled | mx-multiline-text-field | scale | long | lh 30 | h 147.5 | {"L":" 147.5:12/37","R":" 147.5:14/37"}
+firefox | 100 | filled | mx-multiline-text-field | scale | long nl | lh 30 | h 147.5 | {"L":" 147.5:12/38","R":" 147.5:14/38"}
+firefox | 100 | outlined | mx-multiline-text-field | scale | long | lh 30 | h 147.5 | {"L":" 147.5:12/37","R":" 147.5:14/37"}
+firefox | 100 | outlined | mx-multiline-text-field | scale | long nl | lh 30 | h 147.5 | {"L":" 147.5:12/38","R":" 147.5:14/38"}
+
+## webkit, done 30
+
+webkit | 100 | filled | mx-multiline-text-field | scale | long | lh 30 | h 147.5 | {"L":" 147.5:12/37","R":" 147.5:14/37"}
+webkit | 100 | filled | mx-multiline-text-field | scale | long nl | lh 30 | h 147.5 | {"L":" 147.5:12/38","R":" 147.5:14/38"}
+webkit | 100 | outlined | mx-multiline-text-field | scale | long | lh 30 | h 147.5 | {"L":" 147.5:12/37","R":" 147.5:14/37"}
+webkit | 100 | outlined | mx-multiline-text-field | scale | long nl | lh 30 | h 147.5 | {"L":" 147.5:12/38","R":" 147.5:14/38"}
+
+The differences are at two kinds of points, and neither is a fault of the hook:
+- At the exact lower edge of a scaled control, where the event rounds the coordinate into the control.
+- Below the window's lower edge, at 720px, in a field that goes past it, where nobody can press.

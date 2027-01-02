@@ -3,8 +3,10 @@ import { takesFocus } from './takesFocus.ts';
 type Control = HTMLInputElement | HTMLTextAreaElement;
 
 /**
- * Puts the caret at the end in a control that gives no selection, such as a
- * `number`, which then also has nothing selected. The control has the focus.
+ * Puts the caret at the end in a control that gives a script no selection, such
+ * as a `number`. A whole value that was selected then isn't selected any more.
+ * In Firefox, a caret inside the text and a selection of a part of it stay. The
+ * control has the focus.
  */
 function moveCaretToEnd(control: Control): void {
   const selection = getSelection()!;
@@ -37,7 +39,7 @@ function findCaret(
   y: number,
   isBeside: boolean,
 ): number {
-  const { top, right, bottom, left } = control.getBoundingClientRect();
+  const { top, right, bottom, left, height } = control.getBoundingClientRect();
 
   if (!isBeside && y < top) {
     return 0;
@@ -47,19 +49,52 @@ function findCaret(
     return control.value.length;
   }
 
-  // The browser knows the lines, their direction and how far the control is
-  // scrolled. The point is the nearest one to the press inside the control.
-  const position = document.caretPositionFromPoint(
-    Math.min(Math.max(x, left + 1), right - 1),
-    Math.min(Math.max(y, top + 1), bottom - 1),
-    // oxlint-disable-next-line typescript/no-unsafe-type-assertion
-    { shadowRoots: [control.getRootNode() as ShadowRoot] },
-  );
+  // The styles and the scroll position don't have the page's `zoom` in them.
+  const zoom = height / control.offsetHeight;
+  const lineHeight =
+    control instanceof HTMLTextAreaElement
+      ? Number.parseFloat(getComputedStyle(control).lineHeight) * zoom
+      : height;
+  // The height of the press in the text, which a control can have scrolled.
+  const textY =
+    Math.min(Math.max(y, top + 1), bottom - 1) - top + control.scrollTop * zoom;
+  const line = Math.floor(textY / lineHeight);
 
-  // The point can be outside the window or under an element of the page.
-  return position?.offsetNode === control
-    ? position.offset
-    : control.value.length;
+  // A line that the control's edge cuts comes into view whole, as the caret
+  // brings it there anyway.
+  control.scrollTop =
+    Math.min(
+      Math.max(control.scrollTop * zoom, (line + 1) * lineHeight - height),
+      line * lineHeight,
+    ) / zoom;
+
+  // The browser knows the line's text, its direction and how far a one-line
+  // control is scrolled. It is asked at the middle of the line, because the
+  // label can cover the line's top, and WebKit takes the line's last pixels for
+  // the next line. The middle can be outside the window or under an element of
+  // the page, where the height of the press isn't.
+  for (const askedY of [(line + 0.5) * lineHeight, textY]) {
+    const position = document.caretPositionFromPoint(
+      Math.min(Math.max(x, left + 1), right - 1),
+      top - control.scrollTop * zoom + askedY,
+      // oxlint-disable-next-line typescript/no-unsafe-type-assertion
+      { shadowRoots: [control.getRootNode() as ShadowRoot] },
+    );
+
+    // Below the last character, Firefox and WebKit can answer with 0 or 1 in
+    // place of the end. Each line above has one character at least, such as its
+    // line break, so a true answer is greater than the line's index, or equal to it
+    // when all those lines are empty.
+    if (
+      position?.offsetNode === control &&
+      (position.offset > line ||
+        control.value.slice(0, position.offset) === '\n'.repeat(line))
+    ) {
+      return position.offset;
+    }
+  }
+
+  return control.value.length;
 }
 
 /**
@@ -73,8 +108,8 @@ function findCaret(
  * A press on an element that takes the focus, such as a button in a slot, stays
  * that element's. So does one that a listener below the host cancels.
  *
- * In an `email` or a `number`, which gives a script no selection, the caret
- * goes to the end. In Firefox, one in the middle of such a value stays there.
+ * In an `email` or a `number`, a press at each of these places does the same,
+ * because a script can't choose the caret's place there.
  *
  * @param control - The text control in the shadow tree.
  * @param beside - The elements of the shadow tree that are beside the line, such

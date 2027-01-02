@@ -16,6 +16,7 @@ import {
   nextPaint,
   settleAnimations,
 } from '../browser.ts';
+import { enlargeText, restoreText } from '../enlarged-text.fixtures.ts';
 import { TAB } from '../focus-indicator.ts';
 
 type Tag = 'mx-text-field' | 'mx-multiline-text-field';
@@ -108,6 +109,12 @@ const slotted = (field: Field, slot: string) =>
 /** The middle of the first line of the value, from the window's top. */
 const firstLineOf = (field: Field) =>
   controlOf(field).getBoundingClientRect().top + 12;
+
+/** A point near the left or the right edge of the container, at a height. */
+const besideAt = (field: Field, side: 'left' | 'right', y: number): Point => [
+  boxOf(field)[side] + (side === 'left' ? EDGE : -EDGE),
+  y,
+];
 
 /** Presses a place and releases it there. */
 async function press([x, y]: Point): Promise<void> {
@@ -238,6 +245,58 @@ describe.each(FIELDS)(
       },
     );
 
+    describe.each([30, 40])('with a line of %ipx', (lineHeight) => {
+      const style = `--md-text-field-input-line-height: ${lineHeight}px`;
+
+      it("should put the caret at the start by a press on the leading icon's top", async () => {
+        const field = await renderField({ ...init, style, content: PARTS });
+        const icon = slotted(field, 'lead');
+        await press([centreOf(icon)[0], icon.getBoundingClientRect().top + 1]);
+
+        expect(await typeIn(field)).toBe(TYPED.start);
+      });
+
+      it("should put the caret at the start by a press before the line's top", async () => {
+        const field = await renderField({ ...init, style });
+        const { top } = controlOf(field).getBoundingClientRect();
+        await press(besideAt(field, 'left', top + 1));
+
+        expect(await typeIn(field)).toBe(TYPED.start);
+      });
+    });
+
+    // Chromium alone enlarges the text here.
+    describe.runIf(server.browser === 'chromium').each([150, 200])(
+      'with the text at %i%',
+      (percent) => {
+        afterEach(restoreText);
+
+        it("should put the caret at the start by a press on the leading icon's top", async () => {
+          await enlargeText(percent);
+          const field = await renderField({ ...init, content: PARTS });
+          const icon = slotted(field, 'lead');
+          await press([
+            centreOf(icon)[0],
+            icon.getBoundingClientRect().top + 1,
+          ]);
+
+          expect(await typeIn(field)).toBe(TYPED.start);
+        });
+      },
+    );
+
+    it('should put the caret at the start by a press on the leading icon where an element of the page covers the middle of the line', async () => {
+      const field = await renderField({ ...init, content: PARTS });
+      const icon = slotted(field, 'lead');
+      const { top, height } = controlOf(field).getBoundingClientRect();
+      const bar = document.createElement('div');
+      bar.style.cssText = `position: fixed; inset: 0 0 auto; block-size: ${top + height / 2 + 1}px;`;
+      document.body.append(bar);
+      await press([centreOf(icon)[0], top + height / 2 + 3]);
+
+      expect(await typeIn(field)).toBe(TYPED.start);
+    });
+
     it('should put the caret at the end by a press on the free space of a field 100px high (#1357)', async () => {
       const field = await renderField({ ...init, style: 'block-size: 100px' });
       await press([centreOf(field)[0], boxOf(field).bottom - EDGE]);
@@ -301,6 +360,121 @@ describe('mx-multiline-text-field pressed beside its second line (#1370)', () =>
       expect(await typeIn(field)).toBe(typed);
     },
   );
+});
+
+describe('mx-multiline-text-field pressed beside an empty, free or scrolled line (#1370)', () => {
+  const MULTILINE = { tag: 'mx-multiline-text-field' } as const;
+
+  describe.each(['left', 'right'] as const)('at its %s edge', (side) => {
+    it.each([
+      ['the empty last line', 'aaaa\nbbbb\n', 2, 'aaaa\nbbbb\n9'],
+      ['the empty second line, which is the last', 'aaaa\n', 1, 'aaaa\n9'],
+      ['the last of empty lines', '\n\n', 2, '\n\n9'],
+      ['the empty line between two', 'aaaa\n\ncccc', 1, 'aaaa\n9\ncccc'],
+      ['the second of empty lines', '\n\nbbbb', 1, '\n9\nbbbb'],
+      ['the empty first line', '\nbbbb', 0, '9\nbbbb'],
+    ])('should put the caret on %s', async (_, value, line, typed) => {
+      const field = await renderField({ ...MULTILINE, value });
+      await press(besideAt(field, side, firstLineOf(field) + line * 24));
+
+      expect(await typeIn(field)).toBe(typed);
+    });
+
+    describe.each([
+      ['a text', 'hello world'],
+      ['a text of two lines', 'a\nbb'],
+      ['a text with an empty last line', 'a\nbb\n'],
+      ['a right-to-left text', 'אבג\nדהו'],
+    ])('below %s', (_, value) => {
+      it.each([
+        ['just below it', 24 * value.split('\n').length + 1],
+        ["at the control's foot", 166],
+      ])('should put the caret at the end by a press %s', async (__, y) => {
+        const field = await renderField({
+          ...MULTILINE,
+          value,
+          dir: value.startsWith('א') ? 'rtl' : 'ltr',
+          style: 'block-size: 200px',
+        });
+        putCaretInMiddle(field);
+        const { top } = controlOf(field).getBoundingClientRect();
+        await press(besideAt(field, side, top + y));
+
+        expect(await typeIn(field)).toBe(`${value}9`);
+      });
+    });
+  });
+
+  it('should put the caret at the end by a press in the column of the leading icon, below it', async () => {
+    const field = await renderField({
+      ...MULTILINE,
+      content: PARTS,
+      style: 'block-size: 200px',
+    });
+    await press([
+      centreOf(slotted(field, 'lead'))[0],
+      controlOf(field).getBoundingClientRect().bottom - EDGE,
+    ]);
+
+    expect(await typeIn(field)).toBe(TYPED.end);
+  });
+
+  it("should put the caret at a line's end by a press after the line's last pixels", async () => {
+    const field = await renderField({ ...MULTILINE, value: 'aaaa\n' });
+    await press(besideAt(field, 'right', firstLineOf(field) + 10.5));
+
+    expect(await typeIn(field)).toBe('aaaa9\n');
+  });
+
+  it('should put the caret at the start of a short line by a press before it, with a zoom of 2', async () => {
+    const field = await renderField({
+      ...MULTILINE,
+      value: 'a\nb\nc',
+      style: 'zoom: 2',
+    });
+    const { bottom } = controlOf(field).getBoundingClientRect();
+    await press(besideAt(field, 'left', bottom - 24));
+
+    expect(await typeIn(field)).toBe('a\nb\n9c');
+  });
+
+  describe.each([1, 2])('scrolled, with a zoom of %i', (zoom) => {
+    const LINES = Array.from({ length: 12 }, (_, i) => `line ${i}`);
+
+    // The control shows a little more than three lines, and its top cuts the
+    // line 4, of which it shows the last 6px.
+    async function renderScrolled(): Promise<Field> {
+      const field = await renderField({
+        ...MULTILINE,
+        content: PARTS,
+        value: LINES.join('\n'),
+        style: `block-size: 130px; zoom: ${zoom}`,
+      });
+      controlOf(field).scrollTop = 4 * 24 + 18;
+
+      return field;
+    }
+
+    it('should put the caret at the start of a line by a press before it', async () => {
+      const field = await renderScrolled();
+      const { top } = controlOf(field).getBoundingClientRect();
+      await press(besideAt(field, 'left', top + 18 * zoom));
+
+      expect(await typeIn(field)).toBe(
+        LINES.join('\n').replace('line 5', '9line 5'),
+      );
+    });
+
+    it("should put the caret at the start of a line that the control's top cuts by a press on the leading icon's top", async () => {
+      const field = await renderScrolled();
+      const icon = slotted(field, 'lead');
+      await press([centreOf(icon)[0], icon.getBoundingClientRect().top + zoom]);
+
+      expect(await typeIn(field)).toBe(
+        LINES.join('\n').replace('line 4', '9line 4'),
+      );
+    });
+  });
 });
 
 describe('mx-text-field pressed beside its value (#1370)', () => {
