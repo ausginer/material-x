@@ -36,9 +36,14 @@ export async function createField(
  * which it takes for an older one before that.
  */
 export async function whenFree(): Promise<void> {
-  await new Promise((resolve) => {
-    setTimeout(resolve, 1.5 * REST_MS);
-  });
+  // The field waits with two timers, and a busy page makes each of them late. A
+  // single timer is late once, and could end before the field does.
+  for (let timer = 0; timer < 2; timer += 1) {
+    // oxlint-disable-next-line no-await-in-loop -- each timer follows the last
+    await new Promise((resolve) => {
+      setTimeout(resolve, REST_MS);
+    });
+  }
 }
 
 /**
@@ -60,17 +65,22 @@ export async function glide(
 /**
  * Blocks the page for longer than a rest, and then makes a move that waited for
  * it. `move` stands in for the browser's own, which a test can't time.
- *
- * The browser's events of the last move come before the pause. One that came
- * after it would start the rest again, also in a field that takes the pause for
- * a rest.
  */
 export async function pausePage(
   scroller: HTMLElement,
   move: () => void,
 ): Promise<void> {
+  // The frames below can take longer than a rest on a busy machine, and the
+  // movement goes on until the pause.
+  const movement = setInterval(() => {
+    scroller.dispatchEvent(new Event('scroll'));
+  }, REST_MS / 4);
+  // The browser's events of the last move come before the pause. One that came
+  // after it would start the rest again, also in a field that takes the pause for
+  // a rest.
   await nextFrame();
   await nextFrame();
+  clearInterval(movement);
   // The rest starts here, and not some late frames ago.
   scroller.dispatchEvent(new Event('scroll'));
   const end = performance.now() + 1.3 * REST_MS;
@@ -249,17 +259,38 @@ export type HeldField = Readonly<{
 }>;
 
 /**
+ * Keeps the `scrollend` of each step of a test from a field, until the returned
+ * function is called. A scroll by a script is over after each step, and the field
+ * would begin its own way between two of them.
+ */
+export function holdScrollEnd(field: ScrollField): () => void {
+  const controller = new AbortController();
+  field.shadowRoot!.addEventListener(
+    'scrollend',
+    (event) => event.stopPropagation(),
+    { capture: true, signal: controller.signal },
+  );
+
+  return () => controller.abort();
+}
+
+/**
  * Stops the clock of a field at rest, for the current test. A movement then goes
  * on until `rest`, however long the browser pauses between two steps of the
- * test. A scroll by a script is over after each step, so the field doesn't get
- * the browser's `scrollend` before `rest` either.
+ * test. The field doesn't get the browser's `scrollend` before `rest` either.
  *
  * Call it after `whenFree`. A timer that the field started before the call still
  * runs.
+ *
+ * @param hasScrollEnd - Whether the field gets each `scrollend` all the same, for
+ *   a row that fails when one of them ends the movement.
  */
-export function holdMovement(field: ScrollField): HeldField {
+export function holdMovement(
+  field: ScrollField,
+  hasScrollEnd = false,
+): HeldField {
   const scroller = getScroller(field);
-  let isHeld = true;
+  const releaseScrollEnd = hasScrollEnd ? undefined : holdScrollEnd(field);
   const whenScrolled = async () => {
     await new Promise((resolve) => {
       scroller.addEventListener('scroll', resolve, { once: true });
@@ -270,15 +301,6 @@ export function holdMovement(field: ScrollField): HeldField {
   onTestFinished(() => {
     vi.useRealTimers();
   });
-  field.shadowRoot!.addEventListener(
-    'scrollend',
-    (event) => {
-      if (isHeld) {
-        event.stopPropagation();
-      }
-    },
-    { capture: true },
-  );
 
   return {
     async scroll(way, steps) {
@@ -302,7 +324,7 @@ export function holdMovement(field: ScrollField): HeldField {
       await whenStill(scroller);
     },
     async rest() {
-      isHeld = false;
+      releaseScrollEnd?.();
       vi.advanceTimersByTime(REST_MS);
 
       // The field's way to a number starts the time again.

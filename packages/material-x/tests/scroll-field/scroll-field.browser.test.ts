@@ -592,18 +592,17 @@ describe('The events', () => {
       field.value = value;
     });
     field.focus();
+    const scrollTo = vi.spyOn(getScroller(field), 'scrollTo');
 
-    const tops: number[] = [];
-    getScroller(field).addEventListener('scroll', () => {
-      tops.push(getScroller(field).scrollTop);
-    });
     await userEvent.keyboard('{ArrowDown}');
     await whenRested(field);
 
-    // The way there, and not the number at once.
-    expect(tops.length).toBeGreaterThan(2);
-    expect(tops[0]).toBeLessThan(41 * ROW);
-    expect(tops.at(-1)).toBe(41 * ROW);
+    // The way there, and not the number at once. The browser can draw the whole
+    // way in one frame.
+    expect(scrollTo.mock.calls).toStrictEqual([
+      [{ top: 41 * ROW, behavior: 'smooth' }],
+    ]);
+    expect(getScroller(field).scrollTop).toBe(41 * ROW);
   });
 });
 
