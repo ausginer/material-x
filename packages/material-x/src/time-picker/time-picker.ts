@@ -39,14 +39,12 @@ import pressTargetStyles from '../core/styles/press-target/press-target.css.ts' 
 import '../icon/icon.ts';
 import { useCore } from '../core/utils/useCore.ts';
 import { useValueRestore } from '../core/utils/useValueRestore.ts';
-// oxlint-disable-next-line import/no-duplicates
-import type ScrollField from '../scroll-field/scroll-field.ts';
-// oxlint-disable-next-line import/no-duplicates
 import '../scroll-field/scroll-field.ts';
 import { createTimeFields, type TimeHandlers } from './createTimeFields.ts';
+import { getTimeElements } from './getTimeElements.ts';
 import { useClock } from './hooks/useClock.ts';
 import { useMode } from './hooks/useMode.ts';
-import { usePeriod, type PeriodChoice } from './hooks/usePeriod.ts';
+import { usePeriod } from './hooks/usePeriod.ts';
 import { useTime, type TimeCell } from './hooks/useTime.ts';
 import { readTimeEdit } from './readTimeEdit.ts';
 import styles from './styles/main.css.ts' with { type: 'css' };
@@ -200,19 +198,9 @@ export default class TimePicker extends TimePickerConstructor {
     customElements.upgrade(root);
 
     const innards = internals(this);
-    const fields = root.querySelector<HTMLElement>('.fields')!;
-    const hour = root.querySelector<ScrollField>('.hour')!;
-    const minute = root.querySelector<ScrollField>('.minute')!;
+    const elements = getTimeElements(root);
+    const { fields, hour, minute, period, choices } = elements;
     const switcher = root.querySelector<IconButton>('.switch')!;
-    const [am, pm] = Array.from(
-      root.querySelectorAll<HTMLElement>('.choice'),
-      (box): PeriodChoice => ({
-        box,
-        radio: box.querySelector('input')!,
-        text: box.querySelector<HTMLElement>('.text')!,
-        ripple: box.querySelector<HTMLElement>('.ripple')!,
-      }),
-    );
 
     this.#update = () => {
       const time = this.#time.get();
@@ -244,22 +232,8 @@ export default class TimePicker extends TimePickerConstructor {
       },
     };
     const controls = [
-      createTimeFields(
-        {
-          fields,
-          hour,
-          minute,
-          hourName: root.querySelector<HTMLElement>('#hour')!,
-          minuteName: root.querySelector<HTMLElement>('#minute')!,
-        },
-        handlers,
-      ),
-      usePeriod(
-        this,
-        root.querySelector<HTMLElement>('.period')!,
-        [am!, pm!],
-        handlers,
-      ),
+      createTimeFields(elements, handlers),
+      usePeriod(this, period, choices, handlers),
     ];
 
     if (edit) {
@@ -293,7 +267,12 @@ export default class TimePicker extends TimePickerConstructor {
     });
     // The callback is also the `disabled` attribute's.
     useFormDisabled(this, (isDisabled) => {
-      for (const control of [hour, minute, am!.radio, pm!.radio, switcher]) {
+      for (const control of [
+        hour,
+        minute,
+        ...choices.map(({ radio }) => radio),
+        switcher,
+      ]) {
         control.disabled = isDisabled;
       }
     });

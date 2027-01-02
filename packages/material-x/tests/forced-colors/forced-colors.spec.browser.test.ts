@@ -32,6 +32,7 @@ import '../../src/select/option.ts';
 import '../../src/select/select.ts';
 import '../../src/text-field/multiline-text-field.ts';
 import '../../src/text-field/text-field.ts';
+import '../../src/time-picker/modal-time-picker.ts';
 import '../../src/time-picker/time-picker.ts';
 import '../../src/toolbar/docked-toolbar.ts';
 import '../../src/toolbar/floating-toolbar.ts';
@@ -1222,6 +1223,21 @@ describe.skipIf(server.browser === 'webkit')(
         ).toEqual(['1', '1', '1']);
         expect(getComputedStyle(period).backgroundColor).toBe(grayText);
         expect(readEdge(partOf(picker, other))).toEqual(edge('GrayText'));
+      });
+
+      it('should have a 1px CanvasText edge on its dialog, and the chosen period in Highlight', async () => {
+        const picker = await mount(
+          '<mx-modal-time-picker lang="en-US" aria-label="Alarm"></mx-modal-time-picker>',
+        );
+        (picker as HTMLElementTagNameMap['mx-modal-time-picker']).showModal();
+        const dialog = partOf(picker, 'dialog');
+        await force(dialog);
+
+        expect(readEdge(dialog)).toEqual(edge('CanvasText'));
+        expect(getComputedStyle(partOf(picker, chosen)).backgroundColor).toBe(
+          resolveComputed('background-color', 'Highlight'),
+        );
+        picker.remove();
       });
     });
 

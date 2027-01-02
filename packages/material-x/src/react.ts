@@ -328,6 +328,11 @@ import type {
   TextFieldEvents,
   TextFieldProperties,
 } from './text-field/TextFieldCore.ts';
+import type ModalTimePicker from './time-picker/modal-time-picker.ts';
+import type {
+  ModalTimePickerEvents,
+  ModalTimePickerProperties,
+} from './time-picker/modal-time-picker.ts';
 import type {
   TimePickerEvents,
   TimePickerProperties,
@@ -591,6 +596,12 @@ type LinkTabsJSX = JSXWrapper<LinkTabs, LinkTabsProperties, LinkTabsEvents>;
 
 type LinkTabJSX = JSXWrapper<LinkTab, LinkTabProperties, LinkTabEvents>;
 
+type ModalTimePickerJSX = JSXWrapper<
+  ModalTimePicker,
+  ModalTimePickerProperties,
+  ModalTimePickerEvents
+>;
+
 type TimePickerJSX = JSXWrapper<
   TimePicker,
   TimePickerProperties,
@@ -681,6 +692,7 @@ declare module 'react' {
       'mx-link-tab': LinkTabJSX;
       'mx-text-field': TextFieldJSX;
       'mx-multiline-text-field': MultilineTextFieldJSX;
+      'mx-modal-time-picker': ModalTimePickerJSX;
       'mx-time-picker': TimePickerJSX;
       'mx-docked-toolbar': DockedToolbarJSX;
       'mx-floating-toolbar': FloatingToolbarJSX;

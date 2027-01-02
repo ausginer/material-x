@@ -14,6 +14,7 @@ import {
 } from 'vitest';
 import { commands, page, userEvent } from 'vitest/browser';
 import { clickCentre, nextFrame } from '../browser.ts';
+import { keepsDialogShown } from '../moved-dialog.fixtures.ts';
 import {
   createPicker,
   dayOf,
@@ -80,29 +81,6 @@ function moveBefore(element: Element): void {
   (
     place as unknown as { moveBefore: (node: Node, child: null) => void }
   ).moveBefore(element, null);
-}
-
-/**
- * Whether the browser keeps a dialog of the picker's structure shown through a
- * `moveBefore()`: a modal dialog in a popover in a shadow root. Firefox keeps a
- * popover of the page, and not this one.
- */
-function keepsDialogShown(): boolean {
-  const host = document.createElement('div');
-  const layer = document.createElement('div');
-  const dialog = document.createElement('dialog');
-  layer.popover = 'manual';
-  layer.append(dialog);
-  host.attachShadow({ mode: 'open' }).append(layer);
-  document.body.append(host);
-  layer.showPopover();
-  dialog.showModal();
-  moveBefore(host);
-  const isKept = layer.matches(':popover-open') && dialog.matches(':modal');
-  dialog.close();
-  host.remove();
-
-  return isKept;
 }
 
 describe('mx-modal-date-picker dates', () => {

@@ -88,6 +88,29 @@ export function keepsModal(): boolean {
   return kept;
 }
 
+/**
+ * Whether the browser keeps a dialog of a picker's structure shown through a
+ * `moveBefore()`: a modal dialog in a popover in a shadow root. Firefox keeps a
+ * popover of the page, and not this one.
+ */
+export function keepsDialogShown(): boolean {
+  const host = document.createElement('div');
+  const layer = document.createElement('div');
+  const dialog = document.createElement('dialog');
+  layer.popover = 'manual';
+  layer.append(dialog);
+  host.attachShadow({ mode: 'open' }).append(layer);
+  document.body.append(host);
+  layer.showPopover();
+  dialog.showModal();
+  moveBefore(host);
+  const isKept = layer.matches(':popover-open') && dialog.matches(':modal');
+  dialog.close();
+  host.remove();
+
+  return isKept;
+}
+
 /** Whether `dialog` is open, is modal and has a box. */
 export function readDialog(dialog: HTMLDialogElement): readonly boolean[] {
   return [

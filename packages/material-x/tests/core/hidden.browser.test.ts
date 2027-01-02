@@ -7,6 +7,7 @@ import SearchView from '../../src/search/search-view.ts';
 import SideSheet from '../../src/side-sheet/side-sheet.ts';
 import Snackbar from '../../src/snackbar/snackbar.ts';
 import TabPanel from '../../src/tabs/tab-panel.ts';
+import ModalTimePicker from '../../src/time-picker/modal-time-picker.ts';
 import RichTooltip from '../../src/tooltip/rich-tooltip.ts';
 import Tooltip from '../../src/tooltip/tooltip.ts';
 import { nextFrame } from '../browser.ts';
@@ -52,6 +53,7 @@ async function create(
     element instanceof SearchView ||
     element instanceof Dialog ||
     element instanceof ModalDatePicker ||
+    element instanceof ModalTimePicker ||
     element instanceof BottomSheet ||
     element instanceof SideSheet
   ) {

@@ -68,6 +68,7 @@ Project status: early-stage / pre-release.
 - `mx-link-tab`
 - `mx-text-field`
 - `mx-multiline-text-field`
+- `mx-modal-time-picker`
 - `mx-time-picker`
 - `mx-docked-toolbar`
 - `mx-floating-toolbar`

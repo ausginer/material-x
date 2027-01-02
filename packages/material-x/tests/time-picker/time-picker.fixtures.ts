@@ -1,10 +1,13 @@
 import { onTestFinished } from 'vitest';
 import type ScrollField from '../../src/scroll-field/scroll-field.ts';
+import type ModalTimePicker from '../../src/time-picker/modal-time-picker.ts';
 import type TimePicker from '../../src/time-picker/time-picker.ts';
 import '../../src/time-picker/time-picker.ts';
 import { nextFrame } from '../browser.ts';
 
 export type Attributes = Readonly<Record<string, string>>;
+/** The picker in the page, or the modal one. */
+export type AnyPicker = TimePicker | ModalTimePicker;
 
 /** The distance between the middles of two numbers of the picker in the page. */
 export const ROW = 60;
@@ -39,25 +42,25 @@ export async function createPicker(
 }
 
 /** An element of the picker's shadow tree. */
-export function part(picker: TimePicker, selector: string): HTMLElement {
+export function part(picker: AnyPicker, selector: string): HTMLElement {
   return picker.shadowRoot!.querySelector<HTMLElement>(selector)!;
 }
 
-export function getHour(picker: TimePicker): ScrollField {
+export function getHour(picker: AnyPicker): ScrollField {
   return picker.shadowRoot!.querySelector<ScrollField>('.hour')!;
 }
 
-export function getMinute(picker: TimePicker): ScrollField {
+export function getMinute(picker: AnyPicker): ScrollField {
   return picker.shadowRoot!.querySelector<ScrollField>('.minute')!;
 }
 
 /** The native radio buttons of AM and of PM. */
-export function getRadios(picker: TimePicker): readonly HTMLInputElement[] {
+export function getRadios(picker: AnyPicker): readonly HTMLInputElement[] {
   return [...picker.shadowRoot!.querySelectorAll<HTMLInputElement>('.radio')];
 }
 
 /** The native button of the switch, whose host has no box. */
-export function getSwitcher(picker: TimePicker): HTMLButtonElement {
+export function getSwitcher(picker: AnyPicker): HTMLButtonElement {
   return part(picker, '.switch').shadowRoot!.querySelector('button')!;
 }
 
@@ -67,12 +70,12 @@ export function getText(field: ScrollField): HTMLInputElement {
 }
 
 /** The time as a form has it. */
-export function readTime({ value }: TimePicker): string {
+export function readTime({ value }: AnyPicker): string {
   return value.toString({ smallestUnit: 'minute' });
 }
 
 /** What the picker shows, such as `07:30 AM`. */
-export function readShown(picker: TimePicker): string {
+export function readShown(picker: AnyPicker): string {
   const numbers = [getHour(picker), getMinute(picker)].map(
     (field) => getText(field).value,
   );
@@ -89,7 +92,7 @@ export function readShown(picker: TimePicker): string {
  * would be a second event with the same time, because its target is the picker
  * there.
  */
-export function recordEvents(picker: TimePicker): string[] {
+export function recordEvents(picker: AnyPicker): string[] {
   const log: string[] = [];
 
   for (const type of ['input', 'change']) {
@@ -102,6 +105,6 @@ export function recordEvents(picker: TimePicker): string[] {
 }
 
 /** The focused element of the picker's shadow tree, by its class. */
-export function readFocus(picker: TimePicker): string | undefined {
+export function readFocus(picker: AnyPicker): string | undefined {
   return picker.shadowRoot!.activeElement?.classList[0];
 }

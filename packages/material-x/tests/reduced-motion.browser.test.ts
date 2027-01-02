@@ -46,6 +46,7 @@ import '../src/switch/switch.ts';
 import '../src/tabs/tab.ts';
 import '../src/tabs/tabs.ts';
 import '../src/text-field/text-field.ts';
+import '../src/time-picker/modal-time-picker.ts';
 import '../src/time-picker/time-picker.ts';
 import '../src/tooltip/rich-tooltip.ts';
 import '../src/tooltip/tooltip.ts';
@@ -203,9 +204,13 @@ async function openDialog(element: HTMLElement): Promise<void> {
   await nextFrame();
 }
 
-/** Opens a date dialog, which starts its fade. */
-async function openDatePicker(element: HTMLElement): Promise<void> {
-  (element as HTMLElementTagNameMap['mx-modal-date-picker']).showModal();
+/** Opens a date or a time dialog, which starts its fade. */
+async function openPicker(element: HTMLElement): Promise<void> {
+  (
+    element as HTMLElementTagNameMap[
+      | 'mx-modal-date-picker'
+      | 'mx-modal-time-picker']
+  ).showModal();
   await nextFrame();
 }
 
@@ -503,7 +508,14 @@ const CASES: readonly Case[] = [
     // The dialog and its scrim fade, and keep their time (`repo:RD-218`).
     name: 'mx-modal-date-picker, opening',
     mount: () => mount('<mx-modal-date-picker></mx-modal-date-picker>'),
-    act: openDatePicker,
+    act: openPicker,
+    expects: 'opacity',
+  },
+  {
+    // As the date dialog's (`repo:RD-219` property 10).
+    name: 'mx-modal-time-picker, opening',
+    mount: () => mount('<mx-modal-time-picker></mx-modal-time-picker>'),
+    act: openPicker,
     expects: 'opacity',
   },
   {

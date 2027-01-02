@@ -1,6 +1,6 @@
 /*
- * The hour and the minute with the separator between them, and the period
- * selector. The sheet of each layout gives the height of the fields in
+ * The hour and the minute with the separator between them, the period selector,
+ * and the icon of the button that switches to typing and back. The sheet of each layout gives the height of the fields in
  * `--_fields-size`, and the least sizes and the selected corner of a period in
  * `--_period-width`, `--_period-height` and `--_period-shape`.
  *
@@ -126,6 +126,11 @@
   margin: 0;
   opacity: 0;
   cursor: pointer;
+}
+
+.switch.typed .type,
+.switch:not(.typed) .scroll {
+  display: none;
 }
 
 /* One element is drawn in system colors, so the selected period shows it by its

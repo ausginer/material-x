@@ -121,6 +121,14 @@ const TIME_PICKER_FAMILY = 'Time Picker Icons';
 /** A time picker with its names. */
 const TIME_PICKER = (attributes: string, support = '') =>
   `<mx-time-picker style="--md-icon-font: ${TIME_PICKER_FAMILY}" aria-label="Alarm" inputlabel="Type the time" pickerlabel="Scroll the time" value="19:30" ${attributes}>${support}</mx-time-picker>`;
+/** A modal time picker with its names. */
+const MODAL_TIME_PICKER = (attributes: string) =>
+  `<mx-modal-time-picker style="--md-icon-font: ${TIME_PICKER_FAMILY}" aria-label="Alarm" inputlabel="Type the time" pickerlabel="Choose the time" value="19:30" ${attributes}><span slot="cancel">Cancel</span><span slot="confirm">OK</span></mx-modal-time-picker>`;
+
+function openTimePicker(fixture: HTMLElement): void {
+  fixture.querySelector('mx-modal-time-picker')!.showModal();
+}
+
 /**
  * axe reports that the hour and the minute have a description and no name: it
  * doesn't read a name that `ariaLabelledByElements` gives. The picker's rows in
@@ -893,6 +901,23 @@ const ROWS: Readonly<Record<string, readonly Row[]>> = {
     {
       state: 'disabled',
       html: '<mx-scroll-field value="40" disabled aria-label="Weight"></mx-scroll-field>',
+    },
+  ],
+  'mx-modal-time-picker': [
+    {
+      state: 'open, in 12 hours',
+      html: MODAL_TIME_PICKER('lang="en-US"'),
+      change: openTimePicker,
+    },
+    {
+      state: 'open, in 24 hours',
+      html: MODAL_TIME_PICKER('lang="de"'),
+      change: openTimePicker,
+    },
+    {
+      state: 'open, typed',
+      html: MODAL_TIME_PICKER('lang="en-US" mode="input"'),
+      change: openTimePicker,
     },
   ],
   'mx-time-picker': [

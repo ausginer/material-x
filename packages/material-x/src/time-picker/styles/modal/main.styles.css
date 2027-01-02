@@ -1,0 +1,104 @@
+/*
+ * The dialog is the element's box, in the middle of the window: the fields with
+ * the period selector beside them, and the actions below. It is as wide as they
+ * need. In a window that is too small, it scrolls. It is in the layer of
+ * `core/styles/dialog-layer`, which keeps it above the page until its closing
+ * has been drawn, draws the scrim, and hides the closed dialog.
+ *
+ * The elevation's layers are computed on the host, where the level is set.
+ */
+:host {
+  /* `components/time-pickers`, "Specs", "Measurements", "Modal time picker
+   * (input & scroll)". */
+  --_period-height: 56px;
+  --_period-width: var(--_modal-period-selector-width);
+  --_period-shape: var(--_modal-period-selector-selected-shape);
+  --_fields-size: var(--_scroll-field-container-height);
+  --_level: var(--_container-elevation);
+  --_ripple-color: currentColor;
+  --_ripple-opacity: var(--_pressed-state-layer-opacity);
+
+  display: contents;
+}
+
+.host {
+  position: fixed;
+  inset: 0;
+  box-sizing: border-box;
+  margin: auto;
+  border: 0;
+  padding: var(--_padding-vertical) var(--_padding-horizontal);
+  inline-size: fit-content;
+  max-inline-size: 100%;
+  block-size: fit-content;
+  max-block-size: 100%;
+  overflow: auto;
+  border-radius: var(--_modal-container-shape);
+  background-color: var(--_modal-container-color);
+  color: inherit;
+  box-shadow:
+    var(--_elevation-umbra), var(--_elevation-penumbra),
+    var(--_elevation-ambient);
+  opacity: 0;
+  transition: opacity var(--_exit-duration) var(--_exit-easing);
+  display: grid;
+  grid-template: auto auto / 1fr auto;
+
+  &[open] {
+    opacity: 1;
+    transition: opacity var(--_enter-duration) var(--_enter-easing);
+  }
+}
+
+@starting-style {
+  .host[open] {
+    opacity: 0;
+  }
+}
+
+/* A margin, because a clock of 24 hours leaves the column empty. */
+.period {
+  margin-inline-start: var(--_gap-fields-periods);
+}
+
+.actions {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: end;
+  margin-block-start: var(--_gap-actions);
+}
+
+/* The host of a button has no box, so its native button has the margin that
+ * makes its place 48px. */
+.switch::part(impl) {
+  margin: 4px;
+}
+
+/* Two texts that don't fit side by side stand one above the other, with the
+ * confirm action above. */
+.buttons {
+  flex: 1;
+  display: flex;
+  flex-wrap: wrap-reverse;
+  justify-content: end;
+  gap: 8px;
+  padding-block: 4px;
+}
+
+/* The scrim is transparent in forced colors, so the dialog has an edge. It would
+ * hide the browser's focus ring, so it gives way to it. */
+@media (forced-colors: active) {
+  .host:not(:focus-visible) {
+    outline: 1px solid CanvasText;
+    outline-offset: -1px;
+  }
+}
+
+/* The private properties that this sheet reads and that the host doesn't
+ * always declare, unset so that no ancestor's value reaches them. Every other
+ * declaration of the element stands above the layer (#217). */
+@layer {
+  :host {
+    --_shadow-color: initial;
+  }
+}

@@ -41,11 +41,6 @@
   justify-content: end;
 }
 
-.switch.typed .type,
-.switch:not(.typed) .scroll {
-  display: none;
-}
-
 .support {
   grid-column: 1 / -1;
   padding-inline: var(--_supporting-text-padding-horizontal);

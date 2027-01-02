@@ -1,0 +1,20 @@
+<div class="layer" popover="manual">
+  <dialog class="host" part="impl" closedby="any">
+    <!--#include "time-fields.tpl.html"-->
+    <!--#include "period.tpl.html"-->
+    <div class="actions">
+      <mx-icon-button class="switch" color="standard">
+        <mx-icon class="type" aria-hidden="true">keyboard</mx-icon>
+        <mx-icon class="scroll" aria-hidden="true">swipe_vertical</mx-icon>
+      </mx-icon-button>
+      <div class="buttons">
+        <mx-button class="cancel" color="text"
+          ><slot name="cancel"></slot
+        ></mx-button>
+        <mx-button class="confirm" color="text"
+          ><slot name="confirm"></slot
+        ></mx-button>
+      </div>
+    </div>
+  </dialog>
+</div>

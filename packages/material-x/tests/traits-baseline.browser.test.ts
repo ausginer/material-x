@@ -55,6 +55,8 @@ const { ScrollFieldLike } =
   await import('../src/scroll-field/scroll-field-like.ts');
 const { TimePickerLike } =
   await import('../src/time-picker/time-picker-like.ts');
+const { ModalTimePickerModeLike } =
+  await import('../src/time-picker/modal-time-picker.ts');
 const { TimePickerModeLike } =
   await import('../src/time-picker/time-picker.ts');
 const { SliderLike } = await import('../src/slider/slider-like.ts');
@@ -106,6 +108,7 @@ const TRAITS: Readonly<Record<string, unknown>> = {
   SelectLike,
   ScrollFieldLike,
   TimePickerLike,
+  ModalTimePickerModeLike,
   TimePickerModeLike,
   SliderLike,
   SplitButtonLike,

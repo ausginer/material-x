@@ -64,7 +64,7 @@ export const COMPONENT_ELEMENTS: Readonly<Record<string, readonly string[]>> = {
     'mx-tab-panel',
   ],
   'components/text-fields': ['mx-text-field', 'mx-multiline-text-field'],
-  'components/time-pickers': ['mx-time-picker'],
+  'components/time-pickers': ['mx-time-picker', 'mx-modal-time-picker'],
   'components/toolbars': ['mx-docked-toolbar', 'mx-floating-toolbar'],
   'components/tooltips': ['mx-tooltip', 'mx-rich-tooltip'],
 };

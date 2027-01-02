@@ -151,6 +151,7 @@ describe('resolveTokenContract', () => {
     ['date-picker.modal', 'header.container.height', '120px'],
     ['date-picker.modal.input', 'input.container.width', '328px'],
     ['time-picker.inline', 'scroll-field.container.width', '100px'],
+    ['time-picker.modal', 'modal.period-selector.width', '56px'],
     ['time-picker.support', 'supporting-text.padding.horizontal', '16px'],
     ['fab-menu', 'close-button.between-space', '8px'],
     [
