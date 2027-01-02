@@ -2,14 +2,18 @@
 /**
  * A `<code>` of a component page's table, with a `<wbr>` at each break of
  * `cutAtBreaks` (#851). The default slot, a token's copy button, keeps to the
- * line of the text after the last dot or hyphen.
+ * line of the text after the last dot or hyphen. With `set`, the name of the
+ * token set that `text` belongs to, the set's part of `text` is apart, in the
+ * quieter color of the spec pages (`repo:RD-289` property 5).
  */
 import { cutAtBreaks } from './breaks.ts';
 
-type Props = { text: string; isPath?: boolean; class?: string };
+type Props = { text: string; set?: string; isPath?: boolean; class?: string };
 
-const { text, isPath = false, class: className } = Astro.props;
-const parts = cutAtBreaks(text, isPath);
+const { text, set, isPath = false, class: className } = Astro.props;
+// The set's part ends at a dot, where `text` is cut too.
+const setParts = set ? cutAtBreaks(`${set}.`) : [];
+const parts = cutAtBreaks(text, isPath).slice(setParts.length);
 const end = Astro.slots.has('default')
   ? await Astro.slots.render('default')
   : null;
@@ -18,6 +22,19 @@ const tailStart = last.lastIndexOf('-') + 1;
 ---
 
 <code class={className}>
+  {set && (
+    <Fragment>
+      <span class="token-set-part">
+        {setParts.map((part, index) => (
+          <Fragment>
+            {index > 0 && <wbr />}
+            {part}
+          </Fragment>
+        ))}
+      </span>
+      <wbr />
+    </Fragment>
+  )}
   {parts.map((part, index) => (
     <Fragment>
       {index > 0 && <wbr />}

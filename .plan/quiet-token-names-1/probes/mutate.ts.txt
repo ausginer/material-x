@@ -1,0 +1,35 @@
+// Takes each part of the change out of the built site in turn, and runs the rows that must then fail.
+// Run in packages/site after a build of the site, from a copy of this file there:
+// BUILD=<a copy of dist> CONFIG=<a Vitest config whose global setup builds nothing> node mutate.ts
+import { execFileSync, spawnSync } from 'node:child_process';
+import { readdir, readFile, writeFile } from 'node:fs/promises';
+
+const { BUILD, CONFIG } = process.env;
+const NAMES = ['tests/rows/components.node.test.ts', "The set's part of a token|CC8|#851"] as const;
+const CODE = ['tests/rows/highlight.node.test.ts', '#1367'] as const;
+const PART = /<span class="token-set-part">([^s]*?|.*?)<\/span>/gu;
+const mutations: ReadonlyArray<readonly [name: string, rows: readonly [string, string], files: RegExp, from: string | RegExp, to: string]> = [
+  ['no change', NAMES, /^$/u, '', ''],
+  ['a role in the column Resolved has the part too', NAMES, /^dist\/material-x\/components\/.*html$/u, /(<span class="color-sample-cell">.*?<code>)(md\.<wbr>sys\.<wbr>color\.)/gu, '$1<span class="token-set-part">$2</span>'],
+  ['the part without its dot', NAMES, /^dist\/material-x\/components\/.*html$/u, /(<span class="token-set-part">.*?)\.<\/span>/gu, '$1</span>.'],
+  ['on-surface-variant as the color on the component pages', NAMES, /^dist\/_astro\/.*css$/u, /(\.token-set-part\{[^}]*\})/gu, '$1.token-table .token-set-part{color:var(--md-sys-color-on-surface-variant)}'],
+  ["the set's part left out of the text", NAMES, /^dist\/material-x\/components\/.*html$/u, PART, '<span class="token-set-part"></span>'],
+  ['the part not selected', NAMES, /^dist\/_astro\/.*css$/u, /(\.token-set-part\{)/gu, '$1user-select:none;'],
+  ['no time limit given to Shiki', CODE, /^src\/code\/highlight\.ts$/u, '    tokenizeTimeLimit: 0,\n', ''],
+];
+const files = [...(await readdir('dist', { recursive: true })).map((file) => 'dist/' + file), 'src/code/highlight.ts'];
+
+for (const [name, [file, rows], where, from, to] of mutations) {
+  const originals = new Map<string, string>();
+  for (const path of files.filter((each) => where.test(each))) {
+    const text = await readFile(path, 'utf8');
+    const next = text.replaceAll(from, to);
+    if (next !== text) { originals.set(path, text); await writeFile(path, next); }
+  }
+  const { stdout, stderr } = spawnSync('aube', ['exec', 'vitest', 'run', '-c', CONFIG!, file, '-t', rows], { encoding: 'utf8', env: { ...process.env, NO_COLOR: '1' } });
+  const failed = new Set([...(stdout + stderr).matchAll(/FAIL .*?:\d+ > (.*)|FAIL .*?\.ts > (.*)/gu)].map(([, a, b]) => a ?? b));
+  console.log((originals.size || name === 'no change' ? '' : 'NOT FOUND ') + name + ' (' + originals.size + ' files)\n   ' + (/Tests .*/u.exec(stdout)?.[0] ?? 'NO RESULT ' + (stdout + stderr).slice(-800)) + '\n   ' + [...failed].join('\n   '));
+  for (const [path, text] of originals) await writeFile(path, text);
+}
+execFileSync('diff', ['-r', BUILD!, 'dist'], { stdio: 'inherit' });
+console.log('dist is as it was built');
