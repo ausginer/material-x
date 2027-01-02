@@ -413,7 +413,6 @@ These three gaps share one root cause and one intended fix: a grouping component
 - **An `aria-label` or an `aria-labelledby` on the host also names the host's own node,** as in the slider ([#148](https://github.com/ausginer/material-x/issues/148)). A `<label>` doesn't. `[Docs]`
 - A unit is the page's, in the name or in `aria-valuetext`, which the page writes again at each `input`. `[Docs]`
 - `error` draws nothing while the number is scrolled, and the field draws no message. The page writes it. `[Docs]`
-- The numbers don't follow the text size of the browser. Material asks that text grows to at least 200%, and the owner decided this exception ([`repo:RD-293`](../../.plan/decisions/RD-293.md)). A zoom of the page enlarges them. `[Docs]`
 - The field wasn't read with a screen reader.
 
 ## Search

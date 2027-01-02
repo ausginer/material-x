@@ -5,7 +5,7 @@ Finding #1348 r2 and `repo:RD-293`, on `main` at `981d45702`.
 ## What changed
 
 - **The host has `text-size-adjust: none`,** with the `-webkit-` form, as `mx-icon` does. The property inherits, so it reaches the numbers, the typed field and the hidden number that gives the field its width.
-- **The two texts of property 5** are in `scroll-field.mdx` and `accessibility.md`.
+- **The first text of property 5** is in `scroll-field.mdx`. The second is still owed: [`accessibility.md`](accessibility.md) here has it, for a documentation pull request.
 - **A sentence of `RD-293` was wrong and is corrected:** _No length of a style sheet follows an enlarged text._
 
 ## Readings
@@ -53,7 +53,7 @@ The picker (#1403) has this field inside. Its page says under _Accessibility_: _
 
 > **Enlarged text:** the periods and the support text follow the user's text size. The hour, the minute and the colon keep their size, and a zoom of the page enlarges them.
 
-The same holds for the first item of _Missing requirements_ in the picker's text for `accessibility.md`, which names the colon alone. The hour and the minute belong there, with a link to `RD-293`.
+The same holds for the first item of _Missing requirements_ in the picker's text for `accessibility.md`, which names the colon alone. The hour and the minute belong there, with a link to `RD-293`. [`accessibility.md`](accessibility.md) here has both texts.
 
 ## Limits
 
