@@ -1,0 +1,112 @@
+
+import { expect, it } from 'vitest';
+import { commands, server, userEvent } from 'vitest/browser';
+import { nextFrame } from '../browser.ts';
+import { part, nativeButton, openPicker, deepActiveElement, holdKey, frames, monthName, scrolled, selectedDays } from './modal-date-picker.fixtures.ts';
+import { openRange, stopped, isInView, tabStops, drawnDays, ends } from './modal-date-range-picker.fixtures.ts';
+const out: string[] = [];
+const say = (...a: unknown[]) => { out.push('PROBE ' + server.browser + ' ' + JSON.stringify(a)); };
+const name = () => deepActiveElement()?.ariaLabel ?? deepActiveElement()?.textContent?.trim().slice(0, 30) ?? deepActiveElement()?.tagName;
+const viewOf = (p: any) => part(p,'.inputs').hidden ? (part(p,'.years').hidden ? 'calendar' : 'years') : 'input';
+const jump = async (p: any, top: number) => { const s = part(p, '.months'); s.scrollTop += top; await frames(3); await stopped(p); };
+
+for (const [wname, window] of [['upright', [412, 780]], ['low', [871, 361]], ['short', [412, 400]]] as const)
+for (const [layout, dir] of [['full-screen', 'ltr'], ['basic', 'rtl']] as const)
+it('range keys ' + wname + layout + dir, async () => {
+  for (const [lang, start] of [['en-US','2025-08-31'], ['fa-IR-u-ca-persian','2025-08-20'], ['de','2024-02-29']] as const) {
+    const p = await openRange({ attributes: { start, layout, lang, dir }, window });
+    const s = part(p, '.months');
+    const bad: unknown[] = [];
+    for (const d of [14 * 336 + 250, 30 * 336 + 24, -60 * 336 - 97, 20 * 336 + 300, -33 * 336 - 1]) {
+      await jump(p, d);
+      const at = s.scrollTop % 336; const before = name(); const el = deepActiveElement()!;
+      const any = drawnDays(p).some((x) => isInView(p, x));
+      if (!isInView(p, el) && any) bad.push(['not in view', at, before]);
+      if (String(tabStops(p)) !== before) bad.push(['stop', tabStops(p), before]);
+      const days = drawnDays(p); const i = days.indexOf(el as HTMLElement);
+      const nextName = days[i + 1]?.ariaLabel; const downName = days[i + 7]?.ariaLabel;
+      // Leaves by Tab and comes back.
+      await userEvent.tab({ shift: true }); const left = name(); await userEvent.tab(); 
+      if (name() !== before) bad.push(['Tab', left, name(), before]);
+      await userEvent.keyboard(dir === 'rtl' ? '{ArrowLeft}' : '{ArrowRight}'); await stopped(p);
+      if (name() !== nextName || !isInView(p, deepActiveElement()!)) bad.push(['next', at, before, name(), nextName, isInView(p, deepActiveElement()!)]);
+      await userEvent.keyboard(dir === 'rtl' ? '{ArrowRight}' : '{ArrowLeft}'); await userEvent.keyboard('{ArrowDown}'); await stopped(p);
+      if (name() !== downName || !isInView(p, deepActiveElement()!)) bad.push(['down', at, before, name(), downName]);
+    }
+    // The focus on the switch, a long scroll, and Tab into the months.
+    nativeButton(p, '.switch').focus();
+    await jump(p, 9 * 336 + 130);
+    if (!nativeButton(p, '.switch').matches(':focus')) bad.push('the scroll took the focus');
+    for (let t = 0; t < 4 && !(deepActiveElement() as any).classList.contains('day'); t += 1) await userEvent.tab();
+    const entered = name();
+    if (!isInView(p, deepActiveElement()!)) bad.push(['entered', s.scrollTop % 336, entered]);
+    await userEvent.keyboard('{Enter}'); await nextFrame();
+    if (!ends(p).includes(entered as string)) bad.push(['select', entered, ends(p)]);
+    say('range', wname, layout, dir, lang, bad.length ? bad : 'right', 'list', s.clientHeight);
+    p.host.remove();
+  }
+}, 60000);
+
+it('range bounds', async () => {
+  for (const window of [[412, 780], [871, 361]] as const) {
+    const p = await openRange({ attributes: { start: '2025-08-05', min: '2020-03-20', max: '2030-10-08' }, window });
+    const s = part(p, '.months');
+    await jump(p, 1e6); const a = [name(), isInView(p, deepActiveElement()!), s.scrollTop % 336];
+    await userEvent.keyboard('{ArrowLeft}'); await stopped(p); a.push(name(), isInView(p, deepActiveElement()!));
+    await jump(p, -1e6); const b = [name(), isInView(p, deepActiveElement()!), s.scrollTop];
+    await userEvent.keyboard('{ArrowRight}'); await stopped(p); b.push(name(), isInView(p, deepActiveElement()!));
+    say('range bounds', window, a, b);
+    p.host.remove();
+  }
+}, 60000);
+
+it('one date keys', async () => {
+  for (const window of [[412, 780], [871, 361], [412, 400]] as const) for (const dir of ['ltr', 'rtl']) {
+    const p = await openPicker({ attributes: { value: '2025-08-31', dir }, window });
+    const s = part(p, '.months'); const sign = dir === 'rtl' ? -1 : 1; const res: unknown[] = [];
+    for (const n of [1, 3, 14, -20]) {
+      for (let i = 0; i < Math.abs(n); i += 1) { nativeButton(p, n > 0 ? '.next' : '.previous').click(); await frames(1); }
+      await scrolled(p); await frames(3);
+      const day = part(p, '.month:not([inert]) .day[tabindex="0"]');
+      day.focus({ preventScroll: true }); const before = name(); 
+      await userEvent.keyboard(sign < 0 ? '{ArrowLeft}' : '{ArrowRight}'); await scrolled(p);
+      res.push([n, monthName(p), before, name()]);
+    }
+    // A wheel over the months with the focus on a day.
+    await userEvent.wheel(s, { delta: { x: sign * 5 * s.clientWidth } }); await scrolled(p); await frames(20);
+    const el = deepActiveElement()!; const inShown = !!el.closest('.month:not([inert])');
+    res.push(['wheel', monthName(p), name(), inShown]);
+    await userEvent.keyboard('{ArrowDown}'); await scrolled(p); res.push(name());
+    say('one', window, dir, res);
+    p.host.remove();
+  }
+}, 60000);
+
+it('held keys', { tags: ['playwright'] }, async () => {
+  for (const [n, make, value] of [['one', openPicker, { value: '2025-08-17' }], ['range', openRange, { start: '2025-08-17', end: '2025-08-23' }]] as const) {
+    for (const key of ['Enter', 'Space']) for (const mode of ['calendar', 'input']) {
+      const p = await make({ attributes: { ...value, mode } as any }) as any;
+      const button = nativeButton(p, '.switch'); button.focus();
+      const seen = [viewOf(p)];
+      for (let k = 0; k < 6; k += 1) { await commands.keyPress(key); await frames(2); seen.push(viewOf(p)); }
+      await commands.keyRelease(key); await frames(2); seen.push(viewOf(p));
+      const kept = deepActiveElement() === button;
+      button.focus(); await userEvent.keyboard(key === 'Enter' ? '{Enter}' : ' '); await frames(2);
+      say('held', n, key, mode, seen, 'focus stays', kept, 'next press', viewOf(p), p.events);
+      p.host.remove();
+    }
+    // A held Enter on a year.
+    const q = await make({ attributes: value as any }) as any;
+    await userEvent.keyboard('{Shift>}y{/Shift}'); await frames(2);
+    await userEvent.keyboard('{ArrowRight}');
+    const year = name();
+    await holdKey('Enter', 6);
+    say('held on a year', n, year, viewOf(q), name(), q.events, n === 'one' ? selectedDays(q) : ends(q), q.dialog.open);
+    // Held Tab passes the switch.
+    nativeButton(q, '.switch').focus(); await holdKey('Tab', 3);
+    say('held Tab', n, viewOf(q), name());
+    q.host.remove();
+  }
+}, 60000);
+
+it('dump', () => { throw new Error('\n' + out.join('\n')); });

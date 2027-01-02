@@ -1,0 +1,275 @@
+The recheck of pull request #1393 at 9b96e26a1, on 2027-01-02. One engine at a time, while other sessions used the machine.
+
+## The 21 affected files of runs.txt, unchanged
+Chromium: 1540 passed.
+Firefox: 1281 passed, 259 skipped.
+WebKit: 1274 passed, 266 skipped.
+
+## The mutations, each made alone and restored, with one file of rows
+The held key: date-picker-held-key.browser.test.ts. DP-79, DP-96 and DP-97: modal-date-range-picker-calendar.browser.test.ts.
+DP-93 to DP-95: modal-date-range-picker.spec.browser.test.ts. #1415: modal-date-picker.spec.browser.test.ts.
+
+DP-92: the repeats keep their default | chromium
+exit 1
+      Tests  3 failed | 7 passed (10)
+    mx-modal-date-picker held Enter on its switch (DP-92) > should go from the view input to calendar once, and back at the next press
+    mx-modal-date-range-picker held Enter on its switch (DP-92) > should go from the view input to calendar once, and back at the next press
+    mx-modal-date-picker held Enter in its toolbar (DP-92) > should open the years once, and close them once at the next press
+
+DP-92: a repeat chooses a year | chromium
+exit 1
+      Tests  1 failed | 9 passed (10)
+    mx-modal-date-picker held Enter in its toolbar (DP-92) > should open the years once, and close them once at the next press
+
+DP-79: the same day also above the view | chromium
+exit 1
+      Tests  4 failed | 44 passed (48)
+    mx-modal-date-range-picker months (DP-79) > should give the tab stop and the focus to a day in view at the scroll event that takes their day away, and at no other, in a low window
+    mx-modal-date-range-picker months (DP-79) > should give the tab stop and the focus to a day in view at the scroll event that takes their day away, and at no other, in an upright window
+    mx-modal-date-range-picker months (DP-79) > should give the focus from 2025-08-17 to a day in view wherever the list of a low window stops
+    mx-modal-date-range-picker months (DP-79) > should give the focus from 2025-08-31 to a day in view wherever the list of a low window stops
+
+DP-79: the same day also below the view | chromium
+exit 1
+      Tests  2 failed | 46 passed (48)
+    mx-modal-date-range-picker months (DP-79) > should give the focus from 2025-08-17 to a day in view wherever the list of a low window stops
+    mx-modal-date-range-picker months (DP-79) > should give the focus from 2025-08-31 to a day in view wherever the list of a low window stops
+
+DP-79: a week at a time | chromium
+exit 1
+      Tests  2 failed | 46 passed (48)
+    mx-modal-date-range-picker months (DP-79) > should give the focus from 2025-08-17 to a day in view wherever the list of a low window stops
+    mx-modal-date-range-picker months (DP-79) > should give the focus from 2025-08-31 to a day in view wherever the list of a low window stops
+
+DP-79: the focus moves at each scroll | chromium
+exit 1
+      Tests  13 failed | 35 passed (48)
+    mx-modal-date-range-picker months (DP-79) > should give the tab stop and the focus to a day in view at the scroll event that takes their day away, and at no other, in a low window
+    mx-modal-date-range-picker months (DP-79) > should give the tab stop and the focus to a day in view at the scroll event that takes their day away, and at no other, in an upright window
+    mx-modal-date-range-picker keys (DP-16) > ltr > should move the focus and the one tab stop by {ArrowDown}, into view
+    mx-modal-date-range-picker keys (DP-16) > ltr > should move the focus and the one tab stop by {ArrowRight}, into view
+    mx-modal-date-range-picker keys (DP-16) > ltr > should move the focus and the one tab stop by {End}, into view
+    mx-modal-date-range-picker keys (DP-16) > ltr > should move the focus and the one tab stop by {PageDown}, into view
+    mx-modal-date-range-picker keys (DP-16) > ltr > should move the focus and the one tab stop by {PageUp}, into view
+    mx-modal-date-range-picker keys (DP-16) > rtl > should move the focus and the one tab stop by {ArrowDown}, into view
+    mx-modal-date-range-picker keys (DP-16) > rtl > should move the focus and the one tab stop by {ArrowLeft}, into view
+    mx-modal-date-range-picker keys (DP-16) > rtl > should move the focus and the one tab stop by {End}, into view
+    mx-modal-date-range-picker keys (DP-16) > rtl > should move the focus and the one tab stop by {PageDown}, into view
+    mx-modal-date-range-picker keys (DP-16) > rtl > should move the focus and the one tab stop by {PageUp}, into view
+    mx-modal-date-range-picker keys (DP-16) > should keep the focused day in view in a window that is lower than a month
+
+DP-96: titles drawn once | chromium
+exit 1
+      Tests  1 failed | 47 passed (48)
+    mx-modal-date-range-picker month titles (DP-96) > should draw the name of each grid over it, after scrolls by a month and by ten years
+
+DP-97: no scrollbar-width | chromium
+exit 0
+      Tests  48 passed (48)
+
+DP-93: the title at 24px | chromium
+exit 1
+      Tests  4 failed | 36 passed (40)
+    mx-modal-date-range-picker measurements > should start the title of a month at its place in the figure, with the layout basic, ltr (DP-93)
+    mx-modal-date-range-picker measurements > should start the title of a month at its place in the figure, with the layout basic, rtl (DP-93)
+    mx-modal-date-range-picker measurements > should start the title of a month at its place in the figure, with the layout full-screen, ltr (DP-93)
+    mx-modal-date-range-picker measurements > should start the title of a month at its place in the figure, with the layout full-screen, rtl (DP-93)
+
+DP-94: the height of before | chromium
+exit 1
+      Tests  2 failed | 38 passed (40)
+    mx-modal-date-range-picker years (DP-94) > should draw the years down to the end of a window of 412 by 2200, with no line, wherever the list is scrolled
+    mx-modal-date-range-picker years (DP-94) > should draw the years down to the end of a window of 412 by 780, with no line, wherever the list is scrolled
+
+DP-95: no line | chromium
+exit 1
+      Tests  3 failed | 37 passed (40)
+    mx-modal-date-range-picker line over the actions (DP-95) > should be between the months and the actions, as wide as the dialog, in a window of 412 by 260, whose dialog is 260px high
+    mx-modal-date-range-picker line over the actions (DP-95) > should be between the months and the actions, as wide as the dialog, in a window of 412 by 400, whose dialog is 400px high
+    mx-modal-date-range-picker line over the actions (DP-95) > should be between the months and the actions, as wide as the dialog, in a window of 412 by 780, whose dialog is 572px high
+
+#1415: no minimum for the month | chromium
+exit 1
+      Tests  5 failed | 40 passed (45)
+    mx-modal-date-picker in its window (DP-31) > should scroll in a window of 320 by 180, with the actions below the days, and take a press on each day (#1415)
+    mx-modal-date-picker in its window (DP-31) > should scroll in a window of 360 by 300, with the actions below the days, and take a press on each day (#1415)
+    mx-modal-date-picker in its window (DP-31) > should scroll in a window of 360 by 400, with the actions below the days, and take a press on each day (#1415)
+    mx-modal-date-picker in its window (DP-31) > should scroll in a window of 360 by 450, with the actions below the days, and take a press on each day (#1415)
+    mx-modal-date-picker in its window (DP-31) > should keep the actions below the years in a window of 360 by 300 (#1415)
+
+DP-92: the repeats keep their default | firefox
+exit 1
+      Tests  3 failed | 7 passed (10)
+    mx-modal-date-picker held Enter on its switch (DP-92) > should go from the view input to calendar once, and back at the next press
+    mx-modal-date-range-picker held Enter on its switch (DP-92) > should go from the view input to calendar once, and back at the next press
+    mx-modal-date-picker held Enter in its toolbar (DP-92) > should open the years once, and close them once at the next press
+
+DP-92: a repeat chooses a year | firefox
+exit 1
+      Tests  1 failed | 9 passed (10)
+    mx-modal-date-picker held Enter in its toolbar (DP-92) > should open the years once, and close them once at the next press
+
+DP-79: the same day also above the view | firefox
+exit 1
+      Tests  4 failed | 43 passed | 1 skipped (48)
+    mx-modal-date-range-picker months (DP-79) > should give the tab stop and the focus to a day in view at the scroll event that takes their day away, and at no other, in a low window
+    mx-modal-date-range-picker months (DP-79) > should give the tab stop and the focus to a day in view at the scroll event that takes their day away, and at no other, in an upright window
+    mx-modal-date-range-picker months (DP-79) > should give the focus from 2025-08-17 to a day in view wherever the list of a low window stops
+    mx-modal-date-range-picker months (DP-79) > should give the focus from 2025-08-31 to a day in view wherever the list of a low window stops
+
+DP-79: the same day also below the view | firefox
+exit 1
+      Tests  2 failed | 45 passed | 1 skipped (48)
+    mx-modal-date-range-picker months (DP-79) > should give the focus from 2025-08-17 to a day in view wherever the list of a low window stops
+    mx-modal-date-range-picker months (DP-79) > should give the focus from 2025-08-31 to a day in view wherever the list of a low window stops
+
+DP-79: a week at a time | firefox
+exit 1
+      Tests  2 failed | 45 passed | 1 skipped (48)
+    mx-modal-date-range-picker months (DP-79) > should give the focus from 2025-08-17 to a day in view wherever the list of a low window stops
+    mx-modal-date-range-picker months (DP-79) > should give the focus from 2025-08-31 to a day in view wherever the list of a low window stops
+
+DP-79: the focus moves at each scroll | firefox
+exit 1
+      Tests  13 failed | 34 passed | 1 skipped (48)
+    mx-modal-date-range-picker months (DP-79) > should give the tab stop and the focus to a day in view at the scroll event that takes their day away, and at no other, in a low window
+    mx-modal-date-range-picker months (DP-79) > should give the tab stop and the focus to a day in view at the scroll event that takes their day away, and at no other, in an upright window
+    mx-modal-date-range-picker keys (DP-16) > ltr > should move the focus and the one tab stop by {ArrowDown}, into view
+    mx-modal-date-range-picker keys (DP-16) > ltr > should move the focus and the one tab stop by {ArrowRight}, into view
+    mx-modal-date-range-picker keys (DP-16) > ltr > should move the focus and the one tab stop by {End}, into view
+    mx-modal-date-range-picker keys (DP-16) > ltr > should move the focus and the one tab stop by {PageDown}, into view
+    mx-modal-date-range-picker keys (DP-16) > ltr > should move the focus and the one tab stop by {PageUp}, into view
+    mx-modal-date-range-picker keys (DP-16) > rtl > should move the focus and the one tab stop by {ArrowDown}, into view
+    mx-modal-date-range-picker keys (DP-16) > rtl > should move the focus and the one tab stop by {ArrowLeft}, into view
+    mx-modal-date-range-picker keys (DP-16) > rtl > should move the focus and the one tab stop by {End}, into view
+    mx-modal-date-range-picker keys (DP-16) > rtl > should move the focus and the one tab stop by {PageDown}, into view
+    mx-modal-date-range-picker keys (DP-16) > rtl > should move the focus and the one tab stop by {PageUp}, into view
+    mx-modal-date-range-picker keys (DP-16) > should keep the focused day in view in a window that is lower than a month
+
+DP-96: titles drawn once | firefox
+exit 1
+      Tests  1 failed | 46 passed | 1 skipped (48)
+    mx-modal-date-range-picker month titles (DP-96) > should draw the name of each grid over it, after scrolls by a month and by ten years
+
+DP-97: no scrollbar-width | firefox
+exit 0
+      Tests  47 passed | 1 skipped (48)
+
+DP-93: the title at 24px | firefox
+exit 1
+      Tests  4 failed | 36 passed (40)
+    mx-modal-date-range-picker measurements > should start the title of a month at its place in the figure, with the layout basic, ltr (DP-93)
+    mx-modal-date-range-picker measurements > should start the title of a month at its place in the figure, with the layout basic, rtl (DP-93)
+    mx-modal-date-range-picker measurements > should start the title of a month at its place in the figure, with the layout full-screen, ltr (DP-93)
+    mx-modal-date-range-picker measurements > should start the title of a month at its place in the figure, with the layout full-screen, rtl (DP-93)
+
+DP-94: the height of before | firefox
+exit 1
+      Tests  2 failed | 38 passed (40)
+    mx-modal-date-range-picker years (DP-94) > should draw the years down to the end of a window of 412 by 2200, with no line, wherever the list is scrolled
+    mx-modal-date-range-picker years (DP-94) > should draw the years down to the end of a window of 412 by 780, with no line, wherever the list is scrolled
+
+DP-95: no line | firefox
+exit 1
+      Tests  3 failed | 37 passed (40)
+    mx-modal-date-range-picker line over the actions (DP-95) > should be between the months and the actions, as wide as the dialog, in a window of 412 by 260, whose dialog is 260px high
+    mx-modal-date-range-picker line over the actions (DP-95) > should be between the months and the actions, as wide as the dialog, in a window of 412 by 400, whose dialog is 400px high
+    mx-modal-date-range-picker line over the actions (DP-95) > should be between the months and the actions, as wide as the dialog, in a window of 412 by 780, whose dialog is 572px high
+
+#1415: no minimum for the month | firefox
+exit 1
+      Tests  5 failed | 40 passed (45)
+    mx-modal-date-picker in its window (DP-31) > should scroll in a window of 320 by 180, with the actions below the days, and take a press on each day (#1415)
+    mx-modal-date-picker in its window (DP-31) > should scroll in a window of 360 by 300, with the actions below the days, and take a press on each day (#1415)
+    mx-modal-date-picker in its window (DP-31) > should scroll in a window of 360 by 400, with the actions below the days, and take a press on each day (#1415)
+    mx-modal-date-picker in its window (DP-31) > should scroll in a window of 360 by 450, with the actions below the days, and take a press on each day (#1415)
+    mx-modal-date-picker in its window (DP-31) > should keep the actions below the years in a window of 360 by 300 (#1415)
+
+DP-92: the repeats keep their default | webkit
+exit 1
+      Tests  3 failed | 7 passed (10)
+    mx-modal-date-picker held Enter on its switch (DP-92) > should go from the view input to calendar once, and back at the next press
+    mx-modal-date-range-picker held Enter on its switch (DP-92) > should go from the view input to calendar once, and back at the next press
+    mx-modal-date-picker held Enter in its toolbar (DP-92) > should open the years once, and close them once at the next press
+
+DP-92: a repeat chooses a year | webkit
+exit 1
+      Tests  1 failed | 9 passed (10)
+    mx-modal-date-picker held Enter in its toolbar (DP-92) > should open the years once, and close them once at the next press
+
+DP-79: the same day also above the view | webkit
+exit 1
+      Tests  4 failed | 43 passed | 1 skipped (48)
+    mx-modal-date-range-picker months (DP-79) > should give the tab stop and the focus to a day in view at the scroll event that takes their day away, and at no other, in a low window
+    mx-modal-date-range-picker months (DP-79) > should give the tab stop and the focus to a day in view at the scroll event that takes their day away, and at no other, in an upright window
+    mx-modal-date-range-picker months (DP-79) > should give the focus from 2025-08-17 to a day in view wherever the list of a low window stops
+    mx-modal-date-range-picker months (DP-79) > should give the focus from 2025-08-31 to a day in view wherever the list of a low window stops
+
+DP-79: the same day also below the view | webkit
+exit 1
+      Tests  2 failed | 45 passed | 1 skipped (48)
+    mx-modal-date-range-picker months (DP-79) > should give the focus from 2025-08-17 to a day in view wherever the list of a low window stops
+    mx-modal-date-range-picker months (DP-79) > should give the focus from 2025-08-31 to a day in view wherever the list of a low window stops
+
+DP-79: a week at a time | webkit
+exit 1
+      Tests  2 failed | 45 passed | 1 skipped (48)
+    mx-modal-date-range-picker months (DP-79) > should give the focus from 2025-08-17 to a day in view wherever the list of a low window stops
+    mx-modal-date-range-picker months (DP-79) > should give the focus from 2025-08-31 to a day in view wherever the list of a low window stops
+
+DP-79: the focus moves at each scroll | webkit
+exit 1
+      Tests  13 failed | 34 passed | 1 skipped (48)
+    mx-modal-date-range-picker months (DP-79) > should give the tab stop and the focus to a day in view at the scroll event that takes their day away, and at no other, in a low window
+    mx-modal-date-range-picker months (DP-79) > should give the tab stop and the focus to a day in view at the scroll event that takes their day away, and at no other, in an upright window
+    mx-modal-date-range-picker keys (DP-16) > ltr > should move the focus and the one tab stop by {ArrowDown}, into view
+    mx-modal-date-range-picker keys (DP-16) > ltr > should move the focus and the one tab stop by {ArrowRight}, into view
+    mx-modal-date-range-picker keys (DP-16) > ltr > should move the focus and the one tab stop by {End}, into view
+    mx-modal-date-range-picker keys (DP-16) > ltr > should move the focus and the one tab stop by {PageDown}, into view
+    mx-modal-date-range-picker keys (DP-16) > ltr > should move the focus and the one tab stop by {PageUp}, into view
+    mx-modal-date-range-picker keys (DP-16) > rtl > should move the focus and the one tab stop by {ArrowDown}, into view
+    mx-modal-date-range-picker keys (DP-16) > rtl > should move the focus and the one tab stop by {ArrowLeft}, into view
+    mx-modal-date-range-picker keys (DP-16) > rtl > should move the focus and the one tab stop by {End}, into view
+    mx-modal-date-range-picker keys (DP-16) > rtl > should move the focus and the one tab stop by {PageDown}, into view
+    mx-modal-date-range-picker keys (DP-16) > rtl > should move the focus and the one tab stop by {PageUp}, into view
+    mx-modal-date-range-picker keys (DP-16) > should keep the focused day in view in a window that is lower than a month
+
+DP-96: titles drawn once | webkit
+exit 1
+      Tests  1 failed | 46 passed | 1 skipped (48)
+    mx-modal-date-range-picker month titles (DP-96) > should draw the name of each grid over it, after scrolls by a month and by ten years
+
+DP-97: no scrollbar-width | webkit
+exit 1
+      Tests  1 failed | 46 passed | 1 skipped (48)
+    mx-modal-date-range-picker scrollbar (DP-97) > should leave the whole width of the list to the months
+
+DP-93: the title at 24px | webkit
+exit 1
+      Tests  4 failed | 34 passed | 2 skipped (40)
+    mx-modal-date-range-picker measurements > should start the title of a month at its place in the figure, with the layout basic, ltr (DP-93)
+    mx-modal-date-range-picker measurements > should start the title of a month at its place in the figure, with the layout basic, rtl (DP-93)
+    mx-modal-date-range-picker measurements > should start the title of a month at its place in the figure, with the layout full-screen, ltr (DP-93)
+    mx-modal-date-range-picker measurements > should start the title of a month at its place in the figure, with the layout full-screen, rtl (DP-93)
+
+DP-94: the height of before | webkit
+exit 1
+      Tests  2 failed | 36 passed | 2 skipped (40)
+    mx-modal-date-range-picker years (DP-94) > should draw the years down to the end of a window of 412 by 2200, with no line, wherever the list is scrolled
+    mx-modal-date-range-picker years (DP-94) > should draw the years down to the end of a window of 412 by 780, with no line, wherever the list is scrolled
+
+DP-95: no line | webkit
+exit 1
+      Tests  3 failed | 35 passed | 2 skipped (40)
+    mx-modal-date-range-picker line over the actions (DP-95) > should be between the months and the actions, as wide as the dialog, in a window of 412 by 260, whose dialog is 260px high
+    mx-modal-date-range-picker line over the actions (DP-95) > should be between the months and the actions, as wide as the dialog, in a window of 412 by 400, whose dialog is 400px high
+    mx-modal-date-range-picker line over the actions (DP-95) > should be between the months and the actions, as wide as the dialog, in a window of 412 by 780, whose dialog is 572px high
+
+#1415: no minimum for the month | webkit
+exit 1
+      Tests  5 failed | 38 passed | 2 skipped (45)
+    mx-modal-date-picker in its window (DP-31) > should scroll in a window of 320 by 180, with the actions below the days, and take a press on each day (#1415)
+    mx-modal-date-picker in its window (DP-31) > should scroll in a window of 360 by 300, with the actions below the days, and take a press on each day (#1415)
+    mx-modal-date-picker in its window (DP-31) > should scroll in a window of 360 by 400, with the actions below the days, and take a press on each day (#1415)
+    mx-modal-date-picker in its window (DP-31) > should scroll in a window of 360 by 450, with the actions below the days, and take a press on each day (#1415)
+    mx-modal-date-picker in its window (DP-31) > should keep the actions below the years in a window of 360 by 300 (#1415)

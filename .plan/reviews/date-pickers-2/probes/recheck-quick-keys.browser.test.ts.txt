@@ -1,0 +1,36 @@
+
+import { it } from 'vitest';
+import { server, userEvent } from 'vitest/browser';
+import { nextFrame } from '../browser.ts';
+import { part, openPicker, deepActiveElement, scrolled, wait, monthName } from './modal-date-picker.fixtures.ts';
+import { openRange, stopped, isInView, monthsInView } from './modal-date-range-picker.fixtures.ts';
+const out: string[] = [];
+const say = (...a: unknown[]) => { out.push('PROBE ' + server.browser + ' ' + JSON.stringify(a)); };
+const name = () => deepActiveElement()?.ariaLabel;
+for (const [layout, window] of [['full-screen', [412, 780]], ['basic', [412, 780]], ['full-screen', [412, 400]]] as const)
+it('quick ' + layout + window, async () => {
+  for (const [start, first, second] of [['2025-08-17','{PageDown}','{PageUp}'],['2025-08-17','{PageUp}','{PageDown}'],['2025-08-31','{ArrowDown}','{ArrowUp}'],['2025-09-01','{ArrowUp}','{ArrowDown}']] as const)
+  for (const gap of [0, 80, 150, 1000]) {
+    const p = await openRange({ attributes: { start, layout }, window });
+    await stopped(p);
+    const t = performance.now(); let at = 0; part(p, '.months').ownerDocument.addEventListener('keydown', () => { at = performance.now(); }, { capture: true });
+    await userEvent.keyboard(first); const a = at; if (gap) await wait(gap); await userEvent.keyboard(second); const between = Math.round(at - a);
+    await nextFrame(); await stopped(p);
+    const line = [layout, window, start, first + second, 'ms between', between, name(), 'in view', isInView(p, deepActiveElement()!), monthsInView(p)];
+    say(...line); p.host.remove();
+  }
+}, 90000);
+it('held arrows', async () => {
+  for (const [layout, window] of [['full-screen', [412, 780]], ['basic', [412, 780]], ['full-screen', [412, 400]]] as const) for (const key of ['{ArrowDown}', '{ArrowUp}', '{PageDown}', '{PageUp}']) {
+    const p = await openRange({ attributes: { start: '2025-08-17', layout }, window }); await stopped(p);
+    for (let i = 0; i < 9; i += 1) { await userEvent.keyboard(key); await wait(30); }
+    await stopped(p); say('nine times', layout, window, key, name(), isInView(p, deepActiveElement()!)); p.host.remove();
+  }
+}, 90000);
+it('one date', async () => {
+  for (const [a, b] of [['{PageDown}','{PageUp}'],['{PageUp}','{PageDown}']] as const) for (const gap of [0, 80, 150]) {
+    const p = await openPicker({ attributes: { value: '2025-08-17' } });
+    await userEvent.keyboard(a); await wait(gap); await userEvent.keyboard(b); await scrolled(p); say('one', a + b, gap, name(), monthName(p)); p.host.remove();
+  }
+}, 90000);
+it('dump', () => { throw new Error('\n' + out.join('\n')); });
