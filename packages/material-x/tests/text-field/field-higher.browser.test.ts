@@ -1,7 +1,7 @@
 /**
- * `mx-text-field` that is higher than it is by itself (#1357): its value stays
- * beside its prefix and its icon, where it is in the same field at its own
- * height.
+ * `mx-text-field` that the page, its row or its own content makes higher
+ * (#1357): its value stays beside its prefix and its icon, where it is in the
+ * same field without that height or that content.
  */
 import { afterEach, describe, expect, it } from 'vitest';
 import { server } from 'vitest/browser';
@@ -16,6 +16,8 @@ async function renderField(
   outlined: boolean,
   style = '',
   parent: HTMLElement = document.body,
+  prefix = '<span slot="prefix">$</span>',
+  trail = '',
 ): Promise<Field> {
   const field = document.createElement('mx-text-field');
   field.toggleAttribute('outlined', outlined);
@@ -23,7 +25,8 @@ async function renderField(
   field.innerHTML = `
     <span slot="label">Price</span>
     <mx-icon slot="lead">sell</mx-icon>
-    <span slot="prefix">$</span>
+    ${prefix}
+    ${trail}
     <span slot="support">Support</span>`;
   parent.append(field);
   field.value = '12345';
@@ -91,6 +94,34 @@ describe.each([
     const own = await renderField(outlined);
 
     expectInPlace(await renderStretched(outlined), own);
+  });
+
+  it('should have its parts in their places beside a box 72px high in trail', async () => {
+    const own = await renderField(outlined);
+    const field = await renderField(
+      outlined,
+      '',
+      document.body,
+      undefined,
+      '<div slot="trail" style="inline-size: 24px; block-size: 72px"></div>',
+    );
+
+    expectInPlace(field, own);
+  });
+
+  it('should have its value in its place beside a prefix with a line of 40px', async () => {
+    const own = await renderField(outlined);
+    const field = await renderField(
+      outlined,
+      '',
+      document.body,
+      '<span slot="prefix" style="font-size: 30px; line-height: 40px">$</span>',
+    );
+
+    expect(field.getBoundingClientRect().height).toBeGreaterThan(
+      own.getBoundingClientRect().height,
+    );
+    expect(middlesOf(field).control).toBeCloseTo(middlesOf(own).control, 1);
   });
 
   // Chromium alone enlarges the text here.

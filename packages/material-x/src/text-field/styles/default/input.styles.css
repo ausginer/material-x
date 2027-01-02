@@ -8,8 +8,9 @@
   caret-color: var(--_caret-color);
 }
 
-/* The browser draws a one-line text in the middle of its box, so in a field
- * that is higher than it is by itself the box stays at its line. */
+/* The browser draws a one-line text in the middle of its box. So the box stays
+ * at its line in a field that the page, or content of its own such as a button,
+ * makes higher. */
 input.input {
   align-self: start;
 }
