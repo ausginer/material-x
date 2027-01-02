@@ -117,9 +117,10 @@ const TimePickerConstructor: Composed<
  * browser's. The picker follows a later change of its own `lang`, and not of an
  * ancestor's.
  *
- * **Forms.** While the time is typed, Enter in the hour or in the minute
- * submits the form, after `change`. In a form without a submit button, the
- * picker counts as one text field, also while it is scrolled.
+ * **Forms.** In the mode `input`, Enter in the hour or in the minute submits the
+ * form, after `change`. In `scroll`, Enter submits nothing: it opens a field for
+ * typing, and the next Enter ends the typing. In a form without a submit button,
+ * the picker counts as one text field in both modes.
  *
  * **Validation.** The element has no native validators. `setCustomValidity()`
  * sets its validity and the `error` attribute sets its error display.
@@ -147,7 +148,8 @@ const TimePickerConstructor: Composed<
  *   attribute. Without the attribute, 00:00.
  * @attr {"scroll"|"input"} mode - Whether the time is scrolled or typed.
  *   Without the attribute, `scroll`. The user's switch between the two doesn't
- *   change it, and a write of it ends the switch.
+ *   change it, and a write of it ends the switch, also a write of the value that
+ *   it has. To end the switch where there is no attribute, write `scroll`.
  * @attr {"auto"|"h12"|"h23"} hourcycle - The clock: of 12 hours with the two
  *   periods of the day, or of 24 hours. Without the attribute, `auto`, the clock
  *   of the picker's language.
@@ -159,8 +161,9 @@ const TimePickerConstructor: Composed<
  *   the attribute, the closest ancestor's.
  * @attr {string} name - Name submitted with form data.
  * @attr {boolean} disabled - Disables interaction and form participation.
- * @attr {boolean} error - Draws and announces the hour and the minute as
- *   invalid. Set by the consumer only.
+ * @attr {boolean} error - Announces the hour and the minute as invalid, and
+ *   draws them in the error colors while they are typed. Set by the consumer
+ *   only.
  * @attr {boolean} required - Has no meaning: the picker always has a value.
  *
  * @slot support - A text below the picker that describes the hour and the

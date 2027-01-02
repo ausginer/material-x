@@ -2,7 +2,7 @@
 
 The implementer's report on the time pickers' first unit (#939), begun 2027-01-01, by the [plan](time-pickers-plan.md) and [`repo:RD-219`](../decisions/RD-219.md), on `material-x/time-pickers-1`. The prototype's report is [prototype-p1.md](prototype-p1.md).
 
-**Status: sessions 1 and 2 of 5 are done,** and with them the first unit, `mx-time-picker`. Its visual rows wait for their baselines. Session 3 begins the modal picker ([what it starts from](#what-session-3-starts-from)).
+**Status: sessions 1 and 2 of 5 are done,** and with them the first unit, `mx-time-picker`. Its visual rows wait for their baselines, which are recorded again after the [repairs](#after-the-feature-proof). Session 3 begins the modal picker ([what it starts from](#what-session-3-starts-from)).
 
 ## What is built
 
@@ -74,6 +74,27 @@ The last four ran on `time-picker.browser`, `time-picker.spec` and `time-picker-
 **A press on AM or PM in WebKit** gives the focus to that radio button and not to the hour, as in Chromium. This was read with a probe of one press for each picker, which isn't kept.
 
 **Size,** in Brotli, by composition, after session 2: `time-picker/time-picker` is 17,444 B, and `complete` is 82,556 B with it. `scroll-field/scroll-field`, which the picker includes, is 8,017 B alone. `complete` without the picker wasn't measured.
+
+## After the feature proof
+
+The repairs of the [feature proof](../reviews/time-pickers-1/feature-proof-claude.md), made 2027-01-02 on the merge of `main` with #1354.
+
+| Finding | Repair | Row |
+| --- | --- | --- |
+| `reviewer-1`, the colon | A padding of `1cap - 1ex` below the colon in `fields.styles.css`. It is the difference between the height of a digit and that of the colon's upper dot, so it follows the font, and no pixel value is written down | T13 reads the pixels of the digits and of the dots in both clocks and both modes. T27 reads them with every text at 200%, typed |
+| `reviewer-2`, `mode` | `useMode` takes each write of the attribute from the element's callback, and not through `useAttributes`, which skips an equal value | T6 writes the value that the attribute has, as a property and as an attribute, in both modes |
+| `reviewer-3`, the disabled picker | The row gives the focus after the presses, because a press takes it away in WebKit | T14 |
+| `reviewer-4`, right-to-left text | None: the picker was right | A new row for property 6, in both modes. The plan still has no row for that sentence |
+| `reviewer-5`, three sentences | Repaired. The page no longer says anything of enlarged numbers, so it is true before and after #1348, and the comment on the colon doesn't either | — |
+| `reviewer-6`, three comments | Repaired | — |
+
+**`mx-modal-time-picker` gets the first two by its merge of this branch,** because both are in shared files. `useMode` now calls `change` also for the mode that the picker is in, so the modal picker's `change` must do nothing visible then.
+
+**One write can't end the switch: `mode = null`, or `removeAttribute('mode')`, where there is no attribute.** The browser reports no change then. The JSDoc and the page tell a page to write `scroll` there.
+
+**Readings.** The middle of the dots is half a pixel from that of the digits in Chromium, in both clocks and both modes. The picker's files pass in Chromium (137 rows), Firefox and WebKit (132 each, and 5 that run in Chromium alone). In Chromium, the scroll field's files and the suites that list elements pass too. Each of the five mutations fails its rows in the three engines ([output](checks/repair-mutations.txt)). T27's row runs in Chromium alone.
+
+**Playwright's screenshot ends the emulation of a phone,** so a picture that `capture` takes of an enlarged page isn't enlarged. `captureEnlarged` in `tests/enlarged-text.fixtures.ts` takes it over CDP.
 
 ## Known limits
 

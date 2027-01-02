@@ -24,10 +24,14 @@
   min-block-size: 0;
 }
 
-/* It keeps its size where a phone's browser enlarges every text, as the numbers
- * beside it do. */
+/* It keeps its size where a phone's browser enlarges every text.
+ *
+ * Its dots stand on the baseline of the digits and reach the height of an `x`,
+ * and the digits reach that of a capital letter. The padding is the difference,
+ * so the centred box has the middle of the dots at the middle of the digits. */
 .separator {
   align-self: center;
+  padding-block-end: calc(1cap - 1ex);
   color: var(--_separator-color);
   font-family: var(--_separator-label-text-type-font-name);
   font-size: var(--_separator-label-text-type-font-size);

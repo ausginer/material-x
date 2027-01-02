@@ -15,8 +15,8 @@ const SUPPORT_TOKENS: ReadonlySet<string> = new Set([
 
 /*
  * Values that `md.comp.time-pickers` doesn't give: the motion of a period's
- * corners and of its state layer, and the opacity of a disabled period, which
- * the page's _States_ image shows with no number.
+ * corners, and the opacity of a disabled period, which the page's _States_ image
+ * shows with no number.
  */
 const NAMED_TOKENS: TokenSet = {
   'disabled.opacity': 'md.sys.state.disabled.state-layer-opacity',

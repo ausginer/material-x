@@ -25,6 +25,8 @@ import {
   getRadios,
   getSwitcher,
   part,
+  readDrawnMiddles,
+  ROW,
   type Attributes,
 } from './time-picker.fixtures.ts';
 
@@ -57,6 +59,9 @@ const LITERALS = {
 
 const H12: Attributes = { lang: 'en-US', value: '07:30' };
 const H24: Attributes = { lang: 'de', value: '07:30' };
+
+/** A text starts at a whole pixel, so two of them can be one apart. */
+const DRAWN_PIXEL = 1;
 
 type Values = Readonly<Record<string, string | number>>;
 
@@ -467,6 +472,26 @@ describe('mx-time-picker texts (T13)', () => {
     );
     await expectType(separator, 'separator.label-text.type');
   });
+
+  it.each(
+    [
+      { clock: '12', lang: 'en-US' },
+      { clock: '24', lang: 'de' },
+    ].flatMap(({ clock, lang }) =>
+      ['scroll', 'input'].map((mode) => ({ clock, lang, mode })),
+    ),
+  )(
+    'should draw the dots of the separator in the middle of the digits in $clock hours in $mode',
+    async ({ lang, mode }) => {
+      const { hour, separator, minute } = await readDrawnMiddles(
+        await createPicker({ lang, value: '11:11', mode }),
+        ROW / 2,
+      );
+
+      expect(Math.abs(separator - hour)).toBeLessThanOrEqual(DRAWN_PIXEL);
+      expect(Math.abs(separator - minute)).toBeLessThanOrEqual(DRAWN_PIXEL);
+    },
+  );
 
   it('should draw the support text as a text field does, below the fields', async () => {
     const values = await resolve(

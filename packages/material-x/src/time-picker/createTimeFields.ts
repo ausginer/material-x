@@ -47,7 +47,8 @@ export function createTimeFields(
   const show = (field: ScrollField, value: number, initial: number) => {
     field.setAttribute('value', String(initial));
 
-    // A write of the number that the field has would end the user's typing.
+    // Each digit that the user types comes back here as the number that the
+    // field has. A write of it would leave Escape nothing to take back.
     if (field.value !== value) {
       field.value = value;
     }

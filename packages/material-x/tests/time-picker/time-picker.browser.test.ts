@@ -435,6 +435,68 @@ describe('The mode (T6)', () => {
 
     expect(readMode(picker)).toEqual(SCROLL);
   });
+
+  it.each(
+    (
+      [
+        { mode: 'scroll', start: SCROLL, switched: INPUT },
+        { mode: 'input', start: INPUT, switched: SCROLL },
+      ] as const
+    ).flatMap((row) => [
+      {
+        ...row,
+        way: 'property',
+        write: (picker: TimePicker) => {
+          picker.mode = row.mode;
+        },
+      },
+      {
+        ...row,
+        way: 'attribute',
+        write: (picker: TimePicker) => {
+          picker.setAttribute('mode', row.mode);
+        },
+      },
+    ]),
+  )(
+    'should start again from an attribute of $mode when the page writes $mode to the $way',
+    async ({ mode, start, switched, write }) => {
+      const picker = await createPicker({ mode });
+      await clickCentre(getSwitcher(picker));
+      const before = readMode(picker);
+
+      write(picker);
+
+      expect([before, readMode(picker)]).toEqual([switched, start]);
+    },
+  );
+});
+
+describe('Right-to-left text (RD-219 property 6)', () => {
+  it.each(['scroll', 'input'])(
+    'should have the hour left of the minute, and the periods and the switch left of both, in %s',
+    async (mode) => {
+      const box = document.createElement('div');
+      box.dir = 'rtl';
+      box.style.inlineSize = '340px';
+      document.body.append(box);
+      onTestFinished(() => box.remove());
+      const picker = await createPicker(
+        { lang: 'ar', hourcycle: 'h12', mode },
+        box,
+      );
+      const [hour, minute, period, switcher] = [
+        getHour(picker),
+        getMinute(picker),
+        part(picker, '.period'),
+        getSwitcher(picker),
+      ].map((element) => element.getBoundingClientRect());
+
+      expect(hour!.right).toBeLessThan(minute!.left);
+      expect(period!.right).toBeLessThan(hour!.left);
+      expect(switcher!.right).toBeLessThan(hour!.left);
+    },
+  );
 });
 
 describe('The clock and the names (T7)', () => {
@@ -699,12 +761,13 @@ describe('The error, the support text and the disabled state (T14)', () => {
       const log = recordEvents(picker);
       const [x, y] = centreOf(getHour(picker));
 
-      picker.focus();
       await commands.pointerPress(x, y + ROW);
       await commands.pointerRelease();
-      await userEvent.keyboard('{ArrowDown}12');
       await clickCentre(getRadios(picker)[1]!);
       await clickCentre(getSwitcher(picker));
+      // After the presses, because one takes the focus away in WebKit.
+      picker.focus();
+      await userEvent.keyboard('{ArrowDown}12');
 
       expect([readTime(picker), readFocus(picker), log]).toEqual([
         '07:30',

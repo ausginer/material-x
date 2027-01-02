@@ -1,18 +1,23 @@
 /**
  * `mx-time-picker` while a phone's browser enlarges every text (T27,
  * `repo:RD-219` property 17): its own texts grow and stay whole, and the
- * separator keeps its size. The numbers are `mx-scroll-field`'s. Chromium alone
+ * separator keeps its size and its place in the middle of the digits. The numbers are `mx-scroll-field`'s. Chromium alone
  * enlarges the text here.
  */
 import { afterEach, describe, expect, it } from 'vitest';
 import { page, server } from 'vitest/browser';
-import { enlargeText, restoreText } from '../enlarged-text.fixtures.ts';
+import {
+  captureEnlarged,
+  enlargeText,
+  restoreText,
+} from '../enlarged-text.fixtures.ts';
 import {
   createPicker,
   getHour,
   getMinute,
   getSwitcher,
   part,
+  readDrawnMiddles,
 } from './time-picker.fixtures.ts';
 
 /** What layout may round of an enlarged line. */
@@ -101,5 +106,25 @@ describe.runIf(server.browser === 'chromium')(
         ).toEqual([true, true, true, true]);
       },
     );
+
+    it('should keep the dots of the separator in the middle of the digits', async () => {
+      await page.viewport(412, 915);
+      // A typed field shows one number, so none beside it is in the reading.
+      const picker = await createPicker({
+        lang: 'en-US',
+        value: '11:11',
+        mode: 'input',
+      });
+      await enlargeText(200);
+
+      const { hour, separator, minute } = await readDrawnMiddles(
+        picker,
+        60,
+        captureEnlarged,
+      );
+
+      expect(Math.abs(separator - hour)).toBeLessThanOrEqual(FONT_PIXEL);
+      expect(Math.abs(separator - minute)).toBeLessThanOrEqual(FONT_PIXEL);
+    });
   },
 );

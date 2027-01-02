@@ -1,0 +1,86 @@
+The mutations of the repairs after the feature proof, 2027-01-02, one engine at a time.
+Each was put in src/, run on the files named, and taken out.
+
+colon-no-padding         fields.styles.css: no padding below the separator.
+                         time-picker.spec, time-picker-enlarged, rows with "separator"
+mode-same-value-skipped  useMode.ts: a write of the value that the attribute has is skipped.
+                         time-picker.browser, T6
+disabled-period-enabled  time-picker.ts: AM and PM aren't among the disabled controls.
+                         time-picker.browser, T14
+fields-follow-direction  fields.styles.css: no "direction: ltr" on the fields.
+                         time-picker.browser, "Right-to-left text"
+host-left-to-right       main.styles.css: "direction: ltr" on the host.
+                         time-picker.browser, "Right-to-left text"
+
+colon-no-padding chromium: Tests  5 failed | 1 passed | 32 skipped (38)
+  mx-time-picker with every text enlarged (T27) > should keep the dots of the separator in the middle of the digits
+  mx-time-picker texts (T13) > should draw the dots of the separator in the middle of the digits in 12 hours in scroll
+  mx-time-picker texts (T13) > should draw the dots of the separator in the middle of the digits in 24 hours in scroll
+  mx-time-picker texts (T13) > should draw the dots of the separator in the middle of the digits in 12 hours in input
+  mx-time-picker texts (T13) > should draw the dots of the separator in the middle of the digits in 24 hours in input
+
+mode-same-value-skipped chromium: Tests  4 failed | 3 passed | 70 skipped (77)
+  The mode (T6) > should start again from an attribute of scroll when the page writes scroll to the property
+  The mode (T6) > should start again from an attribute of scroll when the page writes scroll to the attribute
+  The mode (T6) > should start again from an attribute of input when the page writes input to the property
+  The mode (T6) > should start again from an attribute of input when the page writes input to the attribute
+
+disabled-period-enabled chromium: Tests  2 failed | 6 passed | 69 skipped (77)
+  The error, the support text and the disabled state (T14) > should take no input while it is disabled in scroll
+  The error, the support text and the disabled state (T14) > should take no input while it is disabled in input
+
+fields-follow-direction chromium: Tests  2 failed | 75 skipped (77)
+  Right-to-left text (RD-219 property 6) > should have the hour left of the minute, and the periods and the switch left of both, in scroll
+  Right-to-left text (RD-219 property 6) > should have the hour left of the minute, and the periods and the switch left of both, in input
+
+host-left-to-right chromium: Tests  2 failed | 75 skipped (77)
+  Right-to-left text (RD-219 property 6) > should have the hour left of the minute, and the periods and the switch left of both, in scroll
+  Right-to-left text (RD-219 property 6) > should have the hour left of the minute, and the periods and the switch left of both, in input
+
+colon-no-padding firefox: Tests  4 failed | 1 passed | 33 skipped (38)
+  mx-time-picker texts (T13) > should draw the dots of the separator in the middle of the digits in 12 hours in scroll
+  mx-time-picker texts (T13) > should draw the dots of the separator in the middle of the digits in 24 hours in input
+  mx-time-picker texts (T13) > should draw the dots of the separator in the middle of the digits in 12 hours in input
+  mx-time-picker texts (T13) > should draw the dots of the separator in the middle of the digits in 24 hours in scroll
+
+mode-same-value-skipped firefox: Tests  4 failed | 3 passed | 70 skipped (77)
+  The mode (T6) > should start again from an attribute of scroll when the page writes scroll to the property
+  The mode (T6) > should start again from an attribute of scroll when the page writes scroll to the attribute
+  The mode (T6) > should start again from an attribute of input when the page writes input to the property
+  The mode (T6) > should start again from an attribute of input when the page writes input to the attribute
+
+disabled-period-enabled firefox: Tests  2 failed | 4 passed | 71 skipped (77)
+  The error, the support text and the disabled state (T14) > should take no input while it is disabled in scroll
+  The error, the support text and the disabled state (T14) > should take no input while it is disabled in input
+
+fields-follow-direction firefox: Tests  2 failed | 75 skipped (77)
+  Right-to-left text (RD-219 property 6) > should have the hour left of the minute, and the periods and the switch left of both, in scroll
+  Right-to-left text (RD-219 property 6) > should have the hour left of the minute, and the periods and the switch left of both, in input
+
+host-left-to-right firefox: Tests  2 failed | 75 skipped (77)
+  Right-to-left text (RD-219 property 6) > should have the hour left of the minute, and the periods and the switch left of both, in scroll
+  Right-to-left text (RD-219 property 6) > should have the hour left of the minute, and the periods and the switch left of both, in input
+
+colon-no-padding webkit: Tests  4 failed | 1 passed | 33 skipped (38)
+  mx-time-picker texts (T13) > should draw the dots of the separator in the middle of the digits in 12 hours in scroll
+  mx-time-picker texts (T13) > should draw the dots of the separator in the middle of the digits in 12 hours in input
+  mx-time-picker texts (T13) > should draw the dots of the separator in the middle of the digits in 24 hours in scroll
+  mx-time-picker texts (T13) > should draw the dots of the separator in the middle of the digits in 24 hours in input
+
+mode-same-value-skipped webkit: Tests  4 failed | 3 passed | 70 skipped (77)
+  The mode (T6) > should start again from an attribute of scroll when the page writes scroll to the property
+  The mode (T6) > should start again from an attribute of scroll when the page writes scroll to the attribute
+  The mode (T6) > should start again from an attribute of input when the page writes input to the property
+  The mode (T6) > should start again from an attribute of input when the page writes input to the attribute
+
+disabled-period-enabled webkit: Tests  2 failed | 4 passed | 71 skipped (77)
+  The error, the support text and the disabled state (T14) > should take no input while it is disabled in scroll
+  The error, the support text and the disabled state (T14) > should take no input while it is disabled in input
+
+fields-follow-direction webkit: Tests  2 failed | 75 skipped (77)
+  Right-to-left text (RD-219 property 6) > should have the hour left of the minute, and the periods and the switch left of both, in scroll
+  Right-to-left text (RD-219 property 6) > should have the hour left of the minute, and the periods and the switch left of both, in input
+
+host-left-to-right webkit: Tests  2 failed | 75 skipped (77)
+  Right-to-left text (RD-219 property 6) > should have the hour left of the minute, and the periods and the switch left of both, in scroll
+  Right-to-left text (RD-219 property 6) > should have the hour left of the minute, and the periods and the switch left of both, in input

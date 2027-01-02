@@ -2,7 +2,7 @@ import { onTestFinished } from 'vitest';
 import type ScrollField from '../../src/scroll-field/scroll-field.ts';
 import type TimePicker from '../../src/time-picker/time-picker.ts';
 import '../../src/time-picker/time-picker.ts';
-import { nextFrame } from '../browser.ts';
+import { capture, nextFrame, whenFontsReady } from '../browser.ts';
 
 export type Attributes = Readonly<Record<string, string>>;
 
@@ -64,6 +64,65 @@ export function getSwitcher(picker: TimePicker): HTMLButtonElement {
 /** The native text field of the hour or of the minute. */
 export function getText(field: ScrollField): HTMLInputElement {
   return field.shadowRoot!.querySelector<HTMLInputElement>('.text')!;
+}
+
+/**
+ * The middle of the height of what the hour, the separator and the minute draw,
+ * in pixels from the picker's top. It reads no farther than `reach` pixels from
+ * the middle of each box, which leaves the numbers above and below out. A time
+ * of flat digits, such as 11:11, gives the exact height of a digit. `take` gives
+ * the picker's pixels.
+ */
+export async function readDrawnMiddles(
+  picker: TimePicker,
+  reach: number,
+  take: typeof capture = capture,
+): Promise<Readonly<Record<'hour' | 'separator' | 'minute', number>>> {
+  await whenFontsReady();
+  const { data, width, height } = await take(picker);
+  const frame = picker.getBoundingClientRect();
+  const scale = height / frame.height;
+
+  const read = (selector: string) => {
+    const box = part(picker, selector).getBoundingClientRect();
+    const centre = (box.top + box.bottom) / 2 - frame.top;
+    const [left, right, top, bottom] = [
+      box.left - frame.left + box.width / 4,
+      box.right - frame.left - box.width / 4,
+      centre - reach,
+      centre + reach,
+    ].map((edge) => Math.round(edge * scale));
+    // How far the strongest pixel of each line is from the background, which the
+    // first pixel has.
+    const lines = Array.from({ length: bottom! - top! }, (_, line) => {
+      let strongest = 0;
+
+      for (let x = left!; x < right!; x += 1) {
+        const pixel = ((top! + line) * width + x) * 4;
+        const background = (top! * width + left!) * 4;
+        strongest = Math.max(
+          strongest,
+          Math.abs(data[pixel]! - data[background]!),
+        );
+      }
+
+      return strongest;
+    });
+    const half = Math.max(...lines) / 2;
+    const isDrawn = (strength: number) => strength > half;
+
+    return (
+      (top! +
+        (lines.findIndex(isDrawn) + lines.findLastIndex(isDrawn) + 1) / 2) /
+      scale
+    );
+  };
+
+  return {
+    hour: read('.hour'),
+    separator: read('.separator'),
+    minute: read('.minute'),
+  };
 }
 
 /** The time as a form has it. */

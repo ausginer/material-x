@@ -144,7 +144,7 @@ The page reads the time at `change`:
 
 ### Scrolled or typed
 
-The time is scrolled by default. With `mode="input"` it is typed. The picker's own button switches between the two, and the time stays. The switch doesn't write `mode`, fires no event and holds until the page writes `mode`.
+The time is scrolled by default. With `mode="input"` it is typed. The picker's own button switches between the two, and the time stays. The switch doesn't write `mode`, fires no event and holds until the page writes `mode`, also with the value that the attribute has. Where there is no attribute, write `scroll` to end the switch.
 
 <Canvas of={Stories.Events} />
 
@@ -236,7 +236,7 @@ The form has the time as `HH:mm` in 24 hours, whatever clock the picker shows.
 
 ## Validation
 
-The picker has no rules of its own. A page with a rule sets `setCustomValidity()`, which keeps the form from being submitted, and `error`, which draws and announces the hour and the minute as invalid. The text of the slot `support` describes both, so it says what to do:
+The picker has no rules of its own. A page with a rule sets `setCustomValidity()`, which keeps the form from being submitted, and `error`, which announces the hour and the minute as invalid. The text of the slot `support` describes both, so it says what to do:
 
 <Source code={ruleSnippet} language="html" />
 
@@ -259,7 +259,7 @@ A text, such as `value="07:30"`, is equal at each render, so React doesn't write
 - **Periods:** AM and PM are one group of radio buttons, so they are one tab stop, and the arrow keys choose.
 - **Keyboard:** `ArrowDown` goes to the next hour or minute and `ArrowUp` to the previous one, because the number below is the later one. `Page Up`, `Page Down`, `Home` and `End` go farther. `Enter` or `Space` opens a typing in a scrolled field, and `Escape` takes it back.
 - **Press targets:** AM, PM and the button have targets of 48 px.
-- **Enlarged text:** the periods, the support text and the scrolled and typed numbers follow the user's text size as far as they fit. The colon keeps its size.
+- **Enlarged text:** the periods and the support text follow the user's text size. The colon keeps its size.
 - **Reduced motion:** the numbers and the corners of the periods change at once.
 
 ## Known limits
