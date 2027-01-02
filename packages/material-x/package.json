@@ -22,6 +22,7 @@
     "checkbox",
     "chip",
     "core",
+    "date-picker",
     "dialog",
     "custom-elements.json",
     "divider",
@@ -128,10 +129,6 @@
       "types": "./checkbox/checkbox.d.ts",
       "default": "./checkbox/checkbox.js"
     },
-    "./chip/assist-chip.js": {
-      "types": "./chip/assist-chip.d.ts",
-      "default": "./chip/assist-chip.js"
-    },
     "./chip/chip-set.js": {
       "types": "./chip/chip-set.d.ts",
       "default": "./chip/chip-set.js"
@@ -144,9 +141,9 @@
       "types": "./chip/input-chip.d.ts",
       "default": "./chip/input-chip.js"
     },
-    "./chip/suggestion-chip.js": {
-      "types": "./chip/suggestion-chip.d.ts",
-      "default": "./chip/suggestion-chip.js"
+    "./date-picker/modal-date-picker.js": {
+      "types": "./date-picker/modal-date-picker.d.ts",
+      "default": "./date-picker/modal-date-picker.js"
     },
     "./dialog/dialog.js": {
       "types": "./dialog/dialog.d.ts",

@@ -1,0 +1,79 @@
+# The two rows of #1277 and #1292 at 99a70c674, 2026-12-31. NEW is the row of this unit, OLD the row of 99a70c674.
+# Playwright's headless Chromium, 12 cores. "load" is the 1-minute average at the start of a run, from other sessions.
+# Each change was made alone and undone after its run.
+
+## Each change, one run
+new fling | load 17.50 | Tests  1 passed | 86 skipped (87)
+new events | load 18.78 | Tests  1 passed | 91 skipped (92)
+fling, snapped | load 19.02 | Tests  1 failed | 86 skipped (87) | AssertionError: expected 1008 to be greater than 1030
+fling, one number farther | load 17.32 | Tests  1 failed | 86 skipped (87) | AssertionError: expected 1047 to be 1046 // Object.is equality
+events, waits 150ms | load 16.10 | Tests  1 failed | 91 skipped (92) | AssertionError: expected [ 152.69999998807907 ] to strictly equal []
+events, change at each scrollend | load 16.94 | Tests  1 failed | 91 skipped (92) | AssertionError: expected [ 4.300000011920929, …(40) ] to strictly equal []
+NEW events, 30ms listener | load 11.68 | Tests  1 passed | 91 skipped (92)
+OLD events, 30ms listener | load 12.24 | Tests  1 failed | 91 skipped (92) | AssertionError: expected 171.5 to be greater than or equal to 195
+NEW events, 400ms pause | load 14.27 | Tests  1 passed | 91 skipped (92)
+OLD events, 400ms pause | load 14.64 | Tests  1 passed | 91 skipped (92)
+NEW events, 1000ms pause | load 17.15 | Tests  1 passed | 91 skipped (92)
+OLD events, 1000ms pause | load 15.12 | Tests  1 failed | 91 skipped (92) | AssertionError: expected 2 to be 1 // Object.is equality
+
+## 20 flings in one run, "rate" by Emulation.setCPUThrottlingRate, which slows the test's page alone
+# The numbers after a failed run are where the first fling ended and the field's number, of each failed fling.
+OLD x20 rate 1 | load 14.72 | Tests  20 passed | 86 skipped (106)
+NEW x20 rate 1 | load 14.27 | Tests  20 passed | 86 skipped (106)
+OLD x20 rate 6 | load 14.03 | Tests  5 failed | 15 passed | 86 skipped (106) | 1045.10 1046, 1044.62 1046, 1044.62 1046, 1044.62 1046, 1045.10 1046 | AssertionError: expected 1046 to be 1045 // Object.is equality
+NEW x20 rate 6 | load 33.71 | Tests  20 passed | 86 skipped (106)
+
+## 20 runs of the fling's row alone, OLD and NEW in turn, a process each. The load fell during them.
+OLD load 36.76 | Tests  1 passed | 86 skipped (87)
+NEW load 35.95 | Tests  1 passed | 86 skipped (87)
+OLD load 33.09 | Tests  1 passed | 86 skipped (87)
+NEW load 28.17 | Tests  1 passed | 86 skipped (87)
+OLD load 27.34 | Tests  1 passed | 86 skipped (87)
+NEW load 27.84 | Tests  1 passed | 86 skipped (87)
+OLD load 28.55 | Tests  1 passed | 86 skipped (87)
+NEW load 26.04 | Tests  1 passed | 86 skipped (87)
+OLD load 24.57 | Tests  1 passed | 86 skipped (87)
+NEW load 24.22 | Tests  1 passed | 86 skipped (87)
+OLD load 22.63 | Tests  1 passed | 86 skipped (87)
+NEW load 21.20 | Tests  1 passed | 86 skipped (87)
+OLD load 20.45 | Tests  1 passed | 86 skipped (87)
+NEW load 20.96 | Tests  1 passed | 86 skipped (87)
+OLD load 19.11 | Tests  1 passed | 86 skipped (87)
+NEW load 17.09 | Tests  1 passed | 86 skipped (87)
+OLD load 17.64 | Tests  1 passed | 86 skipped (87)
+NEW load 21.03 | Tests  1 passed | 86 skipped (87)
+OLD load 18.28 | Tests  1 passed | 86 skipped (87)
+NEW load 16.87 | Tests  1 passed | 86 skipped (87)
+OLD load 15.27 | Tests  1 passed | 86 skipped (87)
+NEW load 17.43 | Tests  1 passed | 86 skipped (87)
+OLD load 19.15 | Tests  1 passed | 86 skipped (87)
+NEW load 20.31 | Tests  1 passed | 86 skipped (87)
+OLD load 19.10 | Tests  1 passed | 86 skipped (87)
+NEW load 18.12 | Tests  1 passed | 86 skipped (87)
+OLD load 18.11 | Tests  1 passed | 86 skipped (87)
+NEW load 19.12 | Tests  1 passed | 86 skipped (87)
+OLD load 20.14 | Tests  1 passed | 86 skipped (87)
+NEW load 19.87 | Tests  1 passed | 86 skipped (87)
+OLD load 19.88 | Tests  1 passed | 86 skipped (87)
+NEW load 17.69 | Tests  1 passed | 86 skipped (87)
+OLD load 18.50 | Tests  1 passed | 86 skipped (87)
+NEW load 17.83 | Tests  1 passed | 86 skipped (87)
+OLD load 17.13 | Tests  1 passed | 86 skipped (87)
+NEW load 19.21 | Tests  1 passed | 86 skipped (87)
+OLD load 17.41 | Tests  1 passed | 86 skipped (87)
+NEW load 16.09 | Tests  1 passed | 86 skipped (87)
+OLD load 16.82 | Tests  1 passed | 86 skipped (87)
+NEW load 17.86 | Tests  1 passed | 86 skipped (87)
+
+## The two files whole, unmutated
+chromium scroll-field-scrolling | Tests  87 passed (87)
+chromium scroll-field | Tests  92 passed (92)
+firefox scroll-field-scrolling | Tests  1 failed | 71 passed | 13 skipped (85) | Many quick keys > should follow a turn back in the middle of its way: events 67 in place of 64, value 48
+firefox scroll-field | Tests  91 passed | 1 skipped (92)
+webkit scroll-field-scrolling | Tests  69 passed | 14 skipped (83)
+webkit scroll-field | Tests  90 passed | 2 skipped (92)
+
+## Firefox, scroll-field-scrolling again. Two runs of the same kind were under way at once.
+the file of 99a70c674, whole, 2 runs | 72 passed in each
+the file of this unit, whole, 1 run | 72 passed
+the file of 99a70c674, the row of the quick keys alone, 5 runs | passed in each

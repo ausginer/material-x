@@ -1,0 +1,55 @@
+Readings of the feature proof at 8dec0a8f3, 2027-01-01.
+
+## The tool's mutations: vitest run --project repo .scripts/m3-spec
+
+unmutated                                                     111 passed
+convert.ts  names = head cells with their marks               2 failed: both #1288 rows
+convert.ts  the M3 Expressive cell alone keeps its marks      2 failed: both #1288 rows
+convert.ts  the Not recommended rows stay                     3 failed: one #1288 row, two older rows
+build.ts    displayName without trim()                        1 failed: the title row (#1346)
+build.ts    trimEnd() in place of trim()                      1 failed: the title row (#1346)
+convert.ts  customName without trim()                         1 failed: the caption row (#1346)
+convert.ts  trimStart() in place of trim()                    1 failed: the caption row (#1346)
+
+## The site's rows on a build of the copy of 80de3c542, -t 1346, one run, three engines
+
+rows, rows/firefox, rows/webkit   2 failed of 2 in each
+  the first names "styles/typography: **Type scale - Emphasized ** (" alone
+  the second finds 0 strong elements with the title, not 1
+
+## The site's rows at the head
+
+Chromium, locally     spec-rendering, spec-files, spec-page: 139 passed
+verify, run 53068417103, full, head 8dec0a8f3:
+  site-chromium       spec-rendering 53, spec-files 12, spec-page 74: passed
+  site-firefox        the same files: passed, 1 of spec-page skipped
+  site-webkit         the same files: passed, 1 of spec-page skipped
+
+## The built pages at the head: 79 pages, 280 tables, no head cell that is M3
+
+components/chips    Category, Configuration, M3 Expressive   2 rows   1 line in the head
+components/lists    Category, Configuration, M3 Expressive   4 rows   1 line in the head
+components/menus    Category, Configuration, M3 Expressive   4 rows   1 line in the head
+components/search   Variant, M3 Expressive                   1 row    2 lines in the head,
+                    Category, Configuration, M3 Expressive   2 rows   one for each table
+styles/typography   one strong element, "Type scale - Emphasized"
+
+## satteri 0.11.7 on bold marks
+
+"** Chip - Common ** (x)"   text with its asterisks
+"**Chip - Common** (x)"     bold
+"** Chip** x"               text with its asterisks
+"**Chip ** x"               text with its asterisks
+with a no-break space at each end   text with its asterisks
+
+## Set names of the store with a space at an end
+
+md.sys.typescale.emphasized            "Type scale - Emphasized "
+md.sys.typescale.variable.emphasized   "Type scale - Variable Emphasized "
+
+## The lockfile, base against head, by package, version and integrity
+
+satteri 0.11.7, its 11 @bruits/satteri-* 0.11.7, @types/estree-jsx 1.0.5 and
+@types/mdast 4.0.4 moved from packages/site/node_modules to node_modules.
+@types/hast 3.0.5 and @napi-rs/wasm-runtime 1.2.7 have one more place each.
+No version was added, removed or changed.

@@ -169,7 +169,9 @@ function renderModule(
     if (!set) {
       continue;
     }
-    const title = `**${escapeCell(set.displayName ?? set.tokenSetName)}** (\`${set.tokenSetName}\`)`;
+    // Markdown reads no bold text between marks that touch a space, and a
+    // display name can start or end with one.
+    const title = `**${escapeCell(set.displayName?.trim() ?? set.tokenSetName)}** (\`${set.tokenSetName}\`)`;
     const signal = setSignal(set.displayName);
     if (signal) {
       leftOut.push({

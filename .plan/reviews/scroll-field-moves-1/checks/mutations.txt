@@ -1,0 +1,211 @@
+At 8c92a11df, one at a time, each engine by itself. F and L are the implementer's, R are the review's.
+The first part ran scroll-field-scrolling.browser.test.ts with -t "A finger and|A list that the page changes".
+F need a finger, which only Chromium takes. The mutated code of each is at the end.
+
+chromium | none | Tests  27 passed | 82 skipped (109)
+chromium | F1 setDisabled forgets the finger | Tests  1 failed | 26 passed | 82 skipped (109)
+    1112: A finger and a number that the field holds > should stay under it while it rests after the page disables the field and enables it again, and give one change
+chromium | F2 a finger's move doesn't end the hold while a change is owed | Tests  1 failed | 26 passed | 82 skipped (109)
+    1112: A finger and a number that the field holds > should stay under it while it rests after the page disables the field and enables it again, and give one change
+chromium | F3 the finger holds the change of a disabled field back | Tests  27 passed | 82 skipped (109)
+chromium | F4 a finger that leaves a disabled field counts as down | Tests  1 failed | 26 passed | 82 skipped (109)
+    1177: A finger and a number that the field holds > should go to its number after a finger that left while the field was disabled
+chromium | L1 the owed change is forgotten | Tests  10 failed | 17 passed | 82 skipped (109)
+    1424: A list that the page changes during a movement > should give its change after a key when the page changes the highest number
+    1424: A list that the page changes during a movement > should give its change after a key when the page changes the lowest number
+    1424: A list that the page changes during a movement > should give its change after a key when the page changes the repetition
+    1441: A list that the page changes during a movement > should go on with a scroll when the page changes the highest number
+    1441: A list that the page changes during a movement > should go on with a scroll when the page changes the lowest number
+    1441: A list that the page changes during a movement > should go on with a scroll when the page changes the repetition
+    1486: A list that the page changes during a movement > should go as far with a wheel as without the page when it changes the highest number
+    1486: A list that the page changes during a movement > should go as far with a wheel as without the page when it changes the lowest number
+    1513: A list that the page changes during a movement > should not end a fling when the page changes the highest number
+    1686: A list that the page changes during a movement > should still give the change of a field that the page disables too
+chromium | L2 the movement ends at a changed list | Tests  11 failed | 16 passed | 82 skipped (109)
+    1441: A list that the page changes during a movement > should go on with a scroll when the page changes the highest number
+    1441: A list that the page changes during a movement > should go on with a scroll when the page changes the lowest number
+    1441: A list that the page changes during a movement > should go on with a scroll when the page changes the repetition
+    1457: A list that the page changes during a movement > should go on by the new steps when the page changes the step
+    1486: A list that the page changes during a movement > should go as far with a wheel as without the page when it changes the highest number
+    1486: A list that the page changes during a movement > should go as far with a wheel as without the page when it changes the lowest number
+    1513: A list that the page changes during a movement > should not end a fling when the page changes the highest number
+    1586: A list that the page changes during a movement > should go on with its own way when the page changes the lowest number during it
+    1601: A list that the page changes during a movement > should not move on its own way when the page changes the highest number during it
+    1613: A list that the page changes during a movement > should go one number after a small step when the page changes the lowest number after it
+    1647: A list that the page changes during a movement > should stay on its number near the end when the page takes the first ones away
+chromium | L3 another value counts as the user's | Tests  3 failed | 24 passed | 82 skipped (109)
+    1063: A finger and a number that the field holds > should stay on the page's number while it rests, and follow it when it goes on
+    1557: A list that the page changes during a movement > should end a scroll on the number that the new list gives, with no event for it
+    1557: A list that the page changes during a movement > should end a wheel on the number that the new list gives, with no event for it
+chromium | L4 the chosen row is taken for the one in the middle | Tests  1 failed | 26 passed | 82 skipped (109)
+    1601: A list that the page changes during a movement > should not move on its own way when the page changes the highest number during it
+chromium | L5 a list that begins to repeat keeps its places | Tests  1 failed | 26 passed | 82 skipped (109)
+    1703: A list that the page changes during a movement > should draw the last number above the first one when a list at rest begins to repeat
+chromium | L6 the turn doesn't move with the first number | Tests  1 failed | 26 passed | 82 skipped (109)
+    1613: A list that the page changes during a movement > should go one number after a small step when the page changes the lowest number after it
+chromium | L7 the position is read after the new list is drawn | Tests  2 failed | 25 passed | 82 skipped (109)
+    1441: A list that the page changes during a movement > should go on with a scroll when the page changes the repetition
+    1647: A list that the page changes during a movement > should stay on its number near the end when the page takes the first ones away
+chromium | L8 the position of the last scroll event doesn't move | Tests  1 failed | 26 passed | 82 skipped (109)
+    1630: A list that the page changes during a movement > should not take its own move to the new places for a step of the wheel
+chromium | R1 (mine) travel goes on only to the place it was called with | Tests  27 passed | 82 skipped (109)
+chromium | R2 (mine) the step isn't forgotten at a shift | Tests  27 passed | 82 skipped (109)
+chromium | R3 (mine) the destination doesn't move | Tests  4 failed | 23 passed | 82 skipped (109)
+    1424: A list that the page changes during a movement > should give its change after a key when the page changes the lowest number
+    1424: A list that the page changes during a movement > should give its change after a key when the page changes the repetition
+    1486: A list that the page changes during a movement > should go as far with a wheel as without the page when it changes the lowest number
+    1586: A list that the page changes during a movement > should go on with its own way when the page changes the lowest number during it
+chromium | R4 (mine) a held number goes on | Tests  27 passed | 82 skipped (109)
+chromium | R5 (mine) a changed zoom isn't followed first | Tests  27 passed | 82 skipped (109)
+firefox | none | Tests  19 passed | 88 skipped (107)
+firefox | L1 the owed change is forgotten | Tests  9 failed | 10 passed | 88 skipped (107)
+    1424: A list that the page changes during a movement > should give its change after a key when the page changes the highest number
+    1424: A list that the page changes during a movement > should give its change after a key when the page changes the lowest number
+    1424: A list that the page changes during a movement > should give its change after a key when the page changes the repetition
+    1441: A list that the page changes during a movement > should go on with a scroll when the page changes the highest number
+    1441: A list that the page changes during a movement > should go on with a scroll when the page changes the lowest number
+    1441: A list that the page changes during a movement > should go on with a scroll when the page changes the repetition
+    1486: A list that the page changes during a movement > should go as far with a wheel as without the page when it changes the highest number
+    1486: A list that the page changes during a movement > should go as far with a wheel as without the page when it changes the lowest number
+    1686: A list that the page changes during a movement > should still give the change of a field that the page disables too
+firefox | L2 the movement ends at a changed list | Tests  10 failed | 9 passed | 88 skipped (107)
+    1441: A list that the page changes during a movement > should go on with a scroll when the page changes the highest number
+    1441: A list that the page changes during a movement > should go on with a scroll when the page changes the lowest number
+    1441: A list that the page changes during a movement > should go on with a scroll when the page changes the repetition
+    1457: A list that the page changes during a movement > should go on by the new steps when the page changes the step
+    1486: A list that the page changes during a movement > should go as far with a wheel as without the page when it changes the highest number
+    1486: A list that the page changes during a movement > should go as far with a wheel as without the page when it changes the lowest number
+    1586: A list that the page changes during a movement > should go on with its own way when the page changes the lowest number during it
+    1601: A list that the page changes during a movement > should not move on its own way when the page changes the highest number during it
+    1613: A list that the page changes during a movement > should go one number after a small step when the page changes the lowest number after it
+    1647: A list that the page changes during a movement > should stay on its number near the end when the page takes the first ones away
+firefox | L3 another value counts as the user's | Tests  2 failed | 17 passed | 88 skipped (107)
+    1557: A list that the page changes during a movement > should end a scroll on the number that the new list gives, with no event for it
+    1557: A list that the page changes during a movement > should end a wheel on the number that the new list gives, with no event for it
+firefox | L4 the chosen row is taken for the one in the middle | Tests  1 failed | 18 passed | 88 skipped (107)
+    1601: A list that the page changes during a movement > should not move on its own way when the page changes the highest number during it
+firefox | L5 a list that begins to repeat keeps its places | Tests  1 failed | 18 passed | 88 skipped (107)
+    1703: A list that the page changes during a movement > should draw the last number above the first one when a list at rest begins to repeat
+firefox | L6 the turn doesn't move with the first number | Tests  1 failed | 18 passed | 88 skipped (107)
+    1613: A list that the page changes during a movement > should go one number after a small step when the page changes the lowest number after it
+firefox | L7 the position is read after the new list is drawn | Tests  2 failed | 17 passed | 88 skipped (107)
+    1441: A list that the page changes during a movement > should go on with a scroll when the page changes the repetition
+    1647: A list that the page changes during a movement > should stay on its number near the end when the page takes the first ones away
+firefox | L8 the position of the last scroll event doesn't move | Tests  1 failed | 18 passed | 88 skipped (107)
+    1630: A list that the page changes during a movement > should not take its own move to the new places for a step of the wheel
+firefox | R1 (mine) travel goes on only to the place it was called with | Tests  19 passed | 88 skipped (107)
+firefox | R2 (mine) the step isn't forgotten at a shift | Tests  19 passed | 88 skipped (107)
+firefox | R3 (mine) the destination doesn't move | Tests  4 failed | 15 passed | 88 skipped (107)
+    1424: A list that the page changes during a movement > should give its change after a key when the page changes the lowest number
+    1424: A list that the page changes during a movement > should give its change after a key when the page changes the repetition
+    1486: A list that the page changes during a movement > should go as far with a wheel as without the page when it changes the lowest number
+    1586: A list that the page changes during a movement > should go on with its own way when the page changes the lowest number during it
+firefox | R4 (mine) a held number goes on | Tests  19 passed | 88 skipped (107)
+firefox | R5 (mine) a changed zoom isn't followed first | Tests  19 passed | 88 skipped (107)
+webkit | none | Tests  18 passed | 86 skipped (104)
+webkit | L1 the owed change is forgotten | Tests  8 failed | 10 passed | 86 skipped (104)
+    1424: A list that the page changes during a movement > should give its change after a key when the page changes the highest number
+    1424: A list that the page changes during a movement > should give its change after a key when the page changes the lowest number
+    1424: A list that the page changes during a movement > should give its change after a key when the page changes the repetition
+    1441: A list that the page changes during a movement > should go on with a scroll when the page changes the highest number
+    1441: A list that the page changes during a movement > should go on with a scroll when the page changes the lowest number
+    1441: A list that the page changes during a movement > should go on with a scroll when the page changes the repetition
+    1486: A list that the page changes during a movement > should go as far with a wheel as without the page when it changes the highest number
+    1686: A list that the page changes during a movement > should still give the change of a field that the page disables too
+webkit | L2 the movement ends at a changed list | Tests  9 failed | 9 passed | 86 skipped (104)
+    1441: A list that the page changes during a movement > should go on with a scroll when the page changes the highest number
+    1441: A list that the page changes during a movement > should go on with a scroll when the page changes the lowest number
+    1441: A list that the page changes during a movement > should go on with a scroll when the page changes the repetition
+    1457: A list that the page changes during a movement > should go on by the new steps when the page changes the step
+    1486: A list that the page changes during a movement > should go as far with a wheel as without the page when it changes the highest number
+    1586: A list that the page changes during a movement > should go on with its own way when the page changes the lowest number during it
+    1601: A list that the page changes during a movement > should not move on its own way when the page changes the highest number during it
+    1613: A list that the page changes during a movement > should go one number after a small step when the page changes the lowest number after it
+    1647: A list that the page changes during a movement > should stay on its number near the end when the page takes the first ones away
+webkit | L3 another value counts as the user's | Tests  2 failed | 16 passed | 86 skipped (104)
+    1557: A list that the page changes during a movement > should end a scroll on the number that the new list gives, with no event for it
+    1557: A list that the page changes during a movement > should end a wheel on the number that the new list gives, with no event for it
+webkit | L4 the chosen row is taken for the one in the middle | Tests  1 failed | 17 passed | 86 skipped (104)
+    1601: A list that the page changes during a movement > should not move on its own way when the page changes the highest number during it
+webkit | L5 a list that begins to repeat keeps its places | Tests  1 failed | 17 passed | 86 skipped (104)
+    1703: A list that the page changes during a movement > should draw the last number above the first one when a list at rest begins to repeat
+webkit | L6 the turn doesn't move with the first number | Tests  1 failed | 17 passed | 86 skipped (104)
+    1613: A list that the page changes during a movement > should go one number after a small step when the page changes the lowest number after it
+webkit | L7 the position is read after the new list is drawn | Tests  2 failed | 16 passed | 86 skipped (104)
+    1441: A list that the page changes during a movement > should go on with a scroll when the page changes the repetition
+    1647: A list that the page changes during a movement > should stay on its number near the end when the page takes the first ones away
+webkit | L8 the position of the last scroll event doesn't move | Tests  1 failed | 17 passed | 86 skipped (104)
+    1630: A list that the page changes during a movement > should not take its own move to the new places for a step of the wheel
+webkit | R1 (mine) travel goes on only to the place it was called with | Tests  18 passed | 86 skipped (104)
+webkit | R2 (mine) the step isn't forgotten at a shift | Tests  18 passed | 86 skipped (104)
+webkit | R3 (mine) the destination doesn't move | Tests  3 failed | 15 passed | 86 skipped (104)
+    1424: A list that the page changes during a movement > should give its change after a key when the page changes the lowest number
+    1424: A list that the page changes during a movement > should give its change after a key when the page changes the repetition
+    1586: A list that the page changes during a movement > should go on with its own way when the page changes the lowest number during it
+webkit | R4 (mine) a held number goes on | Tests  18 passed | 86 skipped (104)
+webkit | R5 (mine) a changed zoom isn't followed first | Tests  18 passed | 86 skipped (104)
+
+The survivors again, and F3, whose rows are in another part of the file, with the whole of scroll-field-scrolling and scroll-field-zoom:
+
+chromium | none | Tests  188 passed (188)
+chromium | F3 the finger holds the change of a disabled field back | Tests  2 failed | 186 passed (188)
+    942: A finger on a field that gets disabled > should not hold the change back while it stays down
+    942: A finger on a field that gets disabled > should not hold the change back while it moves on
+chromium | R1 (mine) travel goes on only to the place it was called with | Tests  188 passed (188)
+chromium | R2 (mine) the step isn't forgotten at a shift | Tests  188 passed (188)
+chromium | R4 (mine) a held number goes on | Tests  188 passed (188)
+chromium | R5 (mine) a changed zoom isn't followed first | Tests  188 passed (188)
+
+The mutations:
+
+F1 setDisabled forgets the finger
+  - if (hasPosition()) { hold = isDisabled
+  + if (hasPosition()) { isTouched = false; hold = isDisabled
+F2 a finger's move doesn't end the hold while a change is owed
+  - if (hold === 'until-act') {
+  + if (hold === 'until-act' && !isMoved) {
+F3 the finger holds the change of a disabled field back
+  - (isTouched && !scroller.inert)
+  + isTouched
+F4 a finger that leaves a disabled field counts as down
+  - isTouched = targetTouches.length > 0;
+  + isTouched = targetTouches.length > 0 || scroller.inert;
+L1 the owed change is forgotten
+  - isMoved &&= isKept;
+  + isMoved = false;
+L2 the movement ends at a changed list
+  - const isGoingOn = isKept && isPlaced && !followZoom() && !hold;
+  + const isGoingOn = false;
+L3 another value counts as the user's
+  - this.value === value);
+  + true || value);
+L4 the chosen row is taken for the one in the middle
+  - const ahead = chosen - middle;
+  + const ahead = 0;
+L5 a list that begins to repeat keeps its places
+  - const wanted = nextRows.isLooping === rows.isLooping ? middle : undefined;
+  + const wanted = middle;
+L6 the turn doesn't move with the first number
+  - start: turn.start + shift, asked: turn.asked + way,
+  + start: turn.start, asked: turn.asked,
+L7 the position is read after the new list is drawn
+  - const position = scroller.scrollTop; const ahead = chosen - middle; const reached = middle; lay(index - ahead, wanted);
+  + const ahead = chosen - middle; const reached = middle; lay(index - ahead, wanted); const position = scroller.scrollTop;
+L8 the position of the last scroll event doesn't move
+  - top += way; turn &&=
+  + turn &&=
+R1 (mine) travel goes on only to the place it was called with
+  - wait(); goOnOwnWay(); }; /** Whether the last step
+  + if (destination === next) { wait(); goOnOwnWay(); } }; /** Whether the last step
+R2 (mine) the step isn't forgotten at a shift
+  - step = undefined; scroller.scrollTo({ top: position
+  + scroller.scrollTo({ top: position
+R3 (mine) the destination doesn't move
+  - destination = chosen; goOnOwnWay();
+  + goOnOwnWay();
+R4 (mine) a held number goes on
+  - && !followZoom() && !hold;
+  + && !followZoom();
+R5 (mine) a changed zoom isn't followed first
+  - && isPlaced && !followZoom() && !hold;
+  + && isPlaced && !hold;

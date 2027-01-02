@@ -1,0 +1,22 @@
+/**
+ * The rule: the last tab whose heading is in the window's upper quarter or
+ * above it, and at the page's end, with nine tenths of the footer in view (a whole one never counts in Chromium at some sizes), the last tab.
+ * Does a press on each tab's link mark that tab? The pages are those that
+ * reading-line.ts finds nearest to a failure, and Buttons.
+ */
+import { createRequire } from 'node:module'; import { serve } from './serve.ts';
+const [,, dir, root]=process.argv; const pw=createRequire(root+'/package.json')('playwright');const s=await serve(dir!);
+const pages=['components/buttons','components/divider','components/checkbox','components/radio-button','foundations/building-for-all','foundations/overview','foundations/design-tokens','foundations/content-design/global-writing','styles/spacing'];
+for(const name of ['chromium','firefox','webkit']){const b=await pw[name].launch();
+ for(const [w,h] of [[844,390],[390,844],[1440,900],[1920,1080],[2560,1440],[1440,2560]]){const p=await b.newPage({viewport:{width:w,height:h}});await p.route((u:URL)=>u.origin!==s.origin,()=>{/* Never answered: WebKit collapses an image whose request fails. */});const bad:string[]=[];let n=0,atTop=0;
+  for(const a of pages){await p.goto(s.origin+'/material-x/spec/'+a+'/',{waitUntil:'domcontentloaded'});
+   await p.evaluate(()=>{const w=window as any;w.hs=[...document.querySelectorAll('.tab-heading h2')];w.above=new Set();w.end=false;
+    const o=new IntersectionObserver(es=>{for(const e of es)e.isIntersecting?w.above.add(e.target):w.above.delete(e.target)},{rootMargin:'1000000px 0px -75% 0px'});w.hs.forEach((x:Element)=>o.observe(x));
+    new IntersectionObserver(es=>{w.end=es.at(-1)!.isIntersecting},{threshold:0.9}).observe(document.querySelector('footer')!);
+    document.documentElement.style.scrollBehavior='auto';w.now=async()=>{await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(()=>setTimeout(r,400))));return w.end?w.hs.length-1:w.above.size-1}});
+   if(await p.evaluate(()=>(window as any).now())!==-1)atTop++;
+   const k=await p.evaluate(()=>(window as any).hs.length);
+   for(let i=0;i<k;i++){n++;const got=await p.evaluate(async(i:number)=>{const w=window as any;location.hash='#'+w.hs[i].id;return await w.now()},i);if(got!==i)bad.push(a+' pressed '+i+' of '+k+' marked '+got+' y '+await p.evaluate(()=>Math.round(scrollY)+'/'+(document.documentElement.scrollHeight-innerHeight)+' '+(window as any).hs.map((x:Element)=>Math.round(x.getBoundingClientRect().top))+' end '+(window as any).end));}}
+  console.log(name,w+'x'+h,'pressed',n,'wrong',bad.length,bad.join('; '),'marked at the page top',atTop);await p.close();}
+ await b.close();}
+s.close();

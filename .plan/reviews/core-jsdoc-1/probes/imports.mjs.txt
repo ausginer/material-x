@@ -1,0 +1,11 @@
+
+import { readFileSync, readdirSync, statSync } from 'node:fs';
+const OLD=/^(?:import|export)\b[^'"`;]*?\bfrom\s*["'](?<from>[^"']+)["']|^import\s*["'](?<bare>[^"']+)["']|\bimport\(\s*["'](?<dynamic>[^"']+)["']/gmu;
+const src=readFileSync(process.argv[2]+'/packages/site/src/home/dependencies.ts','utf8');
+const NEW=new RegExp(src.match(/const IMPORTS =\s*\/(.*)\/gmu;/)[1],'gmu');
+const walk=d=>readdirSync(d,{withFileTypes:true}).flatMap(e=>['node_modules','src','tests','.plan','stories','.storybook'].includes(e.name)?[]:e.isDirectory()?walk(d+'/'+e.name):/\.m?js$/.test(e.name)?[d+'/'+e.name]:[]);
+let n=0,o=0,w=0,dyn=0;const dropped=[];
+for(const p of readdirSync(process.argv[2]+'/packages')) for(const f of walk(process.argv[2]+'/packages/'+p).filter(f=>!/packages\/site\//.test(f))){const t=readFileSync(f,'utf8');n++;const a=[...t.matchAll(OLD)].map(m=>m.index+m[0]),b=new Set([...t.matchAll(NEW)].map(m=>m.index+m[0]));o+=a.length;w+=b.size;dyn+=[...t.matchAll(/\bimport\(/g)].length;for(const m of t.matchAll(OLD))if(!b.has(m.index+m[0])){dropped.push(f.replace(process.argv[2],'')+': '+t.slice(t.lastIndexOf('\n',m.index)+1,t.indexOf('\n',m.index)))}}
+console.log({files:n,oldMatches:o,newMatches:w,importCalls:dyn});console.log(dropped.join('\n'));
+const cases={'plain':"const a = import('x')",'after code':"foo(); await import('x')",'pure at start':"/* @__PURE__ */ import('x')",'leading comment then code':"/* lazy */ const a = import('x')",'end of block then code':"*/ const a = import('x')",'generator method':"  *load() { yield import('x'); }",'multiplication':"  * (await import('x')).size",'vite-ignore inside':"import(/* @vite-ignore */ 'x')",'jsdoc line':" * import('x')",'line comment':"// import('x')",'trailing comment':"foo(); // import('x')",'block without star':"/*\n import('x')\n*/",'template':"import(`x`)"};
+for(const[k,c]of Object.entries(cases))console.log(k.padEnd(28),'old',[...c.matchAll(OLD)].length,'new',[...c.matchAll(NEW)].length);

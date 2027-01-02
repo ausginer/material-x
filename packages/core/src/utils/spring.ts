@@ -243,7 +243,7 @@ let waiting: Map<Spring, () => void> | undefined;
  * `--damping: 0.6`, and draws the value with
  * `scale: calc(1 - 0.1 * var(--press))`:
  *
- * ```ts
+ * ```ts given button: HTMLElement
  * CSS.registerProperty({
  *   name: '--press',
  *   syntax: '<number>',
@@ -488,7 +488,7 @@ export class Spring {
  * In this example, a pressed button gets wider, and the buttons on its left and
  * right make room for it. Each button's width follows the value of its spring:
  *
- * ```ts
+ * ```ts given pressed: Spring, left: Spring, right: Spring
  * startTogether(() => {
  *   pressed.to(1);
  *   left.to(-0.5);

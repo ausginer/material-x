@@ -1,0 +1,24 @@
+// Which tables of the copy have an M3 column, and what is in each head cell
+// that names M3? Run from the repository's root:
+//   node --input-type=module < .plan/spec-copy-tables-1/probes/variant-heads.mjs.txt
+import { glob, readFile } from 'node:fs/promises';
+
+const cells = new Map();
+for (const path of (await Array.fromAsync(glob('m3-spec/pages/**/*.md'))).toSorted()) {
+  const lines = (await readFile(path, 'utf8')).split('\n');
+  for (const [i, line] of lines.entries()) {
+    if (!/^\| --- \|/u.test(line)) {
+      continue;
+    }
+    const head = lines[i - 1].slice(2, -2).split(' | ');
+    for (const cell of head.filter((text) => /\bM3\b/u.test(text))) {
+      cells.set(cell, (cells.get(cell) ?? 0) + 1);
+    }
+    if (head.some((text) => /^\W*M3\W*$/u.test(text))) {
+      console.log(`${path}:${i}: ${lines[i - 1]}`);
+    }
+  }
+}
+for (const [cell, count] of cells) {
+  console.log(`${count} × "${cell}"`);
+}

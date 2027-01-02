@@ -1,0 +1,30 @@
+/**
+ * Does an IntersectionObserver whose root reaches far above the window tell,
+ * after every kind of scroll, which headings are above a line of the window?
+ * Run: node observer-line.ts <directory that holds material-x/> <package root>
+ */
+import { createRequire } from 'node:module'; import { serve } from './serve.ts';
+const [,, dir, root]=process.argv; const pw=createRequire(root+'/package.json')('playwright');
+const s=await serve(dir!);
+for(const name of ['chromium','firefox','webkit']){
+ const b=await pw[name].launch(); const p=await b.newPage({viewport:{width:1440,height:900}});
+ await p.route(u=>u.origin!==s.origin,r=>r.abort());
+ await p.goto(s.origin+'/material-x/spec/components/buttons/'); await p.waitForTimeout(1500);
+ const css=await p.evaluate(()=>({targetCurrent:CSS.supports('selector(:target-current)'),group:CSS.supports('scroll-target-group','auto'),initial:CSS.supports('scroll-initial-target','nearest'),scrollTimeline:CSS.supports('animation-timeline','scroll()'),details:CSS.supports('selector(::details-content)')}));
+ await p.evaluate(()=>{const hs=[...document.querySelectorAll('.tab-heading h2')];const w=window as any;w.hs=hs;w.above=new Map();w.calls=0;w.near=new Map();
+  new IntersectionObserver(es=>{w.calls++;for(const e of es)w.above.set(e.target,e.isIntersecting);},{rootMargin:'1000000px 0px -66% 0px'}).observe(hs[0]!);
+  const o=new IntersectionObserver(es=>{w.calls++;for(const e of es)w.above.set(e.target,e.isIntersecting);},{rootMargin:'1000000px 0px -66% 0px'});hs.forEach(h=>o.observe(h));
+  const n=new IntersectionObserver(es=>{for(const e of es)w.near.set(e.target,e.boundingClientRect.top<innerHeight*.34);},{rootMargin:'0px 0px -66% 0px'});hs.forEach(h=>n.observe(h));});
+ const read=()=>p.evaluate(async()=>{await new Promise(r=>setTimeout(r,300));const w=window as any;const t=w.hs.map((h:Element)=>h.getBoundingClientRect().top<innerHeight*.34);return{truth:t.filter(Boolean).length,far:w.hs.filter((h:Element)=>w.above.get(h)).length,near:w.hs.filter((h:Element)=>w.near.get(h)).length}});
+ const out:any={css};
+ out.top=await read();
+ await p.evaluate(()=>scrollTo(0,1e9));out.end=await read();
+ await p.evaluate(()=>scrollTo(0,0));out.topAgain=await read();
+ for(const i of [2,0,3,1]){await p.evaluate((i:number)=>{location.hash='#'+(window as any).hs[i].id},i);out['link'+i]=await read();}
+ await p.mouse.move(900,500);for(let i=0;i<12;i++){await p.mouse.wheel(0,2400);await p.waitForTimeout(60);}out.wheel=await read();
+ await p.keyboard.press('End');await p.waitForTimeout(500);out.endKey=await read();
+ await p.evaluate(()=>{(document.querySelector('.spec-article') as HTMLElement).hidden=true});out.markdownView=await read();
+ out.calls=await p.evaluate(()=>(window as any).calls);
+ console.log(name,b.version(),JSON.stringify(out));
+ await b.close();}
+s.close();

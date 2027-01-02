@@ -1,0 +1,21 @@
+The 22 visual rows, in Chromium on this machine, against images that were recorded here from d667c5075 and then deleted. 2026-12-28.
+The first repeat of each form ran before these five: d667c5075 failed "a focused day, selected" (10 pixels), and the form failed the focused days "ordinary", "today" and "disabled" (10 pixels each).
+The rows that differ, in five more runs of each. "orig" is d667c5075 and "F1" the form:
+orig: a focused day, selected 10 pixels; the years, one focused and one hovered 6 pixels
+orig: a focused day, ordinary 10 pixels; a focused day, today 10 pixels
+orig: a focused day, today 10 pixels; a focused day, selected 10 pixels; the years, one focused and one hovered 6 pixels
+orig: a focused day, disabled 10 pixels; the years, one focused and one hovered 6 pixels
+orig: none
+F1: a focused day, disabled 10 pixels; the years, one focused and one hovered 6 pixels; the input view with an error 1676 pixels
+F1: a focused day, disabled 10 pixels
+F1: a focused day, ordinary 10 pixels; a focused day, today 10 pixels
+F1: a focused day, today 10 pixels
+F1: a focused day, ordinary 10 pixels
+
+The pixels that differ in the last image of each such row: place, recorded, now. The comparison counts only a difference over its threshold.
+modal-date-picker-day-disabled-focused   100 374 88/98/73 91/101/77   119 374 88/98/73 92/102/77   95 377 98/107/83 97/106/82
+modal-date-picker-day-ordinary-focused   196 374 88/98/73 91/101/77   215 374 88/98/73 92/102/77   191 377 98/107/83 97/106/82
+modal-date-picker-day-selected-focused   196 422 88/98/73 91/101/77   215 422 88/98/73 92/102/77   191 425 98/107/83 97/106/82
+modal-date-picker-day-today-focused   196 470 88/98/73 91/101/77   215 470 88/98/73 92/102/77   191 473 98/107/83 97/106/82
+modal-date-picker-years   283 443 177/181/165 177/181/164   287 443 120/128/106 121/128/107   348 443 118/126/104 118/127/104
+modal-date-picker-input-error   321 352 229/230/219 231/232/221   322 352 222/224/211 228/229/217   323 352 216/218/203 225/226/213

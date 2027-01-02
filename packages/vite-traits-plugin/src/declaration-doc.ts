@@ -5,13 +5,8 @@
  * module before any transform of the flattener runs. So for each `export
  * class` and `export default class` declaration whose decorators come before
  * `export`, and which is documented, the stage moves `export`, or `export
- * default`, to the first decorator's start:
- *
- * ```ts
- * /** doc *\/            /** doc *\/
- * @trait          →     export @trait
- * export class X        class X
- * ```
+ * default`, to the first decorator's start: `@trait export class X` becomes
+ * `export @trait class X`.
  *
  * A declaration is documented when a JSDoc lies between the previous
  * statement and the first decorator. Other comments may follow the JSDoc.

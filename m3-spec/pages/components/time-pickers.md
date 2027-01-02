@@ -7,7 +7,7 @@ This is a copy. The official page wins wherever this copy differs. Official page
 - Guidelines: <https://m3.material.io/components/time-pickers/guidelines>
 - Accessibility: <https://m3.material.io/components/time-pickers/accessibility>
 
-Material Design 3 content by Google LLC, from the official pages above, under CC BY 4.0 (<https://creativecommons.org/licenses/by/4.0/>). Modified: converted to Markdown, without the site's chrome, images and baseline content, and with token values from tproc's store at its release ⟨2026-12-01_23-50-07⟩. This project isn't affiliated with, sponsored by or endorsed by Google. Page release 2026-12-01_23-50-07, pulled on 2026-12-03.
+Material Design 3 content by Google LLC, from the official pages above, under CC BY 4.0 (<https://creativecommons.org/licenses/by/4.0/>). Modified: converted to Markdown, without the site's chrome, images and baseline content, and with token values from tproc's store at its release ⟨2026-12-17_12-20-16⟩. This project isn't affiliated with, sponsored by or endorsed by Google. Page release 2026-12-17_12-20-16, pulled on 2026-12-30.
 
 Left out of this copy:
 
@@ -38,6 +38,10 @@ The expressive update added the scroll time picker variant, updated shapes, and 
 
 > **Note:** In Jetpack Compose, the Expressive styling is called "vibrant"
 
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
+
 **Oct 2026**
 
 Variants and naming
@@ -51,9 +55,13 @@ Expressive styles
 - Expressive button shape, color, and behavior for AM and PM buttons
 - Removed **select time** label
 
+<!-- m3-spec:cell {"share":2} -->
+
 ![Expressive variants for time picker: scroll, input, and dial.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fm3%2Fimages%2Fmwbza46v-03-2x.png?alt=media>) — 2704×1336, `just m3-spec-images components/time-pickers` → `.m3-spec-cache/images/components/time-pickers/overview-2.png`
 
 The expressive update added **scroll time pickers**, and updated **input** and **dial time pickers**
+
+<!-- /m3-spec:row -->
 
 ## Specs
 
@@ -131,7 +139,7 @@ Expressive scroll and input time pickers can be placed inline with page content.
 Select a component variant below to see its elements, attributes, tokens, and their values. [Learn more about design tokens](../foundations/design-tokens.md)
 
 <!-- m3-spec:tokens {"type":"TOKEN_TABLE","componentId":"39f4b152dd9bd292","sets":["Time pickers"]} -->
-Token values from tproc's store at release 2026-12-01_23-50-07, in the rendered context.
+Token values from tproc's store at release 2026-12-17_12-20-16, in the rendered context.
 
 **Time pickers** (`md.comp.time-pickers`)
 
@@ -506,6 +514,10 @@ Use the time picker that best complements the available space and existing inter
 
 ### Usage
 
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
+
 Time pickers are used to enter a specific time value, usually hours and minutes. They can be placed inline with other content, on surfaces like [bottom sheets](bottom-sheets.md#overview), [side sheets](side-sheets.md#overview), [menus](menus.md#overview), or in modal [dialogs](dialogs.md#overview). Whenever possible, place time pickers inline so surrounding content remains visible.
 
 Time pickers can be used for a wide range of use cases, like:
@@ -516,9 +528,17 @@ Time pickers can be used for a wide range of use cases, like:
 
 There are three time pickers: **scroll**, **input**, and **dial**.
 
+<!-- m3-spec:cell {"share":2} -->
+
 ![Scroll time picker setting an alert with an option for recurring alert and additional fields for day of week and AM or PM.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmukwm4vp-02.png?alt=media>) — 1352×840, `just m3-spec-images components/time-pickers` → `.m3-spec-cache/images/components/time-pickers/guidelines-2.png`
 
 A scroll time picker can be used inline to set an alert
+
+<!-- /m3-spec:row -->
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
 
 #### Scroll time picker
 
@@ -528,9 +548,17 @@ Use **scroll** time pickers instead of **dial** pickers when you want people to 
 
 **Scroll** time pickers can toggle to **input** time pickers.
 
+<!-- m3-spec:cell {"share":2} -->
+
 ![Scroll time picker for a 12-hour clock, with AM/PM selector visible.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmukwr3dh-03-VQA.png?alt=media>) — 1352×600, `just m3-spec-images components/time-pickers` → `.m3-spec-cache/images/components/time-pickers/guidelines-3.png`
 
 A scroll time picker for a 12-hour clock, with AM/PM selector visible
+
+<!-- /m3-spec:row -->
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
 
 #### Input time picker
 
@@ -538,9 +566,17 @@ The input time picker uses keyboard entry to input time. Similar to scroll time 
 
 Both the **dial** and **scroll** time pickers are built to toggle to **input** time pickers to ensure accessible time entry.
 
+<!-- m3-spec:cell {"share":2} -->
+
 ![Input time picker for a 12-hour clock with the hour field active and highlighted and AM/PM selector visible.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmukwux7f-04.png?alt=media>) — 1352×600, `just m3-spec-images components/time-pickers` → `.m3-spec-cache/images/components/time-pickers/guidelines-4.png`
 
 Input selector for a 12-hour clock, with AM/PM selector
+
+<!-- /m3-spec:row -->
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
 
 #### Dial time picker
 
@@ -550,9 +586,17 @@ Avoid using dial time pickers for granular time selection, such as milliseconds 
 
 **Dial** time pickers can toggle to **input** time pickers.
 
+<!-- m3-spec:cell {"share":2} -->
+
 ![Dial time picker for a 12-hour clock with hour 7 selected.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmukx1dy5-05.png?alt=media>) — 1352×1072, `just m3-spec-images components/time-pickers` → `.m3-spec-cache/images/components/time-pickers/guidelines-5.png`
 
 When using a 12-hour clock for dial select, numbers only appear in the outer ring
+
+<!-- /m3-spec:row -->
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
 
 #### Toggling to input selector
 
@@ -560,25 +604,41 @@ The input selector can be toggled from either the dial or scroll selector using 
 
 Toggle back to dial picker with a clock icon. Toggle back to scroll picker with a swipe icon.
 
+<!-- m3-spec:cell {"share":2} -->
+
 Video: Dial time picker with keyboard icon button for toggling to input. — 1352×1160, <https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmukx8qrj-Gm3%20-%20Time%20Pickers%20-%20Guidelines%2006%20-IA%20-v01.mp4?alt=media>
 
 Selecting the keyboard icon switches to direct input. Selecting the dial icon switches back to dial input.
+
+<!-- /m3-spec:row -->
 
 #### 24-hour time selection
 
 The time picker should auto-adjust to 24-hour time settings, removing the AM and PM buttons, and adding the inner dial. For dial picker, time moves from 0-11 on the outer dial, switches to 12-23 on the inner dial, and returns to 00 on the outer dial for the 24th hour.
 
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
+
 ![Time picker with scroll input, with the hour field set to 18 and the minute field set to 30.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmukxgdhf-07.png?alt=media>) — 1006×1052, `just m3-spec-images components/time-pickers` → `.m3-spec-cache/images/components/time-pickers/guidelines-6.png`
 
 24-hour scroll and input time pickers have no AM and PM buttons
+
+<!-- m3-spec:cell {"share":1} -->
 
 ![Time picker with dial input selecting hour 20. Hours 0–11 use an outer dial, while hours 13–24 use an inner dial.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmukxhknr-08.png?alt=media>) — 1004×1052, `just m3-spec-images components/time-pickers` → `.m3-spec-cache/images/components/time-pickers/guidelines-7.png`
 
 24-hour dial time picker has no AM and PM buttons, and has an inner dial
 
+<!-- /m3-spec:row -->
+
 #### Alternate time selection components
 
 Only use time pickers when any time can be chosen, down to the minute. If people only need to choose from preset times or intervals, consider using a simpler, smaller component like a [button group](button-groups.md#overview), [menu](menus.md#overview), or combo box.
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
 
 ![Button groups listing multiple reservation times, with some missing.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmukxojjq-09-do.png?alt=media>) — 1004×800, `just m3-spec-images components/time-pickers` → `.m3-spec-cache/images/components/time-pickers/guidelines-8.png`
 
@@ -586,13 +646,21 @@ Only use time pickers when any time can be chosen, down to the minute. If people
 
 Use button groups when certain time options are unavailable
 
+<!-- m3-spec:cell {"share":1} -->
+
 ![A calendar app showing multiple times for a meeting, in 15-minute increments.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmukxqalv-10-do.png?alt=media>) — 1004×800, `just m3-spec-images components/time-pickers` → `.m3-spec-cache/images/components/time-pickers/guidelines-9.png`
 
 **Do**
 
 Use menus or combo boxes when time options are limited and part of a range
 
+<!-- /m3-spec:row -->
+
 ### Customization
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
 
 #### Text & containers
 
@@ -600,17 +668,33 @@ Typography can be customized for more expressive time selection experiences, suc
 
 When using narrower and larger typography, use taller scroll field heights so the surrounding options are at least half-visible.
 
+<!-- m3-spec:cell {"share":2} -->
+
 ![Scroll time picker with large, bold, and narrow numerals.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmukxv7vt-11.png?alt=media>) — 1352×704, `just m3-spec-images components/time-pickers` → `.m3-spec-cache/images/components/time-pickers/guidelines-10.png`
 
 Adjust scroll field container height when increasing size of typography
+
+<!-- /m3-spec:row -->
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
 
 #### Color
 
 When customizing color, make sure both active and inactive values maintain the required [contrast ratio](../foundations/designing.md#color-contrast) with the scroll field background.
 
+<!-- m3-spec:cell {"share":2} -->
+
 ![Scroll time picker with custom colors applied.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmukxzmuq-12.png?alt=media>) — 1352×600, `just m3-spec-images components/time-pickers` → `.m3-spec-cache/images/components/time-pickers/guidelines-11.png`
 
 When customizing color, maintain proper contrast between the numerals and scroll field
+
+<!-- /m3-spec:row -->
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
 
 #### Container (modal)
 
@@ -618,10 +702,18 @@ When in a modal [dialog](dialogs.md#overview), the time picker container should 
 
 The container usually isn’t needed when inline with other content.
 
+<!-- m3-spec:cell {"share":2} -->
+
 ![2 input time pickers, with and without containers.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmuky2avc-13.png?alt=media>) — 1352×624, `just m3-spec-images components/time-pickers` → `.m3-spec-cache/images/components/time-pickers/guidelines-12.png`
 
 1. Input time picker modal (with a container)
 2. Input time picker inline (without a container)
+
+<!-- /m3-spec:row -->
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
 
 #### Input toggle button
 
@@ -629,29 +721,53 @@ An [icon button](icon-buttons.md#overview) must be present to toggle from a dial
 
 If not using the built-in toggle, make sure a toggle is placed nearby.
 
+<!-- m3-spec:cell {"share":2} -->
+
 ![Cropped portion of dial selector without keyboard icon, removing path to input selector.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmuky4v6z-14-dont.png?alt=media>) — 1352×624, `just m3-spec-images components/time-pickers` → `.m3-spec-cache/images/components/time-pickers/guidelines-13.png`
 
 **Don't**
 
 Don’t remove the built-in toggle button from dial or scroll time pickers without providing another way to toggle
 
+<!-- /m3-spec:row -->
+
 ### Placement
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
 
 #### Inline
 
 Whenever possible, place time pickers inline with content, rather than as a modal dialog. This makes it much easier for people to reference other content on the page when making their decision.
 
+<!-- m3-spec:cell {"share":2} -->
+
 Video: A UI displaying a scroll time picker for the specific time of an event, surrounded by fields for date and setting time zone. — 1352×1088, <https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmukygx94-Gm3%20-%20Time%20Pickers%20-%20Guidelines%2016%20-IA%20-v02.mp4?alt=media>
 
 Inline time pickers can be shown and hidden to preserve space when not in use
+
+<!-- /m3-spec:row -->
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
 
 #### Menus
 
 On touch devices, when time pickers can't be placed inline, consider using a scroll time picker in a menu.
 
+<!-- m3-spec:cell {"share":2} -->
+
 Video: Scroll time picker displayed in a menu. — 1352×1088, <https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmukyl4kd-GM3%20-%20Time%20Pickers%20-%20Guidelines%2017%20-%20IA%20-%20v01.mp4?alt=media>
 
 If inline layout is not possible, use a menu to fully display the time picker
+
+<!-- /m3-spec:row -->
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
 
 #### Modals
 
@@ -659,17 +775,33 @@ Time pickers can be in modal dialogs above a scrim. However, modals should be us
 
 Dial time pickers are only available in modals.
 
+<!-- m3-spec:cell {"share":2} -->
+
 ![A modal showing input time picker above a UI filled with fields for event details.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmukyo1bf-17.png?alt=media>) — 1352×1088, `just m3-spec-images components/time-pickers` → `.m3-spec-cache/images/components/time-pickers/guidelines-14.png`
 
 Modals block all other actions when active, though can save space in a busy UI
 
+<!-- /m3-spec:row -->
+
 ### Adaptive design
 
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
+
 Scroll and input time pickers can resize to fit the container they’re placed in. Each field should resize evenly.
+
+<!-- m3-spec:cell {"share":2} -->
 
 Video: A calendar app using inline scroll time picker that expands when moving from compact to larger breakpoints. — 1352×1088, <https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmukyuab1-GM3%20-%20Time%20Picker%20-%20Guidelines%2018%20-%20IA%20-%20v02.mp4?alt=media>
 
 Scroll fields should expand in larger panes to allow for larger tap targets
+
+<!-- /m3-spec:row -->
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
 
 Dial time pickers should swap orientation or variant depending on the [breakpoint](../foundations/layout/breakpoints.md) and available vertical space. Avoid adding scrolling to dial time pickers.
 
@@ -679,13 +811,21 @@ For example:
 - When vertical space is reduced, like rotating a phone, swap to the landscape dial picker to avoid scrolling or cutting off the dial
 - When vertical space is very limited, or the interface is zoomed in, swap from dial to a scroll or input time picker
 
+<!-- m3-spec:cell {"share":2} -->
+
 ![A dial time picker in vertical configuration, which is too tall for mobile in landscape mode.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmukyxufn-19_dont.png?alt=media>) — 1352×1000, `just m3-spec-images components/time-pickers` → `.m3-spec-cache/images/components/time-pickers/guidelines-15.png`
 
 **Don't**
 
 Don’t cut off the dial time picker. Instead, swap to horizontal orientation, or to another time picker.
 
+<!-- /m3-spec:row -->
+
 ### Behavior
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
 
 #### Scroll time pickers
 
@@ -695,9 +835,17 @@ Tap the inactive value above or below to navigate to it.
 
 The keyboard icon swaps the component to an input time picker.
 
+<!-- m3-spec:cell {"share":2} -->
+
 Video: Scroll time picker with options to swipe and tap, or select the keyboard icon for direct input. — 1352×830, <https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmul1fz56-GM3%20-%20Time%20Picker%20-%20Guidelines%2019%20-%20IA%20-%20v01.mp4?alt=media>
 
 The scroll time picker supports both scrolling and direct input
+
+<!-- /m3-spec:row -->
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
 
 #### Dial time pickers
 
@@ -707,9 +855,17 @@ Selecting either field will reactivate the corresponding dial to select another 
 
 The keyboard icon swaps the component to an input time picker.
 
+<!-- m3-spec:cell {"share":2} -->
+
 Video: Dial time picker with hour field selected, and keyboard icon to access direct input. — 1352×1190, <https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmul1ikkm-GMe-%20Time%20Pickers%20-%20Guidelines%2021%20-%20IA%20-v02.mp4?alt=media>
 
 The dial time picker supports both direct and dial input
+
+<!-- /m3-spec:row -->
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
 
 #### Input time picker
 
@@ -717,9 +873,17 @@ Select a text field to activate the keyboard entry and input a time value.
 
 Errors should appear below the time picker, and highlight the invalid field with an error color scheme.
 
+<!-- m3-spec:cell {"share":2} -->
+
 ![Input time picker with swiping icon to access scroll selector.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmul1msdq-22-VQA.png?alt=media>) — 1352×1364, `just m3-spec-images components/time-pickers` → `.m3-spec-cache/images/components/time-pickers/guidelines-16.png`
 
 The swipe icon allows the input selector to switch to scroll selector
+
+<!-- /m3-spec:row -->
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
 
 #### Modals & motion
 
@@ -727,9 +891,13 @@ When appearing in a modal, time pickers use [appearing and disappearing transiti
 
 The **OK** button confirms the selection and closes the modal. The **Cancel** button, and interacting on the scrim, dismisses the changes and closes the modal.
 
+<!-- m3-spec:cell {"share":2} -->
+
 Video: Time picker enter and exit transitions based on dialogs. — 1352×1280, <https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmul1scnh-GM3-%20Time%20Pickers%20-%20Guidelines%2023%20-%20IA-%20v02.mp4?alt=media>
 
 **OK** or **Cancel** closes the modal
+
+<!-- /m3-spec:row -->
 
 ## Accessibility
 
@@ -743,13 +911,25 @@ People should be able to use assistive technology to:
 
 ### Interaction & style
 
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
+
 Material requires time pickers to allow direct time entry through text input in addition to the scroll and dial selector. This toggle is built into the component by default.
 
 Allowing text input makes it easier for those using keyboard [inputs](../foundations/interaction/inputs.md) rather than touch screens.
 
+<!-- m3-spec:cell {"share":2} -->
+
 ![Time picker with active manual text input for hours.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmul2bxcw-01.png?alt=media>) — 1352×600, `just m3-spec-images components/time-pickers` → `.m3-spec-cache/images/components/time-pickers/accessibility-1.png`
 
 Text input is available for both dial and scroll time pickers
+
+<!-- /m3-spec:row -->
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
 
 #### Targets
 
@@ -757,15 +937,27 @@ Targets for a scroll field’s inactive values need to be at least 48dp high.
 
 The tap targets for the AM/PM button and input toggle need to be at least 48x48dp.
 
+<!-- m3-spec:cell {"share":2} -->
+
 ![Diagram showing scroll fields' target sizes.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmul2f323-02.png?alt=media>) — 1352×600, `just m3-spec-images components/time-pickers` → `.m3-spec-cache/images/components/time-pickers/accessibility-2.png`
 
 Scroll fields, whether active or inactive, must be at least 48dp high
 
+<!-- /m3-spec:row -->
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
+
 Targets for each dial item need to be at least 48x48dp.
+
+<!-- m3-spec:cell {"share":2} -->
 
 ![Dial time picker selector specs, selecting hour 7.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmul2ijk3-03.png?alt=media>) — 1352×600, `just m3-spec-images components/time-pickers` → `.m3-spec-cache/images/components/time-pickers/accessibility-3.png`
 
 Dial targets should be a minimum of 48x48dp
+
+<!-- /m3-spec:row -->
 
 ### Keyboard navigation
 
@@ -780,23 +972,45 @@ Dial targets should be a minimum of 48x48dp
 
 The hour and minute fields have different roles depending on the type of time picker.
 
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
+
 ![Accessibility tag on a dial time picker's hour field lists “Toggle” for the element.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmwds4viy-04.png?alt=media>) — 656×756, `just m3-spec-images components/time-pickers` → `.m3-spec-cache/images/components/time-pickers/accessibility-4.png`
 
 On dial time pickers, the fields are toggles, not directly editable text fields
+
+<!-- m3-spec:cell {"share":1} -->
 
 ![Accessibility tag on an input time picker's hour field lists “Text input” for role.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmwds50lv-05.png?alt=media>) — 656×756, `just m3-spec-images components/time-pickers` → `.m3-spec-cache/images/components/time-pickers/accessibility-5.png`
 
 On input time pickers, the fields are text inputs
 
+<!-- m3-spec:cell {"share":1} -->
+
 ![Accessibility tag on a scroll time picker's hour field lists “Rotor” for element.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmwds55qr-06.png?alt=media>) — 656×756, `just m3-spec-images components/time-pickers` → `.m3-spec-cache/images/components/time-pickers/accessibility-6.png`
 
 On scroll time pickers, the fields are rotors
 
+<!-- /m3-spec:row -->
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
+
 The AM/PM buttons use a **radio group** role, as only one can be selected at a time.
+
+<!-- m3-spec:cell {"share":2} -->
 
 ![Accessibility tag on the AM button lists “Label: AM, Role: Button.”](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmwds2ksd-07.png?alt=media>) — 1352×642, `just m3-spec-images components/time-pickers` → `.m3-spec-cache/images/components/time-pickers/accessibility-7.png`
 
 The AM/PM buttons are **radio group**. Selecting one unselects the other.
+
+<!-- /m3-spec:row -->
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
 
 Each hour on the dial input is listed out of 12 for a 12-hour dial. Minutes are listed out of 60. Examples:
 
@@ -804,9 +1018,13 @@ Each hour on the dial input is listed out of 12 for a 12-hour dial. Minutes are 
 - “Hour 23”
 - “Minute 24 of 60”
 
+<!-- m3-spec:cell {"share":2} -->
+
 ![Accessibility tag on the time picker's dial selector lists "Hour 7 of 12.”](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmul346rr-08.png?alt=media>) — 1352×600, `just m3-spec-images components/time-pickers` → `.m3-spec-cache/images/components/time-pickers/accessibility-8.png`
 
 The label on a dial time picker shows the hour out of 12, on a 12-hour dial
+
+<!-- /m3-spec:row -->
 
 | **Element** | **Accessibility label** | **Role (Wiz and Jetpack Compose)** | **Role (Android Views)** |
 | --- | --- | --- | --- |
@@ -824,13 +1042,25 @@ The label on a dial time picker shows the hour out of 12, on a 12-hour dial
 
 ### Navigation
 
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
+
 #### Initial focus
 
 Initial focus lands on the hour field.
 
+<!-- m3-spec:cell {"share":2} -->
+
 ![Dial time picker with hour in focus.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmwds3l1s-09.png?alt=media>) — 1352×600, `just m3-spec-images components/time-pickers` → `.m3-spec-cache/images/components/time-pickers/accessibility-9.png`
 
 The hour field is focused first
+
+<!-- /m3-spec:row -->
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
 
 #### Dial navigation
 
@@ -840,6 +1070,10 @@ The hour field is focused first
 
 Selecting **Enter** will confirm hour or minute.
 
+<!-- m3-spec:cell {"share":2} -->
+
 Video: A dial time picker with Tab and Left key moving the dial selector clockwise. — 1352×600, <https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmul49fpq-GMe-%20Time%20Pickers%20-%20Accessibility%2010%20-%20IA%20-%20V01.mp4?alt=media>
 
 **Right** or **Down** moves the dial clockwise. **Left** or **Up** moves the dial counter-clockwise.
+
+<!-- /m3-spec:row -->

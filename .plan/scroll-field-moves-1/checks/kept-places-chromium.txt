@@ -1,0 +1,428 @@
+Outputs of probes/kept-places.ts on 2026-12-31, with material-x built from 6119a9f37. Other sessions worked at the same time, with a load of up to 85.
+The first line of each part has the engine, the variant and the part.
+
+(the wheel, alone on the machine but for other sessions)
+# chromium 158.0.8127.18, a real wheel, kept, each
+1 notch: no act
+    x15 43, change 43
+1 notch: another min
+    x15 43, change 43
+1 notch: loop, set and removed
+    x15 43, change 43
+3 quick notches: no act
+    x15 47, change 47
+3 quick notches: another min
+    x15 47, change 47
+3 quick notches: loop, set and removed
+    x15 47, change 47
+5 notches, 120ms apart: no act
+    x15 52, change 52
+5 notches, 120ms apart: another min
+    x15 52, change 52
+5 notches, 120ms apart: loop, set and removed
+    x15 52, change 52
+a fling: no act
+    x15 50, change 50
+a fling: another min
+    x14 50, change 50
+    x1 49, change 49
+a fling: loop, set and removed
+    x12 50, change 50
+    x3 49, change 49
+
+(beside Firefox)
+# chromium 158.0.8127.18, a real wheel, kept, each
+1 notch: no act
+    x5 43, change 43
+1 notch: another min
+    x5 43, change 43
+1 notch: loop, set and removed
+    x1 42, change 42
+    x4 43, change 43
+3 quick notches: no act
+    x5 47, change 47
+3 quick notches: another min
+    x5 47, change 47
+3 quick notches: loop, set and removed
+    x5 47, change 47
+5 notches, 120ms apart: no act
+    x5 52, change 52
+5 notches, 120ms apart: another min
+    x5 52, change 52
+5 notches, 120ms apart: loop, set and removed
+    x4 52, change 52
+    x1 50, change 50
+a fling: no act
+    x5 50, change 50
+a fling: another min
+    x5 50, change 50
+a fling: loop, set and removed
+    x5 50, change 50
+
+(beside Firefox and WebKit)
+# chromium 158.0.8127.18, a real wheel, kept, far
+5 notches, 120ms apart, min -1000 and 0 in turn, in each input
+    x20 52, change 52
+5 notches, 120ms apart, min -1000, at the 2nd input
+    x20 52, change 52
+5 notches, 120ms apart, min 100 less in each input
+    x20 52, change 52
+# chromium 158.0.8127.18, a real wheel, kept, loop
+5 notches, 120ms apart, loop set and removed in each input
+    x25 52, change 52
+5 notches, 120ms apart, loop set at the 2nd input
+    x25 52, change 52
+5 notches, 120ms apart, loop removed at the 2nd input
+    x25 52, change 52
+# chromium 158.0.8127.18, a real wheel, kept, start
+a fling towards the start: the list begins at 0
+    x5 30, change 30
+a fling towards the start: the list begins at 20, and at 0 from 37 on
+    x4 30, change 30
+    x1 31, change 31
+a fling towards the start: the list begins at 20, and at 0 from 35 on
+    x5 30, change 30
+a fling towards the start: the list begins at 20, and at 0 from 33 on
+    x5 30, change 30
+a fling towards the start: the list begins at 20, and at 0 from 32 on
+    x5 30, change 30
+# chromium 158.0.8127.18, a real wheel, kept, drag
+a finger drags by 5 rows: no act
+    x3 45, change 45
+a finger drags by 5 rows: another max
+    x3 45, change 45
+a finger drags by 5 rows: another min
+    x3 45, change 45
+a finger drags by 5 rows: loop, set and removed
+    x3 45, change 45
+a finger drags by 5 rows: another max, and the value one farther
+    x3 56, no change
+# chromium 158.0.8127.18, a real wheel, kept, rest
+a finger rests, and the page sets max 900
+    x3 in the row 0.40 then 0.40, 43, change 43
+a finger rests, and the page sets min 7
+    x3 in the row 0.40 then 0.40, 43, change 43
+a finger rests, and the page sets loop
+    x3 in the row 0.40 then 0.40, 43, change 43
+
+# chromium 158.0.8127.18, a real wheel, kept, edges
+5 notches up, 120ms apart: min 38
+    x3 38, change 38
+5 notches up, 1s, and one more: min 38
+    x3 38, change 38
+5 quick ArrowUp: min 38
+    x3 38, change 39 + change 38
+5 notches up, 120ms apart: min 38 for 0 at the 1st input
+    x3 38, change 38
+5 notches up, 1s, and one more: min 38 for 0 at the 1st input
+    x3 38, change 38
+5 quick ArrowUp: min 38 for 0 at the 1st input
+    x3 38, change 39 + change 38
+5 notches up, 120ms apart: min 0
+    x3 28, change 28
+5 notches up, 1s, and one more: min 0
+    x3 25, change 28 + change 25
+5 quick ArrowUp: min 0
+    x3 35, change 39 + change 38 + change 37 + change 36 + change 35
+5 notches up, 120ms apart: min 0 for 37 at the 1st input
+    x3 37, change 37
+5 notches up, 1s, and one more: min 0 for 37 at the 1st input
+    x3 34, change 37 + change 34
+5 quick ArrowUp: min 0 for 37 at the 1st input
+    x3 35, change 39 + change 38 + change 37 + change 36 + change 35
+5 notches up, 120ms apart: no loop, from 3
+    x3 0, change 0
+5 notches up, 1s, and one more: no loop, from 3
+    x3 0, change 0
+5 quick ArrowUp: no loop, from 3
+    x3 0, change 2 + change 1 + change 0
+5 notches up, 120ms apart: loop removed at the 1st input, from 3
+    x3 0, change 0
+5 notches up, 1s, and one more: loop removed at the 1st input, from 3
+    x3 0, change 0
+5 quick ArrowUp: loop removed at the 1st input, from 3
+    x3 0, change 2 + change 1 + change 0
+5 notches up, 120ms apart: loop, from 3
+    x3 992, change 992
+5 notches up, 1s, and one more: loop, from 3
+    x3 989, change 992 + change 989
+5 quick ArrowUp: loop, from 3
+    x3 999, change 2 + change 1 + change 0 + change 1000 + change 999
+5 notches up, 120ms apart: loop set at the 1st input, from 3
+    x3 0, change 0
+5 notches up, 1s, and one more: loop set at the 1st input, from 3
+    x3 998, change 0 + change 998
+5 quick ArrowUp: loop set at the 1st input, from 3
+    x3 999, change 2 + change 1 + change 0 + change 1000 + change 999
+
+# chromium 158.0.8127.18, a real wheel, head, edges
+5 notches up, 120ms apart: min 38
+    x3 38, change 38
+5 notches up, 1s, and one more: min 38
+    x3 38, change 38
+5 quick ArrowUp: min 38
+    x3 38, change 39 + change 38
+5 notches up, 120ms apart: min 38 for 0 at the 1st input
+    x3 38, change 38
+5 notches up, 1s, and one more: min 38 for 0 at the 1st input
+    x3 38, change 38
+5 quick ArrowUp: min 38 for 0 at the 1st input
+    x3 38, change 39 + change 38
+5 notches up, 120ms apart: min 0
+    x1 30, change 30
+    x2 28, change 28
+5 notches up, 1s, and one more: min 0
+    x3 25, change 28 + change 25
+5 quick ArrowUp: min 0
+    x3 35, change 39 + change 38 + change 37 + change 36 + change 35
+5 notches up, 120ms apart: min 0 for 37 at the 1st input
+    x1 27, change 27
+    x1 30, change 30
+    x1 28, change 28
+5 notches up, 1s, and one more: min 0 for 37 at the 1st input
+    x3 27, change 30 + change 27
+5 quick ArrowUp: min 0 for 37 at the 1st input
+    x3 35, change 39 + change 38 + change 37 + change 36 + change 35
+5 notches up, 120ms apart: no loop, from 3
+    x3 0, change 0
+5 notches up, 1s, and one more: no loop, from 3
+    x3 0, change 0
+5 quick ArrowUp: no loop, from 3
+    x3 0, change 2 + change 1 + change 0
+5 notches up, 120ms apart: loop removed at the 1st input, from 3
+    x3 0, change 0
+5 notches up, 1s, and one more: loop removed at the 1st input, from 3
+    x3 0, change 0
+5 quick ArrowUp: loop removed at the 1st input, from 3
+    x3 0, change 2 + change 1 + change 0
+5 notches up, 120ms apart: loop, from 3
+    x3 992, change 992
+5 notches up, 1s, and one more: loop, from 3
+    x3 989, change 992 + change 989
+5 quick ArrowUp: loop, from 3
+    x3 999, change 2 + change 1 + change 0 + change 1000 + change 999
+5 notches up, 120ms apart: loop set at the 1st input, from 3
+    x1 994, change 994
+    x1 991, change 991
+    x1 992, change 992
+5 notches up, 1s, and one more: loop set at the 1st input, from 3
+    x1 988, change 991 + change 988
+    x2 991, change 994 + change 991
+5 quick ArrowUp: loop set at the 1st input, from 3
+    x3 999, change 2 + change 1 + change 0 + change 1000 + change 999
+
+# chromium 158.0.8127.18, a real wheel, kept, pair
+5 notches, 120ms apart, no act
+    x8 52, change 52
+5 notches, 120ms apart, min one more every 60ms
+    x8 52, change 52
+
+# chromium 158.0.8127.18, a real wheel, head, pair
+5 notches, 120ms apart, no act
+    x8 52, change 52
+5 notches, 120ms apart, min one more every 60ms
+    x7 52, change 52
+    x1 53, change 53, back 50 to 49
+
+(in race, the notch was sent about 12, 9, 4ms before and 4ms after the change, by the probe as it was then: a title of -12ms is 12ms before)
+# chromium 158.0.8127.18, a real wheel, before, race
+a notch sent about -12ms after min 0 became -1000 at rest
+    x18 40, no change
+    x7 43, change 43
+a notch sent about -9ms after min 0 became -1000 at rest
+    x15 40, no change
+    x8 43, change 43
+    x1 -957, change -957
+    x1 41, change 41
+a notch sent about -4ms after min 0 became -1000 at rest
+    x14 40, no change
+    x7 43, change 43
+    x3 41, change 41
+    x1 -957, change -957
+a notch sent about 4ms after min 0 became -1000 at rest
+    x14 43, change 43
+    x7 40, no change
+    x4 41, change 41
+
+# chromium 158.0.8127.18, a real wheel, kept, race
+a notch sent about -12ms after min 0 became -1000 at rest
+    x22 43, change 43
+    x2 40, no change
+    x1 41, change 41
+a notch sent about -9ms after min 0 became -1000 at rest
+    x22 43, change 43
+    x1 41, change 41
+    x2 40, no change
+a notch sent about -4ms after min 0 became -1000 at rest
+    x17 43, change 43
+    x6 41, change 41
+    x2 40, no change
+a notch sent about 4ms after min 0 became -1000 at rest
+    x13 43, change 43
+    x4 41, change 41
+    x7 40, no change
+    x1 -957, change -957
+
+# chromium 158.0.8127.18, a real wheel, kept, after-rest
+a notch down 20ms after min 5 became 5
+    x4 43, change 43
+a notch down 60ms after min 5 became 5
+    x4 43, change 43
+a notch down 120ms after min 5 became 5
+    x4 43, change 43
+a notch down 20ms after min 5 became 4
+    x4 43, change 43
+a notch down 60ms after min 5 became 4
+    x4 43, change 43
+a notch down 120ms after min 5 became 4
+    x4 43, change 43
+a notch down 20ms after min 5 became 3
+    x4 43, change 43
+a notch down 60ms after min 5 became 3
+    x4 43, change 43
+a notch down 120ms after min 5 became 3
+    x4 43, change 43
+a notch down 20ms after min 5 became 6
+    x4 43, change 43
+a notch down 60ms after min 5 became 6
+    x4 43, change 43
+a notch down 120ms after min 5 became 6
+    x1 42, change 42
+    x3 43, change 43
+a notch down 20ms after min 5 became 7
+    x4 43, change 43
+a notch down 60ms after min 5 became 7
+    x4 43, change 43
+a notch down 120ms after min 5 became 7
+    x4 43, change 43
+a notch up 20ms after min 5 became 5
+    x3 37, change 37, back 39 to 38,38 to 37
+    x1 38, change 38
+a notch up 60ms after min 5 became 5
+    x4 37, change 37, back 39 to 38,38 to 37
+a notch up 120ms after min 5 became 5
+    x3 37, change 37, back 39 to 38,38 to 37
+    x1 38, change 38
+a notch up 20ms after min 5 became 4
+    x4 37, change 37, back 39 to 38,38 to 37
+a notch up 60ms after min 5 became 4
+    x3 37, change 37, back 39 to 38,38 to 37
+    x1 38, change 38
+a notch up 120ms after min 5 became 4
+    x4 37, change 37, back 39 to 38,38 to 37
+a notch up 20ms after min 5 became 3
+    x4 37, change 37, back 39 to 38,38 to 37
+a notch up 60ms after min 5 became 3
+    x4 37, change 37, back 39 to 38,38 to 37
+a notch up 120ms after min 5 became 3
+    x4 37, change 37, back 39 to 38,38 to 37
+a notch up 20ms after min 5 became 6
+    x4 37, change 37, back 39 to 38,38 to 37
+a notch up 60ms after min 5 became 6
+    x4 37, change 37, back 39 to 38,38 to 37
+a notch up 120ms after min 5 became 6
+    x4 37, change 37, back 39 to 38,38 to 37
+a notch up 20ms after min 5 became 7
+    x4 37, change 37, back 39 to 38,38 to 37
+a notch up 60ms after min 5 became 7
+    x4 37, change 37, back 39 to 38,38 to 37
+a notch up 120ms after min 5 became 7
+    x4 37, change 37, back 39 to 38,38 to 37
+
+# chromium 158.0.8127.18, a real wheel, kept, at-change
+a notch, min 5 for 5 in its change, and a notch 20ms after that
+    x5 46, change 43 + change 46
+a notch, min 5 for 5 in its change, and a notch 60ms after that
+    x5 46, change 43 + change 46
+a notch, min 5 for 5 in its change, and a notch 120ms after that
+    x5 46, change 43 + change 46
+a notch, min 4 for 5 in its change, and a notch 20ms after that
+    x5 46, change 43 + change 46
+a notch, min 4 for 5 in its change, and a notch 60ms after that
+    x5 46, change 43 + change 46
+a notch, min 4 for 5 in its change, and a notch 120ms after that
+    x4 46, change 43 + change 46
+    x1 45, change 43 + change 45
+a notch, min 3 for 5 in its change, and a notch 20ms after that
+    x5 46, change 43 + change 46
+a notch, min 3 for 5 in its change, and a notch 60ms after that
+    x5 46, change 43 + change 46
+a notch, min 3 for 5 in its change, and a notch 120ms after that
+    x5 46, change 43 + change 46
+
+# chromium 158.0.8127.18, a real wheel, kept, fling
+a fling: no act
+    x14 50, change 50, the glide ended at 50 and 0.85, left at 42 and 0.67
+    x1 49, change 49, the glide ended at 49 and 0.92, left at 41 and 0.75
+    x3 49, change 49, the glide ended at 49 and 0.38, left at 41 and 0.21
+    x1 49, change 49, the glide ended at 49 and 0.81, left at 41 and 0.63
+    x1 50, change 50, the glide ended at 50 and 0.73, left at 42 and 0.56
+a fling: another max
+    x16 50, change 50, the glide ended at 50 and 0.85, left at 42 and 0.67
+    x2 50, change 50, the glide ended at 50 and 0.73, left at 42 and 0.56
+    x1 49, change 49, the glide ended at 49 and 0.38, left at 41 and 0.21
+    x1 50, change 50, the glide ended at 50 and 0.62, left at 41 and 0.44
+a fling: another min
+    x14 50, change 50, the glide ended at 50 and 0.85, left at 42 and 0.67
+    x2 50, change 50, the glide ended at 50 and 0.73, left at 42 and 0.56
+    x1 49, change 49, the glide ended at 49 and 0.38, left at 41 and 0.21
+    x1 49, change 49, the glide ended at 49 and 0.92, left at 41 and 0.75
+    x1 50, change 50, the glide ended at 50 and 0.83, left at 42 and 0.67
+    x1 50, change 50, the glide ended at 50 and 0.62, left at 41 and 0.44
+a fling: loop, set and removed
+    x1 50, change 50, the glide ended at 50 and 0.96, left at 42 and 0.79
+    x11 50, change 50, the glide ended at 50 and 0.85, left at 42 and 0.67
+    x2 50, change 50, the glide ended at 50 and 0.73, left at 42 and 0.56
+    x1 49, change 49, the glide ended at 49 and 0.15, left at 41 and 0.98
+    x1 50, change 50, the glide ended at 50 and 0.69, left at 42 and 0.56
+    x1 50, change 50, the glide ended at 50 and 0.50, left at 41 and 0.33
+    x1 49, change 49, the glide ended at 49 and 0.37, left at 41 and 0.21
+    x1 49, change 49, the glide ended at 49 and 0.04, left at 41 and 0.87
+    x1 50, change 50, the glide ended at 50 and 0.62, left at 41 and 0.44
+
+(in fling, a place has the value and the part of a row, so "50 and 0.85" is 49.85. With the head, the first scrollend is of the field's own scroll under the finger, and not the glide's end)
+# chromium 158.0.8127.18, a real wheel, head, fling
+a fling: no act
+    x14 50, change 50, the glide ended at 50 and 0.85, left at 42 and 0.67
+    x2 50, change 50, the glide ended at 50 and 0.73, left at 42 and 0.56
+    x3 49, change 49, the glide ended at 49 and 0.15, left at 41 and 0.98
+    x1 49, change 49, the glide ended at 49 and 0.38, left at 41 and 0.21
+a fling: another max
+    x1 49, change 49, the glide ended at 49 and 0.85, left at 42 and 0.67
+    x15 50, change 50, the glide ended at 50 and 0.85, left at 42 and 0.67
+    x1 49, change 49, the glide ended at 49 and 0.04, left at 41 and 0.87
+    x1 49, change 49, the glide ended at 49 and 0.62, left at 41 and 0.44
+    x1 50, change 50, the glide ended at 50 and 0.73, left at 42 and 0.56
+    x1 49, change 49, the glide ended at 49 and 0.38, left at 41 and 0.21
+a fling: another min
+    x1 48, change 48, the glide ended at 41 and 0.52, left at 42 and 0.67
+    x1 49, change 49, the glide ended at 41 and 0.87, left at 42 and 0.67
+    x9 50, change 50, the glide ended at 41 and 0.52, left at 42 and 0.67
+    x2 49, change 49, the glide ended at 41 and 0.75, left at 42 and 0.67
+    x1 50, change 50, the glide ended at 41 and 0.52, left at 41 and 0.44
+    x4 48, change 48, the glide ended at 41 and 0.75, left at 42 and 0.67
+    x1 46, change 46, the glide ended at 41 and 0.52, left at 42 and 0.67
+    x1 50, change 50, the glide ended at 41 and 0.52, left at 42 and 0.56
+a fling: loop, set and removed
+    x3 46, change 46, the glide ended at 41 and 0.52, left at 42 and 0.67
+    x4 49, change 49, the glide ended at 41 and 0.52, left at 42 and 0.67
+    x2 49, change 49, the glide ended at 41 and 0.75, left at 42 and 0.67
+    x3 50, change 50, the glide ended at 41 and 0.75, left at 42 and 0.67
+    x2 50, change 50, the glide ended at 41 and 0.52, left at 42 and 0.67
+    x1 48, change 48, the glide ended at 41 and 0.52, left at 42 and 0.67
+    x2 47, change 47, the glide ended at 41 and 0.52, left at 42 and 0.67
+    x1 49, change 49, the glide ended at 41 and 0.63, left at 41 and 0.21
+    x1 48, change 48, the glide ended at 41 and 0.75, left at 42 and 0.67
+    x1 49, change 49, the glide ended at 41 and 0.75, left at 41 and 0.98
+
+(a check of the committed probe)
+# chromium 158.0.8127.18, a real wheel, kept, race
+a notch sent about 12ms before min 0 became -1000 at rest
+    x2 43, change 43
+a notch sent about 9ms before min 0 became -1000 at rest
+    x2 43, change 43
+a notch sent about 4ms before min 0 became -1000 at rest
+    x1 43, change 43
+    x1 -957, change -957
+a notch sent about 0ms before min 0 became -1000 at rest
+    x2 43, change 43

@@ -1,0 +1,8 @@
+The 22 visual rows of the picker, in Chromium on this machine, 2026-12-28, each recorded with --update: three times with d0b64e3ec's source, and three times with the form of ../probes/repair-7/form.patch.txt. The files were then deleted.
+In the six runs all 22 rows pass, and every image has the same bytes in the six. The runs after the first one compare with the images that are there, so this says that the comparator finds no difference.
+1. head: 22 images
+2. head: 22 images
+3. head: 22 images
+4. form: 22 images
+5. form: 22 images
+6. form: 22 images

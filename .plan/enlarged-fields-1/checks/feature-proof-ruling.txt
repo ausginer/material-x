@@ -1,0 +1,1203 @@
+Read 2026-12-31 with probes/feature-proof-ruling.mts.txt. Every place is in px from the top edge of the element, and "from" is the place of the element in its row.
+Each case that differs has the first build of its heading on the first line and the second on the second.
+
+chromium before  | what has the focus after a press in a filled text field 100px high, at 4px: mx-text-field, 40px: mx-text-field, 76px: mx-text-field
+
+chromium head  | what has the focus after a press in a filled text field 100px high, at 4px: mx-text-field, 40px: mx-text-field, 76px: mx-text-field
+
+## chromium, 100%, 1d0c92426, then 8920584b1: 69 of 148 cases differ (the undrawn box of a select's value is left out)
+text-field filled label sup
+    from 24 high 56 container 0..56 label 8.3..30.3 its text 13.8..28.1 value 24..48 icon 16..40 prefix -
+    from 24 high 56 container 0..56 label 5..27 its text 10.5..24.7 value 24..48 icon 16..40 prefix -
+text-field filled label icon of 24px
+    from 24 high 56 container 0..56 label 7.2..25.8 its text 8.7..22.9 value 24..48 icon 16..40 prefix -
+    from 24 high 56 container 0..56 label 6.7..25.3 its text 8.2..22.5 value 24..48 icon 16..40 prefix -
+text-field filled label of 2 lines
+    from 24 high 56 container 0..56 label 13..49 its text 14.5..28.8 value 24..48 icon 16..40 prefix -
+    from 24 high 56 container 0..56 label -2..34 its text -0.5..13.8 value 24..48 icon 16..40 prefix -
+text-field filled [block-size:100px;align-content:center]
+    from 24 high 100 container 12..68 label 19..37 its text 20.5..34.8 value 36..60 icon 28..52 prefix 38..57
+    from 24 high 100 container 0..80 label 7..25 its text 8.5..22.8 value 24..72 icon 16..40 prefix 26..45
+text-field filled [block-size:100px;align-content:center] rest
+    from 24 high 100 container 12..68 label 28..52 its text 30..49 value 36..60 icon 28..52 prefix 60..60
+    from 24 high 100 container 0..80 label 16..40 its text 18..37 value 24..72 icon 16..40 prefix 72..72
+text-field filled [block-size:100px;align-content:end]
+    from 24 high 100 container 24..80 label 31..49 its text 32.5..46.8 value 48..72 icon 40..64 prefix 50..69
+    from 24 high 100 container 0..80 label 7..25 its text 8.5..22.8 value 24..72 icon 16..40 prefix 26..45
+text-field filled [block-size:100px;align-content:end] rest
+    from 24 high 100 container 24..80 label 40..64 its text 42..61 value 48..72 icon 40..64 prefix 72..72
+    from 24 high 100 container 0..80 label 16..40 its text 18..37 value 24..72 icon 16..40 prefix 72..72
+text-field filled [block-size:120px;align-content:space-between]
+    from 24 high 120 container 0..56 label 7..25 its text 8.5..22.8 value 24..48 icon 16..40 prefix 26..45
+    from 24 high 120 container 0..100 label 7..25 its text 8.5..22.8 value 24..92 icon 16..40 prefix 26..45
+text-field filled [block-size:120px;align-content:space-between] rest
+    from 24 high 120 container 0..56 label 16..40 its text 18..37 value 24..48 icon 16..40 prefix 48..48
+    from 24 high 120 container 0..100 label 16..40 its text 18..37 value 24..92 icon 16..40 prefix 92..92
+text-field filled [min-block-size:100px;align-content:center]
+    from 24 high 100 container 12..68 label 19..37 its text 20.5..34.8 value 36..60 icon 28..52 prefix 38..57
+    from 24 high 100 container 0..80 label 7..25 its text 8.5..22.8 value 24..72 icon 16..40 prefix 26..45
+text-field filled [min-block-size:100px;align-content:center] rest
+    from 24 high 100 container 12..68 label 28..52 its text 30..49 value 36..60 icon 28..52 prefix 60..60
+    from 24 high 100 container 0..80 label 16..40 its text 18..37 value 24..72 icon 16..40 prefix 72..72
+text-field outlined label sup
+    from 24 high 56 container 0..56 label -7.7..14.3 its text -2.2..12.1 value 16..40 icon 16..40 prefix -
+    from 24 high 56 container 0..56 label -11..11 its text -5.5..8.7 value 16..40 icon 16..40 prefix -
+text-field outlined label icon of 24px
+    from 24 high 56 container 0..56 label -8.8..9.8 its text -7.3..6.9 value 16..40 icon 16..40 prefix -
+    from 24 high 56 container 0..56 label -9.3..9.3 its text -7.8..6.5 value 16..40 icon 16..40 prefix -
+text-field outlined label of 2 lines
+    from 24 high 56 container 0..56 label -3..33 its text -1.5..12.8 value 16..40 icon 16..40 prefix -
+    from 24 high 56 container 0..56 label -18..18 its text -16.5..-2.2 value 16..40 icon 16..40 prefix -
+text-field outlined [block-size:100px;align-content:center]
+    from 24 high 100 container 12..68 label 3..21 its text 4.5..18.8 value 28..52 icon 28..52 prefix 30..49
+    from 24 high 100 container 0..80 label -9..9 its text -7.5..6.8 value 16..64 icon 16..40 prefix 18..37
+text-field outlined [block-size:100px;align-content:center] rest
+    from 24 high 100 container 12..68 label 28..52 its text 30..49 value 28..52 icon 28..52 prefix 52..52
+    from 24 high 100 container 0..80 label 16..40 its text 18..37 value 16..64 icon 16..40 prefix 64..64
+text-field outlined [block-size:100px;align-content:end]
+    from 24 high 100 container 24..80 label 15..33 its text 16.5..30.8 value 40..64 icon 40..64 prefix 42..61
+    from 24 high 100 container 0..80 label -9..9 its text -7.5..6.8 value 16..64 icon 16..40 prefix 18..37
+text-field outlined [block-size:100px;align-content:end] rest
+    from 24 high 100 container 24..80 label 40..64 its text 42..61 value 40..64 icon 40..64 prefix 64..64
+    from 24 high 100 container 0..80 label 16..40 its text 18..37 value 16..64 icon 16..40 prefix 64..64
+text-field outlined [block-size:120px;align-content:space-between]
+    from 24 high 120 container 0..56 label -9..9 its text -7.5..6.8 value 16..40 icon 16..40 prefix 18..37
+    from 24 high 120 container 0..100 label -9..9 its text -7.5..6.8 value 16..84 icon 16..40 prefix 18..37
+text-field outlined [block-size:120px;align-content:space-between] rest
+    from 24 high 120 container 0..56 label 16..40 its text 18..37 value 16..40 icon 16..40 prefix 40..40
+    from 24 high 120 container 0..100 label 16..40 its text 18..37 value 16..84 icon 16..40 prefix 84..84
+text-field outlined [min-block-size:100px;align-content:center]
+    from 24 high 100 container 12..68 label 3..21 its text 4.5..18.8 value 28..52 icon 28..52 prefix 30..49
+    from 24 high 100 container 0..80 label -9..9 its text -7.5..6.8 value 16..64 icon 16..40 prefix 18..37
+text-field outlined [min-block-size:100px;align-content:center] rest
+    from 24 high 100 container 12..68 label 28..52 its text 30..49 value 28..52 icon 28..52 prefix 52..52
+    from 24 high 100 container 0..80 label 16..40 its text 18..37 value 16..64 icon 16..40 prefix 64..64
+multiline-text-field filled label sup
+    from 24 high 56 container 0..56 label 8.3..30.3 its text 13.8..28.1 value 24..48 icon 16..40 prefix -
+    from 24 high 56 container 0..56 label 5..27 its text 10.5..24.7 value 24..48 icon 16..40 prefix -
+multiline-text-field filled label icon of 24px
+    from 24 high 56 container 0..56 label 7.2..25.8 its text 8.7..22.9 value 24..48 icon 16..40 prefix -
+    from 24 high 56 container 0..56 label 6.7..25.3 its text 8.2..22.5 value 24..48 icon 16..40 prefix -
+multiline-text-field filled label of 2 lines
+    from 24 high 56 container 0..56 label 13..49 its text 14.5..28.8 value 24..48 icon 16..40 prefix -
+    from 24 high 56 container 0..56 label -2..34 its text -0.5..13.8 value 24..48 icon 16..40 prefix -
+multiline-text-field filled [block-size:100px;align-content:center]
+    from 24 high 100 container 12..68 label 19..37 its text 20.5..34.8 value 36..60 icon 28..52 prefix 38..57
+    from 24 high 100 container 0..80 label 7..25 its text 8.5..22.8 value 24..72 icon 16..40 prefix 26..45
+multiline-text-field filled [block-size:100px;align-content:center] rest
+    from 24 high 100 container 12..68 label 28..52 its text 30..49 value 36..60 icon 28..52 prefix 60..60
+    from 24 high 100 container 0..80 label 16..40 its text 18..37 value 24..72 icon 16..40 prefix 72..72
+multiline-text-field filled [block-size:100px;align-content:end]
+    from 24 high 100 container 24..80 label 31..49 its text 32.5..46.8 value 48..72 icon 40..64 prefix 50..69
+    from 24 high 100 container 0..80 label 7..25 its text 8.5..22.8 value 24..72 icon 16..40 prefix 26..45
+multiline-text-field filled [block-size:100px;align-content:end] rest
+    from 24 high 100 container 24..80 label 40..64 its text 42..61 value 48..72 icon 40..64 prefix 72..72
+    from 24 high 100 container 0..80 label 16..40 its text 18..37 value 24..72 icon 16..40 prefix 72..72
+multiline-text-field filled [block-size:120px;align-content:space-between]
+    from 24 high 120 container 0..56 label 7..25 its text 8.5..22.8 value 24..48 icon 16..40 prefix 26..45
+    from 24 high 120 container 0..100 label 7..25 its text 8.5..22.8 value 24..92 icon 16..40 prefix 26..45
+multiline-text-field filled [block-size:120px;align-content:space-between] rest
+    from 24 high 120 container 0..56 label 16..40 its text 18..37 value 24..48 icon 16..40 prefix 48..48
+    from 24 high 120 container 0..100 label 16..40 its text 18..37 value 24..92 icon 16..40 prefix 92..92
+multiline-text-field filled [min-block-size:100px;align-content:center]
+    from 24 high 100 container 12..68 label 19..37 its text 20.5..34.8 value 36..60 icon 28..52 prefix 38..57
+    from 24 high 100 container 0..80 label 7..25 its text 8.5..22.8 value 24..72 icon 16..40 prefix 26..45
+multiline-text-field filled [min-block-size:100px;align-content:center] rest
+    from 24 high 100 container 12..68 label 28..52 its text 30..49 value 36..60 icon 28..52 prefix 60..60
+    from 24 high 100 container 0..80 label 16..40 its text 18..37 value 24..72 icon 16..40 prefix 72..72
+multiline-text-field filled 3 lines [block-size:200px;align-content:center]
+    from 24 high 200 container 38..142 label 45..63 its text 46.5..60.8 value 62..134 icon 54..78 prefix 64..83
+    from 24 high 200 container 0..180 label 7..25 its text 8.5..22.8 value 24..172 icon 16..40 prefix 26..45
+multiline-text-field outlined label sup
+    from 24 high 56 container 0..56 label -7.7..14.3 its text -2.2..12.1 value 16..40 icon 16..40 prefix -
+    from 24 high 56 container 0..56 label -11..11 its text -5.5..8.7 value 16..40 icon 16..40 prefix -
+multiline-text-field outlined label icon of 24px
+    from 24 high 56 container 0..56 label -8.8..9.8 its text -7.3..6.9 value 16..40 icon 16..40 prefix -
+    from 24 high 56 container 0..56 label -9.3..9.3 its text -7.8..6.5 value 16..40 icon 16..40 prefix -
+multiline-text-field outlined label of 2 lines
+    from 24 high 56 container 0..56 label -3..33 its text -1.5..12.8 value 16..40 icon 16..40 prefix -
+    from 24 high 56 container 0..56 label -18..18 its text -16.5..-2.2 value 16..40 icon 16..40 prefix -
+multiline-text-field outlined [block-size:100px;align-content:center]
+    from 24 high 100 container 12..68 label 3..21 its text 4.5..18.8 value 28..52 icon 28..52 prefix 30..49
+    from 24 high 100 container 0..80 label -9..9 its text -7.5..6.8 value 16..64 icon 16..40 prefix 18..37
+multiline-text-field outlined [block-size:100px;align-content:center] rest
+    from 24 high 100 container 12..68 label 28..52 its text 30..49 value 28..52 icon 28..52 prefix 52..52
+    from 24 high 100 container 0..80 label 16..40 its text 18..37 value 16..64 icon 16..40 prefix 64..64
+multiline-text-field outlined [block-size:100px;align-content:end]
+    from 24 high 100 container 24..80 label 15..33 its text 16.5..30.8 value 40..64 icon 40..64 prefix 42..61
+    from 24 high 100 container 0..80 label -9..9 its text -7.5..6.8 value 16..64 icon 16..40 prefix 18..37
+multiline-text-field outlined [block-size:100px;align-content:end] rest
+    from 24 high 100 container 24..80 label 40..64 its text 42..61 value 40..64 icon 40..64 prefix 64..64
+    from 24 high 100 container 0..80 label 16..40 its text 18..37 value 16..64 icon 16..40 prefix 64..64
+multiline-text-field outlined [block-size:120px;align-content:space-between]
+    from 24 high 120 container 0..56 label -9..9 its text -7.5..6.8 value 16..40 icon 16..40 prefix 18..37
+    from 24 high 120 container 0..100 label -9..9 its text -7.5..6.8 value 16..84 icon 16..40 prefix 18..37
+multiline-text-field outlined [block-size:120px;align-content:space-between] rest
+    from 24 high 120 container 0..56 label 16..40 its text 18..37 value 16..40 icon 16..40 prefix 40..40
+    from 24 high 120 container 0..100 label 16..40 its text 18..37 value 16..84 icon 16..40 prefix 84..84
+multiline-text-field outlined [min-block-size:100px;align-content:center]
+    from 24 high 100 container 12..68 label 3..21 its text 4.5..18.8 value 28..52 icon 28..52 prefix 30..49
+    from 24 high 100 container 0..80 label -9..9 its text -7.5..6.8 value 16..64 icon 16..40 prefix 18..37
+multiline-text-field outlined [min-block-size:100px;align-content:center] rest
+    from 24 high 100 container 12..68 label 28..52 its text 30..49 value 28..52 icon 28..52 prefix 52..52
+    from 24 high 100 container 0..80 label 16..40 its text 18..37 value 16..64 icon 16..40 prefix 64..64
+multiline-text-field outlined 3 lines [block-size:200px;align-content:center]
+    from 24 high 200 container 38..142 label 29..47 its text 30.5..44.8 value 54..126 icon 54..78 prefix 56..75
+    from 24 high 200 container 0..180 label -9..9 its text -7.5..6.8 value 16..164 icon 16..40 prefix 18..37
+select filled label sup
+    from 24 high 56 container 0..56 label 8.3..30.3 its text 13.8..28.1 value 24..48 icon 16..40
+    from 24 high 56 container 0..56 label 5..27 its text 10.5..24.7 value 24..48 icon 16..40
+select filled label icon of 24px
+    from 24 high 56 container 0..56 label 7.2..25.8 its text 8.7..22.9 value 24..48 icon 16..40
+    from 24 high 56 container 0..56 label 6.7..25.3 its text 8.2..22.5 value 24..48 icon 16..40
+select filled label of 2 lines
+    from 24 high 56 container 0..56 label 13..49 its text 14.5..28.8 value 24..48 icon 16..40
+    from 24 high 56 container 0..56 label -2..34 its text -0.5..13.8 value 24..48 icon 16..40
+select filled [block-size:100px;align-content:center]
+    from 24 high 100 container 12..68 label 19..37 its text 20.5..34.8 value 36..60 icon 28..52
+    from 24 high 100 container 0..80 label 7..25 its text 8.5..22.8 value 24..48 icon 16..40
+select filled [block-size:100px;align-content:center] rest
+    from 24 high 100 container 12..68 label 28..52 its text 30..49 value 36..60 icon 28..52
+    from 24 high 100 container 0..80 label 16..40 its text 18..37 value 24..48 icon 16..40
+select filled [block-size:100px;align-content:end]
+    from 24 high 100 container 24..80 label 31..49 its text 32.5..46.8 value 48..72 icon 40..64
+    from 24 high 100 container 0..80 label 7..25 its text 8.5..22.8 value 24..48 icon 16..40
+select filled [block-size:100px;align-content:end] rest
+    from 24 high 100 container 24..80 label 40..64 its text 42..61 value 48..72 icon 40..64
+    from 24 high 100 container 0..80 label 16..40 its text 18..37 value 24..48 icon 16..40
+select filled [block-size:120px;align-content:space-between]
+    from 24 high 120 container 0..56 label 7..25 its text 8.5..22.8 value 24..48 icon 16..40
+    from 24 high 120 container 0..100 label 7..25 its text 8.5..22.8 value 24..48 icon 16..40
+select filled [block-size:120px;align-content:space-between] rest
+    from 24 high 120 container 0..56 label 16..40 its text 18..37 value 24..48 icon 16..40
+    from 24 high 120 container 0..100 label 16..40 its text 18..37 value 24..48 icon 16..40
+select filled [min-block-size:100px;align-content:center]
+    from 24 high 100 container 12..68 label 19..37 its text 20.5..34.8 value 36..60 icon 28..52
+    from 24 high 100 container 0..80 label 7..25 its text 8.5..22.8 value 24..48 icon 16..40
+select filled [min-block-size:100px;align-content:center] rest
+    from 24 high 100 container 12..68 label 28..52 its text 30..49 value 36..60 icon 28..52
+    from 24 high 100 container 0..80 label 16..40 its text 18..37 value 24..48 icon 16..40
+select outlined label sup
+    from 24 high 56 container 0..56 label -7.7..14.3 its text -2.2..12.1 value 16..40 icon 16..40
+    from 24 high 56 container 0..56 label -11..11 its text -5.5..8.7 value 16..40 icon 16..40
+select outlined label icon of 24px
+    from 24 high 56 container 0..56 label -8.8..9.8 its text -7.3..6.9 value 16..40 icon 16..40
+    from 24 high 56 container 0..56 label -9.3..9.3 its text -7.8..6.5 value 16..40 icon 16..40
+select outlined label of 2 lines
+    from 24 high 56 container 0..56 label -3..33 its text -1.5..12.8 value 16..40 icon 16..40
+    from 24 high 56 container 0..56 label -18..18 its text -16.5..-2.2 value 16..40 icon 16..40
+select outlined [block-size:100px;align-content:center]
+    from 24 high 100 container 12..68 label 3..21 its text 4.5..18.8 value 28..52 icon 28..52
+    from 24 high 100 container 0..80 label -9..9 its text -7.5..6.8 value 16..40 icon 16..40
+select outlined [block-size:100px;align-content:center] rest
+    from 24 high 100 container 12..68 label 28..52 its text 30..49 value 28..52 icon 28..52
+    from 24 high 100 container 0..80 label 16..40 its text 18..37 value 16..40 icon 16..40
+select outlined [block-size:100px;align-content:end]
+    from 24 high 100 container 24..80 label 15..33 its text 16.5..30.8 value 40..64 icon 40..64
+    from 24 high 100 container 0..80 label -9..9 its text -7.5..6.8 value 16..40 icon 16..40
+select outlined [block-size:100px;align-content:end] rest
+    from 24 high 100 container 24..80 label 40..64 its text 42..61 value 40..64 icon 40..64
+    from 24 high 100 container 0..80 label 16..40 its text 18..37 value 16..40 icon 16..40
+select outlined [block-size:120px;align-content:space-between]
+    from 24 high 120 container 0..56 label -9..9 its text -7.5..6.8 value 16..40 icon 16..40
+    from 24 high 120 container 0..100 label -9..9 its text -7.5..6.8 value 16..40 icon 16..40
+select outlined [block-size:120px;align-content:space-between] rest
+    from 24 high 120 container 0..56 label 16..40 its text 18..37 value 16..40 icon 16..40
+    from 24 high 120 container 0..100 label 16..40 its text 18..37 value 16..40 icon 16..40
+select outlined [min-block-size:100px;align-content:center]
+    from 24 high 100 container 12..68 label 3..21 its text 4.5..18.8 value 28..52 icon 28..52
+    from 24 high 100 container 0..80 label -9..9 its text -7.5..6.8 value 16..40 icon 16..40
+select outlined [min-block-size:100px;align-content:center] rest
+    from 24 high 100 container 12..68 label 28..52 its text 30..49 value 28..52 icon 28..52
+    from 24 high 100 container 0..80 label 16..40 its text 18..37 value 16..40 icon 16..40
+baseline: filled select after a filled text field
+    from 24 high 76 container 0..56 label 7..25 its text 8.5..22.8 value 24..48 icon -
+    from 67 high 76 container 0..56 label 7..25 its text 8.5..22.8 value 24..48 icon -
+
+## chromium, 100%, 1d0c92426, then the trial "rows": 14 of 128 cases differ (the undrawn box of a select's value is left out)
+text-field filled [block-size:120px;align-content:space-between]
+    from 24 high 120 container 0..56 label 7..25 its text 8.5..22.8 value 24..48 icon 16..40 prefix 26..45
+    from 24 high 120 container 0..85.3 label 7..25 its text 8.5..22.8 value 38.7..77.3 icon 45.3..69.3 prefix 40.7..59.7
+text-field filled [block-size:120px;align-content:space-between] rest
+    from 24 high 120 container 0..56 label 16..40 its text 18..37 value 24..48 icon 16..40 prefix 48..48
+    from 24 high 120 container 0..85.3 label 16..40 its text 18..37 value 38.7..77.3 icon 45.3..69.3 prefix 77.3..77.3
+text-field outlined [block-size:120px;align-content:space-between]
+    from 24 high 120 container 0..56 label -9..9 its text -7.5..6.8 value 16..40 icon 16..40 prefix 18..37
+    from 24 high 120 container 0..85.3 label -9..9 its text -7.5..6.8 value 30.7..69.3 icon 45.3..69.3 prefix 32.7..51.7
+text-field outlined [block-size:120px;align-content:space-between] rest
+    from 24 high 120 container 0..56 label 16..40 its text 18..37 value 16..40 icon 16..40 prefix 40..40
+    from 24 high 120 container 0..85.3 label 16..40 its text 18..37 value 30.7..69.3 icon 45.3..69.3 prefix 69.3..69.3
+multiline-text-field filled [block-size:120px;align-content:space-between]
+    from 24 high 120 container 0..56 label 7..25 its text 8.5..22.8 value 24..48 icon 16..40 prefix 26..45
+    from 24 high 120 container 0..85.3 label 7..25 its text 8.5..22.8 value 38.7..77.3 icon 45.3..69.3 prefix 40.7..59.7
+multiline-text-field filled [block-size:120px;align-content:space-between] rest
+    from 24 high 120 container 0..56 label 16..40 its text 18..37 value 24..48 icon 16..40 prefix 48..48
+    from 24 high 120 container 0..85.3 label 16..40 its text 18..37 value 38.7..77.3 icon 45.3..69.3 prefix 77.3..77.3
+multiline-text-field filled 3 lines [block-size:60px]
+    from 24 high 60 container 0..56 label 7..25 its text 8.5..22.8 value 24..48 icon 16..40 prefix 26..45
+    from 24 high 60 container 0..104 label 7..25 its text 8.5..22.8 value 24..96 icon 16..40 prefix 26..45
+multiline-text-field outlined [block-size:120px;align-content:space-between]
+    from 24 high 120 container 0..56 label -9..9 its text -7.5..6.8 value 16..40 icon 16..40 prefix 18..37
+    from 24 high 120 container 0..85.3 label -9..9 its text -7.5..6.8 value 30.7..69.3 icon 45.3..69.3 prefix 32.7..51.7
+multiline-text-field outlined [block-size:120px;align-content:space-between] rest
+    from 24 high 120 container 0..56 label 16..40 its text 18..37 value 16..40 icon 16..40 prefix 40..40
+    from 24 high 120 container 0..85.3 label 16..40 its text 18..37 value 30.7..69.3 icon 45.3..69.3 prefix 69.3..69.3
+multiline-text-field outlined 3 lines [block-size:60px]
+    from 24 high 60 container 0..56 label -9..9 its text -7.5..6.8 value 16..40 icon 16..40 prefix 18..37
+    from 24 high 60 container 0..104 label -9..9 its text -7.5..6.8 value 16..88 icon 16..40 prefix 18..37
+select filled [block-size:120px;align-content:space-between]
+    from 24 high 120 container 0..56 label 7..25 its text 8.5..22.8 value 24..48 icon 16..40
+    from 24 high 120 container 0..85.3 label 7..25 its text 8.5..22.8 value 38.7..62.7 icon 45.3..69.3
+select filled [block-size:120px;align-content:space-between] rest
+    from 24 high 120 container 0..56 label 16..40 its text 18..37 value 24..48 icon 16..40
+    from 24 high 120 container 0..85.3 label 16..40 its text 18..37 value 38.7..62.7 icon 45.3..69.3
+select outlined [block-size:120px;align-content:space-between]
+    from 24 high 120 container 0..56 label -9..9 its text -7.5..6.8 value 16..40 icon 16..40
+    from 24 high 120 container 0..85.3 label -9..9 its text -7.5..6.8 value 30.7..54.7 icon 45.3..69.3
+select outlined [block-size:120px;align-content:space-between] rest
+    from 24 high 120 container 0..56 label 16..40 its text 18..37 value 16..40 icon 16..40
+    from 24 high 120 container 0..85.3 label 16..40 its text 18..37 value 30.7..54.7 icon 45.3..69.3
+
+## chromium, 100%, 1d0c92426, then the trial "rows, automatic": 20 of 20 cases differ (the undrawn box of a select's value is left out)
+text-field filled []
+    from 24 high 76 container 0..56 label 7..25 its text 8.5..22.8 value 24..48 icon 16..40 prefix 26..45
+    from 24 high 76 container 0..56 label 7..25 its text 8.5..22.8 value 24..48 icon 12..36 prefix 26..45
+text-field filled [] rest
+    from 24 high 76 container 0..56 label 16..40 its text 18..37 value 24..48 icon 16..40 prefix 48..48
+    from 24 high 76 container 0..56 label 16..40 its text 18..37 value 24..48 icon 12..36 prefix 48..48
+text-field outlined []
+    from 24 high 76 container 0..56 label -9..9 its text -7.5..6.8 value 16..40 icon 16..40 prefix 18..37
+    from 24 high 76 container 0..56 label -9..9 its text -7.5..6.8 value 16..40 icon 4..28 prefix 18..37
+text-field outlined [] rest
+    from 24 high 76 container 0..56 label 16..40 its text 18..37 value 16..40 icon 16..40 prefix 40..40
+    from 24 high 76 container 0..56 label 16..40 its text 18..37 value 16..40 icon 4..28 prefix 40..40
+multiline-text-field filled []
+    from 24 high 76 container 0..56 label 7..25 its text 8.5..22.8 value 24..48 icon 16..40 prefix 26..45
+    from 24 high 76 container 0..56 label 7..25 its text 8.5..22.8 value 24..48 icon 12..36 prefix 26..45
+multiline-text-field filled [] rest
+    from 24 high 76 container 0..56 label 16..40 its text 18..37 value 24..48 icon 16..40 prefix 48..48
+    from 24 high 76 container 0..56 label 16..40 its text 18..37 value 24..48 icon 12..36 prefix 48..48
+multiline-text-field filled 3 lines []
+    from 24 high 124 container 0..104 label 7..25 its text 8.5..22.8 value 24..96 icon 16..40 prefix 26..45
+    from 24 high 124 container 0..104 label 7..25 its text 8.5..22.8 value 24..96 icon 12..36 prefix 26..45
+multiline-text-field filled 3 lines [block-size:200px]
+    from 24 high 200 container 0..180 label 7..25 its text 8.5..22.8 value 24..172 icon 16..40 prefix 26..45
+    from 24 high 200 container 0..180 label 7..25 its text 8.5..22.8 value 24..172 icon 12..36 prefix 26..45
+multiline-text-field filled 3 lines [block-size:200px;align-content:center]
+    from 24 high 200 container 38..142 label 45..63 its text 46.5..60.8 value 62..134 icon 54..78 prefix 64..83
+    from 24 high 200 container 38..142 label 45..63 its text 46.5..60.8 value 62..134 icon 50..74 prefix 64..83
+multiline-text-field filled 3 lines [block-size:60px]
+    from 24 high 60 container 0..56 label 7..25 its text 8.5..22.8 value 24..48 icon 16..40 prefix 26..45
+    from 24 high 60 container 0..56 label 7..25 its text 8.5..22.8 value 24..48 icon 12..36 prefix 26..45
+multiline-text-field outlined []
+    from 24 high 76 container 0..56 label -9..9 its text -7.5..6.8 value 16..40 icon 16..40 prefix 18..37
+    from 24 high 76 container 0..56 label -9..9 its text -7.5..6.8 value 16..40 icon 4..28 prefix 18..37
+multiline-text-field outlined [] rest
+    from 24 high 76 container 0..56 label 16..40 its text 18..37 value 16..40 icon 16..40 prefix 40..40
+    from 24 high 76 container 0..56 label 16..40 its text 18..37 value 16..40 icon 4..28 prefix 40..40
+multiline-text-field outlined 3 lines []
+    from 24 high 124 container 0..104 label -9..9 its text -7.5..6.8 value 16..88 icon 16..40 prefix 18..37
+    from 24 high 124 container 0..104 label -9..9 its text -7.5..6.8 value 16..88 icon 4..28 prefix 18..37
+multiline-text-field outlined 3 lines [block-size:200px]
+    from 24 high 200 container 0..180 label -9..9 its text -7.5..6.8 value 16..164 icon 16..40 prefix 18..37
+    from 24 high 200 container 0..180 label -9..9 its text -7.5..6.8 value 16..164 icon 4..28 prefix 18..37
+multiline-text-field outlined 3 lines [block-size:200px;align-content:center]
+    from 24 high 200 container 38..142 label 29..47 its text 30.5..44.8 value 54..126 icon 54..78 prefix 56..75
+    from 24 high 200 container 38..142 label 29..47 its text 30.5..44.8 value 54..126 icon 42..66 prefix 56..75
+multiline-text-field outlined 3 lines [block-size:60px]
+    from 24 high 60 container 0..56 label -9..9 its text -7.5..6.8 value 16..40 icon 16..40 prefix 18..37
+    from 24 high 60 container 0..56 label -9..9 its text -7.5..6.8 value 16..40 icon 4..28 prefix 18..37
+select filled []
+    from 24 high 76 container 0..56 label 7..25 its text 8.5..22.8 value 24..48 icon 16..40
+    from 24 high 76 container 0..56 label 7..25 its text 8.5..22.8 value 24..48 icon 12..36
+select filled [] rest
+    from 24 high 76 container 0..56 label 16..40 its text 18..37 value 24..48 icon 16..40
+    from 24 high 76 container 0..56 label 16..40 its text 18..37 value 24..48 icon 12..36
+select outlined []
+    from 24 high 76 container 0..56 label -9..9 its text -7.5..6.8 value 16..40 icon 16..40
+    from 24 high 76 container 0..56 label -9..9 its text -7.5..6.8 value 16..40 icon 4..28
+select outlined [] rest
+    from 24 high 76 container 0..56 label 16..40 its text 18..37 value 16..40 icon 16..40
+    from 24 high 76 container 0..56 label 16..40 its text 18..37 value 16..40 icon 4..28
+
+## chromium, 100%, 1d0c92426, then the trial "band line after the container": 0 of 2 cases differ (the undrawn box of a select's value is left out)
+
+chromium head control at the start | what has the focus after a press in a filled text field 100px high, at 4px: mx-text-field, 40px: mx-text-field, 76px: mx-text-field
+
+## chromium, 100%, 8920584b1, then the trial "control at the start": 22 of 148 cases differ (the undrawn box of a select's value is left out)
+text-field filled [block-size:100px]
+    from 24 high 100 container 0..80 label 7..25 its text 8.5..22.8 value 24..72 icon 16..40 prefix 26..45
+    from 24 high 100 container 0..80 label 7..25 its text 8.5..22.8 value 24..48 icon 16..40 prefix 26..45
+text-field filled [block-size:100px] rest
+    from 24 high 100 container 0..80 label 16..40 its text 18..37 value 24..72 icon 16..40 prefix 72..72
+    from 24 high 100 container 0..80 label 16..40 its text 18..37 value 24..48 icon 16..40 prefix 72..72
+text-field filled [block-size:100px;align-content:center]
+    from 24 high 100 container 0..80 label 7..25 its text 8.5..22.8 value 24..72 icon 16..40 prefix 26..45
+    from 24 high 100 container 0..80 label 7..25 its text 8.5..22.8 value 24..48 icon 16..40 prefix 26..45
+text-field filled [block-size:100px;align-content:center] rest
+    from 24 high 100 container 0..80 label 16..40 its text 18..37 value 24..72 icon 16..40 prefix 72..72
+    from 24 high 100 container 0..80 label 16..40 its text 18..37 value 24..48 icon 16..40 prefix 72..72
+text-field filled [block-size:100px;align-content:end]
+    from 24 high 100 container 0..80 label 7..25 its text 8.5..22.8 value 24..72 icon 16..40 prefix 26..45
+    from 24 high 100 container 0..80 label 7..25 its text 8.5..22.8 value 24..48 icon 16..40 prefix 26..45
+text-field filled [block-size:100px;align-content:end] rest
+    from 24 high 100 container 0..80 label 16..40 its text 18..37 value 24..72 icon 16..40 prefix 72..72
+    from 24 high 100 container 0..80 label 16..40 its text 18..37 value 24..48 icon 16..40 prefix 72..72
+text-field filled [block-size:120px;align-content:space-between]
+    from 24 high 120 container 0..100 label 7..25 its text 8.5..22.8 value 24..92 icon 16..40 prefix 26..45
+    from 24 high 120 container 0..100 label 7..25 its text 8.5..22.8 value 24..48 icon 16..40 prefix 26..45
+text-field filled [block-size:120px;align-content:space-between] rest
+    from 24 high 120 container 0..100 label 16..40 its text 18..37 value 24..92 icon 16..40 prefix 92..92
+    from 24 high 120 container 0..100 label 16..40 its text 18..37 value 24..48 icon 16..40 prefix 92..92
+text-field filled [min-block-size:100px;align-content:center]
+    from 24 high 100 container 0..80 label 7..25 its text 8.5..22.8 value 24..72 icon 16..40 prefix 26..45
+    from 24 high 100 container 0..80 label 7..25 its text 8.5..22.8 value 24..48 icon 16..40 prefix 26..45
+text-field filled [min-block-size:100px;align-content:center] rest
+    from 24 high 100 container 0..80 label 16..40 its text 18..37 value 24..72 icon 16..40 prefix 72..72
+    from 24 high 100 container 0..80 label 16..40 its text 18..37 value 24..48 icon 16..40 prefix 72..72
+text-field filled beside a field with a support of more lines
+    from 24 high 124 container 0..104 label 7..25 its text 8.5..22.8 value 24..96 icon 16..40 prefix 26..45
+    from 24 high 124 container 0..104 label 7..25 its text 8.5..22.8 value 24..48 icon 16..40 prefix 26..45
+text-field outlined [block-size:100px]
+    from 24 high 100 container 0..80 label -9..9 its text -7.5..6.8 value 16..64 icon 16..40 prefix 18..37
+    from 24 high 100 container 0..80 label -9..9 its text -7.5..6.8 value 16..40 icon 16..40 prefix 18..37
+text-field outlined [block-size:100px] rest
+    from 24 high 100 container 0..80 label 16..40 its text 18..37 value 16..64 icon 16..40 prefix 64..64
+    from 24 high 100 container 0..80 label 16..40 its text 18..37 value 16..40 icon 16..40 prefix 64..64
+text-field outlined [block-size:100px;align-content:center]
+    from 24 high 100 container 0..80 label -9..9 its text -7.5..6.8 value 16..64 icon 16..40 prefix 18..37
+    from 24 high 100 container 0..80 label -9..9 its text -7.5..6.8 value 16..40 icon 16..40 prefix 18..37
+text-field outlined [block-size:100px;align-content:center] rest
+    from 24 high 100 container 0..80 label 16..40 its text 18..37 value 16..64 icon 16..40 prefix 64..64
+    from 24 high 100 container 0..80 label 16..40 its text 18..37 value 16..40 icon 16..40 prefix 64..64
+text-field outlined [block-size:100px;align-content:end]
+    from 24 high 100 container 0..80 label -9..9 its text -7.5..6.8 value 16..64 icon 16..40 prefix 18..37
+    from 24 high 100 container 0..80 label -9..9 its text -7.5..6.8 value 16..40 icon 16..40 prefix 18..37
+text-field outlined [block-size:100px;align-content:end] rest
+    from 24 high 100 container 0..80 label 16..40 its text 18..37 value 16..64 icon 16..40 prefix 64..64
+    from 24 high 100 container 0..80 label 16..40 its text 18..37 value 16..40 icon 16..40 prefix 64..64
+text-field outlined [block-size:120px;align-content:space-between]
+    from 24 high 120 container 0..100 label -9..9 its text -7.5..6.8 value 16..84 icon 16..40 prefix 18..37
+    from 24 high 120 container 0..100 label -9..9 its text -7.5..6.8 value 16..40 icon 16..40 prefix 18..37
+text-field outlined [block-size:120px;align-content:space-between] rest
+    from 24 high 120 container 0..100 label 16..40 its text 18..37 value 16..84 icon 16..40 prefix 84..84
+    from 24 high 120 container 0..100 label 16..40 its text 18..37 value 16..40 icon 16..40 prefix 84..84
+text-field outlined [min-block-size:100px;align-content:center]
+    from 24 high 100 container 0..80 label -9..9 its text -7.5..6.8 value 16..64 icon 16..40 prefix 18..37
+    from 24 high 100 container 0..80 label -9..9 its text -7.5..6.8 value 16..40 icon 16..40 prefix 18..37
+text-field outlined [min-block-size:100px;align-content:center] rest
+    from 24 high 100 container 0..80 label 16..40 its text 18..37 value 16..64 icon 16..40 prefix 64..64
+    from 24 high 100 container 0..80 label 16..40 its text 18..37 value 16..40 icon 16..40 prefix 64..64
+text-field outlined beside a field with a support of more lines
+    from 24 high 124 container 0..104 label -9..9 its text -7.5..6.8 value 16..88 icon 16..40 prefix 18..37
+    from 24 high 124 container 0..104 label -9..9 its text -7.5..6.8 value 16..40 icon 16..40 prefix 18..37
+
+## chromium, 200%, 8920584b1, then the trial "control at the start": 4 of 148 cases differ (the undrawn box of a select's value is left out)
+text-field filled beside a field with a support of more lines
+    from 24 high 292 container 0..256 label 6..42 its text 9.8..38.3 value 40..248 icon 36..60 prefix 45..83
+    from 24 high 292 container 0..256 label 6..42 its text 9.8..38.3 value 40..88 icon 36..60 prefix 45..83
+text-field outlined [block-size:120px;align-content:space-between]
+    from 24 high 120 container 0..84 label -18..18 its text -14.2..14.3 value 16..68 icon 28..52 prefix 21..59
+    from 24 high 120 container 0..84 label -18..18 its text -14.2..14.3 value 16..64 icon 28..52 prefix 21..59
+text-field outlined [block-size:120px;align-content:space-between] rest
+    from 24 high 120 container 0..84 label 16..64 its text 21..59 value 16..68 icon 28..52 prefix 68..68
+    from 24 high 120 container 0..84 label 16..64 its text 21..59 value 16..64 icon 28..52 prefix 68..68
+text-field outlined beside a field with a support of more lines
+    from 24 high 292 container 0..256 label -18..18 its text -14.2..14.3 value 16..240 icon 28..52 prefix 21..59
+    from 24 high 292 container 0..256 label -18..18 its text -14.2..14.3 value 16..64 icon 28..52 prefix 21..59
+
+## chromium, 200%, 8920584b1, then the trial "rows": 4 of 78 cases differ (the undrawn box of a select's value is left out)
+multiline-text-field filled 3 lines [block-size:200px]
+    from 24 high 200 container 0..164 label 6..42 its text 9.8..38.3 value 40..156 icon 36..60 prefix 45..83
+    from 24 high 200 container 0..192 label 6..42 its text 9.8..38.3 value 40..184 icon 36..60 prefix 45..83
+multiline-text-field filled 3 lines [block-size:60px]
+    from 24 high 60 container 0..96 label 6..42 its text 9.8..38.3 value 40..88 icon 36..60 prefix 45..83
+    from 24 high 60 container 0..192 label 6..42 its text 9.8..38.3 value 40..184 icon 36..60 prefix 45..83
+multiline-text-field outlined 3 lines [block-size:200px]
+    from 24 high 200 container 0..164 label -18..18 its text -14.2..14.3 value 16..148 icon 28..52 prefix 21..59
+    from 24 high 200 container 0..176 label -18..18 its text -14.2..14.3 value 16..160 icon 28..52 prefix 21..59
+multiline-text-field outlined 3 lines [block-size:60px]
+    from 24 high 60 container 0..80 label -18..18 its text -14.2..14.3 value 16..64 icon 28..52 prefix 21..59
+    from 24 high 60 container 0..176 label -18..18 its text -14.2..14.3 value 16..160 icon 28..52 prefix 21..59
+
+firefox before  | what has the focus after a press in a filled text field 100px high, at 4px: mx-text-field, 40px: mx-text-field, 76px: mx-text-field
+
+firefox head  | what has the focus after a press in a filled text field 100px high, at 4px: mx-text-field, 40px: mx-text-field, 76px: mx-text-field
+
+## firefox, 100%, 1d0c92426, then 8920584b1: 69 of 148 cases differ (the undrawn box of a select's value is left out)
+text-field filled label sup
+    from 24 high 56 container 0..56 label 8.1..29.4 its text 13.3..27.6 value 24..48 icon 16..40 prefix -
+    from 24 high 56 container 0..56 label 5.3..26.6 its text 10.5..24.8 value 24..48 icon 16..40 prefix -
+text-field filled label icon of 24px
+    from 24 high 56 container 0..56 label 7.3..26.3 its text 9.2..23.4 value 24..48 icon 16..40 prefix -
+    from 24 high 56 container 0..56 label 6.5..25.5 its text 8.4..22.6 value 24..48 icon 16..40 prefix -
+text-field filled label of 2 lines
+    from 24 high 56 container 0..56 label 13..49 its text 14.9..29.1 value 24..48 icon 16..40 prefix -
+    from 24 high 56 container 0..56 label -2..34 its text -0.1..14.1 value 24..48 icon 16..40 prefix -
+text-field filled [block-size:100px;align-content:center]
+    from 24 high 100 container 12..68 label 19..37 its text 20.9..35.1 value 36..60 icon 28..52 prefix 38.5..57.5
+    from 24 high 100 container 0..80 label 7..25 its text 8.9..23.1 value 24..72 icon 16..40 prefix 26.5..45.5
+text-field filled [block-size:100px;align-content:center] rest
+    from 24 high 100 container 12..68 label 28..52 its text 30.5..49.5 value 36..60 icon 28..52 prefix 60..60
+    from 24 high 100 container 0..80 label 16..40 its text 18.5..37.5 value 24..72 icon 16..40 prefix 72..72
+text-field filled [block-size:100px;align-content:end]
+    from 24 high 100 container 24..80 label 31..49 its text 32.9..47.1 value 48..72 icon 40..64 prefix 50.5..69.5
+    from 24 high 100 container 0..80 label 7..25 its text 8.9..23.1 value 24..72 icon 16..40 prefix 26.5..45.5
+text-field filled [block-size:100px;align-content:end] rest
+    from 24 high 100 container 24..80 label 40..64 its text 42.5..61.5 value 48..72 icon 40..64 prefix 72..72
+    from 24 high 100 container 0..80 label 16..40 its text 18.5..37.5 value 24..72 icon 16..40 prefix 72..72
+text-field filled [block-size:120px;align-content:space-between]
+    from 24 high 120 container 0..56 label 7..25 its text 8.9..23.1 value 24..48 icon 16..40 prefix 26.5..45.5
+    from 24 high 120 container 0..100 label 7..25 its text 8.9..23.1 value 24..92 icon 16..40 prefix 26.5..45.5
+text-field filled [block-size:120px;align-content:space-between] rest
+    from 24 high 120 container 0..56 label 16..40 its text 18.5..37.5 value 24..48 icon 16..40 prefix 48..48
+    from 24 high 120 container 0..100 label 16..40 its text 18.5..37.5 value 24..92 icon 16..40 prefix 92..92
+text-field filled [min-block-size:100px;align-content:center]
+    from 24 high 100 container 12..68 label 19..37 its text 20.9..35.1 value 36..60 icon 28..52 prefix 38.5..57.5
+    from 24 high 100 container 0..80 label 7..25 its text 8.9..23.1 value 24..72 icon 16..40 prefix 26.5..45.5
+text-field filled [min-block-size:100px;align-content:center] rest
+    from 24 high 100 container 12..68 label 28..52 its text 30.5..49.5 value 36..60 icon 28..52 prefix 60..60
+    from 24 high 100 container 0..80 label 16..40 its text 18.5..37.5 value 24..72 icon 16..40 prefix 72..72
+text-field outlined label sup
+    from 24 high 56 container 0..56 label -7.9..13.4 its text -2.7..11.6 value 16..40 icon 16..40 prefix -
+    from 24 high 56 container 0..56 label -10.7..10.6 its text -5.5..8.8 value 16..40 icon 16..40 prefix -
+text-field outlined label icon of 24px
+    from 24 high 56 container 0..56 label -8.7..10.3 its text -6.8..7.4 value 16..40 icon 16..40 prefix -
+    from 24 high 56 container 0..56 label -9.5..9.5 its text -7.6..6.6 value 16..40 icon 16..40 prefix -
+text-field outlined label of 2 lines
+    from 24 high 56 container 0..56 label -3..33 its text -1.1..13.1 value 16..40 icon 16..40 prefix -
+    from 24 high 56 container 0..56 label -18..18 its text -16.1..-1.9 value 16..40 icon 16..40 prefix -
+text-field outlined [block-size:100px;align-content:center]
+    from 24 high 100 container 12..68 label 3..21 its text 4.9..19.1 value 28..52 icon 28..52 prefix 30.5..49.5
+    from 24 high 100 container 0..80 label -9..9 its text -7.1..7.1 value 16..64 icon 16..40 prefix 18.5..37.5
+text-field outlined [block-size:100px;align-content:center] rest
+    from 24 high 100 container 12..68 label 28..52 its text 30.5..49.5 value 28..52 icon 28..52 prefix 52..52
+    from 24 high 100 container 0..80 label 16..40 its text 18.5..37.5 value 16..64 icon 16..40 prefix 64..64
+text-field outlined [block-size:100px;align-content:end]
+    from 24 high 100 container 24..80 label 15..33 its text 16.9..31.1 value 40..64 icon 40..64 prefix 42.5..61.5
+    from 24 high 100 container 0..80 label -9..9 its text -7.1..7.1 value 16..64 icon 16..40 prefix 18.5..37.5
+text-field outlined [block-size:100px;align-content:end] rest
+    from 24 high 100 container 24..80 label 40..64 its text 42.5..61.5 value 40..64 icon 40..64 prefix 64..64
+    from 24 high 100 container 0..80 label 16..40 its text 18.5..37.5 value 16..64 icon 16..40 prefix 64..64
+text-field outlined [block-size:120px;align-content:space-between]
+    from 24 high 120 container 0..56 label -9..9 its text -7.1..7.1 value 16..40 icon 16..40 prefix 18.5..37.5
+    from 24 high 120 container 0..100 label -9..9 its text -7.1..7.1 value 16..84 icon 16..40 prefix 18.5..37.5
+text-field outlined [block-size:120px;align-content:space-between] rest
+    from 24 high 120 container 0..56 label 16..40 its text 18.5..37.5 value 16..40 icon 16..40 prefix 40..40
+    from 24 high 120 container 0..100 label 16..40 its text 18.5..37.5 value 16..84 icon 16..40 prefix 84..84
+text-field outlined [min-block-size:100px;align-content:center]
+    from 24 high 100 container 12..68 label 3..21 its text 4.9..19.1 value 28..52 icon 28..52 prefix 30.5..49.5
+    from 24 high 100 container 0..80 label -9..9 its text -7.1..7.1 value 16..64 icon 16..40 prefix 18.5..37.5
+text-field outlined [min-block-size:100px;align-content:center] rest
+    from 24 high 100 container 12..68 label 28..52 its text 30.5..49.5 value 28..52 icon 28..52 prefix 52..52
+    from 24 high 100 container 0..80 label 16..40 its text 18.5..37.5 value 16..64 icon 16..40 prefix 64..64
+multiline-text-field filled label sup
+    from 24 high 56 container 0..56 label 8.1..29.5 its text 13.3..27.6 value 24..48 icon 16..40 prefix -
+    from 24 high 56 container 0..56 label 5.3..26.7 its text 10.5..24.8 value 24..48 icon 16..40 prefix -
+multiline-text-field filled label icon of 24px
+    from 24 high 56 container 0..56 label 7.3..26.3 its text 9.2..23.5 value 24..48 icon 16..40 prefix -
+    from 24 high 56 container 0..56 label 6.5..25.5 its text 8.4..22.6 value 24..48 icon 16..40 prefix -
+multiline-text-field filled label of 2 lines
+    from 24 high 56 container 0..56 label 13..49 its text 14.9..29.1 value 24..48 icon 16..40 prefix -
+    from 24 high 56 container 0..56 label -2..34 its text -0.1..14.1 value 24..48 icon 16..40 prefix -
+multiline-text-field filled [block-size:100px;align-content:center]
+    from 24 high 100 container 12..68 label 19..37 its text 20.9..35.1 value 36..60 icon 28..52 prefix 38.5..57.5
+    from 24 high 100 container 0..80 label 7..25 its text 8.9..23.1 value 24..72 icon 16..40 prefix 26.5..45.5
+multiline-text-field filled [block-size:100px;align-content:center] rest
+    from 24 high 100 container 12..68 label 28..52 its text 30.5..49.5 value 36..60 icon 28..52 prefix 60..60
+    from 24 high 100 container 0..80 label 16..40 its text 18.5..37.5 value 24..72 icon 16..40 prefix 72..72
+multiline-text-field filled [block-size:100px;align-content:end]
+    from 24 high 100 container 24..80 label 31..49 its text 32.9..47.1 value 48..72 icon 40..64 prefix 50.5..69.5
+    from 24 high 100 container 0..80 label 7..25 its text 8.9..23.1 value 24..72 icon 16..40 prefix 26.5..45.5
+multiline-text-field filled [block-size:100px;align-content:end] rest
+    from 24 high 100 container 24..80 label 40..64 its text 42.5..61.5 value 48..72 icon 40..64 prefix 72..72
+    from 24 high 100 container 0..80 label 16..40 its text 18.5..37.5 value 24..72 icon 16..40 prefix 72..72
+multiline-text-field filled [block-size:120px;align-content:space-between]
+    from 24 high 120 container 0..56 label 7..25 its text 8.9..23.1 value 24..48 icon 16..40 prefix 26.5..45.5
+    from 24 high 120 container 0..100 label 7..25 its text 8.9..23.1 value 24..92 icon 16..40 prefix 26.5..45.5
+multiline-text-field filled [block-size:120px;align-content:space-between] rest
+    from 24 high 120 container 0..56 label 16..40 its text 18.5..37.5 value 24..48 icon 16..40 prefix 48..48
+    from 24 high 120 container 0..100 label 16..40 its text 18.5..37.5 value 24..92 icon 16..40 prefix 92..92
+multiline-text-field filled [min-block-size:100px;align-content:center]
+    from 24 high 100 container 12..68 label 19..37 its text 20.9..35.1 value 36..60 icon 28..52 prefix 38.5..57.5
+    from 24 high 100 container 0..80 label 7..25 its text 8.9..23.1 value 24..72 icon 16..40 prefix 26.5..45.5
+multiline-text-field filled [min-block-size:100px;align-content:center] rest
+    from 24 high 100 container 12..68 label 28..52 its text 30.5..49.5 value 36..60 icon 28..52 prefix 60..60
+    from 24 high 100 container 0..80 label 16..40 its text 18.5..37.5 value 24..72 icon 16..40 prefix 72..72
+multiline-text-field filled 3 lines [block-size:200px;align-content:center]
+    from 24 high 200 container 38..142 label 45..63 its text 46.9..61.1 value 62..134 icon 54..78 prefix 64.5..83.5
+    from 24 high 200 container 0..180 label 7..25 its text 8.9..23.1 value 24..172 icon 16..40 prefix 26.5..45.5
+multiline-text-field outlined label sup
+    from 24 high 56 container 0..56 label -7.9..13.4 its text -2.7..11.6 value 16..40 icon 16..40 prefix -
+    from 24 high 56 container 0..56 label -10.7..10.7 its text -5.5..8.8 value 16..40 icon 16..40 prefix -
+multiline-text-field outlined label icon of 24px
+    from 24 high 56 container 0..56 label -8.7..10.3 its text -6.8..7.5 value 16..40 icon 16..40 prefix -
+    from 24 high 56 container 0..56 label -9.5..9.5 its text -7.6..6.7 value 16..40 icon 16..40 prefix -
+multiline-text-field outlined label of 2 lines
+    from 24 high 56 container 0..56 label -3..33 its text -1.1..13.1 value 16..40 icon 16..40 prefix -
+    from 24 high 56 container 0..56 label -18..18 its text -16.1..-1.9 value 16..40 icon 16..40 prefix -
+multiline-text-field outlined [block-size:100px;align-content:center]
+    from 24 high 100 container 12..68 label 3..21 its text 4.9..19.1 value 28..52 icon 28..52 prefix 30.5..49.5
+    from 24 high 100 container 0..80 label -9..9 its text -7.1..7.1 value 16..64 icon 16..40 prefix 18.5..37.5
+multiline-text-field outlined [block-size:100px;align-content:center] rest
+    from 24 high 100 container 12..68 label 28..52 its text 30.5..49.5 value 28..52 icon 28..52 prefix 52..52
+    from 24 high 100 container 0..80 label 16..40 its text 18.5..37.5 value 16..64 icon 16..40 prefix 64..64
+multiline-text-field outlined [block-size:100px;align-content:end]
+    from 24 high 100 container 24..80 label 15..33 its text 16.9..31.1 value 40..64 icon 40..64 prefix 42.5..61.5
+    from 24 high 100 container 0..80 label -9..9 its text -7.1..7.1 value 16..64 icon 16..40 prefix 18.5..37.5
+multiline-text-field outlined [block-size:100px;align-content:end] rest
+    from 24 high 100 container 24..80 label 40..64 its text 42.5..61.5 value 40..64 icon 40..64 prefix 64..64
+    from 24 high 100 container 0..80 label 16..40 its text 18.5..37.5 value 16..64 icon 16..40 prefix 64..64
+multiline-text-field outlined [block-size:120px;align-content:space-between]
+    from 24 high 120 container 0..56 label -9..9 its text -7.1..7.1 value 16..40 icon 16..40 prefix 18.5..37.5
+    from 24 high 120 container 0..100 label -9..9 its text -7.1..7.1 value 16..84 icon 16..40 prefix 18.5..37.5
+multiline-text-field outlined [block-size:120px;align-content:space-between] rest
+    from 24 high 120 container 0..56 label 16..40 its text 18.5..37.5 value 16..40 icon 16..40 prefix 40..40
+    from 24 high 120 container 0..100 label 16..40 its text 18.5..37.5 value 16..84 icon 16..40 prefix 84..84
+multiline-text-field outlined [min-block-size:100px;align-content:center]
+    from 24 high 100 container 12..68 label 3..21 its text 4.9..19.1 value 28..52 icon 28..52 prefix 30.5..49.5
+    from 24 high 100 container 0..80 label -9..9 its text -7.1..7.1 value 16..64 icon 16..40 prefix 18.5..37.5
+multiline-text-field outlined [min-block-size:100px;align-content:center] rest
+    from 24 high 100 container 12..68 label 28..52 its text 30.5..49.5 value 28..52 icon 28..52 prefix 52..52
+    from 24 high 100 container 0..80 label 16..40 its text 18.5..37.5 value 16..64 icon 16..40 prefix 64..64
+multiline-text-field outlined 3 lines [block-size:200px;align-content:center]
+    from 24 high 200 container 38..142 label 29..47 its text 30.9..45.1 value 54..126 icon 54..78 prefix 56.5..75.5
+    from 24 high 200 container 0..180 label -9..9 its text -7.1..7.1 value 16..164 icon 16..40 prefix 18.5..37.5
+select filled label sup
+    from 24 high 56 container 0..56 label 8.1..29.4 its text 13.3..27.6 value 24..48 icon 16..40
+    from 24 high 56 container 0..56 label 5.3..26.7 its text 10.5..24.8 value 24..48 icon 16..40
+select filled label icon of 24px
+    from 24 high 56 container 0..56 label 7.3..26.3 its text 9.2..23.5 value 24..48 icon 16..40
+    from 24 high 56 container 0..56 label 6.5..25.5 its text 8.4..22.7 value 24..48 icon 16..40
+select filled label of 2 lines
+    from 24 high 56 container 0..56 label 13..49 its text 14.9..29.1 value 24..48 icon 16..40
+    from 24 high 56 container 0..56 label -2..34 its text -0.1..14.1 value 24..48 icon 16..40
+select filled [block-size:100px;align-content:center]
+    from 24 high 100 container 12..68 label 19..37 its text 20.9..35.1 value 36..60 icon 28..52
+    from 24 high 100 container 0..80 label 7..25 its text 8.9..23.1 value 24..48 icon 16..40
+select filled [block-size:100px;align-content:center] rest
+    from 24 high 100 container 12..68 label 28..52 its text 30.5..49.5 value 36..60 icon 28..52
+    from 24 high 100 container 0..80 label 16..40 its text 18.5..37.5 value 24..48 icon 16..40
+select filled [block-size:100px;align-content:end]
+    from 24 high 100 container 24..80 label 31..49 its text 32.9..47.1 value 48..72 icon 40..64
+    from 24 high 100 container 0..80 label 7..25 its text 8.9..23.1 value 24..48 icon 16..40
+select filled [block-size:100px;align-content:end] rest
+    from 24 high 100 container 24..80 label 40..64 its text 42.5..61.5 value 48..72 icon 40..64
+    from 24 high 100 container 0..80 label 16..40 its text 18.5..37.5 value 24..48 icon 16..40
+select filled [block-size:120px;align-content:space-between]
+    from 24 high 120 container 0..56 label 7..25 its text 8.9..23.1 value 24..48 icon 16..40
+    from 24 high 120 container 0..100 label 7..25 its text 8.9..23.1 value 24..48 icon 16..40
+select filled [block-size:120px;align-content:space-between] rest
+    from 24 high 120 container 0..56 label 16..40 its text 18.5..37.5 value 24..48 icon 16..40
+    from 24 high 120 container 0..100 label 16..40 its text 18.5..37.5 value 24..48 icon 16..40
+select filled [min-block-size:100px;align-content:center]
+    from 24 high 100 container 12..68 label 19..37 its text 20.9..35.1 value 36..60 icon 28..52
+    from 24 high 100 container 0..80 label 7..25 its text 8.9..23.1 value 24..48 icon 16..40
+select filled [min-block-size:100px;align-content:center] rest
+    from 24 high 100 container 12..68 label 28..52 its text 30.5..49.5 value 36..60 icon 28..52
+    from 24 high 100 container 0..80 label 16..40 its text 18.5..37.5 value 24..48 icon 16..40
+select outlined label sup
+    from 24 high 56 container 0..56 label -7.9..13.4 its text -2.7..11.6 value 16..40 icon 16..40
+    from 24 high 56 container 0..56 label -10.7..10.7 its text -5.5..8.8 value 16..40 icon 16..40
+select outlined label icon of 24px
+    from 24 high 56 container 0..56 label -8.7..10.3 its text -6.8..7.5 value 16..40 icon 16..40
+    from 24 high 56 container 0..56 label -9.5..9.5 its text -7.6..6.7 value 16..40 icon 16..40
+select outlined label of 2 lines
+    from 24 high 56 container 0..56 label -3..33 its text -1.1..13.1 value 16..40 icon 16..40
+    from 24 high 56 container 0..56 label -18..18 its text -16.1..-1.9 value 16..40 icon 16..40
+select outlined [block-size:100px;align-content:center]
+    from 24 high 100 container 12..68 label 3..21 its text 4.9..19.1 value 28..52 icon 28..52
+    from 24 high 100 container 0..80 label -9..9 its text -7.1..7.1 value 16..40 icon 16..40
+select outlined [block-size:100px;align-content:center] rest
+    from 24 high 100 container 12..68 label 28..52 its text 30.5..49.5 value 28..52 icon 28..52
+    from 24 high 100 container 0..80 label 16..40 its text 18.5..37.5 value 16..40 icon 16..40
+select outlined [block-size:100px;align-content:end]
+    from 24 high 100 container 24..80 label 15..33 its text 16.9..31.1 value 40..64 icon 40..64
+    from 24 high 100 container 0..80 label -9..9 its text -7.1..7.1 value 16..40 icon 16..40
+select outlined [block-size:100px;align-content:end] rest
+    from 24 high 100 container 24..80 label 40..64 its text 42.5..61.5 value 40..64 icon 40..64
+    from 24 high 100 container 0..80 label 16..40 its text 18.5..37.5 value 16..40 icon 16..40
+select outlined [block-size:120px;align-content:space-between]
+    from 24 high 120 container 0..56 label -9..9 its text -7.1..7.1 value 16..40 icon 16..40
+    from 24 high 120 container 0..100 label -9..9 its text -7.1..7.1 value 16..40 icon 16..40
+select outlined [block-size:120px;align-content:space-between] rest
+    from 24 high 120 container 0..56 label 16..40 its text 18.5..37.5 value 16..40 icon 16..40
+    from 24 high 120 container 0..100 label 16..40 its text 18.5..37.5 value 16..40 icon 16..40
+select outlined [min-block-size:100px;align-content:center]
+    from 24 high 100 container 12..68 label 3..21 its text 4.9..19.1 value 28..52 icon 28..52
+    from 24 high 100 container 0..80 label -9..9 its text -7.1..7.1 value 16..40 icon 16..40
+select outlined [min-block-size:100px;align-content:center] rest
+    from 24 high 100 container 12..68 label 28..52 its text 30.5..49.5 value 28..52 icon 28..52
+    from 24 high 100 container 0..80 label 16..40 its text 18.5..37.5 value 16..40 icon 16..40
+baseline: filled select after a filled text field
+    from 24 high 76 container 0..56 label 7..25 its text 8.9..23.1 value 24..48 icon -
+    from 66.5 high 76 container 0..56 label 7..25 its text 8.9..23.1 value 24..48 icon -
+
+## firefox, 100%, 1d0c92426, then the trial "rows": 14 of 128 cases differ (the undrawn box of a select's value is left out)
+text-field filled [block-size:120px;align-content:space-between]
+    from 24 high 120 container 0..56 label 7..25 its text 8.9..23.1 value 24..48 icon 16..40 prefix 26.5..45.5
+    from 24 high 120 container 0..85.3 label 7..25 its text 8.9..23.1 value 38.7..77.3 icon 45.3..69.3 prefix 41.2..60.2
+text-field filled [block-size:120px;align-content:space-between] rest
+    from 24 high 120 container 0..56 label 16..40 its text 18.5..37.5 value 24..48 icon 16..40 prefix 48..48
+    from 24 high 120 container 0..85.3 label 16..40 its text 18.5..37.5 value 38.7..77.3 icon 45.3..69.3 prefix 77.3..77.3
+text-field outlined [block-size:120px;align-content:space-between]
+    from 24 high 120 container 0..56 label -9..9 its text -7.1..7.1 value 16..40 icon 16..40 prefix 18.5..37.5
+    from 24 high 120 container 0..85.3 label -9..9 its text -7.1..7.1 value 30.7..69.3 icon 45.3..69.3 prefix 33.2..52.2
+text-field outlined [block-size:120px;align-content:space-between] rest
+    from 24 high 120 container 0..56 label 16..40 its text 18.5..37.5 value 16..40 icon 16..40 prefix 40..40
+    from 24 high 120 container 0..85.3 label 16..40 its text 18.5..37.5 value 30.7..69.3 icon 45.3..69.3 prefix 69.3..69.3
+multiline-text-field filled [block-size:120px;align-content:space-between]
+    from 24 high 120 container 0..56 label 7..25 its text 8.9..23.1 value 24..48 icon 16..40 prefix 26.5..45.5
+    from 24 high 120 container 0..85.3 label 7..25 its text 8.9..23.1 value 38.7..77.3 icon 45.3..69.3 prefix 41.2..60.2
+multiline-text-field filled [block-size:120px;align-content:space-between] rest
+    from 24 high 120 container 0..56 label 16..40 its text 18.5..37.5 value 24..48 icon 16..40 prefix 48..48
+    from 24 high 120 container 0..85.3 label 16..40 its text 18.5..37.5 value 38.7..77.3 icon 45.3..69.3 prefix 77.3..77.3
+multiline-text-field filled 3 lines [block-size:60px]
+    from 24 high 60 container 0..56 label 7..25 its text 8.9..23.1 value 24..48 icon 16..40 prefix 26.5..45.5
+    from 24 high 60 container 0..104 label 7..25 its text 8.9..23.1 value 24..96 icon 16..40 prefix 26.5..45.5
+multiline-text-field outlined [block-size:120px;align-content:space-between]
+    from 24 high 120 container 0..56 label -9..9 its text -7.1..7.1 value 16..40 icon 16..40 prefix 18.5..37.5
+    from 24 high 120 container 0..85.3 label -9..9 its text -7.1..7.1 value 30.7..69.3 icon 45.3..69.3 prefix 33.2..52.2
+multiline-text-field outlined [block-size:120px;align-content:space-between] rest
+    from 24 high 120 container 0..56 label 16..40 its text 18.5..37.5 value 16..40 icon 16..40 prefix 40..40
+    from 24 high 120 container 0..85.3 label 16..40 its text 18.5..37.5 value 30.7..69.3 icon 45.3..69.3 prefix 69.3..69.3
+multiline-text-field outlined 3 lines [block-size:60px]
+    from 24 high 60 container 0..56 label -9..9 its text -7.1..7.1 value 16..40 icon 16..40 prefix 18.5..37.5
+    from 24 high 60 container 0..104 label -9..9 its text -7.1..7.1 value 16..88 icon 16..40 prefix 18.5..37.5
+select filled [block-size:120px;align-content:space-between]
+    from 24 high 120 container 0..56 label 7..25 its text 8.9..23.1 value 24..48 icon 16..40
+    from 24 high 120 container 0..85.3 label 7..25 its text 8.9..23.1 value 38.7..62.7 icon 45.3..69.3
+select filled [block-size:120px;align-content:space-between] rest
+    from 24 high 120 container 0..56 label 16..40 its text 18.5..37.5 value 24..48 icon 16..40
+    from 24 high 120 container 0..85.3 label 16..40 its text 18.5..37.5 value 38.7..62.7 icon 45.3..69.3
+select outlined [block-size:120px;align-content:space-between]
+    from 24 high 120 container 0..56 label -9..9 its text -7.1..7.1 value 16..40 icon 16..40
+    from 24 high 120 container 0..85.3 label -9..9 its text -7.1..7.1 value 30.7..54.7 icon 45.3..69.3
+select outlined [block-size:120px;align-content:space-between] rest
+    from 24 high 120 container 0..56 label 16..40 its text 18.5..37.5 value 16..40 icon 16..40
+    from 24 high 120 container 0..85.3 label 16..40 its text 18.5..37.5 value 30.7..54.7 icon 45.3..69.3
+
+## firefox, 100%, 1d0c92426, then the trial "rows, automatic": 20 of 20 cases differ (the undrawn box of a select's value is left out)
+text-field filled []
+    from 24 high 76 container 0..56 label 7..25 its text 8.9..23.1 value 24..48 icon 16..40 prefix 26.5..45.5
+    from 24 high 76 container 0..56 label 7..25 its text 8.9..23.1 value 24..48 icon 12..36 prefix 26.5..45.5
+text-field filled [] rest
+    from 24 high 76 container 0..56 label 16..40 its text 18.5..37.5 value 24..48 icon 16..40 prefix 48..48
+    from 24 high 76 container 0..56 label 16..40 its text 18.5..37.5 value 24..48 icon 12..36 prefix 48..48
+text-field outlined []
+    from 24 high 76 container 0..56 label -9..9 its text -7.1..7.1 value 16..40 icon 16..40 prefix 18.5..37.5
+    from 24 high 76 container 0..56 label -9..9 its text -7.1..7.1 value 16..40 icon 4..28 prefix 18.5..37.5
+text-field outlined [] rest
+    from 24 high 76 container 0..56 label 16..40 its text 18.5..37.5 value 16..40 icon 16..40 prefix 40..40
+    from 24 high 76 container 0..56 label 16..40 its text 18.5..37.5 value 16..40 icon 4..28 prefix 40..40
+multiline-text-field filled []
+    from 24 high 76 container 0..56 label 7..25 its text 8.9..23.1 value 24..48 icon 16..40 prefix 26.5..45.5
+    from 24 high 76 container 0..56 label 7..25 its text 8.9..23.1 value 24..48 icon 12..36 prefix 26.5..45.5
+multiline-text-field filled [] rest
+    from 24 high 76 container 0..56 label 16..40 its text 18.5..37.5 value 24..48 icon 16..40 prefix 48..48
+    from 24 high 76 container 0..56 label 16..40 its text 18.5..37.5 value 24..48 icon 12..36 prefix 48..48
+multiline-text-field filled 3 lines []
+    from 24 high 124 container 0..104 label 7..25 its text 8.9..23.1 value 24..96 icon 16..40 prefix 26.5..45.5
+    from 24 high 124 container 0..104 label 7..25 its text 8.9..23.1 value 24..96 icon 12..36 prefix 26.5..45.5
+multiline-text-field filled 3 lines [block-size:200px]
+    from 24 high 200 container 0..180 label 7..25 its text 8.9..23.1 value 24..172 icon 16..40 prefix 26.5..45.5
+    from 24 high 200 container 0..180 label 7..25 its text 8.9..23.1 value 24..172 icon 12..36 prefix 26.5..45.5
+multiline-text-field filled 3 lines [block-size:200px;align-content:center]
+    from 24 high 200 container 38..142 label 45..63 its text 46.9..61.1 value 62..134 icon 54..78 prefix 64.5..83.5
+    from 24 high 200 container 38..142 label 45..63 its text 46.9..61.1 value 62..134 icon 50..74 prefix 64.5..83.5
+multiline-text-field filled 3 lines [block-size:60px]
+    from 24 high 60 container 0..56 label 7..25 its text 8.9..23.1 value 24..48 icon 16..40 prefix 26.5..45.5
+    from 24 high 60 container 0..56 label 7..25 its text 8.9..23.1 value 24..48 icon 12..36 prefix 26.5..45.5
+multiline-text-field outlined []
+    from 24 high 76 container 0..56 label -9..9 its text -7.1..7.1 value 16..40 icon 16..40 prefix 18.5..37.5
+    from 24 high 76 container 0..56 label -9..9 its text -7.1..7.1 value 16..40 icon 4..28 prefix 18.5..37.5
+multiline-text-field outlined [] rest
+    from 24 high 76 container 0..56 label 16..40 its text 18.5..37.5 value 16..40 icon 16..40 prefix 40..40
+    from 24 high 76 container 0..56 label 16..40 its text 18.5..37.5 value 16..40 icon 4..28 prefix 40..40
+multiline-text-field outlined 3 lines []
+    from 24 high 124 container 0..104 label -9..9 its text -7.1..7.1 value 16..88 icon 16..40 prefix 18.5..37.5
+    from 24 high 124 container 0..104 label -9..9 its text -7.1..7.1 value 16..88 icon 4..28 prefix 18.5..37.5
+multiline-text-field outlined 3 lines [block-size:200px]
+    from 24 high 200 container 0..180 label -9..9 its text -7.1..7.1 value 16..164 icon 16..40 prefix 18.5..37.5
+    from 24 high 200 container 0..180 label -9..9 its text -7.1..7.1 value 16..164 icon 4..28 prefix 18.5..37.5
+multiline-text-field outlined 3 lines [block-size:200px;align-content:center]
+    from 24 high 200 container 38..142 label 29..47 its text 30.9..45.1 value 54..126 icon 54..78 prefix 56.5..75.5
+    from 24 high 200 container 38..142 label 29..47 its text 30.9..45.1 value 54..126 icon 42..66 prefix 56.5..75.5
+multiline-text-field outlined 3 lines [block-size:60px]
+    from 24 high 60 container 0..56 label -9..9 its text -7.1..7.1 value 16..40 icon 16..40 prefix 18.5..37.5
+    from 24 high 60 container 0..56 label -9..9 its text -7.1..7.1 value 16..40 icon 4..28 prefix 18.5..37.5
+select filled []
+    from 24 high 76 container 0..56 label 7..25 its text 8.9..23.1 value 24..48 icon 16..40
+    from 24 high 76 container 0..56 label 7..25 its text 8.9..23.1 value 24..48 icon 12..36
+select filled [] rest
+    from 24 high 76 container 0..56 label 16..40 its text 18.5..37.5 value 24..48 icon 16..40
+    from 24 high 76 container 0..56 label 16..40 its text 18.5..37.5 value 24..48 icon 12..36
+select outlined []
+    from 24 high 76 container 0..56 label -9..9 its text -7.1..7.1 value 16..40 icon 16..40
+    from 24 high 76 container 0..56 label -9..9 its text -7.1..7.1 value 16..40 icon 4..28
+select outlined [] rest
+    from 24 high 76 container 0..56 label 16..40 its text 18.5..37.5 value 16..40 icon 16..40
+    from 24 high 76 container 0..56 label 16..40 its text 18.5..37.5 value 16..40 icon 4..28
+
+## firefox, 100%, 1d0c92426, then the trial "band line after the container": 0 of 2 cases differ (the undrawn box of a select's value is left out)
+
+firefox head control at the start | what has the focus after a press in a filled text field 100px high, at 4px: mx-text-field, 40px: mx-text-field, 76px: mx-text-field
+
+## firefox, 100%, 8920584b1, then the trial "control at the start": 22 of 148 cases differ (the undrawn box of a select's value is left out)
+text-field filled [block-size:100px]
+    from 24 high 100 container 0..80 label 7..25 its text 8.9..23.1 value 24..72 icon 16..40 prefix 26.5..45.5
+    from 24 high 100 container 0..80 label 7..25 its text 8.9..23.1 value 24..48 icon 16..40 prefix 26.5..45.5
+text-field filled [block-size:100px] rest
+    from 24 high 100 container 0..80 label 16..40 its text 18.5..37.5 value 24..72 icon 16..40 prefix 72..72
+    from 24 high 100 container 0..80 label 16..40 its text 18.5..37.5 value 24..48 icon 16..40 prefix 72..72
+text-field filled [block-size:100px;align-content:center]
+    from 24 high 100 container 0..80 label 7..25 its text 8.9..23.1 value 24..72 icon 16..40 prefix 26.5..45.5
+    from 24 high 100 container 0..80 label 7..25 its text 8.9..23.1 value 24..48 icon 16..40 prefix 26.5..45.5
+text-field filled [block-size:100px;align-content:center] rest
+    from 24 high 100 container 0..80 label 16..40 its text 18.5..37.5 value 24..72 icon 16..40 prefix 72..72
+    from 24 high 100 container 0..80 label 16..40 its text 18.5..37.5 value 24..48 icon 16..40 prefix 72..72
+text-field filled [block-size:100px;align-content:end]
+    from 24 high 100 container 0..80 label 7..25 its text 8.9..23.1 value 24..72 icon 16..40 prefix 26.5..45.5
+    from 24 high 100 container 0..80 label 7..25 its text 8.9..23.1 value 24..48 icon 16..40 prefix 26.5..45.5
+text-field filled [block-size:100px;align-content:end] rest
+    from 24 high 100 container 0..80 label 16..40 its text 18.5..37.5 value 24..72 icon 16..40 prefix 72..72
+    from 24 high 100 container 0..80 label 16..40 its text 18.5..37.5 value 24..48 icon 16..40 prefix 72..72
+text-field filled [block-size:120px;align-content:space-between]
+    from 24 high 120 container 0..100 label 7..25 its text 8.9..23.1 value 24..92 icon 16..40 prefix 26.5..45.5
+    from 24 high 120 container 0..100 label 7..25 its text 8.9..23.1 value 24..48 icon 16..40 prefix 26.5..45.5
+text-field filled [block-size:120px;align-content:space-between] rest
+    from 24 high 120 container 0..100 label 16..40 its text 18.5..37.5 value 24..92 icon 16..40 prefix 92..92
+    from 24 high 120 container 0..100 label 16..40 its text 18.5..37.5 value 24..48 icon 16..40 prefix 92..92
+text-field filled [min-block-size:100px;align-content:center]
+    from 24 high 100 container 0..80 label 7..25 its text 8.9..23.1 value 24..72 icon 16..40 prefix 26.5..45.5
+    from 24 high 100 container 0..80 label 7..25 its text 8.9..23.1 value 24..48 icon 16..40 prefix 26.5..45.5
+text-field filled [min-block-size:100px;align-content:center] rest
+    from 24 high 100 container 0..80 label 16..40 its text 18.5..37.5 value 24..72 icon 16..40 prefix 72..72
+    from 24 high 100 container 0..80 label 16..40 its text 18.5..37.5 value 24..48 icon 16..40 prefix 72..72
+text-field filled beside a field with a support of more lines
+    from 24 high 124 container 0..104 label 7..25 its text 8.9..23.1 value 24..96 icon 16..40 prefix 26.5..45.5
+    from 24 high 124 container 0..104 label 7..25 its text 8.9..23.1 value 24..48 icon 16..40 prefix 26.5..45.5
+text-field outlined [block-size:100px]
+    from 24 high 100 container 0..80 label -9..9 its text -7.1..7.1 value 16..64 icon 16..40 prefix 18.5..37.5
+    from 24 high 100 container 0..80 label -9..9 its text -7.1..7.1 value 16..40 icon 16..40 prefix 18.5..37.5
+text-field outlined [block-size:100px] rest
+    from 24 high 100 container 0..80 label 16..40 its text 18.5..37.5 value 16..64 icon 16..40 prefix 64..64
+    from 24 high 100 container 0..80 label 16..40 its text 18.5..37.5 value 16..40 icon 16..40 prefix 64..64
+text-field outlined [block-size:100px;align-content:center]
+    from 24 high 100 container 0..80 label -9..9 its text -7.1..7.1 value 16..64 icon 16..40 prefix 18.5..37.5
+    from 24 high 100 container 0..80 label -9..9 its text -7.1..7.1 value 16..40 icon 16..40 prefix 18.5..37.5
+text-field outlined [block-size:100px;align-content:center] rest
+    from 24 high 100 container 0..80 label 16..40 its text 18.5..37.5 value 16..64 icon 16..40 prefix 64..64
+    from 24 high 100 container 0..80 label 16..40 its text 18.5..37.5 value 16..40 icon 16..40 prefix 64..64
+text-field outlined [block-size:100px;align-content:end]
+    from 24 high 100 container 0..80 label -9..9 its text -7.1..7.1 value 16..64 icon 16..40 prefix 18.5..37.5
+    from 24 high 100 container 0..80 label -9..9 its text -7.1..7.1 value 16..40 icon 16..40 prefix 18.5..37.5
+text-field outlined [block-size:100px;align-content:end] rest
+    from 24 high 100 container 0..80 label 16..40 its text 18.5..37.5 value 16..64 icon 16..40 prefix 64..64
+    from 24 high 100 container 0..80 label 16..40 its text 18.5..37.5 value 16..40 icon 16..40 prefix 64..64
+text-field outlined [block-size:120px;align-content:space-between]
+    from 24 high 120 container 0..100 label -9..9 its text -7.1..7.1 value 16..84 icon 16..40 prefix 18.5..37.5
+    from 24 high 120 container 0..100 label -9..9 its text -7.1..7.1 value 16..40 icon 16..40 prefix 18.5..37.5
+text-field outlined [block-size:120px;align-content:space-between] rest
+    from 24 high 120 container 0..100 label 16..40 its text 18.5..37.5 value 16..84 icon 16..40 prefix 84..84
+    from 24 high 120 container 0..100 label 16..40 its text 18.5..37.5 value 16..40 icon 16..40 prefix 84..84
+text-field outlined [min-block-size:100px;align-content:center]
+    from 24 high 100 container 0..80 label -9..9 its text -7.1..7.1 value 16..64 icon 16..40 prefix 18.5..37.5
+    from 24 high 100 container 0..80 label -9..9 its text -7.1..7.1 value 16..40 icon 16..40 prefix 18.5..37.5
+text-field outlined [min-block-size:100px;align-content:center] rest
+    from 24 high 100 container 0..80 label 16..40 its text 18.5..37.5 value 16..64 icon 16..40 prefix 64..64
+    from 24 high 100 container 0..80 label 16..40 its text 18.5..37.5 value 16..40 icon 16..40 prefix 64..64
+text-field outlined beside a field with a support of more lines
+    from 24 high 124 container 0..104 label -9..9 its text -7.1..7.1 value 16..88 icon 16..40 prefix 18.5..37.5
+    from 24 high 124 container 0..104 label -9..9 its text -7.1..7.1 value 16..40 icon 16..40 prefix 18.5..37.5
+
+webkit before  | what has the focus after a press in a filled text field 100px high, at 4px: mx-text-field, 40px: mx-text-field, 76px: mx-text-field
+
+webkit head  | what has the focus after a press in a filled text field 100px high, at 4px: mx-text-field, 40px: mx-text-field, 76px: mx-text-field
+
+## webkit, 100%, 1d0c92426, then 8920584b1: 69 of 148 cases differ (the undrawn box of a select's value is left out)
+text-field filled label sup
+    from 24 high 56 container 0..56 label 8.3..30.2 its text 14.1..28.4 value 24..48 icon 16..40 prefix -
+    from 24 high 56 container 0..56 label 5.1..27.1 its text 11..25.3 value 24..48 icon 16..40 prefix -
+text-field filled label icon of 24px
+    from 24 high 56 container 0..56 label 7.3..26.2 its text 9.1..23.4 value 24..48 icon 16..40 prefix -
+    from 24 high 56 container 0..56 label 6.6..25.6 its text 8.5..22.8 value 24..48 icon 16..40 prefix -
+text-field filled label of 2 lines
+    from 24 high 56 container 0..56 label 13..49 its text 14.9..29.1 value 24..48 icon 16..40 prefix -
+    from 24 high 56 container 0..56 label -2..34 its text -0.1..14.1 value 24..48 icon 16..40 prefix -
+text-field filled [block-size:100px;align-content:center]
+    from 24 high 100 container 12..68 label 19..37 its text 20.9..35.1 value 36..60 icon 28..52 prefix 38.5..57.5
+    from 24 high 100 container 0..80 label 7..25 its text 8.9..23.1 value 24..72 icon 16..40 prefix 26.5..45.5
+text-field filled [block-size:100px;align-content:center] rest
+    from 24 high 100 container 12..68 label 28..52 its text 30.5..49.5 value 36..60 icon 28..52 prefix 60..60
+    from 24 high 100 container 0..80 label 16..40 its text 18.5..37.5 value 24..72 icon 16..40 prefix 72..72
+text-field filled [block-size:100px;align-content:end]
+    from 24 high 100 container 24..80 label 31..49 its text 32.9..47.1 value 48..72 icon 40..64 prefix 50.5..69.5
+    from 24 high 100 container 0..80 label 7..25 its text 8.9..23.1 value 24..72 icon 16..40 prefix 26.5..45.5
+text-field filled [block-size:100px;align-content:end] rest
+    from 24 high 100 container 24..80 label 40..64 its text 42.5..61.5 value 48..72 icon 40..64 prefix 72..72
+    from 24 high 100 container 0..80 label 16..40 its text 18.5..37.5 value 24..72 icon 16..40 prefix 72..72
+text-field filled [block-size:120px;align-content:space-between]
+    from 24 high 120 container 0..56 label 7..25 its text 8.9..23.1 value 24..48 icon 16..40 prefix 26.5..45.5
+    from 24 high 120 container 0..100 label 7..25 its text 8.9..23.1 value 24..92 icon 16..40 prefix 26.5..45.5
+text-field filled [block-size:120px;align-content:space-between] rest
+    from 24 high 120 container 0..56 label 16..40 its text 18.5..37.5 value 24..48 icon 16..40 prefix 48..48
+    from 24 high 120 container 0..100 label 16..40 its text 18.5..37.5 value 24..92 icon 16..40 prefix 92..92
+text-field filled [min-block-size:100px;align-content:center]
+    from 24 high 100 container 12..68 label 19..37 its text 20.9..35.1 value 36..60 icon 28..52 prefix 38.5..57.5
+    from 24 high 100 container 0..80 label 7..25 its text 8.9..23.1 value 24..72 icon 16..40 prefix 26.5..45.5
+text-field filled [min-block-size:100px;align-content:center] rest
+    from 24 high 100 container 12..68 label 28..52 its text 30.5..49.5 value 36..60 icon 28..52 prefix 60..60
+    from 24 high 100 container 0..80 label 16..40 its text 18.5..37.5 value 24..72 icon 16..40 prefix 72..72
+text-field outlined label sup
+    from 24 high 56 container 0..56 label -7.7..14.2 its text -1.9..12.4 value 16..40 icon 16..40 prefix -
+    from 24 high 56 container 0..56 label -10.9..11.1 its text -5..9.3 value 16..40 icon 16..40 prefix -
+text-field outlined label icon of 24px
+    from 24 high 56 container 0..56 label -8.7..10.2 its text -6.9..7.4 value 16..40 icon 16..40 prefix -
+    from 24 high 56 container 0..56 label -9.4..9.6 its text -7.5..6.8 value 16..40 icon 16..40 prefix -
+text-field outlined label of 2 lines
+    from 24 high 56 container 0..56 label -3..33 its text -1.1..13.1 value 16..40 icon 16..40 prefix -
+    from 24 high 56 container 0..56 label -18..18 its text -16.1..-1.9 value 16..40 icon 16..40 prefix -
+text-field outlined [block-size:100px;align-content:center]
+    from 24 high 100 container 12..68 label 3..21 its text 4.9..19.1 value 28..52 icon 28..52 prefix 30.5..49.5
+    from 24 high 100 container 0..80 label -9..9 its text -7.1..7.1 value 16..64 icon 16..40 prefix 18.5..37.5
+text-field outlined [block-size:100px;align-content:center] rest
+    from 24 high 100 container 12..68 label 28..52 its text 30.5..49.5 value 28..52 icon 28..52 prefix 52..52
+    from 24 high 100 container 0..80 label 16..40 its text 18.5..37.5 value 16..64 icon 16..40 prefix 64..64
+text-field outlined [block-size:100px;align-content:end]
+    from 24 high 100 container 24..80 label 15..33 its text 16.9..31.1 value 40..64 icon 40..64 prefix 42.5..61.5
+    from 24 high 100 container 0..80 label -9..9 its text -7.1..7.1 value 16..64 icon 16..40 prefix 18.5..37.5
+text-field outlined [block-size:100px;align-content:end] rest
+    from 24 high 100 container 24..80 label 40..64 its text 42.5..61.5 value 40..64 icon 40..64 prefix 64..64
+    from 24 high 100 container 0..80 label 16..40 its text 18.5..37.5 value 16..64 icon 16..40 prefix 64..64
+text-field outlined [block-size:120px;align-content:space-between]
+    from 24 high 120 container 0..56 label -9..9 its text -7.1..7.1 value 16..40 icon 16..40 prefix 18.5..37.5
+    from 24 high 120 container 0..100 label -9..9 its text -7.1..7.1 value 16..84 icon 16..40 prefix 18.5..37.5
+text-field outlined [block-size:120px;align-content:space-between] rest
+    from 24 high 120 container 0..56 label 16..40 its text 18.5..37.5 value 16..40 icon 16..40 prefix 40..40
+    from 24 high 120 container 0..100 label 16..40 its text 18.5..37.5 value 16..84 icon 16..40 prefix 84..84
+text-field outlined [min-block-size:100px;align-content:center]
+    from 24 high 100 container 12..68 label 3..21 its text 4.9..19.1 value 28..52 icon 28..52 prefix 30.5..49.5
+    from 24 high 100 container 0..80 label -9..9 its text -7.1..7.1 value 16..64 icon 16..40 prefix 18.5..37.5
+text-field outlined [min-block-size:100px;align-content:center] rest
+    from 24 high 100 container 12..68 label 28..52 its text 30.5..49.5 value 28..52 icon 28..52 prefix 52..52
+    from 24 high 100 container 0..80 label 16..40 its text 18.5..37.5 value 16..64 icon 16..40 prefix 64..64
+multiline-text-field filled label sup
+    from 24 high 56 container 0..56 label 8.3..30.2 its text 14.1..28.4 value 24..48 icon 16..40 prefix -
+    from 24 high 56 container 0..56 label 5.1..27.1 its text 11..25.3 value 24..48 icon 16..40 prefix -
+multiline-text-field filled label icon of 24px
+    from 24 high 56 container 0..56 label 7.3..26.2 its text 9.1..23.4 value 24..48 icon 16..40 prefix -
+    from 24 high 56 container 0..56 label 6.6..25.6 its text 8.5..22.8 value 24..48 icon 16..40 prefix -
+multiline-text-field filled label of 2 lines
+    from 24 high 56 container 0..56 label 13..49 its text 14.9..29.1 value 24..48 icon 16..40 prefix -
+    from 24 high 56 container 0..56 label -2..34 its text -0.1..14.1 value 24..48 icon 16..40 prefix -
+multiline-text-field filled [block-size:100px;align-content:center]
+    from 24 high 100 container 12..68 label 19..37 its text 20.9..35.1 value 36..60 icon 28..52 prefix 38.5..57.5
+    from 24 high 100 container 0..80 label 7..25 its text 8.9..23.1 value 24..72 icon 16..40 prefix 26.5..45.5
+multiline-text-field filled [block-size:100px;align-content:center] rest
+    from 24 high 100 container 12..68 label 28..52 its text 30.5..49.5 value 36..60 icon 28..52 prefix 60..60
+    from 24 high 100 container 0..80 label 16..40 its text 18.5..37.5 value 24..72 icon 16..40 prefix 72..72
+multiline-text-field filled [block-size:100px;align-content:end]
+    from 24 high 100 container 24..80 label 31..49 its text 32.9..47.1 value 48..72 icon 40..64 prefix 50.5..69.5
+    from 24 high 100 container 0..80 label 7..25 its text 8.9..23.1 value 24..72 icon 16..40 prefix 26.5..45.5
+multiline-text-field filled [block-size:100px;align-content:end] rest
+    from 24 high 100 container 24..80 label 40..64 its text 42.5..61.5 value 48..72 icon 40..64 prefix 72..72
+    from 24 high 100 container 0..80 label 16..40 its text 18.5..37.5 value 24..72 icon 16..40 prefix 72..72
+multiline-text-field filled [block-size:120px;align-content:space-between]
+    from 24 high 120 container 0..56 label 7..25 its text 8.9..23.1 value 24..48 icon 16..40 prefix 26.5..45.5
+    from 24 high 120 container 0..100 label 7..25 its text 8.9..23.1 value 24..92 icon 16..40 prefix 26.5..45.5
+multiline-text-field filled [block-size:120px;align-content:space-between] rest
+    from 24 high 120 container 0..56 label 16..40 its text 18.5..37.5 value 24..48 icon 16..40 prefix 48..48
+    from 24 high 120 container 0..100 label 16..40 its text 18.5..37.5 value 24..92 icon 16..40 prefix 92..92
+multiline-text-field filled [min-block-size:100px;align-content:center]
+    from 24 high 100 container 12..68 label 19..37 its text 20.9..35.1 value 36..60 icon 28..52 prefix 38.5..57.5
+    from 24 high 100 container 0..80 label 7..25 its text 8.9..23.1 value 24..72 icon 16..40 prefix 26.5..45.5
+multiline-text-field filled [min-block-size:100px;align-content:center] rest
+    from 24 high 100 container 12..68 label 28..52 its text 30.5..49.5 value 36..60 icon 28..52 prefix 60..60
+    from 24 high 100 container 0..80 label 16..40 its text 18.5..37.5 value 24..72 icon 16..40 prefix 72..72
+multiline-text-field filled 3 lines [block-size:200px;align-content:center]
+    from 24 high 200 container 38..142 label 45..63 its text 46.9..61.1 value 62..134 icon 54..78 prefix 64.5..83.5
+    from 24 high 200 container 0..180 label 7..25 its text 8.9..23.1 value 24..172 icon 16..40 prefix 26.5..45.5
+multiline-text-field outlined label sup
+    from 24 high 56 container 0..56 label -7.7..14.2 its text -1.9..12.4 value 16..40 icon 16..40 prefix -
+    from 24 high 56 container 0..56 label -10.9..11.1 its text -5..9.3 value 16..40 icon 16..40 prefix -
+multiline-text-field outlined label icon of 24px
+    from 24 high 56 container 0..56 label -8.7..10.2 its text -6.9..7.4 value 16..40 icon 16..40 prefix -
+    from 24 high 56 container 0..56 label -9.4..9.6 its text -7.5..6.8 value 16..40 icon 16..40 prefix -
+multiline-text-field outlined label of 2 lines
+    from 24 high 56 container 0..56 label -3..33 its text -1.1..13.1 value 16..40 icon 16..40 prefix -
+    from 24 high 56 container 0..56 label -18..18 its text -16.1..-1.9 value 16..40 icon 16..40 prefix -
+multiline-text-field outlined [block-size:100px;align-content:center]
+    from 24 high 100 container 12..68 label 3..21 its text 4.9..19.1 value 28..52 icon 28..52 prefix 30.5..49.5
+    from 24 high 100 container 0..80 label -9..9 its text -7.1..7.1 value 16..64 icon 16..40 prefix 18.5..37.5
+multiline-text-field outlined [block-size:100px;align-content:center] rest
+    from 24 high 100 container 12..68 label 28..52 its text 30.5..49.5 value 28..52 icon 28..52 prefix 52..52
+    from 24 high 100 container 0..80 label 16..40 its text 18.5..37.5 value 16..64 icon 16..40 prefix 64..64
+multiline-text-field outlined [block-size:100px;align-content:end]
+    from 24 high 100 container 24..80 label 15..33 its text 16.9..31.1 value 40..64 icon 40..64 prefix 42.5..61.5
+    from 24 high 100 container 0..80 label -9..9 its text -7.1..7.1 value 16..64 icon 16..40 prefix 18.5..37.5
+multiline-text-field outlined [block-size:100px;align-content:end] rest
+    from 24 high 100 container 24..80 label 40..64 its text 42.5..61.5 value 40..64 icon 40..64 prefix 64..64
+    from 24 high 100 container 0..80 label 16..40 its text 18.5..37.5 value 16..64 icon 16..40 prefix 64..64
+multiline-text-field outlined [block-size:120px;align-content:space-between]
+    from 24 high 120 container 0..56 label -9..9 its text -7.1..7.1 value 16..40 icon 16..40 prefix 18.5..37.5
+    from 24 high 120 container 0..100 label -9..9 its text -7.1..7.1 value 16..84 icon 16..40 prefix 18.5..37.5
+multiline-text-field outlined [block-size:120px;align-content:space-between] rest
+    from 24 high 120 container 0..56 label 16..40 its text 18.5..37.5 value 16..40 icon 16..40 prefix 40..40
+    from 24 high 120 container 0..100 label 16..40 its text 18.5..37.5 value 16..84 icon 16..40 prefix 84..84
+multiline-text-field outlined [min-block-size:100px;align-content:center]
+    from 24 high 100 container 12..68 label 3..21 its text 4.9..19.1 value 28..52 icon 28..52 prefix 30.5..49.5
+    from 24 high 100 container 0..80 label -9..9 its text -7.1..7.1 value 16..64 icon 16..40 prefix 18.5..37.5
+multiline-text-field outlined [min-block-size:100px;align-content:center] rest
+    from 24 high 100 container 12..68 label 28..52 its text 30.5..49.5 value 28..52 icon 28..52 prefix 52..52
+    from 24 high 100 container 0..80 label 16..40 its text 18.5..37.5 value 16..64 icon 16..40 prefix 64..64
+multiline-text-field outlined 3 lines [block-size:200px;align-content:center]
+    from 24 high 200 container 38..142 label 29..47 its text 30.9..45.1 value 54..126 icon 54..78 prefix 56.5..75.5
+    from 24 high 200 container 0..180 label -9..9 its text -7.1..7.1 value 16..164 icon 16..40 prefix 18.5..37.5
+select filled label sup
+    from 24 high 56 container 0..56 label 8.3..30.2 its text 14.1..28.4 value 24..48 icon 16..40
+    from 24 high 56 container 0..56 label 5.1..27.1 its text 11..25.3 value 24..48 icon 16..40
+select filled label icon of 24px
+    from 24 high 56 container 0..56 label 7.3..26.2 its text 9.1..23.4 value 24..48 icon 16..40
+    from 24 high 56 container 0..56 label 6.6..25.6 its text 8.5..22.8 value 24..48 icon 16..40
+select filled label of 2 lines
+    from 24 high 56 container 0..56 label 13..49 its text 14.9..29.1 value 24..48 icon 16..40
+    from 24 high 56 container 0..56 label -2..34 its text -0.1..14.1 value 24..48 icon 16..40
+select filled [block-size:100px;align-content:center]
+    from 24 high 100 container 12..68 label 19..37 its text 20.9..35.1 value 36..60 icon 28..52
+    from 24 high 100 container 0..80 label 7..25 its text 8.9..23.1 value 24..48 icon 16..40
+select filled [block-size:100px;align-content:center] rest
+    from 24 high 100 container 12..68 label 28..52 its text 30.5..49.5 value 36..60 icon 28..52
+    from 24 high 100 container 0..80 label 16..40 its text 18.5..37.5 value 24..48 icon 16..40
+select filled [block-size:100px;align-content:end]
+    from 24 high 100 container 24..80 label 31..49 its text 32.9..47.1 value 48..72 icon 40..64
+    from 24 high 100 container 0..80 label 7..25 its text 8.9..23.1 value 24..48 icon 16..40
+select filled [block-size:100px;align-content:end] rest
+    from 24 high 100 container 24..80 label 40..64 its text 42.5..61.5 value 48..72 icon 40..64
+    from 24 high 100 container 0..80 label 16..40 its text 18.5..37.5 value 24..48 icon 16..40
+select filled [block-size:120px;align-content:space-between]
+    from 24 high 120 container 0..56 label 7..25 its text 8.9..23.1 value 24..48 icon 16..40
+    from 24 high 120 container 0..100 label 7..25 its text 8.9..23.1 value 24..48 icon 16..40
+select filled [block-size:120px;align-content:space-between] rest
+    from 24 high 120 container 0..56 label 16..40 its text 18.5..37.5 value 24..48 icon 16..40
+    from 24 high 120 container 0..100 label 16..40 its text 18.5..37.5 value 24..48 icon 16..40
+select filled [min-block-size:100px;align-content:center]
+    from 24 high 100 container 12..68 label 19..37 its text 20.9..35.1 value 36..60 icon 28..52
+    from 24 high 100 container 0..80 label 7..25 its text 8.9..23.1 value 24..48 icon 16..40
+select filled [min-block-size:100px;align-content:center] rest
+    from 24 high 100 container 12..68 label 28..52 its text 30.5..49.5 value 36..60 icon 28..52
+    from 24 high 100 container 0..80 label 16..40 its text 18.5..37.5 value 24..48 icon 16..40
+select outlined label sup
+    from 24 high 56 container 0..56 label -7.7..14.2 its text -1.9..12.4 value 16..40 icon 16..40
+    from 24 high 56 container 0..56 label -10.9..11.1 its text -5..9.3 value 16..40 icon 16..40
+select outlined label icon of 24px
+    from 24 high 56 container 0..56 label -8.7..10.2 its text -6.9..7.4 value 16..40 icon 16..40
+    from 24 high 56 container 0..56 label -9.4..9.6 its text -7.5..6.8 value 16..40 icon 16..40
+select outlined label of 2 lines
+    from 24 high 56 container 0..56 label -3..33 its text -1.1..13.1 value 16..40 icon 16..40
+    from 24 high 56 container 0..56 label -18..18 its text -16.1..-1.9 value 16..40 icon 16..40
+select outlined [block-size:100px;align-content:center]
+    from 24 high 100 container 12..68 label 3..21 its text 4.9..19.1 value 28..52 icon 28..52
+    from 24 high 100 container 0..80 label -9..9 its text -7.1..7.1 value 16..40 icon 16..40
+select outlined [block-size:100px;align-content:center] rest
+    from 24 high 100 container 12..68 label 28..52 its text 30.5..49.5 value 28..52 icon 28..52
+    from 24 high 100 container 0..80 label 16..40 its text 18.5..37.5 value 16..40 icon 16..40
+select outlined [block-size:100px;align-content:end]
+    from 24 high 100 container 24..80 label 15..33 its text 16.9..31.1 value 40..64 icon 40..64
+    from 24 high 100 container 0..80 label -9..9 its text -7.1..7.1 value 16..40 icon 16..40
+select outlined [block-size:100px;align-content:end] rest
+    from 24 high 100 container 24..80 label 40..64 its text 42.5..61.5 value 40..64 icon 40..64
+    from 24 high 100 container 0..80 label 16..40 its text 18.5..37.5 value 16..40 icon 16..40
+select outlined [block-size:120px;align-content:space-between]
+    from 24 high 120 container 0..56 label -9..9 its text -7.1..7.1 value 16..40 icon 16..40
+    from 24 high 120 container 0..100 label -9..9 its text -7.1..7.1 value 16..40 icon 16..40
+select outlined [block-size:120px;align-content:space-between] rest
+    from 24 high 120 container 0..56 label 16..40 its text 18.5..37.5 value 16..40 icon 16..40
+    from 24 high 120 container 0..100 label 16..40 its text 18.5..37.5 value 16..40 icon 16..40
+select outlined [min-block-size:100px;align-content:center]
+    from 24 high 100 container 12..68 label 3..21 its text 4.9..19.1 value 28..52 icon 28..52
+    from 24 high 100 container 0..80 label -9..9 its text -7.1..7.1 value 16..40 icon 16..40
+select outlined [min-block-size:100px;align-content:center] rest
+    from 24 high 100 container 12..68 label 28..52 its text 30.5..49.5 value 28..52 icon 28..52
+    from 24 high 100 container 0..80 label 16..40 its text 18.5..37.5 value 16..40 icon 16..40
+baseline: filled select after a filled text field
+    from 24 high 76 container 0..56 label 7..25 its text 8.9..23.1 value 24..48 icon -
+    from 67 high 76 container 0..56 label 7..25 its text 8.9..23.1 value 24..48 icon -
+
+## webkit, 100%, 1d0c92426, then the trial "rows": 14 of 128 cases differ (the undrawn box of a select's value is left out)
+text-field filled [block-size:120px;align-content:space-between]
+    from 24 high 120 container 0..56 label 7..25 its text 8.9..23.1 value 24..48 icon 16..40 prefix 26.5..45.5
+    from 24 high 120 container 0..85.3 label 7..25 its text 8.9..23.1 value 38.7..77.3 icon 45.3..69.3 prefix 41.2..60.2
+text-field filled [block-size:120px;align-content:space-between] rest
+    from 24 high 120 container 0..56 label 16..40 its text 18.5..37.5 value 24..48 icon 16..40 prefix 48..48
+    from 24 high 120 container 0..85.3 label 16..40 its text 18.5..37.5 value 38.7..77.3 icon 45.3..69.3 prefix 77.7..77.7
+text-field outlined [block-size:120px;align-content:space-between]
+    from 24 high 120 container 0..56 label -9..9 its text -7.1..7.1 value 16..40 icon 16..40 prefix 18.5..37.5
+    from 24 high 120 container 0..85.3 label -9..9 its text -7.1..7.1 value 30.7..69.3 icon 45.3..69.3 prefix 33.2..52.2
+text-field outlined [block-size:120px;align-content:space-between] rest
+    from 24 high 120 container 0..56 label 16..40 its text 18.5..37.5 value 16..40 icon 16..40 prefix 40..40
+    from 24 high 120 container 0..85.3 label 16..40 its text 18.5..37.5 value 30.7..69.3 icon 45.3..69.3 prefix 69.7..69.7
+multiline-text-field filled [block-size:120px;align-content:space-between]
+    from 24 high 120 container 0..56 label 7..25 its text 8.9..23.1 value 24..48 icon 16..40 prefix 26.5..45.5
+    from 24 high 120 container 0..85.3 label 7..25 its text 8.9..23.1 value 38.7..77.3 icon 45.3..69.3 prefix 41.2..60.2
+multiline-text-field filled [block-size:120px;align-content:space-between] rest
+    from 24 high 120 container 0..56 label 16..40 its text 18.5..37.5 value 24..48 icon 16..40 prefix 48..48
+    from 24 high 120 container 0..85.3 label 16..40 its text 18.5..37.5 value 38.7..77.3 icon 45.3..69.3 prefix 77.7..77.7
+multiline-text-field filled 3 lines [block-size:60px]
+    from 24 high 60 container 0..56 label 7..25 its text 8.9..23.1 value 24..48 icon 16..40 prefix 26.5..45.5
+    from 24 high 60 container 0..104 label 7..25 its text 8.9..23.1 value 24..96 icon 16..40 prefix 26.5..45.5
+multiline-text-field outlined [block-size:120px;align-content:space-between]
+    from 24 high 120 container 0..56 label -9..9 its text -7.1..7.1 value 16..40 icon 16..40 prefix 18.5..37.5
+    from 24 high 120 container 0..85.3 label -9..9 its text -7.1..7.1 value 30.7..69.3 icon 45.3..69.3 prefix 33.2..52.2
+multiline-text-field outlined [block-size:120px;align-content:space-between] rest
+    from 24 high 120 container 0..56 label 16..40 its text 18.5..37.5 value 16..40 icon 16..40 prefix 40..40
+    from 24 high 120 container 0..85.3 label 16..40 its text 18.5..37.5 value 30.7..69.3 icon 45.3..69.3 prefix 69.7..69.7
+multiline-text-field outlined 3 lines [block-size:60px]
+    from 24 high 60 container 0..56 label -9..9 its text -7.1..7.1 value 16..40 icon 16..40 prefix 18.5..37.5
+    from 24 high 60 container 0..104 label -9..9 its text -7.1..7.1 value 16..88 icon 16..40 prefix 18.5..37.5
+select filled [block-size:120px;align-content:space-between]
+    from 24 high 120 container 0..56 label 7..25 its text 8.9..23.1 value 24..48 icon 16..40
+    from 24 high 120 container 0..85.3 label 7..25 its text 8.9..23.1 value 38.7..62.7 icon 45.3..69.3
+select filled [block-size:120px;align-content:space-between] rest
+    from 24 high 120 container 0..56 label 16..40 its text 18.5..37.5 value 24..48 icon 16..40
+    from 24 high 120 container 0..85.3 label 16..40 its text 18.5..37.5 value 38.7..62.7 icon 45.3..69.3
+select outlined [block-size:120px;align-content:space-between]
+    from 24 high 120 container 0..56 label -9..9 its text -7.1..7.1 value 16..40 icon 16..40
+    from 24 high 120 container 0..85.3 label -9..9 its text -7.1..7.1 value 30.7..54.7 icon 45.3..69.3
+select outlined [block-size:120px;align-content:space-between] rest
+    from 24 high 120 container 0..56 label 16..40 its text 18.5..37.5 value 16..40 icon 16..40
+    from 24 high 120 container 0..85.3 label 16..40 its text 18.5..37.5 value 30.7..54.7 icon 45.3..69.3
+
+## webkit, 100%, 1d0c92426, then the trial "rows, automatic": 20 of 20 cases differ (the undrawn box of a select's value is left out)
+text-field filled []
+    from 24 high 76 container 0..56 label 7..25 its text 8.9..23.1 value 24..48 icon 16..40 prefix 26.5..45.5
+    from 24 high 76 container 0..56 label 7..25 its text 8.9..23.1 value 24..48 icon 12..36 prefix 26.5..45.5
+text-field filled [] rest
+    from 24 high 76 container 0..56 label 16..40 its text 18.5..37.5 value 24..48 icon 16..40 prefix 48..48
+    from 24 high 76 container 0..56 label 16..40 its text 18.5..37.5 value 24..48 icon 12..36 prefix 48..48
+text-field outlined []
+    from 24 high 76 container 0..56 label -9..9 its text -7.1..7.1 value 16..40 icon 16..40 prefix 18.5..37.5
+    from 24 high 76 container 0..56 label -9..9 its text -7.1..7.1 value 16..40 icon 4..28 prefix 18.5..37.5
+text-field outlined [] rest
+    from 24 high 76 container 0..56 label 16..40 its text 18.5..37.5 value 16..40 icon 16..40 prefix 40..40
+    from 24 high 76 container 0..56 label 16..40 its text 18.5..37.5 value 16..40 icon 4..28 prefix 40..40
+multiline-text-field filled []
+    from 24 high 76 container 0..56 label 7..25 its text 8.9..23.1 value 24..48 icon 16..40 prefix 26.5..45.5
+    from 24 high 76 container 0..56 label 7..25 its text 8.9..23.1 value 24..48 icon 12..36 prefix 26.5..45.5
+multiline-text-field filled [] rest
+    from 24 high 76 container 0..56 label 16..40 its text 18.5..37.5 value 24..48 icon 16..40 prefix 48..48
+    from 24 high 76 container 0..56 label 16..40 its text 18.5..37.5 value 24..48 icon 12..36 prefix 48..48
+multiline-text-field filled 3 lines []
+    from 24 high 124 container 0..104 label 7..25 its text 8.9..23.1 value 24..96 icon 16..40 prefix 26.5..45.5
+    from 24 high 124 container 0..104 label 7..25 its text 8.9..23.1 value 24..96 icon 12..36 prefix 26.5..45.5
+multiline-text-field filled 3 lines [block-size:200px]
+    from 24 high 200 container 0..180 label 7..25 its text 8.9..23.1 value 24..172 icon 16..40 prefix 26.5..45.5
+    from 24 high 200 container 0..180 label 7..25 its text 8.9..23.1 value 24..172 icon 12..36 prefix 26.5..45.5
+multiline-text-field filled 3 lines [block-size:200px;align-content:center]
+    from 24 high 200 container 38..142 label 45..63 its text 46.9..61.1 value 62..134 icon 54..78 prefix 64.5..83.5
+    from 24 high 200 container 38..142 label 45..63 its text 46.9..61.1 value 62..134 icon 50..74 prefix 64.5..83.5
+multiline-text-field filled 3 lines [block-size:60px]
+    from 24 high 60 container 0..56 label 7..25 its text 8.9..23.1 value 24..48 icon 16..40 prefix 26.5..45.5
+    from 24 high 60 container 0..56 label 7..25 its text 8.9..23.1 value 24..48 icon 12..36 prefix 26.5..45.5
+multiline-text-field outlined []
+    from 24 high 76 container 0..56 label -9..9 its text -7.1..7.1 value 16..40 icon 16..40 prefix 18.5..37.5
+    from 24 high 76 container 0..56 label -9..9 its text -7.1..7.1 value 16..40 icon 4..28 prefix 18.5..37.5
+multiline-text-field outlined [] rest
+    from 24 high 76 container 0..56 label 16..40 its text 18.5..37.5 value 16..40 icon 16..40 prefix 40..40
+    from 24 high 76 container 0..56 label 16..40 its text 18.5..37.5 value 16..40 icon 4..28 prefix 40..40
+multiline-text-field outlined 3 lines []
+    from 24 high 124 container 0..104 label -9..9 its text -7.1..7.1 value 16..88 icon 16..40 prefix 18.5..37.5
+    from 24 high 124 container 0..104 label -9..9 its text -7.1..7.1 value 16..88 icon 4..28 prefix 18.5..37.5
+multiline-text-field outlined 3 lines [block-size:200px]
+    from 24 high 200 container 0..180 label -9..9 its text -7.1..7.1 value 16..164 icon 16..40 prefix 18.5..37.5
+    from 24 high 200 container 0..180 label -9..9 its text -7.1..7.1 value 16..164 icon 4..28 prefix 18.5..37.5
+multiline-text-field outlined 3 lines [block-size:200px;align-content:center]
+    from 24 high 200 container 38..142 label 29..47 its text 30.9..45.1 value 54..126 icon 54..78 prefix 56.5..75.5
+    from 24 high 200 container 38..142 label 29..47 its text 30.9..45.1 value 54..126 icon 42..66 prefix 56.5..75.5
+multiline-text-field outlined 3 lines [block-size:60px]
+    from 24 high 60 container 0..56 label -9..9 its text -7.1..7.1 value 16..40 icon 16..40 prefix 18.5..37.5
+    from 24 high 60 container 0..56 label -9..9 its text -7.1..7.1 value 16..40 icon 4..28 prefix 18.5..37.5
+select filled []
+    from 24 high 76 container 0..56 label 7..25 its text 8.9..23.1 value 24..48 icon 16..40
+    from 24 high 76 container 0..56 label 7..25 its text 8.9..23.1 value 24..48 icon 12..36
+select filled [] rest
+    from 24 high 76 container 0..56 label 16..40 its text 18.5..37.5 value 24..48 icon 16..40
+    from 24 high 76 container 0..56 label 16..40 its text 18.5..37.5 value 24..48 icon 12..36
+select outlined []
+    from 24 high 76 container 0..56 label -9..9 its text -7.1..7.1 value 16..40 icon 16..40
+    from 24 high 76 container 0..56 label -9..9 its text -7.1..7.1 value 16..40 icon 4..28
+select outlined [] rest
+    from 24 high 76 container 0..56 label 16..40 its text 18.5..37.5 value 16..40 icon 16..40
+    from 24 high 76 container 0..56 label 16..40 its text 18.5..37.5 value 16..40 icon 4..28
+
+## webkit, 100%, 1d0c92426, then the trial "band line after the container": 0 of 2 cases differ (the undrawn box of a select's value is left out)
+
+webkit head control at the start | what has the focus after a press in a filled text field 100px high, at 4px: mx-text-field, 40px: mx-text-field, 76px: mx-text-field
+
+## webkit, 100%, 8920584b1, then the trial "control at the start": 22 of 148 cases differ (the undrawn box of a select's value is left out)
+text-field filled [block-size:100px]
+    from 24 high 100 container 0..80 label 7..25 its text 8.9..23.1 value 24..72 icon 16..40 prefix 26.5..45.5
+    from 24 high 100 container 0..80 label 7..25 its text 8.9..23.1 value 24..48 icon 16..40 prefix 26.5..45.5
+text-field filled [block-size:100px] rest
+    from 24 high 100 container 0..80 label 16..40 its text 18.5..37.5 value 24..72 icon 16..40 prefix 72..72
+    from 24 high 100 container 0..80 label 16..40 its text 18.5..37.5 value 24..48 icon 16..40 prefix 72..72
+text-field filled [block-size:100px;align-content:center]
+    from 24 high 100 container 0..80 label 7..25 its text 8.9..23.1 value 24..72 icon 16..40 prefix 26.5..45.5
+    from 24 high 100 container 0..80 label 7..25 its text 8.9..23.1 value 24..48 icon 16..40 prefix 26.5..45.5
+text-field filled [block-size:100px;align-content:center] rest
+    from 24 high 100 container 0..80 label 16..40 its text 18.5..37.5 value 24..72 icon 16..40 prefix 72..72
+    from 24 high 100 container 0..80 label 16..40 its text 18.5..37.5 value 24..48 icon 16..40 prefix 72..72
+text-field filled [block-size:100px;align-content:end]
+    from 24 high 100 container 0..80 label 7..25 its text 8.9..23.1 value 24..72 icon 16..40 prefix 26.5..45.5
+    from 24 high 100 container 0..80 label 7..25 its text 8.9..23.1 value 24..48 icon 16..40 prefix 26.5..45.5
+text-field filled [block-size:100px;align-content:end] rest
+    from 24 high 100 container 0..80 label 16..40 its text 18.5..37.5 value 24..72 icon 16..40 prefix 72..72
+    from 24 high 100 container 0..80 label 16..40 its text 18.5..37.5 value 24..48 icon 16..40 prefix 72..72
+text-field filled [block-size:120px;align-content:space-between]
+    from 24 high 120 container 0..100 label 7..25 its text 8.9..23.1 value 24..92 icon 16..40 prefix 26.5..45.5
+    from 24 high 120 container 0..100 label 7..25 its text 8.9..23.1 value 24..48 icon 16..40 prefix 26.5..45.5
+text-field filled [block-size:120px;align-content:space-between] rest
+    from 24 high 120 container 0..100 label 16..40 its text 18.5..37.5 value 24..92 icon 16..40 prefix 92..92
+    from 24 high 120 container 0..100 label 16..40 its text 18.5..37.5 value 24..48 icon 16..40 prefix 92..92
+text-field filled [min-block-size:100px;align-content:center]
+    from 24 high 100 container 0..80 label 7..25 its text 8.9..23.1 value 24..72 icon 16..40 prefix 26.5..45.5
+    from 24 high 100 container 0..80 label 7..25 its text 8.9..23.1 value 24..48 icon 16..40 prefix 26.5..45.5
+text-field filled [min-block-size:100px;align-content:center] rest
+    from 24 high 100 container 0..80 label 16..40 its text 18.5..37.5 value 24..72 icon 16..40 prefix 72..72
+    from 24 high 100 container 0..80 label 16..40 its text 18.5..37.5 value 24..48 icon 16..40 prefix 72..72
+text-field filled beside a field with a support of more lines
+    from 24 high 124 container 0..104 label 7..25 its text 8.9..23.1 value 24..96 icon 16..40 prefix 26.5..45.5
+    from 24 high 124 container 0..104 label 7..25 its text 8.9..23.1 value 24..48 icon 16..40 prefix 26.5..45.5
+text-field outlined [block-size:100px]
+    from 24 high 100 container 0..80 label -9..9 its text -7.1..7.1 value 16..64 icon 16..40 prefix 18.5..37.5
+    from 24 high 100 container 0..80 label -9..9 its text -7.1..7.1 value 16..40 icon 16..40 prefix 18.5..37.5
+text-field outlined [block-size:100px] rest
+    from 24 high 100 container 0..80 label 16..40 its text 18.5..37.5 value 16..64 icon 16..40 prefix 64..64
+    from 24 high 100 container 0..80 label 16..40 its text 18.5..37.5 value 16..40 icon 16..40 prefix 64..64
+text-field outlined [block-size:100px;align-content:center]
+    from 24 high 100 container 0..80 label -9..9 its text -7.1..7.1 value 16..64 icon 16..40 prefix 18.5..37.5
+    from 24 high 100 container 0..80 label -9..9 its text -7.1..7.1 value 16..40 icon 16..40 prefix 18.5..37.5
+text-field outlined [block-size:100px;align-content:center] rest
+    from 24 high 100 container 0..80 label 16..40 its text 18.5..37.5 value 16..64 icon 16..40 prefix 64..64
+    from 24 high 100 container 0..80 label 16..40 its text 18.5..37.5 value 16..40 icon 16..40 prefix 64..64
+text-field outlined [block-size:100px;align-content:end]
+    from 24 high 100 container 0..80 label -9..9 its text -7.1..7.1 value 16..64 icon 16..40 prefix 18.5..37.5
+    from 24 high 100 container 0..80 label -9..9 its text -7.1..7.1 value 16..40 icon 16..40 prefix 18.5..37.5
+text-field outlined [block-size:100px;align-content:end] rest
+    from 24 high 100 container 0..80 label 16..40 its text 18.5..37.5 value 16..64 icon 16..40 prefix 64..64
+    from 24 high 100 container 0..80 label 16..40 its text 18.5..37.5 value 16..40 icon 16..40 prefix 64..64
+text-field outlined [block-size:120px;align-content:space-between]
+    from 24 high 120 container 0..100 label -9..9 its text -7.1..7.1 value 16..84 icon 16..40 prefix 18.5..37.5
+    from 24 high 120 container 0..100 label -9..9 its text -7.1..7.1 value 16..40 icon 16..40 prefix 18.5..37.5
+text-field outlined [block-size:120px;align-content:space-between] rest
+    from 24 high 120 container 0..100 label 16..40 its text 18.5..37.5 value 16..84 icon 16..40 prefix 84..84
+    from 24 high 120 container 0..100 label 16..40 its text 18.5..37.5 value 16..40 icon 16..40 prefix 84..84
+text-field outlined [min-block-size:100px;align-content:center]
+    from 24 high 100 container 0..80 label -9..9 its text -7.1..7.1 value 16..64 icon 16..40 prefix 18.5..37.5
+    from 24 high 100 container 0..80 label -9..9 its text -7.1..7.1 value 16..40 icon 16..40 prefix 18.5..37.5
+text-field outlined [min-block-size:100px;align-content:center] rest
+    from 24 high 100 container 0..80 label 16..40 its text 18.5..37.5 value 16..64 icon 16..40 prefix 64..64
+    from 24 high 100 container 0..80 label 16..40 its text 18.5..37.5 value 16..40 icon 16..40 prefix 64..64
+text-field outlined beside a field with a support of more lines
+    from 24 high 124 container 0..104 label -9..9 its text -7.1..7.1 value 16..88 icon 16..40 prefix 18.5..37.5
+    from 24 high 124 container 0..104 label -9..9 its text -7.1..7.1 value 16..40 icon 16..40 prefix 18.5..37.5

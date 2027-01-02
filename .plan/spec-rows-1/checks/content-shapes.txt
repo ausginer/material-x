@@ -1,0 +1,86 @@
+Read 2026-12-30 by the architect, with probes/tally.mjs.txt, in Chromium, on m3.material.io.
+Each of the copy manifest's 83 pages was loaded once, one at a time, at its first tab's official address, and its
+content file taken as the page requested it. Only the shapes below were kept: no text and no content file was written.
+
+Release: every page came from 2026-12-17_12-20-16. The copy is at 2026-11-19_06-20-01.
+The page's own updatedTimestamp differs from the manifest's on 83 of 83 pages.
+Field names: every field of every page, section, block and chunk is on convert.ts's kept or dropped lists.
+
+Visible blocks (the section visible and the block not hidden), by the number of their chunks
+(every page, the 4 left-out pages and the baseline parts included):
+  1: 2981
+  2: 1475
+  3: 311
+
+Blocks of more than one chunk: 1786, on 81 pages. 743 of them have a heading in a chunk's HTML.
+
+flex of each chunk of a visible block (u = no value):
+  1: 5688
+  2: 1176
+
+The shares of a block of more than one chunk, in order:
+  1+2: 1174
+  1+1+1: 311
+  1+1: 299
+  2+1: 2
+
+Chunk types and shares of a block of more than one chunk:
+  TEXT:1|IMAGE:2: 869
+  TEXT:1|VIDEO:2: 290
+  TEXT:1|IMAGE:1|IMAGE:1: 208
+  IMAGE:1|IMAGE:1: 183
+  TEXT:1|IMAGE:1: 59
+  TEXT:1|VIDEO:1|VIDEO:1: 42
+  IMAGE:1|IMAGE:1|IMAGE:1: 40
+  TEXT:1|VIDEO:1: 29
+  VIDEO:1|VIDEO:1: 18
+  VIDEO:1|VIDEO:1|VIDEO:1: 9
+  TEXT:1|TEXT:2: 5
+  IMAGE:1|IMAGE:1|EMPTY:1: 4
+  NULL:1|IMAGE:2: 4
+  TEXT:1|TEXT:1: 4
+  VIDEO:1|TEXT:1: 3
+  EMPTY:1|IMAGE:2: 2
+  NULL:1|IMAGE:1|IMAGE:1: 2
+  TEXT:1|VIDEO:1|IMAGE:1: 2
+  IMAGE:1|EMPTY:1|EMPTY:1: 1
+  VIDEO:1|IMAGE:1: 1
+  TEXT:2|NULL:1: 1
+  EMPTY:1|IMAGE:1|IMAGE:1: 1
+  TEXT:2|IMAGE:1: 1
+  TEXT:1|TEXT:1|TEXT:1: 1
+  TEXT:1|NULL:1: 1
+  EMPTY:1|VIDEO:2: 1
+  TEXT:1|IMAGE:1|VIDEO:1: 1
+  EMPTY:1|IMAGE:1: 1
+  IMAGE:1|IMAGE:2: 1
+  :1|VIDEO:2: 1
+  NULL:1|VIDEO:2: 1
+
+isSqueezed, by the number of chunks (S = true):
+  S1: 2003
+  -1: 978
+  -2: 874
+  S2: 601
+  -3: 197
+  S3: 114
+
+Videos (VIDEO chunks of visible blocks): 540. 476 in a block of more than one chunk.
+  autoplayVideo: {"true":474,"null":66}
+  with an imageUrl, which could be a poster: 0
+  with a size: 512
+  captionModifier: {"null":459,"DON'T":37,"DO":31,"CAUTION":13}
+  showBorderAroundMedia: {"false":538,"true":2}
+Images (IMAGE chunks of visible blocks): 2464. showBorderAroundMedia: {"false":2422,"true":42}. useSolidBackgroundOnMedia: {"false":2464}.
+
+A chunk without a type: one, on styles/motion/easing-and-duration (left out by the ruling of 450-Q4), tab
+"Applying easing & duration", in a visible block of two chunks: (no type, flex 1) | VIDEO flex 2. Every content field
+of it is empty. convert.ts refuses it, because it parses every chunk of a page before it reads the rulings
+(probes/refuse.ts.txt, 2026-12-30):
+  styles/motion/easing-and-duration "" -> refuses: styles/motion/easing-and-duration: the chunk type `` isn't on the copy's list, so the pull refuses it
+  styles/motion/easing-and-duration "EMPTY" -> left-out
+  styles/shape "" -> refuses: styles/shape: the chunk type `` isn't on the copy's list, so the pull refuses it
+
+Blocks of two shares 2+1: components/navigation-bar (Accessibility), foundations/designing (Elements).
+Blocks with an EMPTY, NULL or untyped cell: on 15 tabs, such as components/switch (Guidelines) and styles/shape.
+Blocks of text cells only: on 9 tabs, such as components/loading-indicator (Guidelines).

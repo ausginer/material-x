@@ -131,10 +131,12 @@
     },
     {
       "files": ["**/*.{ts,tsx,mts,cts}"],
-      // An ambient class's method has no implementation to decorate.
+      // An ambient class's method has no implementation to decorate. The JSDoc
+      // of a built declaration is its source's.
       "excludeFiles": ["**/*.d.ts"],
       "rules": {
-        "ydin/bind-overload": "error"
+        "ydin/bind-overload": "error",
+        "ydin/jsdoc-form": "error"
       }
     }
   ]

@@ -8,7 +8,7 @@ This is a copy. The official page wins wherever this copy differs. Official page
 - Flow: <https://m3.material.io/foundations/designing/flow>
 - Elements: <https://m3.material.io/foundations/designing/elements>
 
-Material Design 3 content by Google LLC, from the official pages above, under CC BY 4.0 (<https://creativecommons.org/licenses/by/4.0/>). Modified: converted to Markdown, without the site's chrome, images and baseline content, and with token values from tproc's store at its release ⟨2026-12-01_23-50-07⟩. This project isn't affiliated with, sponsored by or endorsed by Google. Page release 2026-11-19_06-20-01, pulled on 2026-12-02.
+Material Design 3 content by Google LLC, from the official pages above, under CC BY 4.0 (<https://creativecommons.org/licenses/by/4.0/>). Modified: converted to Markdown, without the site's chrome, images and baseline content, and with token values from tproc's store at its release ⟨2026-12-17_12-20-16⟩. This project isn't affiliated with, sponsored by or endorsed by Google. Page release 2026-12-17_12-20-16, pulled on 2026-12-30.
 
 Implement intuitive, accessible layouts, considering structure, color, and flow
 
@@ -18,9 +18,15 @@ Designing and implementing accessible product experiences involve a range of con
 
 The three stages described in these tabs help **translate a visual UI into a text-based, linear user experience that maps to code**. Color and contrast also support accessible navigation.
 
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
+
 #### Accessibility markup
 
 Accessibility markup is an integral part of creating documentation for design specs.
+
+<!-- m3-spec:cell {"share":2} -->
 
 ![Diagram of switches showing the Tab key changing the focus to the second switch and Space/Enter corresponding to changing the state of the switch.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flwj3q0f4-1.png?alt=media>) — 1352×600, `just m3-spec-images foundations/designing` → `.m3-spec-cache/images/foundations/designing/overview-1.png`
 
@@ -28,9 +34,17 @@ Accessibility markup is an integral part of creating documentation for design sp
 
 > 2. Switch in the off state with visible focus
 
+<!-- /m3-spec:row -->
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
+
 #### Implementing accessibility
 
 By using standard platform controls and semantic HTML (on the web), apps automatically contain the markup and code needed to work well with a platform’s assistive technology. Meeting each platform's accessibility standards and supporting its assistive technology (including shortcuts and structure) gives users an efficient experience.
+
+<!-- m3-spec:cell {"share":1} -->
 
 ![A dialog in a UI screen requesting user confirmation to discard calendar event](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flwj3qgpa-12.png?alt=media>) — 656×600, `just m3-spec-images foundations/designing` → `.m3-spec-cache/images/foundations/designing/overview-2.png`
 
@@ -38,11 +52,15 @@ By using standard platform controls and semantic HTML (on the web), apps automat
 
 Use native elements, such as the standard platform dialog
 
+<!-- m3-spec:cell {"share":1} -->
+
 ![A banner requesting user confirmation to discard a calendar event](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flwj3qva4-13.png?alt=media>) — 656×600, `just m3-spec-images foundations/designing` → `.m3-spec-cache/images/foundations/designing/overview-3.png`
 
 **Don't**
 
 Be wary of using non-standard elements, such as a non-standard platform dialog to perform a standard dialog task. It requires extra testing to work well with assistive technology.
+
+<!-- /m3-spec:row -->
 
 ## Color contrast
 
@@ -75,33 +93,61 @@ Some non-text elements, such as button containers, should meet a contrast ratio 
 
 [Learn more about color contrast for accessibility](../styles/color/system.md#how-the-system-works)
 
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
+
 Elements that are clustered with others, such as a group of buttons, require the user to distinguish each one from the group.
 
 These elements benefit from 3:1 contrast between themselves and the background.
+
+<!-- m3-spec:cell {"share":1} -->
 
 ![Two colors applied to button container and UI surface with contrast that fails 3:1 minimum.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm0qux0kv-2.png?alt=media>) — 656×748, `just m3-spec-images foundations/designing` → `.m3-spec-cache/images/foundations/designing/color-contrast-2.png`
 
 The contrast of the button container color against the background color is less than Material's required contrast of 3:1
 
+<!-- m3-spec:cell {"share":1} -->
+
 ![Two colors applied to button container and UI surface with contrast that passes 3:1 minimum.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm0qux3pf-3.png?alt=media>) — 656×748, `just m3-spec-images foundations/designing` → `.m3-spec-cache/images/foundations/designing/color-contrast-3.png`
 
 The container color exceeds Material's required minimum contrast of 3:1 against background color
 
+<!-- /m3-spec:row -->
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
+
 Elements that stand on their own and apart from other elements on the screen, such as a FAB, are already distinguishable to users because of their prominence. These elements don’t benefit from 3:1 contrast between themselves and the background.
+
+<!-- m3-spec:cell {"share":2} -->
 
 ![Two colors applied to the FAB container and UI surface that fail the minimum contrast of 3:1.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm0qux82l-4.png?alt=media>) — 1352×436, `just m3-spec-images foundations/designing` → `.m3-spec-cache/images/foundations/designing/color-contrast-4.png`
 
 Standalone components, such as FABs, don’t need to meet Material's minimum contrast of 3:1 between the container and background colors because of their prominence
 
+<!-- /m3-spec:row -->
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
+
 When placing components together in a cluster, use components or types of components that each achieve at least 3:1 contrast between themselves and the background.
+
+<!-- m3-spec:cell {"share":1} -->
 
 ![A cluster of three buttons with the same container color that fails the minimum contrast of 3:1 with the UI surface.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flwj3vo5t-5.png?alt=media>) — 656×588, `just m3-spec-images foundations/designing` → `.m3-spec-cache/images/foundations/designing/color-contrast-5.png`
 
 Each button's container color has less than Material's required minimum contrast of 3:1 against the UI background, leading to poor contrast support for users with low vision
 
+<!-- m3-spec:cell {"share":1} -->
+
 ![A cluster of three buttons with the same container color that passes the minimum contrast of 3:1 with the UI surface.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flwj3vxr1-6.png?alt=media>) — 656×588, `just m3-spec-images foundations/designing` → `.m3-spec-cache/images/foundations/designing/color-contrast-6.png`
 
 Each button's container color has contrast of at least 3:1 against the UI background, leading to better contrast support for users with low vision
+
+<!-- /m3-spec:row -->
 
 ## Structure
 
@@ -131,15 +177,23 @@ Every added button, image, and line of text increases the complexity of a UI. **
 - Place important actions at the top or bottom of the screen (reachable with shortcuts)
 - Place related items of a similar hierarchy next to each other
 
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
+
 #### Visual hierarchy
 
 To enable the screen reader to read out content in the intended order, it’s important for designers to collaborate with developers – both for writing out the HTML in the correct order, and understanding how screen readers will interpret designs.
 
 While CSS determines the layout and appearance of a page, screen readers rely on the top-down structure of HTML on any platform (mobile or web). This structure creates a map for the screen reader to follow when reading the content.
 
+<!-- m3-spec:cell {"share":1} -->
+
 ![Example of a mobile app using 4 content cards in a 2 by 2 grid. They reading order is top left, to top right, then bottom left, then bottom right.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flwj3y443-1.png?alt=media>) — 1004×960, `just m3-spec-images foundations/designing` → `.m3-spec-cache/images/foundations/designing/structure-1.png`
 
 An example of how content hierarchy in a screen can be identified in a logical reading order to optimize for the ways assistive tech, such as screen readers, may interpret information
+
+<!-- /m3-spec:row -->
 
 ### Web landmarks and headings
 
@@ -147,13 +201,21 @@ An example of how content hierarchy in a screen can be identified in a logical r
 
 Assistive technologies (AT) rely on clear, delineated structures to process page information, navigating primarily through the use of headings and landmarks. Many assistive technologies, such as screen readers, translate a design into a linear experience, which means that many users interact with content in hierarchical, predetermined order. Therefore, thinking through structural decisions in advance can improve the accessibility of a product.
 
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
+
 **For web only**: Landmarks and headings help assistive-technology users orient themselves to a web page and allow for easy navigation and traversal across large sections of a document or page.
 
 By **classifying and labeling sections of a page**, structural information that is conveyed visually through layout design can also be represented in code.
 
+<!-- m3-spec:cell {"share":2} -->
+
 ![Diagram of a website, showing different regions and their associated landmarks and headings.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flwj3ys8l-2.png?alt=media>) — 1352×800, `just m3-spec-images foundations/designing` → `.m3-spec-cache/images/foundations/designing/structure-2.png`
 
 Example of a page diagram mapping the areas for a UI in order to consider the relative landmarks and headings
+
+<!-- /m3-spec:row -->
 
 #### Identifying landmarks and headings
 
@@ -174,6 +236,10 @@ The eight landmark roles in the W3C ARIA guidelines include:
 7. **Region**: Content regions are important content blocks. They can be nested inside the “main” landmark. Regions should be labeled with names that make the purpose of that region clear.
 8. **Form**: Takes and stores user info.
 
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
+
 ##### **Add accessibility labels**
 
 Add **clear and specific labels** to any landmark roles that appear multiple times (regions or navigation typically). This will help users differentiate information.
@@ -182,9 +248,17 @@ Labels should be added to **all regions**, as well as any landmark where a label
 
 **Don't repeat the landmark role within a label**.
 
+<!-- m3-spec:cell {"share":2} -->
+
 ![Diagram labeling two regions with a navigation role with the labels primary and pagination](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flwj3z6py-3.png?alt=media>) — 1352×800, `just m3-spec-images foundations/designing` → `.m3-spec-cache/images/foundations/designing/structure-3.png`
 
 This layout has two areas assigned the navigation role. Each landmark should get a unique label to help users tell the difference between elements.
+
+<!-- /m3-spec:row -->
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
 
 ##### **2. Define headings**
 
@@ -195,9 +269,13 @@ Assistive technology users often navigate web pages with the help of headings. T
 - Map content on your pages to headings (H1–H6) in sequential order based on the hierarchy of your content
 - A single H1 for the page title is recommended
 
+<!-- m3-spec:cell {"share":2} -->
+
 ![Diagram labeling different headings](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flwj3znk9-4.png?alt=media>) — 1352×800, `just m3-spec-images foundations/designing` → `.m3-spec-cache/images/foundations/designing/structure-4.png`
 
 Example of headings marked up in code
+
+<!-- /m3-spec:row -->
 
 ##### **Consider hierarchy in addition to style**
 
@@ -207,9 +285,21 @@ Heading levels are informed by the layout's information architecture—the struc
 
 ### Target sizes
 
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
+
 Material Design’s target guidelines can help users who aren’t able to see the screen, or who have difficulty with small touch targets, to tap elements in your app.
 
+<!-- m3-spec:cell {"share":2} -->
+
 ![Target guidelines on buttons for easy accessibility.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flwj401i4-2.png?alt=media>) — 1352×600, `just m3-spec-images foundations/designing` → `.m3-spec-cache/images/foundations/designing/structure-5.png`
+
+<!-- /m3-spec:row -->
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
 
 #### Touch and pointer target sizes
 
@@ -219,6 +309,8 @@ For most platforms, consider making touch targets at least 48 x 48dp. A touch ta
 
 Note: iOS recommends 44 x 44dp targets.
 
+<!-- m3-spec:cell {"share":2} -->
+
 ![A row of four 24dp icons and one 40dp icon](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm0qv75bo-3-3p.png?alt=media>) — 1352×600, `just m3-spec-images foundations/designing` → `.m3-spec-cache/images/foundations/designing/structure-6.png`
 
 Icons: 24dp
@@ -227,19 +319,35 @@ Star icon: 40dp
 
 Touch target on both: 48dp
 
+<!-- /m3-spec:row -->
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
+
 #### Pointer targets
 
 Pointer targets are similar to touch targets, but are implemented by motion-tracking pointer devices such as a mouse or a stylus.
 
 Consider making pointer targets minimums 44 x 44dp.
 
+<!-- m3-spec:cell {"share":2} -->
+
 ![A row of four icon buttons in the bottom app bar.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm0qv7adh-5.png?alt=media>) — 1352×600, `just m3-spec-images foundations/designing` → `.m3-spec-cache/images/foundations/designing/structure-7.png`
 
 Recommended target size for pointers: 44dp
 
+<!-- /m3-spec:row -->
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
+
 #### Target spacing
 
 In most cases, targets separated by 8dp of space or more promote balanced information density and usability.
+
+<!-- m3-spec:cell {"share":2} -->
 
 ![Three icons in a row with 48dp touch target size and three icons in a row with 8dp padding between icons.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm0qv7efk-6.png?alt=media>) — 1352×600, `just m3-spec-images foundations/designing` → `.m3-spec-cache/images/foundations/designing/structure-8.png`
 
@@ -248,6 +356,8 @@ Two groups of icons showing their overall spacing and the spacing between each o
 Touch target size: 48dp
 
 Padding: 8dp
+
+<!-- /m3-spec:row -->
 
 ## Flow
 
@@ -270,15 +380,27 @@ Avoid adding more work for yourself by using **predefined tab ordering,** unless
 
 Group product use cases into primary and secondary user journeys. The priority of your use cases should influence the decisions you make about the priority of user flows.
 
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
+
 ##### **2. Define initial focus and component-level focus**
 
 Focus refers to which control is currently the active target of user interactions, such as mouse clicks or keyboard taps. Generally, the **tab** key moves focus between interactive elements.
 
 Define the **initial focus** when a user loads a screen, as well as initial focus for components with multiple interactive elements, like a complex card or a dialog.
 
+<!-- m3-spec:cell {"share":2} -->
+
 ![A Google home screen showing the initial focus on the search bar.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm0qvgj8o-5.png?alt=media>) — 1352×880, `just m3-spec-images foundations/designing` → `.m3-spec-cache/images/foundations/designing/flow-1.png`
 
 In the case of the Google homepage, even though there are links and buttons above and surrounding the search field on the page, it makes sense to put the user's initial focus on the element that supports the most common user goal
+
+<!-- /m3-spec:row -->
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
 
 Focus is particularly important when an element is activated by the user or the user changes context.
 
@@ -287,17 +409,33 @@ For example, when a dialog is triggered, check for the following:
 - Focus is set to the dialog component, likely to a specific interactive element within the dialog such as a text input field or edit button
 - When the user closes or cancels the dialog, focus returns to the interactive element that initiated the action
 
+<!-- m3-spec:cell {"share":2} -->
+
 ![Diagram showing changing points of focus as a user opens and closes a calendar card.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flwj43qm4-6.png?alt=media>) — 1352×800, `just m3-spec-images foundations/designing` → `.m3-spec-cache/images/foundations/designing/flow-2.png`
 
 1. Define initial focus and component-level focus
+
+<!-- /m3-spec:row -->
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
 
 ##### **3. Define any atypical key traversal through the page and components**
 
 Users should be able to complete the primary and secondary user journeys using tab, arrow keys, and other keyboard shortcuts.
 
+<!-- m3-spec:cell {"share":2} -->
+
 ![Card with three interactive elements in the top right corner.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flwj441r3-7.png?alt=media>) — 1352×800, `just m3-spec-images foundations/designing` → `.m3-spec-cache/images/foundations/designing/flow-3.png`
 
 Navigating the interactive elements on a card via tab
+
+<!-- /m3-spec:row -->
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
 
 **Tab** typically moves focus between interactive elements and is often used as primary navigation. **Tab +** **Shift** reverses direction.
 
@@ -305,12 +443,16 @@ Navigating the interactive elements on a card via tab
 
 **Enter** activates a link or button, or sends a form when a form item has focus.
 
+<!-- m3-spec:cell {"share":2} -->
+
 ![Diagram showing a group of three sub-elements, with navigation within the group assigned to arrow keys.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flwj44h3h-8.png?alt=media>) — 1352×1042, `just m3-spec-images foundations/designing` → `.m3-spec-cache/images/foundations/designing/flow-4.png`
 
 In the case of unique layouts and use cases, it can help to group a collection of interactive elements as one tab stop, and use arrow keys to traverse sub-elements
 
 1. Using Tab navigation to focus group
 2. Using arrrow key to traverse sub-elements
+
+<!-- /m3-spec:row -->
 
 ### Keyboard shortcuts
 
@@ -361,13 +503,25 @@ This article uses the general term accessibility label to refer to several diffe
 
 #### How to add labels
 
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
+
 ##### **1. Label elements**
 
 [Accessibility labels](content-design/alt-text.md) assist users who cannot rely on a product's visual interface. Thoughtful labels help make the text-based experience as usable as the visual experience. Labels should concisely describe an element's content, purpose and behavior.
 
+<!-- m3-spec:cell {"share":2} -->
+
 ![Diagram showing the labels and roles assigned to on-screen icon buttons.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm5r5d64m-9%20(1).png?alt=media>) — 1352×800, `just m3-spec-images foundations/designing` → `.m3-spec-cache/images/foundations/designing/elements-1.png`
 
 Example: The accessibility labels for these icons describe their purpose—NOT what the icon looks like (for example, "magnifying glass")
+
+<!-- /m3-spec:row -->
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
 
 ##### **2. Add labels for meaningful images and interactive elements**
 
@@ -377,11 +531,15 @@ Add labels to visuals that convey meaning or enhance content.
 
 This applies to infographics and other instructive images found in support docs.
 
+<!-- m3-spec:cell {"share":1} -->
+
 ![A microphone icon with the accessibility label "Voice Search."](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm5r5dvfi-10%20(1).png?alt=media>) — 656×600, `just m3-spec-images foundations/designing` → `.m3-spec-cache/images/foundations/designing/elements-2.png`
 
 **Do**
 
 The label “voice search” describes the user task (search) paired with the input method (voice)
+
+<!-- m3-spec:cell {"share":1} -->
 
 ![A microphone icon with the accessibility label "Microphone."](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flwj47jj9-11.png?alt=media>) — 656×600, `just m3-spec-images foundations/designing` → `.m3-spec-cache/images/foundations/designing/elements-3.png`
 
@@ -389,13 +547,27 @@ The label “voice search” describes the user task (search) paired with the in
 
 Don't include the element type (button, menu, etc.) in your label. This will automatically be added by assigning the element the proper role.
 
+<!-- /m3-spec:row -->
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":1} -->
+
 ##### **Hiding images**
 
 Decorative icons and images that don't enhance the experience for a visually-impaired user should be annotated as decorative in order to hide them in code.
 
+<!-- m3-spec:cell {"share":2} -->
+
 ![Group of icons in a menu collectively described by the accessibility label N/A Hide Images.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm5r5epn6-12.png?alt=media>) — 1352×800, `just m3-spec-images foundations/designing` → `.m3-spec-cache/images/foundations/designing/elements-4.png`
 
 Mark decorative visual elements to "hide"
+
+<!-- /m3-spec:row -->
+
+<!-- m3-spec:row -->
+
+<!-- m3-spec:cell {"share":2} -->
 
 ##### **3. Assign a role to interactive elements**
 
@@ -408,8 +580,12 @@ Assign ARIA roles (web) or component type (mobile) to communicate desired intera
 
 Defining an interactive element's category by assigning it a role helps users of assistive technology establish expectations for how to interact with that element and anticipate what is likely to happen upon interaction.
 
+<!-- m3-spec:cell {"share":1} -->
+
 ![Element with the label "Got it button" and the role "Button."](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flwkb4332-13.png?alt=media>) — 656×600, `just m3-spec-images foundations/designing` → `.m3-spec-cache/images/foundations/designing/elements-5.png`
 
 **Don't**
 
 Don't include the control type in the label. Screen readers automatically add the control, so you’d be having it repeat (for example, “Got it button button”).
+
+<!-- /m3-spec:row -->

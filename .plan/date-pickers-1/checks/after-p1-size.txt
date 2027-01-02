@@ -1,0 +1,5 @@
+text field: 11.97 kB
+the field as P1: 17.86 kB
+the one-date dialog: 19.17 kB
+the field with the dialog: 21.62 kB
+text field and dialog: 19.20 kB

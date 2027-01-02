@@ -1,0 +1,5 @@
+probes/weights.ts.txt. Read 2026-12-30 in the build of `5d4b3e77d` (its last change of the site is `865257555`), served by probes/serve.ts.txt.
+
+mx-link-card 5891 mx-link-icon-button 22288
+Buttons spec page 545253 gzip 54214 with two cards and the button 579323 gzip 57110
+component pages 32 windows with Playground median 2.7 max 5.5 | with the longest section median 7.6 max 33.3

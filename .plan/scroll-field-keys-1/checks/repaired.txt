@@ -1,0 +1,29 @@
+# probes/quick-keys.ts and probes/glide-keys.ts in Firefox, 2027-01-01, on 12 cores. Right runs of each series, and
+# each wrong one. One browser at a time, and no load added. The load is /proc/loadavg at the start and the end of a run.
+
+Before the repair, 863362209:
+  load 7.99-9.57: keys: arrows 17/20 [value 48, 67 events; value 50, 65 events; value 48, 68 events]; keys: page 19/20 [value 50, 45 events]; keys: unreported 10/10
+  load 9.57-13.09: glide: glide-ArrowDown 20/20; glide: glide-ArrowUp 20/20; glide: glide-PageUp 19/20 [i42 i45 i35 c35 i47 i46 i45 i43 i41 i40 i39 i38 i37 i36 i35 c35]; glide: long-glide-ArrowUp 20/20
+
+The repaired source, 1da54d4dc, the first time:
+  load 77.70-40.77: keys: arrows 20/20; keys: page 20/20; keys: unreported 10/10
+  load 40.77-31.38: glide: glide-ArrowDown 20/20; glide: glide-ArrowUp 20/20; glide: glide-PageUp 20/20; glide: long-glide-ArrowUp 20/20
+
+The repaired source, the second time:
+  load 31.38-37.03: keys: arrows 20/20; keys: page 20/20; keys: unreported 10/10
+  load 34.18-36.42: glide: glide-ArrowDown 20/20; glide: glide-ArrowUp 20/20; glide: glide-PageUp 20/20; glide: long-glide-ArrowUp 20/20
+
+# The rows of "Many quick keys" and "A key while the field still scrolls", with the page's main thread blocked for
+# 260ms in every 600ms, which a `beforeEach` of a copy of the file did:
+#   const id = setInterval(() => {
+#     const t = performance.now();
+#     while (performance.now() - t < 260) {}
+#   }, 600);
+#   onTestFinished(() => clearInterval(id));
+chromium: 11 of 11 rows in 6 of 6 runs; webkit: 11 of 11 in 3 of 3; firefox: 11 of 11 in 3 of 3
+# Before that, when three of the rows also read the number's size: firefox 4 of 4 runs, chromium 1 of 4. The size was
+# 56.9 for 57, because the number still grew. Nothing else differed. The rows don't read it any more.
+
+# Suites on the repaired source:
+chromium, tests/scroll-field: 379 passed
+firefox, scroll-field-scrolling.browser.test.ts: 127 passed, 22 skipped

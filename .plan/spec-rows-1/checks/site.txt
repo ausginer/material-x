@@ -1,0 +1,115 @@
+The site's rows of witnesses 5 to 13, tests/rows/spec-rendering.node.test.ts, 2026-12-30.
+
+Each build ran as `astro build --force`. Without the flag, Astro reuses the
+Markdown that it rendered before (node_modules/.astro/data-store.json), and a
+change of src/spec/markdown.ts doesn't show in the pages.
+
+The engines, one at a time, on one build:
+  Chromium 49 of 49, Firefox 49 of 49, WebKit 49 of 49.
+  WebKit draws an image whose request failed as high as its alt text's line,
+  whatever its width and height are. An image that loads, or that is still on
+  its way, keeps its ratio there. The rows serve a file of each image's size.
+
+The mutations, each on its own build, with the rows that failed. They ran in
+Chromium except the last two. The row that reads the fixture's copy ("no other
+paragraph as a label") is left out where only that copy's build was stale:
+- marks dropped with the other comments:
+    should draw each row of the copy as its cells, with their shares and their blocks, in order
+    should draw each image and video of the copy in its place, at its cell’s width and its file’s ratio, with its attributes
+    should draw a row of 1+2 side by side as Material does, in a window of 1440px
+    should draw a row of 1+2 side by side as Material does, in a window of 2560px
+    should draw a row of 2+1 side by side as Material does, in a window of 1440px
+    should draw a row of 2+1 side by side as Material does, in a window of 2560px
+    should draw a row of 1+1 side by side as Material does, in a window of 1440px
+    should draw a row of 1+1 side by side as Material does, in a window of 2560px
+    should draw a row of 1+1+1 side by side as Material does, in a window of 1440px
+    should draw a row of 1+1+1 side by side as Material does, in a window of 2560px
+    should draw the cells one under another, each as wide as the article, in a window of 1024px
+    should draw the cells one under another, each as wide as the article, in a window of 599px
+    should draw each label's line under its image or video and as wide as it, with its colors' contrast, in the light scheme and a window of 1440px
+    should draw each label's line under its image or video and as wide as it, with its colors' contrast, in the light scheme and a window of 2560px
+    should draw each label's line under its image or video and as wide as it, with its colors' contrast, in the dark scheme and a window of 1440px
+    should draw each label's line under its image or video and as wide as it, with its colors' contrast, in the dark scheme and a window of 2560px
+- the density of RD-282 kept:
+    should draw each image and video of the copy in its place, at its cell’s width and its file’s ratio, with its attributes
+- a bold Do anywhere is a label:
+    should draw no other paragraph as a label
+- a label only after an image:
+    should draw the paragraph of a bold Do, Don’t or Caution after an image or a video as its label
+    should draw each label's line under its image or video and as wide as it, with its colors' contrast, in the light scheme and a window of 1440px
+    should draw each label's line under its image or video and as wide as it, with its colors' contrast, in the light scheme and a window of 2560px
+    should draw each label's line under its image or video and as wide as it, with its colors' contrast, in the dark scheme and a window of 1440px
+    should draw each label's line under its image or video and as wide as it, with its colors' contrast, in the dark scheme and a window of 2560px
+- preload="metadata":
+    should draw each image and video of the copy in its place, at its cell’s width and its file’s ratio, with its attributes
+    should request nothing from a video before the reader plays it, and then with no referrer
+- autoplay added:
+    should draw each image and video of the copy in its place, at its cell’s width and its file’s ratio, with its attributes
+    should request nothing from a video before the reader plays it, and then with no referrer
+- no referrer policy on the page:
+    should give each spec page the referrer policy no-referrer
+    should request nothing from a video before the reader plays it, and then with no referrer
+- the shares of the row less its gaps:
+    should draw a row of 1+2 side by side as Material does, in a window of 1440px
+    should draw a row of 1+2 side by side as Material does, in a window of 2560px
+    should draw a row of 2+1 side by side as Material does, in a window of 1440px
+    should draw a row of 2+1 side by side as Material does, in a window of 2560px
+- the choice made by the window's width at 1,000px:
+    should draw the cells one under another, each as wide as the article, in a window of 1024px
+- Chromium's dark box over an unplayed video kept:
+    should show the light surface in the box of a video that the reader hasn’t played, in the dark scheme
+- an image's height kept from its attribute:
+    should draw no image or video wider than the article or 1024px in a window of 599px, each keeping its ratio
+- preload left out, firefox:
+    should draw each image and video of the copy in its place, at its cell’s width and its file’s ratio, with its attributes
+    should request nothing from a video before the reader plays it, and then with no referrer
+- preload left out, webkit:
+    should draw each image and video of the copy in its place, at its cell’s width and its file’s ratio, with its attributes
+    should request nothing from a video before the reader plays it, and then with no referrer
+
+The article's height at 1,440 x 1,000, in CSS pixels, with Material's images
+from the network as the page loads them:
+                      Cards    Buttons
+  Chromium            37,289   50,462
+  Firefox             37,293   50,468
+  WebKit              37,287   50,460
+
+The search's index holds a video's alt text. On the built site in Chromium,
+each of these phrases finds components/cards by its video:
+  "A set of 4 cards in a grid."
+  "3 cards in vertical list."
+  "3 event reservation cards in a horizontal row."
+
+The black box of a video before it plays (RD-283's amendment of 2026-12-30),
+the same file on one build, one engine at a time:
+  Chromium 50 of 50, Firefox 50 of 50, WebKit 50 of 50.
+The row on the light surface in a video's box is now the two rows "should draw
+a black box with the browser's controls ...", one for each scheme.
+
+The first video of components/cards at 1,440px, 676 x 438, in both schemes. The
+lines 16 to 60 of the box, and its pixels with each channel at 200 or more:
+  Chromium   rgb(0, 0, 0)      115
+  Firefox    rgb(0, 0, 0)      708
+  WebKit     rgb(0, 0, 0)      576
+Without the rule on Chromium's controls, Chromium's lines are rgb(51, 51, 51) in
+both schemes, so the rule stays. Firefox and WebKit don't need it.
+
+The mutations, each on its own build, run with the rows of witness 12 and the
+row on an image's surface, in Chromium, Firefox and WebKit. "Both schemes" is
+the row for the light scheme and the row for the dark one:
+- the video on the light surface: the black box, both schemes, in each engine
+- no background on the video: the black box, both schemes, in each engine
+- Chromium's dark box kept: the black box, both schemes, in Chromium only
+- controls left out: the black box, both schemes, in each engine
+- an image on the black box: the image's light surface, both schemes, in each
+  engine
+- preload left out: the request before the video plays, in each engine, and the
+  black box, both schemes, in Firefox
+- no referrer policy on the page: the request's referrer, in each engine
+
+After the merge of the base at 0f936a645, with #1270, the same file on one build:
+  Chromium 51 of 51, Firefox 51 of 51, WebKit 51 of 51.
+The new row is the base's "should draw an image without a size at another
+address as its alt text, with no picture". On the merge alone it failed in
+Chromium, because the copy's note stayed after the alt text. The paragraph's
+visitor in src/spec/markdown.ts now drops that note.

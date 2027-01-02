@@ -1,0 +1,53 @@
+Read 2026-12-30 by the architect, with probes/material.mjs.txt and probes/labels.mjs.txt, in Chromium, on
+m3.material.io and on the site's live page of components/cards. Each page was loaded at 1920x1000 and scrolled to its
+end, and the window then resized.
+
+Material's rows, components/buttons, Guidelines tab. "content" is its widest image, which is a whole cell.
+   412: content 364px; image tops shared with another image: 0; 656px files drawn at 364; 1352px at 364; 1004px at 364
+   600: content 552px; image tops shared with another image: 0; 656px files drawn at 552; 1352px at 552; 1004px at 552
+   700: content 620px; image tops shared with another image: 0; 656px files drawn at 620; 1352px at 620; 1004px at 620
+   768: content 688px; image tops shared with another image: 0; 656px files drawn at 688; 1352px at 688; 1004px at 688
+   800: content 720px; image tops shared with another image: 0; 656px files drawn at 720; 1352px at 720; 1004px at 720
+   840: content 760px; image tops shared with another image: 0; 656px files drawn at 760; 1352px at 760; 1004px at 760
+   900: content 820px; image tops shared with another image: 0; 656px files drawn at 820; 1352px at 820; 1004px at 820
+   960: content 880px; image tops shared with another image: 0; 656px files drawn at 880; 1352px at 880; 1004px at 880
+  1024: content 760px; image tops shared with another image: 7; 656px files drawn at 240; 1352px at 240,500; 1004px at 370
+  1280: content 1016px; image tops shared with another image: 7; 656px files drawn at 325; 1352px at 325,671; 1004px at 498
+  1440: content 944px; image tops shared with another image: 7; 656px files drawn at 301; 1352px at 301,623; 1004px at 462
+  1920: content 1024px; image tops shared with another image: 7; 656px files drawn at 328; 1352px at 328,676; 1004px at 502
+
+components/cards, Guidelines tab:
+   412: content 364px; shared tops 0; 656px at 364; 1352px at 364
+   600: content 552px; shared tops 0; 656px at 552; 1352px at 552
+   700: content 620px; shared tops 0; 656px at 620; 1352px at 620
+   768: content 688px; shared tops 0; 656px at 688; 1352px at 688
+   800: content 720px; shared tops 0; 656px at 720; 1352px at 720
+   840: content 760px; shared tops 0; 656px at 760; 1352px at 760
+   900: content 820px; shared tops 0; 656px at 820; 1352px at 820
+   960: content 880px; shared tops 0; 656px at 880; 1352px at 880
+  1024: content 760px; shared tops 6; 656px at 240; 1352px at 500
+  1280: content 1016px; shared tops 6; 656px at 325; 1352px at 671
+  1440: content 944px; shared tops 6; 656px at 301; 1352px at 623
+  1920: content 1024px; shared tops 6; 656px at 328; 1352px at 676
+
+- A row's cells are share / sum * (content + 20) - 20 wide at every window that draws rows: 240, 370 and 500 of 760;
+  301, 462 and 623 of 944; 325, 498 and 671 of 1016; 328, 502 and 676 of 1024.
+- Material draws its rows at a window of 1024px and wider, where its content is 760px or more, and its cells one under
+  another at 960px and narrower, where its content is 880px or less: it chooses by the window, beside its navigation,
+  and not by the content's width.
+- One under another, every image is as wide as the content, also a 656px file at 880px.
+- An image fills its cell's width in every window.
+
+Material's videos (both pages, 2 and 15): preload=auto, autoplay, loop, muted, playsinline, no controls, tabindex=0,
+aria-label = the copy's alt text, a width of the cell and the file's ratio, and a button of Material's own beside each.
+None has a poster.
+
+Material's labels (probes/labels2.mjs.txt, 1440x1000, Buttons, Guidelines): a bar under the image or video, 4px under
+it, as wide as it, 36px high, with 8px of padding and corners of 2px above and 16px below; in it an icon of 20px and
+the word, 14px, weight 500. Fill and text:
+  Do       #34be4d, #11371d, icon check
+  Don't    #ff6240, #490909, icon close
+  Caution  #ffce22, #3a2900, icon priority_high (drawn as "!")
+The dark theme has nearly the same fills (#36c450 and #ff6e4e) and the same text colors.
+
+The site's article, components/cards, at each window width: 360: 312, 412: 364, 600: 456, 700: 556, 768: 624, 840: 424, 900: 484, 1024: 608, 1200: 784, 1280: 864, 1440: 1024, 1600: 832, 1920: 1152, 2560: 1792.

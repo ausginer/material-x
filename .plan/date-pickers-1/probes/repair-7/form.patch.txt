@@ -1,0 +1,85 @@
+diff --git a/packages/material-x/src/date-picker/hooks/useScrollPool.ts b/packages/material-x/src/date-picker/hooks/useScrollPool.ts
+index ec1b6b326..dd4bf4b6b 100644
+--- a/packages/material-x/src/date-picker/hooks/useScrollPool.ts
++++ b/packages/material-x/src/date-picker/hooks/useScrollPool.ts
+@@ -101,6 +101,8 @@ export function useScrollPool(
+    * place that isn't the target's, which can take the focus away.
+    */
+   let isFocusLost = false;
++  /** The direction that the rows were placed for. */
++  let isRTL = host.matches(':dir(rtl)');
+ 
+   const getPosition = () =>
+     Math.abs(horizontal ? scroller.scrollLeft : scroller.scrollTop) / rowSize;
+@@ -202,7 +204,15 @@ export function useScrollPool(
+   const settle = () => {
+     // The end of the touch starts the time again, and so does the next drawing
+     // of a container that isn't drawn, which has no position.
+-    if (isTouched || !scroller.clientHeight) {
++    if (isTouched) {
++      return;
++    }
++
++    if (!scroller.clientHeight) {
++      if (isDrawn) {
++        watch();
++      }
++
+       return;
+     }
+ 
+@@ -256,6 +266,13 @@ export function useScrollPool(
+ 
+     watch();
+     sentFrom = NaN;
++
++    if (horizontal && isRTL !== host.matches(':dir(rtl)')) {
++      isRTL = !isRTL;
++      scrollTo(target ?? shown, 'instant');
++      return;
++    }
++
+     const position = getPosition();
+     const row = horizontal ? Math.round(position) : Math.floor(position + 0.01);
+     const hadFocus = hasFocus();
+@@ -298,7 +315,9 @@ export function useScrollPool(
+   );
+ 
+   const releaseTouch = ({ touches }: TouchEvent) => {
+-    isTouched = touches.length > 0;
++    isTouched = [...touches].some(({ target }) =>
++      scroller.contains(target as Node),
++    );
+     watch();
+   };
+   scroller.addEventListener('touchend', releaseTouch);
+diff --git a/packages/material-x/src/date-picker/styles/main.styles.css b/packages/material-x/src/date-picker/styles/main.styles.css
+index 3b10fe2b8..e9df84596 100644
+--- a/packages/material-x/src/date-picker/styles/main.styles.css
++++ b/packages/material-x/src/date-picker/styles/main.styles.css
+@@ -204,7 +204,6 @@
+   /* `MONTH_DISTANCE` of `useDateDialog`. */
+   --_month-distance: 360px;
+ 
+-  container-type: inline-size;
+   justify-self: center;
+   inline-size: 100%;
+   max-inline-size: var(--_month-distance);
+@@ -220,7 +219,7 @@
+ 
+   .track {
+     block-size: 100%;
+-    inline-size: calc((var(--_rows) - 1) * var(--_month-distance) + 100cqi);
++    inline-size: calc((var(--_rows) - 1) * var(--_month-distance) + 100%);
+   }
+ }
+ 
+@@ -229,7 +228,7 @@
+   inset-block: 0;
+   inset-inline-start: calc(var(--_row) * var(--_month-distance));
+   box-sizing: border-box;
+-  inline-size: 100cqi;
++  inline-size: calc(100% - (var(--_rows) - 1) * var(--_month-distance));
+   padding-inline: 12px;
+   scroll-snap-align: start;
+ }

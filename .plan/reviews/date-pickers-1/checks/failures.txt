@@ -1,0 +1,145 @@
+## firefox
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |browser/firefox (firefox)| tests/date-picker/modal-date-picker-calendar.browser.test.ts:97 > mx-modal-date-picker months > should change the month at once under reduced motion
+AssertionError: expected [ Array(2) ] to deeply equal [ 'September 2025', 26 ]
+
+- Expected
++ Received
+
+  [
+    "September 2025",
+-   26,
++   26.033340454101562,
+  ]
+
+ ❯ tests/date-picker/modal-date-picker-calendar.browser.test.ts:107:28
+    105|       await setReducedMotion(false);
+    106|
+    107|       expect([name, left]).toEqual([
+       |                            ^
+    108|         'September 2025',
+    109|         part(picker, '.months').getBoundingClientRect().left,
+
+
+Trace:
+  step   locator         start  duration  location
+  hover  locator('div')   +2ms     109ms  tests/support/browser-setup.ts:77:19
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |browser/firefox (firefox)| tests/date-picker/modal-date-picker.browser.test.ts:825 > mx-modal-date-picker outside the page (DP-49) > should stay as it is through a moveBefore() that keeps it shown, and close otherwise
+AssertionError: expected [ false, false, [ 'close' ] ] to deeply equal [ true, true, [] ]
+
+- Expected
++ Received
+
+  [
+-   true,
+-   true,
+-   [],
++   false,
++   false,
++   [
++     "close",
++   ],
+  ]
+
+ ❯ tests/date-picker/modal-date-picker.browser.test.ts:839:65
+    837|       await nextFrame();
+    838|
+    839|       expect([picker.host.open, hasBox(picker), picker.events]).toEqua…
+       |                                                                 ^
+    840|         kept,
+    841|         kept,
+
+
+Trace:
+  step   locator         start  duration  location
+  hover  locator('div')   +1ms     146ms  tests/support/browser-setup.ts:77:19
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  2 failed | 7 passed | 1 skipped (10)
+      Tests  2 failed | 668 passed | 172 skipped (842)
+   Start at  00:07:16
+   Duration  264.06s (tests 87%, import 10%, worker 2%, setup 1%)
+
+error: recipe `test` failed on line 73 with exit code 1
+## webkit
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |browser/webkit (webkit)| tests/traits-baseline.browser.test.ts:311 > should keep the runtime shape of every element
+Error: Snapshot `should keep the runtime shape of every element 1` mismatched
+
+- Expected
++ Received
+
+@@ -5337,14 +5337,14 @@
+        },
+        {
+          "name": "value",
+          "property": {
+            "1": {
+-             "error": "TypeError: date.withCalendar is not a function"
++             "error": "TypeError: date.withCalendar is not a function. (In 'date.withCalendar(\"iso8601\")', 'date.withCalendar' is undefined)"
+            },
+            "true": {
+-             "error": "TypeError: date.withCalendar is not a function"
++             "error": "TypeError: date.withCalendar is not a function. (In 'date.withCalendar(\"iso8601\")', 'date.withCalendar' is undefined)"
+            },
+            "false": null,
+            "\"x\"": null,
+            "null": null
+          },
+@@ -5357,14 +5357,14 @@
+        },
+        {
+          "name": "min",
+          "property": {
+            "1": {
+-             "error": "TypeError: date.withCalendar is not a function"
++             "error": "TypeError: date.withCalendar is not a function. (In 'date.withCalendar(\"iso8601\")', 'date.withCalendar' is undefined)"
+            },
+            "true": {
+-             "error": "TypeError: date.withCalendar is not a function"
++             "error": "TypeError: date.withCalendar is not a function. (In 'date.withCalendar(\"iso8601\")', 'date.withCalendar' is undefined)"
+            },
+            "false": null,
+            "\"x\"": null,
+            "null": null
+          },
+@@ -5377,14 +5377,14 @@
+        },
+        {
+          "name": "max",
+          "property": {
+            "1": {
+-             "error": "TypeError: date.withCalendar is not a function"
++             "error": "TypeError: date.withCalendar is not a function. (In 'date.withCalendar(\"iso8601\")', 'date.withCalendar' is undefined)"
+            },
+            "true": {
+-             "error": "TypeError: date.withCalendar is not a function"
++             "error": "TypeError: date.withCalendar is not a function. (In 'date.withCalendar(\"iso8601\")', 'date.withCalendar' is undefined)"
+            },
+            "false": null,
+            "\"x\"": null,
+            "null": null
+          },
+
+
+Trace:
+  step   locator         start  duration  location
+  hover  locator('div')  +26ms     220ms  tests/support/browser-setup.ts:77:19
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+  Snapshots  1 failed
+ Test Files  1 failed | 8 passed | 1 skipped (10)
+      Tests  1 failed | 667 passed | 174 skipped (842)
+   Start at  00:11:46
+   Duration  174.60s (tests 87%, import 9%, worker 3%, setup 1%)
+
+error: recipe `test` failed on line 73 with exit code 1

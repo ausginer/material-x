@@ -1,0 +1,23 @@
+The rows at 88ff3abef, unmutated, on one build, one engine at a time, on a machine that other sessions kept busy.
+Files: components, highlight, spec-rendering, code-card and narrow-code, each .node.test.ts in packages/site/tests/rows/.
+
+== chromium rows
+      Tests  493 passed (493)
+   Duration  839.13s (tests 98%, import 1%)
+ Test Files  5 passed (5)
+== firefox rows
+      Tests  491 passed | 2 skipped (493)
+   Duration  1855.72s (tests 99%, import 1%)
+ Test Files  5 passed (5)
+== webkit rows
+      Tests  3 failed | 488 passed | 2 skipped (493)
+   Duration  1911.55s (tests 99%, import 1%)
+ FAIL  |rows/webkit| tests/rows/components.node.test.ts:1588 > CC4: the section bar > should draw as selected only the tab of the section shown in each frame of a load of #accessibility-title that arrives in parts, with the script served
+ FAIL  |rows/webkit| tests/rows/spec-rendering.node.test.ts:1303 > Rows, images, videos and labels in the browser (repo:RD-283) > should draw each label's line under its image or video and as wide as it, with its colors' contrast, in the light scheme and a window of 1440px
+ FAIL  |rows/webkit| tests/rows/spec-rendering.node.test.ts:1670 > Token names (repo:RD-289) > in the browser > should draw the set's part in the outline color, at 4.2:1 or more and less than the rest, in both schemes of each theme of the picker
+ Test Files  2 failed | 3 passed (5)
+AssertionError: expected false to be true // Object.is equality
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+The three rows that failed in WebKit, repeated in WebKit alone:
+Tests  3 passed | 331 skipped (334)

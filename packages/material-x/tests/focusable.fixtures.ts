@@ -15,10 +15,8 @@ import '../src/card/link-card.ts';
 import '../src/carousel/carousel-button-item.ts';
 import '../src/carousel/carousel-link-item.ts';
 import '../src/checkbox/checkbox.ts';
-import '../src/chip/assist-chip.ts';
 import '../src/chip/filter-chip.ts';
 import '../src/chip/input-chip.ts';
-import '../src/chip/suggestion-chip.ts';
 import '../src/fab/fab.ts';
 import '../src/fab/link-fab.ts';
 import '../src/fab-menu/fab-menu.ts';
@@ -126,9 +124,7 @@ export const PRESSABLE: readonly Focusable[] = [
     'mx-carousel-link-item',
     '<mx-carousel-link-item href="#" style="block-size: 80px">Label</mx-carousel-link-item>',
   ],
-  ['mx-assist-chip', '<mx-assist-chip>Label</mx-assist-chip>'],
   ['mx-filter-chip', '<mx-filter-chip>Label</mx-filter-chip>'],
-  ['mx-suggestion-chip', '<mx-suggestion-chip>Label</mx-suggestion-chip>'],
   [
     'mx-input-chip',
     '<mx-input-chip removelabel="Remove">Label</mx-input-chip>',

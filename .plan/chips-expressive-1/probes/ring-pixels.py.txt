@@ -1,0 +1,32 @@
+
+import zlib,struct,sys
+def load(p):
+    d=open(p,'rb').read();i=8;z=b''
+    while i<len(d):
+        n,=struct.unpack('>I',d[i:i+4]);t=d[i+4:i+8];b=d[i+8:i+8+n];i+=12+n
+        if t==b'IHDR': w,h,bd,ct=struct.unpack('>IIBB',b[:10]);il=b[12]
+        elif t==b'PLTE': pal=b
+        elif t==b'IDAT': z+=b
+    assert bd==8 and il==0,(bd,il)
+    c={0:1,2:3,3:1,4:2,6:4}[ct];r=zlib.decompress(z);s=w*c;prev=bytearray(s);out=[]
+    for y in range(h):
+        f=r[y*(s+1)];l=bytearray(r[y*(s+1)+1:(y+1)*(s+1)])
+        for x in range(s):
+            a=l[x-c] if x>=c else 0;u=prev[x];ul=prev[x-c] if x>=c else 0
+            if f==1:v=a
+            elif f==2:v=u
+            elif f==3:v=(a+u)//2
+            elif f==4:
+                p=a+u-ul;pa,pb,pc=abs(p-a),abs(p-u),abs(p-ul);v=a if pa<=pb and pa<=pc else u if pb<=pc else ul
+            else:v=0
+            l[x]=(l[x]+v)&255
+        out.append(l);prev=l
+    def px(x,y):
+        q=out[y][x*c:x*c+c]
+        return tuple(pal[q[0]*3:q[0]*3+3]) if ct==3 else tuple(q[:3])
+    return w,h,px
+p,x0,x1,*ys=sys.argv[1:]
+w,h,px=load(p)
+print(p.split('/')[-1],w,h)
+for y in map(int,ys):
+    print(y,' '.join('%d:%02x%02x%02x'%((x,)+px(x,y)) for x in range(int(x0),int(x1))))

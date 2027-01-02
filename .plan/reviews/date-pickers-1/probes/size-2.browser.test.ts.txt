@@ -1,0 +1,74 @@
+import { it, expect } from 'vitest';
+import { commands, page, server, userEvent } from 'vitest/browser';
+import { nextFrame } from '../browser.ts';
+import { LOW, PHONE, createPicker, monthName, nativeButton, open, openPicker, part, shownMonth, finish, hasBox, valueOf } from './modal-date-picker.fixtures.ts';
+const frames = async (n: number) => { for (let i = 0; i < n; i += 1) await nextFrame(); };
+const V = { value: '2025-08-17' };
+const r2 = (n: number) => Math.round(n * 100) / 100;
+const off = (p: any) => r2(shownMonth(p).getBoundingClientRect().left - part(p, '.months').getBoundingClientRect().left);
+const frame = () => window.frameElement as HTMLElement;
+const setSize = (w: number, h: number) => { frame().style.width = w + 'px'; frame().style.height = h + 'px'; };
+const inView = (p: any) => { const s = part(p, '.months').getBoundingClientRect(); return [...part(p, '.months').querySelectorAll('.month')].filter((m) => { const b = m.getBoundingClientRect(); return b.right > s.left + 1 && b.left < s.right - 1; }).map((m) => (m.ariaLabel ?? '?') + ((m as HTMLElement).inert ? '(inert)' : '')).join('+') || 'none'; };
+{
+  let out: unknown[] = [];
+  const errs: string[] = [];
+  addEventListener('error', (e) => { errs.push(e.message); e.preventDefault(); });
+  const say = (...x: unknown[]) => { out.push(x); };
+  let k = 0;
+  const step = (name: string, f: () => Promise<void>) => { k += 1; it(k + ' ' + name, async () => { out = []; try { await f(); } catch (e) { say(name, 'THROWN', String(e).slice(0, 300)); } if (errs.length) say(name, 'ERRORS', errs.splice(0)); document.querySelectorAll('mx-modal-date-picker').forEach((h) => h.remove()); document.querySelectorAll('button').forEach((h) => h.remove()); if (frame()) frame().style.cssText = css0; expect(0, 'PROBE ' + out.map((l) => JSON.stringify(l)).join('\n')).toBe(1); }, 25000); };
+  const css0 = frame().style.cssText;
+  const watch = async (p: any, n = 90) => { const seen: string[] = []; for (let i = 0; i < n; i += 1) { await nextFrame(); const v = inView(p); if (seen.at(-1) !== v) seen.push(v); } return seen; };
+
+  // a calendar of a fractional width
+  for (const w of ['320.4px', '341.5px', '300.75px', '320px']) step('fraction ' + w, async () => {
+    const st = document.createElement('style'); st.textContent = 'mx-modal-date-picker::part(impl){inline-size:' + w + '}'; document.head.append(st);
+    const p = await openPicker({ attributes: V, window: PHONE }); await frames(30);
+    const a = [monthName(p), off(p), inView(p)];
+    nativeButton(p, '.next').click(); await frames(120);
+    say('fraction', w, part(p, '.months').clientWidth, part(p, '.months').getBoundingClientRect().width, 'opened', a, 'after next', monthName(p), off(p), inView(p)); st.remove();
+  });
+  for (const z of ['1.1', '1.25', '1.5']) step('zoom ' + z, async () => {
+    document.documentElement.style.zoom = z;
+    try { const p = await openPicker({ attributes: V, window: [360, 780] }); await frames(30);
+    const a = [monthName(p), off(p), inView(p)];
+    nativeButton(p, '.next').click(); await frames(120);
+    say('zoom', z, part(p, '.months').clientWidth, part(p, '.months').getBoundingClientRect().width, 'opened', a, 'after next', monthName(p), off(p), inView(p)); } finally { document.documentElement.style.zoom = ''; }
+  });
+
+  for (const dir of ['ltr', 'rtl']) for (const [n, from, to] of [['on its side', PHONE, LOW], ['upright', LOW, PHONE], ['lower', LOW, [871, 331]]] as const) {
+    const start = async (attrs = {}) => { const p = await openPicker({ attributes: { ...V, dir, ...attrs }, window: from }); await frames(3); return p; };
+    step('next', async () => { const p = await start(); nativeButton(p, '.next').click(); await frames(3); setSize(...to); const s = await watch(p); say(dir, n, 'next', monthName(p), off(p), s, part(p, '.months').className); });
+    step('3 next', async () => { const p = await start(); for (let i = 0; i < 3; i += 1) nativeButton(p, '.next').click(); await frames(3); setSize(...to); const s = await watch(p); say(dir, n, 'three presses of next', monthName(p), off(p), s, part(p, '.months').className); });
+    step('PageDown', async () => { const p = await start(); await userEvent.keyboard('{PageDown}'); setSize(...to); const s = await watch(p); say(dir, n, 'PageDown', monthName(p), off(p), s, (p.host.shadowRoot!.activeElement as any)?.ariaLabel); });
+    step('wheel', async () => { const p = await start(); const sc = part(p, '.months'); await userEvent.wheel(sc, { delta: { x: (dir === 'rtl' ? -1 : 1) * sc.clientWidth * 0.8 } }); await frames(1); setSize(...to); const s = await watch(p); say(dir, n, 'wheel 0.8', monthName(p), off(p), s); });
+    step('next, wheel down', async () => { const p = await start(); const sc = part(p, '.months'); nativeButton(p, '.next').click(); await userEvent.wheel(sc, { delta: { y: 60 } }); setSize(...to); const s = await watch(p); say(dir, n, 'next, then a wheel down', monthName(p), off(p), s, part(p, '.months').className); });
+    if (server.browser === 'chromium') {
+      const sg = dir === 'rtl' ? -1 : 1;
+      const drag = async (p: any, a: number, b: number, k = 8) => { const x = part(p, '.months').getBoundingClientRect(); for (let i = 1; i <= k; i += 1) { const q = a + ((b - a) * i) / k; await commands.touch('touchMove', [dir === 'rtl' ? x.left + 15 + q * x.width : x.right - 15 - q * x.width, x.top + 150]); await nextFrame(); } };
+      const down = async (p: any) => { const x = part(p, '.months').getBoundingClientRect(); await commands.touch('touchStart', [dir === 'rtl' ? x.left + 15 : x.right - 15, x.top + 150]); };
+      step('finger left', async () => { const p = await start(); await down(p); await drag(p, 0, 0.6); await commands.touch('touchEnd'); await frames(1); setSize(...to); const s = await watch(p); say(dir, n, 'a finger that left at 0.6', monthName(p), off(p), s); });
+      step('fling', async () => { const p = await start(); await down(p); await drag(p, 0, 0.35, 2); await commands.touch('touchEnd'); await frames(1); setSize(...to); const s = await watch(p); say(dir, n, 'a fling at 0.35', monthName(p), off(p), s); });
+      step('finger past half', async () => { const p = await start(); await down(p); await drag(p, 0, 0.6); const nm = monthName(p); setSize(...to); await frames(3); const a = [monthName(p), off(p)]; await frames(4); await commands.touch('touchEnd'); const s = await watch(p); say(dir, n, 'a finger at 0.6 that stays', nm, 'after the change', a, 'end', monthName(p), off(p), s); });
+      step('height then width', async () => { const p = await start(); await down(p); await drag(p, 0, 0.4); setSize(from[0], from[1] - 30); await frames(2); const a = [monthName(p), off(p)]; setSize(...to); await frames(3); const b = [monthName(p), off(p)]; await commands.touch('touchEnd'); const s = await watch(p); say(dir, n, 'a finger at 0.4, 30px lower, then the change', a, b, 'end', monthName(p), off(p), s); });
+      void sg;
+    }
+  }
+
+  // the first opening
+  step('first opening', async () => { const p = await createPicker({ attributes: V }); const sc = part(p, '.months'); let n = 0; const o = sc.scrollTo.bind(sc); sc.scrollTo = ((...a: any[]) => { n += 1; (o as any)(...a); }) as any; p.host.showModal(); const at = [monthName(p), off(p), inView(p), n]; const s = await watch(p, 20); say('first opening', at, 'then', s, 'scrollTo calls', n, (p.host.shadowRoot!.activeElement as any)?.ariaLabel); });
+  step('first opening and next at once', async () => { const p = await createPicker({ attributes: V }); p.host.showModal(); nativeButton(p, '.next').click(); const s = await watch(p, 90); say('first opening, next in the same task', monthName(p), off(p), s, part(p, '.months').className); });
+  step('connected and opened in one task', async () => { const h = document.createElement('mx-modal-date-picker') as any; h.value = '2025-08-17'; h.lang = 'en-US'; document.body.append(h); h.showModal(); const p = { host: h } as any; const s = await watch(p, 20); say('joined and opened in one task', monthName(p), off(p), s); h.close(); });
+  step('first opening in input', async () => { const p = await openPicker({ attributes: { ...V, mode: 'input' }, window: LOW }); setSize(...PHONE); await frames(3); nativeButton(p, '.switch').click(); const at = [monthName(p), off(p)]; const s = await watch(p, 20); say('first opening in the input view, a turn, the switch', at, s); });
+  step('hidden parent', async () => { const d = document.createElement('div'); d.style.display = 'none'; document.body.append(d); const p = await createPicker({ attributes: V, parent: d }); p.host.showModal(); await frames(3); d.style.display = ''; const s = await watch(p, 20); say('opened in a parent with no box, which is then drawn', monthName(p), off(p), s); p.host.close(); d.remove(); });
+  step('close during scroll', async () => { const p = await openPicker({ attributes: V, window: LOW }); nativeButton(p, '.next').click(); await frames(2); p.host.close(); await finish(p); await frames(3); const box = hasBox(p); setSize(...PHONE); await frames(3); p.host.showModal(); const at = [monthName(p), off(p)]; const s = await watch(p, 60); say('closed in the scroll of next, a turn, opened', box, at, s, part(p, '.months').className); });
+  step('turn while closing', async () => { const p = await openPicker({ attributes: V, window: LOW }); nativeButton(p, '.next').click(); await frames(2); p.host.close(); setSize(...PHONE); const s = await watch(p, 60); p.host.showModal(); await frames(3); say('a turn while the closing is drawn', s, 'opened', monthName(p), off(p)); });
+  step('years during scroll', async () => { const p = await openPicker({ attributes: V, window: LOW }); nativeButton(p, '.next').click(); await frames(2); part(p, '.year-button').click(); await frames(2); setSize(...PHONE); await frames(3); part(p, '.year-button').click(); const at = [monthName(p), off(p)]; const s = await watch(p, 60); say('the years in the scroll of next, a turn, back', at, s, part(p, '.months').className); });
+
+  // the toolbar in narrow windows
+  for (const lang of ['en-US', 'de', 'ru', 'el', 'ka', 'ta', 'hy', 'fa']) for (const [w, h] of [[412, 780], [360, 640], [320, 640], [280, 653], [871, 361]] as const) step('narrow', async () => {
+    const p = await openPicker({ attributes: { value: '2025-09-17', lang, dir: lang === 'fa' ? 'rtl' : 'ltr' }, window: [w, h] }); await frames(2);
+    const c = (s: string) => { const b = nativeButton(p, s).getBoundingClientRect(); return b.left + b.width / 2; }; const d = p.dialog.getBoundingClientRect(); const y = part(p, '.year-button').getBoundingClientRect();
+    const end = lang === 'fa' ? r2(c('.next') - d.left) : r2(d.right - c('.next'));
+    say('toolbar', lang, w + 'x' + h, 'distance', r2(Math.abs(c('.next') - c('.previous'))), 'next from end', end, 'name to previous target', r2(lang === 'fa' ? y.left - c('.previous') - 24 : c('.previous') - 24 - y.right), 'dialog scrolls sideways', p.dialog.scrollWidth > p.dialog.clientWidth, monthName(p));
+  });
+}

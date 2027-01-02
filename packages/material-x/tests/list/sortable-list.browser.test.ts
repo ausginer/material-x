@@ -1,7 +1,8 @@
 import motionEffects from '@ydinjs/tproc/default/motion-effects.js';
-import { afterEach, describe, expect, it, onTestFinished } from 'vitest';
+import { afterEach, describe, expect, it, onTestFinished, vi } from 'vitest';
 import { commands, server, userEvent } from 'vitest/browser';
 import '../../src/button/icon-button.ts';
+import { TOUCH_DELAY_MS } from '../../src/core/animations/ripple/ripple.ts';
 import '../../src/icon/icon.ts';
 import '../../src/list/list-button-item.ts';
 import '../../src/list/list-item.ts';
@@ -3649,6 +3650,117 @@ describe.runIf(server.browser === 'chromium')('mx-sortable-list touch', () => {
       expect(events).toEqual([]);
     },
   );
+
+  // Drag takes the touch's capture in both, so the item hears no release.
+  it.each([
+    ['the page scrolls', 'auto', 0],
+    ['the item moves', 'none', 1],
+  ] as const)(
+    'should end the press wave of a button item after a touch with which %s (#1366)',
+    async (_, touchAction, moves) => {
+      const [list, [a, b]] = await createTouchList(
+        null,
+        'lead',
+        'mx-list-button-item',
+      );
+      a!.style.touchAction = touchAction;
+      const events = recordReorders(list);
+      const ripple = a!.shadowRoot!.querySelector('.ripple')!;
+      const animations = () => ripple.getAnimations({ subtree: true }).length;
+      const [x, y] = centerOf(visualOf(a!));
+      const [, toY] = centerOf(visualOf(b!));
+
+      await commands.touch('touchStart', [x, y]);
+      // The wave starts after the ripple's touch delay.
+      await expect.poll(animations).toBeGreaterThan(0);
+      await commands.touch('touchMove', [x, y + 12]);
+      await nextFrame();
+      await commands.touch('touchMove', [x, toY + 10]);
+      await nextFrame();
+      await commands.touch('touchEnd');
+      await whenSettled(list, a!);
+
+      await expect.poll(animations).toBe(0);
+      expect([
+        events.length,
+        getComputedStyle(ripple, '::after').width,
+      ]).toEqual([moves, '0px']);
+    },
+  );
+
+  const createButtonHandles = async (): Promise<
+    readonly [HTMLElement, HTMLElement, HTMLElement]
+  > => {
+    const [list, [a]] = await createTouchList(() =>
+      makeElement('mx-icon-button', icon()),
+    );
+    const ripple = handleOf(a!).shadowRoot!.querySelector<HTMLElement>(
+      '.ripple',
+    )!;
+    return [list, a!, ripple];
+  };
+
+  it.each([
+    ['after the delay of its wave', TOUCH_DELAY_MS, 2],
+    ['during the delay of its wave', 0, 0],
+  ] as const)(
+    'should draw no press wave on an icon button whose touch drags the item %s (#1372)',
+    async (_, hold, started) => {
+      const [list, a, ripple] = await createButtonHandles();
+      const animations = () => ripple.getAnimations({ subtree: true }).length;
+      const wave = () => getComputedStyle(ripple, '::after').width;
+      const [x, y] = centerOf(boxOf(handleOf(a)));
+      // The ripple's timers, so that a busy machine doesn't move the press past
+      // the delay.
+      vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
+      onTestFinished(() => {
+        vi.useRealTimers();
+      });
+
+      await commands.touch('touchStart', [x, y]);
+      await nextFrame();
+      vi.advanceTimersByTime(hold);
+      const held = animations();
+      await commands.touch('touchMove', [x, y + 12]);
+      await nextFrame();
+      // The list gets the capture at the event after the one that starts the drag.
+      await commands.touch('touchMove', [x, y + 16]);
+      await nextFrame();
+      // Past the delay and the wave's minimum time.
+      vi.advanceTimersByTime(1000);
+      expect([held, isDragged(a)]).toEqual([started, true]);
+
+      await expect.poll(animations).toBe(0);
+      expect([wave(), isDragged(a)]).toEqual(['0px', true]);
+
+      vi.useRealTimers();
+      await commands.touch('touchEnd');
+      await whenSettled(list, a);
+
+      expect([animations(), wave()]).toEqual([0, '0px']);
+    },
+  );
+
+  it('should start one press wave on an icon button that is tapped (#1372)', async () => {
+    const [, a, ripple] = await createButtonHandles();
+    const handle = handleOf(a);
+    const animate = vi.spyOn(ripple, 'animate');
+    const clicked = vi.fn<() => void>();
+    handle.addEventListener('click', clicked);
+
+    await commands.touch('touchStart', centerOf(boxOf(handle)));
+    await commands.touch('touchEnd');
+    await expect.poll(() => clicked.mock.calls.length).toBe(1);
+
+    // Each wave has one animation of its scale.
+    expect(
+      animate.mock.calls.filter(
+        ([keyframes]) =>
+          Array.isArray(keyframes) &&
+          keyframes.some((keyframe) => 'scale' in keyframe),
+      ),
+    ).toHaveLength(1);
+  });
 });
 
 describe('mx-sortable-list live region part', () => {

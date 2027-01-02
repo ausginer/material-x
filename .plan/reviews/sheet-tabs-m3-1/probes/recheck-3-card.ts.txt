@@ -1,0 +1,28 @@
+import { chromium, firefox, webkit } from 'playwright';
+import { serveSite } from './support/serve.ts';
+const server = await serveSite('/path/to/the/worktree/packages/site/dist');
+const out = process.argv[2];
+for (const [name, type] of [['chromium', chromium], ['firefox', firefox], ['webkit', webkit]] as const) {
+  const browser = await type.launch(name === 'chromium' ? { channel: 'chromium' } : {});
+  for (const forced of name === 'webkit' ? ['none'] as const : ['none', 'active'] as const) for (const scheme of ['light', 'dark'] as const) {
+    const ctx = await browser.newContext({ viewport: { width: 900, height: 900 }, deviceScaleFactor: 1, forcedColors: forced, colorScheme: scheme });
+    const page = await ctx.newPage();
+    await page.goto(server.url + 'material-x/get-started/');
+    await page.waitForFunction(() => customElements.get('mx-tabs') && !document.documentElement.hasAttribute('data-fonts'));
+    await page.evaluate(() => document.fonts.ready); await page.waitForTimeout(500);
+    const card = page.locator('.code-card', { has: page.locator('mx-tabs') }).first();
+    await card.scrollIntoViewIfNeeded();
+    const m = await card.evaluate((c) => { const t = c.querySelector('mx-tabs')!; const b = t.shadowRoot!.querySelector('.bar')!; const s = getComputedStyle(b); const r = b.getBoundingClientRect(); const pre = c.querySelector('mx-tab-panel:not([hidden]) pre, mx-tab-panel pre')!; const tab = t.querySelector('mx-tab')!; const i = tab.shadowRoot!.querySelector('.host')!.getBoundingClientRect(); const cr = c.getBoundingClientRect();
+      return { card: [cr.left, cr.top, cr.width], bar: [r.left - cr.left, r.top - cr.top, r.width, r.height], tab: i.height, preTop: [...c.querySelectorAll('pre')].map((p) => p.getBoundingClientRect()).filter((p) => p.height).map((p) => p.top - cr.top)[0], image: s.backgroundImage, color: s.backgroundColor, layout: t.getAttribute('layout'), divider: (() => { const d = getComputedStyle(b.querySelector('.divider')!); return d.display + ' ' + d.blockSize + ' ' + s.contain; })(), scroll: [b.scrollWidth - b.clientWidth, b.scrollHeight - b.clientHeight], forced: matchMedia('(forced-colors: active)').matches, cardColor: getComputedStyle(c).backgroundColor }; });
+    console.log(name, forced, scheme, JSON.stringify(m));
+    const shot = await card.screenshot({ path: out + '/card-' + name + '-' + forced + '-' + scheme + '.png' });
+    const px = await page.evaluate(async ([d, b]) => { const i = new Image(); i.src = 'data:image/png;base64,' + d; await i.decode(); const c = document.createElement('canvas'); c.width = i.width; c.height = i.height; const x = c.getContext('2d')!; x.drawImage(i, 0, 0); const run = (y: number) => { const p = x.getImageData(0, y, i.width, 1).data; const r: string[] = []; let l = '', s = 0; for (let k = 0; k <= i.width; k++) { const v = k < i.width ? [p[k * 4], p[k * 4 + 1], p[k * 4 + 2]].join(' ') : ''; if (v !== l) { if (l) r.push(s + '-' + (k - 1) + ':' + l); l = v; s = k; } } return r.length > 9 ? [...r.slice(0, 5), '..' + r.length, ...r.slice(-3)] : r; }; const y = Math.round(b[1]! + b[3]!); return { above: run(y - 2), line: run(y - 1), below: run(y) }; }, [shot.toString('base64'), m.bar] as const);
+    console.log('  pixels', JSON.stringify(px));
+    const tabs = card.locator('mx-tab'); const n = await tabs.count(); const box = await tabs.nth(n - 1).locator('.host').boundingBox();
+    await page.mouse.click(box!.x + box!.width / 2, m.card[1]! + m.bar[1]! + m.bar[3]! - 0.5); await page.waitForTimeout(100);
+    console.log('  last pixel selects the last of', n, 'tabs:', await tabs.nth(n - 1).evaluate((e) => (e as any).selected ?? e.matches(':state(selected)')));
+    await ctx.close();
+  }
+  await browser.close();
+}
+await server.close();

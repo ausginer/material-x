@@ -1,5 +1,5 @@
-import { Bool } from '@ydinjs/core/attribute.js';
-import { setOwnARIA } from '@ydinjs/core/controllers/useARIA.js';
+import { Bool, setAttribute } from '@ydinjs/core/attribute.js';
+import { setOwnARIA, useARIA } from '@ydinjs/core/controllers/useARIA.js';
 import { useAttributes, via } from '@ydinjs/core/controllers/useAttributes.js';
 import { useClickActivation } from '@ydinjs/core/controllers/useClickActivation.js';
 import {
@@ -7,23 +7,55 @@ import {
   internals,
   type ControlledElementConstructor,
 } from '@ydinjs/core/element.js';
-import { compose, type Composed } from '@ydinjs/core/traits/composition.js';
+import {
+  AnyElement,
+  attribute,
+  type Props,
+} from '@ydinjs/core/traits/attribute-traits.js';
+import {
+  compose,
+  trait,
+  type Composed,
+} from '@ydinjs/core/traits/composition.js';
+import type {
+  Disableable,
+  DisableableProps,
+} from '@ydinjs/core/traits/disableable.js';
 import type {
   Selectable,
   SelectableProps,
 } from '@ydinjs/core/traits/selectable.js';
 import { toggleState } from '@ydinjs/core/utils/DOM.js';
 import type { EmptyObject } from 'type-fest';
+import { usePress } from '../core/animations/press/press.ts';
+import { useRipple } from '../core/animations/ripple/ripple.ts';
+import { useHasSlottedPolyfill } from '../core/polyfills/has-slotted.ts';
+import elevationStyles from '../core/styles/elevation/elevation.css.ts' with { type: 'css' };
+import '../core/styles/elevation/elevation.runtime.ts';
+import pressTargetStyles from '../core/styles/press-target/press-target.css.ts' with { type: 'css' };
 import {
-  type ChipCoreProps,
-  type ChipCoreTraits,
-  useChipBehavior,
-  useChipCore,
-} from './ChipCore.ts';
+  type FocusForwarding,
+  useFocusForwarding,
+} from '../core/traits/focus-forwarding.ts';
+import {
+  useARIAReferences,
+  withoutReferences,
+} from '../core/utils/useARIAReferences.ts';
+import { useChildContext } from '../core/utils/useChildContext.ts';
+import { useCore } from '../core/utils/useCore.ts';
+import { chipContext } from './chipContext.ts';
 import filterChipTemplate from './filter-chip.tpl.html' with { type: 'html' };
+import './press.runtime.ts';
 import filterStyles from './styles/filter/main.css.ts' with { type: 'css' };
 
-export type FilterChipProperties = ChipCoreProps & SelectableProps;
+@trait
+export class FilterChipLike extends AnyElement {
+  @attribute(Bool) accessor elevated!: boolean;
+}
+
+export type FilterChipProperties = Props<typeof FilterChipLike> &
+  DisableableProps &
+  SelectableProps;
 export type FilterChipEvents = Readonly<{
   change: Event;
   input: Event;
@@ -32,7 +64,12 @@ export type FilterChipCSSProperties = EmptyObject;
 
 const FilterChipConstructor: Composed<
   ControlledElementConstructor,
-  [...ChipCoreTraits, typeof Selectable]
+  [
+    typeof FilterChipLike,
+    typeof Disableable,
+    typeof FocusForwarding,
+    typeof Selectable,
+  ]
 > = compose(ControlledElement);
 
 /**
@@ -44,6 +81,10 @@ const FilterChipConstructor: Composed<
  * A filter chip is a toggle button. It is controlled: activation fires
  * `click`, then `input` and `change`, and changes no state. The page sets
  * `selected`. A selected chip draws a checkmark in its leading icon's place.
+ *
+ * A press moves the chip's corners, and so does a change of `selected`. For an
+ * action, a suggestion or a link, use a square `mx-button` or `mx-link-button`
+ * of the size `xsmall`.
  *
  * @attr {boolean} disabled - Disables the chip.
  * @attr {boolean} elevated - Draws the chip elevated, for a chip on an image
@@ -74,22 +115,40 @@ export default class FilterChip extends FilterChipConstructor {
 
   constructor() {
     super();
-    const root = useChipCore(this, filterChipTemplate, [filterStyles]);
-    const target = root.querySelector<HTMLButtonElement>('.host')!;
-    useChipBehavior(
+    const root = useCore(
       this,
-      root,
-      target,
-      root.querySelector<HTMLElement>('.ripple')!,
-      root.querySelector<HTMLSlotElement>('.icon')!,
+      [filterChipTemplate],
+      {},
+      [elevationStyles, pressTargetStyles, filterStyles],
+      { delegatesFocus: true },
     );
-
+    const target = root.querySelector<HTMLButtonElement>('.host')!;
     const innards = internals(this);
+
+    useARIA(this, target, withoutReferences);
+    useARIAReferences(this, [target], [target]);
+    useFocusForwarding(this, target);
+    useRipple(this, root.querySelector<HTMLElement>('.ripple')!, target);
+    useHasSlottedPolyfill(this, [
+      root.querySelector<HTMLSlotElement>('.icon')!,
+    ]);
+    const press = usePress(this, target, target, () => this.disabled);
 
     // An unselected chip says so before `selected` first changes.
     setOwnARIA(target, 'aria-pressed', 'false');
 
     useAttributes(this, {
+      disabled: via(Bool, (_, disabled) => {
+        toggleState(innards, 'disabled', disabled);
+        target.disabled = disabled;
+
+        if (disabled) {
+          press.end();
+        }
+      }),
+      elevated: via(Bool, (_, elevated) => {
+        toggleState(innards, 'elevated', elevated);
+      }),
       selected: via(Bool, (_, selected) => {
         toggleState(innards, 'selected', selected);
         setOwnARIA(target, 'aria-pressed', String(selected));
@@ -114,6 +173,24 @@ export default class FilterChip extends FilterChipConstructor {
     });
 
     useClickActivation(this, target);
+
+    const notify = useChildContext(
+      this,
+      chipContext,
+      {
+        tabStop(value = true) {
+          setAttribute(target, 'tabindex', value ? null : '-1');
+        },
+      },
+      {
+        focusLast() {
+          target.focus();
+        },
+        hasFocus: () => !!root.activeElement,
+      },
+    );
+
+    useAttributes(this, { disabled: notify, hidden: notify });
   }
 }
 

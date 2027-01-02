@@ -1,0 +1,19 @@
+
+import { createServer } from 'node:http';
+import { readFile } from 'node:fs/promises';
+import { webkit } from 'playwright';
+import { serveSite } from '../../support/serve.ts';
+import { DIST } from '../../support/site.ts';
+const server = await serveSite(DIST);
+let hits=[], conns=0; const s = createServer((q,r)=>{ hits.push([q.method,q.headers.range??'-',q.headers.referer??'none']); r.statusCode=404; r.end(); }); s.on('connection',()=>{conns++;}); await new Promise((d)=>s.listen(0,'127.0.0.1',d)); const port=s.address().port;
+const html = await readFile(DIST+'/spec/components/cards/index.html','utf8');
+for (const mode of ['none','metadata','play']) {
+  hits=[]; conns=0; const b = await webkit.launch(); const c = await b.newContext({viewport:{width:1440,height:1000}}); const p = await c.newPage(); let ev=0;
+  const body = html.replaceAll(/<video[^>]*>/g,(v)=>{ let x=v.replace(/https:\/\/firebasestorage\.googleapis\.com/,'http://127.0.0.1:'+port); return mode==='metadata'?x.replace('preload="none"','preload="metadata"'):x; });
+  p.on('request',(r)=>{ if (/\.mp4/.test(r.url())) ev++; });
+  await p.route((u)=>u.pathname.endsWith('/spec/components/cards/'), (r)=>r.fulfill({contentType:'text/html',body}));
+  await p.goto(server.url+'spec/components/cards/'); await p.locator('.spec-article video').first().scrollIntoViewIfNeeded(); await p.waitForTimeout(5000);
+  const before={events:ev, hits:hits.length, conns}; if (mode==='play') { await p.locator('.spec-article video').first().evaluate((v)=>{v.play().catch(()=>{});}); await p.waitForTimeout(2000); }
+  console.log(mode, JSON.stringify({before, after:{events:ev,hits:hits.length,conns}, sample:hits.slice(0,2)})); await b.close();
+}
+s.close(); await server.close();

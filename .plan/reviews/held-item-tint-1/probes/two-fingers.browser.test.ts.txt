@@ -1,0 +1,46 @@
+// A second finger taps a button that a first finger holds, and one finger slides
+// off a button that the page doesn't pan. Each row fails on purpose, because its
+// failure prints the reading.
+import { expect, it } from 'vitest';
+import { commands } from 'vitest/browser';
+import '../../src/button/button.ts';
+import { nextFrame } from '../browser.ts';
+const sleep = (ms: number) => new Promise((resolve) => { setTimeout(resolve, ms); });
+it.each(['two fingers', 'slides off'])('%s', async (name) => {
+  const b = document.createElement('mx-button');
+  b.textContent = 'A long label of a button';
+  const p = document.createElement('div');
+  p.style.cssText = 'min-block-size: 3000px; padding: 150px';
+  p.append(b);
+  document.body.replaceChildren(p);
+  await nextFrame(); await nextFrame();
+  const { left, top, width, height } = b.shadowRoot!.querySelector('.host')!.getBoundingClientRect();
+  const y = top + height / 2;
+  const log: string[] = [];
+  for (const t of ['pointerdown', 'pointerup', 'lostpointercapture', 'pointercancel']) b.addEventListener(t, (e) => log.push(t + (e as PointerEvent).isPrimary));
+  const r = b.shadowRoot!.querySelector('.ripple')!;
+  const n = () => r.getAnimations({ subtree: true }).filter((a) => !(a instanceof CSSTransition)).length;
+  if (name === 'slides off') {
+    b.shadowRoot!.querySelector<HTMLElement>('.host')!.style.touchAction = 'none';
+    b.addEventListener('click', () => log.push('click'));
+    await commands.touch('touchStart', [left + 20, y]);
+    await sleep(300);
+    for (const way of [20, 60, 90]) { await commands.touch('touchMove', [left + 20, y + way]); await nextFrame(); }
+    const held = n();
+    await commands.touch('touchEnd');
+    await sleep(1500);
+    expect.soft('READING ' + JSON.stringify({ tag: name, name: '', held, end: n(), log: log.join(' ') }) + ' END').toBe('');
+    return;
+  }
+  await commands.touch('touchStart', [left + 20, y, 0]);
+  await sleep(400);
+  const held = n();
+  await commands.touch('touchStart', [left + 20, y, 0], [left + width - 20, y, 1]);
+  await sleep(50);
+  await commands.touch('touchEnd', [left + width - 20, y, 1]);
+  await sleep(500);
+  const afterSecond = n();
+  await commands.touch('touchEnd');
+  await sleep(600);
+  expect.soft('READING ' + JSON.stringify({ tag: name, name: '', held, afterSecond, end: n(), log: log.join(' ') }) + ' END').toBe('');
+});

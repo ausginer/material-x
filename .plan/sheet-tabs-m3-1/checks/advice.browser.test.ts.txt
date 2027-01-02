@@ -1,0 +1,33 @@
+import { expect, it } from 'vitest';
+import { commands, server } from 'vitest/browser';
+import { nextFrame } from './browser.ts';
+import { boxOf, createSheet, finish, open, WINDOW } from './bottom-sheet/bottom-sheet.fixtures.ts';
+
+// The advice of bottom-sheet.mdx (repo:RD-290 property 5): a sticky button of
+// 24px, first in the content, with a margin of 12px above it. 'top: 0' is the
+// control: the case that the feature proof read.
+it.each([
+  ['12px', 0],
+  ['12px', 100],
+  ['0px', 0],
+  ['0px', 100],
+] as const)('sticky, margin-top 12px, top %s, scrollTop %s', async (top, scrollTop) => {
+  const button = document.createElement('button');
+  button.style.cssText = `position: sticky; top: ${top}; margin-top: 12px; display: block; block-size: 24px; inline-size: 100%;`;
+  const block = document.createElement('div');
+  block.style.blockSize = '2000px';
+  const sheet = await createSheet({ content: [button, block] });
+  let clicks = 0;
+  button.addEventListener('click', () => { clicks += 1; });
+  await open(sheet, true);
+  await nextFrame();
+  sheet.content.scrollTop = scrollTop;
+  await nextFrame();
+  const at = button.getBoundingClientRect().top;
+  const below = at - boxOf(sheet).top;
+  await commands.pointerPress(WINDOW.width / 2, at + 1);
+  await commands.pointerRelease();
+  await finish(sheet);
+  console.log('PROBE ' + JSON.stringify({ engine: server.browser, top, scrollTop: sheet.content.scrollTop, buttonBelowSheetTop: below, clicks, expanded: sheet.host.expanded }));
+  expect(true).toBe(true);
+});

@@ -1,0 +1,63 @@
+== chromium
+vitest run -c vitest.config.ts tests/zz-review-jsdoc.browser.test.ts
+Testing types with tsc and vue-tsc is an experimental feature.
+Breaking changes might not follow SemVer, please pin Vitest's version when using it.
+
+ RUN  v5.1.0 /workspaces/worktrees/f/packages/drag
+
+
+ Test Files  2 passed (2)
+      Tests  30 passed (30)
+Type Errors  no errors
+   Start at  18:21:24
+   Duration  12.18s (tests 77%, worker 19%, setup 3%, import 1%)
+
+== firefox
+vitest run -c vitest.config.ts tests/zz-review-jsdoc.browser.test.ts
+Testing types with tsc and vue-tsc is an experimental feature.
+Breaking changes might not follow SemVer, please pin Vitest's version when using it.
+
+ RUN  v5.1.0 /workspaces/worktrees/f/packages/drag
+
+
+ Test Files  2 passed (2)
+      Tests  30 passed (30)
+Type Errors  no errors
+   Start at  18:21:38
+   Duration  14.77s (tests 73%, worker 23%, setup 2%, import 2%)
+
+== webkit
+vitest run -c vitest.config.ts tests/zz-review-jsdoc.browser.test.ts
+Testing types with tsc and vue-tsc is an experimental feature.
+Breaking changes might not follow SemVer, please pin Vitest's version when using it.
+
+ RUN  v5.1.0 /workspaces/worktrees/f/packages/drag
+
+
+ Test Files  2 passed (2)
+      Tests  30 passed (30)
+Type Errors  no errors
+   Start at  18:21:55
+   Duration  7.41s (tests 71%, worker 25%, setup 3%, import 1%)
+
+== same-build.mjs, base 2ab179851 and head 7a023cb41, each built by this review
+files 61 61 same list true
+equal without comments: 61 of 61 ; different: none ; equal with comments: 40
+control, shared/landing.js with its 200 changed to 201, equal: false
+
+== token comparison of the 13 changed sources, comments left out
+packages/drag/src/draggable.ts 135 true
+packages/drag/src/free-drag.ts 282 true
+packages/drag/src/free-drag/drop-targets.ts 586 true
+packages/drag/src/kernel/behavior.ts 191 true
+packages/drag/src/kernel/drag.ts 152 true
+packages/drag/src/kernel/gesture.ts 1463 true
+packages/drag/src/lift.ts 1617 true
+packages/drag/src/shared/landing.ts 512 true
+packages/drag/src/sortable.ts 282 true
+packages/drag/src/sortable/behavior.ts 1243 true
+packages/drag/src/sortable/layout-animation.ts 1073 true
+packages/drag/src/sortable/placement.ts 336 true
+packages/drag/src/sortable/y.ts 409 true
+same 13 of 13
+control equal: false

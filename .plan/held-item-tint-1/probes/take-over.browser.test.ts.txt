@@ -1,0 +1,112 @@
+// Who has a touch after the page moves or releases its capture, and what the press
+// wave does then. `take-over.mjs` copies it into the tests and runs it. Each row
+// fails on purpose, because its failure prints the reading.
+import { expect, it } from 'vitest';
+import { commands } from 'vitest/browser';
+import '../../src/button/button.ts';
+import '../../src/button/icon-button.ts';
+import '../../src/chip/input-chip.ts';
+import '../../src/fab/fab.ts';
+import '../../src/list/list-button-item.ts';
+import { nextFrame } from '../browser.ts';
+
+const TAGS = ['mx-button', 'mx-icon-button', 'mx-fab', 'mx-input-chip', 'mx-list-button-item'];
+const EVENTS = ['pointerdown', 'pointerup', 'pointercancel', 'gotpointercapture', 'lostpointercapture', 'pointerleave', 'click'];
+const sleep = (ms: number) => new Promise((resolve) => { setTimeout(resolve, ms); });
+
+type Kit = Readonly<{
+  element: HTMLElement;
+  child: HTMLElement;
+  other: HTMLElement;
+  x: number;
+  y: number;
+  /** Writes the number of the ripple's animations into the log. */
+  read(name: string): void;
+  on(type: string, listener: (event: PointerEvent) => void): void;
+}>;
+const start = async ({ x, y }: Kit, ms = 400) => { await commands.touch('touchStart', [x, y]); await sleep(ms); };
+const move = async ({ x, y }: Kit, dx: number, dy = 0) => { await commands.touch('touchMove', [x + dx, y + dy]); await sleep(500); };
+const end = async () => { await commands.touch('touchEnd'); await sleep(700); };
+const release = (event: PointerEvent) => { (event.composedPath()[0] as Element).releasePointerCapture(event.pointerId); };
+
+const CASES: Record<string, (kit: Kit) => Promise<void>> = {
+  'another takes it in pointerdown, a hold without a move': async (kit) => {
+    kit.on('pointerdown', (e) => kit.other.setPointerCapture(e.pointerId));
+    await start(kit); kit.read('held'); await end();
+  },
+  'another takes it in pointerdown, a hold with a move': async (kit) => {
+    kit.on('pointerdown', (e) => kit.other.setPointerCapture(e.pointerId));
+    await start(kit); kit.read('held'); await move(kit, 2); kit.read('moved'); await end();
+  },
+  'another takes it in pointerdown, a move during the delay': async (kit) => {
+    kit.on('pointerdown', (e) => kit.other.setPointerCapture(e.pointerId));
+    await start(kit, 0); await move(kit, 2); kit.read('moved'); await end();
+  },
+  'the element takes it at a move': async (kit) => {
+    kit.on('pointermove', (e) => kit.element.setPointerCapture(e.pointerId));
+    await start(kit); await move(kit, 2); await move(kit, 3); kit.read('moved'); await end();
+  },
+  'a child takes it at a move': async (kit) => {
+    kit.on('pointermove', (e) => kit.child.setPointerCapture(e.pointerId));
+    await start(kit); await move(kit, 2); await move(kit, 3); kit.read('moved'); await end();
+  },
+  'the page releases it at a move, and the finger stays': async (kit) => {
+    kit.on('pointermove', release);
+    await start(kit); await move(kit, 2); await move(kit, 3); kit.read('moved'); await end();
+  },
+  'the page releases it at a move, and the finger slides off': async (kit) => {
+    kit.on('pointermove', release);
+    await start(kit); await move(kit, 2); await move(kit, 3); kit.read('moved'); await move(kit, 0, 150); kit.read('off'); await end();
+  },
+  'nothing takes it, and the finger slides off': async (kit) => {
+    await start(kit); await move(kit, 0, 150); kit.read('off'); await end();
+  },
+  'a second finger taps': async (kit) => {
+    const { x, y } = kit;
+    await start(kit);
+    await commands.touch('touchStart', [x, y, 0], [x + 8, y, 1]);
+    await sleep(50);
+    await commands.touch('touchEnd', [x + 8, y, 1]);
+    await sleep(500);
+    kit.read('second up'); await end();
+  },
+  'the element is disabled in the hold, and enabled after it': async (kit) => {
+    await start(kit); kit.element.toggleAttribute('disabled', true); await end();
+    kit.element.toggleAttribute('disabled', false); await nextFrame();
+  },
+};
+
+it.each(TAGS)('%s', { timeout: 120_000 }, async (tag) => {
+  for (const [name, act] of Object.entries(CASES)) {
+    const page = document.createElement('div');
+    page.style.cssText = 'min-block-size: 3000px; padding: 150px; touch-action: none';
+    page.innerHTML = '<div id="other">other</div>';
+    const element = document.createElement(tag);
+    const child = document.createElement('span');
+    child.textContent = 'AAA';
+    element.append(child);
+    page.append(element);
+    document.body.append(page);
+    scrollTo(0, 0);
+    await nextFrame();
+    await nextFrame();
+    const log: string[] = [];
+    for (const type of EVENTS) element.addEventListener(type, (e) => { if (type === 'click' || (e as PointerEvent).isPrimary) log.push(type); });
+    const ripple = element.shadowRoot!.querySelector<HTMLElement>('.ripple')!;
+    const animate = ripple.animate.bind(ripple);
+    ripple.animate = (frames, options) => {
+      log.push(Array.isArray(frames) ? (frames.some((f) => 'scale' in f) ? 'START' : '') : 'FADE');
+      return animate(frames, options);
+    };
+    const count = () => ripple.getAnimations({ subtree: true }).filter((a) => !(a instanceof CSSTransition)).length;
+    const { left, top, width, height } = element.shadowRoot!.querySelector('.host')!.getBoundingClientRect();
+    await act({
+      element, child, other: page.querySelector('#other')!, x: left + width / 2, y: top + height / 2,
+      read: (at) => log.push(`[${at}: ${count()}]`),
+      on: (type, listener) => element.addEventListener(type, (e) => listener(e as PointerEvent), { once: true }),
+    });
+    expect.soft('READING ' + JSON.stringify({ tag, name, waves: log.filter((l) => l === 'START').length, left: count(), log: log.filter(Boolean).join(' ') }) + ' END').toBe('');
+    await commands.touch('touchCancel').catch(() => {});
+    page.remove();
+  }
+});

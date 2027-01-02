@@ -1,0 +1,145 @@
+A turn of the wheel downward over the months after a press on next, 2026-12-28, at 7c7e30f5a, by ../probes/stuck-2.browser.test.ts.txt.
+The place of the named month at the wheel, then 4s later: the name, its distance from its place in px, the classes and the number of scrollend events. Then the same 1.5s after another press on next.
+
+## chromium
+PHONE wheel down 0ms after next ::
+["wheel at 325","after 4s","September 2025",325,"view months free",0,"next again","October 2025",0,"view months"]
+["wheel at 325","after 4s","September 2025",325,"view months free",0,"next again","October 2025",0,"view months"]
+["wheel at 272","after 4s","September 2025",272,"view months free",0,"next again","October 2025",0,"view months"]
+["wheel at 102","after 4s","September 2025",102,"view months free",0,"next again","October 2025",0,"view months"]
+    at http://127.0.0.1:23320/workspaces/worktrees/g/packages/material-x/tests/date-picker/zz-probe-stuck.browser.test.ts?import&browserv=1798435014999:53:67
+    at async http://127.0.0.1:23320/node_modules/.vite/vitest/ef98362b8a6b0c8cd804b0d227aa1ffeaba89786/deps/plugins.DPQHVT0p-fvszGaa0.js?v=c884a906:5247:20
+PHONE wheel down 50ms after next ::
+["wheel at 31","after 4s","September 2025",31,"view months free",0,"next again","October 2025",0,"view months"]
+["wheel at 76","after 4s","September 2025",76,"view months free",0,"next again","October 2025",0,"view months"]
+["wheel at 23","after 4s","September 2025",23,"view months free",0,"next again","October 2025",0,"view months"]
+["wheel at 76","after 4s","September 2025",76,"view months free",0,"next again","October 2025",0,"view months"]
+    at http://127.0.0.1:23320/workspaces/worktrees/g/packages/material-x/tests/date-picker/zz-probe-stuck.browser.test.ts?import&browserv=1798435014999:53:67
+    at async http://127.0.0.1:23320/node_modules/.vite/vitest/ef98362b8a6b0c8cd804b0d227aa1ffeaba89786/deps/plugins.DPQHVT0p-fvszGaa0.js?v=c884a906:5247:20
+PHONE wheel down 100ms after next ::
+["wheel at 0","after 4s","September 2025",0,"view months",1,"next again","October 2025",0,"view months"]
+["wheel at 16","after 4s","September 2025",16,"view months free",0,"next again","October 2025",0,"view months"]
+["wheel at 23","after 4s","September 2025",23,"view months free",0,"next again","October 2025",0,"view months"]
+["wheel at 31","after 4s","September 2025",31,"view months free",0,"next again","October 2025",0,"view months"]
+    at http://127.0.0.1:23320/workspaces/worktrees/g/packages/material-x/tests/date-picker/zz-probe-stuck.browser.test.ts?import&browserv=1798435014999:53:67
+    at async http://127.0.0.1:23320/node_modules/.vite/vitest/ef98362b8a6b0c8cd804b0d227aa1ffeaba89786/deps/plugins.DPQHVT0p-fvszGaa0.js?v=c884a906:5247:20
+PHONE wheel down 200ms after next ::
+["wheel at 0","after 4s","September 2025",0,"view months",1,"next again","October 2025",0,"view months"]
+["wheel at 3","after 4s","September 2025",3,"view months free",0,"next again","October 2025",0,"view months"]
+["wheel at 3","after 4s","September 2025",3,"view months free",0,"next again","October 2025",0,"view months"]
+["wheel at 0","after 4s","September 2025",0,"view months",1,"next again","October 2025",0,"view months"]
+    at http://127.0.0.1:23320/workspaces/worktrees/g/packages/material-x/tests/date-picker/zz-probe-stuck.browser.test.ts?import&browserv=1798435014999:53:67
+    at async http://127.0.0.1:23320/node_modules/.vite/vitest/ef98362b8a6b0c8cd804b0d227aa1ffeaba89786/deps/plugins.DPQHVT0p-fvszGaa0.js?v=c884a906:5247:20
+LOW wheel down 0ms after next ::
+["wheel at 324","after 4s","September 2025",324,"view months free",0,"next again","October 2025",0,"view months"]
+["wheel at 324","after 4s","September 2025",324,"view months free",0,"next again","October 2025",0,"view months"]
+["wheel at 171","after 4s","September 2025",171,"view months free",0,"next again","October 2025",0,"view months"]
+["wheel at 171","after 4s","September 2025",171,"view months free",0,"next again","October 2025",0,"view months"]
+    at http://127.0.0.1:23320/workspaces/worktrees/g/packages/material-x/tests/date-picker/zz-probe-stuck.browser.test.ts?import&browserv=1798435014999:53:67
+    at async http://127.0.0.1:23320/node_modules/.vite/vitest/ef98362b8a6b0c8cd804b0d227aa1ffeaba89786/deps/plugins.DPQHVT0p-fvszGaa0.js?v=c884a906:5247:20
+LOW wheel down 50ms after next ::
+["wheel at 49","after 4s","September 2025",49,"view months free",0,"next again","October 2025",0,"view months"]
+["wheel at 49","after 4s","September 2025",49,"view months free",0,"next again","October 2025",0,"view months"]
+["wheel at 49","after 4s","September 2025",49,"view months free",0,"next again","October 2025",0,"view months"]
+["wheel at 66","after 4s","September 2025",66,"view months free",0,"next again","October 2025",0,"view months"]
+    at http://127.0.0.1:23320/workspaces/worktrees/g/packages/material-x/tests/date-picker/zz-probe-stuck.browser.test.ts?import&browserv=1798435014999:53:67
+    at async http://127.0.0.1:23320/node_modules/.vite/vitest/ef98362b8a6b0c8cd804b0d227aa1ffeaba89786/deps/plugins.DPQHVT0p-fvszGaa0.js?v=c884a906:5247:20
+LOW wheel down 100ms after next ::
+["wheel at 18","after 4s","September 2025",18,"view months free",0,"next again","October 2025",0,"view months"]
+["wheel at 0","after 4s","September 2025",0,"view months",1,"next again","October 2025",0,"view months"]
+["wheel at 18","after 4s","September 2025",18,"view months free",0,"next again","October 2025",0,"view months"]
+["wheel at 2","after 4s","September 2025",2,"view months free",0,"next again","October 2025",0,"view months"]
+    at http://127.0.0.1:23320/workspaces/worktrees/g/packages/material-x/tests/date-picker/zz-probe-stuck.browser.test.ts?import&browserv=1798435014999:53:67
+    at async http://127.0.0.1:23320/node_modules/.vite/vitest/ef98362b8a6b0c8cd804b0d227aa1ffeaba89786/deps/plugins.DPQHVT0p-fvszGaa0.js?v=c884a906:5247:20
+LOW wheel down 200ms after next ::
+["wheel at 1","after 4s","September 2025",1,"view months free",0,"next again","October 2025",0,"view months"]
+["wheel at 0","after 4s","September 2025",0,"view months",1,"next again","October 2025",0,"view months"]
+["wheel at 0","after 4s","September 2025",0,"view months",1,"next again","October 2025",0,"view months"]
+["wheel at 0","after 4s","September 2025",0,"view months free",0,"next again","October 2025",0,"view months"]
+    at http://127.0.0.1:23320/workspaces/worktrees/g/packages/material-x/tests/date-picker/zz-probe-stuck.browser.test.ts?import&browserv=1798435014999:53:67
+    at async http://127.0.0.1:23320/node_modules/.vite/vitest/ef98362b8a6b0c8cd804b0d227aa1ffeaba89786/deps/plugins.DPQHVT0p-fvszGaa0.js?v=c884a906:5247:20
+
+## firefox
+PHONE wheel down 0ms after next ::
+["wheel at 91","after 4s","September 2025",0,"view months",2,"next again","October 2025",0,"view months"]
+["wheel at 108","after 4s","September 2025",0,"view months",2,"next again","October 2025",0,"view months"]
+["wheel at 97","after 4s","September 2025",0,"view months",2,"next again","October 2025",0,"view months"]
+["wheel at 118","after 4s","September 2025",0,"view months",2,"next again","October 2025",0,"view months"]
+PHONE wheel down 50ms after next ::
+["wheel at 26","after 4s","September 2025",0,"view months",2,"next again","October 2025",0,"view months"]
+["wheel at 67","after 4s","September 2025",0,"view months",2,"next again","October 2025",0,"view months"]
+["wheel at 157","after 4s","September 2025",0,"view months",2,"next again","October 2025",0,"view months"]
+["wheel at 3","after 4s","September 2025",0,"view months",2,"next again","October 2025",0,"view months"]
+PHONE wheel down 100ms after next ::
+["wheel at 27","after 4s","September 2025",0,"view months",2,"next again","October 2025",0,"view months"]
+["wheel at 21","after 4s","September 2025",0,"view months",2,"next again","October 2025",0,"view months"]
+["wheel at 7","after 4s","September 2025",0,"view months",2,"next again","October 2025",0,"view months"]
+["wheel at 59","after 4s","September 2025",0,"view months",2,"next again","October 2025",0,"view months"]
+PHONE wheel down 200ms after next ::
+["wheel at 7","after 4s","September 2025",0,"view months",2,"next again","October 2025",0,"view months"]
+["wheel at 2","after 4s","September 2025",0,"view months",2,"next again","October 2025",0,"view months"]
+["wheel at 8","after 4s","September 2025",0,"view months",2,"next again","October 2025",0,"view months"]
+["wheel at 7","after 4s","September 2025",0,"view months",2,"next again","October 2025",0,"view months"]
+LOW wheel down 0ms after next ::
+["wheel at 47","after 4s","September 2025",0,"view months",1,"next again","October 2025",0,"view months"]
+["wheel at 104","after 4s","September 2025",0,"view months",1,"next again","October 2025",0,"view months"]
+["wheel at 123","after 4s","September 2025",0,"view months",1,"next again","October 2025",0,"view months"]
+["wheel at 175","after 4s","September 2025",0,"view months",1,"next again","October 2025",0,"view months"]
+LOW wheel down 50ms after next ::
+["wheel at 96","after 4s","September 2025",0,"view months",1,"next again","October 2025",0,"view months"]
+["wheel at 64","after 4s","September 2025",0,"view months",1,"next again","October 2025",0,"view months"]
+["wheel at 87","after 4s","September 2025",0,"view months",1,"next again","October 2025",0,"view months"]
+["wheel at 41","after 4s","September 2025",0,"view months",1,"next again","October 2025",0,"view months"]
+LOW wheel down 100ms after next ::
+["wheel at 17","after 4s","September 2025",0,"view months",1,"next again","October 2025",0,"view months"]
+["wheel at 9","after 4s","September 2025",0,"view months",1,"next again","October 2025",0,"view months"]
+["wheel at 13","after 4s","September 2025",0,"view months",1,"next again","October 2025",0,"view months"]
+["wheel at 24","after 4s","September 2025",0,"view months",1,"next again","October 2025",0,"view months"]
+LOW wheel down 200ms after next ::
+["wheel at 8","after 4s","September 2025",0,"view months",1,"next again","October 2025",0,"view months"]
+["wheel at 17","after 4s","September 2025",0,"view months",1,"next again","October 2025",0,"view months"]
+["wheel at 11","after 4s","September 2025",0,"view months",1,"next again","October 2025",0,"view months"]
+["wheel at 3","after 4s","September 2025",0,"view months",1,"next again","October 2025",0,"view months"]
+
+## webkit
+PHONE wheel down 0ms after next ::
+["wheel at 97","after 4s","September 2025",0,"view months",3,"next again","October 2025",0,"view months"]
+["wheel at 123","after 4s","September 2025",0,"view months",3,"next again","October 2025",0,"view months"]
+["wheel at 118","after 4s","September 2025",0,"view months",3,"next again","October 2025",0,"view months"]
+["wheel at 1","after 4s","September 2025",0,"view months",3,"next again","October 2025",0,"view months"]
+PHONE wheel down 50ms after next ::
+["wheel at 0","after 4s","September 2025",0,"view months",3,"next again","October 2025",0,"view months"]
+["wheel at 0","after 4s","September 2025",0,"view months",2,"next again","October 2025",0,"view months"]
+["wheel at 0","after 4s","September 2025",0,"view months",3,"next again","October 2025",0,"view months"]
+["wheel at 0","after 4s","September 2025",0,"view months",2,"next again","October 2025",0,"view months"]
+PHONE wheel down 100ms after next ::
+["wheel at 0","after 4s","September 2025",0,"view months",2,"next again","October 2025",0,"view months"]
+["wheel at 0","after 4s","September 2025",0,"view months",2,"next again","October 2025",0,"view months"]
+["wheel at 0","after 4s","September 2025",0,"view months",2,"next again","October 2025",0,"view months"]
+["wheel at 0","after 4s","September 2025",0,"view months",1,"next again","October 2025",0,"view months"]
+PHONE wheel down 200ms after next ::
+["wheel at 0","after 4s","September 2025",0,"view months",1,"next again","October 2025",0,"view months"]
+["wheel at 0","after 4s","September 2025",0,"view months",1,"next again","October 2025",0,"view months"]
+["wheel at 0","after 4s","September 2025",0,"view months",1,"next again","October 2025",0,"view months"]
+["wheel at 0","after 4s","September 2025",0,"view months",1,"next again","October 2025",0,"view months"]
+LOW wheel down 0ms after next ::
+["wheel at 0","after 4s","September 2025",0,"view months",3,"next again","October 2025",0,"view months"]
+["wheel at 6","after 4s","September 2025",0,"view months",3,"next again","October 2025",0,"view months"]
+["wheel at 6","after 4s","September 2025",0,"view months",3,"next again","October 2025",0,"view months"]
+["wheel at 111","after 4s","September 2025",0,"view months",3,"next again","October 2025",0,"view months"]
+LOW wheel down 50ms after next ::
+["wheel at 0","after 4s","September 2025",0,"view months",3,"next again","October 2025",0,"view months"]
+["wheel at 0","after 4s","September 2025",0,"view months",2,"next again","October 2025",0,"view months"]
+["wheel at 0","after 4s","September 2025",0,"view months",2,"next again","October 2025",0,"view months"]
+["wheel at 0","after 4s","September 2025",0,"view months",2,"next again","October 2025",0,"view months"]
+LOW wheel down 100ms after next ::
+["wheel at 0","after 4s","September 2025",0,"view months",2,"next again","October 2025",0,"view months"]
+["wheel at 0","after 4s","September 2025",0,"view months",2,"next again","October 2025",0,"view months"]
+["wheel at 0","after 4s","September 2025",0,"view months",2,"next again","October 2025",0,"view months"]
+["wheel at 0","after 4s","September 2025",0,"view months",1,"next again","October 2025",0,"view months"]
+LOW wheel down 200ms after next ::
+["wheel at 0","after 4s","September 2025",0,"view months",1,"next again","October 2025",0,"view months"]
+["wheel at 0","after 4s","September 2025",0,"view months",1,"next again","October 2025",0,"view months"]
+["wheel at 0","after 4s","September 2025",0,"view months",1,"next again","October 2025",0,"view months"]
+["wheel at 0","after 4s","September 2025",0,"view months",1,"next again","October 2025",0,"view months"]
+

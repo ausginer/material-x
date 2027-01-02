@@ -11,7 +11,7 @@ import { readdir } from 'node:fs/promises';
 import motion from '@ydinjs/tproc/default/motion-effects.js';
 import type { Browser, BrowserContextOptions, Locator, Page } from 'playwright';
 import { PNG } from 'pngjs';
-import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 import theme from '../../material-theme.json' with { type: 'json' };
 import { MATERIAL_X, PROJECTS } from '../../src/projects/projects.ts';
 import { SCHEME_KEY } from '../../src/theme/apply-stored-scheme.ts';
@@ -33,6 +33,7 @@ import {
   DIST,
   ENGINE,
   launchBrowser,
+  listPages,
   openPage,
   openPicker,
   pressSchemeButton,
@@ -52,11 +53,20 @@ import {
 } from '../support/swatch.ts';
 import { stringifyEntry } from '../support/theme.ts';
 
+/**
+ * How long each `expect.poll` of this file waits, in ms. The first pick on a
+ * page loads the picker's script and `schemes.json`, and each row passes when
+ * they take up to 10 s. Each row that polls has a longer limit of its own, so a
+ * state that never comes fails with the difference that the poll read (#1345).
+ */
+const POLL_TIMEOUT = 15_000;
+
 let browser: Browser;
 let server: SiteServer;
 let data: Schemes;
 
 beforeAll(async () => {
+  vi.setConfig({ expect: { poll: { timeout: POLL_TIMEOUT } } });
   [browser, server, data] = await Promise.all([
     launchBrowser(),
     serveSite(DIST),
@@ -65,6 +75,7 @@ beforeAll(async () => {
 });
 
 afterAll(async () => {
+  vi.resetConfig();
   await Promise.all([browser.close(), server.close()]);
 });
 
@@ -385,6 +396,31 @@ describe('PK2: nothing before use', () => {
         ),
       ).resolves.toEqual([]);
     });
+  });
+
+  // Every page has the popover's template, so a sheet that `Swatch.astro`
+  // imported would reach them all (`repo:RD-285` property 3).
+  it('should have no rule of the swatch in the HTML or the style sheets of a page but Home', async () => {
+    const paths = await listPages();
+    const pages = await Promise.all(
+      paths.map(async (path) => {
+        const html = await readBuiltFile(path);
+        const sheets = await Promise.all(
+          [...html.matchAll(/<link\b[^>]*\brel="stylesheet"[^>]*>/gu)].map(
+            ([link]) => readBuiltFile(/\bhref="\/([^"]+)"/u.exec(link)![1]!),
+          ),
+        );
+
+        return { path, text: [html, ...sheets].join('\n') };
+      }),
+    );
+
+    expect(pages.length).toBeGreaterThan(1);
+    expect(
+      pages
+        .filter(({ text }) => text.includes('.swatch'))
+        .map(({ path }) => path),
+    ).toEqual(['material-x/index.html']);
   });
 
   it("should load the picker's script and the schemes on the first press", async () => {
@@ -1724,6 +1760,50 @@ describe("PK12: Home's bar", () => {
     }
   });
 
+  it('should pick a seed whose press begins before its elements upgrade and ends after it', async () => {
+    const page = await openStored(server.url, false, async (opened) => {
+      const press = async () => {
+        await opened.locator(`${BAR} input[value="blue"]`).hover();
+        await opened.mouse.down();
+      };
+      let pressed: Promise<void> | undefined;
+
+      // No module arrives until the press has begun.
+      await opened.route('**/*.js', async (route) => {
+        pressed ??= press();
+        await pressed;
+        await route.fallback();
+      });
+    });
+
+    try {
+      await waitForChrome(page);
+      await page.waitForFunction(
+        (bar) => !document.querySelector(`${bar} :not(:defined)`),
+        BAR,
+      );
+      await expect(readControlsOf(page, BAR)).resolves.toMatchObject({
+        seed: 'violet',
+      });
+
+      await page.mouse.up();
+
+      await expect
+        .poll(() => readControlsOf(page, BAR))
+        .toEqual({
+          seed: 'blue',
+          variant: 'vibrant',
+          dark: true,
+          text: '#2F6BFF · Vibrant',
+        });
+      await expect
+        .poll(() => readColors(page))
+        .toEqual(expectedColors(schemeOf('blue', 'vibrant'), 'dark'));
+    } finally {
+      await page.context().close();
+    }
+  });
+
   /**
    * Picks Blue in Home's bar and then `seed` on another page, and reads the
    * bar once Home is back by `way`. Blue is the state that the browser could
@@ -1798,7 +1878,8 @@ describe("PK12: Home's bar", () => {
     ] as const) {
       it(`should mark the page's seed alone after ${way} when ${name} was picked elsewhere, and pick the earlier one with one press`, async () => {
         await expectPageSeed(way, seed);
-      });
+        // Three picks, each on a page that has to load the picker's files.
+      }, 90_000);
     }
   }
 
@@ -1806,12 +1887,10 @@ describe("PK12: Home's bar", () => {
    * Loads Home with `stored`, or with no theme, while another tab stores
    * Coral with `otherVariant` and the dark choice. The other tab stores them
    * between the head's script and the bar's, so the modules run later too.
-   * `limit` is the row's time limit.
    */
   const expectPageSelection = async (
     stored: readonly [seed: string, variant: string] | null,
     otherVariant: string,
-    limit: number,
   ): Promise<void> => {
     const [seed, variant] = stored ?? [STARTING_SEED, STARTING_VARIANT];
     const otherEntry = entryOf('coral', otherVariant);
@@ -1931,11 +2010,10 @@ describe("PK12: Home's bar", () => {
         ).resolves.toBe('dark');
         expect(held.requests.filter(isPickerFile)).toEqual([]);
 
-        // The first press that loads the picker's files, so its colors may take
-        // as long as the row has.
+        // The first press that loads the picker's files.
         await page.locator(`${BAR} input[value="coral"]`).click();
         await expect
-          .poll(() => readColors(page), { timeout: limit })
+          .poll(() => readColors(page))
           .toEqual(expectedColors(schemeOf('coral', variant), 'dark'));
         await expect(readEntry(page)).resolves.toBe(entryOf('coral', variant));
       });
@@ -1948,10 +2026,8 @@ describe("PK12: Home's bar", () => {
     ['a stored theme', ['violet', 'vibrant'], 'expressive'],
     ['no stored theme', null, STARTING_VARIANT],
   ] as const) {
-    it(`should show the page's selection and scheme when another tab stores its own while Home loads with ${name}, keep the theme on a press on Dark, and pick that tab's seed with one press`, async ({
-      task,
-    }) => {
-      await expectPageSelection(stored, otherVariant, task.timeout);
+    it(`should show the page's selection and scheme when another tab stores its own while Home loads with ${name}, keep the theme on a press on Dark, and pick that tab's seed with one press`, async () => {
+      await expectPageSelection(stored, otherVariant);
     });
   }
 
@@ -2404,6 +2480,15 @@ describe('#1261: the line and the gap of each swatch', () => {
               /* oxlint-disable no-await-in-loop -- one seed at a time */
               await radio.click();
               await radio.blur();
+              // The images show the picked theme's panel, which comes after the
+              // picker's files. Each turn has to wait for it: a wait in the
+              // first turn alone isn't enough, because that turn picks Green,
+              // and the page has Green's colors before the files load.
+              await expect
+                .poll(() => readColors(page))
+                .toEqual(
+                  expectedColors(schemeOf(id, STARTING_VARIANT), colorScheme),
+                );
               const pointerStates = await readPointerStates(
                 page,
                 root,

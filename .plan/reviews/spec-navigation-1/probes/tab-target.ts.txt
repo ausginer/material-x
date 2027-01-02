@@ -1,0 +1,19 @@
+
+import { chromium, firefox, webkit } from 'playwright'; import { serveSite } from './tests/support/serve.ts';
+const s = await serveSite(new URL('./dist', import.meta.url).pathname);
+for (const [n, t, o] of [['chromium', chromium, { channel: 'chromium' }], ['firefox', firefox, {}], ['webkit', webkit, {}]] as any) {
+  const b = await t.launch(o); const c = await b.newContext({ viewport: { width: 390, height: 844 } });
+  await c.route(({ hostname, protocol }: any) => protocol.startsWith('http') && hostname !== '127.0.0.1', (r: any) => r.abort());
+  for (const target of ['page-start', 'tree-itself']) {
+    const p = await c.newPage(); await p.goto(s.url + 'material-x/spec/components/buttons/'); await p.waitForFunction(() => customElements.get('mx-link-card') && !document.documentElement.hasAttribute('data-fonts'));
+    await p.evaluate((x: string) => { if (x === 'tree-itself') { document.querySelector('.spec-tree')!.id = 'tt'; document.querySelector<any>('.to-top').href = '#tt'; } scrollTo(0, 3000); }, target); await p.waitForTimeout(500);
+    await p.locator('.to-top a').click(); await p.waitForTimeout(400); await p.keyboard.press('Tab');
+    console.log(n, target, await p.evaluate(() => [location.hash, scrollY, document.activeElement!.localName, document.activeElement!.className, document.activeElement!.textContent!.trim().slice(0, 20)].join('|'))); await p.close();
+  }
+  // The Markdown view: the cards directly under the source.
+  for (const w of [390, 1024, 1920]) { const p = await c.newPage(); await p.setViewportSize({ width: w, height: 900 }); await p.goto(s.url + 'material-x/spec/components/buttons/'); await p.waitForFunction(() => customElements.get('mx-link-card') && !document.documentElement.hasAttribute('data-fonts')); await p.locator('.spec-view').getByText('Markdown').click(); await p.waitForTimeout(500); console.log(n, 'markdown', w, await p.evaluate(() => [document.querySelector('.neighbors')!.getBoundingClientRect().top - document.querySelector('.spec-markdown')!.getBoundingClientRect().bottom, document.querySelector('.tree-sections')!.checkVisibility()].join())); await p.close(); }
+  // The shortest articles against the side column at 1920px.
+  if (n === 'chromium') { const p = await c.newPage(); await p.setViewportSize({ width: 1920, height: 900 }); const r: any[] = []; for (const a of ['styles/color/resources', 'components/divider']) { const x = await p.goto(s.url + 'material-x/spec/' + a + '/'); if (x!.status() !== 200) { r.push([a, x!.status()]); continue; } r.push([a, await p.evaluate(() => [document.querySelector('.spec-article')!.getBoundingClientRect().bottom, document.querySelector('.spec-side')!.getBoundingClientRect().bottom])]); } console.log(JSON.stringify(r)); }
+  await b.close();
+}
+await s.close(); process.exit(0);

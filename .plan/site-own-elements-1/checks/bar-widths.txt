@@ -1,0 +1,70 @@
+node .plan/site-own-elements-1/probes/bar-widths.ts, on the site built at cef71505a, in Playwright's engines, 2026-12-30.
+Each line is the first width, in steps of 10px, at which the bar's parts are in these lines. A slash ends a line of the bar.
+
+As it is
+
+chromium 320px: label / seeds / variants / dark / text | overflow false | height 240
+chromium 370px: label / seeds / variants / dark text | overflow false | height 204
+chromium 480px: label / seeds / variants dark / text | overflow false | height 196
+chromium 500px: seeds / variants / label / dark / text | overflow false | height 204
+chromium 520px: seeds / label / variants / dark text | overflow false | height 168
+chromium 600px: label / seeds / variants dark / text | overflow false | height 196
+chromium 610px: seeds / variants / label / dark / text | overflow false | height 204
+chromium 630px: seeds / label / variants / dark text | overflow false | height 168
+chromium 730px: seeds / label / variants dark / text | overflow false | height 160
+chromium 850px: seeds variants / label / dark text | overflow false | height 116
+chromium 970px: seeds variants dark / label / text | overflow false | height 108
+chromium 1170px: label seeds variants dark text | overflow false | height 72
+firefox 320px: label / seeds / variants / dark / text | overflow false | height 240
+firefox 370px: label / seeds / variants / dark text | overflow false | height 204
+firefox 480px: label / seeds / variants dark / text | overflow false | height 196
+firefox 500px: seeds / variants / label / dark / text | overflow false | height 204
+firefox 520px: seeds / label / variants / dark text | overflow false | height 168
+firefox 600px: label / seeds / variants dark / text | overflow false | height 196
+firefox 610px: seeds / variants / label / dark / text | overflow false | height 204
+firefox 630px: seeds / label / variants / dark text | overflow false | height 168
+firefox 730px: seeds / label / variants dark / text | overflow false | height 160
+firefox 850px: seeds variants / label / dark text | overflow false | height 116
+firefox 970px: seeds variants dark / label / text | overflow false | height 108
+firefox 1170px: label seeds variants dark text | overflow false | height 72
+webkit 320px: label / seeds / variants / dark / text | overflow false | height 240
+webkit 370px: label / seeds / variants / dark text | overflow false | height 204
+webkit 480px: label / seeds / variants dark / text | overflow false | height 196
+webkit 500px: seeds / variants / label / dark / text | overflow false | height 204
+webkit 520px: seeds / label / variants / dark text | overflow false | height 168
+webkit 600px: label / seeds / variants dark / text | overflow false | height 196
+webkit 610px: seeds / variants / label / dark / text | overflow false | height 204
+webkit 630px: seeds / label / variants / dark text | overflow false | height 168
+webkit 730px: seeds / label / variants dark / text | overflow false | height 160
+webkit 850px: seeds variants / label / dark text | overflow false | height 116
+webkit 970px: seeds variants dark / label / text | overflow false | height 108
+webkit 1170px: label seeds variants dark text | overflow false | height 72
+
+With these rules added after the page's own
+
+@media (width < 1200px) {
+  .recolor .recolor-label { flex-basis: 100%; }
+  .recolor .selection { margin-inline-start: 0; }
+}
+
+chromium 320px: label / seeds / variants / dark / text | overflow false | height 240
+chromium 370px: label / seeds / variants / dark text | overflow false | height 204
+chromium 480px: label / seeds / variants dark / text | overflow false | height 196
+chromium 710px: label / seeds variants / dark text | overflow false | height 152
+chromium 830px: label / seeds variants dark / text | overflow false | height 144
+chromium 1030px: label / seeds variants dark text | overflow false | height 108
+chromium 1200px: label seeds variants dark text | overflow false | height 72
+firefox 320px: label / seeds / variants / dark / text | overflow false | height 240
+firefox 370px: label / seeds / variants / dark text | overflow false | height 204
+firefox 480px: label / seeds / variants dark / text | overflow false | height 196
+firefox 710px: label / seeds variants / dark text | overflow false | height 152
+firefox 830px: label / seeds variants dark / text | overflow false | height 144
+firefox 1030px: label / seeds variants dark text | overflow false | height 108
+firefox 1200px: label seeds variants dark text | overflow false | height 72
+webkit 320px: label / seeds / variants / dark / text | overflow false | height 240
+webkit 370px: label / seeds / variants / dark text | overflow false | height 204
+webkit 480px: label / seeds / variants dark / text | overflow false | height 196
+webkit 710px: label / seeds variants / dark text | overflow false | height 152
+webkit 830px: label / seeds variants dark / text | overflow false | height 144
+webkit 1030px: label / seeds variants dark text | overflow false | height 108
+webkit 1200px: label seeds variants dark text | overflow false | height 72

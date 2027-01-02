@@ -262,8 +262,7 @@ export default class ScrollField extends ScrollFieldConstructor {
 
     const update = () => this.#update();
     const updateNumbers = () => {
-      this.#numbers = this.#createNumbers();
-      this.#update();
+      this.#update(this.#createNumbers());
     };
 
     useValidatable(this, this.#text);
@@ -369,8 +368,11 @@ export default class ScrollField extends ScrollFieldConstructor {
     return numbers;
   }
 
-  /** Finds the number that is asked for in the list and shows it. */
-  #update(): void {
+  /** Finds the number that is asked for in a list and shows it. */
+  #update(numbers: Numbers = this.#numbers): void {
+    // The value before the writes below change it.
+    const { value } = this;
+    this.#numbers = numbers;
     const find = (number: number | null) =>
       number === null ? 0 : this.#numbers.nearest(number);
     const initial = find(Num.from(this.getAttribute('value')));
@@ -383,7 +385,7 @@ export default class ScrollField extends ScrollFieldConstructor {
       String(this.value),
       this.#requested === undefined ? null : `${this.localName}:${this.value}`,
     );
-    this.#scrolling.show(this.#numbers, this.#index);
+    this.#scrolling.show(this.#numbers, this.#index, this.value === value);
     this.#slider.show(this.#numbers, this.#index);
     this.#typing.show(this.#numbers, this.#index);
     // The default values carry the attribute's number into a serialized root,

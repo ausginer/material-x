@@ -1,14 +1,16 @@
 ---
 /**
  * `/material-x/spec/<address>/`: each page of the spec copy, rendered at build
- * time (`repo:RD-162` properties 3 to 8). The tree, the breadcrumbs, the
- * toolbar, the stamps and the side column lie outside what Pagefind indexes,
- * which is the article alone.
+ * time (`repo:RD-162` properties 3 to 8, `repo:RD-288`). The tree, the
+ * breadcrumbs, the toolbar, the stamps, the previous and the next page, the side
+ * column and the button to the top lie outside what Pagefind indexes, which is
+ * the article alone.
  */
 import type { GetStaticPaths } from 'astro';
 // Astro's virtual module, which only Astro's build resolves.
 // eslint-disable-next-line import-x/no-unresolved
 import { getEntry, render } from 'astro:content';
+import NeighborCards from '../../../cards/NeighborCards.astro';
 import { STATUS_TITLES } from '../../../components/labels.ts';
 import { componentPath, hasPage } from '../../../components/pages.ts';
 import { readComponentStates } from '../../../components/status.ts';
@@ -17,6 +19,7 @@ import { url } from '../../../site.ts';
 import AgentsCard from '../../../spec/AgentsCard.astro';
 import {
   GROUP_TITLES,
+  groupPages,
   highlightedPath,
   markdownPath,
   pagePath,
@@ -38,14 +41,35 @@ export const getStaticPaths: GetStaticPaths = async () =>
 type Props = { page: SpecPage };
 
 const { page } = Astro.props;
-const { storeRelease } = await readSpecCopy();
+const { pages, storeRelease } = await readSpecCopy();
 const entry = await getEntry('spec', page.address);
 
 if (!entry) {
   throw new Error(`The spec copy has no entry for ${page.address}`);
 }
 
-const { Content } = await render(entry);
+const { Content, headings } = await render(entry);
+// The page's tabs as sections of the article. A heading's id isn't made from
+// its text alone, because an earlier heading can have the same text.
+const sections =
+  page.tabs.length > 1
+    ? page.tabs.flatMap(({ name }) =>
+        headings
+          .filter(({ depth, text }) => depth === 2 && text === name)
+          .map(({ slug }) => ({ id: slug, title: name })),
+      )
+    : [];
+// The pages before and after this one in the tree, through all its groups.
+const ordered = groupPages(pages).flatMap((group) => group.pages);
+const index = ordered.findIndex(({ address }) => address === page.address);
+const [previous, next] = [ordered[index - 1], ordered[index + 1]].map(
+  (neighbor) =>
+    neighbor
+      ? { title: neighbor.title, href: url(pagePath(neighbor.address)) }
+      : { title: 'All pages', href: url('material-x/spec/') },
+);
+/** The id of the page's start, which no heading of the copy has. */
+const START_ID = 'page-start';
 const markdown = url(markdownPath(page.address));
 const fileName = `${page.address.split('/').at(-1)}.md`;
 const hasTokens = page.tokenTables > 0;
@@ -65,7 +89,13 @@ const component = (await readComponentStates()).find(
   mainClass="spec-page"
 >
   <link slot="head" rel="alternate" type="text/markdown" href={markdown} />
-  <SpecTree slot="lead" current={page.address} />
+  {/* A `<video>` has no referrer policy of its own, so the page gives one to
+  the requests for its videos (`repo:RD-283` property 6). */}
+  <meta slot="head" name="referrer" content="no-referrer" />
+  {/* Where the button to the top leads. It stands before the tree, because Tab
+  skips the tree's summary after a link to the tree in Firefox and WebKit. */}
+  <span slot="lead" id={START_ID} class="page-start"></span>
+  <SpecTree slot="lead" current={page.address} sections={sections} />
   <nav slot="lead" class="breadcrumbs" aria-label="Breadcrumbs">
     <ol>
       <li>
@@ -136,6 +166,11 @@ const component = (await readComponentStates()).find(
       hidden
     ><code /></pre>
   </div>
+  <NeighborCards
+    label="Previous and next page"
+    previous={previous!}
+    next={next!}
+  />
   <aside class="spec-side" aria-label="About this page">
     <AgentsCard />
     <dl class="spec-facts">
@@ -173,6 +208,18 @@ const component = (await readComponentStates()).find(
       </div>
     </dl>
   </aside>
+  {/* `hidden`, because a page opens at its top, where the button leads
+  nowhere. A link works without scripts and moves the place from which Tab goes
+  on. With the page's script, Back undoes each press. */}
+  <mx-link-icon-button
+    class="to-top"
+    color="elevated"
+    href={`#${START_ID}`}
+    aria-label="Back to top"
+    hidden
+  >
+    <mx-icon>arrow_upward</mx-icon>
+  </mx-link-icon-button>
 </Page>
 
 <script>

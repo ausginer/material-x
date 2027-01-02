@@ -1,0 +1,627 @@
+The month in a turned window, 2026-12-28, at 7c7e30f5a, by ../probes/turn-2.browser.test.ts.txt, one engine at a time.
+A picker at August 2025. The user scrolls the months by a wheel, or a finger leaves them, and 1 or 5 frames later the window changes. 0.6 is a finger that left at 0.6 of a month, a fling one that left at 0.35 at speed. Then: the month that the header named at the change, "->", the one named 100 frames later, how far that month is from its place in px, and what was in view, frame by frame, read after each frame's observers.
+"none" is no change, "lower" a height of 331 in place of 361.
+
+## chromium
+ltr none wheel 0.8, 1 frames ::
+["September 2025","->","September 2025",0,"",["August 2025+September 2025","September 2025"]]
+["September 2025","->","September 2025",0,"",["August 2025+September 2025","September 2025"]]
+["September 2025","->","September 2025",0,"",["August 2025+September 2025","September 2025"]]
+    at http://127.0.0.1:23319/workspaces/worktrees/g/packages/material-x/tests/date-picker/zz-probe-turn.browser.test.ts?import&browserv=1798434496180:101:71
+    at async http://127.0.0.1:23319/node_modules/.vite/vitest/ef98362b8a6b0c8cd804b0d227aa1ffeaba89786/deps/plugins.DPQHVT0p-fvszGaa0.js?v=c884a906:5247:20
+ltr none wheel 0.8, 5 frames ::
+["September 2025","->","September 2025",0,"",["August 2025+September 2025","September 2025"]]
+["September 2025","->","September 2025",0,"",["August 2025+September 2025","September 2025"]]
+["September 2025","->","September 2025",0,"",["August 2025+September 2025","September 2025"]]
+    at http://127.0.0.1:23319/workspaces/worktrees/g/packages/material-x/tests/date-picker/zz-probe-turn.browser.test.ts?import&browserv=1798434496180:101:71
+    at async http://127.0.0.1:23319/node_modules/.vite/vitest/ef98362b8a6b0c8cd804b0d227aa1ffeaba89786/deps/plugins.DPQHVT0p-fvszGaa0.js?v=c884a906:5247:20
+ltr none next, then wheel down ::
+["September 2025","->","September 2025",66,"free",["August 2025+September 2025"]]
+["September 2025","->","September 2025",171,"free",["August 2025+September 2025"]]
+["September 2025","->","September 2025",171,"free",["August 2025+September 2025"]]
+    at http://127.0.0.1:23319/workspaces/worktrees/g/packages/material-x/tests/date-picker/zz-probe-turn.browser.test.ts?import&browserv=1798434496180:101:71
+    at async http://127.0.0.1:23319/node_modules/.vite/vitest/ef98362b8a6b0c8cd804b0d227aa1ffeaba89786/deps/plugins.DPQHVT0p-fvszGaa0.js?v=c884a906:5247:20
+ltr none finger off at 0.6, 1 frames ::
+["September 2025","->","September 2025",0,"",["August 2025+September 2025","September 2025"]]
+["September 2025","->","September 2025",0,"",["August 2025+September 2025","September 2025"]]
+["September 2025","->","September 2025",0,"",["August 2025+September 2025","September 2025"]]
+["September 2025","->","September 2025",0,"",["August 2025+September 2025","September 2025"]]
+    at http://127.0.0.1:23319/workspaces/worktrees/g/packages/material-x/tests/date-picker/zz-probe-turn.browser.test.ts?import&browserv=1798434496180:101:71
+    at async http://127.0.0.1:23319/node_modules/.vite/vitest/ef98362b8a6b0c8cd804b0d227aa1ffeaba89786/deps/plugins.DPQHVT0p-fvszGaa0.js?v=c884a906:5247:20
+ltr none fling at 0.35, 1 frames ::
+["August 2025","->","August 2025",0,"",["August 2025+September 2025","August 2025"]]
+["August 2025","->","August 2025",0,"",["August 2025+September 2025","August 2025"]]
+["August 2025","->","August 2025",0,"",["August 2025+September 2025","August 2025"]]
+["August 2025","->","September 2025",0,"",["August 2025+September 2025","September 2025"]]
+    at http://127.0.0.1:23319/workspaces/worktrees/g/packages/material-x/tests/date-picker/zz-probe-turn.browser.test.ts?import&browserv=1798434496180:101:71
+    at async http://127.0.0.1:23319/node_modules/.vite/vitest/ef98362b8a6b0c8cd804b0d227aa1ffeaba89786/deps/plugins.DPQHVT0p-fvszGaa0.js?v=c884a906:5247:20
+ltr none finger off at 0.6, 5 frames ::
+["September 2025","->","September 2025",0,"",["August 2025+September 2025","September 2025"]]
+["September 2025","->","September 2025",0,"",["August 2025+September 2025","September 2025"]]
+["September 2025","->","September 2025",0,"",["August 2025+September 2025","September 2025"]]
+["September 2025","->","September 2025",0,"",["August 2025+September 2025","September 2025"]]
+    at http://127.0.0.1:23319/workspaces/worktrees/g/packages/material-x/tests/date-picker/zz-probe-turn.browser.test.ts?import&browserv=1798434496180:101:71
+    at async http://127.0.0.1:23319/node_modules/.vite/vitest/ef98362b8a6b0c8cd804b0d227aa1ffeaba89786/deps/plugins.DPQHVT0p-fvszGaa0.js?v=c884a906:5247:20
+ltr none fling at 0.35, 5 frames ::
+["August 2025","->","August 2025",0,"",["August 2025+September 2025","August 2025"]]
+["August 2025","->","August 2025",0,"",["August 2025+September 2025","August 2025"]]
+["September 2025","->","September 2025",0,"",["August 2025+September 2025","September 2025"]]
+["September 2025","->","October 2025",0,"",["September 2025","October 2025+September 2025","October 2025"]]
+    at http://127.0.0.1:23319/workspaces/worktrees/g/packages/material-x/tests/date-picker/zz-probe-turn.browser.test.ts?import&browserv=1798434496180:101:71
+    at async http://127.0.0.1:23319/node_modules/.vite/vitest/ef98362b8a6b0c8cd804b0d227aa1ffeaba89786/deps/plugins.DPQHVT0p-fvszGaa0.js?v=c884a906:5247:20
+ltr on its side wheel 0.8, 1 frames ::
+["September 2025","->","September 2025",0,"",["September 2025","October 2025+September 2025","September 2025"]]
+["September 2025","->","September 2025",0,"",["September 2025","October 2025+September 2025","September 2025"]]
+["September 2025","->","September 2025",0,"",["September 2025","October 2025+September 2025","September 2025"]]
+    at http://127.0.0.1:23319/workspaces/worktrees/g/packages/material-x/tests/date-picker/zz-probe-turn.browser.test.ts?import&browserv=1798434496180:101:71
+    at async http://127.0.0.1:23319/node_modules/.vite/vitest/ef98362b8a6b0c8cd804b0d227aa1ffeaba89786/deps/plugins.DPQHVT0p-fvszGaa0.js?v=c884a906:5247:20
+ltr on its side wheel 0.8, 5 frames ::
+["September 2025","->","September 2025",0,"",["September 2025"]]
+["September 2025","->","September 2025",0,"",["September 2025"]]
+["September 2025","->","September 2025",0,"",["September 2025"]]
+    at http://127.0.0.1:23319/workspaces/worktrees/g/packages/material-x/tests/date-picker/zz-probe-turn.browser.test.ts?import&browserv=1798434496180:101:71
+    at async http://127.0.0.1:23319/node_modules/.vite/vitest/ef98362b8a6b0c8cd804b0d227aa1ffeaba89786/deps/plugins.DPQHVT0p-fvszGaa0.js?v=c884a906:5247:20
+ltr on its side finger off at 0.6, 1 frames ::
+["September 2025","->","September 2025",0,"",["September 2025","October 2025+September 2025","September 2025"]]
+["September 2025","->","September 2034",0,"",["September 2025","October 2025+September 2025","August 2034+September 2034","September 2034"]]
+["September 2025","->","September 2025",0,"",["October 2025+September 2025","September 2025"]]
+["September 2025","->","September 2025",0,"",["September 2025","October 2025+September 2025","September 2025"]]
+    at http://127.0.0.1:23319/workspaces/worktrees/g/packages/material-x/tests/date-picker/zz-probe-turn.browser.test.ts?import&browserv=1798434496180:101:71
+    at async http://127.0.0.1:23319/node_modules/.vite/vitest/ef98362b8a6b0c8cd804b0d227aa1ffeaba89786/deps/plugins.DPQHVT0p-fvszGaa0.js?v=c884a906:5247:20
+ltr on its side fling at 0.35, 1 frames ::
+["August 2025","->","August 2025",0,"",["July 2025+August 2025","August 2025"]]
+["August 2025","->","August 2025",0,"",["August 2025","July 2025+August 2025","August 2025"]]
+["August 2025","->","August 2025",0,"",["July 2025+August 2025","August 2025"]]
+["August 2025","->","September 2034",0,"",["August 2025+September 2025","August 2034+September 2034","September 2034"]]
+    at http://127.0.0.1:23319/workspaces/worktrees/g/packages/material-x/tests/date-picker/zz-probe-turn.browser.test.ts?import&browserv=1798434496180:101:71
+    at async http://127.0.0.1:23319/node_modules/.vite/vitest/ef98362b8a6b0c8cd804b0d227aa1ffeaba89786/deps/plugins.DPQHVT0p-fvszGaa0.js?v=c884a906:5247:20
+ltr on its side finger off at 0.6, 5 frames ::
+["September 2025","->","September 2025",0,"",["September 2025","October 2025+September 2025","September 2025"]]
+["September 2025","->","September 2025",0,"",["September 2025","October 2025+September 2025","September 2025"]]
+["September 2025","->","September 2025",0,"",["September 2025"]]
+["September 2025","->","September 2025",0,"",["September 2025","October 2025+September 2025","September 2025"]]
+    at http://127.0.0.1:23319/workspaces/worktrees/g/packages/material-x/tests/date-picker/zz-probe-turn.browser.test.ts?import&browserv=1798434496180:101:71
+    at async http://127.0.0.1:23319/node_modules/.vite/vitest/ef98362b8a6b0c8cd804b0d227aa1ffeaba89786/deps/plugins.DPQHVT0p-fvszGaa0.js?v=c884a906:5247:20
+ltr on its side fling at 0.35, 5 frames ::
+["September 2025","->","September 2034",0,"",["September 2025","October 2025+September 2025","August 2034+September 2034","September 2034"]]
+["September 2025","->","September 2034",0,"",["September 2025","October 2025+September 2025","August 2034+September 2034","September 2034"]]
+["August 2025","->","August 2025",0,"",["August 2025","July 2025+August 2025","August 2025"]]
+["August 2025","->","August 2025",0,"",["August 2025","July 2025+August 2025","August 2025"]]
+    at http://127.0.0.1:23319/workspaces/worktrees/g/packages/material-x/tests/date-picker/zz-probe-turn.browser.test.ts?import&browserv=1798434496180:101:71
+    at async http://127.0.0.1:23319/node_modules/.vite/vitest/ef98362b8a6b0c8cd804b0d227aa1ffeaba89786/deps/plugins.DPQHVT0p-fvszGaa0.js?v=c884a906:5247:20
+ltr upright wheel 0.8, 1 frames ::
+["September 2025","->","September 2025",0,"",["October 2025+September 2025","September 2025"]]
+["September 2025","->","September 2025",0,"",["September 2025","October 2025+September 2025","September 2025"]]
+["September 2025","->","September 2025",0,"",["September 2025","October 2025+September 2025","September 2025"]]
+    at http://127.0.0.1:23319/workspaces/worktrees/g/packages/material-x/tests/date-picker/zz-probe-turn.browser.test.ts?import&browserv=1798434496180:101:71
+    at async http://127.0.0.1:23319/node_modules/.vite/vitest/ef98362b8a6b0c8cd804b0d227aa1ffeaba89786/deps/plugins.DPQHVT0p-fvszGaa0.js?v=c884a906:5247:20
+ltr upright wheel 0.8, 5 frames ::
+["September 2025","->","September 2025",0,"",["September 2025"]]
+["September 2025","->","September 2025",0,"",["September 2025","October 2025+September 2025","September 2025"]]
+["September 2025","->","September 2025",0,"",["September 2025","October 2025+September 2025","September 2025"]]
+    at http://127.0.0.1:23319/workspaces/worktrees/g/packages/material-x/tests/date-picker/zz-probe-turn.browser.test.ts?import&browserv=1798434496180:101:71
+    at async http://127.0.0.1:23319/node_modules/.vite/vitest/ef98362b8a6b0c8cd804b0d227aa1ffeaba89786/deps/plugins.DPQHVT0p-fvszGaa0.js?v=c884a906:5247:20
+ltr upright finger off at 0.6, 1 frames ::
+["September 2025","->","April 2017",0,"",["October 2025+September 2025","April 2017+May 2017","April 2017"]]
+["September 2025","->","September 2025",0,"",["September 2025","October 2025+September 2025","September 2025"]]
+["September 2025","->","September 2025",0,"",["September 2025","October 2025+September 2025","September 2025"]]
+["September 2025","->","September 2025",0,"",["September 2025","October 2025+September 2025","September 2025"]]
+    at http://127.0.0.1:23319/workspaces/worktrees/g/packages/material-x/tests/date-picker/zz-probe-turn.browser.test.ts?import&browserv=1798434496180:101:71
+    at async http://127.0.0.1:23319/node_modules/.vite/vitest/ef98362b8a6b0c8cd804b0d227aa1ffeaba89786/deps/plugins.DPQHVT0p-fvszGaa0.js?v=c884a906:5247:20
+ltr upright fling at 0.35, 1 frames ::
+["August 2025","->","November 2025",0,"",["October 2025+September 2025","October 2025+November 2025","November 2025"]]
+["August 2025","->","April 2017",0,"",["August 2025","August 2025+September 2025","April 2017+May 2017","April 2017"]]
+["August 2025","->","August 2025",0,"",["August 2025","July 2025+August 2025","August 2025"]]
+["August 2025","->","August 2025",0,"",["August 2025","July 2025+August 2025","August 2025"]]
+    at http://127.0.0.1:23319/workspaces/worktrees/g/packages/material-x/tests/date-picker/zz-probe-turn.browser.test.ts?import&browserv=1798434496180:101:71
+    at async http://127.0.0.1:23319/node_modules/.vite/vitest/ef98362b8a6b0c8cd804b0d227aa1ffeaba89786/deps/plugins.DPQHVT0p-fvszGaa0.js?v=c884a906:5247:20
+ltr upright finger off at 0.6, 5 frames ::
+["September 2025","->","September 2025",0,"",["September 2025","October 2025+September 2025","September 2025"]]
+["September 2025","->","September 2025",0,"",["September 2025","October 2025+September 2025","September 2025"]]
+["September 2025","->","September 2025",0,"",["September 2025","October 2025+September 2025","September 2025"]]
+["September 2025","->","September 2025",0,"",["September 2025","October 2025+September 2025","September 2025"]]
+    at http://127.0.0.1:23319/workspaces/worktrees/g/packages/material-x/tests/date-picker/zz-probe-turn.browser.test.ts?import&browserv=1798434496180:101:71
+    at async http://127.0.0.1:23319/node_modules/.vite/vitest/ef98362b8a6b0c8cd804b0d227aa1ffeaba89786/deps/plugins.DPQHVT0p-fvszGaa0.js?v=c884a906:5247:20
+ltr upright fling at 0.35, 5 frames ::
+["August 2025","->","August 2025",0,"",["August 2025","July 2025+August 2025","August 2025"]]
+["August 2025","->","August 2025",0,"",["August 2025","July 2025+August 2025","August 2025"]]
+["September 2025","->","April 2017",0,"",["September 2025","October 2025+September 2025","April 2017+May 2017","April 2017"]]
+["August 2025","->","August 2025",0,"",["August 2025","July 2025+August 2025","August 2025"]]
+    at http://127.0.0.1:23319/workspaces/worktrees/g/packages/material-x/tests/date-picker/zz-probe-turn.browser.test.ts?import&browserv=1798434496180:101:71
+    at async http://127.0.0.1:23319/node_modules/.vite/vitest/ef98362b8a6b0c8cd804b0d227aa1ffeaba89786/deps/plugins.DPQHVT0p-fvszGaa0.js?v=c884a906:5247:20
+ltr lower wheel 0.8, 1 frames ::
+["September 2025","->","September 2025",0,"",["August 2025+September 2025","September 2025"]]
+["September 2025","->","September 2025",0,"",["August 2025+September 2025","September 2025"]]
+["September 2025","->","September 2025",0,"",["August 2025+September 2025","September 2025"]]
+    at http://127.0.0.1:23319/workspaces/worktrees/g/packages/material-x/tests/date-picker/zz-probe-turn.browser.test.ts?import&browserv=1798434496180:101:71
+    at async http://127.0.0.1:23319/node_modules/.vite/vitest/ef98362b8a6b0c8cd804b0d227aa1ffeaba89786/deps/plugins.DPQHVT0p-fvszGaa0.js?v=c884a906:5247:20
+ltr lower wheel 0.8, 5 frames ::
+["September 2025","->","September 2025",0,"",["August 2025+September 2025","September 2025"]]
+["September 2025","->","September 2025",0,"",["August 2025+September 2025","September 2025"]]
+["September 2025","->","September 2025",0,"",["August 2025+September 2025","September 2025"]]
+    at http://127.0.0.1:23319/workspaces/worktrees/g/packages/material-x/tests/date-picker/zz-probe-turn.browser.test.ts?import&browserv=1798434496180:101:71
+    at async http://127.0.0.1:23319/node_modules/.vite/vitest/ef98362b8a6b0c8cd804b0d227aa1ffeaba89786/deps/plugins.DPQHVT0p-fvszGaa0.js?v=c884a906:5247:20
+ltr lower next, then wheel down ::
+["September 2025","->","September 2025",121,"free",["August 2025+September 2025"]]
+["September 2025","->","September 2025",300,"free",["August 2025+September 2025"]]
+["September 2025","->","September 2025",244,"free",["August 2025+September 2025"]]
+    at http://127.0.0.1:23319/workspaces/worktrees/g/packages/material-x/tests/date-picker/zz-probe-turn.browser.test.ts?import&browserv=1798434496180:101:71
+    at async http://127.0.0.1:23319/node_modules/.vite/vitest/ef98362b8a6b0c8cd804b0d227aa1ffeaba89786/deps/plugins.DPQHVT0p-fvszGaa0.js?v=c884a906:5247:20
+ltr lower finger off at 0.6, 1 frames ::
+["September 2025","->","September 2025",0,"",["August 2025+September 2025","September 2025"]]
+["September 2025","->","September 2025",0,"",["August 2025+September 2025","September 2025"]]
+["September 2025","->","September 2025",0,"",["August 2025+September 2025","September 2025"]]
+["September 2025","->","September 2025",0,"",["August 2025+September 2025","September 2025"]]
+    at http://127.0.0.1:23319/workspaces/worktrees/g/packages/material-x/tests/date-picker/zz-probe-turn.browser.test.ts?import&browserv=1798434496180:101:71
+    at async http://127.0.0.1:23319/node_modules/.vite/vitest/ef98362b8a6b0c8cd804b0d227aa1ffeaba89786/deps/plugins.DPQHVT0p-fvszGaa0.js?v=c884a906:5247:20
+ltr lower fling at 0.35, 1 frames ::
+["August 2025","->","September 2025",0,"",["August 2025+September 2025","September 2025"]]
+["August 2025","->","August 2025",0,"",["August 2025+September 2025","August 2025"]]
+["August 2025","->","September 2025",0,"",["August 2025+September 2025","September 2025"]]
+["August 2025","->","August 2025",0,"",["August 2025+September 2025","August 2025"]]
+    at http://127.0.0.1:23319/workspaces/worktrees/g/packages/material-x/tests/date-picker/zz-probe-turn.browser.test.ts?import&browserv=1798434496180:101:71
+    at async http://127.0.0.1:23319/node_modules/.vite/vitest/ef98362b8a6b0c8cd804b0d227aa1ffeaba89786/deps/plugins.DPQHVT0p-fvszGaa0.js?v=c884a906:5247:20
+ltr lower finger off at 0.6, 5 frames ::
+["September 2025","->","September 2025",0,"",["August 2025+September 2025","September 2025"]]
+["September 2025","->","September 2025",0,"",["August 2025+September 2025","September 2025"]]
+["September 2025","->","September 2025",0,"",["August 2025+September 2025","September 2025"]]
+["September 2025","->","September 2025",0,"",["August 2025+September 2025","September 2025"]]
+    at http://127.0.0.1:23319/workspaces/worktrees/g/packages/material-x/tests/date-picker/zz-probe-turn.browser.test.ts?import&browserv=1798434496180:101:71
+    at async http://127.0.0.1:23319/node_modules/.vite/vitest/ef98362b8a6b0c8cd804b0d227aa1ffeaba89786/deps/plugins.DPQHVT0p-fvszGaa0.js?v=c884a906:5247:20
+ltr lower fling at 0.35, 5 frames ::
+["September 2025","->","September 2025",0,"",["August 2025+September 2025","September 2025"]]
+["August 2025","->","August 2025",0,"",["August 2025+September 2025","August 2025"]]
+["August 2025","->","August 2025",0,"",["August 2025+September 2025","August 2025"]]
+["August 2025","->","August 2025",0,"",["August 2025+September 2025","August 2025"]]
+    at http://127.0.0.1:23319/workspaces/worktrees/g/packages/material-x/tests/date-picker/zz-probe-turn.browser.test.ts?import&browserv=1798434496180:101:71
+    at async http://127.0.0.1:23319/node_modules/.vite/vitest/ef98362b8a6b0c8cd804b0d227aa1ffeaba89786/deps/plugins.DPQHVT0p-fvszGaa0.js?v=c884a906:5247:20
+rtl none wheel 0.8, 1 frames ::
+["September 2025","->","September 2025",0,"",["August 2025+September 2025","September 2025"]]
+["September 2025","->","September 2025",0,"",["August 2025+September 2025","September 2025"]]
+["September 2025","->","September 2025",0,"",["August 2025+September 2025","September 2025"]]
+    at http://127.0.0.1:23319/workspaces/worktrees/g/packages/material-x/tests/date-picker/zz-probe-turn.browser.test.ts?import&browserv=1798434496180:101:71
+    at async http://127.0.0.1:23319/node_modules/.vite/vitest/ef98362b8a6b0c8cd804b0d227aa1ffeaba89786/deps/plugins.DPQHVT0p-fvszGaa0.js?v=c884a906:5247:20
+rtl none wheel 0.8, 5 frames ::
+["September 2025","->","September 2025",0,"",["August 2025+September 2025","September 2025"]]
+["September 2025","->","September 2025",0,"",["August 2025+September 2025","September 2025"]]
+["September 2025","->","September 2025",0,"",["August 2025+September 2025","September 2025"]]
+    at http://127.0.0.1:23319/workspaces/worktrees/g/packages/material-x/tests/date-picker/zz-probe-turn.browser.test.ts?import&browserv=1798434496180:101:71
+    at async http://127.0.0.1:23319/node_modules/.vite/vitest/ef98362b8a6b0c8cd804b0d227aa1ffeaba89786/deps/plugins.DPQHVT0p-fvszGaa0.js?v=c884a906:5247:20
+rtl none next, then wheel down ::
+["September 2025","->","September 2025",-171,"free",["August 2025+September 2025"]]
+["September 2025","->","September 2025",-171,"free",["August 2025+September 2025"]]
+["September 2025","->","September 2025",-171,"free",["August 2025+September 2025"]]
+    at http://127.0.0.1:23319/workspaces/worktrees/g/packages/material-x/tests/date-picker/zz-probe-turn.browser.test.ts?import&browserv=1798434496180:101:71
+    at async http://127.0.0.1:23319/node_modules/.vite/vitest/ef98362b8a6b0c8cd804b0d227aa1ffeaba89786/deps/plugins.DPQHVT0p-fvszGaa0.js?v=c884a906:5247:20
+rtl none finger off at 0.6, 1 frames ::
+["September 2025","->","September 2025",0,"",["August 2025+September 2025","September 2025"]]
+["September 2025","->","September 2025",0,"",["August 2025+September 2025","September 2025"]]
+["September 2025","->","September 2025",0,"",["August 2025+September 2025","September 2025"]]
+["September 2025","->","September 2025",0,"",["August 2025+September 2025","September 2025"]]
+    at http://127.0.0.1:23319/workspaces/worktrees/g/packages/material-x/tests/date-picker/zz-probe-turn.browser.test.ts?import&browserv=1798434496180:101:71
+    at async http://127.0.0.1:23319/node_modules/.vite/vitest/ef98362b8a6b0c8cd804b0d227aa1ffeaba89786/deps/plugins.DPQHVT0p-fvszGaa0.js?v=c884a906:5247:20
+rtl none fling at 0.35, 1 frames ::
+["August 2025","->","August 2025",0,"",["August 2025+September 2025","August 2025"]]
+["August 2025","->","September 2025",0,"",["August 2025+September 2025","September 2025"]]
+["August 2025","->","August 2025",0,"",["August 2025+September 2025","August 2025"]]
+["August 2025","->","August 2025",0,"",["August 2025+September 2025","August 2025"]]
+    at http://127.0.0.1:23319/workspaces/worktrees/g/packages/material-x/tests/date-picker/zz-probe-turn.browser.test.ts?import&browserv=1798434496180:101:71
+    at async http://127.0.0.1:23319/node_modules/.vite/vitest/ef98362b8a6b0c8cd804b0d227aa1ffeaba89786/deps/plugins.DPQHVT0p-fvszGaa0.js?v=c884a906:5247:20
+rtl none finger off at 0.6, 5 frames ::
+["September 2025","->","September 2025",0,"",["August 2025+September 2025","September 2025"]]
+["September 2025","->","September 2025",0,"",["August 2025+September 2025","September 2025"]]
+["September 2025","->","September 2025",0,"",["August 2025+September 2025","September 2025"]]
+["September 2025","->","September 2025",0,"",["August 2025+September 2025","September 2025"]]
+    at http://127.0.0.1:23319/workspaces/worktrees/g/packages/material-x/tests/date-picker/zz-probe-turn.browser.test.ts?import&browserv=1798434496180:101:71
+    at async http://127.0.0.1:23319/node_modules/.vite/vitest/ef98362b8a6b0c8cd804b0d227aa1ffeaba89786/deps/plugins.DPQHVT0p-fvszGaa0.js?v=c884a906:5247:20
+rtl none fling at 0.35, 5 frames ::
+["September 2025","->","September 2025",0,"",["August 2025+September 2025","September 2025"]]
+["August 2025","->","August 2025",0,"",["August 2025+September 2025","August 2025"]]
+["September 2025","->","September 2025",0,"",["August 2025+September 2025","September 2025"]]
+["September 2025","->","September 2025",0,"",["August 2025+September 2025","September 2025"]]
+    at http://127.0.0.1:23319/workspaces/worktrees/g/packages/material-x/tests/date-picker/zz-probe-turn.browser.test.ts?import&browserv=1798434496180:101:71
+    at async http://127.0.0.1:23319/node_modules/.vite/vitest/ef98362b8a6b0c8cd804b0d227aa1ffeaba89786/deps/plugins.DPQHVT0p-fvszGaa0.js?v=c884a906:5247:20
+rtl on its side wheel 0.8, 1 frames ::
+["September 2025","->","June 2011",0,"",["September 2025","October 2025+September 2025","April 2011+May 2011","June 2011"]]
+["September 2025","->","June 2011",0,"",["September 2025","October 2025+September 2025","April 2011+May 2011","June 2011"]]
+["September 2025","->","September 2025",0,"",["September 2025"]]
+    at http://127.0.0.1:23319/workspaces/worktrees/g/packages/material-x/tests/date-picker/zz-probe-turn.browser.test.ts?import&browserv=1798434496180:101:71
+    at async http://127.0.0.1:23319/node_modules/.vite/vitest/ef98362b8a6b0c8cd804b0d227aa1ffeaba89786/deps/plugins.DPQHVT0p-fvszGaa0.js?v=c884a906:5247:20
+rtl on its side wheel 0.8, 5 frames ::
+["September 2025","->","September 2025",0,"",["September 2025"]]
+["September 2025","->","June 2011",0,"",["September 2025","October 2025+September 2025","April 2011+May 2011","June 2011"]]
+["September 2025","->","June 2011",0,"",["September 2025","October 2025+September 2025","April 2011+May 2011","June 2011"]]
+    at http://127.0.0.1:23319/workspaces/worktrees/g/packages/material-x/tests/date-picker/zz-probe-turn.browser.test.ts?import&browserv=1798434496180:101:71
+    at async http://127.0.0.1:23319/node_modules/.vite/vitest/ef98362b8a6b0c8cd804b0d227aa1ffeaba89786/deps/plugins.DPQHVT0p-fvszGaa0.js?v=c884a906:5247:20
+rtl on its side finger off at 0.6, 1 frames ::
+["September 2025","->","June 2011",0,"",["September 2025","October 2025+September 2025","May 2011+June 2011","June 2011"]]
+["September 2025","->","June 2011",0,"",["October 2025+September 2025","May 2011+June 2011","June 2011"]]
+["September 2025","->","April 2020",0,"",["October 2025+September 2025","April 2020+May 2020","April 2020"]]
+["September 2025","->","June 2011",0,"",["October 2025+September 2025","April 2011+May 2011","May 2011+June 2011","June 2011"]]
+    at http://127.0.0.1:23319/workspaces/worktrees/g/packages/material-x/tests/date-picker/zz-probe-turn.browser.test.ts?import&browserv=1798434496180:101:71
+    at async http://127.0.0.1:23319/node_modules/.vite/vitest/ef98362b8a6b0c8cd804b0d227aa1ffeaba89786/deps/plugins.DPQHVT0p-fvszGaa0.js?v=c884a906:5247:20
+rtl on its side fling at 0.35, 1 frames ::
+["August 2025","->","February 2011",0,"",["July 2025+August 2025","April 2011+March 2011","February 2011"]]
+["August 2025","->","April 2020",0,"",["September 2025","October 2025+September 2025","April 2020+May 2020","April 2020"]]
+["August 2025","->","April 2020",0,"",["August 2025","August 2025+September 2025","April 2020+May 2020","April 2020"]]
+["August 2025","->","February 2011",0,"",["August 2025","July 2025+August 2025","April 2011+March 2011","February 2011"]]
+    at http://127.0.0.1:23319/workspaces/worktrees/g/packages/material-x/tests/date-picker/zz-probe-turn.browser.test.ts?import&browserv=1798434496180:101:71
+    at async http://127.0.0.1:23319/node_modules/.vite/vitest/ef98362b8a6b0c8cd804b0d227aa1ffeaba89786/deps/plugins.DPQHVT0p-fvszGaa0.js?v=c884a906:5247:20
+rtl on its side finger off at 0.6, 5 frames ::
+["September 2025","->","June 2011",0,"",["September 2025","October 2025+September 2025","May 2011+June 2011","June 2011"]]
+["September 2025","->","June 2011",0,"",["September 2025","October 2025+September 2025","April 2011+May 2011","May 2011","June 2011"]]
+["September 2025","->","June 2011",0,"",["September 2025","October 2025+September 2025","April 2011+May 2011","June 2011"]]
+["September 2025","->","June 2011",0,"",["September 2025","October 2025+September 2025","April 2011+May 2011","June 2011"]]
+    at http://127.0.0.1:23319/workspaces/worktrees/g/packages/material-x/tests/date-picker/zz-probe-turn.browser.test.ts?import&browserv=1798434496180:101:71
+    at async http://127.0.0.1:23319/node_modules/.vite/vitest/ef98362b8a6b0c8cd804b0d227aa1ffeaba89786/deps/plugins.DPQHVT0p-fvszGaa0.js?v=c884a906:5247:20
+rtl on its side fling at 0.35, 5 frames ::
+["August 2025","->","May 2011",0,"",["August 2025","July 2025+August 2025","April 2011+March 2011","May 2011"]]
+["September 2025","->","April 2020",0,"",["September 2025","October 2025+September 2025","April 2020+May 2020","April 2020"]]
+["September 2025","->","April 2020",0,"",["September 2025","October 2025+September 2025","April 2020+May 2020","April 2020"]]
+["August 2025","->","May 2011",0,"",["August 2025","July 2025+August 2025","April 2011+March 2011","May 2011"]]
+    at http://127.0.0.1:23319/workspaces/worktrees/g/packages/material-x/tests/date-picker/zz-probe-turn.browser.test.ts?import&browserv=1798434496180:101:71
+    at async http://127.0.0.1:23319/node_modules/.vite/vitest/ef98362b8a6b0c8cd804b0d227aa1ffeaba89786/deps/plugins.DPQHVT0p-fvszGaa0.js?v=c884a906:5247:20
+rtl upright wheel 0.8, 1 frames ::
+["September 2025","->","March 2039",0,"",["September 2025","October 2025+September 2025","January 2039+February 2039","March 2039"]]
+["September 2025","->","March 2039",0,"",["October 2025+September 2025","January 2039+February 2039","March 2039"]]
+["September 2025","->","March 2039",0,"",["September 2025","October 2025+September 2025","January 2039+February 2039","March 2039"]]
+    at http://127.0.0.1:23319/workspaces/worktrees/g/packages/material-x/tests/date-picker/zz-probe-turn.browser.test.ts?import&browserv=1798434496180:101:71
+    at async http://127.0.0.1:23319/node_modules/.vite/vitest/ef98362b8a6b0c8cd804b0d227aa1ffeaba89786/deps/plugins.DPQHVT0p-fvszGaa0.js?v=c884a906:5247:20
+rtl upright wheel 0.8, 5 frames ::
+["September 2025","->","September 2025",0,"",["September 2025"]]
+["September 2025","->","March 2039",0,"",["September 2025","October 2025+September 2025","January 2039+February 2039","March 2039"]]
+["September 2025","->","September 2025",0,"",["September 2025","October 2025+September 2025","September 2025"]]
+    at http://127.0.0.1:23319/workspaces/worktrees/g/packages/material-x/tests/date-picker/zz-probe-turn.browser.test.ts?import&browserv=1798434496180:101:71
+    at async http://127.0.0.1:23319/node_modules/.vite/vitest/ef98362b8a6b0c8cd804b0d227aa1ffeaba89786/deps/plugins.DPQHVT0p-fvszGaa0.js?v=c884a906:5247:20
+rtl upright finger off at 0.6, 1 frames ::
+["September 2025","->","March 2039",0,"",["October 2025+September 2025","January 2039+February 2039","February 2039+March 2039","March 2039"]]
+["September 2025","->","September 2030",0,"",["October 2025+September 2025","October 2030+September 2030","September 2030"]]
+["September 2025","->","March 2039",0,"",["September 2025","October 2025+September 2025","January 2039+February 2039","March 2039"]]
+["September 2025","->","September 2030",0,"",["October 2025+September 2025","September 2030","October 2030+September 2030","September 2030"]]
+    at http://127.0.0.1:23319/workspaces/worktrees/g/packages/material-x/tests/date-picker/zz-probe-turn.browser.test.ts?import&browserv=1798434496180:101:71
+    at async http://127.0.0.1:23319/node_modules/.vite/vitest/ef98362b8a6b0c8cd804b0d227aa1ffeaba89786/deps/plugins.DPQHVT0p-fvszGaa0.
+rtl upright fling at 0.35, 1 frames ::
+["August 2025","->","November 2038",0,"",["July 2025+August 2025","January 2039+December 2038","November 2038"]]
+["August 2025","->","September 2030",0,"",["August 2025+September 2025","August 2030+September 2030","September 2030","October 2030+September 2030","September 2030"]]
+["August 2025","->","September 2030",0,"",["September 2025","October 2025+September 2025","August 2030+September 2030","October 2030+September 2030","September 2030"]]
+["August 2025","->","November 2038",0,"",["July 2025+August 2025","January 2039+December 2038","November 2038"]]
+    at http://127.0.0.1:23319/workspaces/worktrees/g/packages/material-x/tests/date-picker/zz-probe-turn.browser.test.ts?import&browserv=1798434496180:101:71
+    at async http://127.0.0.1:23319/node_modules/.vite/vitest/ef98362b8a6b0c8cd804b0d227aa1ffeaba89786/deps/plugins.
+rtl upright finger off at 0.6, 5 frames ::
+["September 2025","->","March 2039",0,"",["September 2025","October 2025+September 2025","January 2039+February 2039","March 2039"]]
+["September 2025","->","March 2039",0,"",["September 2025","October 2025+September 2025","January 2039+February 2039","March 2039"]]
+["September 2025","->","March 2039",0,"",["September 2025","October 2025+September 2025","January 2039+February 2039","March 2039"]]
+["September 2025","->","September 2030",0,"",["September 2025","October 2025+September 2025","October 2030+September 2030","September 2030"]]
+    at http://127.0.0.1:23319/workspaces/worktrees/g/packages/material-x/tests/date-picker/zz-probe-turn.browser.test.ts?import&browserv=1798434496180:101:71
+    at async http://127.0.0.1:23319/node_modules/.vite/vitest/ef98362b8a6b0c8cd804b0d227aa1ffeaba89786/deps/plugins.DPQHVT0p-fvszGaa0.js
+rtl upright fling at 0.35, 5 frames ::
+["September 2025","->","September 2030",0,"",["September 2025","October 2025+September 2025","October 2030+September 2030","September 2030"]]
+["August 2025","->","February 2039",0,"",["August 2025","July 2025+August 2025","January 2039+December 2038","February 2039"]]
+["August 2025","->","February 2039",0,"",["August 2025","July 2025+August 2025","January 2039+December 2038","February 2039"]]
+["August 2025","->","February 2039",0,"",["August 2025","July 2025+August 2025","January 2039+December 2038","February 2039"]]
+    at http://127.0.0.1:23319/workspaces/worktrees/g/packages/material-x/tests/date-picker/zz-probe-turn.browser.test.ts?import&browserv=1798434496180:101:71
+    at async http://127.0.0.1:23319/node_modules/.vite/vitest/ef98362b8a6b0c8cd804b0d227aa1ffeaba89786/deps/plugins.DPQHVT0p-fvszGaa0.js?v=c884a906:5247:2
+rtl lower wheel 0.8, 1 frames ::
+["September 2025","->","September 2025",0,"",["August 2025+September 2025","September 2025"]]
+["September 2025","->","September 2025",0,"",["August 2025+September 2025","September 2025"]]
+["September 2025","->","September 2025",0,"",["August 2025+September 2025","September 2025"]]
+    at http://127.0.0.1:23319/workspaces/worktrees/g/packages/material-x/tests/date-picker/zz-probe-turn.browser.test.ts?import&browserv=1798434496180:101:71
+    at async http://127.0.0.1:23319/node_modules/.vite/vitest/ef98362b8a6b0c8cd804b0d227aa1ffeaba89786/deps/plugins.DPQHVT0p-fvszGaa0.js?v=c884a906:5247:20
+rtl lower wheel 0.8, 5 frames ::
+["September 2025","->","September 2025",0,"",["August 2025+September 2025","September 2025"]]
+["September 2025","->","September 2025",0,"",["August 2025+September 2025","September 2025"]]
+["September 2025","->","September 2025",0,"",["August 2025+September 2025","September 2025"]]
+    at http://127.0.0.1:23319/workspaces/worktrees/g/packages/material-x/tests/date-picker/zz-probe-turn.browser.test.ts?import&browserv=1798434496180:101:71
+    at async http://127.0.0.1:23319/node_modules/.vite/vitest/ef98362b8a6b0c8cd804b0d227aa1ffeaba89786/deps/plugins.DPQHVT0p-fvszGaa0.js?v=c884a906:5247:20
+rtl lower next, then wheel down ::
+["September 2025","->","September 2025",-171,"free",["August 2025+September 2025"]]
+["September 2025","->","September 2025",-300,"free",["August 2025+September 2025"]]
+["September 2025","->","September 2025",-300,"free",["August 2025+September 2025"]]
+    at http://127.0.0.1:23319/workspaces/worktrees/g/packages/material-x/tests/date-picker/zz-probe-turn.browser.test.ts?import&browserv=1798434496180:101:71
+    at async http://127.0.0.1:23319/node_modules/.vite/vitest/ef98362b8a6b0c8cd804b0d227aa1ffeaba89786/deps/plugins.DPQHVT0p-fvszGaa0.js?v=c884a906:5247:20
+rtl lower finger off at 0.6, 1 frames ::
+["September 2025","->","September 2025",0,"",["August 2025+September 2025","September 2025"]]
+["September 2025","->","September 2025",0,"",["August 2025+September 2025","September 2025"]]
+["September 2025","->","September 2025",0,"",["August 2025+September 2025","September 2025"]]
+["September 2025","->","September 2025",0,"",["August 2025+September 2025","September 2025"]]
+    at http://127.0.0.1:23319/workspaces/worktrees/g/packages/material-x/tests/date-picker/zz-probe-turn.browser.test.ts?import&browserv=1798434496180:101:71
+    at async http://127.0.0.1:23319/node_modules/.vite/vitest/ef98362b8a6b0c8cd804b0d227aa1ffeaba89786/deps/plugins.DPQHVT0p-fvszGaa0.js?v=c884a906:5247:20
+rtl lower fling at 0.35, 1 frames ::
+["August 2025","->","August 2025",0,"",["August 2025+September 2025","August 2025"]]
+["August 2025","->","August 2025",0,"",["August 2025+September 2025","August 2025"]]
+["August 2025","->","September 2025",0,"",["August 2025+September 2025","September 2025"]]
+["August 2025","->","August 2025",0,"",["August 2025+September 2025","August 2025"]]
+    at http://127.0.0.1:23319/workspaces/worktrees/g/packages/material-x/tests/date-picker/zz-probe-turn.browser.test.ts?import&browserv=1798434496180:101:71
+    at async http://127.0.0.1:23319/node_modules/.vite/vitest/ef98362b8a6b0c8cd804b0d227aa1ffeaba89786/deps/plugins.DPQHVT0p-fvszGaa0.js?v=c884a906:5247:20
+rtl lower finger off at 0.6, 5 frames ::
+["September 2025","->","September 2025",0,"",["August 2025+September 2025","September 2025"]]
+["September 2025","->","September 2025",0,"",["August 2025+September 2025","September 2025"]]
+["September 2025","->","September 2025",0,"",["August 2025+September 2025","September 2025"]]
+["September 2025","->","September 2025",0,"",["August 2025+September 2025","September 2025"]]
+    at http://127.0.0.1:23319/workspaces/worktrees/g/packages/material-x/tests/date-picker/zz-probe-turn.browser.test.ts?import&browserv=1798434496180:101:71
+    at async http://127.0.0.1:23319/node_modules/.vite/vitest/ef98362b8a6b0c8cd804b0d227aa1ffeaba89786/deps/plugins.DPQHVT0p-fvszGaa0.js?v=c884a906:5247:20
+rtl lower fling at 0.35, 5 frames ::
+["September 2025","->","September 2025",0,"",["August 2025+September 2025","September 2025"]]
+["August 2025","->","August 2025",0,"",["August 2025+September 2025","August 2025"]]
+["September 2025","->","September 2025",0,"",["August 2025+September 2025","September 2025"]]
+["August 2025","->","August 2025",0,"",["August 2025+September 2025","August 2025"]]
+    at http://127.0.0.1:23319/workspaces/worktrees/g/packages/material-x/tests/date-picker/zz-probe-turn.browser.test.ts?import&browserv=1798434496180:101:71
+    at async http://127.0.0.1:23319/node_modules/.vite/vitest/ef98362b8a6b0c8cd804b0d227aa1ffeaba89786/deps/plugins.DPQHVT0p-fvszGaa0.js?v=c884a906:5247:20
+
+## firefox
+ltr none wheel 0.8, 1 frames ::
+["September 2025","->","September 2025",0,"",["September 2025"]]
+["September 2025","->","September 2025",0,"",["September 2025"]]
+["September 2025","->","September 2025",0,"",["September 2025"]]
+ltr none wheel 0.8, 5 frames ::
+["September 2025","->","September 2025",0,"",["September 2025"]]
+["September 2025","->","September 2025",0,"",["September 2025"]]
+["September 2025","->","September 2025",0,"",["September 2025"]]
+ltr none next, then wheel down ::
+["September 2025","->","September 2025",0,"",["August 2025+September 2025","September 2025"]]
+["September 2025","->","September 2025",0,"",["August 2025+September 2025","September 2025"]]
+["September 2025","->","September 2025",0,"",["August 2025+September 2025","September 2025"]]
+ltr on its side wheel 0.8, 1 frames ::
+["September 2025","->","September 2025",0,"",["September 2025"]]
+["September 2025","->","September 2025",0,"",["September 2025"]]
+["September 2025","->","September 2025",0,"",["September 2025"]]
+ltr on its side wheel 0.8, 5 frames ::
+["September 2025","->","September 2025",0,"",["September 2025"]]
+["September 2025","->","September 2025",0,"",["September 2025"]]
+["September 2025","->","September 2025",0,"",["September 2025"]]
+ltr upright wheel 0.8, 1 frames ::
+["September 2025","->","September 2025",0,"",["September 2025"]]
+["September 2025","->","September 2025",0,"",["September 2025"]]
+["September 2025","->","September 2025",0,"",["September 2025"]]
+ltr upright wheel 0.8, 5 frames ::
+["September 2025","->","September 2025",0,"",["September 2025"]]
+["September 2025","->","September 2025",0,"",["September 2025"]]
+["September 2025","->","September 2025",0,"",["September 2025"]]
+ltr lower wheel 0.8, 1 frames ::
+["September 2025","->","September 2025",0,"",["September 2025"]]
+["September 2025","->","September 2025",0,"",["September 2025"]]
+["September 2025","->","September 2025",0,"",["September 2025"]]
+ltr lower wheel 0.8, 5 frames ::
+["September 2025","->","September 2025",0,"",["September 2025"]]
+["September 2025","->","September 2025",0,"",["September 2025"]]
+["September 2025","->","September 2025",0,"",["September 2025"]]
+ltr lower next, then wheel down ::
+["September 2025","->","September 2025",0,"",["August 2025+September 2025","September 2025"]]
+["September 2025","->","September 2025",0,"",["August 2025+September 2025","September 2025"]]
+["September 2025","->","September 2025",0,"",["August 2025+September 2025","September 2025"]]
+rtl none wheel 0.8, 1 frames ::
+["September 2025","->","September 2025",0,"",["September 2025"]]
+["September 2025","->","September 2025",0,"",["September 2025"]]
+["September 2025","->","September 2025",0,"",["September 2025"]]
+rtl none wheel 0.8, 5 frames ::
+["September 2025","->","September 2025",0,"",["September 2025"]]
+["September 2025","->","September 2025",0,"",["September 2025"]]
+["September 2025","->","September 2025",0,"",["September 2025"]]
+rtl none next, then wheel down ::
+["September 2025","->","September 2025",0,"",["August 2025+September 2025","September 2025"]]
+["September 2025","->","September 2025",0,"",["August 2025+September 2025","September 2025"]]
+["September 2025","->","September 2025",0,"",["August 2025+September 2025","September 2025"]]
+rtl on its side wheel 0.8, 1 frames ::
+["September 2025","->","September 2025",0,"",["September 2025"]]
+["September 2025","->","September 2025",0,"",["September 2025"]]
+["September 2025","->","September 2025",0,"",["September 2025"]]
+rtl on its side wheel 0.8, 5 frames ::
+["September 2025","->","September 2025",0,"",["September 2025"]]
+["September 2025","->","September 2025",0,"",["September 2025"]]
+["September 2025","->","September 2025",0,"",["September 2025"]]
+rtl upright wheel 0.8, 1 frames ::
+["September 2025","->","September 2025",0,"",["September 2025"]]
+["September 2025","->","September 2025",0,"",["September 2025"]]
+["September 2025","->","September 2025",0,"",["September 2025"]]
+rtl upright wheel 0.8, 5 frames ::
+["September 2025","->","September 2025",0,"",["September 2025"]]
+["September 2025","->","September 2025",0,"",["September 2025"]]
+["September 2025","->","September 2025",0,"",["September 2025"]]
+rtl lower wheel 0.8, 1 frames ::
+["September 2025","->","September 2025",0,"",["September 2025"]]
+["September 2025","->","September 2025",0,"",["September 2025"]]
+["September 2025","->","September 2025",0,"",["September 2025"]]
+rtl lower wheel 0.8, 5 frames ::
+["September 2025","->","September 2025",0,"",["September 2025"]]
+["September 2025","->","September 2025",0,"",["September 2025"]]
+["September 2025","->","September 2025",0,"",["September 2025"]]
+rtl lower next, then wheel down ::
+["September 2025","->","September 2025",0,"",["August 2025+September 2025","September 2025"]]
+["September 2025","->","September 2025",0,"",["August 2025+September 2025","September 2025"]]
+["September 2025","->","September 2025",0,"",["August 2025+September 2025","September 2025"]]
+
+## webkit
+ltr none wheel 0.8, 1 frames ::
+["August 2025","->","September 2025",0,"",["August 2025+September 2025","September 2025"]]
+["August 2025","->","September 2025",0,"",["August 2025+September 2025","September 2025"]]
+["August 2025","->","September 2025",0,"",["August 2025+September 2025","September 2025"]]
+ltr none wheel 0.8, 5 frames ::
+["September 2025","->","September 2025",0,"",["August 2025+September 2025","September 2025"]]
+["September 2025","->","September 2025",0,"",["August 2025+September 2025","September 2025"]]
+["September 2025","->","September 2025",0,"",["August 2025+September 2025","September 2025"]]
+ltr none next, then wheel down ::
+["September 2025","->","September 2025",0,"",["August 2025+September 2025","September 2025"]]
+["September 2025","->","September 2025",0,"",["September 2025"]]
+["September 2025","->","September 2025",0,"",["September 2025"]]
+ltr on its side wheel 0.8, 1 frames ::
+["August 2025","->","August 2025",0,"",["August 2025"]]
+["August 2025","->","September 2025",0,"",["September 2025"]]
+["August 2025","->","August 2025",0,"",["August 2025"]]
+ltr on its side wheel 0.8, 5 frames ::
+["September 2025","->","September 2025",0,"",["September 2025"]]
+["September 2025","->","September 2025",0,"",["September 2025"]]
+["September 2025","->","September 2025",0,"",["September 2025"]]
+ltr upright wheel 0.8, 1 frames ::
+["August 2025","->","September 2025",0,"",["September 2025"]]
+["August 2025","->","September 2025",0,"",["September 2025"]]
+["August 2025","->","September 2025",0,"",["September 2025"]]
+ltr upright wheel 0.8, 5 frames ::
+["September 2025","->","September 2025",0,"",["September 2025"]]
+["September 2025","->","September 2025",0,"",["September 2025"]]
+["September 2025","->","September 2025",0,"",["September 2025"]]
+ltr lower wheel 0.8, 1 frames ::
+["August 2025","->","September 2025",0,"",["August 2025+September 2025","September 2025"]]
+["August 2025","->","September 2025",0,"",["August 2025+September 2025","September 2025"]]
+["August 2025","->","September 2025",0,"",["August 2025+September 2025","September 2025"]]
+ltr lower wheel 0.8, 5 frames ::
+["September 2025","->","September 2025",0,"",["September 2025"]]
+["September 2025","->","September 2025",0,"",["September 2025"]]
+["September 2025","->","September 2025",0,"",["September 2025"]]
+ltr lower next, then wheel down ::
+["September 2025","->","September 2025",0,"",["September 2025"]]
+["September 2025","->","September 2025",0,"",["September 2025"]]
+["September 2025","->","September 2025",0,"",["September 2025"]]
+rtl none wheel 0.8, 1 frames ::
+["August 2025","->","September 2025",0,"",["August 2025+September 2025","September 2025"]]
+["August 2025","->","September 2025",0,"",["August 2025+September 2025","September 2025"]]
+["August 2025","->","September 2025",0,"",["August 2025+September 2025","September 2025"]]
+rtl none wheel 0.8, 5 frames ::
+["September 2025","->","September 2025",0,"",["September 2025"]]
+["September 2025","->","September 2025",0,"",["August 2025+September 2025","September 2025"]]
+["September 2025","->","September 2025",0,"",["August 2025+September 2025","September 2025"]]
+rtl none next, then wheel down ::
+["September 2025","->","September 2025",0,"",["August 2025+September 2025","September 2025"]]
+["September 2025","->","September 2025",0,"",["August 2025+September 2025","September 2025"]]
+["September 2025","->","September 2025",0,"",["September 2025"]]
+rtl on its side wheel 0.8, 1 frames ::
+["August 2025","->","September 2025",0,"",["September 2025"]]
+["August 2025","->","September 2025",0,"",["September 2025"]]
+["August 2025","->","September 2025",0,"",["September 2025"]]
+rtl on its side wheel 0.8, 5 frames ::
+["September 2025","->","September 2025",0,"",["September 2025"]]
+["September 2025","->","September 2025",0,"",["September 2025"]]
+["September 2025","->","September 2025",0,"",["September 2025"]]
+rtl upright wheel 0.8, 1 frames ::
+["August 2025","->","August 2025",0,"",["August 2025"]]
+["August 2025","->","August 2025",0,"",["August 2025"]]
+["August 2025","->","August 2025",0,"",["August 2025"]]
+rtl upright wheel 0.8, 5 frames ::
+["September 2025","->","September 2025",0,"",["September 2025"]]
+["September 2025","->","September 2025",0,"",["September 2025"]]
+["September 2025","->","September 2025",0,"",["September 2025"]]
+rtl lower wheel 0.8, 1 frames ::
+["August 2025","->","September 2025",0,"",["August 2025+September 2025","September 2025"]]
+["August 2025","->","September 2025",0,"",["August 2025+September 2025","September 2025"]]
+["August 2025","->","September 2025",0,"",["August 2025+September 2025","September 2025"]]
+rtl lower wheel 0.8, 5 frames ::
+["September 2025","->","September 2025",0,"",["September 2025"]]
+["September 2025","->","September 2025",0,"",["September 2025"]]
+["September 2025","->","September 2025",0,"",["August 2025+September 2025","September 2025"]]
+rtl lower next, then wheel down ::
+["September 2025","->","September 2025",0,"",["August 2025+September 2025","September 2025"]]
+["September 2025","->","September 2025",0,"",["August 2025+September 2025","September 2025"]]
+["September 2025","->","September 2025",0,"",["August 2025+September 2025","September 2025"]]
+
+## chromium, with useScrollPool.ts of cd8c05edf, before the two repairs
+ltr on its side wheel 0.8, 1 frames ::
+["September 2025","->","September 2034",0,"",["none","August 2034+September 2034","September 2034"]]
+["September 2025","->","September 2034",0,"",["August 2034+September 2034","September 2034"]]
+["September 2025","->","September 2034",0,"",["none","August 2034+September 2034","September 2034"]]
+ltr on its side wheel 0.8, 5 frames ::
+["September 2025","->","September 2034",0,"",["none","August 2034+September 2034","September 2034"]]
+["September 2025","->","September 2034",0,"",["none","August 2034+September 2034","September 2034"]]
+["September 2025","->","September 2034",0,"",["none","August 2034+September 2034","September 2034"]]
+ltr on its side finger off at 0.6, 1 frames ::
+["September 2025","->","September 2034",0,"",["August 2034+September 2034","September 2034"]]
+["September 2025","->","September 2034",0,"",["none","August 2034+September 2034","September 2034"]]
+["September 2025","->","September 2034",0,"",["none","August 2034+September 2034","September 2034"]]
+["September 2025","->","September 2034",0,"",["none","August 2034+September 2034","September 2034"]]
+ltr on its side fling at 0.35, 1 frames ::
+["August 2025","->","August 2034",0,"",["none","July 2034+August 2034","August 2034"]]
+["August 2025","->","August 2034",0,"",["none","July 2034+August 2034","August 2034"]]
+["August 2025","->","September 2034",0,"",["August 2034+September 2034","September 2034"]]
+["August 2025","->","September 2034",0,"",["August 2034+September 2034","September 2034"]]
+ltr on its side finger off at 0.6, 5 frames ::
+["August 2025","->","August 2034",0,"",["none","July 2034+August 2034","August 2034"]]
+["September 2025","->","September 2034",0,"",["none","August 2034+September 2034","September 2034"]]
+["September 2025","->","September 2034",0,"",["none","August 2034+September 2034","September 2034"]]
+["September 2025","->","September 2034",0,"",["none","August 2034+September 2034","September 2034"]]
+ltr on its side fling at 0.35, 5 frames ::
+["September 2025","->","September 2034",0,"",["none","August 2034+September 2034","September 2034"]]
+["August 2025","->","August 2034",0,"",["none","July 2034+August 2034","August 2034"]]
+["September 2025","->","September 2034",0,"",["none","August 2034+September 2034","September 2034"]]
+["August 2025","->","August 2034",0,"",["none","July 2034+August 2034","August 2034"]]
+ltr upright wheel 0.8, 1 frames ::
+["September 2025","->","March 2017",0,"",["none","April 2017+May 2017","March 2017"]]
+["September 2025","->","March 2017",0,"",["April 2017+May 2017","March 2017"]]
+["September 2025","->","March 2017",0,"",["none","April 2017+May 2017","March 2017"]]
+ltr upright wheel 0.8, 5 frames ::
+["September 2025","->","March 2017",0,"",["none","April 2017+May 2017","March 2017"]]
+["September 2025","->","March 2017",0,"",["none","April 2017+May 2017","March 2017"]]
+["September 2025","->","March 2017",0,"",["none","April 2017+May 2017","March 2017"]]
+ltr upright finger off at 0.6, 1 frames ::
+["September 2025","->","March 2017",0,"",["none","April 2017+May 2017","March 2017"]]
+["September 2025","->","March 2017",0,"",["April 2017+May 2017","March 2017"]]
+["September 2025","->","March 2017",0,"",["none","April 2017+May 2017","March 2017"]]
+["September 2025","->","March 2017",0,"",["none","April 2017+May 2017","March 2017"]]
+ltr upright fling at 0.35, 1 frames ::
+["August 2025","->","May 2017",0,"",["none","April 2017+March 2017","May 2017"]]
+["August 2025","->","May 2017",0,"",["April 2017+March 2017","May 2017"]]
+["August 2025","->","May 2017",0,"",["none","April 2017+March 2017","May 2017"]]
+["August 2025","->","May 2017",0,"",["none","April 2017+March 2017","May 2017"]]
+ltr upright finger off at 0.6, 5 frames ::
+["September 2025","->","March 2017",0,"",["none","April 2017+May 2017","March 2017"]]
+["September 2025","->","March 2017",0,"",["none","April 2017+May 2017","March 2017"]]
+["September 2025","->","March 2017",0,"",["none","April 2017+May 2017","March 2017"]]
+["September 2025","->","March 2017",0,"",["none","April 2017+May 2017","March 2017"]]
+ltr upright fling at 0.35, 5 frames ::
+["August 2025","->","May 2017",0,"",["none","April 2017+March 2017","May 2017"]]
+["August 2025","->","May 2017",0,"",["none","April 2017+March 2017","May 2017"]]
+["August 2025","->","May 2017",0,"",["none","April 2017+March 2017","May 2017"]]
+["August 2025","->","May 2017",0,"",["none","April 2017+March 2017","May 2017"]]
+rtl on its side wheel 0.8, 1 frames ::
+["September 2025","->","June 2020",0,"",["none","April 2020+May 2020","June 2020"]]
+["September 2025","->","June 2020",0,"",["none","April 2020+May 2020","June 2020"]]
+["September 2025","->","June 2020",0,"",["none","April 2020+May 2020","June 2020"]]
+rtl on its side wheel 0.8, 5 frames ::
+["September 2025","->","June 2020",0,"",["none","April 2020+May 2020","June 2020"]]
+["September 2025","->","June 2020",0,"",["none","April 2020+May 2020","June 2020"]]
+["September 2025","->","June 2020",0,"",["none","August 2034+September 2034","April 2020+May 2020","June 2020"]]
+rtl on its side finger off at 0.6, 1 frames ::
+["September 2025","->","June 2020",0,"",["none","April 2020+May 2020","June 2020"]]
+["September 2025","->","June 2020",0,"",["April 2020+May 2020","June 2020"]]
+["September 2025","->","June 2020",0,"",["April 2020+May 2020","June 2020"]]
+["September 2025","->","June 2020",0,"",["none","April 2020+May 2020","June 2020"]]
+rtl on its side fling at 0.35, 1 frames ::
+["August 2025","->","February 2020",0,"",["none","April 2020+March 2020","February 2020"]]
+["August 2025","->","February 2020",0,"",["none","July 2034+August 2034","April 2020+March 2020","February 2020"]]
+["August 2025","->","April 2020",0,"",["August 2034+September 2034","April 2020+May 2020","April 2020"]]
+["August 2025","->","June 2020",0,"",["none","August 2029+September 2029","November 2028+December 2028","…","May 2020+June 2020","June 2020"]]
+rtl on its side finger off at 0.6, 5 frames ::
+["September 2025","->","June 2020",0,"",["none","August 2034+September 2034","April 2020+May 2020","June 2020"]]
+["September 2025","->","June 2020",0,"",["none","August 2034+September 2034","April 2020+May 2020","June 2020"]]
+["September 2025","->","June 2020",0,"",["none","April 2020+May 2020","June 2020"]]
+["September 2025","->","June 2020",0,"",["none","August 2034+September 2034","April 2020+May 2020","June 2020"]]
+rtl on its side fling at 0.35, 5 frames ::
+["August 2025","->","February 2020",0,"",["none","July 2034+August 2034","April 2020+March 2020","February 2020"]]
+["August 2025","->","February 2020",0,"",["none","July 2034+August 2034","April 2020+March 2020","February 2020"]]
+["September 2025","->","September 2034",0,"",["August 2034+September 2034","September 2034"]]
+["August 2025","->","February 2020",0,"",["none","July 2034+August 2034","April 2020+March 2020","February 2020"]]
+rtl upright wheel 0.8, 1 frames ::
+["September 2025","->","September 2030",0,"",["October 2030+September 2030","September 2030"]]
+["September 2025","->","September 2030",0,"",["none","October 2030+September 2030","September 2030"]]
+["September 2025","->","September 2030",0,"",["none","October 2030+September 2030","September 2030"]]
+rtl upright wheel 0.8, 5 frames ::
+["September 2025","->","September 2030",0,"",["none","April 2017+May 2017","October 2030+September 2030","September 2030"]]
+["September 2025","->","September 2030",0,"",["none","April 2017+May 2017","October 2030+September 2030","September 2030"]]
+["September 2025","->","September 2030",0,"",["none","April 2017+May 2017","October 2030+September 2030","September 2030"]]
+rtl upright finger off at 0.6, 1 frames ::
+["September 2025","->","September 2030",0,"",["none","April 2017+May 2017","October 2030+September 2030","September 2030"]]
+["September 2025","->","September 2030",0,"",["none","August 2030+September 2030","October 2030+September 2030","September 2030"]]
+["September 2025","->","September 2030",0,"",["August 2030+September 2030","October 2030+September 2030","September 2030"]]
+["September 2025","->","September 2030",0,"",["none","August 2030+September 2030","October 2030+September 2030","September 2030"]]
+rtl upright fling at 0.35, 1 frames ::
+["August 2025","->","August 2030",0,"",["none","August 2030+September 2030","August 2030"]]
+["August 2025","->","August 2030",0,"",["April 2017+March 2017","August 2030+September 2030","August 2030"]]
+["August 2025","->","August 2030",0,"",["none","August 2030+September 2030","August 2030"]]
+["August 2025","->","August 2030",0,"",["August 2030+September 2030","August 2030"]]
+rtl upright finger off at 0.6, 5 frames ::
+["September 2025","->","September 2030",0,"",["none","April 2017+May 2017","October 2030+September 2030","September 2030"]]
+["September 2025","->","September 2030",0,"",["none","October 2030+September 2030","September 2030"]]
+["September 2025","->","September 2030",0,"",["none","April 2017+May 2017","October 2030+September 2030","September 2030"]]
+["September 2025","->","September 2030",0,"",["none","October 2030+September 2030","September 2030"]]
+rtl upright fling at 0.35, 5 frames ::
+["August 2025","->","August 2030",0,"",["none","April 2017+March 2017","August 2030+September 2030","August 2030"]]
+["August 2025","->","August 2030",0,"",["none","April 2017+March 2017","August 2030+September 2030","August 2030"]]
+["August 2025","->","August 2030",0,"",["none","April 2017+March 2017","August 2030+September 2030","August 2030"]]
+["September 2025","->","September 2030",0,"",["none","April 2017+May 2017","August 2030+September 2030","October 2030+September 2030","September 2030"]]

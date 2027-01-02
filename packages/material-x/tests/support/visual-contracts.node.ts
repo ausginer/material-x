@@ -122,6 +122,7 @@ async function loadRegistry(): Promise<ContractRegistry> {
     floatingToolbar,
     bottomSheet,
     carouselItem,
+    datePicker,
     fabMenu,
     sideSheet,
   ] = await Promise.all([
@@ -178,6 +179,7 @@ async function loadRegistry(): Promise<ContractRegistry> {
     import('../../src/toolbar/styles/floating/tokens.ts'),
     import('../../src/bottom-sheet/styles/tokens.ts'),
     import('../../src/carousel/styles/item/tokens.ts'),
+    import('../../src/date-picker/styles/tokens.ts'),
     import('../../src/fab-menu/styles/default/tokens.ts'),
     import('../../src/side-sheet/styles/tokens.ts'),
   ]);
@@ -272,10 +274,6 @@ async function loadRegistry(): Promise<ContractRegistry> {
     'full-screen-dialog': dialog.fullScreenDialogTokens,
     'plain-tooltip': plainTooltip.plainTooltipTokens,
     'rich-tooltip': richTooltip.richTooltipTokens,
-    'assist-chip': chip.assistTokens,
-    'assist-chip.elevated': chip.assistElevatedTokens,
-    'suggestion-chip': chip.suggestionTokens,
-    'suggestion-chip.elevated': chip.suggestionElevatedTokens,
     'filter-chip': chip.filterTokens,
     'filter-chip.elevated': chip.filterElevatedTokens,
     'input-chip': chip.inputTokens,
@@ -287,6 +285,8 @@ async function loadRegistry(): Promise<ContractRegistry> {
     'toolbar.docked.color.standard': dockedToolbar.standardColorTokens,
     'toolbar.docked.color.vibrant': dockedToolbar.vibrantColorTokens,
     'bottom-sheet': bottomSheet.bottomSheetTokens,
+    'date-picker.modal': datePicker.modalTokens,
+    'date-picker.modal.input': datePicker.inputTokens,
     'fab-menu': fabMenu.commonTokens,
     // The items' array is in this order of colors.
     ...Object.fromEntries(

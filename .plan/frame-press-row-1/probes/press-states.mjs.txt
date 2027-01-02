@@ -1,0 +1,29 @@
+
+import { createRequire } from 'node:module';
+const { webkit } = createRequire(process.argv[2] + '/package.json')('playwright');
+const browser = await webkit.launch();
+const page = await (await browser.newContext({ viewport: { width: 1280, height: 720 } })).newPage();
+const mount = async (body, script = '') => {
+  await page.setContent('<!doctype html><button id=o>Open</button><br><iframe id=f style="border:0;width:200px;height:60px"></iframe>');
+  await page.evaluate(async ([body]) => { const f = document.querySelector('#f'); const l = new Promise((r) => f.addEventListener('load', r, { once: true })); f.srcdoc = body; await l; document.querySelector('#o').focus(); await new Promise(requestAnimationFrame); }, [body]);
+  const b = await page.locator('#f').boundingBox(); return [b.x + 100, b.y + 30];
+};
+const read = () => page.evaluate(() => { const f = document.querySelector('#f'), i = f.contentDocument.querySelector('input'); return { frameIsActive: document.activeElement === f, focusMatches: i.matches(':focus'), fieldIsActive: f.contentDocument.activeElement === i, frameHasFocus: f.contentDocument.hasFocus() }; });
+const CSS = '<!doctype html><style>* { margin: 0; box-sizing: border-box; } input { inline-size: 200px; block-size: 60px; }</style>';
+// 1. does down() resolve before or after the page has handled the event?
+let at = await mount(CSS + '<input value="abcdef">');
+await page.evaluate(() => { document.querySelector('#f').contentDocument.addEventListener('mousedown', () => { const e = performance.now() + 700; while (performance.now() < e); }); });
+await page.mouse.move(...at); let t = Date.now(); await page.mouse.down(); const took = Date.now() - t; await page.mouse.up();
+console.log('a press whose handler blocks 700 ms: down() took', took, JSON.stringify(await read()));
+// 2. a press in the frame beside the field
+at = await mount(CSS + '<input value="abcdef" style="position:absolute;top:100px">');
+await page.mouse.click(...at); console.log('a press in the frame that misses the field', JSON.stringify(await read()));
+// 3. a press whose default is prevented
+at = await mount(CSS + '<input value="abcdef">');
+await page.evaluate(() => { document.querySelector('#f').contentDocument.addEventListener('mousedown', (e) => e.preventDefault()); });
+await page.mouse.click(...at); console.log('a press whose default the page prevents', JSON.stringify(await read()));
+// 4. no press at all, the frame focused
+await mount(CSS + '<input value="abcdef">'); await page.evaluate(() => document.querySelector('#f').focus()); console.log('the frame focused with no press', JSON.stringify(await read()));
+// 5. a frame that the sheet hid until now: field disabled / hidden at the press
+at = await mount(CSS + '<input value="abcdef" style="visibility:hidden">'); await page.mouse.click(...at); console.log('a hidden field', JSON.stringify(await read()));
+await browser.close();

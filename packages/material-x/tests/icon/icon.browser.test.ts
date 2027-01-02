@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it } from 'vitest';
 import { commands, server } from 'vitest/browser';
 import '../../src/button/button.ts';
 import '../../src/button/icon-button.ts';
@@ -12,8 +12,11 @@ import '../../src/list/list-button-item.ts';
 import '../../src/list/list-item.ts';
 import '../../src/list/list-link-item.ts';
 import '../../src/list/list.ts';
+import '../../src/navigation/navigation-bar.ts';
+import '../../src/navigation/navigation-item.ts';
 import '../../src/text-field/text-field.ts';
 import { nextFrame, whenFontsReady } from '../browser.ts';
+import { enlargeText, restoreText } from '../enlarged-text.fixtures.ts';
 import type { AccessibilityNode } from '../support/accessibility-commands.node.ts';
 
 const LIGATURE = 'archive';
@@ -155,6 +158,59 @@ describe.each([16, 24])('mx-icon inline in %ipx text', (size) => {
     ).toBeLessThanOrEqual(1);
   });
 });
+
+// Only Chromium enlarges the text here.
+describe.runIf(server.browser === 'chromium')(
+  'mx-icon with every text enlarged (#1344)',
+  () => {
+    afterEach(restoreText);
+
+    /** A glyph that the tests' font has, which is as wide as its size. */
+    const GLYPH = 'check';
+
+    /** The widths of the icon's glyph and of its box. */
+    function readWidths(): readonly [glyph: number, box: number] {
+      const element = document.querySelector('mx-icon')!;
+      const range = document.createRange();
+      range.selectNodeContents(element);
+
+      return [
+        range.getBoundingClientRect().width,
+        element.getBoundingClientRect().width,
+      ];
+    }
+
+    it.each([
+      ['a line of text', `<p>Save <mx-icon>${GLYPH}</mx-icon> now</p>`, 16],
+      [
+        'mx-button',
+        `<mx-button><mx-icon slot="icon">${GLYPH}</mx-icon>Save</mx-button>`,
+        20,
+      ],
+      [
+        'mx-navigation-item',
+        `<mx-navigation-bar><mx-navigation-item value="a"><mx-icon slot="icon">${GLYPH}</mx-icon>Home</mx-navigation-item></mx-navigation-bar>`,
+        24,
+      ],
+    ])(
+      'should keep the size of the glyph and of the box in %s',
+      async (_, html, size) => {
+        document.body.innerHTML = html;
+        await whenFontsReady();
+
+        for (const percent of [100, 200]) {
+          // oxlint-disable-next-line no-await-in-loop -- one size at a time
+          await enlargeText(percent);
+          const [glyph, box] = readWidths();
+
+          // A glyph's width is rounded up to a 64th of a pixel.
+          expect(glyph, `the glyph at ${percent}%`).toBeCloseTo(size, 1);
+          expect(box, `the box at ${percent}%`).toBe(size);
+        }
+      },
+    );
+  },
+);
 
 // Only Chromium exposes its accessibility tree to the test.
 describe.runIf(server.browser === 'chromium')(

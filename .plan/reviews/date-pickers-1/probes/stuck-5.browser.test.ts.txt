@@ -1,0 +1,19 @@
+import { it } from 'vitest';
+import { userEvent } from 'vitest/browser';
+import { frames, monthName, nativeButton, offsetOfMonth, openPicker, part, turnAcross, valueOf, wait } from './modal-date-picker.fixtures.ts';
+// A wheel across by `share` at rest, and a wheel downward `count` frames later. Then nothing for 6s, and then a press on next, and OK.
+for (const from of ['the opening', 'next']) for (const share of [0.4, 0.8]) for (const dir of ['ltr', 'rtl']) for (const count of [6, 9, 10, 11, 12, 13, 14, 16]) it('after ' + from + ', across ' + share + ', down after ' + count + ' frames | ' + dir, async ({ task }) => {
+  const tries: unknown[] = []; let bad = 0;
+  for (let n = 0; n < 4; n += 1) {
+    const picker = await openPicker({ attributes: { value: '2025-08-17', dir } }); const scroller = part(picker, '.months'); await frames(4); const log: unknown[] = []; const t0 = performance.now(); const at = () => Math.round(performance.now() - t0);
+    const own = scroller.scrollTo.bind(scroller); (scroller as any).scrollTo = (o: any) => { log.push([at(), 'picker scrollTo ' + Math.round(o.left) + ' ' + o.behavior + ' from ' + Math.round(scroller.scrollLeft)]); own(o); };
+    scroller.addEventListener('wheel', (e) => { log.push([at(), 'wheel ' + Math.round(e.deltaX) + '/' + Math.round(e.deltaY)]); }, { capture: true, passive: true });
+    for (const type of ['scroll', 'scrollend']) scroller.addEventListener(type, () => { log.push([at(), type + ' ' + Math.round(scroller.scrollLeft)]); });
+    if (from === 'next') { await wait(500); nativeButton(picker, '.next').click(); await frames(4); } await turnAcross(picker, dir, share); await frames(count); await userEvent.wheel(scroller, { delta: { y: 60 } });
+    const state = () => [monthName(picker), Math.round(offsetOfMonth(picker) * 10) / 10, scroller.classList.contains('free') ? 'free' : 'snaps'];
+    await wait(1500); const early = state(); const isBad = Math.abs(offsetOfMonth(picker)) >= 1; let late: unknown = null; let next: unknown = null; let ok: unknown = null; const trace = log.slice(0, 24);
+    if (isBad) { bad += 1; await wait(4500); late = state(); nativeButton(picker, '.next').click(); await wait(1500); next = state(); nativeButton(picker, '.confirm').click(); await frames(2); ok = valueOf(picker); }
+    tries.push(isBad ? { after1500: early, after6000: late, thenNext: next, thenOK: ok, trace } : early.join('/')); picker.host.remove(); picker.opener.remove();
+  }
+  (task.meta as any).probe = { bad, tries };
+}, 120000);

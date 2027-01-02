@@ -1,0 +1,59 @@
+The probe of this review, Chromium, packages/core at 40d34272b (probes/review.browser.test.ts.txt)
+
+applyTabStop false tabindex of the element that left: 5
+applyTabStop true tabindex of the element that left: 0
+after the owner removed it:  after the next set: button
+first useLinkable <a role="link" aria-disabled="true">x</a> focused: false
+first useDisableableLinkable <a role="link" aria-disabled="true" href="#later">x</a> focused: true
+
+The implementer's probe, packages/core/tests/jsdoc-examples.browser.test.ts, one engine at a time
+
+firefox   Test Files  1 passed (1)   Tests  12 passed (12)   Start at  04:15:37
+webkit    Test Files  1 passed (1)   Tests  12 passed (12)   Start at  04:15:52
+chromium  Test Files  1 passed (1)   Tests  12 passed (12)   Start at  04:15:59
+
+The two expressions of dependencies.ts over every built .js and .mjs of packages/ except the site (probes/imports.mjs.txt)
+
+files 453, old matches 1315, new matches 1308, import( calls 14
+the 7 that the new one leaves out are the fences of the examples in core's useARIA, useCSSProps, useFormActivation,
+useRovingTabindex, linkable (2) and slottedItems
+
+line                                            old  new
+const a = import('x')                            1    1
+foo(); await import('x')                         1    1
+ * import('x')                                   1    0
+// import('x')                                   1    0
+foo(); // import('x')                            1    1
+/* @__PURE__ */ import('x')                      1    0
+/* lazy */ const a = import('x')                 1    0
+*/ const a = import('x')                         1    0
+  *load() { yield import('x'); }                 1    0
+  * (await import('x')).size                     1    0
+
+The fixture tests/fixture/packages/core/element.mjs
+the new expression                 other-party, third-party
+without its lookbehind             other-party, third-party, comment-party
+
+The growth report, as the comments agent printed it, without the directories
+
+useRovingTabindex.ts | useRovingTabindex | 594 -> 540 words (-54) | growths in a row on main before it: 7, from 132 words
+linkable.ts | useDisableableLinkable | 174 -> 230 words (+56) | growths in a row on main before it: 5, from 62 words
+useFormActivation.ts | useFormActivation | 233 -> 220 words (-13) | growths in a row on main before it: 3, from 90 words
+useRovingTabindex.ts | RovingTabStopUpdate | 43 -> 115 words (+72) | growths in a row on main before it: 2, from 18 words
+validatable.ts | useValidatable | 149 -> 220 words (+71) | growths in a row on main before it: 2, from 33 words
+useARIA.ts | useARIA | 216 -> 205 words (-11) | growths in a row on main before it: 2, from 71 words
+useClickActivation.ts | useClickActivation | 329 -> 248 words (-81) | growths in a row on main before it: 2, from 59 words
+slottedItems.ts | SlottedItemsOptions.nested | 57 -> 125 words (+68) | growths in a row on main before it: 1, from 38 words
+composition.ts | compose | 81 -> 145 words (+64) | growths in a row on main before it: 1, from 69 words
+useCSSProps.ts | useCSSProps | 179 -> 215 words (+36) | growths in a row on main before it: 1, from 72 words
+useImplicitSubmission.ts | useImplicitSubmission | 262 -> 258 words (-4) | growths in a row on main before it: 1, from 254 words
+useRovingTabindex.ts | RovingTabindexOptions.getCurrent | 41 -> 36 words (-5) | growths in a row on main before it: 1, from 25 words
+slottedItems.ts | trackSlottedItems | 257 -> 247 words (-10) | growths in a row on main before it: 1, from 196 words
+element.ts | ControlledElement | 39 -> 115 words (+76) | no growth on main before it
+Typeahead.ts | Typeahead | 150 -> 190 words (+40) | no growth on main before it
+useARIA.ts | setOwnARIA | 100 -> 129 words (+29) | no growth on main before it
+ActiveDescendant.ts | ActiveDescendant.set | 28 -> 48 words (+20) | no growth on main before it
+ActiveDescendant.ts | ActiveDescendant | 161 -> 178 words (+17) | no growth on main before it
+useRovingTabindex.ts | RovingTabindexOptions.applyTabStop | 76 -> 89 words (+13) | no growth on main before it
+AttributeClaimer.ts | AttributeClaimer | 187 -> 199 words (+12) | no growth on main before it
+AttributeClaimer.ts | AttributeClaimer.set | 62 -> 72 words (+10) | no growth on main before it
