@@ -19,6 +19,34 @@ Note: `[Docs]` tag is for those requirements that cannot be fixed and considered
 - WebKit can miss a change of the preference that comes just after it freed memory. The page, material-x's elements included, then keeps the old setting until WebKit computes the root's style again (`repo:RD-153` property 8). `[Docs]`
 - A page's element that sets `--_motion` changes the motion of the elements below it. The name is private to the package, which doesn't guard it (`repo:RD-153` property 7).
 
+## Forced colors (every element)
+
+### Fulfilled requirements
+
+- **Under `@media (forced-colors: active)`, the parts that an element draws itself take system colors** ([`repo:RD-123`](../../.plan/decisions/RD-123.md)): `CanvasText` for content and edges, `Canvas` for a surface over other content, and `GrayText` in a disabled element. `tests/forced-colors/forced-colors.spec.browser.test.ts` reads them in Chromium and Firefox.
+- **A container that Material draws by a fill or a shadow keeps a 1px edge,** such as a filled button, a FAB, a card, a menu or a dialog, because forced colors remove both. A text button, a standard icon button, a list item, the navigation bar and the top app bar have none.
+- **A checked or selected element is filled with `Highlight`, under content in `HighlightText`.** When it is disabled, the fill is `GrayText` and the content `Canvas`. These are the switch, the checkbox, the switch buttons, the interactive list items, the option and the filter chip, and the indicator of the navigation item, which can't be disabled.
+- **Content that the page puts on such a fill and doesn't color takes the fill's content color** ([`repo:RD-127`](../../.plan/decisions/RD-127.md)). An avatar in a list item is a `Canvas` surface with its content in `CanvasText`, and an image or a video keeps its own colors. A list item's `actions` slot is for controls, which draw themselves.
+- **Content that the page colors keeps the page's colors on the fill,** whether the element became selected or was built so (`repo:RD-127` property 3, [`repo:RD-299`](../../.plan/decisions/RD-299.md)).
+- **An error is a dashed edge,** in the text fields, the select and the checkbox.
+
+### Missing requirements
+
+- **A page that colors content of an element that can be checked or selected gives that content `color: inherit` under `@media (forced-colors: active)`.** An `<svg>` that the page colors with `fill` also needs `fill: currentcolor`, because `color` alone changes nothing there. Text on a background of the page's also needs `background: none`. The content then has the color of its place, selected or not. Without this, its contrast with the fill isn't guaranteed. `[Docs]`
+- Forced colors weren't read in Safari or with a contrast theme of Windows.
+
+## Press target (every element)
+
+### Fulfilled requirements
+
+- **The controls below take presses in an area of at least 48px in each axis where they are drawn smaller,** and the area changes neither their layout nor their look ([`repo:RD-95`](../../.plan/decisions/RD-95.md); `src/core/styles/press-target/press-target.styles.css`; `tests/press-target.browser.test.ts`). They are the buttons at `xsmall` and `small`, the split button's two parts at these sizes, the checkbox, the radio, the switch, the slider at `xsmall` and `small`, the filter chip and the input chip's two buttons.
+- In a connected button group, the area reaches past a button only above and below it, because the buttons stand 2px apart.
+
+### Missing requirements
+
+- **Menu items, options and list items have no such area,** because they stand edge to edge (`repo:RD-95` property 1).
+- **The page leaves room around a small control.** A container that clips its overflow also clips the area, and where another element is painted over it, that element takes the press. `[Docs]`
+
 ## Badge
 
 ### Fulfilled requirements
@@ -398,7 +426,7 @@ These three gaps share one root cause and one intended fix: a grouping component
 ### Fulfilled requirements
 
 - `mx-scroll-field` has one accessible control in each mode: a native `<input type="range">` while its number is scrolled, and a native `<input>` for text while it is typed. The other one is `hidden`. The control is the focus target and the one tab stop, and the scroll container with the numbers is `aria-hidden` (`src/scroll-field/scroll-field.tpl.html`, `src/scroll-field/hooks/useTyping.ts`, [`repo:RD-225`](../../.plan/decisions/RD-225.md)).
-- The range reports its own value and bounds. Its keys are the field's own, because the number below is the higher one: `ArrowDown` and `ArrowRight` go to the next number in both text directions, and `Enter` or `Space` opens a typing (`src/scroll-field/range.ts`). An assistive technology's adjustment of the range fires `input` and `change`.
+- The range reports its own value and bounds. Its keys are the field's own, because the number below is the higher one: `ArrowDown` and `ArrowRight` go to the next number in both text directions, and `Enter` or `Space` opens a typing (`src/scroll-field/range.ts`). Each press of an arrow key counts from the number that the press before it chose, also while the field still scrolls there, so quick presses add up when they turn back too (`src/scroll-field/hooks/useScrolling.ts`; `tests/scroll-field/scroll-field-scrolling.browser.test.ts`). An assistive technology's adjustment of the range fires `input` and `change`.
 - The name comes from the first of these that is present: the host's `aria-labelledby`, the host's `aria-label`, a `<label>`. The host's `aria-describedby` describes the control. Both controls take them (`src/scroll-field/scroll-field.ts`).
 - The host's other `aria-*` attributes are mirrored to both controls by `useARIA`, except `aria-valuenow`, `aria-valuemin` and `aria-valuemax`. `aria-valuetext` goes to the range alone.
 - `error` gives both controls `aria-invalid="true"`. In forced colors, a typed field with an error has a dashed edge.
