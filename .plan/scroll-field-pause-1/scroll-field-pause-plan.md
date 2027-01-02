@@ -1,6 +1,6 @@
 # Plan: four rows of the scroll field that fail when the page pauses (#1387)
 
-**Decided 2027-01-01 by the architect,** on the coordinator's task for #1387, from `main` at `6f0d77d17`. The finding is the contract: it has the cause, the properties and the witnesses, and this plan restates none of them. The decision is `repo:RD-225`, property 11, as amended for the second and the third time on 2027-01-01. **Amended 2027-01-01 by the architect:** #1397 and #1404 are in the unit, and the row of the 40 notches needs more than a stopped clock. **Amended 2027-01-02 by the architect:** #1404 has three rows more, which #1379 adds, and the text of their fixture. Later that day, #1354 and #1379 were on `main`, as `ced11b9c0` and `fab04a6f3`, and the architect read the plan against it: [the approach holds](#what-was-read-on-main).
+**Decided 2027-01-01 by the architect,** on the coordinator's task for #1387, from `main` at `6f0d77d17`. The finding is the contract: it has the cause, the properties and the witnesses, and this plan restates none of them. The decision is `repo:RD-225`, property 11, as amended for the second and the third time on 2027-01-01. **Amended 2027-01-01 by the architect:** #1397 and #1404 are in the unit, and the row of the 40 notches needs more than a stopped clock. **Amended 2027-01-02 by the architect:** #1404 has three rows more, which #1379 adds, and the text of their fixture. Later that day, #1354 and #1379 were on `main`, as `ced11b9c0` and `fab04a6f3`, and the architect read the plan against it: [the approach holds](#what-was-read-on-main). Then a row of the zoom failed in the merge queue, and #1404 has it too.
 
 ## Two pull requests
 
@@ -14,6 +14,8 @@
 **And it repairs #1404,** four older rows that failed at random in that recheck. Two of them need the same fixture. The fifth older row, the keys that turn back, is #1272's: with the field of #1379 it was right in 20 of 20 runs on a blocked page, and in 12 of 16 before.
 
 **#1404 also has the three rows with which #1379 pauses the page,** and the JSDoc of `pausePage`. They are `recheck-1` and `recheck-2` of the recheck of #1379. The cause is that of the first two rows of #1404, and neither holds #1379, whose field is right.
+
+**And #1404 has a row of the zoom,** which failed in WebKit in the merge queue on 2027-01-02, with #1379 on `main`. The row is at fault, and the field is right ([below](#the-row-of-the-zoom)).
 
 **The field's repair is in #1379** because the `proof-1` of its feature proof has the same cause, and is that unit's own property. The [ruling](#the-ruling) is there, with the approach, the readings and the list for its implementer. This unit changes no source of the field.
 
@@ -63,9 +65,22 @@ With the trial, the rows also pass in 160 of 160 runs on a page that is blocked 
 - **To ask for less,** such as 133 or more. A field that rounds each notch up would pass.
 - **A higher limit than 300ms for the disabled field.** There is no number that a busy machine can't pass, and a `change` that waits for the finger comes after 600ms.
 
+### The row of the zoom
+
+_should keep the number that is reached in a list … as the zoom becomes …_, in `scroll-field-zoom.browser.test.ts`, has eight cases. In WebKit it has two faults of its own ([runs](checks/zoom-rows.txt), [probe of the rest](probes/zoom-rest.browser.test.ts), [probe of the row](probes/zoom-row.browser.test.ts)):
+
+- **It can read the field before the field has ended.** While a zoom grows, WebKit sends scroll events that start the field's 200ms again, and `scrollTop` stays the same whole number. `whenRested` watches only `scrollTop`, so its 500ms can run out first. Before the `change`, the number was up to 4px from the middle. After it, it never was more than 1px, in 197 runs.
+- **Its limit of three numbers depends on the frames.** Each of its steps has a `scrollend`, after which the field begins its own way, and the next steps come on top of that. With each step 48ms late, 34 of 48 runs went to the fourth number.
+
+Recommended: the row keeps the `scrollend` of its own steps from the field, and waits for the `change` before it reads. With that, 191 of 192 runs were right in WebKit, 80 of 80 in Firefox and 40 of 40 in Chromium, with late steps or a busy page. In the one that wasn't, a number went back by one on the way, which is a known limit of `RD-225` in WebKit, so the row's count of the events has to allow it there.
+
+**`holdMovement` isn't recommended here.** In Firefox, the cases with a transition notice a field that doesn't compare the zoom at the end of its 200ms, because those end while the zoom still changes. With a stopped clock they end when the test says so. That was read from the source, and `holdMovement` wasn't tried on this row.
+
+Other rows that wait with `whenRested` while a zoom changes weren't read. The implementer may put the wait for the field's end into the fixture, when it serves them too.
+
 ## What was read on `main`
 
-Read on 2027-01-02 at `fab04a6f3`, by the source and without a run of the rows. The field, its tests and `RD-225` there are those of `f47715251`, at which the last readings of this plan were made.
+Read on 2027-01-02 at `fab04a6f3`, by the source and without a run of the rows, but for the row of the zoom, which was run. The field, its tests and `RD-225` there are those of `f47715251`, at which the last readings of this plan were made.
 
 1. **`holdMovement`** is the one of `5af64a08e`, with its `rest()` and its `turnWheel()`. #1379 only added `pausePage` beside it.
 2. **The field's wait** is two parts, 150ms and 50ms, each a `setTimeout`, so a stopped clock stops both. `rest()` moves the clock by 200ms, which is the two together.
@@ -79,10 +94,10 @@ Read on 2027-01-02 at `fab04a6f3`, by the source and without a run of the rows. 
 1. `packages/material-x/tests/scroll-field/scroll-field-scrolling.browser.test.ts`: the four rows. The fixtures change only when two of the rows need the same new thing.
 2. The witnesses of properties 1 and 2, in Chromium. The review runs the other engines. The finger's rows run in Chromium alone. The row of the 40 notches runs in WebKit too, where its late notch shows.
 3. In the same file, the three rows of #1397, with its mutations. WebKit is where they pass wrongly today, so the implementer runs them there too.
-4. The seven rows of #1404, with its witnesses in the engines that they name. One of the older four is in `scroll-field.browser.test.ts`. The three that pause the page change through `pausePage` in `scroll-field.fixtures.ts` alone, and its comments change with it. The [script](probes/stall.sh.txt) stops the browser's process.
+4. The eight rows of #1404, with its witnesses in the engines that they name. One of the older four is in `scroll-field.browser.test.ts`, and the row of the zoom is in `scroll-field-zoom.browser.test.ts`, with the third of the rows that pause the page. The three that pause the page change through `pausePage` in `scroll-field.fixtures.ts` alone, and its comments change with it. The [script](probes/stall.sh.txt) stops the browser's process.
 5. Nothing for the issues' links. Those to the branches of #1354 and #1379 lead to `main`, and those to this unit's own branch go there only when a finding stays open after the unit has merged. That is the architect's.
 
-**One implementer session does the whole unit:** two files of rows change, and the fixture that most of them need is there.
+**One implementer session does the whole unit:** three files of rows change, and the fixture that most of them need is there.
 
 ## The ruling
 
