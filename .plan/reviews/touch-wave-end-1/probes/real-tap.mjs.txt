@@ -1,0 +1,57 @@
+// Taps each element with the ripple with Playwright's own touchscreen in the three
+// engines, with the sources of the worktree, and counts the press waves.
+// The review ran it from the repository root: node <this file> <worktree> <cache directory>
+import { createRequire } from 'node:module';
+import { pathToFileURL } from 'node:url';
+const [, , root] = process.argv;
+const pkg = root + '/packages/material-x/';
+const require = createRequire(pkg + 'package.json');
+const load = async (n) => { for (const base of [pkg, root + '/']) { try { return await import(pathToFileURL(createRequire(base + 'package.json').resolve(n)).href); } catch {} } throw new Error(n); };
+const { createServer } = await load('vite');
+const pw = await load('playwright'); const { chromium, firefox, webkit } = pw.default ?? pw;
+const MODS = { 'mx-button': 'button/button', 'mx-icon-button': 'button/icon-button', 'mx-link-button': 'button/link-button', 'mx-switch-button': 'button/switch-button', 'mx-button-card': 'card/button-card', 'mx-carousel-button-item': 'carousel/carousel-button-item', 'mx-checkbox': 'checkbox/checkbox', 'mx-filter-chip': 'chip/filter-chip', 'mx-input-chip': 'chip/input-chip', 'mx-fab': 'fab/fab', 'mx-fab-menu-item': 'fab-menu/fab-menu-item', 'mx-list-button-item': 'list/list-button-item', 'mx-list-link-item': 'list/list-link-item', 'mx-navigation-item': 'navigation/navigation-item', 'mx-radio': 'radio/radio', 'mx-search-bar': 'search/search-bar', 'mx-switch': 'switch/switch', 'mx-tab': 'tabs/tab' };
+const LINKS = ['mx-link-button', 'mx-list-link-item', 'mx-navigation-item'];
+const server = await createServer({ configFile: pkg + 'vite.config.ts', root: pkg, logLevel: 'error', server: { port: 0, host: '127.0.0.1', hmr: false, watch: null }, cacheDir: process.argv[3] });
+await server.listen();
+const url = 'http://127.0.0.1:' + server.httpServer.address().port;
+for (const [name, type] of Object.entries({ chromium, firefox, webkit })) {
+  const browser = await type.launch();
+  const page = await (await browser.newContext({ hasTouch: true })).newPage();
+  page.on('pageerror', (e) => console.log('ERROR', name, String(e).slice(0, 200)));
+  await page.route('**/__probe', (r) => r.fulfill({ contentType: 'text/html', body: '<!doctype html><body><script type="module">' + Object.values(MODS).map((m) => 'import "/src/' + m + '.ts";').join('') + 'document.body.dataset.ready="1"</script>' }));
+  await page.goto(url + '/__probe');
+  await page.waitForSelector('body[data-ready]', { timeout: 120000, state: 'attached' });
+  const groups = new Map();
+  for (const tag of Object.keys(MODS)) for (const where of ['plain', 'in a label', 'its label']) {
+    const at = await page.evaluate(async ({ tag, where, link }) => {
+      document.body.replaceChildren();
+      const box = document.createElement(where === 'plain' ? 'div' : 'label');
+      box.style.cssText = 'display:block;padding:80px';
+      const e = document.createElement(tag); e.textContent = 'AAA';
+      if (tag === 'mx-carousel-button-item') e.style.cssText = 'block-size:56px;inline-size:200px';
+      if (link) e.setAttribute('href', '#a');
+      const s = document.createElement('p'); s.textContent = 'Label text';
+      box.append(e, s); document.body.append(box);
+      await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+      window.log = [];
+      for (const t of ['pointerdown', 'pointerup', 'pointercancel', 'click']) e.addEventListener(t, (v) => log.push(t === 'click' ? 'click' + v.detail : t));
+      const r = e.shadowRoot.querySelector('.ripple'); const a = r.animate.bind(r); window.r = r;
+      r.animate = (f, o) => { log.push(Array.isArray(f) ? (f.some((k) => 'scale' in k) ? 'START' : 'move') : 'FADE'); return a(f, o); };
+      const own = e.getBoundingClientRect(); const b = own.width ? own : (e.shadowRoot.querySelector('.host') ?? e).getBoundingClientRect(); const l = s.getBoundingClientRect();
+      return { own: [b.left + b.width / 2, b.top + b.height / 2], label: [l.left + 20, l.top + l.height / 2] };
+    }, { tag, where, link: LINKS.includes(tag) });
+    const read = async () => { await page.waitForTimeout(550); return page.evaluate(() => { const s = log.filter((x) => x !== 'move').join(' ') + ' [left ' + r.getAnimations({ subtree: true }).filter((a) => !(a instanceof CSSTransition)).length + ']'; log.length = 0; return s; }); };
+    const [x, y] = where === 'its label' ? at.label : at.own;
+    const seen = [];
+    await page.touchscreen.tap(x, y); seen.push(await read());
+    await page.touchscreen.tap(x, y); seen.push(await read());
+    await page.evaluate((t) => document.querySelector(t).click(), tag); seen.push('script: ' + await read());
+    const k = where + ' :: ' + seen.join(' | ');
+    (groups.get(k) ?? groups.set(k, []).get(k)).push(tag);
+  }
+  console.log('=== ' + name + ' ' + browser.version());
+  for (const [k, v] of [...groups].sort()) console.log(k + '\n    ' + v.join(' '));
+  await browser.close();
+}
+await server.close();
+process.exit(0);

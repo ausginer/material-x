@@ -1,0 +1,56 @@
+// Presses whose click is late, missing, doubled or not the touch's own (#1392). Copy it to
+// packages/material-x/tests/list/. Each row fails on purpose: its failure prints the reading.
+import { expect, it } from 'vitest';
+import { commands, server, userEvent } from 'vitest/browser';
+import '../../src/button/button.ts';
+import '../../src/list/list-button-item.ts';
+import '../../src/chip/input-chip.ts';
+import '../../src/fab/fab.ts';
+import { nextFrame } from '../browser.ts';
+const sleep = (ms: number) => new Promise((resolve) => { setTimeout(resolve, ms); });
+type C = Readonly<{ e: HTMLElement; x: number; y: number; log: string[] }>;
+const down = (x: number, y: number) => commands.touch('touchStart', [x, y]);
+const up = () => commands.touch('touchEnd');
+const slide = async ({ x, y, log }: C) => { await down(x, y); await sleep(260); for (const d of [30, 80, 150]) { await commands.touch('touchMove', [x, y + d]); await nextFrame(); } await sleep(300); log.push('|'); await up(); await sleep(500); log.push('|'); };
+const tap = async ({ x, y }: C) => { await down(x, y); await up(); };
+const mouse = async ({ x, y }: C) => { await commands.pointerPress(x, y); await sleep(50); await commands.pointerRelease(); };
+const T: Record<string, (c: C) => Promise<void>> = {
+  'slide off, then a tap': async (c) => { await slide(c); await tap(c); },
+  'slide off, then a mouse click': async (c) => { await slide(c); await mouse(c); },
+  'slide off, then Enter twice': async (c) => { await slide(c); c.e.focus(); await userEvent.keyboard('{Enter}'); await sleep(500); await userEvent.keyboard('{Enter}'); },
+  'slide off, then Space': async (c) => { await slide(c); c.e.focus(); await userEvent.keyboard(' '); },
+  'two taps, one after the other': async (c) => { await tap(c); await tap(c); },
+  'a tap whose click the page stops at the window, then Enter': async (c) => { const stop = (v: Event) => { v.stopImmediatePropagation(); }; window.addEventListener('click', stop, { capture: true, once: true }); await tap(c); await sleep(500); c.log.push('|'); window.removeEventListener('click', stop, true); c.e.focus(); await userEvent.keyboard('{Enter}'); },
+  'a tap whose touchend the page cancels, then Enter': async (c) => { c.e.addEventListener('touchend', (v) => { v.preventDefault(); }, { once: true, passive: false }); await tap(c); await sleep(500); c.log.push('|'); c.e.focus(); await userEvent.keyboard('{Enter}'); },
+  'a tap, disabled at its pointerup, enabled, then a tap': async (c) => { c.e.addEventListener('pointerup', () => { c.e.toggleAttribute('disabled', true); }, { once: true }); await tap(c); await sleep(500); c.e.toggleAttribute('disabled', false); await nextFrame(); c.log.push('|'); await tap(c); },
+  'a contextmenu in the hold, then the release, then a tap': async (c) => { await down(c.x, c.y); await sleep(260); c.e.dispatchEvent(new MouseEvent('contextmenu', { bubbles: true, cancelable: true, composed: true })); await sleep(450); c.log.push('|'); await up(); await sleep(500); c.log.push('|'); await tap(c); },
+  'two fingers, the first is lifted first': async (c) => { await commands.touch('touchStart', [c.x - 8, c.y, 0]); await sleep(260); await commands.touch('touchStart', [c.x - 8, c.y, 0], [c.x + 8, c.y, 1]); await sleep(50); await commands.touch('touchEnd', [c.x - 8, c.y, 0]); await sleep(500); c.log.push('|'); await commands.touch('touchEnd'); },
+  'moved out of the document in the hold, and back': async (c) => { await down(c.x, c.y); await sleep(260); const p = c.e.parentElement!; c.e.remove(); p.append(c.e); await sleep(100); c.log.push('|'); await up(); },
+};
+const M: Record<string, (c: C) => Promise<void>> = {
+  'mouse: disabled in the press, moves off, enabled': async (c) => { await commands.pointerPress(c.x, c.y); await sleep(50); c.e.toggleAttribute('disabled', true); await nextFrame(); await commands.pointerMove(c.x, c.y + 150, 2); await sleep(500); c.e.toggleAttribute('disabled', false); await commands.pointerRelease(); },
+  'mouse: moves off in the press and back, released on it': async (c) => { await commands.pointerPress(c.x, c.y); await sleep(50); await commands.pointerMove(c.x, c.y + 150, 2); await sleep(450); c.log.push('|'); await commands.pointerMove(c.x, c.y, 2); await commands.pointerRelease(); },
+  'mouse: a click, then it moves off': async (c) => { await mouse(c); await commands.pointerMove(c.x, c.y + 150, 2); },
+};
+const ALL = server.browser === 'chromium' ? { ...T, ...M } : M;
+it.each(['mx-button', 'mx-list-button-item', 'mx-input-chip', 'mx-fab'].flatMap((t) => Object.keys(ALL).map((n) => [t, n] as const)))('%s: %s', { timeout: 30_000 }, async (tag, name) => {
+  const page = document.createElement('div');
+  page.style.cssText = 'padding: 150px; block-size: 300px; touch-action: none';
+  const e = document.createElement(tag); e.textContent = 'AAA';
+  page.append(e); document.body.replaceChildren(page);
+  await nextFrame(); await nextFrame();
+  const log: string[] = [];
+  for (const t of ['pointerdown', 'pointerup', 'pointercancel', 'pointerleave', 'click']) e.addEventListener(t, (v) => log.push(t + (t === 'click' ? (v as MouseEvent).detail : '')));
+  const r = e.shadowRoot!.querySelector<HTMLElement>('.ripple')!;
+  const a = r.animate.bind(r);
+  r.animate = (f, o) => { if (Array.isArray(f) ? f.some((k) => 'scale' in k) : 'opacity' in f!) log.push(Array.isArray(f) ? 'START' : 'FADE'); return a(f, o); };
+  const own = e.getBoundingClientRect();
+  const b = own.width ? own : e.shadowRoot!.querySelector('.host')!.getBoundingClientRect();
+  await commands.pointerMove(1, 1, 1);
+  await ALL[name]!({ e, x: b.left + b.width / 2, y: b.top + b.height / 2, log });
+  await sleep(650);
+  const left = r.getAnimations({ subtree: true }).filter((v) => !(v instanceof CSSTransition)).length;
+  await commands.touch('touchCancel').catch(() => {});
+  await commands.pointerRelease().catch(() => {});
+  expect.soft('READING ' + JSON.stringify({ tag, name, waves: log.filter((l) => l === 'START').length, left, log: log.join(' ') }) + ' END').toBe('');
+});

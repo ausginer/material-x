@@ -1,0 +1,260 @@
+START: a wave starts. FADE: a wave's fade starts. clickN: a click whose detail is N. |: a pause.
+"Left" counts the ripple's animations after the press. 0 means that nothing is drawn.
+
+##### Edge cases (probes/edges.browser.test.ts.txt), with the ripple of each commit
+=== 778bfb415 | chromium
+a contextmenu in the hold, then the release, then a tap :: 3 waves, 0 left :: pointerdown START FADE | pointerup pointerleave START click1 FADE | pointerdown START pointerup pointerleave click1 FADE :: 4 mx-button mx-fab mx-input-chip mx-list-button-item
+a tap whose click the page stops at the window, then Enter :: 2 waves, 0 left :: pointerdown START pointerup pointerleave FADE | START click0 FADE :: 4 mx-button mx-fab mx-input-chip mx-list-button-item
+a tap whose touchend the page cancels, then Enter :: 2 waves, 0 left :: pointerdown START pointerup pointerleave FADE | START click0 FADE :: 4 mx-button mx-fab mx-input-chip mx-list-button-item
+a tap, disabled at its pointerup, enabled, then a tap :: 2 waves, 0 left :: pointerdown START pointerup pointerleave FADE | pointerdown START pointerup pointerleave click1 FADE :: 4 mx-button mx-fab mx-input-chip mx-list-button-item
+mouse: a click, then it moves off :: 1 waves, 0 left :: START pointerdown pointerup click1 pointerleave FADE :: 4 mx-button mx-fab mx-input-chip mx-list-button-item
+mouse: disabled in the press, moves off, enabled :: 1 waves, 0 left :: START pointerdown pointerleave FADE :: 4 mx-button mx-fab mx-input-chip mx-list-button-item
+mouse: moves off in the press and back, released on it :: 2 waves, 0 left :: START pointerdown pointerleave FADE | pointerup START click1 FADE pointerup :: 4 mx-button mx-fab mx-input-chip mx-list-button-item
+moved out of the document in the hold, and back :: 2 waves, 0 left :: pointerdown START | pointerup pointerleave START click1 FADE :: 4 mx-button mx-fab mx-input-chip mx-list-button-item
+slide off, then Enter twice :: 3 waves, 0 left :: pointerdown START | FADE pointerup pointerleave | START click0 FADE START click0 FADE :: 4 mx-button mx-fab mx-input-chip mx-list-button-item
+slide off, then Space :: 2 waves, 0 left :: pointerdown START | FADE pointerup pointerleave | START click0 FADE :: 4 mx-button mx-fab mx-input-chip mx-list-button-item
+slide off, then a mouse click :: 2 waves, 0 left :: pointerdown START | FADE pointerup pointerleave | START pointerdown pointerup click1 FADE pointerup :: 4 mx-button mx-fab mx-input-chip mx-list-button-item
+slide off, then a tap :: 2 waves, 0 left :: pointerdown START | FADE pointerup pointerleave | pointerdown START pointerup pointerleave click1 FADE :: 4 mx-button mx-fab mx-input-chip mx-list-button-item
+two fingers, the first is lifted first :: 1 waves, 0 left :: pointerdown START pointerdown FADE pointerup pointerleave | pointerup pointerleave :: 4 mx-button mx-fab mx-input-chip mx-list-button-item
+two taps, one after the other :: 2 waves, 0 left :: pointerdown START pointerup pointerleave click1 pointerdown START pointerup pointerleave click2 FADE :: 4 mx-button mx-fab mx-input-chip mx-list-button-item
+=== 778bfb415 | firefox
+mouse: a click, then it moves off :: 1 waves, 0 left :: START pointerdown pointerup click1 pointerleave FADE :: 4 mx-button mx-fab mx-input-chip mx-list-button-item
+mouse: disabled in the press, moves off, enabled :: 1 waves, 0 left :: START pointerdown pointerleave FADE :: 4 mx-button mx-fab mx-input-chip mx-list-button-item
+mouse: moves off in the press and back, released on it :: 2 waves, 0 left :: START pointerdown pointerleave FADE | pointerup START click1 FADE pointerup :: 4 mx-button mx-fab mx-input-chip mx-list-button-item
+=== 778bfb415 | webkit
+mouse: a click, then it moves off :: 1 waves, 0 left :: START pointerdown pointerup click1 pointerleave FADE :: 4 mx-button mx-fab mx-input-chip mx-list-button-item
+mouse: disabled in the press, moves off, enabled :: 1 waves, 0 left :: START pointerdown pointerleave FADE :: 4 mx-button mx-fab mx-input-chip mx-list-button-item
+mouse: moves off in the press and back, released on it :: 2 waves, 0 left :: START pointerdown pointerleave FADE | pointerup START click1 FADE pointerup :: 4 mx-button mx-fab mx-input-chip mx-list-button-item
+=== e171d4d44 | chromium
+a contextmenu in the hold, then the release, then a tap :: 3 waves, 0 left :: pointerdown START FADE | pointerup pointerleave START click1 FADE | pointerdown START pointerup pointerleave click1 FADE :: 4 mx-button mx-fab mx-input-chip mx-list-button-item
+a tap whose click the page stops at the window, then Enter :: 1 waves, 0 left :: pointerdown START pointerup pointerleave | FADE click0 :: 4 mx-button mx-fab mx-input-chip mx-list-button-item
+a tap whose touchend the page cancels, then Enter :: 1 waves, 0 left :: pointerdown START pointerup pointerleave | FADE click0 :: 4 mx-button mx-fab mx-input-chip mx-list-button-item
+a tap, disabled at its pointerup, enabled, then a tap :: 1 waves, 0 left :: pointerdown START pointerup pointerleave | pointerdown pointerup pointerleave FADE click1 :: 4 mx-button mx-fab mx-input-chip mx-list-button-item
+mouse: a click, then it moves off :: 1 waves, 0 left :: START pointerdown pointerup click1 pointerleave FADE :: 4 mx-button mx-fab mx-input-chip mx-list-button-item
+mouse: disabled in the press, moves off, enabled :: 1 waves, 0 left :: START pointerdown pointerleave :: 4 mx-button mx-fab mx-input-chip mx-list-button-item
+mouse: moves off in the press and back, released on it :: 2 waves, 0 left :: START pointerdown pointerleave FADE | pointerup START click1 FADE pointerup :: 4 mx-button mx-fab mx-input-chip mx-list-button-item
+moved out of the document in the hold, and back :: 2 waves, 0 left :: pointerdown START | pointerup pointerleave START click1 FADE :: 4 mx-button mx-fab mx-input-chip mx-list-button-item
+slide off, then Enter twice :: 2 waves, 0 left :: pointerdown START | pointerup pointerleave | FADE click0 START click0 FADE :: 4 mx-button mx-fab mx-input-chip mx-list-button-item
+slide off, then Space :: 1 waves, 0 left :: pointerdown START | pointerup pointerleave | FADE click0 :: 4 mx-button mx-fab mx-input-chip mx-list-button-item
+slide off, then a mouse click :: 1 waves, 0 left :: pointerdown START | pointerup pointerleave | pointerdown pointerup FADE click1 pointerup :: 4 mx-button mx-fab mx-input-chip mx-list-button-item
+slide off, then a tap :: 1 waves, 0 left :: pointerdown START | pointerup pointerleave | pointerdown pointerup pointerleave FADE click1 :: 4 mx-button mx-fab mx-input-chip mx-list-button-item
+two fingers, the first is lifted first :: 1 waves, 2 left :: pointerdown START pointerdown pointerup pointerleave | pointerup pointerleave :: 4 mx-button mx-fab mx-input-chip mx-list-button-item
+two taps, one after the other :: 2 waves, 0 left :: pointerdown START pointerup pointerleave click1 pointerdown START pointerup pointerleave click2 FADE :: 4 mx-button mx-fab mx-input-chip mx-list-button-item
+
+##### The press matrix of #1371's review at 778bfb415, with a detail of 1 on its dispatched touch's click
+=== 778bfb415 | chromium
+dispatched touch: hold :: 1 waves, 0 left :: 15 mx-button mx-button-card mx-carousel-button-item mx-fab mx-fab-menu-item mx-filter-chip mx-icon-button mx-input-chip mx-link-button mx-list-button-item mx-list-link-item mx-navigation-item mx-search-bar mx-switch-button mx-tab
+dispatched touch: hold :: 2 waves, 0 left :: 3 mx-checkbox mx-radio mx-switch
+dispatched touch: taken in the delay :: 0 waves, 0 left :: 18 mx-button mx-button-card mx-carousel-button-item mx-checkbox mx-fab mx-fab-menu-item mx-filter-chip mx-icon-button mx-input-chip mx-link-button mx-list-button-item mx-list-link-item mx-navigation-item mx-radio mx-search-bar mx-switch mx-switch-button mx-tab
+dispatched touch: taken in the hold :: 0 waves, 0 left :: 1 mx-input-chip
+dispatched touch: taken in the hold :: 1 waves, 0 left :: 17 mx-button mx-button-card mx-carousel-button-item mx-checkbox mx-fab mx-fab-menu-item mx-filter-chip mx-icon-button mx-link-button mx-list-button-item mx-list-link-item mx-navigation-item mx-radio mx-search-bar mx-switch mx-switch-button mx-tab
+dispatched touch: tap :: 1 waves, 0 left :: 15 mx-button mx-button-card mx-carousel-button-item mx-fab mx-fab-menu-item mx-filter-chip mx-icon-button mx-input-chip mx-link-button mx-list-button-item mx-list-link-item mx-navigation-item mx-search-bar mx-switch-button mx-tab
+dispatched touch: tap :: 2 waves, 0 left :: 3 mx-checkbox mx-radio mx-switch
+key Enter :: 0 waves, 0 left :: 2 mx-checkbox mx-radio
+key Enter :: 1 waves, 0 left :: 16 mx-button mx-button-card mx-carousel-button-item mx-fab mx-fab-menu-item mx-filter-chip mx-icon-button mx-input-chip mx-link-button mx-list-button-item mx-list-link-item mx-navigation-item mx-search-bar mx-switch mx-switch-button mx-tab
+key Space :: 0 waves, 0 left :: 3 mx-link-button mx-list-link-item mx-navigation-item
+key Space :: 1 waves, 0 left :: 15 mx-button mx-button-card mx-carousel-button-item mx-checkbox mx-fab mx-fab-menu-item mx-filter-chip mx-icon-button mx-input-chip mx-list-button-item mx-radio mx-search-bar mx-switch mx-switch-button mx-tab
+mouse click :: 1 waves, 0 left :: 18 mx-button mx-button-card mx-carousel-button-item mx-checkbox mx-fab mx-fab-menu-item mx-filter-chip mx-icon-button mx-input-chip mx-link-button mx-list-button-item mx-list-link-item mx-navigation-item mx-radio mx-search-bar mx-switch mx-switch-button mx-tab
+mouse, captured by another at the first move :: 1 waves, 0 left :: 18 mx-button mx-button-card mx-carousel-button-item mx-checkbox mx-fab mx-fab-menu-item mx-filter-chip mx-icon-button mx-input-chip mx-link-button mx-list-button-item mx-list-link-item mx-navigation-item mx-radio mx-search-bar mx-switch mx-switch-button mx-tab
+mouse, captured by the host itself :: 1 waves, 0 left :: 17 mx-button mx-button-card mx-carousel-button-item mx-checkbox mx-fab mx-fab-menu-item mx-filter-chip mx-icon-button mx-link-button mx-list-button-item mx-list-link-item mx-navigation-item mx-radio mx-search-bar mx-switch mx-switch-button mx-tab
+mouse, captured by the host itself :: 2 waves, 0 left :: 1 mx-input-chip
+pen click :: 1 waves, 0 left :: 18 mx-button mx-button-card mx-carousel-button-item mx-checkbox mx-fab mx-fab-menu-item mx-filter-chip mx-icon-button mx-input-chip mx-link-button mx-list-button-item mx-list-link-item mx-navigation-item mx-radio mx-search-bar mx-switch mx-switch-button mx-tab
+script click :: 0 waves, 0 left :: 2 mx-list-button-item mx-list-link-item
+script click :: 1 waves, 0 left :: 16 mx-button mx-button-card mx-carousel-button-item mx-checkbox mx-fab mx-fab-menu-item mx-filter-chip mx-icon-button mx-input-chip mx-link-button mx-navigation-item mx-radio mx-search-bar mx-switch mx-switch-button mx-tab
+touch hold :: 1 waves, 0 left :: 18 mx-button mx-button-card mx-carousel-button-item mx-checkbox mx-fab mx-fab-menu-item mx-filter-chip mx-icon-button mx-input-chip mx-link-button mx-list-button-item mx-list-link-item mx-navigation-item mx-radio mx-search-bar mx-switch mx-switch-button mx-tab
+touch hold, captured by another at pointerdown :: 2 waves, 0 left :: 18 mx-button mx-button-card mx-carousel-button-item mx-checkbox mx-fab mx-fab-menu-item mx-filter-chip mx-icon-button mx-input-chip mx-link-button mx-list-button-item mx-list-link-item mx-navigation-item mx-radio mx-search-bar mx-switch mx-switch-button mx-tab
+touch hold, captured by another at the first move :: 2 waves, 0 left :: 18 mx-button mx-button-card mx-carousel-button-item mx-checkbox mx-fab mx-fab-menu-item mx-filter-chip mx-icon-button mx-input-chip mx-link-button mx-list-button-item mx-list-link-item mx-navigation-item mx-radio mx-search-bar mx-switch mx-switch-button mx-tab
+touch hold, captured by the host itself :: 1 waves, 0 left :: 15 mx-button mx-button-card mx-carousel-button-item mx-checkbox mx-fab mx-fab-menu-item mx-filter-chip mx-icon-button mx-link-button mx-navigation-item mx-radio mx-search-bar mx-switch mx-switch-button mx-tab
+touch hold, captured by the host itself :: 2 waves, 0 left :: 3 mx-input-chip mx-list-button-item mx-list-link-item
+touch hold, captured by the host itself at the first move :: 1 waves, 0 left :: 15 mx-button mx-button-card mx-carousel-button-item mx-checkbox mx-fab mx-fab-menu-item mx-filter-chip mx-icon-button mx-link-button mx-navigation-item mx-radio mx-search-bar mx-switch mx-switch-button mx-tab
+touch hold, captured by the host itself at the first move :: 2 waves, 0 left :: 3 mx-input-chip mx-list-button-item mx-list-link-item
+touch hold, its capture released by the page :: 1 waves, 0 left :: 18 mx-button mx-button-card mx-carousel-button-item mx-checkbox mx-fab mx-fab-menu-item mx-filter-chip mx-icon-button mx-input-chip mx-link-button mx-list-button-item mx-list-link-item mx-navigation-item mx-radio mx-search-bar mx-switch mx-switch-button mx-tab
+touch hold, its capture released by the page at the first move :: 1 waves, 0 left :: 17 mx-button mx-button-card mx-carousel-button-item mx-checkbox mx-fab mx-fab-menu-item mx-filter-chip mx-icon-button mx-link-button mx-list-button-item mx-list-link-item mx-navigation-item mx-radio mx-search-bar mx-switch mx-switch-button mx-tab
+touch hold, its capture released by the page at the first move :: 2 waves, 0 left :: 1 mx-input-chip
+touch swipe that scrolls the page :: 1 waves, 0 left :: 18 mx-button mx-button-card mx-carousel-button-item mx-checkbox mx-fab mx-fab-menu-item mx-filter-chip mx-icon-button mx-input-chip mx-link-button mx-list-button-item mx-list-link-item mx-navigation-item mx-radio mx-search-bar mx-switch mx-switch-button mx-tab
+touch tap :: 1 waves, 0 left :: 18 mx-button mx-button-card mx-carousel-button-item mx-checkbox mx-fab mx-fab-menu-item mx-filter-chip mx-icon-button mx-input-chip mx-link-button mx-list-button-item mx-list-link-item mx-navigation-item mx-radio mx-search-bar mx-switch mx-switch-button mx-tab
+touch tap, captured by another at pointerdown :: 1 waves, 0 left :: 18 mx-button mx-button-card mx-carousel-button-item mx-checkbox mx-fab mx-fab-menu-item mx-filter-chip mx-icon-button mx-input-chip mx-link-button mx-list-button-item mx-list-link-item mx-navigation-item mx-radio mx-search-bar mx-switch mx-switch-button mx-tab
+touch tap, captured by the host itself :: 1 waves, 0 left :: 18 mx-button mx-button-card mx-carousel-button-item mx-checkbox mx-fab mx-fab-menu-item mx-filter-chip mx-icon-button mx-input-chip mx-link-button mx-list-button-item mx-list-link-item mx-navigation-item mx-radio mx-search-bar mx-switch mx-switch-button mx-tab
+touch tap, disabled at pointerdown :: 0 waves, 0 left :: 18 mx-button mx-button-card mx-carousel-button-item mx-checkbox mx-fab mx-fab-menu-item mx-filter-chip mx-icon-button mx-input-chip mx-link-button mx-list-button-item mx-list-link-item mx-navigation-item mx-radio mx-search-bar mx-switch mx-switch-button mx-tab
+touch tap, its capture released by the page :: 1 waves, 0 left :: 18 mx-button mx-button-card mx-carousel-button-item mx-checkbox mx-fab mx-fab-menu-item mx-filter-chip mx-icon-button mx-input-chip mx-link-button mx-list-button-item mx-list-link-item mx-navigation-item mx-radio mx-search-bar mx-switch mx-switch-button mx-tab
+=== 778bfb415 | firefox
+dispatched touch: hold :: 1 waves, 0 left :: 15 mx-button mx-button-card mx-carousel-button-item mx-fab mx-fab-menu-item mx-filter-chip mx-icon-button mx-input-chip mx-link-button mx-list-button-item mx-list-link-item mx-navigation-item mx-search-bar mx-switch-button mx-tab
+dispatched touch: hold :: 2 waves, 0 left :: 3 mx-checkbox mx-radio mx-switch
+dispatched touch: taken in the delay :: 0 waves, 0 left :: 18 mx-button mx-button-card mx-carousel-button-item mx-checkbox mx-fab mx-fab-menu-item mx-filter-chip mx-icon-button mx-input-chip mx-link-button mx-list-button-item mx-list-link-item mx-navigation-item mx-radio mx-search-bar mx-switch mx-switch-button mx-tab
+dispatched touch: taken in the hold :: 0 waves, 0 left :: 1 mx-input-chip
+dispatched touch: taken in the hold :: 1 waves, 0 left :: 17 mx-button mx-button-card mx-carousel-button-item mx-checkbox mx-fab mx-fab-menu-item mx-filter-chip mx-icon-button mx-link-button mx-list-button-item mx-list-link-item mx-navigation-item mx-radio mx-search-bar mx-switch mx-switch-button mx-tab
+dispatched touch: tap :: 1 waves, 0 left :: 15 mx-button mx-button-card mx-carousel-button-item mx-fab mx-fab-menu-item mx-filter-chip mx-icon-button mx-input-chip mx-link-button mx-list-button-item mx-list-link-item mx-navigation-item mx-search-bar mx-switch-button mx-tab
+dispatched touch: tap :: 2 waves, 0 left :: 3 mx-checkbox mx-radio mx-switch
+key Enter :: 0 waves, 0 left :: 2 mx-checkbox mx-radio
+key Enter :: 1 waves, 0 left :: 16 mx-button mx-button-card mx-carousel-button-item mx-fab mx-fab-menu-item mx-filter-chip mx-icon-button mx-input-chip mx-link-button mx-list-button-item mx-list-link-item mx-navigation-item mx-search-bar mx-switch mx-switch-button mx-tab
+key Space :: 0 waves, 0 left :: 3 mx-link-button mx-list-link-item mx-navigation-item
+key Space :: 1 waves, 0 left :: 15 mx-button mx-button-card mx-carousel-button-item mx-checkbox mx-fab mx-fab-menu-item mx-filter-chip mx-icon-button mx-input-chip mx-list-button-item mx-radio mx-search-bar mx-switch mx-switch-button mx-tab
+mouse click :: 1 waves, 0 left :: 18 mx-button mx-button-card mx-carousel-button-item mx-checkbox mx-fab mx-fab-menu-item mx-filter-chip mx-icon-button mx-input-chip mx-link-button mx-list-button-item mx-list-link-item mx-navigation-item mx-radio mx-search-bar mx-switch mx-switch-button mx-tab
+mouse, captured by another at the first move :: 1 waves, 0 left :: 18 mx-button mx-button-card mx-carousel-button-item mx-checkbox mx-fab mx-fab-menu-item mx-filter-chip mx-icon-button mx-input-chip mx-link-button mx-list-button-item mx-list-link-item mx-navigation-item mx-radio mx-search-bar mx-switch mx-switch-button mx-tab
+mouse, captured by the host itself :: 1 waves, 0 left :: 17 mx-button mx-button-card mx-carousel-button-item mx-checkbox mx-fab mx-fab-menu-item mx-filter-chip mx-icon-button mx-link-button mx-list-button-item mx-list-link-item mx-navigation-item mx-radio mx-search-bar mx-switch mx-switch-button mx-tab
+mouse, captured by the host itself :: 2 waves, 0 left :: 1 mx-input-chip
+script click :: 0 waves, 0 left :: 2 mx-list-button-item mx-list-link-item
+script click :: 1 waves, 0 left :: 16 mx-button mx-button-card mx-carousel-button-item mx-checkbox mx-fab mx-fab-menu-item mx-filter-chip mx-icon-button mx-input-chip mx-link-button mx-navigation-item mx-radio mx-search-bar mx-switch mx-switch-button mx-tab
+=== 778bfb415 | webkit
+dispatched touch: hold :: 1 waves, 0 left :: 15 mx-button mx-button-card mx-carousel-button-item mx-fab mx-fab-menu-item mx-filter-chip mx-icon-button mx-input-chip mx-link-button mx-list-button-item mx-list-link-item mx-navigation-item mx-search-bar mx-switch-button mx-tab
+dispatched touch: hold :: 2 waves, 0 left :: 3 mx-checkbox mx-radio mx-switch
+dispatched touch: taken in the delay :: 0 waves, 0 left :: 18 mx-button mx-button-card mx-carousel-button-item mx-checkbox mx-fab mx-fab-menu-item mx-filter-chip mx-icon-button mx-input-chip mx-link-button mx-list-button-item mx-list-link-item mx-navigation-item mx-radio mx-search-bar mx-switch mx-switch-button mx-tab
+dispatched touch: taken in the hold :: 0 waves, 0 left :: 1 mx-input-chip
+dispatched touch: taken in the hold :: 1 waves, 0 left :: 17 mx-button mx-button-card mx-carousel-button-item mx-checkbox mx-fab mx-fab-menu-item mx-filter-chip mx-icon-button mx-link-button mx-list-button-item mx-list-link-item mx-navigation-item mx-radio mx-search-bar mx-switch mx-switch-button mx-tab
+dispatched touch: tap :: 1 waves, 0 left :: 15 mx-button mx-button-card mx-carousel-button-item mx-fab mx-fab-menu-item mx-filter-chip mx-icon-button mx-input-chip mx-link-button mx-list-button-item mx-list-link-item mx-navigation-item mx-search-bar mx-switch-button mx-tab
+dispatched touch: tap :: 2 waves, 0 left :: 3 mx-checkbox mx-radio mx-switch
+key Enter :: 0 waves, 0 left :: 2 mx-checkbox mx-radio
+key Enter :: 1 waves, 0 left :: 16 mx-button mx-button-card mx-carousel-button-item mx-fab mx-fab-menu-item mx-filter-chip mx-icon-button mx-input-chip mx-link-button mx-list-button-item mx-list-link-item mx-navigation-item mx-search-bar mx-switch mx-switch-button mx-tab
+key Space :: 0 waves, 0 left :: 3 mx-link-button mx-list-link-item mx-navigation-item
+key Space :: 1 waves, 0 left :: 15 mx-button mx-button-card mx-carousel-button-item mx-checkbox mx-fab mx-fab-menu-item mx-filter-chip mx-icon-button mx-input-chip mx-list-button-item mx-radio mx-search-bar mx-switch mx-switch-button mx-tab
+mouse click :: 1 waves, 0 left :: 18 mx-button mx-button-card mx-carousel-button-item mx-checkbox mx-fab mx-fab-menu-item mx-filter-chip mx-icon-button mx-input-chip mx-link-button mx-list-button-item mx-list-link-item mx-navigation-item mx-radio mx-search-bar mx-switch mx-switch-button mx-tab
+mouse, captured by another at the first move :: 1 waves, 0 left :: 18 mx-button mx-button-card mx-carousel-button-item mx-checkbox mx-fab mx-fab-menu-item mx-filter-chip mx-icon-button mx-input-chip mx-link-button mx-list-button-item mx-list-link-item mx-navigation-item mx-radio mx-search-bar mx-switch mx-switch-button mx-tab
+mouse, captured by the host itself :: 1 waves, 0 left :: 17 mx-button mx-button-card mx-carousel-button-item mx-checkbox mx-fab mx-fab-menu-item mx-filter-chip mx-icon-button mx-link-button mx-list-button-item mx-list-link-item mx-navigation-item mx-radio mx-search-bar mx-switch mx-switch-button mx-tab
+mouse, captured by the host itself :: 2 waves, 0 left :: 1 mx-input-chip
+script click :: 0 waves, 0 left :: 2 mx-list-button-item mx-list-link-item
+script click :: 1 waves, 0 left :: 16 mx-button mx-button-card mx-carousel-button-item mx-checkbox mx-fab mx-fab-menu-item mx-filter-chip mx-icon-button mx-input-chip mx-link-button mx-navigation-item mx-radio mx-search-bar mx-switch mx-switch-button mx-tab
+
+Against e171d4d44, whose dispatched click had a detail of 0, the only difference in each engine: the dispatched tap and hold
+on mx-checkbox, mx-radio and mx-switch show 2 waves in place of 1. That click is aimed at the host.
+
+##### Real taps by Playwright's touchscreen (probes/real-tap.mjs.txt), at 778bfb415: two taps and a script's click()
+=== chromium 158.0.8127.18
+in a label :: pointerdown START pointerup click1 FADE [left 0] | pointerdown START pointerup click1 FADE [left 0] | script: START click0 FADE [left 0]
+    mx-button mx-icon-button mx-link-button mx-switch-button mx-button-card mx-carousel-button-item mx-checkbox mx-filter-chip mx-input-chip mx-fab mx-fab-menu-item mx-navigation-item mx-radio mx-search-bar mx-switch mx-tab
+in a label :: pointerdown START pointerup click1 FADE [left 0] | pointerdown START pointerup click1 FADE [left 0] | script: click0 [left 0]
+    mx-list-button-item mx-list-link-item
+its label ::  [left 0] |  [left 0] | script: START click0 FADE [left 0]
+    mx-link-button mx-button-card mx-carousel-button-item mx-filter-chip mx-input-chip mx-fab-menu-item mx-navigation-item mx-search-bar mx-tab
+its label ::  [left 0] |  [left 0] | script: click0 [left 0]
+    mx-list-button-item mx-list-link-item
+its label :: START click0 FADE [left 0] | START click0 FADE [left 0] | script: START click0 FADE [left 0]
+    mx-button mx-icon-button mx-switch-button mx-checkbox mx-radio mx-switch
+its label :: START click1 FADE [left 0] | START click1 FADE [left 0] | script: START click0 FADE [left 0]
+    mx-fab
+plain :: pointerdown START pointerup click1 FADE [left 0] | pointerdown START pointerup click1 FADE [left 0] | script: START click0 FADE [left 0]
+    mx-button mx-icon-button mx-link-button mx-switch-button mx-button-card mx-carousel-button-item mx-checkbox mx-filter-chip mx-input-chip mx-fab mx-fab-menu-item mx-navigation-item mx-radio mx-search-bar mx-switch mx-tab
+plain :: pointerdown START pointerup click1 FADE [left 0] | pointerdown START pointerup click1 FADE [left 0] | script: click0 [left 0]
+    mx-list-button-item mx-list-link-item
+=== firefox 159.0
+in a label :: pointerdown START pointerup click1 FADE [left 0] | pointerdown START pointerup click1 FADE [left 0] | script: START click0 FADE [left 0]
+    mx-button mx-icon-button mx-link-button mx-switch-button mx-button-card mx-carousel-button-item mx-checkbox mx-filter-chip mx-input-chip mx-fab-menu-item mx-navigation-item mx-radio mx-search-bar mx-switch mx-tab
+in a label :: pointerdown START pointerup click1 FADE [left 0] | pointerdown START pointerup click1 FADE [left 0] | script: START click0 START click0 FADE [left 0]
+    mx-fab
+in a label :: pointerdown START pointerup click1 FADE [left 0] | pointerdown START pointerup click1 FADE [left 0] | script: click0 [left 0]
+    mx-list-button-item mx-list-link-item
+its label ::  [left 0] |  [left 0] | script: START click0 FADE [left 0]
+    mx-link-button mx-button-card mx-carousel-button-item mx-filter-chip mx-input-chip mx-fab-menu-item mx-navigation-item mx-search-bar mx-tab
+its label ::  [left 0] |  [left 0] | script: click0 [left 0]
+    mx-list-button-item mx-list-link-item
+its label :: START click0 FADE [left 0] | START click0 FADE [left 0] | script: START click0 FADE [left 0]
+    mx-button mx-icon-button mx-switch-button mx-checkbox mx-radio mx-switch
+its label :: START click1 FADE [left 0] | START click1 FADE [left 0] | script: START click0 START click0 FADE [left 0]
+    mx-fab
+plain :: pointerdown START pointerup click1 FADE [left 0] | pointerdown START pointerup click1 FADE [left 0] | script: START click0 FADE [left 0]
+    mx-button mx-icon-button mx-link-button mx-switch-button mx-button-card mx-carousel-button-item mx-checkbox mx-filter-chip mx-input-chip mx-fab mx-fab-menu-item mx-navigation-item mx-radio mx-search-bar mx-switch mx-tab
+plain :: pointerdown START pointerup click1 FADE [left 0] | pointerdown START pointerup click1 FADE [left 0] | script: click0 [left 0]
+    mx-list-button-item mx-list-link-item
+=== webkit 27.2
+in a label :: pointerdown START pointerup click1 FADE [left 0] | pointerdown START pointerup click1 FADE [left 0] | script: START click0 FADE [left 0]
+    mx-button mx-icon-button mx-link-button mx-switch-button mx-button-card mx-carousel-button-item mx-checkbox mx-filter-chip mx-input-chip mx-fab mx-fab-menu-item mx-navigation-item mx-radio mx-search-bar mx-switch mx-tab
+in a label :: pointerdown START pointerup click1 FADE [left 0] | pointerdown START pointerup click1 FADE [left 0] | script: click0 [left 0]
+    mx-list-button-item mx-list-link-item
+its label ::  [left 0] |  [left 0] | script: START click0 FADE [left 0]
+    mx-link-button mx-button-card mx-carousel-button-item mx-filter-chip mx-input-chip mx-fab-menu-item mx-navigation-item mx-search-bar mx-tab
+its label ::  [left 0] |  [left 0] | script: click0 [left 0]
+    mx-list-button-item mx-list-link-item
+its label :: START click0 FADE [left 0] | START click0 FADE [left 0] | script: START click0 FADE [left 0]
+    mx-button mx-icon-button mx-switch-button mx-checkbox mx-fab mx-radio mx-switch
+plain :: pointerdown START pointerup click1 FADE [left 0] | pointerdown START pointerup click1 FADE [left 0] | script: START click0 FADE [left 0]
+    mx-button mx-icon-button mx-link-button mx-switch-button mx-button-card mx-carousel-button-item mx-checkbox mx-filter-chip mx-input-chip mx-fab mx-fab-menu-item mx-navigation-item mx-radio mx-search-bar mx-switch mx-tab
+plain :: pointerdown START pointerup click1 FADE [left 0] | pointerdown START pointerup click1 FADE [left 0] | script: click0 [left 0]
+    mx-list-button-item mx-list-link-item
+At e171d4d44: the same, line for line.
+
+##### Real taps near the edge of the host (probes/host-tap.mjs.txt), at 778bfb415
+In brackets: the element that the document names at that point, and the one that the shadow root names.
+"padding": the page gives the host 24px. "width": it gives the host 220px by 90px. "edge": 1px inside the host's left edge.
+=== chromium 158.0.8127.18
+edge (e>host) :: pointerdown START pointerup click1 FADE [left 0] | pointerdown START pointerup click1 FADE [left 0] | script: START click0 FADE [left 0]
+    mx-button-card mx-fab mx-fab-menu-item mx-search-bar mx-tab
+edge (e>host) :: pointerdown START pointerup click1 FADE [left 0] | pointerdown START pointerup click1 FADE [left 0] | script: click0 [left 0]
+    mx-list-button-item mx-list-link-item
+edge (e>label) :: pointerdown START pointerup click1 FADE [left 0] | pointerdown START pointerup click1 FADE [left 0] | script: START click0 FADE [left 0]
+    mx-carousel-button-item mx-navigation-item
+edge (e>press-target) :: pointerdown START pointerup click1 FADE [left 0] | pointerdown START pointerup click1 FADE [left 0] | script: START click0 FADE [left 0]
+    mx-button mx-icon-button mx-link-button mx-switch-button mx-checkbox mx-filter-chip mx-input-chip mx-radio mx-switch
+padding (e>host) :: pointerdown START pointerup click1 FADE [left 0] | pointerdown START pointerup click1 FADE [left 0] | script: START click0 FADE [left 0]
+    mx-button-card mx-carousel-button-item mx-fab mx-fab-menu-item mx-search-bar mx-tab
+padding (e>host) :: pointerdown pointerup click1 [left 0] | pointerdown pointerup click1 [left 0] | script: click0 [left 0]
+    mx-list-button-item mx-list-link-item
+padding (e>label) :: pointerdown START pointerup click1 FADE [left 0] | pointerdown START pointerup click1 FADE [left 0] | script: START click0 FADE [left 0]
+    mx-navigation-item
+padding (e>press-target) :: pointerdown START pointerup click1 FADE [left 0] | pointerdown START pointerup click1 FADE [left 0] | script: START click0 FADE [left 0]
+    mx-button mx-icon-button mx-link-button mx-switch-button mx-checkbox mx-filter-chip mx-input-chip mx-radio mx-switch
+width (e>host) :: pointerdown START pointerup click1 FADE [left 0] | pointerdown START pointerup click1 FADE [left 0] | script: START click0 FADE [left 0]
+    mx-button-card mx-carousel-button-item mx-fab mx-fab-menu-item mx-search-bar mx-tab
+width (e>host) :: pointerdown START pointerup click1 FADE [left 0] | pointerdown START pointerup click1 FADE [left 0] | script: click0 [left 0]
+    mx-list-button-item mx-list-link-item
+width (e>label) :: pointerdown START pointerup click1 FADE [left 0] | pointerdown START pointerup click1 FADE [left 0] | script: START click0 FADE [left 0]
+    mx-navigation-item
+width (e>press-target) :: pointerdown START pointerup click1 FADE [left 0] | pointerdown START pointerup click1 FADE [left 0] | script: START click0 FADE [left 0]
+    mx-button mx-icon-button mx-link-button mx-switch-button mx-checkbox mx-filter-chip mx-input-chip mx-radio mx-switch
+=== firefox 159.0
+edge (e>host) :: pointerdown START pointerup click1 FADE [left 0] | pointerdown START pointerup click1 FADE [left 0] | script: START click0 FADE [left 0]
+    mx-button-card mx-fab mx-search-bar mx-tab
+edge (e>host) :: pointerdown START pointerup click1 FADE [left 0] | pointerdown START pointerup click1 FADE [left 0] | script: click0 [left 0]
+    mx-list-button-item mx-list-link-item
+edge (e>label) :: pointerdown START pointerup click1 FADE [left 0] | pointerdown START pointerup click1 FADE [left 0] | script: START click0 FADE [left 0]
+    mx-carousel-button-item mx-fab-menu-item mx-navigation-item
+edge (e>press-target) :: pointerdown START pointerup click1 FADE [left 0] | pointerdown START pointerup click1 FADE [left 0] | script: START click0 FADE [left 0]
+    mx-button mx-icon-button mx-link-button mx-switch-button mx-checkbox mx-filter-chip mx-input-chip mx-radio mx-switch
+padding (div>host) ::  [left 0] |  [left 0] | script: START click0 FADE [left 0]
+    mx-carousel-button-item mx-search-bar
+padding (e>host) :: pointerdown START pointerup click1 FADE [left 0] | pointerdown START pointerup click1 FADE [left 0] | script: START click0 FADE [left 0]
+    mx-button-card mx-fab mx-tab
+padding (e>host) :: pointerdown pointerup click1 [left 0] | pointerdown pointerup click1 [left 0] | script: click0 [left 0]
+    mx-list-button-item mx-list-link-item
+padding (e>label) :: pointerdown START pointerup click1 FADE [left 0] | pointerdown START pointerup click1 FADE [left 0] | script: START click0 FADE [left 0]
+    mx-fab-menu-item mx-navigation-item
+padding (e>press-target) :: pointerdown START pointerup click1 FADE [left 0] | pointerdown START pointerup click1 FADE [left 0] | script: START click0 FADE [left 0]
+    mx-button mx-icon-button mx-link-button mx-switch-button mx-checkbox mx-filter-chip mx-input-chip mx-radio mx-switch
+width (div>host) ::  [left 0] |  [left 0] | script: START click0 FADE [left 0]
+    mx-carousel-button-item mx-search-bar
+width (e>host) :: pointerdown START pointerup click1 FADE [left 0] | pointerdown START pointerup click1 FADE [left 0] | script: START click0 FADE [left 0]
+    mx-button-card mx-fab mx-tab
+width (e>host) :: pointerdown START pointerup click1 FADE [left 0] | pointerdown START pointerup click1 FADE [left 0] | script: click0 [left 0]
+    mx-list-button-item mx-list-link-item
+width (e>label) :: pointerdown START pointerup click1 FADE [left 0] | pointerdown START pointerup click1 FADE [left 0] | script: START click0 FADE [left 0]
+    mx-fab-menu-item mx-navigation-item
+width (e>press-target) :: pointerdown START pointerup click1 FADE [left 0] | pointerdown START pointerup click1 FADE [left 0] | script: START click0 FADE [left 0]
+    mx-button mx-icon-button mx-link-button mx-switch-button mx-checkbox mx-filter-chip mx-input-chip mx-radio mx-switch
+=== webkit 27.2
+edge (e>host) :: pointerdown START pointerup click1 FADE [left 0] | pointerdown START pointerup click1 FADE [left 0] | script: START click0 FADE [left 0]
+    mx-button-card mx-fab mx-search-bar mx-tab
+edge (e>host) :: pointerdown START pointerup click1 FADE [left 0] | pointerdown START pointerup click1 FADE [left 0] | script: click0 [left 0]
+    mx-list-button-item mx-list-link-item
+edge (e>label) :: pointerdown START pointerup click1 FADE [left 0] | pointerdown START pointerup click1 FADE [left 0] | script: START click0 FADE [left 0]
+    mx-carousel-button-item mx-fab-menu-item mx-navigation-item
+edge (e>press-target) :: pointerdown START pointerup click1 FADE [left 0] | pointerdown START pointerup click1 FADE [left 0] | script: START click0 FADE [left 0]
+    mx-button mx-icon-button mx-link-button mx-switch-button mx-checkbox mx-filter-chip mx-input-chip mx-radio mx-switch
+padding (e>host) :: pointerdown START pointerup click1 FADE [left 0] | pointerdown START pointerup click1 FADE [left 0] | script: START click0 FADE [left 0]
+    mx-button-card mx-fab mx-search-bar mx-tab
+padding (e>host) :: pointerdown pointerup click1 [left 0] | pointerdown pointerup click1 [left 0] | script: click0 [left 0]
+    mx-list-button-item mx-list-link-item
+padding (e>label) :: pointerdown START pointerup click1 FADE [left 0] | pointerdown START pointerup click1 FADE [left 0] | script: START click0 FADE [left 0]
+    mx-fab-menu-item mx-navigation-item
+padding (e>press-target) :: pointerdown START pointerup click1 FADE [left 0] | pointerdown START pointerup click1 FADE [left 0] | script: START click0 FADE [left 0]
+    mx-button mx-icon-button mx-link-button mx-switch-button mx-checkbox mx-filter-chip mx-input-chip mx-radio mx-switch
+padding (e>slot) :: pointerdown START pointerup click1 FADE [left 0] | pointerdown START pointerup click1 FADE [left 0] | script: START click0 FADE [left 0]
+    mx-carousel-button-item
+width (e>host) :: pointerdown START pointerup click1 FADE [left 0] | pointerdown START pointerup click1 FADE [left 0] | script: START click0 FADE [left 0]
+    mx-button-card mx-fab mx-search-bar mx-tab
+width (e>host) :: pointerdown START pointerup click1 FADE [left 0] | pointerdown START pointerup click1 FADE [left 0] | script: click0 [left 0]
+    mx-list-button-item mx-list-link-item
+width (e>label) :: pointerdown START pointerup click1 FADE [left 0] | pointerdown START pointerup click1 FADE [left 0] | script: START click0 FADE [left 0]
+    mx-fab-menu-item mx-navigation-item
+width (e>press-target) :: pointerdown START pointerup click1 FADE [left 0] | pointerdown START pointerup click1 FADE [left 0] | script: START click0 FADE [left 0]
+    mx-button mx-icon-button mx-link-button mx-switch-button mx-checkbox mx-filter-chip mx-input-chip mx-radio mx-switch
+width (e>slot) :: pointerdown START pointerup click1 FADE [left 0] | pointerdown START pointerup click1 FADE [left 0] | script: START click0 FADE [left 0]
+    mx-carousel-button-item
+At e171d4d44: the same, line for line.
