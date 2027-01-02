@@ -1,0 +1,168 @@
+// Counts the press waves that each element with the ripple starts and ends, for
+// each kind of press. Copy it to `packages/material-x/tests/list/` without `.txt`.
+// It was run on `ripple.ts` of `ad6b34b38` and of `b45776b88`. Each row fails on purpose, because its failure prints the reading.
+import { expect, it } from 'vitest';
+import { commands, server, userEvent } from 'vitest/browser';
+import '../../src/button/button.ts';
+import '../../src/button/icon-button.ts';
+import '../../src/button/link-button.ts';
+import '../../src/button/switch-button.ts';
+import '../../src/card/button-card.ts';
+import '../../src/carousel/carousel-button-item.ts';
+import '../../src/checkbox/checkbox.ts';
+import '../../src/chip/filter-chip.ts';
+import '../../src/chip/input-chip.ts';
+import '../../src/fab/fab.ts';
+import '../../src/fab-menu/fab-menu-item.ts';
+import '../../src/list/list-button-item.ts';
+import '../../src/list/list-link-item.ts';
+import '../../src/navigation/navigation-item.ts';
+import '../../src/radio/radio.ts';
+import '../../src/search/search-bar.ts';
+import '../../src/switch/switch.ts';
+import '../../src/tabs/tab.ts';
+import { nextFrame } from '../browser.ts';
+
+const TAGS = ['mx-button', 'mx-icon-button', 'mx-link-button', 'mx-switch-button', 'mx-button-card', 'mx-carousel-button-item', 'mx-checkbox', 'mx-filter-chip', 'mx-input-chip', 'mx-fab', 'mx-fab-menu-item', 'mx-list-button-item', 'mx-list-link-item', 'mx-navigation-item', 'mx-radio', 'mx-search-bar', 'mx-switch', 'mx-tab'];
+/** The kinds of press to read. */
+const ONLY = /./u;
+const LINKS = new Set(['mx-link-button', 'mx-list-link-item', 'mx-navigation-item']);
+const sleep = (ms: number) => new Promise((resolve) => { setTimeout(resolve, ms); });
+const EVENTS = ['pointerdown', 'pointerup', 'pointercancel', 'gotpointercapture', 'lostpointercapture', 'pointerleave', 'contextmenu', 'click'];
+
+type Act = (element: HTMLElement, x: number, y: number, log: string[]) => Promise<void>;
+const capture = (by: (event: PointerEvent, element: HTMLElement) => void, type = 'pointerdown') => (act: Act): Act => async (element, x, y, log) => {
+  element.addEventListener(type, (event) => by(event as PointerEvent, element), { once: true });
+  await act(element, x, y, log);
+};
+const tap: Act = async (_, x, y) => {
+  await commands.touch('touchStart', [x, y]);
+  await commands.touch('touchEnd');
+};
+const hold: Act = async (_, x, y, log) => {
+  await commands.touch('touchStart', [x, y]);
+  await sleep(260);
+  log.push('|');
+  await commands.touch('touchMove', [x + 2, y]);
+  await sleep(420);
+  log.push('|');
+  await commands.touch('touchEnd');
+};
+/** A hold whose finger moves twice within the browser's tolerance for a tap. */
+const drift: Act = async (_, x, y, log) => {
+  await commands.touch('touchStart', [x, y]);
+  await sleep(260);
+  for (const way of [2, 3]) {
+    log.push('|');
+    await commands.touch('touchMove', [x + way, y]);
+    await sleep(420);
+  }
+  log.push('|');
+  await commands.touch('touchEnd');
+};
+const swipe: Act = async (_, x, y) => {
+  await commands.touch('touchStart', [x, y]);
+  await sleep(300);
+  for (const way of [12, 30, 60]) {
+    await commands.touch('touchMove', [x, y - way]);
+    await nextFrame();
+  }
+  await commands.touch('touchEnd');
+};
+const other = (event: PointerEvent) => document.querySelector('#other')!.setPointerCapture(event.pointerId);
+const own = (event: PointerEvent, element: HTMLElement) => element.setPointerCapture(event.pointerId);
+const free = (event: PointerEvent) => (event.composedPath()[0] as Element).releasePointerCapture(event.pointerId);
+const disable = (_: PointerEvent, element: HTMLElement) => element.toggleAttribute('disabled', true);
+const mouse: Act = async (_, x, y) => {
+  await commands.pointerPress(x, y);
+  await sleep(50);
+  await commands.pointerRelease();
+};
+const mouseDrag: Act = async (_, x, y) => {
+  await commands.pointerPress(x, y);
+  await commands.pointerMove(x, y + 3, 1);
+  await sleep(100);
+  await commands.pointerMove(x, y + 4, 1);
+  await commands.pointerRelease();
+};
+const key = (name: string): Act => async (element) => {
+  element.focus();
+  await userEvent.keyboard(name);
+};
+/** Events that a script dispatches, in an engine whose driver has no touch. */
+const fake = (...types: readonly string[]): Act => async (element, x, y) => {
+  const target = element.shadowRoot!.querySelector('.host') ?? element;
+  for (const type of types) {
+    if (type === 'wait') {
+      await sleep(300);
+    } else if (type === 'click') {
+      target.dispatchEvent(new MouseEvent(type, { bubbles: true, composed: true, cancelable: true, clientX: x, clientY: y }));
+    } else {
+      target.dispatchEvent(new PointerEvent(type, { bubbles: true, composed: true, pointerId: 7, pointerType: 'touch', isPrimary: true, clientX: x, clientY: y, button: 0, buttons: type === 'pointerdown' ? 1 : 0 }));
+    }
+  }
+};
+
+const ACTS: Record<string, Act> = {
+  'mouse click': mouse,
+  'mouse, captured by another at the first move': capture(other, 'pointermove')(mouseDrag),
+  'mouse, captured by the host itself': capture(own)(mouse),
+  'key Enter': key('{Enter}'),
+  'key Space': key(' '),
+  'script click': async (element) => { element.click(); },
+  'dispatched touch: tap': fake('pointerdown', 'pointerup', 'lostpointercapture', 'pointerleave', 'click'),
+  'dispatched touch: hold': fake('pointerdown', 'wait', 'pointerup', 'lostpointercapture', 'pointerleave', 'click'),
+  'dispatched touch: taken in the hold': fake('pointerdown', 'wait', 'lostpointercapture', 'pointerleave', 'wait'),
+  'dispatched touch: taken in the delay': fake('pointerdown', 'lostpointercapture', 'pointerleave', 'wait'),
+  ...(server.browser === 'chromium' ? {
+    'pen click': async (_, x, y) => { await commands.pen('down', x, y); await sleep(50); await commands.pen('up', x, y); },
+    'touch tap': tap,
+    'touch hold': hold,
+    'touch swipe that scrolls the page': swipe,
+    'touch tap, disabled at pointerdown': capture(disable)(tap),
+    'touch hold, captured by another at pointerdown': capture(other)(hold),
+    'touch tap, captured by another at pointerdown': capture(other)(tap),
+    'touch hold, captured by another at the first move': capture(other, 'pointermove')(drift),
+    'touch hold, captured by the host itself at the first move': capture(own, 'pointermove')(drift),
+    'touch hold, its capture released by the page at the first move': capture(free, 'pointermove')(drift),
+    'touch tap, captured by the host itself': capture(own)(tap),
+    'touch hold, captured by the host itself': capture(own)(hold),
+    'touch tap, its capture released by the page': capture(free)(tap),
+    'touch hold, its capture released by the page': capture(free)(hold),
+  } satisfies Record<string, Act> : {}),
+};
+
+it.each(TAGS)('%s', { timeout: 120_000 }, async (tag) => {
+  for (const [name, act] of Object.entries(ACTS).filter(([name]) => ONLY.test(name))) {
+    const page = document.createElement('div');
+    page.style.cssText = 'min-block-size: 3000px; padding: 150px';
+    page.innerHTML = '<div id="other">other</div>';
+    const element = document.createElement(tag);
+    element.textContent = 'AAA';
+    if (tag === 'mx-carousel-button-item') element.style.cssText = 'block-size: 56px; inline-size: 200px';
+    if (LINKS.has(tag)) element.setAttribute('href', '#a');
+    page.append(element);
+    document.body.append(page);
+    scrollTo(0, 0);
+    await nextFrame();
+    await nextFrame();
+    const log: string[] = [];
+    for (const type of EVENTS) element.addEventListener(type, () => log.push(type));
+    const ripple = element.shadowRoot!.querySelector<HTMLElement>('.ripple')!;
+    const animate = ripple.animate.bind(ripple);
+    ripple.animate = (frames, options) => {
+      if (Array.isArray(frames) ? frames.some((f) => 'scale' in f) : 'opacity' in frames!) log.push(Array.isArray(frames) ? 'START' : 'FADE');
+      return animate(frames, options);
+    };
+    const host = element.shadowRoot!.querySelector('.host') ?? element;
+    const own = element.getBoundingClientRect();
+    const box = own.width ? own : host.getBoundingClientRect();
+    await commands.pointerMove(1, 1, 1);
+    await act(element, box.left + box.width / 2, box.top + box.height / 2, log);
+    await sleep(480);
+    const left = ripple.getAnimations({ subtree: true }).filter((a) => !(a instanceof CSSTransition)).length;
+    expect.soft('READING ' + JSON.stringify({ tag, name, waves: log.filter((l) => l === 'START').length, left, log: log.join(' ') }) + ' END').toBe('');
+    await commands.touch('touchCancel').catch(() => {});
+    page.remove();
+  }
+});

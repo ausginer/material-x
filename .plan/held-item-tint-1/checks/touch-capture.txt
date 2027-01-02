@@ -1,0 +1,107 @@
+the source as it is
+  icon button handle of a static item
+    held: 4px at 0.1, 2 animations
+    dragged: 4px at 0.1, 2 animations
+    released: 4px at 0.1, 2 animations
+    after: 4px at 0.1, 2 animations
+    events: pointerdown lostpointercapture pointerleave
+  icon button handle of a button item
+    held: 4px at 0.1, 2 animations
+    dragged: 4px at 0.1, 2 animations
+    released: 4px at 0.1, 2 animations
+    after: 4px at 0.1, 2 animations
+    events: pointerdown lostpointercapture pointerleave
+  button item that moves
+    held: 5px at 0.1, 2 animations
+    dragged: 0px at 0, 0 animations
+    released: 0px at 0, 0 animations
+    after: 0px at 0.1, 0 animations
+    events: pointerdown lostpointercapture pointerleave
+  button item whose page scrolls
+    held: 5px at 0.1, 2 animations
+    dragged: 0px at 0.1, 0 animations
+    released: 0px at 0.1, 0 animations
+    after: 0px at 0.1, 0 animations
+    events: pointerdown lostpointercapture pointerleave
+  icon button handle, a tap
+    held: 0px at 0.1, 0 animations
+    released: 4px at 0.1, 2 animations
+    after: 0px at 0.1, 0 animations
+    events: pointerdown pointerup lostpointercapture pointerleave click
+  icon button handle, a hold of 400 ms
+    held: 4px at 0.1, 2 animations
+    released: 4px at 0.0888947, 3 animations
+    after: 0px at 0.1, 0 animations
+    events: pointerdown pointerup lostpointercapture pointerleave click
+
+the source of the base
+  icon button handle of a static item
+    held: 4px at 0.1, 2 animations
+    dragged: 4px at 0.1, 2 animations
+    released: 4px at 0.1, 2 animations
+    after: 4px at 0.1, 2 animations
+    events: pointerdown lostpointercapture pointerleave
+  icon button handle of a button item
+    held: 4px at 0.1, 2 animations
+    dragged: 4px at 0.1, 2 animations
+    released: 4px at 0.1, 2 animations
+    after: 4px at 0.1, 2 animations
+    events: pointerdown lostpointercapture pointerleave
+  button item that moves
+    held: 5px at 0.1, 2 animations
+    dragged: 5px at 0.1, 2 animations
+    released: 5px at 0.1, 2 animations
+    after: 5px at 0.1, 2 animations
+    events: pointerdown lostpointercapture pointerleave
+  button item whose page scrolls
+    held: 5px at 0.1, 2 animations
+    dragged: 5px at 0.1, 2 animations
+    released: 5px at 0.1, 2 animations
+    after: 5px at 0.1, 2 animations
+    events: pointerdown lostpointercapture pointerleave
+  icon button handle, a tap
+    held: 0px at 0.1, 0 animations
+    released: 4px at 0.1, 2 animations
+    after: 0px at 0.1, 0 animations
+    events: pointerdown pointerup lostpointercapture pointerleave click
+  icon button handle, a hold of 400 ms
+    held: 4px at 0.1, 2 animations
+    released: 4px at 0.0888367, 3 animations
+    after: 0px at 0.1, 0 animations
+    events: pointerdown pointerup lostpointercapture pointerleave click
+
+the ripple listens for the lost capture, and the item ends no wave
+  icon button handle of a static item
+    held: 4px at 0.1, 2 animations
+    dragged: 0px at 0.1, 0 animations
+    released: 0px at 0.1, 0 animations
+    after: 0px at 0.1, 0 animations
+    events: pointerdown lostpointercapture pointerleave
+  icon button handle of a button item
+    held: 4px at 0.1, 2 animations
+    dragged: 0px at 0.1, 0 animations
+    released: 0px at 0.1, 0 animations
+    after: 0px at 0.1, 0 animations
+    events: pointerdown lostpointercapture pointerleave
+  button item that moves
+    held: 5px at 0.1, 2 animations
+    dragged: 0px at 0, 0 animations
+    released: 0px at 0, 0 animations
+    after: 0px at 0.1, 0 animations
+    events: pointerdown lostpointercapture pointerleave
+  button item whose page scrolls
+    held: 5px at 0.1, 2 animations
+    dragged: 0px at 0.1, 0 animations
+    released: 0px at 0.1, 0 animations
+    after: 0px at 0.1, 0 animations
+    events: pointerdown lostpointercapture pointerleave
+  icon button handle, a tap
+    held: 0px at 0.1, 0 animations
+    released: 4px at 0.1, 2 animations
+    after: 0px at 0.1, 0 animations
+    events: pointerdown pointerup lostpointercapture pointerleave click
+  icon button handle, a hold of 400 ms
+    held: 4px at 0.1, 2 animations
+    released: 4px at 0.08888, 3 animations
+    after: 0px at 0.1, 0 animations
+    events: pointerdown pointerup lostpointercapture pointerleave click
