@@ -492,3 +492,9 @@ components/section-bar.ts
   × on a component page, in Tokens, opened at its address > should be at the reader's last place after Back and a reload
   × on a component page, in Tokens, reached by its tab > should be at the reader's last place after Back and a reload
       Tests  2 failed | 4 passed | 93 skipped (99)
+
+## 18, with the snapshot: scroll-behavior: smooth on the root
+styles/chrome.styles.css
+  + scroll-behavior: smooth;
+  × should not start at a load, a reload, a return, a link from another page or an edited address
+      Tests  1 failed | 98 skipped (99), of this row alone. The unmutated build passes it.

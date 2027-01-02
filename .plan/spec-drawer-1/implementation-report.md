@@ -57,13 +57,17 @@ Both engines scroll to the address's fragment after the page's script has run ([
 | --- | --- | --- |
 | The site's whole suite, before `main` was merged | Chromium | 1,467 of 1,467 pass |
 | The site's whole suite, at `da5d56527`, with `main` at `6f0d77d17` merged | Chromium | 1,460 of 1,473 pass, on a machine with a load of about 50 from other work. The other 13 are limits of time, and the row of the section bar (CC4) among them. All 13 passed when they ran again: 6 at once, the 7 with a limit of 1 second one at a time |
+| `tree-sheet`, `spec-page`, `components`, the gates and the snapshot, with the movement and `main` at `3c035d8d1` merged | Chromium | 520 of 528 pass. 7 are the row of the section mark, which passes since it waits for the page. The eighth is a row of the section bar (CC4) whose page has its script refused, and it passed three times when it ran again |
+| `tree-sheet`, `spec-page` and `components`, at `480beb2d0` | Firefox | 483 of 485 pass. The other two read the output of builds that the site refuses, which this run left out |
+| The same | WebKit | The same |
 
 - **The mutations** are in [checks/mutations.txt](checks/mutations.txt), with those of the movement at its end, and each fails the rows that it should. Some were read on a build without the snapshot, which the file marks.
 - **The build's check** that no script changes a page at rest passes on all the pages (witness 9).
 
 ## To know
 
-- **The round button's rows in Firefox and WebKit are not read here.** The review and the merge queue run them.
+- **From 840px, in Chromium, Back from a page that was opened at a section's address leads to that section's start,** and not to the place of the press. The browser does that without this unit too: read on Buttons at 1280px, opened at `#specs`, with a press at 9,000px and Back to 2,748px. Firefox and WebKit return to the place. `RD-294` property 9 asks both for the address as without the movement and for Back to the place of the press, and here the two exclude each other. The column is left as the browser has it, and the question is the architect's.
+- **Without the script's repair, which only a step of the sheet has,** Firefox and WebKit go to the section's start after a reload of a component page that was opened at a section's address. They did so before this unit.
 - **On a component page, `side-sheet.js` is in the page's entry already,** for the page's own examples. There the first opening loads only `tree-sheet.ts`. The entry of a spec page doesn't have it.
 - **A page that is built without its snapshot** (`MX_SNAPSHOT=off`, which no published build has) is shorter until its elements have upgraded. After a reload there, the page is 128px below the reader's place in _Tokens_. With the snapshot it is at the place.
 - **#1349:** its row ET3 opens the list of components in place, and that press now opens the sheet. The second of the two units to merge takes this over, as the plan says.
