@@ -12,7 +12,7 @@ For [#1412](https://github.com/ausginer/material-x/issues/1412), on `material-x/
 2. **The trees inside have lost their boxes.** `attachShadow` over a declarative root does it, and so does any other replacement of the nodes, also when the same nodes are put back. A root whose nodes stay doesn't move the page.
 3. **The page's style has changed in the same task,** outside the size container or on it. A listener for a pointer or a touch event, `CSS.registerProperty`, a style on the root and an element added to the body each do it. The same listener added some frames earlier does nothing.
 
-**So it isn't a size that an element really has for a moment,** and `useShadowDOM` does nothing wrong. An element with a height of its own, such as `mx-text-field`, doesn't move the page, because it keeps that height without its tree.
+**So it isn't a size that an element really has for a moment,** and `useShadowDOM` does nothing wrong. An element whose host has a height of its own, such as `mx-top-app-bar`, keeps it without its tree and doesn't move the page. The other elements that don't move it weren't looked at.
 
 **#1173 is wrong about the trigger.** It says that the document has a listener for a pointer event. The listener has to be added in the task of the upgrade, and other changes of the style do the same.
 
