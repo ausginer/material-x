@@ -3,11 +3,9 @@
  * The component pages' tree (`repo:RD-172` property 6): each category
  * (`repo:RD-258`) as a disclosure, with its components that have a page as
  * links, and the current page's category open.
- * Below 840px the whole tree is a closed disclosure; from 840px it is a column
- * of its own, which CSS opens and keeps in view, as the spec's tree is.
  */
 import { url } from '../site.ts';
-import { showCurrentPage } from '../spec/show-current-page.ts';
+import PageTree from '../spec/PageTree.astro';
 import { componentPath, readComponentPages } from './pages.ts';
 
 type Props = {
@@ -20,34 +18,30 @@ const { pages } = await readComponentPages();
 const categories = [...Map.groupBy(pages, ({ category }) => category)];
 ---
 
-<details class="spec-tree component-tree">
-  <summary>Components</summary>
-  <nav aria-label="Component pages">
-    <div class="tree-list">
-      {categories.map(([category, members]) => (
-        <details
-          class="tree-group"
-          open={members.some(({ address }) => address === current)}
-        >
-          <summary>
-            <span class="tree-group-title">{category}</span>
-            <span class="tree-count">{members.length}</span>
-          </summary>
-          <ul>
-            {members.map(({ address, title }) => (
-              <li>
-                <a
-                  href={url(componentPath(address))}
-                  aria-current={address === current ? 'page' : undefined}
-                >
-                  {title}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </details>
-      ))}
-    </div>
-  </nav>
-</details>
-<script is:inline set:html={`(${showCurrentPage.toString()})()`} />
+<PageTree title="Components" label="Component pages" class="component-tree">
+  <div class="tree-list">
+    {categories.map(([category, members]) => (
+      <details
+        class="tree-group"
+        open={members.some(({ address }) => address === current)}
+      >
+        <summary>
+          <span class="tree-group-title">{category}</span>
+          <span class="tree-count">{members.length}</span>
+        </summary>
+        <ul>
+          {members.map(({ address, title }) => (
+            <li>
+              <a
+                href={url(componentPath(address))}
+                aria-current={address === current ? 'page' : undefined}
+              >
+                {title}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </details>
+    ))}
+  </div>
+</PageTree>

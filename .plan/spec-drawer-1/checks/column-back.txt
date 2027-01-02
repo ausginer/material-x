@@ -1,0 +1,114 @@
+Where does Back lead after a press on a section's link of the column at 1280x900, and where in the sheet at 390x844?
+probes/column-back.ts.txt, 2027-01-02, on the build of dd1dae8d6. Buttons under /material-x/spec/. Each position is scrollY and the address's
+fragment. Back is right when it gives the position of the last "read on to". The reader reads on with the wheel. Each image is answered with
+one of its size.
+
+"as built": the branch as it is. "same address": the step that the reader leaves is replaced by one with the same address. "fragment taken":
+that step first loses its fragment, as the sheet already does. "Back on the way": Back 150 ms after the press, during the movement.
+
+What it says:
+
+- In the column as built, Chromium's Back leads to the section's start, also when the reader got the address by a press on the page.
+- After a second press on the same link, Back leads to the place before the first press, in the three engines.
+- After a press on another section and Back, a reload leads to the section's start in the three engines, and a return from another page does
+  in Chromium and WebKit.
+- A step replaced by one with the same address repairs none of it.
+- With the fragment taken, each Back, reload and return is at the place, in the three engines.
+- The sheet has none of these cases.
+
+An earlier run left the images without an answer, so that the page never finished loading. In WebKit, Back from a page opened at #specs then
+led to the section's start too (2748, in the column as built), and to the place with the fragment taken.
+
+chromium 158.0.8127.18
+  column opened at #specs, to Accessibility  as built        Back again       read on to 4248#specs | press 45685#accessibility | Back 2748#specs
+  column opened at #specs, to Accessibility  as built        reload           read on to 4248#specs | press 45685#accessibility | Back 2748#specs | reload 2748#specs
+  column opened at #specs, to Accessibility  as built        return           read on to 4248#specs | press 45685#accessibility | Back 2748#specs | return 2748#specs
+  column opened at #specs, to Accessibility  as built        Back on the way  read on to 4248#specs | press 45566#accessibility | Back 2748#specs
+  column opened at #specs, to Accessibility  same address    Back again       read on to 4248#specs | press 45685#accessibility | Back 2748#specs
+  column opened at #specs, to Accessibility  fragment taken  Back again       read on to 4248#specs | press 45685#accessibility | Back 4248
+  column opened at #specs, to Accessibility  fragment taken  reload           read on to 4248#specs | press 45685#accessibility | Back 4248 | reload 4248
+  column opened at #specs, to Accessibility  fragment taken  return           read on to 4248#specs | press 45685#accessibility | Back 4248 | return 4248
+  column opened at #specs, to Accessibility  fragment taken  Back on the way  read on to 4248#specs | press 45454#accessibility | Back 4248
+  column Specs pressed, to Accessibility     as built        Back again       read on to 1500 | press 2748#specs | read on to 4248#specs | press 45685#accessibility | Back 2748#specs | Back 1500
+  column Specs pressed, to Accessibility     as built        reload           read on to 1500 | press 2748#specs | read on to 4248#specs | press 45685#accessibility | Back 2748#specs | reload 2748#specs
+  column Specs pressed, to Accessibility     as built        return           read on to 1500 | press 2748#specs | read on to 4248#specs | press 45685#accessibility | Back 2748#specs | return 2748#specs
+  column Specs pressed, to Accessibility     as built        Back on the way  read on to 1500 | press 2748#specs | read on to 4248#specs | press 45417#accessibility | Back 2748#specs
+  column Specs pressed, to Accessibility     same address    Back again       read on to 1500 | press 2748#specs | read on to 4248#specs | press 45685#accessibility | Back 2748#specs | Back 1500
+  column Specs pressed, to Accessibility     fragment taken  Back again       read on to 1500 | press 2748#specs | read on to 4248#specs | press 45685#accessibility | Back 4248 | Back 1500
+  column Specs pressed, to Accessibility     fragment taken  reload           read on to 1500 | press 2748#specs | read on to 4248#specs | press 45685#accessibility | Back 4248 | reload 4248
+  column Specs pressed, to Accessibility     fragment taken  return           read on to 1500 | press 2748#specs | read on to 4248#specs | press 45685#accessibility | Back 4248 | return 4248
+  column Specs pressed, to Accessibility     fragment taken  Back on the way  read on to 1500 | press 2748#specs | read on to 4248#specs | press 45417#accessibility | Back 4248
+  column Specs pressed, to Specs again       as built        Back again       read on to 1500 | press 2748#specs | read on to 4248#specs | press 2748#specs | Back 1500 | Back left the page
+  column Specs pressed, to Specs again       as built        reload           read on to 1500 | press 2748#specs | read on to 4248#specs | press 2748#specs | Back 1500 | reload 1500
+  column Specs pressed, to Specs again       as built        return           read on to 1500 | press 2748#specs | read on to 4248#specs | press 2748#specs | Back 1500 | return 1500
+  column Specs pressed, to Specs again       as built        Back on the way  read on to 1500 | press 2748#specs | read on to 4248#specs | press 3085#specs | Back 1500
+  column Specs pressed, to Specs again       same address    Back again       read on to 1500 | press 2748#specs | read on to 4248#specs | press 2748#specs | Back 1500 | Back left the page
+  column Specs pressed, to Specs again       fragment taken  Back again       read on to 1500 | press 2748#specs | read on to 4248#specs | press 2748#specs | Back 4248 | Back 1500
+  column Specs pressed, to Specs again       fragment taken  reload           read on to 1500 | press 2748#specs | read on to 4248#specs | press 2748#specs | Back 4248 | reload 4248
+  column Specs pressed, to Specs again       fragment taken  return           read on to 1500 | press 2748#specs | read on to 4248#specs | press 2748#specs | Back 4248 | return 4248
+  column Specs pressed, to Specs again       fragment taken  Back on the way  read on to 1500 | press 2748#specs | read on to 4248#specs | press 3085#specs | Back 4248
+  sheet opened at #specs, to Accessibility  as built        Back again       read on to 5487#specs | press 51584#accessibility | Back 5487
+  sheet Specs pressed, to Accessibility     as built        Back again       read on to 1500 | press 3987#specs | read on to 5487#specs | press 51584#accessibility | Back 5487 | Back 1500
+  sheet Specs pressed, to Specs again       as built        Back again       read on to 1500 | press 3987#specs | read on to 5487#specs | press 3987#specs | Back 5487 | Back 1500
+firefox 159.0
+  column opened at #specs, to Accessibility  as built        Back again       read on to 4257#specs | press 45697#accessibility | Back 4257#specs
+  column opened at #specs, to Accessibility  as built        reload           read on to 4257#specs | press 45697#accessibility | Back 4257#specs | reload 2757#specs
+  column opened at #specs, to Accessibility  as built        return           read on to 4257#specs | press 45697#accessibility | Back 4257#specs | return 4257#specs
+  column opened at #specs, to Accessibility  as built        Back on the way  read on to 4257#specs | press 45340#accessibility | Back 4257#specs
+  column opened at #specs, to Accessibility  same address    Back again       read on to 4257#specs | press 45697#accessibility | Back 4257#specs
+  column opened at #specs, to Accessibility  fragment taken  Back again       read on to 4257#specs | press 45697#accessibility | Back 4257
+  column opened at #specs, to Accessibility  fragment taken  reload           read on to 4257#specs | press 45697#accessibility | Back 4257 | reload 4257
+  column opened at #specs, to Accessibility  fragment taken  return           read on to 4257#specs | press 45697#accessibility | Back 4257 | return 4257
+  column opened at #specs, to Accessibility  fragment taken  Back on the way  read on to 4257#specs | press 45500#accessibility | Back 4257
+  column Specs pressed, to Accessibility     as built        Back again       read on to 1500 | press 2757#specs | read on to 4257#specs | press 45697#accessibility | Back 4257#specs | Back 1500
+  column Specs pressed, to Accessibility     as built        reload           read on to 1500 | press 2757#specs | read on to 4257#specs | press 45697#accessibility | Back 4257#specs | reload 2757#specs
+  column Specs pressed, to Accessibility     as built        return           read on to 1500 | press 2757#specs | read on to 4257#specs | press 45697#accessibility | Back 4257#specs | return 4257#specs
+  column Specs pressed, to Accessibility     as built        Back on the way  read on to 1500 | press 2757#specs | read on to 4257#specs | press 45294#accessibility | Back 4257#specs
+  column Specs pressed, to Accessibility     same address    Back again       read on to 1500 | press 2757#specs | read on to 4257#specs | press 45697#accessibility | Back 4257#specs | Back 1500
+  column Specs pressed, to Accessibility     fragment taken  Back again       read on to 1500 | press 2757#specs | read on to 4257#specs | press 45697#accessibility | Back 4257 | Back 1500
+  column Specs pressed, to Accessibility     fragment taken  reload           read on to 1500 | press 2757#specs | read on to 4257#specs | press 45697#accessibility | Back 4257 | reload 4257
+  column Specs pressed, to Accessibility     fragment taken  return           read on to 1500 | press 2757#specs | read on to 4257#specs | press 45697#accessibility | Back 4257 | return 4257
+  column Specs pressed, to Accessibility     fragment taken  Back on the way  read on to 1500 | press 2757#specs | read on to 4257#specs | press 45431#accessibility | Back 4257
+  column Specs pressed, to Specs again       as built        Back again       read on to 1500 | press 2757#specs | read on to 4257#specs | press 2757#specs | Back 1500 | Back 1500
+  column Specs pressed, to Specs again       as built        reload           read on to 1500 | press 2757#specs | read on to 4257#specs | press 2757#specs | Back 1500 | reload 1500
+  column Specs pressed, to Specs again       as built        return           read on to 1500 | press 2757#specs | read on to 4257#specs | press 2757#specs | Back 1500 | return 1500
+  column Specs pressed, to Specs again       as built        Back on the way  read on to 1500 | press 2757#specs | read on to 4257#specs | press 3096#specs | Back 1500
+  column Specs pressed, to Specs again       same address    Back again       read on to 1500 | press 2757#specs | read on to 4257#specs | press 2757#specs | Back 1500 | Back 1500
+  column Specs pressed, to Specs again       fragment taken  Back again       read on to 1500 | press 2757#specs | read on to 4257#specs | press 2757#specs | Back 4257 | Back 1500
+  column Specs pressed, to Specs again       fragment taken  reload           read on to 1500 | press 2757#specs | read on to 4257#specs | press 2757#specs | Back 4257 | reload 4257
+  column Specs pressed, to Specs again       fragment taken  return           read on to 1500 | press 2757#specs | read on to 4257#specs | press 2757#specs | Back 4257 | return 4257
+  column Specs pressed, to Specs again       fragment taken  Back on the way  read on to 1500 | press 2757#specs | read on to 4257#specs | press 3053#specs | Back 4257
+  sheet opened at #specs, to Accessibility  as built        Back again       read on to 5402#specs | press 51502#accessibility | Back 5402
+  sheet Specs pressed, to Accessibility     as built        Back again       read on to 1500 | press 3902#specs | read on to 5402#specs | press 51502#accessibility | Back 5402 | Back 1500
+  sheet Specs pressed, to Specs again       as built        Back again       read on to 1500 | press 3902#specs | read on to 5402#specs | press 3902#specs | Back 5402 | Back 1500
+webkit 27.2
+  column opened at #specs, to Accessibility  as built        Back again       read on to 4248#specs | press 45685#accessibility | Back 4248#specs
+  column opened at #specs, to Accessibility  as built        reload           read on to 4248#specs | press 45685#accessibility | Back 4248#specs | reload 2748#specs
+  column opened at #specs, to Accessibility  as built        return           read on to 4248#specs | press 45685#accessibility | Back 4248#specs | return 2748#specs
+  column opened at #specs, to Accessibility  as built        Back on the way  read on to 4248#specs | press 45282#accessibility | Back 4248#specs
+  column opened at #specs, to Accessibility  same address    Back again       read on to 4248#specs | press 45685#accessibility | Back 4248#specs
+  column opened at #specs, to Accessibility  fragment taken  Back again       read on to 4248#specs | press 45685#accessibility | Back 4248
+  column opened at #specs, to Accessibility  fragment taken  reload           read on to 4248#specs | press 45685#accessibility | Back 4248 | reload 4248
+  column opened at #specs, to Accessibility  fragment taken  return           read on to 4248#specs | press 45685#accessibility | Back 4248 | return 4248
+  column opened at #specs, to Accessibility  fragment taken  Back on the way  read on to 4248#specs | press 45210#accessibility | Back 4248
+  column Specs pressed, to Accessibility     as built        Back again       read on to 1500 | press 2748#specs | read on to 4248#specs | press 45685#accessibility | Back 4248#specs | Back 1500
+  column Specs pressed, to Accessibility     as built        reload           read on to 1500 | press 2748#specs | read on to 4248#specs | press 45685#accessibility | Back 4248#specs | reload 2748#specs
+  column Specs pressed, to Accessibility     as built        return           read on to 1500 | press 2748#specs | read on to 4248#specs | press 45685#accessibility | Back 4248#specs | return 2748#specs
+  column Specs pressed, to Accessibility     as built        Back on the way  read on to 1500 | press 2748#specs | read on to 4248#specs | press 45418#accessibility | Back 4248#specs
+  column Specs pressed, to Accessibility     same address    Back again       read on to 1500 | press 2748#specs | read on to 4248#specs | press 45685#accessibility | Back 4248#specs | Back 1500
+  column Specs pressed, to Accessibility     fragment taken  Back again       read on to 1500 | press 2748#specs | read on to 4248#specs | press 45685#accessibility | Back 4248 | Back 1500
+  column Specs pressed, to Accessibility     fragment taken  reload           read on to 1500 | press 2748#specs | read on to 4248#specs | press 45685#accessibility | Back 4248 | reload 4248
+  column Specs pressed, to Accessibility     fragment taken  return           read on to 1500 | press 2748#specs | read on to 4248#specs | press 45685#accessibility | Back 4248 | return 4248
+  column Specs pressed, to Accessibility     fragment taken  Back on the way  read on to 1500 | press 2748#specs | read on to 4248#specs | press 45176#accessibility | Back 4248
+  column Specs pressed, to Specs again       as built        Back again       read on to 1500 | press 2748#specs | read on to 4248#specs | press 2748#specs | Back 1500 | Back left the page
+  column Specs pressed, to Specs again       as built        reload           read on to 1500 | press 2748#specs | read on to 4248#specs | press 2748#specs | Back 1500 | reload 1500
+  column Specs pressed, to Specs again       as built        return           read on to 1500 | press 2748#specs | read on to 4248#specs | press 2748#specs | Back 1500 | return 1500
+  column Specs pressed, to Specs again       as built        Back on the way  read on to 1500 | press 2748#specs | read on to 4248#specs | press 3284#specs | Back 1500
+  column Specs pressed, to Specs again       same address    Back again       read on to 1500 | press 2748#specs | read on to 4248#specs | press 2748#specs | Back 1500 | Back left the page
+  column Specs pressed, to Specs again       fragment taken  Back again       read on to 1500 | press 2748#specs | read on to 4248#specs | press 2748#specs | Back 4248 | Back 1500
+  column Specs pressed, to Specs again       fragment taken  reload           read on to 1500 | press 2748#specs | read on to 4248#specs | press 2748#specs | Back 4248 | reload 4248
+  column Specs pressed, to Specs again       fragment taken  return           read on to 1500 | press 2748#specs | read on to 4248#specs | press 2748#specs | Back 4248 | return 4248
+  column Specs pressed, to Specs again       fragment taken  Back on the way  read on to 1500 | press 2748#specs | read on to 4248#specs | press 3146#specs | Back 4248
+  sheet opened at #specs, to Accessibility  as built        Back again       read on to 5487#specs | press 51585#accessibility | Back 5487
+  sheet Specs pressed, to Accessibility     as built        Back again       read on to 1500 | press 3987#specs | read on to 5487#specs | press 51585#accessibility | Back 5487 | Back 1500
+  sheet Specs pressed, to Specs again       as built        Back again       read on to 1500 | press 3987#specs | read on to 5487#specs | press 3987#specs | Back 5487 | Back 1500

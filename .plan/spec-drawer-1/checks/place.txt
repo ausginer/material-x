@@ -1,0 +1,28 @@
+What moves the reader's place while a sheet is open and after it closes, at 390x844, with the sheet opened by a script on today's button and on today's Pages summary?
+probes/place.ts.txt, 2026-12-31, on the build of ec4be609d. Each number is the page's scroll position.
+
+chromium
+  side opened true at 9000  | wheel on scrim 9600 | wheel past list end 9600 | scrim press: open=false at 9000 focus MX-LINK-ICON-BUTTON Back to top | filter leaves 1 | section at 16772, Tab: A Accessibility on m3.material.io top 88 | Back 9000 | current page link: 0 open=false | Back 9000 | at 1000px: open=false tree in column 120..360 h756 | from the top control: open=true disclosure open=false
+  bottom opened true at 9000  | wheel on scrim 9000 | wheel past list end 9000 | filter leaves 1 | section at 16772, Tab: A Accessibility on m3.material.io top 88 | Back 9000 | current page link: 0 open=false | Back 9000 | at 1000px: open=false tree in column 120..360 h756 | from the top control: open=true disclosure open=false
+ component pages, 390x844, windows high, #playground pages 32 median 2.8 max 5.8
+ component pages, 390x844, windows high, #tokens pages 32 median 7.7 max 33.3
+ component pages, 390x844, windows high, #accessibility pages 32 median 2.6 max 3.1
+ component pages, 390x844, windows high, #variants pages 15 median 2.8 max 4.0
+firefox
+  side opened true at 9000  | wheel on scrim 9600 | wheel past list end 15600 | scrim press: open=false at 9000 focus MX-LINK-ICON-BUTTON Back to top | filter leaves 1 | section at 16683, Tab: A Accessibility on m3.material.io top 88 | Back 9000 | current page link: 0 open=false | Back 9000 | at 1000px: open=false tree in column 120..360 h756 | from the top control: open=true disclosure open=false
+  bottom opened true at 9000  | wheel on scrim 9600 | wheel past list end 15600 | filter leaves 1 | section at 16683, Tab: A Accessibility on m3.material.io top 88 | Back 9000 | current page link: 0 open=false | Back 9000 | at 1000px: open=false tree in column 120..360 h756 | from the top control: open=true disclosure open=false
+webkit
+  side opened true at 9000  | wheel on scrim 9041 | wheel past list end 9600 | scrim press: open=false at 9000 focus MX-LINK-ICON-BUTTON Back to top | filter leaves 1 | section at 16772, Tab: A Accessibility on m3.material.io top 88 | Back 9000 | current page link: 0 open=false | Back 9000 | at 1000px: open=false tree in column 120..360 h756 | from the top control: open=true disclosure open=false
+  bottom opened true at 9000  | wheel on scrim 9000 | wheel past list end 9000 | filter leaves 1 | section at 16772, Tab: A Accessibility on m3.material.io top 88 | Back 9000 | current page link: 0 open=false | Back 9000 | at 1000px: open=false tree in column 120..360 h756 | from the top control: open=true disclosure open=false
+
+The same, with the sheet closed 100 ms after the press on the section and not before the link's own step (probes/closed-late.ts.txt): the next Tab goes on from the opener, to the footer, and the page goes to its end.
+
+chromium
+  side closed after the link: at 20595, Tab: A GitHub
+  bottom closed after the link: at 20595, Tab: A GitHub
+firefox
+  side closed after the link: at 20446, Tab: A GitHub
+  bottom closed after the link: at 20446, Tab: A GitHub
+webkit
+  side closed after the link: at 20595, Tab: A GitHub
+  bottom closed after the link: at 20595, Tab: A GitHub

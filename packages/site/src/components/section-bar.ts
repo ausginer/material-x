@@ -24,6 +24,14 @@
  * scroll as the browser restores them, so the page tells an entry that it has
  * already shown by its state, which a fragment navigation leaves `null`.
  *
+ * An entry whose state has a `place` is one that the reader left by a link of
+ * the page tree's sheet (`repo:RD-294` property 4). Chromium would return to the
+ * section's start there, so the page scrolls to the place itself, also when
+ * the entry is loaded again, and keeps the place current while the reader
+ * scrolls. While such an entry loads, its state has the fragment and its
+ * address doesn't, because WebKit scrolls to the address's fragment as late as
+ * the `load` event.
+ *
  * The tabs show as selected the tab of the section shown (`repo:RD-200`).
  * Before a tab upgrades, its declarative root draws its selection from the
  * snapshot's `marker`, so the script moves the `selected` state there too.
@@ -57,8 +65,33 @@ export function setUpSectionBar(
   // The address names an element that the parser hasn't reached yet.
   let isPending = false;
 
+  const readEntry = () =>
+    history.state as { place?: number; hash?: string } | null;
+  const readPlace = () => readEntry()?.place;
+  const readHash = () => readEntry()?.hash ?? location.hash;
+
+  const keepPlace = (place: number) => {
+    const hash = readHash();
+
+    if (document.readyState === 'complete') {
+      history.replaceState({ place }, '', hash);
+    } else {
+      history.replaceState(
+        { place, hash },
+        '',
+        location.pathname + location.search,
+      );
+    }
+  };
+  const keepCurrentPlace = () => {
+    if (readPlace() !== undefined) {
+      keepPlace(scrollY);
+    }
+  };
+
   const show = () => {
-    const name = location.hash.slice(1);
+    const hash = readHash();
+    const name = hash.slice(1);
     const id = CSS.escape(name);
     // While the page loads, the element may not be parsed yet.
     const section = name
@@ -69,8 +102,8 @@ export function setUpSectionBar(
 
     if (section) {
       current = `#${section.id}`;
-    } else if (hrefs.includes(location.hash)) {
-      current = location.hash;
+    } else if (hrefs.includes(hash)) {
+      current = hash;
     } else if (name && isLoading) {
       current = null;
     }
@@ -119,19 +152,24 @@ export function setUpSectionBar(
   };
   // Shows the section and its tab once the element of the address arrives.
   const parsed = new MutationObserver(() => {
-    if (isPending && document.getElementById(location.hash.slice(1))) {
+    if (isPending && document.getElementById(readHash().slice(1))) {
       show();
     }
   });
 
   const followAddress = () => {
     const isNew = history.state === null;
+    const place = readPlace();
 
     show();
 
     if (isNew) {
       history.replaceState(SHOWN, '');
+      // A new entry takes the mode of the one before it.
+      history.scrollRestoration = 'auto';
       document.getElementById(location.hash.slice(1))?.scrollIntoView();
+    } else if (place !== undefined) {
+      scrollTo(0, place);
     }
   };
 
@@ -146,7 +184,7 @@ export function setUpSectionBar(
 
       event.preventDefault();
 
-      if (location.hash !== href) {
+      if (readHash() !== href) {
         history.pushState(SHOWN, '', href);
         // Back and Forward to this entry leave the page where it is, as a
         // press does. Chromium would scroll to the section instead.
@@ -157,8 +195,12 @@ export function setUpSectionBar(
     });
   });
 
+  const loadedPlace = readPlace();
+
   if (history.state === null) {
     history.replaceState(SHOWN, '');
+  } else if (loadedPlace !== undefined) {
+    keepPlace(loadedPlace);
   }
 
   show();
@@ -173,7 +215,15 @@ export function setUpSectionBar(
       // loads, Chromium and WebKit don't scroll to it.
       show();
 
-      if (!scrollY) {
+      const place = readPlace();
+
+      if (place !== undefined) {
+        // At a reload, Firefox scrolls to the fragment that the address had,
+        // after this event and before the next frame is drawn.
+        requestAnimationFrame(() => {
+          scrollTo(0, place);
+        });
+      } else if (!scrollY) {
         document.getElementById(location.hash.slice(1))?.scrollIntoView();
       }
     },
@@ -181,4 +231,6 @@ export function setUpSectionBar(
   );
   addEventListener('popstate', followAddress);
   addEventListener('hashchange', followAddress);
+  addEventListener('scrollend', keepCurrentPlace);
+  addEventListener('load', keepCurrentPlace);
 }

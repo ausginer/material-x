@@ -3,13 +3,12 @@
  * The spec's page tree (`repo:RD-162` property 4): a filter field, each
  * group of the copy as a disclosure with its count and its pages as links in
  * the index's order, with the current page's sections under its link
- * (`repo:RD-288` property 3), and the files for tools. Below 840px the whole
- * tree is a closed disclosure; from 840px it is a column of its own, which CSS
- * opens and keeps in view, and whose list scrolls under the field.
+ * (`repo:RD-288` property 3), and the files for tools. The list scrolls under
+ * the field, in the column and in the sheet.
  */
 import { url } from '../site.ts';
 import { groupPages, pagePath, readSpecCopy } from './copy.ts';
-import { showCurrentPage } from './show-current-page.ts';
+import PageTree from './PageTree.astro';
 
 type Props = {
   /** The current page's address. */
@@ -22,64 +21,57 @@ const { current, sections } = Astro.props;
 const groups = groupPages((await readSpecCopy()).pages);
 ---
 
-<details class="spec-tree">
-  <summary>Pages</summary>
-  <nav aria-label="Spec pages">
-    <mx-text-field class="tree-filter">
-      <mx-icon slot="lead">filter_list</mx-icon>
-      <span slot="label">Filter pages</span>
-    </mx-text-field>
-    <p class="tree-status" role="status"></p>
-    <div class="tree-list">
-      {groups.map(({ group, title, pages: items }) => (
-        <details
-          class="tree-group"
-          data-group={group}
-          open={items.some(({ address }) => address === current)}
-        >
-          <summary>
-            <span class="tree-group-title">{title}</span>
-            <span class="tree-count">{items.length}</span>
-          </summary>
-          <ul>
-            {items.map(({ address, title: pageTitle }) => (
-              <li>
-                <a
-                  href={url(pagePath(address))}
-                  aria-current={address === current ? 'page' : undefined}
-                >
-                  {pageTitle}
-                </a>
-                {address === current && sections.length > 0 && (
-                  <ul class="tree-sections">
-                    {sections.map((section) => (
-                      <li>
-                        <a href={`#${section.id}`}>{section.title}</a>
-                      </li>
-                    ))}
-                  </ul>
-                )}
-              </li>
-            ))}
-          </ul>
-        </details>
-      ))}
-      <ul class="tree-files">
-        <li>
-          <a href={url('llms.txt')} data-icon="smart_toy">
-            llms.txt
-          </a>
-        </li>
-        <li>
-          <a
-            href={url('material-x/spec/manifest.json')}
-            data-icon="data_object"
-          >
-            manifest.json
-          </a>
-        </li>
-      </ul>
-    </div>
-  </nav>
-</details>
-<script is:inline set:html={`(${showCurrentPage.toString()})()`} />
+<PageTree title="Pages" label="Spec pages">
+  <mx-text-field class="tree-filter">
+    <mx-icon slot="lead">filter_list</mx-icon>
+    <span slot="label">Filter pages</span>
+  </mx-text-field>
+  <p class="tree-status" role="status"></p>
+  <div class="tree-list">
+    {groups.map(({ group, title, pages: items }) => (
+      <details
+        class="tree-group"
+        data-group={group}
+        open={items.some(({ address }) => address === current)}
+      >
+        <summary>
+          <span class="tree-group-title">{title}</span>
+          <span class="tree-count">{items.length}</span>
+        </summary>
+        <ul>
+          {items.map(({ address, title: pageTitle }) => (
+            <li>
+              <a
+                href={url(pagePath(address))}
+                aria-current={address === current ? 'page' : undefined}
+              >
+                {pageTitle}
+              </a>
+              {address === current && sections.length > 0 && (
+                <ul class="tree-sections">
+                  {sections.map((section) => (
+                    <li>
+                      <a href={`#${section.id}`}>{section.title}</a>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </li>
+          ))}
+        </ul>
+      </details>
+    ))}
+    <ul class="tree-files">
+      <li>
+        <a href={url('llms.txt')} data-icon="smart_toy">
+          llms.txt
+        </a>
+      </li>
+      <li>
+        <a href={url('material-x/spec/manifest.json')} data-icon="data_object">
+          manifest.json
+        </a>
+      </li>
+    </ul>
+  </div>
+</PageTree>

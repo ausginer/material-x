@@ -1,0 +1,41 @@
+/** Run: node closed-late.ts <packages/site>. Its question and its output are at the end of ../checks/place.txt. */
+import { createRequire } from 'node:module'; import { pathToFileURL } from 'node:url'; import { readdirSync } from 'node:fs';
+const root=process.argv[2]!;
+const pw=createRequire(root+'/package.json')('playwright');
+const {serveSite}=await import(pathToFileURL(root+'/tests/support/serve.ts').href);
+const s=await serveSite(root+'/dist');
+const entry='/_astro/'+readdirSync(root+'/dist/_astro').find(f=>f.startsWith('components-entry'));
+for(const name of ['chromium','firefox','webkit']){
+ const b=await pw[name].launch(name==='chromium'?{channel:'chromium'}:{});console.log(name);
+ for(const kind of ['side','bottom']){
+  const c=await b.newContext({viewport:{width:390,height:844}});
+  await c.route((u:URL)=>u.protocol.startsWith('http')&&u.hostname!=='127.0.0.1',()=>{});
+  const p=await c.newPage();
+  await p.goto(s.url+'material-x/spec/components/tooltips/',{waitUntil:'domcontentloaded'});
+  await p.waitForFunction(()=>customElements.get('mx-text-field')&&!document.documentElement.hasAttribute('data-fonts'));
+  await p.evaluate(async([e,k]:string[])=>{
+   try{await import(e)}catch{}
+   const w=window as any;const sheet=document.createElement('mx-'+k+'-sheet') as any;sheet.id='t';
+   if(k==='side')sheet.innerHTML='<h2 slot="headline">Pages</h2><mx-icon-button slot="close" color="standard" aria-label="Close"><mx-icon>close</mx-icon></mx-icon-button>';else{sheet.setAttribute('aria-label','Pages');sheet.setAttribute('handle','');}
+   document.querySelector('main')!.append(sheet);
+   const tree=document.querySelector('.spec-tree')!,nav=tree.querySelector('nav')!;
+   const opener=document.querySelector('.to-top')!;
+   const open=(ev:Event)=>{ev.preventDefault();ev.stopImmediatePropagation();if(nav.parentElement!==sheet)sheet.append(nav);if(k==='bottom')sheet.expanded=true;sheet.showModal();nav.querySelector('[aria-current="page"]')!.scrollIntoView({block:'center'});};
+   opener.addEventListener('click',open,{capture:true});tree.querySelector('summary')!.addEventListener('click',open);
+   nav.addEventListener('click',(ev)=>{const a=(ev.target as Element).closest('a');if(!a)return;
+     if(a.closest('.tree-sections'))setTimeout(()=>sheet.close(),(window as any).late?100:0);
+     else if(a.getAttribute('aria-current')==='page'){ev.preventDefault();sheet.close();if(location.hash==='#page-start')history.replaceState(null,'',location.pathname);location.hash='page-start';}});
+   matchMedia('(width >= 840px)').addEventListener('change',(e)=>{if(e.matches){if(sheet.open)sheet.close();tree.append(nav);}});
+  },[entry,kind]);
+  const y=()=>p.evaluate(()=>Math.round(scrollY));const open=()=>p.evaluate(()=>(document.querySelector('#t') as any).open);
+  const act=()=>p.evaluate(()=>{const a=document.activeElement!;return (a.tagName+' '+(a.getAttribute('aria-label')??a.textContent!.trim())).slice(0,40)});
+  const L:string[]=[];
+  await p.evaluate(()=>{(window as any).late=true});
+  await p.evaluate(()=>scrollTo(0,9000));await p.waitForTimeout(500);
+  await p.locator('.to-top a').click();await p.waitForTimeout(600);
+  await p.locator('#t .tree-sections a',{hasText:'Accessibility'}).click();await p.waitForTimeout(700);await p.keyboard.press('Tab');L.push('closed after the link: at '+await y()+', Tab: '+await act());
+  console.log(' ',kind,L.join(' | '));await c.close();
+ }
+ await b.close();
+}
+await s.close();process.exit(0);

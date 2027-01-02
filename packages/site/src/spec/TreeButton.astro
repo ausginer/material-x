@@ -1,0 +1,26 @@
+---
+/**
+ * The round button that opens the page tree under 840px while the tree's
+ * control at the top isn't in view (`repo:RD-294` property 1). It is a link to
+ * the page's start, where that control is, for a page whose scripts haven't run.
+ * It is `hidden`, because a page opens at its top.
+ */
+import { START_ID } from './page-start.ts';
+
+type Props = {
+  /** The name of the tree's control at the top. */
+  title: string;
+};
+
+const { title } = Astro.props;
+---
+
+<mx-link-icon-button
+  class="tree-button"
+  color="elevated"
+  href={`#${START_ID}`}
+  aria-label={title}
+  hidden
+>
+  <mx-icon>list</mx-icon>
+</mx-link-icon-button>

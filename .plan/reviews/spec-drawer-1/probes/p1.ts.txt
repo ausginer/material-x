@@ -1,0 +1,47 @@
+/** The sheet as a dialog, the widths, the movement with a wheel, a key and Back, and reduced motion. Run from packages/site, on a built site: SITE_ENGINE=<engine> node p1.ts. Replace <worktree> first. Its output is in ../checks/readings.txt. */
+import { pathToFileURL } from 'node:url';
+const R='<worktree>/packages/site';
+const { serveSite } = await import(pathToFileURL(R+'/tests/support/serve.ts').href);
+const { launchBrowser, ENGINE } = await import(pathToFileURL(R+'/tests/support/site.ts').href);
+const { openWithImages, scrollPage, settlePage } = await import(pathToFileURL(R+'/tests/support/open-with-images.ts').href);
+const b = await launchBrowser(); const s = await serveSite('<worktree>/packages/site/dist');
+const only = process.env.ONLY?.split(',');
+const out=(n:string,o:any)=>console.log(ENGINE.padEnd(9), n.padEnd(46), typeof o==='string'?o:JSON.stringify(o));
+const SPEC='spec/components/buttons', COMP='components/buttons';
+const BTN='.tree-button a';
+const open=(p:string,w=390,h=844,o:any={})=>openWithImages(b,s,p,w,h,o);
+const y=(p:any)=>p.evaluate(()=>Math.round(scrollY));
+const isOpen=(p:any)=>p.evaluate(()=>(document.querySelector('.tree-sheet') as any)?.open??false);
+const sheet=async(p:any,sel=BTN)=>{await p.locator(sel).click(); await p.waitForFunction(()=>(document.querySelector('.tree-sheet') as any)?.open); await p.waitForTimeout(700);};
+const L=(id:string)=>'.tree-sheet .tree-sections a[href="#'+id+'"]';
+const C=(id:string)=>'.spec-tree .tree-sections a[href="#'+id+'"]';
+const CUR='.tree-sheet a[aria-current="page"]';
+const act=(p:any)=>p.evaluate(()=>{let a:any=document.activeElement;return a===document.body?'body':a.tagName.toLowerCase()+'.'+a.className+' '+(a.getAttribute('aria-label')??a.textContent.trim().slice(0,30));});
+const rec=(p:any)=>p.evaluate(()=>{const T:any[]=(window as any).T=[];(window as any).T0=performance.now();const f=()=>{const v=Math.round(scrollY);if(!T.length||T.at(-1)[1]!==v)T.push([Math.round(performance.now()-(window as any).T0),v]);requestAnimationFrame(f);};f();});
+const T=(p:any)=>p.evaluate(()=>(window as any).T);
+const cases:Record<string,()=>Promise<void>>={
+ async dialog(){ for(const [path,title] of [[SPEC,'Pages'],[COMP,'Components']]){ const p=await open(path); await scrollPage(p,3000); await sheet(p);
+   out('focus at opening',await act(p));
+   const tree=await p.locator('.tree-sheet').ariaSnapshot(); out('aria '+path,'\n'+tree.split('\n').slice(0,14).join('\n'));
+   out('dialog by name',await p.getByRole('dialog',{name:title,exact:true}).count());
+   out('links by the control name',await p.evaluate((t:string)=>1,title));
+   const seen:string[]=[]; for(let i=0;i<6;i++){await p.keyboard.press('Tab'); seen.push(await act(p));} out('Tab from the close button',seen);
+   await p.keyboard.press('Shift+Tab'); out('Shift+Tab',await act(p));
+   await p.keyboard.press('Escape'); await p.waitForTimeout(600); out('Escape: open, focus, y',[await isOpen(p),await act(p),await y(p)]);
+   await p.keyboard.press('Enter'); await p.waitForTimeout(900); out('Enter on the control again',[await isOpen(p),await act(p)]);
+   await p.keyboard.press('Enter'); await p.waitForTimeout(600); out('Enter on Close',[await isOpen(p),await act(p),await y(p)]);
+   await p.context().close(); const q=await open(path); await q.locator('.spec-tree > summary').focus(); await q.keyboard.press('Space'); await q.waitForTimeout(900); out('Space on the summary',[await isOpen(q),await act(q),await y(q)]); await q.keyboard.press('Escape'); await q.waitForTimeout(500); out(' Escape',[await isOpen(q),await act(q)]);
+   out('same-name links', await q.getByRole('link',{name:title,exact:true}).evaluateAll((e:any[])=>e.map(x=>x.href))); await q.context().close(); } },
+ async backOpen(){ for(const [path,link] of [[SPEC,L('accessibility')],[COMP+'#tokens',CUR]]){ const p=await open(path); await scrollPage(p,3000); await sheet(p); await p.locator(link).click(); await p.waitForTimeout(1200); await scrollPage(p,(await y(p))+700>300?(await y(p))+700:900); const at=await y(p); await p.locator(BTN).waitFor(); await sheet(p); const o=await y(p); await p.evaluate(()=>history.back()); await p.waitForTimeout(900); out('Back with the sheet open '+path,{at,o,open:await isOpen(p),y:await y(p),locked:await p.evaluate(()=>document.documentElement.className)}); if(await isOpen(p)){await p.keyboard.press('Escape'); await p.waitForTimeout(600);} out('  then closed',{open:await isOpen(p),y:await y(p),hash:await p.evaluate(()=>location.hash),cls:await p.evaluate(()=>document.documentElement.className)}); await p.context().close(); } },
+ async other(){ const p=await open(SPEC); await scrollPage(p,3000); await sheet(p); await p.locator('.tree-sheet a',{hasText:/^\s*Cards\s*$/}).first().click(); await p.waitForURL(/cards/); await p.waitForTimeout(800); out('to another page',await y(p)); await p.goBack(); await p.waitForTimeout(1500); out('Back to the page',{open:await isOpen(p),y:await y(p),cls:await p.evaluate(()=>document.documentElement.className)}); await p.context().close(); },
+ async mid(){ for(const ms of [30,100,250]){ const p=await open(SPEC,1280,900); await scrollPage(p,0); await p.mouse.move(700,500); await rec(p);
+    await p.evaluate((q:string)=>(document.querySelector(q) as any).click(),C('guidelines')); await p.waitForTimeout(ms); const a=await y(p); await p.mouse.wheel(0,120); await p.waitForTimeout(1500); const top=await p.evaluate(()=>Math.round(document.getElementById('guidelines')!.getBoundingClientRect().top)); out('real wheel after '+ms,{a,end:await y(p),top,T:(await T(p)).map((t:any)=>t.join(':')).join(' ')}); await p.context().close(); } },
+ async key(){ for(const k of ['PageDown','ArrowUp','Tab','Shift']){ const p=await open(SPEC,1280,900); await rec(p); await p.locator(C('guidelines')).click(); await p.waitForTimeout(60); const a=await y(p); await p.keyboard.press(k); await p.waitForTimeout(1200); out('key '+k,{a,end:await y(p),top:await p.evaluate(()=>Math.round(document.getElementById('guidelines')!.getBoundingClientRect().top)),f:await act(p)}); await p.context().close(); } },
+ async time(){ for(const [w,h,far] of [[1280,900,1e9],[1280,900,300],[390,844,1e9]] as const){ const p=await open(SPEC,w,h); if(far===300){ await p.evaluate(()=>{document.getElementById('guidelines')!.scrollIntoView();scrollBy(0,300);}); } else await scrollPage(p,far); const sm=w<840; if(sm) await sheet(p); await rec(p); await p.evaluate((q:string)=>(document.querySelector(q) as any).click(),sm?L('guidelines'):C('guidelines')); await p.waitForTimeout(1200); const t=await T(p); out('time '+w+' '+far,{first:t[1],last:t.at(-1),n:t.length,places:t.map((x:any)=>x[1]).join(' ')}); await p.context().close(); } },
+ async repress(){ const p=await open(SPEC,1280,900); await rec(p); await p.evaluate(async(q:string[])=>{(document.querySelector(q[0]!) as any).click(); await new Promise(r=>setTimeout(r,120)); (document.querySelector(q[1]!) as any).click();},[C('accessibility'),C('specs')]); await p.waitForTimeout(1300); out('second press on the way',{top:await p.evaluate(()=>Math.round(document.getElementById('specs')!.getBoundingClientRect().top)),T:(await T(p)).map((t:any)=>t[1]).join(' '),len:await p.evaluate(()=>history.length)}); await p.goBack(); await p.waitForTimeout(800); out(' Back',await y(p)); await p.goBack(); await p.waitForTimeout(800); out(' Back',await y(p)); await p.context().close(); },
+ async backmid(){ for(const [path,w,h] of [[SPEC,1280,900],[SPEC,390,844],[COMP+'#tokens',390,844]] as const) for(const ms of [20,150,400]){ const p=await open(path,w,h); await scrollPage(p,3000); const sm=w<840; if(sm) await sheet(p); await rec(p); await p.evaluate(async([q,ms]:any)=>{(document.querySelector(q) as any).click(); await new Promise(r=>setTimeout(r,ms)); history.back();},[sm?(path===SPEC?L('accessibility'):CUR):C('accessibility'),ms]); await p.waitForTimeout(1500); const t=await T(p); out('Back after '+ms+' '+path+' '+w,{end:await y(p),hash:await p.evaluate(()=>location.hash),last:t.slice(-3)}); await p.goForward(); await p.waitForTimeout(900); out('  Forward',[await y(p),await p.evaluate(()=>location.hash)]); await p.context().close(); } },
+ async reduced(){ for(const [w,h] of [[390,844],[1280,900]]){ const p=await open(SPEC,w,h,{reducedMotion:'reduce'}); const sm=w<840; if(sm) await sheet(p,'.spec-tree > summary'); await rec(p); await p.evaluate((q:string)=>(document.querySelector(q) as any).click(),sm?L('specs'):C('specs')); await p.waitForTimeout(900); out('reduced '+w,{T:await T(p),sheet:await isOpen(p)}); await p.context().close(); } },
+ async widths(){ for(const w of [320,360,839,840,1280]){ const p=await open(SPEC+'',w,800); await scrollPage(p,4000); const v=await p.evaluate(()=>({btn:document.querySelector('.tree-button')!.shadowRoot!.querySelector('a')!.checkVisibility(),sum:document.querySelector('.spec-tree > summary')!.checkVisibility(),list:document.querySelector('.tree-list')!.checkVisibility(),over:document.documentElement.scrollWidth-innerWidth})); let sh:any; if(w<840){await sheet(p); sh=await p.evaluate(()=>{const r=document.querySelector('.tree-sheet')!.shadowRoot!.querySelector('dialog')!.getBoundingClientRect();return [r.left,r.width,r.height];});} out('width '+w,{...v,sh}); await p.context().close(); } },
+};
+for(const [n,f] of Object.entries(cases)) if(!only||only.includes(n)) try{await f();}catch(e){console.log(ENGINE,n,'FAILED',String(e).slice(0,400));}
+await b.close(); await s.close(); process.exit(0);

@@ -310,7 +310,7 @@
 /*
  * A spec page's columns by window size class, chosen by CSS before any
  * script runs (`repo:RD-162` property 7): one column under 840px, with the
- * tree as a closed disclosure above the article and the side column after
+ * tree's closed disclosure above the article and the side column after
  * it; the tree beside the article from 840px; and the side column beside it
  * from 1600px, Material's extra-large class.
  */
@@ -341,7 +341,7 @@
   /*
    * The tree is a column of its own: its disclosure's content always shows, and
    * it stays where the page's content starts, under the top app bar and `main`'s
-   * padding. It ends inside the window, and its list scrolls under the field.
+   * padding. It ends inside the window, and its list scrolls.
    */
   .spec-tree {
     --tree-start: calc(var(--site-top-bar-height) + 24px);
@@ -349,32 +349,8 @@
     position: sticky;
     inset-block-start: var(--tree-start);
 
-    > nav {
-      display: flex;
-      flex-direction: column;
+    .page-tree {
       max-block-size: calc(100dvh - var(--tree-start));
-    }
-
-    .tree-filter {
-      flex: none;
-      margin-block-start: 0;
-    }
-
-    .tree-list {
-      min-block-size: 0;
-      overflow-y: auto;
-      overscroll-behavior: contain;
-      /*
-       * The height of an item: Firefox doesn't scroll to a focused link that is
-       * partly in view.
-       */
-      scroll-padding-block: 40px;
-      scrollbar-width: thin;
-    }
-
-    /* The list clips what is outside it, so the indicator is inside the link. */
-    .tree-list :is(a, summary):focus-visible {
-      outline-offset: -3px;
     }
   }
 
@@ -439,13 +415,38 @@
 
 /* The page tree */
 
-.spec-tree {
-  > summary {
-    padding: 12px 16px;
-    border-radius: 28px;
-    background-color: var(--md-sys-color-surface-container);
-    font-weight: var(--md-sys-typescale-title-small-weight);
-    cursor: default;
+.spec-tree > summary {
+  padding: 12px 16px;
+  border-radius: 28px;
+  background-color: var(--md-sys-color-surface-container);
+  font-weight: var(--md-sys-typescale-title-small-weight);
+  cursor: default;
+}
+
+/* The tree is the same in its column and in the sheet. */
+.page-tree {
+  display: flex;
+  flex-direction: column;
+
+  .tree-filter {
+    flex: none;
+  }
+
+  .tree-list {
+    min-block-size: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    /*
+     * The height of an item: Firefox doesn't scroll to a focused link that is
+     * partly in view.
+     */
+    scroll-padding-block: 40px;
+    scrollbar-width: thin;
+  }
+
+  /* The list clips what is outside it, so the indicator is inside the link. */
+  .tree-list :is(a, summary):focus-visible {
+    outline-offset: -3px;
   }
 
   ul {
@@ -511,7 +512,7 @@
 
 .tree-filter {
   inline-size: 100%;
-  margin-block: 16px 8px;
+  margin-block: 0 8px;
 }
 
 .tree-status {
@@ -552,57 +553,98 @@
 }
 
 /*
- * The button to the top, under 840px, where the tree is a closed disclosure
- * above the article. The page's script shows it while the disclosure isn't in
- * view, and without scripts it is always shown.
+ * The sheet that holds the tree under 840px. Some of the page stays in view
+ * beside it, except in the narrowest windows, which it fills. The tree is as high
+ * as the sheet's content, so the list scrolls and the field stays.
  */
-.to-top {
+.tree-sheet {
+  --md-side-sheet-container-width: clamp(272px, 100vw - 48px, 320px);
+
+  .page-tree {
+    block-size: 100%;
+  }
+}
+
+/* The page stays in its place while the sheet is open. */
+.scroll-locked {
+  overflow: hidden;
+}
+
+/*
+ * A page whose scrollbar took room keeps that room, so that no line wraps anew.
+ * Without such a scrollbar, Chromium would still reserve the room.
+ */
+.scrollbar-room {
+  scrollbar-gutter: stable;
+}
+
+/*
+ * The round button that opens the tree, under 840px. The page's script shows it
+ * while the tree's control above the article isn't in view, and without scripts
+ * it is always shown.
+ */
+.tree-button {
   display: none;
 }
 
 @media screen and (width < 840px) {
-  .to-top:not([hidden]) {
+  .tree-button:not([hidden]) {
     display: contents;
   }
 }
 
 @media screen and (width < 840px) and (scripting: none) {
-  .to-top {
+  .tree-button {
     display: contents;
   }
 }
 
 @media (width < 840px) {
-  .spec-page {
+  :is(.spec-page, .component-page) {
     /* The button's end, above the navigation bar where there is one. */
-    --to-top-end: 16px;
+    --tree-button-end: 16px;
   }
 
-  .to-top::part(impl) {
+  .tree-button::part(impl) {
     position: fixed;
-    inset-block-end: var(--to-top-end);
+    inset-block-end: var(--tree-button-end);
     inset-inline-end: 16px;
     z-index: 1;
   }
 
+  /* Open in place, the tree is as long as its list, and the page scrolls. */
   .spec-tree {
     margin-block-end: 16px;
+
+    /* A flex box has no marker, which would tell of a tree that opens in place. */
+    > summary {
+      display: flex;
+      align-items: center;
+    }
+
+    .tree-filter {
+      margin-block-start: 16px;
+    }
+
+    .tree-list {
+      overflow: visible;
+    }
   }
 
   /* A message lies above the button's 40px, and 16px from it. */
-  .spec-page > .copy-status::part(impl) {
-    inset-block-end: calc(var(--to-top-end) + 56px);
+  :is(.spec-page, .component-page) .copy-status::part(impl) {
+    inset-block-end: calc(var(--tree-button-end) + 56px);
   }
 
   /* At the page's end, the button lies in this room, and covers no link. */
-  .spec-page + footer {
+  :is(.spec-page, .component-page) + footer {
     margin-block-end: 72px;
   }
 }
 
 @media (width < 600px) {
-  .spec-page {
-    --to-top-end: calc(var(--site-navigation-bar-height) + 16px);
+  :is(.spec-page, .component-page) {
+    --tree-button-end: calc(var(--site-navigation-bar-height) + 16px);
   }
 }
 

@@ -1,0 +1,19 @@
+The rows of tests/rows/tree-sheet.node.test.ts in Firefox and WebKit, on a fresh build of bc8b7030d, 2027-01-02, by the architect.
+MX_TEST_ENGINES=firefox,webkit just test tests/rows/tree-sheet.node.test.ts, on a busy machine.
+The lines are those of the failures, from the run's output.
+
+ FAIL  |rows/firefox| tests/rows/tree-sheet.node.test.ts:989 > A link of the sheet that stays on the page (repo:RD-294) > on a component page, in Tokens, opened at its address > should be at the reader's last place after Back and a reload
+AssertionError: expected [ 1128, 'tokens', '#tokens' ] to deeply equal [ 1528, 'tokens', '#tokens' ]
+ FAIL  |rows/firefox| tests/rows/tree-sheet.node.test.ts:989 > A link of the sheet that stays on the page (repo:RD-294) > on a component page, in Tokens, opened at its address > should be at the reader's last place after Back and a return from another page
+AssertionError: expected [ 1527.5, 'tokens', '#tokens' ] to deeply equal [ 1528, 'tokens', '#tokens' ]
+ FAIL  |rows/firefox| tests/rows/tree-sheet.node.test.ts:989 > A link of the sheet that stays on the page (repo:RD-294) > on a component page, in Tokens, reached by its tab > should be at the reader's last place after Back and a reload
+AssertionError: expected [ 1128, 'tokens', '#tokens' ] to deeply equal [ 1178, 'tokens', '#tokens' ]
+ FAIL  |rows/webkit| tests/rows/tree-sheet.node.test.ts:989 > A link of the sheet that stays on the page (repo:RD-294) > on a component page, in Tokens, opened at its address > should be at the reader's last place after Back and a reload
+AssertionError: expected [ 1120, 'tokens', '#tokens' ] to deeply equal [ 1520, 'tokens', '#tokens' ]
+ FAIL  |rows/webkit| tests/rows/tree-sheet.node.test.ts:989 > A link of the sheet that stays on the page (repo:RD-294) > on a component page, in Tokens, opened at its address > should be at the reader's last place after Back and a return from another page
+AssertionError: expected 1 to be +0 // Object.is equality
+ FAIL  |rows/webkit| tests/rows/tree-sheet.node.test.ts:989 > A link of the sheet that stays on the page (repo:RD-294) > on a component page, in Tokens, reached by its tab > should be at the reader's last place after Back and a reload
+ FAIL  |rows/webkit| tests/rows/tree-sheet.node.test.ts:989 > A link of the sheet that stays on the page (repo:RD-294) > on a component page, in Tokens, reached by its tab > should be at the reader's last place after Back and a return from another page
+AssertionError: expected [ 1120, 'tokens', '#tokens' ] to deeply equal [ 1169, 'tokens', '#tokens' ]
+ Test Files  2 failed (2)
+      Tests  7 failed | 119 passed | 2 skipped (128)

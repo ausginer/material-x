@@ -1,0 +1,35 @@
+---
+/**
+ * The page tree of a spec page and of a component page. Below 840px it is a
+ * closed disclosure above the article, whose press opens the tree in a side
+ * sheet (`repo:RD-294`), and in place while the page's scripts haven't run. From
+ * 840px it is a column of its own, which CSS opens and keeps in view, and whose
+ * list scrolls. `TreeButton.astro` is its second control.
+ */
+import { START_ID } from './page-start.ts';
+import { showCurrentPage } from './show-current-page.ts';
+
+type Props = {
+  /** The name of the control, and of the sheet. */
+  title: string;
+  /** The name of the navigation landmark. */
+  label: string;
+  class?: string;
+};
+
+const { title, label, class: className } = Astro.props;
+---
+
+{/* The page's start stands before the tree, because Tab skips the tree's
+summary after a link to the tree in Firefox and WebKit. */}
+<span id={START_ID} class="page-start"></span>
+<details class:list={['spec-tree', className]}>
+  <summary>
+    <span data-icon="list" aria-hidden="true"></span>
+    {title}
+  </summary>
+  <nav class="page-tree" aria-label={label}>
+    <slot />
+  </nav>
+</details>
+<script is:inline set:html={`(${showCurrentPage.toString()})()`} />

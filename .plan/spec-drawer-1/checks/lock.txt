@@ -1,0 +1,12 @@
+Does the page keep its place under an open sheet when the root has overflow: hidden meanwhile? At 390x844.
+probes/lock.ts.txt, 2026-12-31, on the build of ec4be609d.
+
+chromium
+  side opened true at 9000 | wheel on scrim 9000 | wheel past list end 9000 | End, Page Down 9000 | article width change 0 | Escape 9000 | section at 16772 | Back 9000
+  bottom opened true at 9000 | wheel on scrim 9000 | wheel past list end 9000 | End, Page Down 9000 | article width change 0 | Escape 9000 | section at 16772 | Back 9000
+firefox
+  side opened true at 9000 | wheel on scrim 9000 | wheel past list end 9000 | End, Page Down 9000 | article width change 0 | Escape 9000 | section at 16683 | Back 9000
+  bottom opened true at 9000 | wheel on scrim 9000 | wheel past list end 9000 | End, Page Down 9000 | article width change 0 | Escape 9000 | section at 16683 | Back 9000
+webkit
+  side opened true at 9000 | wheel on scrim 9000 | wheel past list end 9000 | End, Page Down 9000 | article width change 0 | Escape 9000 | section at 16772 | Back 9000
+  bottom opened true at 9000 | wheel on scrim 9000 | wheel past list end 9000 | End, Page Down 9000 | article width change 0 | Escape 9000 | section at 16772 | Back 9000

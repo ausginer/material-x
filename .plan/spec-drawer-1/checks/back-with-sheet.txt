@@ -1,0 +1,59 @@
+Where does Back lead after a press on a link in the sheet, when the address names a section, at 390x844?
+probes/back-with-sheet.ts.txt, 2027-01-01, on the build of this branch with main at 3afb54109. Each position is scrollY, the address's
+fragment and, on a component page, the section that is shown. Back is right when it gives the position after "read on to".
+
+"link alone": the page does nothing but close the sheet and follow the link. "fragment taken": the step that the reader leaves first loses
+its fragment, as to-top.ts does on main. "place kept": that step keeps its address, has the place in its state and the browser's own
+restoration off, and the page scrolls there on popstate. On a component page the probe adds the page's start, which has none yet.
+
+In WebKit's first line the page went back to the section's start before the press, so that line says nothing on the link alone. WebKit's
+third pair differs for the link alone from .plan/reviews/spec-navigation-1/checks/recheck-back.txt, which has the place of the press there.
+
+chromium 158.0.8127.18
+  spec, at #specs, to Accessibility          link alone      read on to 5487#specs | press 51584#accessibility | Back 3987#specs
+  spec, at #specs, to Accessibility          fragment taken  read on to 5487#specs | press 51584#accessibility | Back 5487
+  spec, at #specs, to Specs again            link alone      read on to 5487#specs | press 3987#specs | Back 0
+  spec, at #specs, to Specs again            fragment taken  read on to 5487#specs | press 3987#specs | Back 5487
+  spec, at #specs, to the page               link alone      read on to 5487#specs | press 0#page-start | Back 3987#specs
+  spec, at #specs, to the page               fragment taken  read on to 5487#specs | press 0#page-start | Back 5487
+  component, no fragment, to the page        link alone      read on to 1500 (playground) | press 0#page-start (playground) | Back 1500 (playground)
+  component, no fragment, to the page        fragment taken  read on to 1500 (playground) | press 0#page-start (playground) | Back 1500 (playground)
+  component, no fragment, to the page        place kept      read on to 1500 (playground) | press 0#page-start (playground) | Back 1500 (playground)
+  component, opened at #tokens, to the page  link alone      read on to 2611#tokens (tokens) | press 0#page-start (playground) | Back 1111#tokens (tokens)
+  component, opened at #tokens, to the page  fragment taken  read on to 2611#tokens (tokens) | press 0#page-start (playground) | Back 1532 (playground)
+  component, opened at #tokens, to the page  place kept      read on to 2611#tokens (tokens) | press 0#page-start (playground) | Back 2611#tokens (tokens)
+  component, Tokens pressed, to the page     link alone      read on to 2261#tokens (tokens) | press 0#page-start (playground) | Back 0#tokens (tokens)
+  component, Tokens pressed, to the page     fragment taken  read on to 2261#tokens (tokens) | press 0#page-start (playground) | Back 0 (playground)
+  component, Tokens pressed, to the page     place kept      read on to 2261#tokens (tokens) | press 0#page-start (playground) | Back 2261#tokens (tokens)
+firefox 159.0
+  spec, at #specs, to Accessibility          link alone      read on to 5403#specs | press 51503#accessibility | Back 5403#specs
+  spec, at #specs, to Accessibility          fragment taken  read on to 5403#specs | press 51503#accessibility | Back 5403
+  spec, at #specs, to Specs again            link alone      read on to 5403#specs | press 3903#specs | Back 3903#specs
+  spec, at #specs, to Specs again            fragment taken  read on to 5403#specs | press 3903#specs | Back 5403
+  spec, at #specs, to the page               link alone      read on to 5403#specs | press 0#page-start | Back 5403#specs
+  spec, at #specs, to the page               fragment taken  read on to 5403#specs | press 0#page-start | Back 5403
+  component, no fragment, to the page        link alone      read on to 1500 (playground) | press 0#page-start (playground) | Back 1500 (playground)
+  component, no fragment, to the page        fragment taken  read on to 1500 (playground) | press 0#page-start (playground) | Back 1500 (playground)
+  component, no fragment, to the page        place kept      read on to 1500 (playground) | press 0#page-start (playground) | Back 1500 (playground)
+  component, opened at #tokens, to the page  link alone      read on to 2629#tokens (tokens) | press 0#page-start (playground) | Back 2629#tokens (tokens)
+  component, opened at #tokens, to the page  fragment taken  read on to 2629#tokens (tokens) | press 0#page-start (playground) | Back 1550 (playground)
+  component, opened at #tokens, to the page  place kept      read on to 2629#tokens (tokens) | press 0#page-start (playground) | Back 2629#tokens (tokens)
+  component, Tokens pressed, to the page     link alone      read on to 2278#tokens (tokens) | press 0#page-start (playground) | Back 0#tokens (tokens)
+  component, Tokens pressed, to the page     fragment taken  read on to 2278#tokens (tokens) | press 0#page-start (playground) | Back 0 (playground)
+  component, Tokens pressed, to the page     place kept      read on to 2278#tokens (tokens) | press 0#page-start (playground) | Back 2278#tokens (tokens)
+webkit 27.2
+  spec, at #specs, to Accessibility          link alone      read on to 3987#specs | press 51585#accessibility | Back 3987#specs
+  spec, at #specs, to Accessibility          fragment taken  read on to 5487#specs | press 51585#accessibility | Back 5487
+  spec, at #specs, to Specs again            link alone      read on to 5487#specs | press 3987#specs | Back 0
+  spec, at #specs, to Specs again            fragment taken  read on to 5487#specs | press 3987#specs | Back 5487
+  spec, at #specs, to the page               link alone      read on to 5487#specs | press 0#page-start | Back 3987#specs
+  spec, at #specs, to the page               fragment taken  read on to 5487#specs | press 0#page-start | Back 5487
+  component, no fragment, to the page        link alone      read on to 1500 (playground) | press 0#page-start (playground) | Back 1500 (playground)
+  component, no fragment, to the page        fragment taken  read on to 1500 (playground) | press 0#page-start (playground) | Back 1500 (playground)
+  component, no fragment, to the page        place kept      read on to 1500 (playground) | press 0#page-start (playground) | Back 1500 (playground)
+  component, opened at #tokens, to the page  link alone      read on to 2620#tokens (tokens) | press 0#page-start (playground) | Back 2620#tokens (tokens)
+  component, opened at #tokens, to the page  fragment taken  read on to 2620#tokens (tokens) | press 0#page-start (playground) | Back 1541 (playground)
+  component, opened at #tokens, to the page  place kept      read on to 2620#tokens (tokens) | press 0#page-start (playground) | Back 2620#tokens (tokens)
+  component, Tokens pressed, to the page     link alone      read on to 2270#tokens (tokens) | press 0#page-start (playground) | Back 0#tokens (tokens)
+  component, Tokens pressed, to the page     fragment taken  read on to 2270#tokens (tokens) | press 0#page-start (playground) | Back 0 (playground)
+  component, Tokens pressed, to the page     place kept      read on to 2270#tokens (tokens) | press 0#page-start (playground) | Back 2270#tokens (tokens)

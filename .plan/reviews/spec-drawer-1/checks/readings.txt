@@ -1,0 +1,340 @@
+The readings of the feature proof on the build of dd1dae8d6, 2027-01-02, on a machine that other sessions used at the same time.
+
+## p1: the dialog, the widths and the movement
+"Back with the sheet open": "at" is the place before, "y" the place after. "real wheel": "a" is the place before the turn of 120px. "T" is time:place.
+
+chromium  focus at opening                               mx-icon-button. Close
+chromium  aria spec/components/buttons                   
+- dialog "Pages":
+  - heading "Pages" [level=2]
+  - button "Close"
+  - navigation "Spec pages":
+    - textbox "Filter pages":
+      - /placeholder: ""
+    - text: Filter pages
+    - status
+    - group:
+      - text: Components 37
+      - list:
+        - listitem:
+          - link "Components":
+            - /url: /material-x/spec/components/
+chromium  dialog by name                                 1
+chromium  links by the control name                      1
+chromium  Tab from the close button                      ["mx-text-field.tree-filter filter_listFilter pages","summary. Components37","a. Components","a. All buttons","a. App bars","a. Badges"]
+chromium  Shift+Tab                                      a. App bars
+chromium  Escape: open, focus, y                         [false,"mx-link-icon-button.tree-button Pages",3000]
+chromium  Enter on the control again                     [true,"mx-icon-button. Close"]
+chromium  Enter on Close                                 [false,"mx-link-icon-button.tree-button Pages",3000]
+chromium  Space on the summary                           [true,"mx-icon-button. Close",0]
+chromium   Escape                                        [false,"summary. Pages"]
+chromium  same-name links                                []
+chromium  focus at opening                               mx-icon-button. Close
+chromium  aria components/buttons                        
+- dialog "Components":
+  - heading "Components" [level=2]
+  - button "Close"
+  - navigation "Component pages":
+    - group:
+      - text: Actions 8
+      - list:
+        - listitem:
+          - link "Button groups":
+            - /url: /material-x/components/button-groups/
+        - listitem:
+          - link "Buttons":
+            - /url: /material-x/components/buttons/
+        - listitem:
+chromium  dialog by name                                 1
+chromium  links by the control name                      1
+chromium  Tab from the close button                      ["summary. Actions8","a. Button groups","a. Buttons","a. Extended FABs","a. FAB menu","a. Floating action buttons (FABs)"]
+chromium  Shift+Tab                                      a. FAB menu
+chromium  Escape: open, focus, y                         [false,"mx-link-icon-button.tree-button Components",1604]
+chromium  Enter on the control again                     [true,"mx-icon-button. Close"]
+chromium  Enter on Close                                 [false,"mx-link-icon-button.tree-button Components",1604]
+chromium  Space on the summary                           [true,"mx-icon-button. Close",0]
+chromium   Escape                                        [false,"summary. Components"]
+chromium  same-name links                                ["http://127.0.0.1:41159/material-x/components/","http://127.0.0.1:41159/material-x/components/"]
+chromium  Back with the sheet open spec/components/buttons {"at":52284,"o":52284,"open":true,"y":3000,"locked":"scroll-locked"}
+chromium    then closed                                  {"open":false,"y":3000,"hash":"","cls":""}
+chromium  Back with the sheet open components/buttons#tokens {"at":700,"o":700,"open":true,"y":3000,"locked":"scroll-locked"}
+chromium    then closed                                  {"open":false,"y":3000,"hash":"#tokens","cls":""}
+chromium  to another page                                0
+chromium  Back to the page                               {"open":false,"y":3000,"cls":""}
+chromium  real wheel after 30                            {"a":31321,"end":32206,"top":-56,"T":"1:0 57:30286 335:31321 431:31818 545:31988 607:32075 634:32086 743:32206"}
+chromium  real wheel after 100                           {"a":31967,"end":32206,"top":-56,"T":"10:0 74:30286 238:31492 311:31682 382:31855 439:31967 493:32049 526:32068 551:32083 572:32086 605:32206"}
+chromium  real wheel after 250                           {"a":31944,"end":32203,"top":-53,"T":"15:0 34:30286 154:30933 183:31321 263:31626 327:31778 379:31944 431:32007 472:32060 487:32075 580:32203"}
+chromium  key PageDown                                   {"a":31944,"end":31988,"top":162,"f":"body"}
+chromium  key ArrowUp                                    {"a":32060,"end":32086,"top":64,"f":"body"}
+chromium  key Tab                                        {"a":32007,"end":32049,"top":101,"f":"a.official-tab Guidelines on m3.material.io"}
+chromium  key Shift                                      {"a":32068,"end":32083,"top":67,"f":"body"}
+chromium  time 1280 1000000000                           {"first":[37,33886],"last":[538,32086],"n":14,"places":"47480 33886 33083 32546 32317 32228 32184 32149 32104 32097 32092 32089 32087 32086"}
+chromium  time 1280 300                                  {"first":[270,32153],"last":[639,32086],"n":10,"places":"32386 32153 32131 32119 32110 32102 32094 32089 32087 32086"}
+chromium  time 390 1000000000                            {"first":[591,32554],"last":[780,30866],"n":3,"places":"54545 32554 30866"}
+chromium  second press on the way                        {"top":64,"T":"0 43885 44325 44815 4548 3619 3342 3152 3016 2917 2867 2846 2827 2811 2797 2785 2774 2766 2759 2754 2751 2749 2748","len":4}
+chromium   Back                                          45685
+chromium   Back                                          0
+chromium  Back after 20 spec/components/buttons 1280     {"end":3000,"hash":"","last":[[34,3000],[117,43885],[186,3000]]}
+chromium    Forward                                      [43885,"#accessibility"]
+chromium  Back after 150 spec/components/buttons 1280    {"end":3000,"hash":"","last":[[80,43885],[298,45092],[363,3000]]}
+chromium    Forward                                      [45417,"#accessibility"]
+chromium  Back after 400 spec/components/buttons 1280    {"end":3000,"hash":"","last":[[448,45648],[461,45659],[476,3000]]}
+chromium    Forward                                      [45667,"#accessibility"]
+chromium  Back after 20 spec/components/buttons 390      {"end":3000,"hash":"","last":[[227,49896],[257,51333],[311,3000]]}
+chromium    Forward                                      [51367,"#accessibility"]
+chromium  Back after 150 spec/components/buttons 390     {"end":3000,"hash":"","last":[[299,51367],[310,51398],[367,3000]]}
+chromium    Forward                                      [51426,"#accessibility"]
+chromium  Back after 400 spec/components/buttons 390     {"end":3000,"hash":"","last":[[534,51573],[571,51584],[707,3000]]}
+chromium    Forward                                      [51584,"#accessibility"]
+chromium  Back after 20 components/buttons#tokens 390    {"end":3000,"hash":"#tokens","last":[[0,3000],[228,1604],[402,3000]]}
+chromium    Forward                                      [217,"#page-start"]
+chromium  Back after 150 components/buttons#tokens 390   {"end":3000,"hash":"#tokens","last":[[407,46],[418,34],[558,3000]]}
+chromium    Forward                                      [25,"#page-start"]
+chromium  Back after 400 components/buttons#tokens 390   {"end":3000,"hash":"#tokens","last":[[524,1],[562,0],[993,3000]]}
+chromium    Forward                                      [0,"#page-start"]
+chromium  reduced 390                                    {"T":[[0,0],[211,3987]],"sheet":false}
+chromium  reduced 1280                                   {"T":[[1,0],[17,2748]],"sheet":false}
+chromium  width 320                                      {"btn":true,"sum":true,"list":false,"over":0,"sh":[48,272,800]}
+chromium  width 360                                      {"btn":true,"sum":true,"list":false,"over":0,"sh":[48,312,800]}
+chromium  width 839                                      {"btn":true,"sum":true,"list":false,"over":0,"sh":[519,320,800]}
+chromium  width 840                                      {"btn":false,"sum":false,"list":true,"over":0}
+chromium  width 1280                                     {"btn":false,"sum":false,"list":true,"over":0}
+
+firefox   focus at opening                               mx-icon-button. Close
+firefox   aria spec/components/buttons                   
+- dialog "Pages":
+  - heading "Pages" [level=2]
+  - button "Close"
+  - navigation "Spec pages":
+    - textbox "Filter pages":
+      - /placeholder: ""
+    - text: Filter pages
+    - status
+    - group:
+      - text: Components 37
+      - list:
+        - listitem:
+          - link "Components":
+            - /url: /material-x/spec/components/
+firefox   dialog by name                                 1
+firefox   links by the control name                      1
+firefox   Tab from the close button                      ["mx-text-field.tree-filter filter_listFilter pages","div.tree-list Components37ComponentsAll butt","summary. Components37","a. Components","a. All buttons","a. App bars"]
+firefox   Shift+Tab                                      a. All buttons
+firefox   Escape: open, focus, y                         [false,"mx-link-icon-button.tree-button Pages",3000]
+firefox   Enter on the control again                     [true,"mx-icon-button. Close"]
+firefox   Enter on Close                                 [false,"mx-link-icon-button.tree-button Pages",3000]
+firefox   Space on the summary                           [true,"mx-icon-button. Close",0]
+firefox    Escape                                        [false,"summary. Pages"]
+firefox   same-name links                                []
+firefox   focus at opening                               mx-icon-button. Close
+firefox   aria components/buttons                        
+- dialog "Components":
+  - heading "Components" [level=2]
+  - button "Close"
+  - navigation "Component pages":
+    - group:
+      - text: Actions 8
+      - list:
+        - listitem:
+          - link "Button groups":
+            - /url: /material-x/components/button-groups/
+        - listitem:
+          - link "Buttons":
+            - /url: /material-x/components/buttons/
+        - listitem:
+firefox   dialog by name                                 1
+firefox   links by the control name                      1
+firefox   Tab from the close button                      ["summary. Actions8","a. Button groups","a. Buttons","a. Extended FABs","a. FAB menu","a. Floating action buttons (FABs)"]
+firefox   Shift+Tab                                      a. FAB menu
+firefox   Escape: open, focus, y                         [false,"mx-link-icon-button.tree-button Components",1621]
+firefox   Enter on the control again                     [true,"mx-icon-button. Close"]
+firefox   Enter on Close                                 [false,"mx-link-icon-button.tree-button Components",1621]
+firefox   Space on the summary                           [true,"mx-icon-button. Close",0]
+firefox    Escape                                        [false,"summary. Components"]
+firefox   same-name links                                ["http://127.0.0.1:35833/material-x/components/","http://127.0.0.1:35833/material-x/components/"]
+firefox   Back with the sheet open spec/components/buttons {"at":52202,"o":52202,"open":true,"y":3000,"locked":"scroll-locked"}
+firefox     then closed                                  {"open":false,"y":3000,"hash":"","cls":""}
+firefox   Back with the sheet open components/buttons#tokens {"at":700,"o":700,"open":true,"y":3000,"locked":"scroll-locked"}
+firefox     then closed                                  {"open":false,"y":3000,"hash":"#tokens","cls":""}
+firefox   to another page                                0
+firefox   Back to the page                               {"open":false,"y":3000,"cls":""}
+firefox   real wheel after 30                            {"a":31741,"end":32197,"top":-38,"T":"0:0 16:30295 211:30943 448:31741 559:32077 612:32197"}
+firefox   real wheel after 100                           {"a":31742,"end":32215,"top":-55,"T":"0:0 28:30295 135:30735 190:31422 220:31691 272:31742 318:31864 374:31953 447:32016 515:32069 569:32095 619:32215"}
+firefox   real wheel after 250                           {"a":32033,"end":32213,"top":-53,"T":"0:0 11:30295 78:30742 137:31228 215:31500 274:31743 294:31865 349:31954 365:31998 411:32033 449:32069 494:32084 524:32093 601:32213"}
+firefox   key PageDown                                   {"a":31927,"end":32827,"top":-667,"f":"body"}
+firefox   key ArrowUp                                    {"a":31573,"end":31890,"top":269,"f":"body"}
+firefox   key Tab                                        {"a":31740,"end":31897,"top":263,"f":"a.official-tab Guidelines on m3.material.io"}
+firefox   key Shift                                      {"a":31632,"end":31927,"top":233,"f":"body"}
+firefox   time 1280 1000000000                           {"first":[27,33895],"last":[528,32095],"n":15,"places":"47488 33895 33247 32770 32556 32501 32327 32239 32175 32144 32113 32107 32102 32098 32095"}
+firefox   time 1280 300                                  {"first":[236,32240],"last":[623,32095],"n":21,"places":"32395 32240 32194 32172 32154 32147 32134 32128 32123 32119 32115 32112 32109 32106 32104 32102 32100 32098 32097 32096 32095"}
+firefox   time 390 1000000000                            {"first":[170,32470],"last":[678,30782],"n":13,"places":"54403 32470 32058 31274 31161 30893 30857 30817 30799 30788 30784 30783 30782"}
+firefox   second press on the way                        {"top":64,"T":"0 43897 4557 4112 3623 3427 3280 3109 3064 2988 2898 2876 2836 2820 2794 2775 2769 2764 2760 2758 2757","len":3}
+firefox    Back                                          44545
+firefox    Back                                          0
+firefox   Back after 20 spec/components/buttons 1280     {"end":3000,"hash":"","last":[[0,3000],[45,43897],[171,3000]]}
+firefox     Forward                                      [44541,"#accessibility"]
+firefox   Back after 150 spec/components/buttons 1280    {"end":3000,"hash":"","last":[[148,44544],[183,45022],[275,3000]]}
+firefox     Forward                                      [45173,"#accessibility"]
+firefox   Back after 400 spec/components/buttons 1280    {"end":3000,"hash":"","last":[[413,45648],[432,45660],[446,3000]]}
+firefox     Forward                                      [45670,"#accessibility"]
+firefox   Back after 20 spec/components/buttons 390      {"end":3000,"hash":"","last":[[0,3000],[120,49814],[213,3000]]}
+firefox     Forward                                      [50220,"#accessibility"]
+firefox   Back after 150 spec/components/buttons 390     {"end":3000,"hash":"","last":[[307,50946],[349,51123],[409,3000]]}
+firefox     Forward                                      [51251,"#accessibility"]
+firefox   Back after 400 spec/components/buttons 390     {"end":3000,"hash":"","last":[[479,51412],[490,51457],[609,3000]]}
+firefox     Forward                                      [51468,"#accessibility"]
+firefox   Back after 20 components/buttons#tokens 390    {"end":3000,"hash":"#tokens","last":[[0,3000],[101,1621],[244,3000]]}
+firefox     Forward                                      [1621,"#page-start"]
+firefox   Back after 150 components/buttons#tokens 390   {"end":3000,"hash":"#tokens","last":[[70,1621],[232,1276],[334,3000]]}
+firefox     Forward                                      [1276,"#page-start"]
+firefox   Back after 400 components/buttons#tokens 390   {"end":3000,"hash":"#tokens","last":[[497,74],[531,58],[632,3000]]}
+firefox     Forward                                      [34,"#page-start"]
+firefox   reduced 390                                    {"T":[[0,0],[123,3902]],"sheet":false}
+firefox   reduced 1280                                   {"T":[[0,0],[24,2757]],"sheet":false}
+firefox   width 320                                      {"btn":true,"sum":true,"list":false,"over":0,"sh":[48,272,800]}
+firefox   width 360                                      {"btn":true,"sum":true,"list":false,"over":0,"sh":[48,312,800]}
+firefox   width 839                                      {"btn":true,"sum":true,"list":false,"over":0,"sh":[519,320,800]}
+firefox   width 840                                      {"btn":false,"sum":false,"list":true,"over":0}
+firefox   width 1280                                     {"btn":false,"sum":false,"list":true,"over":0}
+
+webkit    focus at opening                               mx-icon-button. Close
+webkit    aria spec/components/buttons                   
+- dialog "Pages":
+  - heading "Pages" [level=2]
+  - button "Close"
+  - navigation "Spec pages":
+    - textbox "Filter pages":
+      - /placeholder: ""
+    - text: Filter pages
+    - status
+    - group:
+      - text: Components 37
+      - list:
+        - listitem:
+          - link "Components":
+            - /url: /material-x/spec/components/
+webkit    dialog by name                                 1
+webkit    links by the control name                      1
+webkit    Tab from the close button                      ["mx-text-field.tree-filter filter_listFilter pages","summary. Components37","a. Components","a. All buttons","a. App bars","a. Badges"]
+webkit    Shift+Tab                                      a. App bars
+webkit    Escape: open, focus, y                         [false,"mx-link-icon-button.tree-button Pages",3000]
+webkit    Enter on the control again                     [true,"mx-icon-button. Close"]
+webkit    Enter on Close                                 [false,"mx-link-icon-button.tree-button Pages",3000]
+webkit    Space on the summary                           [true,"mx-icon-button. Close",0]
+webkit     Escape                                        [false,"summary. Pages"]
+webkit    same-name links                                []
+webkit    focus at opening                               mx-icon-button. Close
+webkit    aria components/buttons                        
+- dialog "Components":
+  - heading "Components" [level=2]
+  - button "Close"
+  - navigation "Component pages":
+    - group:
+      - text: Actions 8
+      - list:
+        - listitem:
+          - link "Button groups":
+            - /url: /material-x/components/button-groups/
+        - listitem:
+          - link "Buttons":
+            - /url: /material-x/components/buttons/
+        - listitem:
+webkit    dialog by name                                 1
+webkit    links by the control name                      1
+webkit    Tab from the close button                      ["summary. Actions8","a. Button groups","a. Buttons","a. Extended FABs","a. FAB menu","a. Floating action buttons (FABs)"]
+webkit    Shift+Tab                                      a. FAB menu
+webkit    Escape: open, focus, y                         [false,"mx-link-icon-button.tree-button Components",1613]
+webkit    Enter on the control again                     [true,"mx-icon-button. Close"]
+webkit    Enter on Close                                 [false,"mx-link-icon-button.tree-button Components",1613]
+webkit    Space on the summary                           [true,"mx-icon-button. Close",0]
+webkit     Escape                                        [false,"summary. Components"]
+webkit    same-name links                                ["http://127.0.0.1:33301/material-x/components/","http://127.0.0.1:33301/material-x/components/"]
+webkit    Back with the sheet open spec/components/buttons {"at":52285,"o":52285,"open":true,"y":3000,"locked":"scroll-locked"}
+webkit      then closed                                  {"open":false,"y":3000,"hash":"","cls":""}
+webkit    Back with the sheet open components/buttons#tokens {"at":700,"o":700,"open":true,"y":3000,"locked":"scroll-locked"}
+webkit      then closed                                  {"open":false,"y":3000,"hash":"#tokens","cls":""}
+webkit    to another page                                0
+webkit    Back to the page                               {"open":false,"y":3000,"cls":""}
+webkit    real wheel after 30                            {"a":30287,"end":31345,"top":806,"T":"0:0 236:30287 466:31344 709:31345"}
+webkit    real wheel after 100                           {"a":30287,"end":32089,"top":62,"T":"0:0 179:30287 481:31593 863:32089"}
+webkit    real wheel after 250                           {"a":31271,"end":31781,"top":370,"T":"9:0 178:30287 338:31271 540:31781"}
+webkit    key PageDown                                   {"a":31472,"end":31472,"top":679,"f":"body"}
+webkit    key ArrowUp                                    {"a":31525,"end":31437,"top":714,"f":"body"}
+webkit    key Tab                                        {"a":30287,"end":31683,"top":468,"f":"a.official-tab Guidelines on m3.material.io"}
+webkit    key Shift                                      {"a":31349,"end":31349,"top":802,"f":"body"}
+webkit    time 1280 1000000000                           {"first":[217,33887],"last":[1199,32087],"n":7,"places":"47480 33887 32557 32248 32140 32091 32087"}
+webkit    time 1280 300                                  {"first":[397,32188],"last":[721,32087],"n":5,"places":"32387 32188 32126 32098 32087"}
+webkit    time 390 1000000000                            {"first":[199,32555],"last":[927,30867],"n":6,"places":"54546 32555 31503 31026 30873 30867"}
+webkit    second press on the way                        {"top":64,"T":"0 43885 4548 2748 3426 3021 2814 2750 2748","len":4}
+webkit     Back                                          43885
+webkit     Back                                          0
+webkit    Back after 20 spec/components/buttons 1280     {"end":3000,"hash":"","last":[[0,3000],[120,43885],[269,3000]]}
+webkit      Forward                                      [43885,"#accessibility"]
+webkit    Back after 150 spec/components/buttons 1280    {"end":3000,"hash":"","last":[[0,3000],[166,43885],[332,3000]]}
+webkit      Forward                                      [43885,"#accessibility"]
+webkit    Back after 400 spec/components/buttons 1280    {"end":3000,"hash":"","last":[[151,43885],[335,44894],[571,3000]]}
+webkit      Forward                                      [45336,"#accessibility"]
+webkit    Back after 20 spec/components/buttons 390      {"end":3000,"hash":"","last":[[0,3000],[230,49897],[541,3000]]}
+webkit      Forward                                      [49897,"#accessibility"]
+webkit    Back after 150 spec/components/buttons 390     {"end":3000,"hash":"","last":[[0,3000],[338,49897],[629,3000]]}
+webkit      Forward                                      [49897,"#accessibility"]
+webkit    Back after 400 spec/components/buttons 390     {"end":3000,"hash":"","last":[[0,3000],[298,49897],[696,3000]]}
+webkit      Forward                                      [49897,"#accessibility"]
+webkit    Back after 20 components/buttons#tokens 390    {"end":3000,"hash":"#tokens","last":[[1,3000],[273,1613],[781,3000]]}
+webkit      Forward                                      [1613,"#page-start"]
+webkit    Back after 150 components/buttons#tokens 390   {"end":3000,"hash":"#tokens","last":[[0,3000],[174,1613],[490,3000]]}
+webkit      Forward                                      [1613,"#page-start"]
+webkit    Back after 400 components/buttons#tokens 390   {"end":3000,"hash":"#tokens","last":[[0,3000],[200,1613],[724,3000]]}
+webkit      Forward                                      [225,"#page-start"]
+webkit    reduced 390                                    {"T":[[0,0],[192,3987]],"sheet":false}
+webkit    reduced 1280                                   {"T":[[1,0],[57,2748]],"sheet":false}
+webkit    width 320                                      {"btn":true,"sum":true,"list":false,"over":0,"sh":[48,272,800]}
+webkit    width 360                                      {"btn":true,"sum":true,"list":false,"over":0,"sh":[48,312,800]}
+webkit    width 839                                      {"btn":true,"sum":true,"list":false,"over":0,"sh":[519,320,800]}
+webkit    width 840                                      {"btn":false,"sum":false,"list":true,"over":0}
+webkit    width 1280                                     {"btn":false,"sum":false,"list":true,"over":0}
+
+## p3 and p4: a second press during a movement, in the column at 1280x900
+"early" counts the runs in which the page was at the end, left it, and came back. A place is read in a task after each frame, as the rows do.
+
+second press after   webkit   chromium  firefox
+alone                0 of 8   0 of 4    0 of 4
+60 ms                5 of 8   0 of 4    0 of 4
+120 ms               2 of 8   0 of 4    0 of 4
+200 ms               1 of 8   -         -
+300 ms               0 of 8   -         -
+420 ms               0 of 8   -         -
+1500 ms              0 of 8   0 of 4    0 of 4
+two clicks, 2 links  0 of 8   0 of 4    0 of 4
+double-click         3 of 8   0 of 8    0 of 8
+
+webkit, a double-click on Specs from the top:  0 2748 2084 2413 2624 2730 2748
+webkit, 60 ms, Accessibility and then Specs:   43885 2748 3532 3061 2858 2763 2748
+An earlier run of p2, at 120 ms: 6 of 8 in webkit, 0 of 8 in chromium and in firefox.
+
+Enter twice on Specs, where the heading ends from the window's top (64 is its place): webkit 1864, chromium 1864, firefox 1205
+
+## p5: the round button with the sheet's module blocked, after a reload, in WebKit
+The sheet opened once before the reload:
+  spec page               moves to the start in 4 of 4
+  component page          the sheet opens in 4 of 4
+  component page #tokens  the sheet opens in 3 of 4
+No opening before the reload: moves to the start in 12 of 12. Firefox, with the first opening: 12 of 12.
+
+The row "by the current page's link and by the round button alone" in WebKit, without a mutation, failed rows of 3 in each of six runs:
+  0, 2, 2, 2, 2, and 1 in the run of the whole files. Each is a row of a component page, and fails at the press on the round button.
+
+## p2: the rest
+chromium, a finger on the scrim: the page stays at 3000. A finger on the list, past its end: it stays at 3000
+chromium, a finger that drags 200px down, after the press and 60 and 200 ms later: the movement ends, and the page follows the finger and its momentum
+chromium, return from the back/forward cache after a link of the sheet to another page: the sheet is open, the page is at 3000 and locked
+the three engines, the window turned from 390x844 to 844x390 with the sheet open: it is closed, the tree is in its column, the page is at 3000, the focus is on body
+the three engines, the module blocked once: the tree opens in place, and the next press after it is closed opens the sheet
+the three engines, two presses while the module loads: one sheet, open, the page at 3000
+the three engines, no scripts, at 320, 360 and 839px: both controls are shown, a section's link jumps to 64px, Back returns. At 840px neither is shown
+
+## p6: the sheet with enlarged text
+240px: nothing is wider than the sheet, in the three engines, on both kinds of page
+320px, every text at 200% (text-size-adjust, Chromium's phone): the list is 21px wider than its area on the spec page and 15px on the component page.
+  Wider than their line: "Bidirectionality & RTL", "Advanced customizations", "manifest.json"; "Communication 5"
+320px, the root's font size at 200%: nothing is wider, in the three engines

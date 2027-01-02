@@ -1,0 +1,38 @@
+/** The round button with its module blocked after a reload. MODE=nofirst leaves out the first opening of the sheet. Run from packages/site, on a built site: SITE_ENGINE=<engine> node p5.ts. Replace <worktree> first. Its output is in ../checks/readings.txt. */
+import { pathToFileURL } from 'node:url';
+const R='<worktree>/packages/site';
+const { serveSite } = await import(pathToFileURL(R+'/tests/support/serve.ts').href);
+const { launchBrowser, ENGINE } = await import(pathToFileURL(R+'/tests/support/site.ts').href);
+const { openWithImages, scrollPage, settlePage } = await import(pathToFileURL(R+'/tests/support/open-with-images.ts').href);
+const b = await launchBrowser(); const s = await serveSite('<worktree>/packages/site/dist');
+const only = process.env.ONLY?.split(',');
+const out=(n:string,o:any)=>console.log(ENGINE.padEnd(9), n.padEnd(46), typeof o==='string'?o:JSON.stringify(o));
+const SPEC='spec/components/buttons', COMP='components/buttons';
+const BTN='.tree-button a';
+const open=(p:string,w=390,h=844,o:any={})=>openWithImages(b,s,p,w,h,o);
+const y=(p:any)=>p.evaluate(()=>Math.round(scrollY));
+const isOpen=(p:any)=>p.evaluate(()=>(document.querySelector('.tree-sheet') as any)?.open??false);
+const sheet=async(p:any,sel=BTN)=>{await p.locator(sel).click(); await p.waitForFunction(()=>(document.querySelector('.tree-sheet') as any)?.open); await p.waitForTimeout(700);};
+const L=(id:string)=>'.tree-sheet .tree-sections a[href="#'+id+'"]';
+const C=(id:string)=>'.spec-tree .tree-sections a[href="#'+id+'"]';
+const CUR='.tree-sheet a[aria-current="page"]';
+const act=(p:any)=>p.evaluate(()=>{let a:any=document.activeElement;return a===document.body?'body':a.tagName.toLowerCase()+'.'+a.className+' '+(a.getAttribute('aria-label')??a.textContent.trim().slice(0,30));});
+const rec=(p:any)=>p.evaluate(()=>{const T:any[]=(window as any).T=[];(window as any).T0=performance.now();const f=()=>{const v=Math.round(scrollY);if(!T.length||T.at(-1)[1]!==v)T.push([Math.round(performance.now()-(window as any).T0),v]);requestAnimationFrame(f);};f();});
+const T=(p:any)=>p.evaluate(()=>(window as any).T);
+
+const pw=(await import('node:module')).createRequire(R+'/tests/support/site.ts')('playwright');
+// places at the start of each frame, and after each frame is drawn
+const rec2=(p:any)=>p.evaluate(()=>{const A:any[]=(window as any).A=[];const D:any[]=(window as any).D=[];const f=()=>{A.push(Math.round(scrollY));setTimeout(()=>D.push(Math.round(scrollY)));requestAnimationFrame(f);};f();});
+
+const mode=process.env.MODE??'';
+const cases:Record<string,()=>Promise<void>>={
+ async r(){ for(const path of [SPEC,COMP,COMP+'#tokens']) for(let i=0;i<4;i++){ const p=await open(path); p.on('console',(m:any)=>{if(m.type()==='error')console.log('   console',m.text().slice(0,160));}); p.on('pageerror',(e:any)=>console.log('   pageerror',String(e).slice(0,200)));
+   if(!mode.includes('nofirst')){ await scrollPage(p,1e9); await sheet(p); await p.locator(CUR).click(); await p.waitForTimeout(1200); }
+   await p.context().route('**/tree-sheet*.js',(r:any)=>r.abort()); await p.reload(); await p.waitForFunction(()=>customElements.get('mx-link-icon-button')); await scrollPage(p,1500); await p.locator(BTN).waitFor(); if(mode.includes('wait')) await p.waitForTimeout(1500);
+   await p.evaluate(()=>{const W=window as any;W.ev=[];const t0=performance.now();const l=(n:string)=>W.ev.push(n+'@'+Math.round(performance.now()-t0)+':'+Math.round(scrollY)); for(const n of ['click','scroll','popstate','hashchange','load','unhandledrejection','error']) addEventListener(n,(e:any)=>l(n+(n==='click'?'/'+e.target.tagName+'.'+e.target.className:'')),true); W.navigation.addEventListener('navigate',(e:any)=>l('nav-'+e.navigationType)); });
+   const before=await p.evaluate(()=>[Math.round(scrollY),location.hash,document.readyState]);
+   await p.locator(BTN).click(); await p.waitForTimeout(1800);
+   const u=await p.evaluate(()=>(window as any).ev.join(' ').slice(0,420)); out(path+' '+i,{before,y:await y(p),open:await isOpen(p)}); console.log('   ',u); await p.waitForTimeout(2500); out('   later',await y(p)); await p.context().close(); } },
+};
+for(const [n,f] of Object.entries(cases)) if(!only||only.includes(n)) try{await f();}catch(e){console.log(ENGINE,n,'FAILED',String(e).slice(0,400));}
+await b.close(); await s.close(); process.exit(0);
