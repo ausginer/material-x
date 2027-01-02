@@ -24,34 +24,6 @@ textarea.input {
 }
 
 /*
- * The control can have several lines and the icons stay beside the first. So
- * this hidden line, half as high as the band and the first line together, ends
- * the row a at half of their height, and an icon has its middle there and the
- * half of the paddings below it. Content that is higher than an icon extends
- * downward. It can make the container higher, and moves neither the label nor
- * the value.
- */
-.lines::after {
-  content: ' ';
-  grid-area: b / a / a;
-  inline-size: 0;
-  line-height: calc((var(--_band-line-height) + var(--_field-line-height)) / 2);
-}
-
-.lead,
-.trail {
-  grid-row: r;
-  margin-block: calc(
-      (
-          var(--_placement-height) - var(--_band-line-height) -
-            var(--_field-line-height) - 1em
-        ) /
-        2
-    )
-    calc(var(--_field-height) - (var(--_placement-height) + 1em) / 2);
-}
-
-/*
  * The outline comes after the control in the tree, where a sibling selector
  * reaches it, and is painted first, so that the filled container doesn't cover
  * the control.

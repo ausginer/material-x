@@ -79,12 +79,12 @@
   * where:
   * - b — the raised label's band in a filled field with a label. Otherwise it
   *   has no height
-  * - a — the inline-start padding, and the row that places the icons. In a
-  *   select it is the value's line with the paddings around the band and the
-  *   line. In a text field the rows b and a are together half as high as the
-  *   band and the value's first line, without the paddings
+  * - a — the inline-start padding, and the row of the value's line. In a select
+  *   it is the line with the paddings around the band and the line. In a text
+  *   field it has no height, because the line's cell spans r too
   * - r — the rest of the height
-  * - I, P and S also span r. A select's I doesn't
+  * - I, P and S also span r, and L and T span b, a and r. A select's I and its
+  *   arrow, which is in T, don't span r
   * - L — leading icon (optional)
   * - P — prefix (optional)
   * - I — Input field. Its first column has no width once the field is laid out,
@@ -194,24 +194,23 @@ slot:has-slotted {
 }
 
 /*
- * The hidden lines, which give rows of the grid the heights of enlarged lines.
- * They are pseudo-elements of an element without a box, so they are items of
- * the grid. The host's own pseudo-elements are the page's, except the
- * `::after` of the select, which is its arrow.
+ * The band's hidden line, which gives the row b the height of an enlarged line.
+ * It is a pseudo-element of an element without a box, so it is an item of the
+ * grid. The host's own pseudo-elements are the page's, except the `::after` of
+ * the select, which is its arrow. The padding above the band is in the margin of
+ * the input's line.
  *
  * The first item of the first row gives the field its baseline. That item is
- * the container, so the lines come after it.
+ * the container, so the line comes after it.
  */
-.lines {
+.band {
   display: contents;
-  visibility: hidden;
-  white-space: pre;
 }
 
-/* The band's line. The padding above the band is in the margin of the input's
- * line. */
-.lines::before {
+.band::before {
   content: ' ';
+  visibility: hidden;
+  white-space: pre;
   grid-area: b / a;
   inline-size: 0;
   font-size: var(--_label-text-populated-size);
@@ -451,9 +450,40 @@ slot:has-slotted {
  * Icons
  * ======================= */
 
+/*
+ * A slot centers its content, of any size, in the band and the input's first
+ * line with their paddings. The hidden line gives the slot that height, also
+ * when it is enlarged. Higher content starts at the container's top edge and
+ * makes the container higher. The slot spans the flexible row r, which takes
+ * that height, so no other part moves.
+ */
 .trail,
 .lead {
+  grid-row: b / r;
+  align-self: start;
+  align-items: center;
   line-height: 0;
+
+  &::before {
+    content: ' ';
+    visibility: hidden;
+    white-space: pre;
+    inline-size: 0;
+    font-size: var(--_input-text-size);
+    line-height: calc(var(--_band-line-height) + var(--_field-line-height));
+    margin-block: calc(
+      (
+          var(--_placement-height) - var(--_band-line-height) -
+            var(--_field-line-height)
+        ) /
+        2
+    );
+  }
+}
+
+.trail:has-slotted,
+.lead:has-slotted {
+  display: flex;
 }
 
 .lead {
