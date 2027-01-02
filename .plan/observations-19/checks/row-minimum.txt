@@ -1,0 +1,105 @@
+A trial: probes/row-minimum.patch.txt over 34fe9658f, in Chromium.
+probes/low-window.browser.test.ts.txt, in three runs. Playwright 1.65: Chromium 158.0.8127.18, Firefox 159.0, WebKit 27.2. Linux, 2027-01-02.
+With it, the 217 rows of modal-date-picker.browser.test.ts, modal-date-picker.spec.browser.test.ts, modal-date-picker-calendar.browser.test.ts and date-picker-enlarged.browser.test.ts pass in Chromium.
+
+## header above
+360px wide, four weeks (2026-02)
+  470 to 452px: clear
+  450 to 170px: clear, the dialog scrolls
+360px wide, five weeks (2024-08)
+  470 to 452px: clear
+  450 to 170px: clear, the dialog scrolls
+360px wide, six weeks (2025-08)
+  470 to 452px: clear
+  450 to 170px: clear, the dialog scrolls
+## header above, other widths
+280px wide, six weeks
+  470 to 460px: clear
+  450 to 170px: clear, the dialog scrolls
+320px wide, six weeks
+  470 to 460px: clear
+  450 to 170px: clear, the dialog scrolls
+412px wide, six weeks
+  470 to 460px: clear
+  450 to 170px: clear, the dialog scrolls
+540px wide, six weeks
+  470 to 460px: clear
+  450 to 170px: clear, the dialog scrolls
+## header above, longer texts of the actions
+280px wide, six weeks, texts de
+  570 to 460px: clear
+  450 to 370px: clear, the dialog scrolls
+320px wide, six weeks, texts de
+  570 to 460px: clear
+  450 to 370px: clear, the dialog scrolls
+360px wide, six weeks, texts de
+  570 to 460px: clear
+  450 to 370px: clear, the dialog scrolls
+280px wide, six weeks, texts ru
+  570 to 460px: clear
+  450 to 370px: clear, the dialog scrolls
+320px wide, six weeks, texts ru
+  570 to 460px: clear
+  450 to 370px: clear, the dialog scrolls
+360px wide, six weeks, texts ru
+  570 to 460px: clear
+  450 to 370px: clear, the dialog scrolls
+## header beside
+560px wide, six weeks, texts en
+  330 to 280px: clear
+  270 to 150px: clear, the dialog scrolls
+568px wide, six weeks, texts en
+  330 to 280px: clear
+  270 to 150px: clear, the dialog scrolls
+871px wide, six weeks, texts en
+  330 to 280px: clear
+  270 to 150px: clear, the dialog scrolls
+560px wide, six weeks, texts de
+  330 to 280px: clear
+  270 to 150px: clear, the dialog scrolls
+568px wide, six weeks, texts de
+  330 to 280px: clear
+  270 to 150px: clear, the dialog scrolls
+871px wide, six weeks, texts de
+  330 to 280px: clear
+  270 to 150px: clear, the dialog scrolls
+## the years and the text field
+years, 360px wide
+  470 to 170px: clear
+text field, 360px wide
+  470 to 170px: clear
+years, 568px wide
+  330 to 150px: clear
+text field, 568px wide
+  330 to 150px: clear
+## enlarged text
+360px wide, six weeks, every text at 100%
+  600 to 460px: clear
+  450 to 170px: clear, the dialog scrolls
+412px wide, six weeks, every text at 100%
+  600 to 460px: clear
+  450 to 170px: clear, the dialog scrolls
+360px wide, six weeks, every text at 130%
+  600 to 460px: clear
+  450 to 170px: clear, the dialog scrolls
+412px wide, six weeks, every text at 130%
+  600 to 460px: clear
+  450 to 170px: clear, the dialog scrolls
+360px wide, six weeks, every text at 200%
+  600 to 460px: clear
+  450 to 170px: clear, the dialog scrolls
+412px wide, six weeks, every text at 200%
+  600 to 460px: clear
+  450 to 170px: clear, the dialog scrolls
+568px wide, six weeks, every text at 130%
+  330 to 280px: clear
+  270 to 170px: clear, the dialog scrolls
+568px wide, six weeks, every text at 200%
+  330 to 300px: clear
+  290 to 170px: clear, the dialog scrolls
+## a real press
+360x400 value 2024-08-17, the 13th chosen (Tue, Aug 13), then a press on the 29: events none | value 2024-08-17 | open true | headline Thu, Aug 29
+360x400 value 2024-08-17, the 13th chosen (Tue, Aug 13), then a press on the 31: events none | value 2024-08-17 | open true | headline Sat, Aug 31
+360x400 value 2024-08-17, the 13th chosen (Tue, Aug 13), then a press on the 23: events none | value 2024-08-17 | open true | headline Fri, Aug 23
+360x430 value 2025-08-17, the 13th chosen (Wed, Aug 13), then a press on the 31: events none | value 2025-08-17 | open true | headline Sun, Aug 31
+568x232 value 2024-08-17, the 13th chosen (Tue, Aug 13), then a press on the 31: events none | value 2024-08-17 | open true | headline Sat, Aug 31

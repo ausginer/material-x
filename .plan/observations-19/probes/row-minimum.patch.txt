@@ -1,0 +1,25 @@
+diff --git a/packages/material-x/src/date-picker/styles/main.styles.css b/packages/material-x/src/date-picker/styles/main.styles.css
+index 60503a594..0ae986cd6 100644
+--- a/packages/material-x/src/date-picker/styles/main.styles.css
++++ b/packages/material-x/src/date-picker/styles/main.styles.css
+@@ -15,14 +15,19 @@
+    * 228px high. */
+   --_dialog-size: calc(var(--_month-size) + 228px);
+   --_years-size: var(--_month-size);
++  --_view-size: var(--_month-size);
+ 
+   grid-template:
+     'label label' minmax(36px, auto)
+     'headline switch' minmax(calc(var(--_header-container-height) - 36px), auto)
+     'toolbar toolbar' auto
+-    'view view' minmax(0, 1fr)
++    'view view' minmax(var(--_view-size), 1fr)
+     'actions actions' auto / minmax(0, 1fr) auto;
+ 
++  &.input {
++    --_view-size: auto;
++  }
++
+   &::before {
+     grid-area: 2 / 1 / 3 / -1;
+   }
