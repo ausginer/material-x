@@ -16,7 +16,7 @@ import {
   openModalPicker,
   type Picker,
 } from './modal-time-picker.fixtures.ts';
-import { getHour } from './time-picker.fixtures.ts';
+import { part } from './time-picker.fixtures.ts';
 
 /** A time at which neither of the slow fades below has ended. */
 const PARTWAY = 500;
@@ -127,7 +127,7 @@ describe('The fade (T24)', () => {
       const drawn = opacities(picker);
       await expect.poll(() => picker.events).toEqual(events);
       const { activeElement } = document;
-      getHour(picker.host).focus();
+      part(picker.host, '.hour-toggle').focus();
       const state = [
         picker.host.open,
         hasBox(picker),

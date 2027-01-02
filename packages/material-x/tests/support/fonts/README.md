@@ -48,7 +48,7 @@ The glyphs `arrow_drop_down`, `calendar_today`, `chevron_left`, `chevron_right` 
 
 ## `time-picker-icons.ttf`
 
-The glyphs `keyboard` and `swipe_vertical` of the shared subset's family and axes, under the same license. Retrieved on 2027-01-01 as above, with `icon_names=keyboard,swipe_vertical`. `tests/axe.browser.test.ts` loads it, as the family `Time Picker Icons`, for the icon of the button that switches the picker's mode, and so does `tests/time-picker/time-picker.visual.browser.test.ts`. Without it, axe reports that the button's name doesn't contain the icon's name, as it does for the split button's. The shared subset doesn't hold these glyphs, for the reason given for `keyboard-arrow-down.ttf`.
+The glyphs `keyboard`, `schedule` and `swipe_vertical` of the shared subset's family and axes, under the same license. Retrieved on 2027-01-02 as above, with `icon_names=keyboard,schedule,swipe_vertical`. `tests/axe.browser.test.ts` loads it, as the family `Time Picker Icons`, for the icon of the button that switches the picker's mode, and so do `tests/time-picker/time-picker.visual.browser.test.ts` and `modal-time-picker.visual.browser.test.ts`. Without it, axe reports that the button's name doesn't contain the icon's name, as it does for the split button's. The shared subset doesn't hold these glyphs, for the reason given for `keyboard-arrow-down.ttf`.
 
 ## Missing glyphs
 

@@ -594,15 +594,37 @@ const CASES: readonly Case[] = [
     elements: ['mx-modal-time-picker'],
     attr: 'mode',
     keyword: 'dial',
-    reads: "the mode of the hour and of the minute, and the button's name",
+    reads: "whether the open dialog has the dial, and the button's name",
     attributes: { inputlabel: 'Type', pickerlabel: 'Choose' },
     async read(element) {
-      return await Promise.resolve([
-        ...['.hour', '.minute'].map(
-          (field) => part(part(element, field), '.range').hidden,
-        ),
+      const host = element as HTMLElementTagNameMap['mx-modal-time-picker'];
+      host.showModal();
+      await nextFrame();
+      const drawn = [
+        part(host, '.dial').checkVisibility(),
         part(element, '.switch').ariaLabel,
-      ]);
+      ];
+      host.close();
+      await nextFrame();
+
+      return drawn;
+    },
+  },
+  {
+    elements: ['mx-modal-time-picker'],
+    attr: 'orientation',
+    keyword: 'auto',
+    reads: 'the width of the open dialog with the dial',
+    attributes: { lang: 'en-US' },
+    async read(element) {
+      const host = element as HTMLElementTagNameMap['mx-modal-time-picker'];
+      host.showModal();
+      await nextFrame();
+      const { width } = part(host, 'dialog').getBoundingClientRect();
+      host.close();
+      await nextFrame();
+
+      return width;
     },
   },
   {

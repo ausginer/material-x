@@ -11,6 +11,7 @@ import '../button/button.ts';
 import type ModalTimePicker from './modal-time-picker.ts';
 // oxlint-disable-next-line import/no-duplicates
 import type {
+  DialOrientation,
   HourCycle,
   ModalTimePickerMode,
   ModalTimePickerProperties,
@@ -87,6 +88,22 @@ const NAMES = {
   pickerlabel: 'Choose the time',
 } as const;
 
+/** The dial below the hour and the minute, or beside them in a wide window. */
+export const Dial = (): JSX.Element => (
+  <div lang="en-US">
+    <Opener label="Set the alarm" value="07:30" {...NAMES}>
+      {TEXTS}
+    </Opener>
+  </div>
+);
+
+/** A dial of 24 hours has two rings. */
+export const Clock24Hours = (): JSX.Element => (
+  <Opener label="Set the alarm" hourcycle="h23" value="19:30" {...NAMES}>
+    {TEXTS}
+  </Opener>
+);
+
 export const Scrolled = (): JSX.Element => (
   <div lang="en-US">
     <Opener label="Set the alarm" mode="scroll" value="07:30" {...NAMES}>
@@ -102,12 +119,6 @@ export const Typed = (): JSX.Element => (
       {TEXTS}
     </Opener>
   </div>
-);
-
-export const Clock24Hours = (): JSX.Element => (
-  <Opener label="Set the alarm" hourcycle="h23" value="19:30" {...NAMES}>
-    {TEXTS}
-  </Opener>
 );
 
 /** AM and PM are as wide as the longer text needs. */
@@ -148,15 +159,26 @@ type PlaygroundArgs = Readonly<{
   value: string;
   mode: ModalTimePickerMode;
   hourcycle: HourCycle;
+  orientation: DialOrientation;
 }>;
 
 export const Playground: StoryObj<PlaygroundArgs> = {
-  args: { lang: 'en-US', value: '07:30', mode: 'dial', hourcycle: 'auto' },
+  args: {
+    lang: 'en-US',
+    value: '07:30',
+    mode: 'dial',
+    hourcycle: 'auto',
+    orientation: 'auto',
+  },
   argTypes: {
     lang: { control: 'select', options: ['en-US', 'de', 'lt', 'ja', 'ar'] },
     value: { control: 'text' },
     mode: { control: 'inline-radio', options: ['dial', 'scroll', 'input'] },
     hourcycle: { control: 'inline-radio', options: ['auto', 'h12', 'h23'] },
+    orientation: {
+      control: 'inline-radio',
+      options: ['auto', 'vertical', 'horizontal'],
+    },
   },
   render: ({ lang, ...args }) => (
     <div lang={lang} dir={lang === 'ar' ? 'rtl' : 'ltr'}>

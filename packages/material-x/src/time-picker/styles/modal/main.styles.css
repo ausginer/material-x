@@ -1,7 +1,7 @@
 /*
  * The dialog is the element's box, in the middle of the window: the fields with
  * the period selector beside them, and the actions below. It is as wide as they
- * need. In a window that is too small, it scrolls. It is in the layer of
+ * need. `dial.styles.css` has the layouts with the dial. In a window that is too small, it scrolls. It is in the layer of
  * `core/styles/dialog-layer`, which keeps it above the page until its closing
  * has been drawn, draws the scrim, and hides the closed dialog.
  *
@@ -72,6 +72,12 @@
  * makes its place 48px. */
 .switch::part(impl) {
   margin: 4px;
+}
+
+/* In `input`, the button shows what it returns to. */
+.switch:not(.typed.to-dial) .clock,
+.switch.to-dial .scroll {
+  display: none;
 }
 
 /* Two texts that don't fit side by side stand one above the other, with the

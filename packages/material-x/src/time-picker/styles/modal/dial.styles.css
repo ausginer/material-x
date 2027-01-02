@@ -1,0 +1,378 @@
+/*
+ * The dialog with the dial, and the dial itself. The hour and the minute are two
+ * toggle buttons, which look as `mx-scroll-field` does: the pressed one, which
+ * the dial sets, as a field that is typed in.
+ *
+ * The hand turns by `--_angle`, and its handle stands at the radius of the ring.
+ * The handle holds a copy of the ring, which it moves and turns back by the same
+ * amounts with the same motion. So the copy stays over the first ring and the
+ * handle clips it: a number has the selected color exactly where the handle
+ * covers it.
+ */
+.toggles,
+.dial {
+  display: none;
+}
+
+/* They keep their size where a phone's browser enlarges every text, as the
+ * numbers of a scroll field do. */
+.toggle {
+  border: 0;
+  padding: 0;
+  border-radius: var(--_container-shape);
+  background-color: var(--_container-color);
+  color: var(--_item-selected-color);
+  font-family: var(--_item-selected-label-text-type-font-name);
+  font-size: var(--_item-selected-label-text-type-font-size);
+  font-weight: var(--_item-selected-label-text-type-font-weight);
+  letter-spacing: var(--_item-selected-label-text-type-font-tracking);
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-text-size-adjust: none;
+  text-size-adjust: none;
+
+  &[aria-pressed='true'] {
+    color: var(--_active-item-selected-color);
+    box-shadow: inset 0 0 0 var(--_active-container-outline-width)
+      var(--_active-container-outline-color);
+  }
+
+  &:hover {
+    background-image: linear-gradient(
+      color-mix(
+          in srgb,
+          var(--_state-layer-color)
+            calc(var(--_hovered-state-layer-opacity) * 100%),
+          transparent
+        )
+        0 0
+    );
+  }
+
+  &:focus-visible {
+    outline: var(--_focused-indicator-thickness) solid
+      var(--_focused-indicator-color);
+    outline-offset: var(--_focused-indicator-outline-offset);
+    background-image: linear-gradient(
+      color-mix(
+          in srgb,
+          var(--_state-layer-color)
+            calc(var(--_focused-state-layer-opacity) * 100%),
+          transparent
+        )
+        0 0
+    );
+  }
+}
+
+.dial {
+  /* `components/time-pickers`, "Specs", "Configurations", "Dial time picker":
+   * the distances from the centre to the middle of a number. */
+  --_outer-radius: 101px;
+  --_inner-radius: 73px;
+  --_radius: var(--_outer-radius);
+  /* The script sets it in degrees, as a number that grows past a turn. */
+  --_angle: 0;
+
+  position: relative;
+  inline-size: var(--_dial-face-container-size);
+  block-size: var(--_dial-face-container-size);
+  border-radius: 50%;
+  background-color: var(--_dial-face-container-color);
+  color: var(--_dial-hour-unselected-label-text-color);
+  direction: ltr;
+  font-family: var(--_dial-hour-label-text-type-font-name);
+  font-size: var(--_dial-hour-label-text-type-font-size);
+  font-weight: var(--_dial-hour-label-text-type-font-weight);
+  line-height: var(--_dial-hour-label-text-type-line-height);
+  letter-spacing: var(--_dial-hour-label-text-type-font-tracking);
+  cursor: pointer;
+  touch-action: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+
+  &.inner {
+    --_radius: var(--_inner-radius);
+  }
+}
+
+/* It has the role, the name, the focus and the keys, and the dial takes the
+ * presses. */
+.range {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  margin: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/*
+ * The numbers take the user's text size from the browser's variable, whatever
+ * the page does to the size of its texts. In a browser without the variable, the
+ * whole declaration counts as not written, so they are enlarged as the page's
+ * other texts are.
+ */
+.ring {
+  /* The side of the square in which a number takes the hover. */
+  --_place-size: 48px;
+
+  position: absolute;
+  inset: 0;
+  text-size-adjust: calc(100% * clamp(1, env(preferred-text-scale), 2));
+
+  i {
+    /* The script sets it on each number. */
+    --_index: 0;
+    --_place: calc(var(--_index) * 30deg);
+    --_distance: var(--_outer-radius);
+
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-content: center;
+    inline-size: var(--_place-size);
+    block-size: var(--_place-size);
+    margin: auto;
+    border-radius: 50%;
+    font-style: normal;
+    white-space: nowrap;
+    translate: calc(sin(var(--_place)) * var(--_distance))
+      calc(cos(var(--_place)) * -1 * var(--_distance));
+
+    &::before {
+      content: '';
+      position: absolute;
+      inset: calc(50% - 24px);
+      border-radius: 50%;
+      background-color: currentColor;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    &:hover::before {
+      opacity: var(--_hovered-state-layer-opacity);
+    }
+
+    &:nth-child(n + 13) {
+      --_distance: var(--_inner-radius);
+    }
+  }
+}
+
+.dial:not(.two-rings) .ring i:nth-child(n + 13) {
+  display: none;
+}
+
+/* Two rings have room for numbers of 130%. The browser alone can't be given a
+ * limit, so without the variable they keep their size: such a browser takes the
+ * prefixed property or the fallback. Two numbers of the same
+ * hour are 28px apart, so each takes the hover on its own side. */
+.two-rings .ring {
+  --_place-size: 28px;
+
+  -webkit-text-size-adjust: none;
+  text-size-adjust: calc(100% * clamp(1, env(preferred-text-scale, 1), 1.3));
+}
+
+.hand {
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-start: 50%;
+  rotate: calc(var(--_angle) * 1deg);
+  transition: rotate var(--_spatial-duration) var(--_spatial-easing);
+
+  &::before,
+  &::after {
+    content: '';
+    position: absolute;
+    pointer-events: none;
+  }
+
+  &::before {
+    inset-block-end: 0;
+    inset-inline-start: calc(var(--_dial-selector-track-width) / -2);
+    inline-size: var(--_dial-selector-track-width);
+    block-size: var(--_radius);
+    background-color: var(--_dial-selector-track-color);
+    transition: block-size var(--_spatial-duration) var(--_spatial-easing);
+  }
+
+  &::after {
+    inset: calc(var(--_dial-selector-center-container-size) / -2);
+    border-radius: 50%;
+    background-color: var(--_dial-selector-center-container-color);
+  }
+}
+
+.handle {
+  position: absolute;
+  z-index: 1;
+  inset: calc(var(--_dial-selector-handle-container-size) / -2);
+  overflow: clip;
+  border-radius: 50%;
+  background-color: var(--_dial-selector-handle-container-color);
+  color: var(--_dial-hour-selected-label-text-color);
+  translate: 0 calc(-1 * var(--_radius));
+  transition: translate var(--_spatial-duration) var(--_spatial-easing);
+
+  &:hover {
+    background-image: linear-gradient(
+      color-mix(
+          in srgb,
+          var(--_dial-selector-selected-state-layer-color)
+            calc(var(--_hovered-state-layer-opacity) * 100%),
+          transparent
+        )
+        0 0
+    );
+  }
+
+  .ring {
+    inset: calc(
+      (
+          var(--_dial-selector-handle-container-size) -
+            var(--_dial-face-container-size)
+        ) /
+        2
+    );
+    pointer-events: none;
+    translate: 0 var(--_radius);
+    rotate: calc(var(--_angle) * -1deg);
+    transition:
+      translate var(--_spatial-duration) var(--_spatial-easing),
+      rotate var(--_spatial-duration) var(--_spatial-easing);
+  }
+}
+
+.range:focus-visible ~ .hand .handle {
+  outline: var(--_focused-indicator-thickness) solid
+    var(--_focused-indicator-color);
+  outline-offset: var(--_focused-indicator-outline-offset);
+  background-image: linear-gradient(
+    color-mix(
+        in srgb,
+        var(--_dial-selector-selected-state-layer-color)
+          calc(var(--_focused-state-layer-opacity) * 100%),
+        transparent
+      )
+      0 0
+  );
+}
+
+/* The hand is under the pointer. */
+.dragged {
+  .hand,
+  .hand::before,
+  .handle,
+  .handle .ring {
+    transition: none;
+  }
+}
+
+/* The dial below the hour and the minute. */
+.with-dial {
+  .fields:not(.toggles) {
+    display: none;
+  }
+
+  .toggles {
+    display: grid;
+  }
+
+  .dial {
+    display: block;
+    grid-column: 1 / -1;
+    justify-self: center;
+    margin-block-start: var(--_dial-gap-vertical);
+  }
+
+  .actions {
+    margin-block-start: var(--_dial-gap-vertical);
+  }
+
+  /* A clock of 24 hours. The two share the place of the periods. */
+  &:not(.horizontal) .toggles:has(~ .period[hidden]) {
+    --_scroll-field-container-width: var(
+      --_dial-vertical-scroll-field-container-width
+    );
+  }
+}
+
+/* The dial beside the hour and the minute, with the periods below them, all in
+ * the middle of its height. */
+.with-dial.horizontal {
+  --_period-width: var(--_dial-horizontal-period-selector-width);
+  --_period-height: 40px;
+  --_period-shape: var(--_dial-horizontal-period-selector-selected-shape);
+
+  grid-template: 1fr auto auto 1fr auto / 1fr auto;
+  column-gap: var(--_dial-horizontal-gap-horizontal);
+  padding: var(--_dial-horizontal-padding-vertical)
+    var(--_dial-horizontal-padding-horizontal);
+
+  .toggles {
+    grid-area: 2 / 1;
+  }
+
+  .period {
+    grid-area: 3 / 1;
+    grid-auto-columns: 1fr;
+    grid-auto-flow: column;
+    gap: var(--_dial-horizontal-period-selector-gap);
+    margin-block-start: var(--_dial-horizontal-gap-fields-periods);
+    margin-inline-start: 0;
+  }
+
+  .dial {
+    grid-area: 1 / 2 / 5;
+    margin-block-start: 0;
+  }
+
+  .actions {
+    grid-row: 5;
+    margin-block-start: var(--_dial-horizontal-gap-vertical);
+  }
+
+  /* Its icon, and not its place of 48px, starts where the fields do. */
+  .switch::part(impl) {
+    margin-inline-start: -8px;
+  }
+}
+
+/* Forced colors remove the fills and the inset shadow. */
+@media (forced-colors: active) {
+  .toggle {
+    background-image: none;
+
+    &:not(:focus-visible) {
+      outline: 1px solid CanvasText;
+      outline-offset: -1px;
+    }
+
+    &[aria-pressed='true']:not(:focus-visible) {
+      outline: var(--_active-container-outline-width) solid Highlight;
+      outline-offset: calc(-1 * var(--_active-container-outline-width));
+    }
+  }
+
+  .dial {
+    outline: 1px solid CanvasText;
+    outline-offset: -1px;
+  }
+
+  .hand::before,
+  .hand::after,
+  .handle {
+    forced-color-adjust: none;
+    background: Highlight;
+    color: HighlightText;
+  }
+
+  .range:focus-visible ~ .hand .handle {
+    background: Highlight;
+    outline-color: CanvasText;
+  }
+}

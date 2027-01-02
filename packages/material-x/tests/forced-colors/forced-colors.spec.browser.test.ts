@@ -1225,6 +1225,31 @@ describe.skipIf(server.browser === 'webkit')(
         expect(readEdge(partOf(picker, other))).toEqual(edge('GrayText'));
       });
 
+      it('should have an edge on its dial, and the hand in Highlight', async () => {
+        const picker = await mount(
+          '<mx-modal-time-picker lang="en-US" aria-label="Alarm"></mx-modal-time-picker>',
+        );
+        (picker as HTMLElementTagNameMap['mx-modal-time-picker']).showModal();
+        const [dial, hand, handle] = ['.dial', '.hand', '.handle'].map(
+          (selector) => partOf(picker, selector),
+        );
+        await force(dial!);
+
+        expect(readEdge(dial!)).toEqual(edge('CanvasText'));
+        expect([
+          getComputedStyle(hand!, '::before').backgroundColor,
+          getComputedStyle(hand!, '::after').backgroundColor,
+          getComputedStyle(handle!).backgroundColor,
+          getComputedStyle(handle!.querySelector('i')!).color,
+        ]).toEqual([
+          ...Array<string>(3).fill(
+            resolveComputed('background-color', 'Highlight'),
+          ),
+          resolveComputed('color', 'HighlightText'),
+        ]);
+        picker.remove();
+      });
+
       it('should have a 1px CanvasText edge on its dialog, and the chosen period in Highlight', async () => {
         const picker = await mount(
           '<mx-modal-time-picker lang="en-US" aria-label="Alarm"></mx-modal-time-picker>',

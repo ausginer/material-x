@@ -2,19 +2,22 @@ import { setAttribute } from '@ydinjs/core/attribute.js';
 import type Button from '../../button/button.ts';
 import type IconButton from '../../button/icon-button.ts';
 import type { OpenDialogLayer } from '../../core/utils/useDialogLayer.ts';
+import { createDial, type DialElements } from '../createDial.ts';
 import { createTimeFields, type TimeHandlers } from '../createTimeFields.ts';
 import type { HourCycle } from '../getClock.ts';
 import type { TimeElements } from '../getTimeElements.ts';
 import type { Minutes } from '../utils.ts';
 import { useClock } from './useClock.ts';
 import { useMode, type ModeHost } from './useMode.ts';
+import { useOrientation, type DialOrientation } from './useOrientation.ts';
 import { usePeriod } from './usePeriod.ts';
 import { useTime } from './useTime.ts';
 
 export type TimeDialogElements = TimeElements &
+  DialElements &
   Readonly<{
     dialog: HTMLDialogElement;
-    /** The button that changes between scrolling and typing. */
+    /** The button that goes to typing and back. */
     switcher: IconButton;
     cancelButton: Button;
     confirmButton: Button;
@@ -34,7 +37,11 @@ export type TimeDialog = Readonly<{
  * which the confirm action makes the value.
  */
 export function useTimeDialog(
-  host: ModeHost<'dial' | 'scroll'> & Readonly<{ hourcycle: HourCycle | null }>,
+  host: ModeHost<'dial' | 'scroll'> &
+    Readonly<{
+      hourcycle: HourCycle | null;
+      orientation: DialOrientation | null;
+    }>,
   {
     dialog,
     switcher,
@@ -84,7 +91,9 @@ export function useTimeDialog(
     // The page hears no time that isn't confirmed.
     change() {},
   };
+  const dial = createDial({ ...elements, confirmButton }, handlers);
   const controls = [
+    dial,
     createTimeFields(elements, handlers),
     usePeriod(host, elements.period, elements.choices, handlers),
   ];
@@ -95,8 +104,12 @@ export function useTimeDialog(
 
     draw();
   });
+  const readWindow = useOrientation(host, dialog);
   const resetMode = useMode(host, switcher, 'dial', (mode) => {
     const isInput = mode === 'input';
+    // A drag would go on while the dial isn't drawn.
+    dial.endDrag();
+    dialog.classList.toggle('with-dial', mode === 'dial');
 
     for (const field of [elements.hour, elements.minute]) {
       field.mode = isInput ? 'input' : 'scroll';
@@ -120,6 +133,13 @@ export function useTimeDialog(
   confirmButton.addEventListener('click', confirm);
   cancelButton.addEventListener('click', () => {
     dialog.requestClose();
+  });
+
+  // Every way of closing fires it before the dialog closes, in the same task.
+  dialog.addEventListener('beforetoggle', ({ newState }) => {
+    if (newState === 'closed') {
+      dial.endDrag();
+    }
   });
 
   // The key that opened the dialog can still be held, and would confirm a time
@@ -154,8 +174,13 @@ export function useTimeDialog(
       dialog.returnValue = '';
       current = known;
       readLanguage();
+      readWindow();
       resetMode();
-      elements.hour.focus();
+      dial.reset();
+      (dialog.classList.contains('with-dial')
+        ? elements.hourToggle
+        : elements.hour
+      ).focus();
     },
   };
 }

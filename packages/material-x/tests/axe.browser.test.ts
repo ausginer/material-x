@@ -915,6 +915,11 @@ const ROWS: Readonly<Record<string, readonly Row[]>> = {
       change: openTimePicker,
     },
     {
+      state: 'open, scrolled',
+      html: MODAL_TIME_PICKER('lang="en-US" mode="scroll"'),
+      change: openTimePicker,
+    },
+    {
       state: 'open, typed',
       html: MODAL_TIME_PICKER('lang="en-US" mode="input"'),
       change: openTimePicker,

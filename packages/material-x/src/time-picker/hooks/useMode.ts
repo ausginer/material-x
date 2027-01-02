@@ -13,8 +13,9 @@ export type ModeHost<M extends string> = ControlledElement &
 /**
  * The mode of a picker, and the button that switches it between `input` and
  * the last other mode, or `initial` when there was none. The button has the
- * class `typed` in `input`, and its name says where it goes. The switch isn't
- * written to the attribute `mode`, whose next write ends it.
+ * class `typed` in `input`, and `to-dial` while that other mode is the dial,
+ * for its picture, and its name says where it goes. The switch isn't written to the
+ * attribute `mode`, whose next write ends it.
  *
  * @param change - Takes each new mode. It isn't called for `initial`, which the
  *   picker is in before any attribute.
@@ -44,6 +45,7 @@ export function useMode<M extends string>(
     }
 
     switcher.classList.toggle('typed', isInput);
+    switcher.classList.toggle('to-dial', other === 'dial');
     updateName();
     change(mode);
   };

@@ -26,6 +26,7 @@ import { useCore } from '../core/utils/useCore.ts';
 import { useDialogEvents } from '../core/utils/useDialogEvents.ts';
 import { useDialogLayer } from '../core/utils/useDialogLayer.ts';
 import { getTimeElements } from './getTimeElements.ts';
+import type { DialOrientation } from './hooks/useOrientation.ts';
 import { useTimeDialog, type TimeDialog } from './hooks/useTimeDialog.ts';
 import template from './modal-time-picker.tpl.html' with { type: 'html' };
 import styles from './styles/modal/main.css.ts' with { type: 'css' };
@@ -36,19 +37,23 @@ import type {
 import { readTime, type TimeInput } from './utils.ts';
 
 export type { HourCycle } from './getClock.ts';
+export type { DialOrientation } from './hooks/useOrientation.ts';
 export type { TimeInput } from './utils.ts';
 
 export type ModalTimePickerMode = 'dial' | 'scroll' | 'input';
 
 @trait
-export class ModalTimePickerModeLike extends AnyElement {
+export class ModalTimePickerLike extends AnyElement {
   // oxlint-disable-next-line typescript/no-unsafe-type-assertion
   @attribute(Str as ConverterOf<ModalTimePickerMode>)
   accessor mode!: ModalTimePickerMode | null;
+  // oxlint-disable-next-line typescript/no-unsafe-type-assertion
+  @attribute(Str as ConverterOf<DialOrientation>)
+  accessor orientation!: DialOrientation | null;
 }
 
 export type ModalTimePickerProperties = TimePickerLikeProps &
-  Props<typeof ModalTimePickerModeLike>;
+  Props<typeof ModalTimePickerLike>;
 export type ModalTimePickerEvents = Readonly<{
   change: Event;
   cancel: Event;
@@ -58,14 +63,23 @@ export type ModalTimePickerCSSProperties = EmptyObject;
 
 const ModalTimePickerConstructor: Composed<
   ControlledElementConstructor,
-  readonly [typeof TimePickerLike, typeof ModalTimePickerModeLike]
+  readonly [typeof TimePickerLike, typeof ModalTimePickerLike]
 > = compose(ControlledElement);
 
 /**
  * The page opens the dialog with `showModal()`, which makes the page outside
- * the dialog inert. The user scrolls or types the hour and the minute, and the
- * confirm action makes them the `value`. In a clock of 12 hours, the user also
- * chooses the period of the day. A button switches between scrolling and typing.
+ * the dialog inert. The user chooses the hour and the minute on a dial, scrolls
+ * them or types them, and the confirm action makes them the `value`. In a clock
+ * of 12 hours, the user also chooses the period of the day. A button switches to
+ * typing and back.
+ *
+ * **The dial** sets the hour first and then the minute. A press chooses the
+ * nearest number, and a drag each hour or minute that it passes. Escape during a
+ * drag takes the drag back, and the dialog stays open. The buttons of the hour
+ * and of the minute choose which one the dial sets. With the keyboard, the
+ * arrows, Page Up, Page Down, Home and End move the hand, and Enter goes on from
+ * the hour to the minute and then to the confirm action. In a window that is too
+ * low for the dial, the dialog scrolls: set `mode="scroll"` there.
  *
  * **The time is the user's.** `value` reads it as a `Temporal.PlainTime` of a
  * whole minute, and the page may set it, as a `Temporal.PlainTime` or as its
@@ -124,10 +138,13 @@ const ModalTimePickerConstructor: Composed<
  *   Setting the property doesn't change the attribute. Without the attribute,
  *   00:00.
  * @attr {"dial"|"scroll"|"input"} mode - How each opening starts: `input` with
- *   the time typed, and `scroll` with it scrolled. `dial` draws no dial yet,
- *   and is the same as `scroll`. Without the attribute, `dial`. The user's
- *   switch to typing and back doesn't change it. It ends when the dialog closes
- *   or the page writes the attribute.
+ *   the time typed, `scroll` with it scrolled, and `dial` with the dial.
+ *   Without the attribute, `dial`. The user's switch to typing and back doesn't
+ *   change it. It ends when the dialog closes or the page writes the attribute.
+ * @attr {"auto"|"vertical"|"horizontal"} orientation - Where the dial stands:
+ *   below the hour and the minute with `vertical`, and beside them with
+ *   `horizontal`. Without the attribute, `auto`, which is `vertical` in a
+ *   window narrower than 600px and `horizontal` in a wider one.
  * @attr {"auto"|"h12"|"h23"} hourcycle - The clock: of 12 hours with the two
  *   periods of the day, or of 24 hours. Without the attribute, `auto`, the clock
  *   of the picker's language.
@@ -182,6 +199,11 @@ export default class ModalTimePicker extends ModalTimePickerConstructor {
       this,
       {
         ...getTimeElements(root),
+        dial: root.querySelector<HTMLElement>('.dial')!,
+        range: root.querySelector<HTMLInputElement>('.range')!,
+        rings: root.querySelectorAll<HTMLElement>('.ring'),
+        hourToggle: root.querySelector<HTMLButtonElement>('.hour-toggle')!,
+        minuteToggle: root.querySelector<HTMLButtonElement>('.minute-toggle')!,
         dialog: this.#dialog,
         switcher: root.querySelector('mx-icon-button.switch')!,
         cancelButton: root.querySelector('mx-button.cancel')!,

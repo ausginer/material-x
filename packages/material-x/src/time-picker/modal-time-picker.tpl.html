@@ -1,11 +1,36 @@
 <div class="layer" popover="manual">
   <dialog class="host" part="impl" closedby="any">
     <!--#include "time-fields.tpl.html"-->
+    <div class="fields toggles">
+      <button
+        id="hour-toggle"
+        class="hour-toggle toggle"
+        type="button"
+        aria-labelledby="hour hour-toggle"
+      ></button>
+      <div class="separator" aria-hidden="true">:</div>
+      <button
+        id="minute-toggle"
+        class="minute-toggle toggle"
+        type="button"
+        aria-labelledby="minute minute-toggle"
+      ></button>
+    </div>
     <!--#include "period.tpl.html"-->
+    <div class="dial">
+      <input class="range" type="range" />
+      <!--#include "dial-numbers.tpl.html"-->
+      <div class="hand">
+        <div class="handle">
+          <!--#include "dial-numbers.tpl.html"-->
+        </div>
+      </div>
+    </div>
     <div class="actions">
       <mx-icon-button class="switch" color="standard">
         <mx-icon class="type" aria-hidden="true">keyboard</mx-icon>
         <mx-icon class="scroll" aria-hidden="true">swipe_vertical</mx-icon>
+        <mx-icon class="clock" aria-hidden="true">schedule</mx-icon>
       </mx-icon-button>
       <div class="buttons">
         <mx-button class="cancel" color="text"

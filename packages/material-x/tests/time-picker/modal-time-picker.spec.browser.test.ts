@@ -19,8 +19,9 @@ import {
   createModalPicker,
   nativeButton,
   open,
-  openModalPicker,
+  openModalPicker as openPicker,
   type Picker,
+  type PickerOptions,
 } from './modal-time-picker.fixtures.ts';
 import { getHour, getMinute, getRadios, part } from './time-picker.fixtures.ts';
 
@@ -72,6 +73,16 @@ async function resolve(tokens: readonly string[]): Promise<Values> {
 
   return values;
 }
+
+/** An open picker with the scroll fields, unless `mode` is given. */
+const openModalPicker = async ({
+  attributes,
+  ...options
+}: PickerOptions = {}): Promise<Picker> =>
+  await openPicker({
+    ...options,
+    attributes: { mode: 'scroll', ...attributes },
+  });
 
 const boxOf = (element: Element) => element.getBoundingClientRect();
 

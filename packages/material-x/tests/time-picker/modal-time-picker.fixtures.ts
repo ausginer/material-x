@@ -2,8 +2,13 @@ import { expect, onTestFinished } from 'vitest';
 import { page } from 'vitest/browser';
 import type ModalTimePicker from '../../src/time-picker/modal-time-picker.ts';
 import '../../src/time-picker/modal-time-picker.ts';
-import { nextFrame } from '../browser.ts';
-import { part, type Attributes } from './time-picker.fixtures.ts';
+import { centreOf, nextFrame } from '../browser.ts';
+import {
+  getHour,
+  getText,
+  part,
+  type Attributes,
+} from './time-picker.fixtures.ts';
 
 export type PickerOptions = Readonly<{
   /** The element's attributes. `lang` is `en-US` unless it is given. */
@@ -126,6 +131,60 @@ export function nativeButton(
   selector: string,
 ): HTMLButtonElement {
   return part(host, selector).shadowRoot!.querySelector('button')!;
+}
+
+/** The number of the dial's face with `text`, and not its copy in the hand. */
+export function getNumber({ host }: Picker, text: string): HTMLElement {
+  return [
+    ...host.shadowRoot!.querySelectorAll<HTMLElement>('.dial > .ring > i'),
+  ].find((number) => number.textContent === text && number.checkVisibility())!;
+}
+
+/** What draws the hour and the minute. */
+export function readDrawn({ host }: Picker): 'dial' | 'scroll' | 'input' {
+  if (part(host, '.dial').checkVisibility()) {
+    return 'dial';
+  }
+
+  return getText(getHour(host)).hidden ? 'scroll' : 'input';
+}
+
+/** The toggle button that is pressed, by its class. */
+export function readPressed({ host }: Picker): string | undefined {
+  return part(host, '[aria-pressed="true"]').classList[0];
+}
+
+/** The time in progress as the toggle buttons of the dial show it. */
+export function readToggles({ host }: Picker): string {
+  return ['.hour-toggle', '.minute-toggle']
+    .map((toggle) => part(host, toggle).textContent)
+    .join(':');
+}
+
+/** The point `radius` away from the dial's centre, `degrees` after the top. */
+export function pointAt(
+  { host }: Picker,
+  degrees: number,
+  radius: number,
+): readonly [x: number, y: number] {
+  const [x, y] = centreOf(part(host, '.dial'));
+  const angle = (degrees * Math.PI) / 180;
+
+  return [x + Math.sin(angle) * radius, y - Math.cos(angle) * radius];
+}
+
+/** Where the hand's handle is, from the dial's centre. */
+export function readHand({
+  host,
+}: Picker): Readonly<{ degrees: number; radius: number }> {
+  const [x, y] = centreOf(part(host, '.dial'));
+  const [left, top] = centreOf(part(host, '.handle'));
+  const degrees = (Math.atan2(left - x, y - top) * 180) / Math.PI;
+
+  return {
+    degrees: Math.round(degrees + 360) % 360,
+    radius: Math.round(Math.hypot(left - x, y - top)),
+  };
 }
 
 export function hasBox({ dialog }: Picker): boolean {

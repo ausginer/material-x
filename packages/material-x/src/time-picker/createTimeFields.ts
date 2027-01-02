@@ -1,7 +1,7 @@
 import { onTypedComplete } from '../scroll-field/hooks/useTyping.ts';
 import type ScrollField from '../scroll-field/scroll-field.ts';
 import type { Clock } from './getClock.ts';
-import { NOON, type Minutes } from './utils.ts';
+import { toShownHour, withShownHour, type Minutes } from './utils.ts';
 
 /** What a control of a picker reads and reports. */
 export type TimeHandlers = Readonly<{
@@ -52,22 +52,13 @@ export function createTimeFields(
       field.value = value;
     }
   };
-  const toShownHour = (time: Minutes) => {
-    const value = Math.floor(time / 60);
-
-    return is12Hour ? value % 12 || 12 : value;
-  };
-  const readMinutesOfHour = () =>
-    is12Hour
-      ? (hour.value % 12) * 60 + (get() < NOON ? 0 : NOON)
-      : hour.value * 60;
 
   fields.addEventListener('input', (event) => {
     event.stopPropagation();
     const time = get();
     input(
       event.target === hour
-        ? readMinutesOfHour() + (time % 60)
+        ? withShownHour(time, hour.value, is12Hour)
         : time - (time % 60) + minute.value,
     );
   });
@@ -83,7 +74,7 @@ export function createTimeFields(
 
   return {
     show(time, initial) {
-      show(hour, toShownHour(time), toShownHour(initial));
+      show(hour, toShownHour(time, is12Hour), toShownHour(initial, is12Hour));
       show(minute, time % 60, initial % 60);
     },
     setClock(clock) {

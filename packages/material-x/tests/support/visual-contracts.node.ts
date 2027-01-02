@@ -291,6 +291,7 @@ async function loadRegistry(): Promise<ContractRegistry> {
     'date-picker.modal.input': datePicker.inputTokens,
     'time-picker.inline': timePicker.inlineTokens,
     'time-picker.modal': timePicker.modalTokens,
+    'time-picker.toggle': timePicker.toggleTokens,
     'time-picker.support': timePicker.supportTokens,
     'fab-menu': fabMenu.commonTokens,
     // The items' array is in this order of colors.

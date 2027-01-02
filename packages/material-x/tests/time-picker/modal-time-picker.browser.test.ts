@@ -17,6 +17,7 @@ import {
   nativeButton,
   open,
   openModalPicker,
+  readDrawn,
   type Picker,
   type PickerOptions,
 } from './modal-time-picker.fixtures.ts';
@@ -36,7 +37,10 @@ const GERMAN: PickerOptions = { attributes: { lang: 'de' } };
 const GERMAN_INPUT: PickerOptions = {
   attributes: { lang: 'de', mode: 'input' },
 };
-/** Each mode without a control of its own draws the scroll fields. */
+const SCROLL: PickerOptions = { attributes: { mode: 'scroll' } };
+const GERMAN_SCROLL: PickerOptions = {
+  attributes: { lang: 'de', mode: 'scroll' },
+};
 const MODES = ['dial', 'scroll', 'input'] as const;
 
 const pressConfirm = async (picker: Picker) =>
@@ -58,6 +62,12 @@ const isHourTyped = ({ host }: Picker) => !getText(getHour(host)).hidden;
 
 /** Makes 08:30 the time in progress of an open picker of 07:30. */
 async function chooseNextHour(picker: Picker): Promise<void> {
+  if (readDrawn(picker) === 'dial') {
+    part(picker.host, '.range').focus();
+    await userEvent.keyboard('{ArrowDown}');
+    return;
+  }
+
   const hour = getHour(picker.host);
   hour.focus();
   await userEvent.keyboard(isHourTyped(picker) ? '08' : '{ArrowDown}');
@@ -189,18 +199,32 @@ describe('The value (T1)', () => {
 });
 
 describe('The mode (T6)', () => {
-  /** The name of the switch, and the mode of each field. */
-  const readMode = ({ host }: Picker) => [
-    part(host, '.switch').ariaLabel,
-    getHour(host).mode ?? 'scroll',
-    getMinute(host).mode ?? 'scroll',
-  ];
-  const SCROLL = ['Type the time', 'scroll', 'scroll'];
-  const TYPED = ['Choose the time', 'input', 'input'];
+  /** The name of the switch, its picture, and what the dialog draws. */
+  const readMode = (picker: Picker) => {
+    const switcher = part(picker.host, '.switch');
 
-  it.each([undefined, 'dial', 'scroll', 'input'])(
+    return [
+      switcher.ariaLabel,
+      [...switcher.children].find((icon) => icon.checkVisibility())!
+        .textContent,
+      readDrawn(picker),
+    ];
+  };
+  const DIAL = ['Type the time', 'keyboard', 'dial'];
+  const SCROLLED = ['Type the time', 'keyboard', 'scroll'];
+  const TYPED = ['Choose the time', 'schedule', 'input'];
+
+  it.each([
+    [undefined, [DIAL, TYPED, DIAL]],
+    ['dial', [DIAL, TYPED, DIAL]],
+    [
+      'scroll',
+      [SCROLLED, ['Choose the time', 'swipe_vertical', 'input'], SCROLLED],
+    ],
+    ['input', [TYPED, DIAL, TYPED]],
+  ] as const)(
     'should be switched by the button and back, and keep the time and the attribute, from %s',
-    async (mode) => {
+    async (mode, expected) => {
       const picker = await openModalPicker(
         mode === undefined ? {} : { attributes: { mode } },
       );
@@ -213,9 +237,7 @@ describe('The mode (T6)', () => {
         modes.push(readMode(picker));
       }
 
-      expect(modes).toEqual(
-        mode === 'input' ? [TYPED, SCROLL, TYPED] : [SCROLL, TYPED, SCROLL],
-      );
+      expect(modes).toEqual(expected);
       expect([
         readShown(picker.host),
         picker.host.getAttribute('mode') ?? undefined,
@@ -229,15 +251,15 @@ describe('The mode (T6)', () => {
     await pressSwitch(picker);
     picker.host.mode = 'scroll';
 
-    expect(readMode(picker)).toEqual(SCROLL);
+    expect(readMode(picker)).toEqual(SCROLLED);
   });
 
   it.each([
-    ['input', TYPED],
-    ['dial', SCROLL],
+    ['input', TYPED, DIAL],
+    ['dial', DIAL, TYPED],
   ] as const)(
     'should start again from the attribute %s at the next opening',
-    async (mode, expected) => {
+    async (mode, expected, other) => {
       const picker = await openModalPicker({ attributes: { mode } });
       await pressSwitch(picker);
       const switched = readMode(picker);
@@ -245,10 +267,7 @@ describe('The mode (T6)', () => {
       await finish(picker);
       await open(picker);
 
-      expect([switched, readMode(picker)]).toEqual([
-        mode === 'input' ? SCROLL : TYPED,
-        expected,
-      ]);
+      expect([switched, readMode(picker)]).toEqual([other, expected]);
     },
   );
 });
@@ -368,7 +387,7 @@ function readControls({
 }
 
 describe('The keyboard (T8)', () => {
-  it.each(MODES)(
+  it.each(['scroll', 'input'])(
     'should go through the fields, the period, the switch and the actions with Tab in %s',
     async (mode) => {
       const { host } = await openModalPicker({ attributes: { mode } });
@@ -391,24 +410,21 @@ describe('The keyboard (T8)', () => {
     },
   );
 
-  it.each(['dial', 'scroll'])(
-    'should open the hour for typing with Enter, and end it with Enter and no confirmation, in %s',
-    async (mode) => {
-      const picker = await openModalPicker({ attributes: { mode } });
-      await userEvent.keyboard('{Enter}');
-      const isOpened = isHourTyped(picker);
-      await userEvent.keyboard('9{Enter}');
-      await nextFrame();
+  it('should open the hour for typing with Enter, and end it with Enter and no confirmation, in scroll', async () => {
+    const picker = await openModalPicker(SCROLL);
+    await userEvent.keyboard('{Enter}');
+    const isOpened = isHourTyped(picker);
+    await userEvent.keyboard('9{Enter}');
+    await nextFrame();
 
-      expect([
-        isOpened,
-        isHourTyped(picker),
-        readShown(picker.host),
-        picker.host.open,
-        picker.events,
-      ]).toEqual([true, false, '09:30 AM', true, []]);
-    },
-  );
+    expect([
+      isOpened,
+      isHourTyped(picker),
+      readShown(picker.host),
+      picker.host.open,
+      picker.events,
+    ]).toEqual([true, false, '09:30 AM', true, []]);
+  });
 
   it('should take a typing in scroll back with Escape, and close with the next one', async () => {
     const picker = await openModalPicker({ attributes: { mode: 'scroll' } });
@@ -629,7 +645,7 @@ describe('OK, Cancel and dismissal (T10)', () => {
     'should take the time of the last input of a field that still moves, and fire nothing after close',
     { tags: ['playwright'] },
     async () => {
-      const picker = await openModalPicker(GERMAN);
+      const picker = await openModalPicker(GERMAN_SCROLL);
       const { host } = picker;
       const minute = getMinute(host);
       const button = centreOf(nativeButton(picker, '.confirm'));
@@ -660,17 +676,21 @@ describe('OK, Cancel and dismissal (T10)', () => {
 });
 
 describe('The opening', () => {
-  it.each(MODES)('should focus the hour in %s (T11)', async (mode) => {
+  it.each([
+    ['dial', 'hour-toggle', undefined],
+    ['scroll', 'hour', 'range'],
+    ['input', 'hour', 'text'],
+  ])('should focus the hour in %s (T11)', async (mode, expected, control) => {
     const { host } = await openModalPicker({ attributes: { mode } });
 
     expect([
       readFocus(host),
       getHour(host).shadowRoot!.activeElement?.className,
-    ]).toEqual(['hour', mode === 'input' ? 'text' : 'range']);
+    ]).toEqual([expected, control]);
   });
 
   it('should do nothing on an open dialog', async () => {
-    const picker = await openModalPicker();
+    const picker = await openModalPicker(SCROLL);
     await chooseNextHour(picker);
     getMinute(picker.host).focus();
     picker.host.showModal();
@@ -853,12 +873,24 @@ describe('A held key (T28)', { tags: ['playwright'] }, () => {
       ];
       await userEvent.keyboard('{Enter}');
 
-      expect(held).toEqual([1, true, 'hour', mode === 'input', []]);
+      expect(held).toEqual([
+        1,
+        true,
+        mode === 'dial' ? 'hour-toggle' : 'hour',
+        mode === 'input',
+        [],
+      ]);
 
       if (mode === 'input') {
         await expect.poll(() => picker.events).toEqual(['close']);
       } else {
-        expect([isHourTyped(picker), picker.host.open]).toEqual([true, true]);
+        expect([
+          isHourTyped(picker),
+          readFocus(picker.host),
+          picker.host.open,
+        ]).toEqual(
+          mode === 'dial' ? [false, 'range', true] : [true, 'hour', true],
+        );
       }
     },
   );
@@ -896,7 +928,7 @@ describe('A held key (T28)', { tags: ['playwright'] }, () => {
   });
 
   it('should go on with another key that is held', async () => {
-    const picker = await openModalPicker(GERMAN);
+    const picker = await openModalPicker(GERMAN_SCROLL);
     await hold('ArrowDown');
 
     expect(readShown(picker.host)).toBe('23:30');
