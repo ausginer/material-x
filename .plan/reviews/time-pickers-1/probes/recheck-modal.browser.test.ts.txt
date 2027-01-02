@@ -1,0 +1,49 @@
+
+import { it, afterEach } from 'vitest';
+import { commands, server, userEvent } from 'vitest/browser';
+import { clickCentre, nextFrame } from '../browser.ts';
+import { openModalPicker, pointAt, readHand, readPressed, readToggles, animations, readDrawn, type Picker } from './modal-time-picker.fixtures.ts';
+import { part, readFocus, readShown, getHour, getText } from './time-picker.fixtures.ts';
+const lines: string[] = [];
+const say = (k: string, v: unknown) => { lines.push('READ ' + server.browser + ' ' + k + ' ' + JSON.stringify(v)); };
+afterEach(async () => { await commands.pointerRelease().catch(() => {}); });
+const snap = (p: Picker) => [readToggles(p), readPressed(p), readHand(p).degrees, part(p.host, '.dial').classList.contains('dragged')];
+it.each([['minute', false], ['minute', true], ['hour', false], ['hour', true]] as const)('drag %s write %s', async (unit, write) => {
+  const p = await openModalPicker({ attributes: { mode: 'dial' } });
+  await clickCentre(part(p.host, '.' + unit + '-toggle'));
+  await commands.pointerPress(...pointAt(p, 30, 101));
+  await commands.pointerMove(...pointAt(p, 60, 101), 6);
+  await nextFrame();
+  const during = snap(p);
+  if (write) p.host.mode = 'dial';
+  await nextFrame();
+  const atWrite = snap(p);
+  await commands.pointerMove(...pointAt(p, 120, 101), 6);
+  await nextFrame(); await nextFrame();
+  const moved = snap(p);
+  await commands.pointerRelease();
+  await nextFrame(); await nextFrame();
+  say('drag ' + unit + (write ? ' with an equal write' : ' alone'), { during, atWrite, moved, released: snap(p), open: p.host.open, events: p.events });
+});
+it('equal writes in the dialog at rest', async () => {
+  for (const mode of ['dial', 'scroll', 'input'] as const) {
+    const p = await openModalPicker({ attributes: { mode } });
+    const state = () => [readDrawn(p), readFocus(p.host), readShown(p.host), p.dialog.getBoundingClientRect().width, p.dialog.getBoundingClientRect().height, animations(p).length, p.events.join('|')];
+    let n = 0;
+    const o = new MutationObserver((m) => { n += m.filter((x) => x.oldValue !== (x.target as Element).getAttribute(x.attributeName!)).length; });
+    o.observe(p.host.shadowRoot!, { subtree: true, attributes: true, attributeOldValue: true });
+    const before = state();
+    p.host.mode = mode;
+    const after = state();
+    await nextFrame();
+    say('at rest ' + mode, { before, same: JSON.stringify(before) === JSON.stringify(after) && JSON.stringify(after) === JSON.stringify(state()), changedAttributes: n });
+    o.disconnect();
+  }
+  const p = await openModalPicker({ attributes: { mode: 'dial' } });
+  const sw = part(p.host, '.switch');
+  await clickCentre(sw);
+  const typed = readDrawn(p);
+  p.host.mode = 'dial';
+  say('modal: switched, equal write', [typed, readDrawn(p)]);
+});
+it('report', () => { throw new Error('\n' + lines.join('\n')); });

@@ -1,0 +1,90 @@
+
+import { it, afterEach } from 'vitest';
+import { userEvent, server, page } from 'vitest/browser';
+import { createPicker, getHour, getMinute, getText, getSwitcher, part, readDrawnMiddles, readFocus, readShown, readTime, recordEvents } from './time-picker.fixtures.ts';
+import { clickCentre, nextFrame } from '../browser.ts';
+import { captureEnlarged, enlargeText, restoreText } from '../enlarged-text.fixtures.ts';
+const WEB: Record<string, string> = { /* name: Base64 of the latin 400 file of each Fontsource font */ };
+const LOCAL = ['Liberation Sans', 'Liberation Serif', 'Liberation Mono', 'FreeSans', 'FreeSerif', 'Bitstream Charter', 'IPAGothic', 'WenQuanYi Zen Hei'];
+const lines: string[] = [];
+const say = (k: string, v: unknown) => { lines.push('READ ' + server.browser + ' ' + k + ' ' + JSON.stringify(v)); };
+const r = (n: number) => Math.round(n * 100) / 100;
+const use = (f: string) => { for (const t of ['plain', 'brand']) document.documentElement.style.setProperty('--md-ref-typeface-' + t, "'" + f + "'", 'important'); };
+afterEach(async () => { if (server.browser === 'chromium') await restoreText(); for (const t of ['plain', 'brand']) document.documentElement.style.removeProperty('--md-ref-typeface-' + t); });
+async function loadAll() { for (const [n, b] of Object.entries(WEB)) { if (![...document.fonts].some((f) => f.family.includes(n))) document.fonts.add(await new FontFace(n, 'url(data:font/woff2;base64,' + b + ')').load()); } }
+it('fonts', async () => {
+  await loadAll();
+  for (const f of ['Roboto', ...Object.keys(WEB), ...LOCAL]) {
+    use(f);
+    const p = await createPicker({ lang: 'en-US', value: '11:11', mode: 'input' });
+    await nextFrame();
+    const sep = part(p, '.separator') as HTMLElement;
+    const family = getComputedStyle(sep).fontFamily;
+    const pad = getComputedStyle(sep).paddingBlockEnd;
+    const a = await readDrawnMiddles(p, 40);
+    sep.style.paddingBlockEnd = '0px';
+    const b = await readDrawnMiddles(p, 40);
+    say('font ' + f, { family, pad, colonMinusDigit: r(a.separator - a.hour), without: r(b.separator - b.hour) });
+    p.remove();
+  }
+}, 120000);
+it.runIf(server.browser === 'chromium')('enlarged', async () => {
+  await loadAll();
+  await page.viewport(412, 915);
+  for (const f of ['Roboto', 'inter', 'merriweather', 'poppins', 'Liberation Serif']) for (const mode of ['input', 'scroll']) for (const pc of [100, 130, 200]) {
+    use(f);
+    const p = await createPicker({ lang: 'en-US', value: '11:11', mode });
+    await enlargeText(pc);
+    const a = await readDrawnMiddles(p, mode === 'input' ? 60 : 28, captureEnlarged);
+    say('enlarged ' + f + ' ' + mode + ' ' + pc, { colonMinusHour: r(a.separator - a.hour), colonMinusMinute: r(a.separator - a.minute), colonSize: getComputedStyle(part(p, '.separator')).fontSize });
+    await restoreText();
+    p.remove();
+  }
+}, 120000);
+it('equal write while typing', async () => {
+  const p = await createPicker({ lang: 'de', value: '07:30', mode: 'input' });
+  const log = recordEvents(p);
+  getHour(p).focus();
+  await userEvent.keyboard('1');
+  const before = [readShown(p), readFocus(p)];
+  p.mode = 'input';
+  const after = [readShown(p), readFocus(p)];
+  await userEvent.keyboard('2');
+  say('half typed, equal input', { before, after, end: [readShown(p), readTime(p), readFocus(p)], log: log.join('|') });
+  p.remove();
+  const q = await createPicker({ lang: 'de', value: '07:30', mode: 'scroll' });
+  getHour(q).focus();
+  await userEvent.keyboard('{Enter}1');
+  const b2 = [readFocus(q), getText(getHour(q)).hidden, getText(getHour(q)).value];
+  q.mode = 'scroll';
+  await nextFrame();
+  const a2 = [readFocus(q), getText(getHour(q)).hidden, getText(getHour(q)).value];
+  await userEvent.keyboard('{Escape}');
+  say('opened typing, equal scroll', { b2, a2, end: readTime(q) });
+  q.remove();
+});
+it('switch has the focus at an equal write', async () => {
+  const p = await createPicker({ lang: 'de', value: '07:30', mode: 'scroll' });
+  await clickCentre(getSwitcher(p));
+  getMinute(p).focus();
+  await userEvent.keyboard('4');
+  const b = [readShown(p), readFocus(p), getHour(p).mode];
+  p.mode = 'scroll';
+  await nextFrame();
+  say('typed after switch, write scroll', { b, a: [readShown(p), readTime(p), readFocus(p), getHour(p).mode] });
+  p.remove();
+});
+it('error drawing', async () => {
+  const look = (p: Awaited<ReturnType<typeof createPicker>>) => { const f = getHour(p); const c = (e: Element) => { const s = getComputedStyle(e); return [s.color, s.backgroundColor, s.outlineColor, s.borderTopColor, s.boxShadow]; }; return { host: c(f), text: c(getText(f)), invalid: getText(f).ariaInvalid }; };
+  const t = await createPicker({ value: '07:30', mode: 'input', error: '' });
+  const s = await createPicker({ value: '07:30', mode: 'scroll', error: '' });
+  const n = await createPicker({ value: '07:30', mode: 'scroll' });
+  const scrolled = look(s);
+  s.focus(); await userEvent.keyboard('{Enter}'); await nextFrame();
+  const opened = [look(s), getText(getHour(s)).hidden];
+  n.focus(); await userEvent.keyboard('{Enter}'); await nextFrame();
+  say('error', { typed: look(t), scrolled, opened, noErrorOpened: look(n) });
+  t.remove(); s.remove(); n.remove();
+});
+
+it('report', () => { throw new Error('\n' + lines.join('\n')); });
