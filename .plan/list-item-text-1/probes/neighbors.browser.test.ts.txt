@@ -1,0 +1,39 @@
+// How mx-sortable-list, mx-menu and an item's trail text and avatar show their texts while every text is enlarged.
+// Copy to packages/material-x/tests/list/neighbors.browser.test.ts and run that file. Each row fails to print its readings.
+import { afterEach, expect, it } from 'vitest';
+import '../../src/list/list-item.ts';
+import '../../src/list/sortable-list.ts';
+import '../../src/menu/menu-item.ts';
+import '../../src/menu/menu.ts';
+import { nextFrame } from '../browser.ts';
+import { enlargeText, restoreText } from '../enlarged-text.fixtures.ts';
+
+const LONG = "24 new messages from your colleagues and your friends and from everyone else in the office today and tomorrow";
+
+afterEach(restoreText);
+
+it.each([100, 130, 200])('%s%%', async (percent) => {
+  document.body.innerHTML = `
+    <mx-sortable-list style="inline-size: 300px"><mx-list-item><span slot="overline">Mail</span><span>Inbox</span><span slot="support">${LONG}</span></mx-list-item></mx-sortable-list>
+    <mx-list-item style="inline-size: 300px"><span slot="lead" data-avatar>W</span><span>Inbox</span><span slot="trail">A trailing text that wraps to lines</span></mx-list-item>
+    <mx-menu style="max-inline-size: 260px"><mx-menu-item><span>Copy</span><span slot="support">${LONG}</span><span slot="trail">Ctrl C</span></mx-menu-item></mx-menu>`;
+  document.querySelector('mx-menu')!.showPopover();
+  await nextFrame();
+  await enlargeText(percent);
+  const out: string[] = [];
+
+  for (const text of document.querySelectorAll('span')) {
+    const range = document.createRange();
+    range.selectNodeContents(text);
+    const lines = [...range.getClientRects()];
+    const top = Math.min(...lines.map((line) => line.top));
+    const bottom = Math.max(...lines.map((line) => line.bottom));
+    const slot = text.assignedSlot!;
+    const box = slot.getBoundingClientRect();
+    const item = text.parentElement!;
+    const outer = item.getBoundingClientRect();
+    out.push(`${item.parentElement!.localName} ${item.localName} ${text.slot || 'label'}: ${lines.length} lines, ${(bottom - top).toFixed(1)}px high; slot ${box.height.toFixed(1)}px, overflow ${getComputedStyle(slot).overflowY}; past the slot ${Math.max(0, bottom - box.bottom, box.top - top).toFixed(1)}px, past the item ${Math.max(0, bottom - outer.bottom, outer.top - top).toFixed(1)}px; own box ${text.getBoundingClientRect().width.toFixed(0)}x${text.getBoundingClientRect().height.toFixed(0)}`);
+  }
+
+  expect.fail(`READ ${percent}%\n${out.join('\n')}\nEND`);
+});

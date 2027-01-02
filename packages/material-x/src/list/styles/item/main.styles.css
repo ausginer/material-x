@@ -113,7 +113,6 @@ slot:has-slotted {
 .support {
   overflow: hidden;
   text-overflow: ellipsis;
-  align-content: center;
 }
 
 .label {
@@ -125,6 +124,11 @@ slot:has-slotted {
   letter-spacing: var(--_label-text-tracking);
 }
 
+/*
+ * The greatest heights below are in `lh`, which follows the line height that is
+ * drawn. A phone's browser that enlarges every text leaves the token's length
+ * as it was, so a height from the token would cut the lines.
+ */
 .overline {
   color: var(--_overline-color);
   font-family: var(--_overline-font);
@@ -132,7 +136,7 @@ slot:has-slotted {
   font-weight: var(--_overline-weight);
   line-height: var(--_overline-line-height);
   letter-spacing: var(--_overline-tracking);
-  max-block-size: var(--_supporting-text-line-height);
+  max-block-size: 1lh;
 }
 
 .support {
@@ -142,7 +146,7 @@ slot:has-slotted {
   font-weight: var(--_supporting-text-weight);
   line-height: var(--_supporting-text-line-height);
   letter-spacing: var(--_supporting-text-tracking);
-  max-block-size: calc(2 * var(--_supporting-text-line-height));
+  max-block-size: 2lh;
 }
 
 .lead {

@@ -1,0 +1,34 @@
+Read by probes/neighbors.browser.test.ts.txt on the repaired sheet in Chromium's emulation of a phone, 2027-01-02. "Past the slot" and "past the item" count the lines that the limit hides too.
+
+READ 100%
+mx-sortable-list mx-list-item overline: 1 lines, 13.0px high; slot 16.0px, overflow hidden; past the slot 0.0px, past the item 0.0px; own box 23x13
+mx-sortable-list mx-list-item label: 1 lines, 19.0px high; slot 24.0px, overflow hidden; past the slot 0.0px, past the item 0.0px; own box 42x19
+mx-sortable-list mx-list-item support: 3 lines, 56.0px high; slot 40.0px, overflow hidden; past the slot 18.0px, past the item 8.0px; own box 259x56
+body mx-list-item lead: 1 lines, 19.0px high; slot 40.0px, overflow visible; past the slot 0.0px, past the item 0.0px; own box 40x40
+body mx-list-item label: 1 lines, 19.0px high; slot 24.0px, overflow hidden; past the slot 0.0px, past the item 0.0px; own box 42x19
+body mx-list-item trail: 2 lines, 29.0px high; slot 32.0px, overflow visible; past the slot 0.0px, past the item 0.0px; own box 147x29
+mx-menu mx-menu-item label: 1 lines, 15.2px high; slot 19.0px, overflow hidden; past the slot 0.0px, past the item 0.0px; own box 32x15
+mx-menu mx-menu-item support: 4 lines, 58.8px high; slot 60.7px, overflow visible; past the slot 0.0px, past the item 0.0px; own box 180x61
+mx-menu mx-menu-item trail: 1 lines, 15.2px high; slot 19.0px, overflow visible; past the slot 0.0px, past the item 0.0px; own box 36x19
+
+READ 130%
+mx-sortable-list mx-list-item overline: 1 lines, 16.0px high; slot 20.8px, overflow hidden; past the slot 0.0px, past the item 0.0px; own box 29x16
+mx-sortable-list mx-list-item label: 1 lines, 24.0px high; slot 31.2px, overflow hidden; past the slot 0.0px, past the item 0.0px; own box 53x24
+mx-sortable-list mx-list-item support: 4 lines, 99.0px high; slot 52.0px, overflow hidden; past the slot 49.0px, past the item 39.0px; own box 265x99
+body mx-list-item lead: 1 lines, 24.0px high; slot 40.0px, overflow visible; past the slot 0.0px, past the item 0.0px; own box 40x40
+body mx-list-item label: 1 lines, 24.0px high; slot 31.2px, overflow hidden; past the slot 0.0px, past the item 0.0px; own box 53x24
+body mx-list-item trail: 2 lines, 36.8px high; slot 41.6px, overflow visible; past the slot 0.0px, past the item 0.0px; own box 124x37
+mx-menu mx-menu-item label: 1 lines, 19.0px high; slot 23.5px, overflow hidden; past the slot 0.0px, past the item 0.0px; own box 42x19
+mx-menu mx-menu-item support: 6 lines, 110.4px high; slot 113.0px, overflow visible; past the slot 0.0px, past the item 0.0px; own box 170x113
+mx-menu mx-menu-item trail: 1 lines, 19.0px high; slot 23.5px, overflow visible; past the slot 0.0px, past the item 0.0px; own box 46x24
+
+READ 200%
+mx-sortable-list mx-list-item overline: 1 lines, 25.0px high; slot 32.0px, overflow hidden; past the slot 0.0px, past the item 0.0px; own box 44x25
+mx-sortable-list mx-list-item label: 1 lines, 38.0px high; slot 48.0px, overflow hidden; past the slot 0.0px, past the item 0.0px; own box 81x38
+mx-sortable-list mx-list-item support: 6 lines, 233.0px high; slot 80.0px, overflow hidden; past the slot 156.0px, past the item 146.0px; own box 267x233
+body mx-list-item lead: 1 lines, 38.0px high; slot 48.0px, overflow visible; past the slot 0.0px, past the item 0.0px; own box 40x48
+body mx-list-item label: 2 lines, 38.0px high; slot 48.0px, overflow hidden; past the slot 0.0px, past the item 0.0px; own box 81x38
+body mx-list-item trail: 3 lines, 89.0px high; slot 96.0px, overflow visible; past the slot 0.0px, past the item 0.0px; own box 139x89
+mx-menu mx-menu-item label: 1 lines, 29.9px high; slot 36.2px, overflow hidden; past the slot 0.0px, past the item 0.0px; own box 64x30
+mx-menu mx-menu-item support: 12 lines, 344.1px high; slot 347.8px, overflow visible; past the slot 0.0px, past the item 0.0px; own box 146x348
+mx-menu mx-menu-item trail: 1 lines, 29.9px high; slot 36.2px, overflow visible; past the slot 0.0px, past the item 0.0px; own box 70x36

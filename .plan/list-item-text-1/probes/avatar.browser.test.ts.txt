@@ -1,0 +1,56 @@
+// How an item's avatar is drawn while every text is enlarged: its box, and how far its letters or its picture run past it.
+// Copy to packages/material-x/tests/list/avatar.browser.test.ts and run that file in Chromium. Each row fails to print its readings.
+import { afterEach, expect, it } from 'vitest';
+import '../../src/list/list-button-item.ts';
+import '../../src/list/list-item.ts';
+import '../../src/list/list-link-item.ts';
+import '../../src/list/list.ts';
+import { nextFrame } from '../browser.ts';
+import { enlargeText, restoreText } from '../enlarged-text.fixtures.ts';
+
+const PICTURE = `<img alt="" src="data:image/svg+xml,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200"/>')}">`;
+/** Every content for one item. The other two share its sheet, so one content is enough. */
+const CASES = [
+  ['mx-list-item', 'W'],
+  ['mx-list-item', 'VR'],
+  ['mx-list-item', 'WM'],
+  ['mx-list-item', PICTURE],
+  ['mx-list-button-item', 'VR'],
+  ['mx-list-link-item', 'VR'],
+] as const;
+
+/** A page's rule on the avatar wins over the item's, so each trial is one. */
+const SHEETS = {
+  'as built': '',
+  'at least one line wide':
+    '[data-avatar] { inline-size: max(40px, 1lh) !important }',
+  'as wide as its letters, and at least one line':
+    '[data-avatar] { inline-size: max-content !important; min-inline-size: max(40px, 1lh) }',
+};
+
+afterEach(restoreText);
+
+it.each(Object.entries(SHEETS))('%s', async (name, css) => {
+  const out: string[] = [];
+
+  for (const percent of [100, 130, 150, 167, 175, 200]) {
+    for (const [tag, letters] of CASES) {
+      document.body.innerHTML = `<style>${css}</style><mx-list style="inline-size: 300px"><${tag}><span slot="lead" data-avatar>${letters}</span><span>Inbox</span><span slot="support">Spec</span></${tag}></mx-list>`;
+      await nextFrame();
+      await enlargeText(percent);
+      const avatar = document.querySelector('[data-avatar]')!;
+      const box = avatar.getBoundingClientRect();
+      const range = document.createRange();
+      range.selectNodeContents(avatar);
+      const lines = [...range.getClientRects()];
+      const left = Math.min(...lines.map((line) => line.left));
+      const right = Math.max(...lines.map((line) => line.right));
+      const { borderRadius } = getComputedStyle(avatar);
+      out.push(
+        `${percent}% ${tag} ${letters === PICTURE ? 'a picture of 200px' : letters}: box ${box.width.toFixed(1)}x${box.height.toFixed(1)}, radius ${borderRadius}, ${lines.length} line(s), content ${(right - left).toFixed(1)}px wide, past the box ${Math.max(0, box.left - left, right - box.right).toFixed(1)}px`,
+      );
+    }
+  }
+
+  expect.fail(`READ ${name}\n${out.join('\n')}\nEND`);
+});

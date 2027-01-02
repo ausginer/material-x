@@ -1,0 +1,62 @@
+By probes/enlarged.mjs, 2027-01-02.
+
+chromium, a phone, text-size-adjust 100% set before the items are added
+  before: overline 20.0px, 2 lines, CUT; support 40.0px, 2 lines, whole
+  repair: overline 16.0px, 1 lines, whole; support 40.0px, 2 lines, whole
+  clamp: overline 16.0px, 1 lines, whole; support 40.0px, 2 lines, whole
+chromium, a phone, text-size-adjust 100% set after the items are added
+  before: overline 20.0px, 2 lines, CUT; support 40.0px, 2 lines, whole
+  repair: overline 16.0px, 1 lines, whole; support 40.0px, 2 lines, whole
+  clamp: overline 16.0px, 1 lines, whole; support 40.0px, 2 lines, whole
+chromium, a phone, text-size-adjust 115% set before the items are added
+  before: overline 20.0px, 1 lines, whole; support 40.0px, 2 lines, CUT
+  repair: overline 18.4px, 1 lines, whole; support 46.0px, 2 lines, whole
+  clamp: overline 18.4px, 1 lines, whole; support 46.0px, 2 lines, whole
+chromium, a phone, text-size-adjust 115% set after the items are added
+  before: overline 20.0px, 1 lines, whole; support 40.0px, 2 lines, CUT
+  repair: overline 18.4px, 1 lines, whole; support 46.0px, 2 lines, whole
+  clamp: overline 18.4px, 1 lines, whole; support 46.0px, 2 lines, whole
+chromium, a phone, text-size-adjust 130% set before the items are added
+  before: overline 20.0px, 1 lines, whole; support 40.0px, 2 lines, CUT
+  repair: overline 20.8px, 1 lines, whole; support 52.0px, 2 lines, whole
+  clamp: overline 20.8px, 1 lines, whole; support 52.0px, 2 lines, whole
+chromium, a phone, text-size-adjust 130% set after the items are added
+  before: overline 20.0px, 1 lines, whole; support 40.0px, 2 lines, CUT
+  repair: overline 20.8px, 1 lines, whole; support 52.0px, 2 lines, whole
+  clamp: overline 20.8px, 1 lines, whole; support 52.0px, 2 lines, whole
+chromium, a phone, text-size-adjust 150% set before the items are added
+  before: overline 20.0px, 1 lines, CUT; support 40.0px, 2 lines, CUT
+  repair: overline 24.0px, 1 lines, whole; support 60.0px, 2 lines, whole
+  clamp: overline 24.0px, 1 lines, whole; support 60.0px, 2 lines, whole
+chromium, a phone, text-size-adjust 150% set after the items are added
+  before: overline 20.0px, 1 lines, CUT; support 40.0px, 2 lines, CUT
+  repair: overline 24.0px, 1 lines, whole; support 60.0px, 2 lines, whole
+  clamp: overline 24.0px, 1 lines, whole; support 60.0px, 2 lines, whole
+chromium, a phone, text-size-adjust 175% set before the items are added
+  before: overline 20.0px, 1 lines, CUT; support 40.0px, 2 lines, CUT
+  repair: overline 28.0px, 1 lines, whole; support 70.0px, 2 lines, whole
+  clamp: overline 28.0px, 1 lines, whole; support 70.0px, 2 lines, whole
+chromium, a phone, text-size-adjust 175% set after the items are added
+  before: overline 20.0px, 1 lines, CUT; support 40.0px, 2 lines, CUT
+  repair: overline 28.0px, 1 lines, whole; support 70.0px, 2 lines, whole
+  clamp: overline 28.0px, 1 lines, whole; support 70.0px, 2 lines, whole
+chromium, a phone, text-size-adjust 200% set before the items are added
+  before: overline 20.0px, 1 lines, CUT; support 40.0px, 1 lines, whole
+  repair: overline 32.0px, 1 lines, whole; support 80.0px, 2 lines, whole
+  clamp: overline 32.0px, 1 lines, whole; support 80.0px, 2 lines, whole
+chromium, a phone, text-size-adjust 200% set after the items are added
+  before: overline 20.0px, 1 lines, CUT; support 40.0px, 1 lines, whole
+  repair: overline 32.0px, 1 lines, whole; support 80.0px, 2 lines, whole
+  clamp: overline 32.0px, 1 lines, whole; support 80.0px, 2 lines, whole
+firefox, the system text scale of 200% as a zoom of the text
+  before: overline 20.0px, 1 lines, CUT; support 40.0px, 1 lines, whole
+  repair: overline 32.0px, 1 lines, whole; support 80.0px, 2 lines, whole
+  clamp: overline 32.0px, 1 lines, whole; support 80.0px, 2 lines, whole
+firefox, own size
+  before: overline 20.0px, 2 lines, CUT; support 40.0px, 2 lines, whole
+  repair: overline 16.0px, 1 lines, whole; support 40.0px, 2 lines, whole
+  clamp: overline 16.0px, 1 lines, whole; support 40.0px, 2 lines, whole
+webkit, own size
+  before: overline 20.0px, 3 lines, CUT; support 40.0px, 3 lines, CUT
+  repair: overline 16.0px, 1 lines, whole; support 40.0px, 2 lines, whole
+  clamp: overline 16.0px, 1 lines, whole; support 40.0px, 2 lines, whole

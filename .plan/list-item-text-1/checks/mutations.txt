@@ -1,0 +1,109 @@
+The rows of tests/list/list-item-lines.browser.test.ts on each mutant of the list item's sheet, by probes/mutations.mjs, 2027-01-02.
+
+none, the repair (chromium)
+      Tests  30 passed (30)
+
+none, the repair (webkit)
+      Tests  3 passed | 27 skipped (30)
+
+the sheet before the repair (chromium)
+      Tests  12 failed | 18 passed (30)
+  FAIL mx-list-item lines > should show two lines of a longer supporting text and one of a longer overline
+  FAIL mx-list-button-item lines > should show two lines of a longer supporting text and one of a longer overline
+  FAIL mx-list-link-item lines > should show two lines of a longer supporting text and one of a longer overline
+  FAIL mx-list-item with every text at 130% (#1422) > should show whole lines with a supporting text longer than two lines
+  FAIL mx-list-button-item with every text at 130% (#1422) > should show whole lines with a supporting text longer than two lines
+  FAIL mx-list-link-item with every text at 130% (#1422) > should show whole lines with a supporting text longer than two lines
+  FAIL mx-list-item with every text at 200% (#1422) > should show whole lines with a supporting text of one line
+  FAIL mx-list-button-item with every text at 200% (#1422) > should show whole lines with a supporting text of one line
+  FAIL mx-list-link-item with every text at 200% (#1422) > should show whole lines with a supporting text of one line
+  FAIL mx-list-item with every text at 200% (#1422) > should show whole lines with a supporting text longer than two lines
+  FAIL mx-list-button-item with every text at 200% (#1422) > should show whole lines with a supporting text longer than two lines
+  FAIL mx-list-link-item with every text at 200% (#1422) > should show whole lines with a supporting text longer than two lines
+
+the sheet before the repair (webkit)
+      Tests  3 failed | 27 skipped (30)
+  FAIL mx-list-item lines > should show two lines of a longer supporting text and one of a longer overline
+  FAIL mx-list-button-item lines > should show two lines of a longer supporting text and one of a longer overline
+  FAIL mx-list-link-item lines > should show two lines of a longer supporting text and one of a longer overline
+
+the overline's height is the token's length again (chromium)
+      Tests  9 failed | 21 passed (30)
+  FAIL mx-list-item lines > should show two lines of a longer supporting text and one of a longer overline
+  FAIL mx-list-button-item lines > should show two lines of a longer supporting text and one of a longer overline
+  FAIL mx-list-link-item lines > should show two lines of a longer supporting text and one of a longer overline
+  FAIL mx-list-item with every text at 200% (#1422) > should show whole lines with a supporting text of one line
+  FAIL mx-list-item with every text at 200% (#1422) > should show whole lines with a supporting text longer than two lines
+  FAIL mx-list-button-item with every text at 200% (#1422) > should show whole lines with a supporting text of one line
+  FAIL mx-list-button-item with every text at 200% (#1422) > should show whole lines with a supporting text longer than two lines
+  FAIL mx-list-link-item with every text at 200% (#1422) > should show whole lines with a supporting text of one line
+  FAIL mx-list-link-item with every text at 200% (#1422) > should show whole lines with a supporting text longer than two lines
+
+the supporting text's height is the token's length again (chromium)
+      Tests  6 failed | 24 passed (30)
+  FAIL mx-list-item with every text at 130% (#1422) > should show whole lines with a supporting text longer than two lines
+  FAIL mx-list-button-item with every text at 130% (#1422) > should show whole lines with a supporting text longer than two lines
+  FAIL mx-list-link-item with every text at 130% (#1422) > should show whole lines with a supporting text longer than two lines
+  FAIL mx-list-item with every text at 200% (#1422) > should show whole lines with a supporting text longer than two lines
+  FAIL mx-list-button-item with every text at 200% (#1422) > should show whole lines with a supporting text longer than two lines
+  FAIL mx-list-link-item with every text at 200% (#1422) > should show whole lines with a supporting text longer than two lines
+
+no limit on the overline (chromium)
+      Tests  3 failed | 27 passed (30)
+  FAIL mx-list-item lines > should show two lines of a longer supporting text and one of a longer overline
+  FAIL mx-list-button-item lines > should show two lines of a longer supporting text and one of a longer overline
+  FAIL mx-list-link-item lines > should show two lines of a longer supporting text and one of a longer overline
+
+no limit on the supporting text (chromium)
+      Tests  12 failed | 18 passed (30)
+  FAIL mx-list-item lines > should show two lines of a longer supporting text and one of a longer overline
+  FAIL mx-list-button-item lines > should show two lines of a longer supporting text and one of a longer overline
+  FAIL mx-list-link-item lines > should show two lines of a longer supporting text and one of a longer overline
+  FAIL mx-list-item with every text at 100% (#1422) > should show whole lines with a supporting text longer than two lines
+  FAIL mx-list-button-item with every text at 100% (#1422) > should show whole lines with a supporting text longer than two lines
+  FAIL mx-list-link-item with every text at 100% (#1422) > should show whole lines with a supporting text longer than two lines
+  FAIL mx-list-item with every text at 130% (#1422) > should show whole lines with a supporting text longer than two lines
+  FAIL mx-list-button-item with every text at 130% (#1422) > should show whole lines with a supporting text longer than two lines
+  FAIL mx-list-link-item with every text at 130% (#1422) > should show whole lines with a supporting text longer than two lines
+  FAIL mx-list-item with every text at 200% (#1422) > should show whole lines with a supporting text longer than two lines
+  FAIL mx-list-button-item with every text at 200% (#1422) > should show whole lines with a supporting text longer than two lines
+  FAIL mx-list-link-item with every text at 200% (#1422) > should show whole lines with a supporting text longer than two lines
+
+one line of supporting text (chromium)
+      Tests  12 failed | 18 passed (30)
+  FAIL mx-list-item lines > should show two lines of a longer supporting text and one of a longer overline
+  FAIL mx-list-button-item lines > should show two lines of a longer supporting text and one of a longer overline
+  FAIL mx-list-link-item lines > should show two lines of a longer supporting text and one of a longer overline
+  FAIL mx-list-item with every text at 100% (#1422) > should show whole lines with a supporting text longer than two lines
+  FAIL mx-list-item with every text at 130% (#1422) > should show whole lines with a supporting text longer than two lines
+  FAIL mx-list-item with every text at 200% (#1422) > should show whole lines with a supporting text longer than two lines
+  FAIL mx-list-button-item with every text at 100% (#1422) > should show whole lines with a supporting text longer than two lines
+  FAIL mx-list-button-item with every text at 130% (#1422) > should show whole lines with a supporting text longer than two lines
+  FAIL mx-list-button-item with every text at 200% (#1422) > should show whole lines with a supporting text longer than two lines
+  FAIL mx-list-link-item with every text at 100% (#1422) > should show whole lines with a supporting text longer than two lines
+  FAIL mx-list-link-item with every text at 130% (#1422) > should show whole lines with a supporting text longer than two lines
+  FAIL mx-list-link-item with every text at 200% (#1422) > should show whole lines with a supporting text longer than two lines
+
+the content's height is fixed (chromium)
+      Tests  12 failed | 18 passed (30)
+  FAIL mx-list-item lines > should show two lines of a longer supporting text and one of a longer overline
+  FAIL mx-list-button-item lines > should show two lines of a longer supporting text and one of a longer overline
+  FAIL mx-list-link-item lines > should show two lines of a longer supporting text and one of a longer overline
+  FAIL mx-list-item with every text at 130% (#1422) > should show whole lines with a supporting text longer than two lines
+  FAIL mx-list-button-item with every text at 130% (#1422) > should show whole lines with a supporting text longer than two lines
+  FAIL mx-list-link-item with every text at 130% (#1422) > should show whole lines with a supporting text longer than two lines
+  FAIL mx-list-item with every text at 200% (#1422) > should show whole lines with a supporting text of one line
+  FAIL mx-list-button-item with every text at 200% (#1422) > should show whole lines with a supporting text of one line
+  FAIL mx-list-link-item with every text at 200% (#1422) > should show whole lines with a supporting text of one line
+  FAIL mx-list-item with every text at 200% (#1422) > should show whole lines with a supporting text longer than two lines
+  FAIL mx-list-button-item with every text at 200% (#1422) > should show whole lines with a supporting text longer than two lines
+  FAIL mx-list-link-item with every text at 200% (#1422) > should show whole lines with a supporting text longer than two lines
+
+the content is centered again (webkit)
+      Tests  3 failed | 27 skipped (30)
+  FAIL mx-list-item lines > should show two lines of a longer supporting text and one of a longer overline
+  FAIL mx-list-button-item lines > should show two lines of a longer supporting text and one of a longer overline
+  FAIL mx-list-link-item lines > should show two lines of a longer supporting text and one of a longer overline
+
+the content is centered again (chromium)
+      Tests  30 passed (30)

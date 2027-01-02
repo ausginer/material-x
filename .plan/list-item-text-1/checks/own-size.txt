@@ -1,0 +1,35 @@
+By probes/own-size.mjs, 2027-01-02.
+
+chromium 158.0.8127.18
+  one line: repair as before, line clamp as before
+  support of two lines: repair as before, line clamp as before
+  support over two lines: repair as before, line clamp DIFFERS
+  support over two lines, right to left: repair as before, line clamp DIFFERS
+  overline over one line: repair DIFFERS, line clamp DIFFERS
+  one long word in each: repair as before, line clamp as before
+  two elements in a slot: repair as before, line clamp as before
+  two blocks in a slot: repair as before, line clamp as before
+  a line break: repair as before, line clamp as before
+  an inline block: repair as before, line clamp as before
+firefox 159.0
+  one line: repair as before, line clamp as before
+  support of two lines: repair as before, line clamp as before
+  support over two lines: repair as before, line clamp DIFFERS
+  support over two lines, right to left: repair as before, line clamp DIFFERS
+  overline over one line: repair DIFFERS, line clamp DIFFERS
+  one long word in each: repair as before, line clamp as before
+  two elements in a slot: repair as before, line clamp as before
+  two blocks in a slot: repair as before, line clamp as before
+  a line break: repair as before, line clamp as before
+  an inline block: repair as before, line clamp as before
+webkit 27.2
+  one line: repair as before, line clamp as before
+  support of two lines: repair as before, line clamp as before
+  support over two lines: repair DIFFERS, line clamp DIFFERS
+  support over two lines, right to left: repair DIFFERS, line clamp DIFFERS
+  overline over one line: repair DIFFERS, line clamp DIFFERS
+  one long word in each: repair as before, line clamp as before
+  two elements in a slot: repair as before, line clamp as before
+  two blocks in a slot: repair as before, line clamp as before
+  a line break: repair as before, line clamp as before
+  an inline block: repair as before, line clamp as before

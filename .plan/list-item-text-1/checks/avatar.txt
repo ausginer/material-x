@@ -1,0 +1,118 @@
+Read by probes/avatar.browser.test.ts.txt at ac255c8a4 in Chromium's emulation of a phone, 2027-01-02. The text's line is 24px high at 100%.
+
+READ as built
+100% mx-list-item W: box 40.0x40.0, radius 36px, 1 line(s), content 14.3px wide, past the box 0.0px
+100% mx-list-item VR: box 40.0x40.0, radius 36px, 1 line(s), content 20.7px wide, past the box 0.0px
+100% mx-list-item WM: box 40.0x40.0, radius 36px, 1 line(s), content 28.4px wide, past the box 0.0px
+100% mx-list-item a picture of 200px: box 40.0x200.0, radius 36px, 1 line(s), content 200.0px wide, past the box 160.0px
+100% mx-list-button-item VR: box 40.0x40.0, radius 36px, 1 line(s), content 20.7px wide, past the box 0.0px
+100% mx-list-link-item VR: box 40.0x40.0, radius 36px, 1 line(s), content 20.7px wide, past the box 0.0px
+130% mx-list-item W: box 40.0x40.0, radius 36px, 1 line(s), content 18.5px wide, past the box 0.0px
+130% mx-list-item VR: box 40.0x40.0, radius 36px, 1 line(s), content 26.8px wide, past the box 0.0px
+130% mx-list-item WM: box 40.0x40.0, radius 36px, 1 line(s), content 36.8px wide, past the box 0.0px
+130% mx-list-item a picture of 200px: box 40.0x200.0, radius 36px, 1 line(s), content 200.0px wide, past the box 160.0px
+130% mx-list-button-item VR: box 40.0x40.0, radius 36px, 1 line(s), content 26.8px wide, past the box 0.0px
+130% mx-list-link-item VR: box 40.0x40.0, radius 36px, 1 line(s), content 26.8px wide, past the box 0.0px
+150% mx-list-item W: box 40.0x40.0, radius 36px, 1 line(s), content 21.3px wide, past the box 0.0px
+150% mx-list-item VR: box 40.0x40.0, radius 36px, 1 line(s), content 30.9px wide, past the box 0.0px
+150% mx-list-item WM: box 40.0x40.0, radius 36px, 1 line(s), content 42.4px wide, past the box 2.4px
+150% mx-list-item a picture of 200px: box 40.0x200.0, radius 36px, 1 line(s), content 200.0px wide, past the box 160.0px
+150% mx-list-button-item VR: box 40.0x40.0, radius 36px, 1 line(s), content 30.9px wide, past the box 0.0px
+150% mx-list-link-item VR: box 40.0x40.0, radius 36px, 1 line(s), content 30.9px wide, past the box 0.0px
+167% mx-list-item W: box 40.0x40.1, radius 36px, 1 line(s), content 23.7px wide, past the box 0.0px
+167% mx-list-item VR: box 40.0x40.1, radius 36px, 1 line(s), content 34.4px wide, past the box 0.0px
+167% mx-list-item WM: box 40.0x40.1, radius 36px, 1 line(s), content 47.2px wide, past the box 7.2px
+167% mx-list-item a picture of 200px: box 40.0x200.0, radius 36px, 1 line(s), content 200.0px wide, past the box 160.0px
+167% mx-list-button-item VR: box 40.0x40.1, radius 36px, 1 line(s), content 34.4px wide, past the box 0.0px
+167% mx-list-link-item VR: box 40.0x40.1, radius 36px, 1 line(s), content 34.4px wide, past the box 0.0px
+175% mx-list-item W: box 40.0x42.0, radius 36px, 1 line(s), content 24.8px wide, past the box 0.0px
+175% mx-list-item VR: box 40.0x42.0, radius 36px, 1 line(s), content 36.0px wide, past the box 0.0px
+175% mx-list-item WM: box 40.0x42.0, radius 36px, 1 line(s), content 49.4px wide, past the box 9.4px
+175% mx-list-item a picture of 200px: box 40.0x200.0, radius 36px, 1 line(s), content 200.0px wide, past the box 160.0px
+175% mx-list-button-item VR: box 40.0x42.0, radius 36px, 1 line(s), content 36.0px wide, past the box 0.0px
+175% mx-list-link-item VR: box 40.0x42.0, radius 36px, 1 line(s), content 36.0px wide, past the box 0.0px
+200% mx-list-item W: box 40.0x48.0, radius 36px, 1 line(s), content 28.3px wide, past the box 0.0px
+200% mx-list-item VR: box 40.0x48.0, radius 36px, 1 line(s), content 41.1px wide, past the box 1.1px
+200% mx-list-item WM: box 40.0x48.0, radius 36px, 1 line(s), content 56.5px wide, past the box 16.5px
+200% mx-list-item a picture of 200px: box 40.0x200.0, radius 36px, 1 line(s), content 200.0px wide, past the box 160.0px
+200% mx-list-button-item VR: box 40.0x48.0, radius 36px, 1 line(s), content 41.1px wide, past the box 1.1px
+200% mx-list-link-item VR: box 40.0x48.0, radius 36px, 1 line(s), content 41.1px wide, past the box 1.1px
+END
+
+READ at least one line wide
+100% mx-list-item W: box 40.0x40.0, radius 36px, 1 line(s), content 14.3px wide, past the box 0.0px
+100% mx-list-item VR: box 40.0x40.0, radius 36px, 1 line(s), content 20.7px wide, past the box 0.0px
+100% mx-list-item WM: box 40.0x40.0, radius 36px, 1 line(s), content 28.4px wide, past the box 0.0px
+100% mx-list-item a picture of 200px: box 40.0x200.0, radius 36px, 1 line(s), content 200.0px wide, past the box 160.0px
+100% mx-list-button-item VR: box 40.0x40.0, radius 36px, 1 line(s), content 20.7px wide, past the box 0.0px
+100% mx-list-link-item VR: box 40.0x40.0, radius 36px, 1 line(s), content 20.7px wide, past the box 0.0px
+130% mx-list-item W: box 40.0x40.0, radius 36px, 1 line(s), content 18.5px wide, past the box 0.0px
+130% mx-list-item VR: box 40.0x40.0, radius 36px, 1 line(s), content 26.8px wide, past the box 0.0px
+130% mx-list-item WM: box 40.0x40.0, radius 36px, 1 line(s), content 36.8px wide, past the box 0.0px
+130% mx-list-item a picture of 200px: box 40.0x200.0, radius 36px, 1 line(s), content 200.0px wide, past the box 160.0px
+130% mx-list-button-item VR: box 40.0x40.0, radius 36px, 1 line(s), content 26.8px wide, past the box 0.0px
+130% mx-list-link-item VR: box 40.0x40.0, radius 36px, 1 line(s), content 26.8px wide, past the box 0.0px
+150% mx-list-item W: box 40.0x40.0, radius 36px, 1 line(s), content 21.3px wide, past the box 0.0px
+150% mx-list-item VR: box 40.0x40.0, radius 36px, 1 line(s), content 30.9px wide, past the box 0.0px
+150% mx-list-item WM: box 40.0x40.0, radius 36px, 1 line(s), content 42.4px wide, past the box 2.4px
+150% mx-list-item a picture of 200px: box 40.0x200.0, radius 36px, 1 line(s), content 200.0px wide, past the box 160.0px
+150% mx-list-button-item VR: box 40.0x40.0, radius 36px, 1 line(s), content 30.9px wide, past the box 0.0px
+150% mx-list-link-item VR: box 40.0x40.0, radius 36px, 1 line(s), content 30.9px wide, past the box 0.0px
+167% mx-list-item W: box 40.1x40.1, radius 36px, 1 line(s), content 23.7px wide, past the box 0.0px
+167% mx-list-item VR: box 40.1x40.1, radius 36px, 1 line(s), content 34.4px wide, past the box 0.0px
+167% mx-list-item WM: box 40.1x40.1, radius 36px, 1 line(s), content 47.2px wide, past the box 7.1px
+167% mx-list-item a picture of 200px: box 40.1x200.0, radius 36px, 1 line(s), content 200.0px wide, past the box 159.9px
+167% mx-list-button-item VR: box 40.1x40.1, radius 36px, 1 line(s), content 34.4px wide, past the box 0.0px
+167% mx-list-link-item VR: box 40.1x40.1, radius 36px, 1 line(s), content 34.4px wide, past the box 0.0px
+175% mx-list-item W: box 42.0x42.0, radius 36px, 1 line(s), content 24.8px wide, past the box 0.0px
+175% mx-list-item VR: box 42.0x42.0, radius 36px, 1 line(s), content 36.0px wide, past the box 0.0px
+175% mx-list-item WM: box 42.0x42.0, radius 36px, 1 line(s), content 49.4px wide, past the box 7.4px
+175% mx-list-item a picture of 200px: box 42.0x200.0, radius 36px, 1 line(s), content 200.0px wide, past the box 158.0px
+175% mx-list-button-item VR: box 42.0x42.0, radius 36px, 1 line(s), content 36.0px wide, past the box 0.0px
+175% mx-list-link-item VR: box 42.0x42.0, radius 36px, 1 line(s), content 36.0px wide, past the box 0.0px
+200% mx-list-item W: box 48.0x48.0, radius 36px, 1 line(s), content 28.3px wide, past the box 0.0px
+200% mx-list-item VR: box 48.0x48.0, radius 36px, 1 line(s), content 41.1px wide, past the box 0.0px
+200% mx-list-item WM: box 48.0x48.0, radius 36px, 1 line(s), content 56.5px wide, past the box 8.5px
+200% mx-list-item a picture of 200px: box 48.0x200.0, radius 36px, 1 line(s), content 200.0px wide, past the box 152.0px
+200% mx-list-button-item VR: box 48.0x48.0, radius 36px, 1 line(s), content 41.1px wide, past the box 0.0px
+200% mx-list-link-item VR: box 48.0x48.0, radius 36px, 1 line(s), content 41.1px wide, past the box 0.0px
+END
+
+READ as wide as its letters, and at least one line
+100% mx-list-item W: box 40.0x40.0, radius 36px, 1 line(s), content 14.3px wide, past the box 0.0px
+100% mx-list-item VR: box 40.0x40.0, radius 36px, 1 line(s), content 20.7px wide, past the box 0.0px
+100% mx-list-item WM: box 40.0x40.0, radius 36px, 1 line(s), content 28.4px wide, past the box 0.0px
+100% mx-list-item a picture of 200px: box 200.0x200.0, radius 36px, 1 line(s), content 200.0px wide, past the box 0.0px
+100% mx-list-button-item VR: box 40.0x40.0, radius 36px, 1 line(s), content 20.7px wide, past the box 0.0px
+100% mx-list-link-item VR: box 40.0x40.0, radius 36px, 1 line(s), content 20.7px wide, past the box 0.0px
+130% mx-list-item W: box 40.0x40.0, radius 36px, 1 line(s), content 18.5px wide, past the box 0.0px
+130% mx-list-item VR: box 40.0x40.0, radius 36px, 1 line(s), content 26.8px wide, past the box 0.0px
+130% mx-list-item WM: box 40.0x40.0, radius 36px, 1 line(s), content 36.8px wide, past the box 0.0px
+130% mx-list-item a picture of 200px: box 200.0x200.0, radius 36px, 1 line(s), content 200.0px wide, past the box 0.0px
+130% mx-list-button-item VR: box 40.0x40.0, radius 36px, 1 line(s), content 26.8px wide, past the box 0.0px
+130% mx-list-link-item VR: box 40.0x40.0, radius 36px, 1 line(s), content 26.8px wide, past the box 0.0px
+150% mx-list-item W: box 40.0x40.0, radius 36px, 1 line(s), content 21.3px wide, past the box 0.0px
+150% mx-list-item VR: box 40.0x40.0, radius 36px, 1 line(s), content 30.9px wide, past the box 0.0px
+150% mx-list-item WM: box 42.4x42.4, radius 36px, 1 line(s), content 42.4px wide, past the box 0.0px
+150% mx-list-item a picture of 200px: box 200.0x200.0, radius 36px, 1 line(s), content 200.0px wide, past the box 0.0px
+150% mx-list-button-item VR: box 40.0x40.0, radius 36px, 1 line(s), content 30.9px wide, past the box 0.0px
+150% mx-list-link-item VR: box 40.0x40.0, radius 36px, 1 line(s), content 30.9px wide, past the box 0.0px
+167% mx-list-item W: box 40.1x40.1, radius 36px, 1 line(s), content 23.7px wide, past the box 0.0px
+167% mx-list-item VR: box 40.1x40.1, radius 36px, 1 line(s), content 34.4px wide, past the box 0.0px
+167% mx-list-item WM: box 47.2x47.2, radius 36px, 1 line(s), content 47.2px wide, past the box 0.0px
+167% mx-list-item a picture of 200px: box 200.0x200.0, radius 36px, 1 line(s), content 200.0px wide, past the box 0.0px
+167% mx-list-button-item VR: box 40.1x40.1, radius 36px, 1 line(s), content 34.4px wide, past the box 0.0px
+167% mx-list-link-item VR: box 40.1x40.1, radius 36px, 1 line(s), content 34.4px wide, past the box 0.0px
+175% mx-list-item W: box 42.0x42.0, radius 36px, 1 line(s), content 24.8px wide, past the box 0.0px
+175% mx-list-item VR: box 42.0x42.0, radius 36px, 1 line(s), content 36.0px wide, past the box 0.0px
+175% mx-list-item WM: box 49.4x49.4, radius 36px, 1 line(s), content 49.4px wide, past the box 0.0px
+175% mx-list-item a picture of 200px: box 200.0x200.0, radius 36px, 1 line(s), content 200.0px wide, past the box 0.0px
+175% mx-list-button-item VR: box 42.0x42.0, radius 36px, 1 line(s), content 36.0px wide, past the box 0.0px
+175% mx-list-link-item VR: box 42.0x42.0, radius 36px, 1 line(s), content 36.0px wide, past the box 0.0px
+200% mx-list-item W: box 48.0x48.0, radius 36px, 1 line(s), content 28.3px wide, past the box 0.0px
+200% mx-list-item VR: box 48.0x48.0, radius 36px, 1 line(s), content 41.1px wide, past the box 0.0px
+200% mx-list-item WM: box 56.5x56.5, radius 36px, 1 line(s), content 56.5px wide, past the box 0.0px
+200% mx-list-item a picture of 200px: box 200.0x200.0, radius 36px, 1 line(s), content 200.0px wide, past the box 0.0px
+200% mx-list-button-item VR: box 48.0x48.0, radius 36px, 1 line(s), content 41.1px wide, past the box 0.0px
+200% mx-list-link-item VR: box 48.0x48.0, radius 36px, 1 line(s), content 41.1px wide, past the box 0.0px
+END
