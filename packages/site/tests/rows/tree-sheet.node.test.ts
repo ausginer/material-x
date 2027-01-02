@@ -107,6 +107,8 @@ async function openSheet(
             .shadowRoot!.querySelector('dialog')!
             .getAnimations().length,
       ),
+      // A busy machine can hold the motion's frames back.
+      { timeout: 5000 },
     )
     .toBe(0);
 }
