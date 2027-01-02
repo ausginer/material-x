@@ -122,16 +122,24 @@ export async function openFrame(
   return { frame, url };
 }
 
+/** The roots of the components in `root`, at any depth. */
+function nestedRoots(root: ShadowRoot): readonly ShadowRoot[] {
+  return [...root.querySelectorAll('*')].flatMap(({ shadowRoot }) =>
+    shadowRoot ? [shadowRoot, ...nestedRoots(shadowRoot)] : [],
+  );
+}
+
 /**
  * The markup of `<tag attributes>` with its root serialized as a declarative
- * one, as a prerendered page has it. `tag` is defined in the row's document.
+ * one, and the roots of the components in it, as a prerendered page has them.
+ * `tag` is defined in the row's document.
  */
 export function serializePrerendered(tag: string, attributes = ''): string {
   const box = document.createElement('div');
   box.innerHTML = `<${tag} ${attributes}></${tag}>`;
   document.body.append(box);
   const root = box.firstElementChild!.shadowRoot!;
-  const html = `<${tag} ${attributes}><template shadowrootmode=open${root.delegatesFocus ? ' shadowrootdelegatesfocus' : ''}>${root.getHTML()}</template></${tag}>`;
+  const html = `<${tag} ${attributes}><template shadowrootmode=open${root.delegatesFocus ? ' shadowrootdelegatesfocus' : ''}>${root.getHTML({ shadowRoots: [...nestedRoots(root)] })}</template></${tag}>`;
   box.remove();
 
   return html;

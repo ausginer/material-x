@@ -1,0 +1,377 @@
+nested-focus.browser.test.ts.txt, 2027-01-01, at 494bd7b08 (material-x/time-pickers-1 with main at 6144ffed1).
+Playwright's Chromium, Firefox and WebKit. Each line is one Tab stop: the path of the focused control
+before the definitions run, and after "->" the path after them where it differs. "body" means that
+nothing has the focus. A case with no line has no Tab stop before its upgrade.
+
+The orders:
+  script              every definition in one task, in the order of the package's modules, which define
+                      the components inside first
+  inner-first-tasks   the same order, each definition in a task of its own
+  outer-first-script  the outer element first, every definition in one task
+  outer-first-tasks   the outer element first, each definition in a task of its own
+
+=== The sources of 494bd7b08
+
+PROBE chromium | mx-fab-menu  | inner-first-tasks
+PROBE chromium | mx-fab-menu  | outer-first-script
+PROBE chromium | mx-fab-menu  | outer-first-tasks
+PROBE chromium | mx-fab-menu  | script
+PROBE chromium | mx-scroll-field value=3 min=0 max=9 | inner-first-tasks
+  kept mx-scroll-field#0 > input#0
+PROBE chromium | mx-scroll-field value=3 min=0 max=9 | outer-first-script
+  kept mx-scroll-field#0 > input#0
+PROBE chromium | mx-scroll-field value=3 min=0 max=9 | outer-first-tasks
+  kept mx-scroll-field#0 > input#0
+PROBE chromium | mx-scroll-field value=3 min=0 max=9 | script
+  kept mx-scroll-field#0 > input#0
+PROBE chromium | mx-split-button  | inner-first-tasks
+  kept mx-split-button#0 > mx-button#0 > button#0
+  kept mx-split-button#0 > mx-icon-button#0 > button#0
+PROBE chromium | mx-split-button  | outer-first-script
+  kept mx-split-button#0 > mx-button#0 > button#0
+  kept mx-split-button#0 > mx-icon-button#0 > button#0
+PROBE chromium | mx-split-button  | outer-first-tasks
+  LOST mx-split-button#0 > mx-button#0 > button#0  ->  body#0
+  LOST mx-split-button#0 > mx-icon-button#0 > button#0  ->  body#0
+PROBE chromium | mx-split-button  | script
+  LOST mx-split-button#0 > mx-button#0 > button#0  ->  body#0
+  LOST mx-split-button#0 > mx-icon-button#0 > button#0  ->  body#0
+PROBE chromium | mx-time-picker lang=en-US value=07:30 | inner-first-tasks
+  kept mx-time-picker#0 > mx-scroll-field#0 > input#0
+  kept mx-time-picker#0 > mx-scroll-field#1 > input#0
+  kept mx-time-picker#0 > input#0
+  kept mx-time-picker#0 > mx-icon-button#0 > button#0
+PROBE chromium | mx-time-picker lang=en-US value=07:30 | outer-first-script
+  kept mx-time-picker#0 > mx-scroll-field#0 > input#0
+  kept mx-time-picker#0 > mx-scroll-field#1 > input#0
+  kept mx-time-picker#0 > input#0
+  kept mx-time-picker#0 > mx-icon-button#0 > button#0
+PROBE chromium | mx-time-picker lang=en-US value=07:30 | outer-first-tasks
+  LOST mx-time-picker#0 > mx-scroll-field#0 > input#0  ->  body#0
+  LOST mx-time-picker#0 > mx-scroll-field#1 > input#0  ->  body#0
+  kept mx-time-picker#0 > input#0
+  LOST mx-time-picker#0 > mx-icon-button#0 > button#0  ->  body#0
+PROBE chromium | mx-time-picker lang=en-US value=07:30 | script
+  LOST mx-time-picker#0 > mx-scroll-field#0 > input#0  ->  body#0
+  LOST mx-time-picker#0 > mx-scroll-field#1 > input#0  ->  body#0
+  kept mx-time-picker#0 > input#0
+  LOST mx-time-picker#0 > mx-icon-button#0 > button#0  ->  body#0
+PROBE chromium | mx-time-picker lang=en-US value=07:30 mode=input | inner-first-tasks
+  kept mx-time-picker#0 > mx-scroll-field#0 > input#1
+  kept mx-time-picker#0 > mx-scroll-field#1 > input#1
+  kept mx-time-picker#0 > input#0
+  kept mx-time-picker#0 > mx-icon-button#0 > button#0
+PROBE chromium | mx-time-picker lang=en-US value=07:30 mode=input | outer-first-script
+  LOST mx-time-picker#0 > mx-scroll-field#0 > input#1  ->  mx-time-picker#0 > mx-scroll-field#0 > input#0
+  LOST mx-time-picker#0 > mx-scroll-field#1 > input#1  ->  mx-time-picker#0 > mx-scroll-field#1 > input#0
+  kept mx-time-picker#0 > input#0
+  kept mx-time-picker#0 > mx-icon-button#0 > button#0
+PROBE chromium | mx-time-picker lang=en-US value=07:30 mode=input | outer-first-tasks
+  LOST mx-time-picker#0 > mx-scroll-field#0 > input#1  ->  body#0
+  LOST mx-time-picker#0 > mx-scroll-field#1 > input#1  ->  body#0
+  kept mx-time-picker#0 > input#0
+  LOST mx-time-picker#0 > mx-icon-button#0 > button#0  ->  body#0
+PROBE chromium | mx-time-picker lang=en-US value=07:30 mode=input | script
+  LOST mx-time-picker#0 > mx-scroll-field#0 > input#1  ->  body#0
+  LOST mx-time-picker#0 > mx-scroll-field#1 > input#1  ->  body#0
+  kept mx-time-picker#0 > input#0
+  LOST mx-time-picker#0 > mx-icon-button#0 > button#0  ->  body#0
+PROBE firefox | mx-fab-menu  | inner-first-tasks
+PROBE firefox | mx-fab-menu  | outer-first-script
+PROBE firefox | mx-fab-menu  | outer-first-tasks
+PROBE firefox | mx-fab-menu  | script
+PROBE firefox | mx-scroll-field value=3 min=0 max=9 | inner-first-tasks
+  kept mx-scroll-field#0 > input#0
+  kept mx-scroll-field#0 > input#0
+PROBE firefox | mx-scroll-field value=3 min=0 max=9 | outer-first-script
+  kept mx-scroll-field#0 > input#0
+  kept mx-scroll-field#0 > input#0
+PROBE firefox | mx-scroll-field value=3 min=0 max=9 | outer-first-tasks
+  kept mx-scroll-field#0 > input#0
+  kept mx-scroll-field#0 > input#0
+PROBE firefox | mx-scroll-field value=3 min=0 max=9 | script
+  kept mx-scroll-field#0 > input#0
+  kept mx-scroll-field#0 > input#0
+PROBE firefox | mx-split-button  | inner-first-tasks
+  kept mx-split-button#0 > mx-button#0 > button#0
+  kept mx-split-button#0 > mx-icon-button#0 > button#0
+  kept mx-split-button#0 > mx-icon-button#0 > button#0
+PROBE firefox | mx-split-button  | outer-first-script
+  kept mx-split-button#0 > mx-button#0 > button#0
+  kept mx-split-button#0 > mx-icon-button#0 > button#0
+  kept mx-split-button#0 > mx-icon-button#0 > button#0
+PROBE firefox | mx-split-button  | outer-first-tasks
+  LOST mx-split-button#0 > mx-button#0 > button#0  ->  body#0
+  LOST mx-split-button#0 > mx-icon-button#0 > button#0  ->  body#0
+  LOST mx-split-button#0 > mx-icon-button#0 > button#0  ->  body#0
+PROBE firefox | mx-split-button  | script
+  LOST mx-split-button#0 > mx-button#0 > button#0  ->  body#0
+  LOST mx-split-button#0 > mx-icon-button#0 > button#0  ->  body#0
+PROBE firefox | mx-time-picker lang=en-US value=07:30 | inner-first-tasks
+  kept mx-time-picker#0 > mx-scroll-field#0 > input#0
+  kept mx-time-picker#0 > mx-scroll-field#1 > input#0
+  kept mx-time-picker#0 > input#0
+  kept mx-time-picker#0 > mx-icon-button#0 > button#0
+  kept mx-time-picker#0 > mx-icon-button#0 > button#0
+PROBE firefox | mx-time-picker lang=en-US value=07:30 | outer-first-script
+  kept mx-time-picker#0 > mx-scroll-field#0 > input#0
+  kept mx-time-picker#0 > mx-scroll-field#1 > input#0
+  kept mx-time-picker#0 > input#0
+  kept mx-time-picker#0 > mx-icon-button#0 > button#0
+  kept mx-time-picker#0 > mx-icon-button#0 > button#0
+PROBE firefox | mx-time-picker lang=en-US value=07:30 | outer-first-tasks
+  LOST mx-time-picker#0 > mx-scroll-field#0 > input#0  ->  body#0
+  LOST mx-time-picker#0 > mx-scroll-field#1 > input#0  ->  body#0
+  kept mx-time-picker#0 > input#0
+  LOST mx-time-picker#0 > mx-icon-button#0 > button#0  ->  body#0
+  LOST mx-time-picker#0 > mx-icon-button#0 > button#0  ->  body#0
+PROBE firefox | mx-time-picker lang=en-US value=07:30 | script
+  LOST mx-time-picker#0 > mx-scroll-field#0 > input#0  ->  body#0
+  LOST mx-time-picker#0 > mx-scroll-field#1 > input#0  ->  body#0
+  kept mx-time-picker#0 > input#0
+  LOST mx-time-picker#0 > mx-icon-button#0 > button#0  ->  body#0
+  LOST mx-time-picker#0 > mx-icon-button#0 > button#0  ->  body#0
+PROBE firefox | mx-time-picker lang=en-US value=07:30 mode=input | inner-first-tasks
+  kept mx-time-picker#0 > mx-scroll-field#0 > input#1
+  kept mx-time-picker#0 > mx-scroll-field#1 > input#1
+  kept mx-time-picker#0 > input#0
+  kept mx-time-picker#0 > mx-icon-button#0 > button#0
+  kept mx-time-picker#0 > mx-icon-button#0 > button#0
+  kept mx-time-picker#0 > mx-scroll-field#1 > input#1
+PROBE firefox | mx-time-picker lang=en-US value=07:30 mode=input | outer-first-script
+  LOST mx-time-picker#0 > mx-scroll-field#0 > input#1  ->  mx-time-picker#0 > mx-scroll-field#0 > input#0
+  LOST mx-time-picker#0 > mx-scroll-field#1 > input#1  ->  mx-time-picker#0 > mx-scroll-field#1 > input#0
+  kept mx-time-picker#0 > input#0
+  kept mx-time-picker#0 > mx-icon-button#0 > button#0
+  kept mx-time-picker#0 > mx-icon-button#0 > button#0
+  LOST mx-time-picker#0 > mx-scroll-field#1 > input#1  ->  mx-time-picker#0 > mx-scroll-field#1 > input#0
+PROBE firefox | mx-time-picker lang=en-US value=07:30 mode=input | outer-first-tasks
+  LOST mx-time-picker#0 > mx-scroll-field#0 > input#1  ->  body#0
+  LOST mx-time-picker#0 > mx-scroll-field#1 > input#1  ->  body#0
+  kept mx-time-picker#0 > input#0
+  LOST mx-time-picker#0 > mx-icon-button#0 > button#0  ->  body#0
+  LOST mx-time-picker#0 > mx-icon-button#0 > button#0  ->  body#0
+  LOST mx-time-picker#0 > mx-scroll-field#1 > input#1  ->  body#0
+PROBE firefox | mx-time-picker lang=en-US value=07:30 mode=input | script
+  LOST mx-time-picker#0 > mx-scroll-field#0 > input#1  ->  body#0
+  LOST mx-time-picker#0 > mx-scroll-field#1 > input#1  ->  body#0
+  kept mx-time-picker#0 > input#0
+  LOST mx-time-picker#0 > mx-icon-button#0 > button#0  ->  body#0
+  LOST mx-time-picker#0 > mx-icon-button#0 > button#0  ->  body#0
+  LOST mx-time-picker#0 > mx-scroll-field#1 > input#1  ->  body#0
+PROBE webkit | mx-fab-menu  | inner-first-tasks
+PROBE webkit | mx-fab-menu  | outer-first-script
+PROBE webkit | mx-fab-menu  | outer-first-tasks
+PROBE webkit | mx-fab-menu  | script
+PROBE webkit | mx-scroll-field value=3 min=0 max=9 | inner-first-tasks
+  kept mx-scroll-field#0 > input#0
+PROBE webkit | mx-scroll-field value=3 min=0 max=9 | outer-first-script
+  kept mx-scroll-field#0 > input#0
+PROBE webkit | mx-scroll-field value=3 min=0 max=9 | outer-first-tasks
+  kept mx-scroll-field#0 > input#0
+PROBE webkit | mx-scroll-field value=3 min=0 max=9 | script
+  kept mx-scroll-field#0 > input#0
+PROBE webkit | mx-split-button  | inner-first-tasks
+  kept mx-split-button#0 > mx-button#0 > button#0
+  kept mx-split-button#0 > mx-icon-button#0 > button#0
+PROBE webkit | mx-split-button  | outer-first-script
+  kept mx-split-button#0 > mx-button#0 > button#0
+  kept mx-split-button#0 > mx-icon-button#0 > button#0
+PROBE webkit | mx-split-button  | outer-first-tasks
+  LOST mx-split-button#0 > mx-button#0 > button#0  ->  body#0
+  LOST mx-split-button#0 > mx-icon-button#0 > button#0  ->  body#0
+PROBE webkit | mx-split-button  | script
+  LOST mx-split-button#0 > mx-button#0 > button#0  ->  body#0
+  LOST mx-split-button#0 > mx-icon-button#0 > button#0  ->  body#0
+PROBE webkit | mx-time-picker lang=en-US value=07:30 | inner-first-tasks
+  kept mx-time-picker#0 > mx-scroll-field#0 > input#0
+  kept mx-time-picker#0 > mx-scroll-field#1 > input#0
+  kept mx-time-picker#0 > input#0
+  kept mx-time-picker#0 > mx-icon-button#0 > button#0
+PROBE webkit | mx-time-picker lang=en-US value=07:30 | outer-first-script
+  kept mx-time-picker#0 > mx-scroll-field#0 > input#0
+  kept mx-time-picker#0 > mx-scroll-field#1 > input#0
+  kept mx-time-picker#0 > input#0
+  kept mx-time-picker#0 > mx-icon-button#0 > button#0
+PROBE webkit | mx-time-picker lang=en-US value=07:30 | outer-first-tasks
+  LOST mx-time-picker#0 > mx-scroll-field#0 > input#0  ->  body#0
+  LOST mx-time-picker#0 > mx-scroll-field#1 > input#0  ->  body#0
+  kept mx-time-picker#0 > input#0
+  LOST mx-time-picker#0 > mx-icon-button#0 > button#0  ->  body#0
+PROBE webkit | mx-time-picker lang=en-US value=07:30 | script
+  LOST mx-time-picker#0 > mx-scroll-field#0 > input#0  ->  body#0
+  LOST mx-time-picker#0 > mx-scroll-field#1 > input#0  ->  body#0
+  kept mx-time-picker#0 > input#0
+  LOST mx-time-picker#0 > mx-icon-button#0 > button#0  ->  body#0
+PROBE webkit | mx-time-picker lang=en-US value=07:30 mode=input | inner-first-tasks
+  kept mx-time-picker#0 > mx-scroll-field#0 > input#1
+  kept mx-time-picker#0 > mx-scroll-field#1 > input#1
+  kept mx-time-picker#0 > input#0
+  kept mx-time-picker#0 > mx-icon-button#0 > button#0
+PROBE webkit | mx-time-picker lang=en-US value=07:30 mode=input | outer-first-script
+  LOST mx-time-picker#0 > mx-scroll-field#0 > input#1  ->  mx-time-picker#0 > mx-scroll-field#0 > input#0
+  LOST mx-time-picker#0 > mx-scroll-field#1 > input#1  ->  mx-time-picker#0 > mx-scroll-field#1 > input#0
+  kept mx-time-picker#0 > input#0
+  kept mx-time-picker#0 > mx-icon-button#0 > button#0
+PROBE webkit | mx-time-picker lang=en-US value=07:30 mode=input | outer-first-tasks
+  LOST mx-time-picker#0 > mx-scroll-field#0 > input#1  ->  body#0
+  LOST mx-time-picker#0 > mx-scroll-field#1 > input#1  ->  body#0
+  kept mx-time-picker#0 > input#0
+  LOST mx-time-picker#0 > mx-icon-button#0 > button#0  ->  body#0
+PROBE webkit | mx-time-picker lang=en-US value=07:30 mode=input | script
+  LOST mx-time-picker#0 > mx-scroll-field#0 > input#1  ->  body#0
+  LOST mx-time-picker#0 > mx-scroll-field#1 > input#1  ->  body#0
+  kept mx-time-picker#0 > input#0
+  LOST mx-time-picker#0 > mx-icon-button#0 > button#0  ->  body#0
+
+=== With carry.patch.txt, a scratch change of core's useShadowDOM
+
+PROBE chromium | mx-scroll-field value=3 min=0 max=9 | inner-first-tasks
+  kept mx-scroll-field#0 > input#0
+PROBE chromium | mx-scroll-field value=3 min=0 max=9 | outer-first-script
+  kept mx-scroll-field#0 > input#0
+PROBE chromium | mx-scroll-field value=3 min=0 max=9 | script
+  kept mx-scroll-field#0 > input#0
+PROBE chromium | mx-split-button  | inner-first-tasks
+  kept mx-split-button#0 > mx-button#0 > button#0
+  kept mx-split-button#0 > mx-icon-button#0 > button#0
+PROBE chromium | mx-split-button  | outer-first-script
+  kept mx-split-button#0 > mx-button#0 > button#0
+  kept mx-split-button#0 > mx-icon-button#0 > button#0
+PROBE chromium | mx-split-button  | script
+  kept mx-split-button#0 > mx-button#0 > button#0
+  kept mx-split-button#0 > mx-icon-button#0 > button#0
+PROBE chromium | mx-time-picker lang=en-US value=07:30 | inner-first-tasks
+  kept mx-time-picker#0 > mx-scroll-field#0 > input#0
+  kept mx-time-picker#0 > mx-scroll-field#1 > input#0
+  kept mx-time-picker#0 > input#0
+  kept mx-time-picker#0 > mx-icon-button#0 > button#0
+PROBE chromium | mx-time-picker lang=en-US value=07:30 | outer-first-script
+  kept mx-time-picker#0 > mx-scroll-field#0 > input#0
+  kept mx-time-picker#0 > mx-scroll-field#1 > input#0
+  kept mx-time-picker#0 > input#0
+  kept mx-time-picker#0 > mx-icon-button#0 > button#0
+PROBE chromium | mx-time-picker lang=en-US value=07:30 | script
+  kept mx-time-picker#0 > mx-scroll-field#0 > input#0
+  kept mx-time-picker#0 > mx-scroll-field#1 > input#0
+  kept mx-time-picker#0 > input#0
+  kept mx-time-picker#0 > mx-icon-button#0 > button#0
+PROBE chromium | mx-time-picker lang=en-US value=07:30 mode=input | inner-first-tasks
+  kept mx-time-picker#0 > mx-scroll-field#0 > input#1
+  kept mx-time-picker#0 > mx-scroll-field#1 > input#1
+  kept mx-time-picker#0 > input#0
+  kept mx-time-picker#0 > mx-icon-button#0 > button#0
+PROBE chromium | mx-time-picker lang=en-US value=07:30 mode=input | outer-first-script
+  LOST mx-time-picker#0 > mx-scroll-field#0 > input#1  ->  body#0
+  LOST mx-time-picker#0 > mx-scroll-field#1 > input#1  ->  body#0
+  kept mx-time-picker#0 > input#0
+  kept mx-time-picker#0 > mx-icon-button#0 > button#0
+PROBE chromium | mx-time-picker lang=en-US value=07:30 mode=input | script
+  kept mx-time-picker#0 > mx-scroll-field#0 > input#1
+  kept mx-time-picker#0 > mx-scroll-field#1 > input#1
+  kept mx-time-picker#0 > input#0
+  kept mx-time-picker#0 > mx-icon-button#0 > button#0
+PROBE firefox | mx-scroll-field value=3 min=0 max=9 | inner-first-tasks
+  kept mx-scroll-field#0 > input#0
+  kept mx-scroll-field#0 > input#0
+PROBE firefox | mx-scroll-field value=3 min=0 max=9 | outer-first-script
+  kept mx-scroll-field#0 > input#0
+  kept mx-scroll-field#0 > input#0
+PROBE firefox | mx-scroll-field value=3 min=0 max=9 | script
+  kept mx-scroll-field#0 > input#0
+  kept mx-scroll-field#0 > input#0
+PROBE firefox | mx-split-button  | inner-first-tasks
+  kept mx-split-button#0 > mx-button#0 > button#0
+  kept mx-split-button#0 > mx-icon-button#0 > button#0
+  kept mx-split-button#0 > mx-icon-button#0 > button#0
+PROBE firefox | mx-split-button  | outer-first-script
+  kept mx-split-button#0 > mx-button#0 > button#0
+  kept mx-split-button#0 > mx-icon-button#0 > button#0
+  kept mx-split-button#0 > mx-icon-button#0 > button#0
+PROBE firefox | mx-split-button  | script
+  kept mx-split-button#0 > mx-button#0 > button#0
+  kept mx-split-button#0 > mx-icon-button#0 > button#0
+PROBE firefox | mx-time-picker lang=en-US value=07:30 | inner-first-tasks
+  kept mx-time-picker#0 > mx-scroll-field#0 > input#0
+  kept mx-time-picker#0 > mx-scroll-field#1 > input#0
+  kept mx-time-picker#0 > input#0
+  kept mx-time-picker#0 > mx-icon-button#0 > button#0
+  kept mx-time-picker#0 > mx-icon-button#0 > button#0
+PROBE firefox | mx-time-picker lang=en-US value=07:30 | outer-first-script
+  kept mx-time-picker#0 > mx-scroll-field#0 > input#0
+  kept mx-time-picker#0 > mx-scroll-field#1 > input#0
+  kept mx-time-picker#0 > input#0
+  kept mx-time-picker#0 > mx-icon-button#0 > button#0
+  kept mx-time-picker#0 > mx-icon-button#0 > button#0
+PROBE firefox | mx-time-picker lang=en-US value=07:30 | script
+  kept mx-time-picker#0 > mx-scroll-field#0 > input#0
+  kept mx-time-picker#0 > mx-scroll-field#1 > input#0
+  kept mx-time-picker#0 > input#0
+  kept mx-time-picker#0 > mx-icon-button#0 > button#0
+  kept mx-time-picker#0 > mx-icon-button#0 > button#0
+PROBE firefox | mx-time-picker lang=en-US value=07:30 mode=input | inner-first-tasks
+  kept mx-time-picker#0 > mx-scroll-field#0 > input#1
+  kept mx-time-picker#0 > mx-scroll-field#1 > input#1
+  kept mx-time-picker#0 > input#0
+  kept mx-time-picker#0 > mx-icon-button#0 > button#0
+  kept mx-time-picker#0 > mx-icon-button#0 > button#0
+  kept mx-time-picker#0 > mx-scroll-field#1 > input#1
+PROBE firefox | mx-time-picker lang=en-US value=07:30 mode=input | outer-first-script
+  LOST mx-time-picker#0 > mx-scroll-field#0 > input#1  ->  body#0
+  LOST mx-time-picker#0 > mx-scroll-field#1 > input#1  ->  body#0
+  kept mx-time-picker#0 > input#0
+  kept mx-time-picker#0 > mx-icon-button#0 > button#0
+  kept mx-time-picker#0 > mx-icon-button#0 > button#0
+  LOST mx-time-picker#0 > mx-scroll-field#1 > input#1  ->  body#0
+PROBE firefox | mx-time-picker lang=en-US value=07:30 mode=input | script
+  kept mx-time-picker#0 > mx-scroll-field#0 > input#1
+  kept mx-time-picker#0 > mx-scroll-field#1 > input#1
+  kept mx-time-picker#0 > input#0
+  kept mx-time-picker#0 > mx-icon-button#0 > button#0
+  kept mx-time-picker#0 > mx-icon-button#0 > button#0
+  kept mx-time-picker#0 > mx-scroll-field#1 > input#1
+PROBE webkit | mx-scroll-field value=3 min=0 max=9 | inner-first-tasks
+  kept mx-scroll-field#0 > input#0
+PROBE webkit | mx-scroll-field value=3 min=0 max=9 | outer-first-script
+  kept mx-scroll-field#0 > input#0
+PROBE webkit | mx-scroll-field value=3 min=0 max=9 | script
+  kept mx-scroll-field#0 > input#0
+PROBE webkit | mx-split-button  | inner-first-tasks
+  kept mx-split-button#0 > mx-button#0 > button#0
+  kept mx-split-button#0 > mx-icon-button#0 > button#0
+PROBE webkit | mx-split-button  | outer-first-script
+  kept mx-split-button#0 > mx-button#0 > button#0
+  kept mx-split-button#0 > mx-icon-button#0 > button#0
+PROBE webkit | mx-split-button  | script
+  kept mx-split-button#0 > mx-button#0 > button#0
+  kept mx-split-button#0 > mx-icon-button#0 > button#0
+PROBE webkit | mx-time-picker lang=en-US value=07:30 | inner-first-tasks
+  kept mx-time-picker#0 > mx-scroll-field#0 > input#0
+  kept mx-time-picker#0 > mx-scroll-field#1 > input#0
+  kept mx-time-picker#0 > input#0
+  kept mx-time-picker#0 > mx-icon-button#0 > button#0
+PROBE webkit | mx-time-picker lang=en-US value=07:30 | outer-first-script
+  kept mx-time-picker#0 > mx-scroll-field#0 > input#0
+  kept mx-time-picker#0 > mx-scroll-field#1 > input#0
+  kept mx-time-picker#0 > input#0
+  kept mx-time-picker#0 > mx-icon-button#0 > button#0
+PROBE webkit | mx-time-picker lang=en-US value=07:30 | script
+  kept mx-time-picker#0 > mx-scroll-field#0 > input#0
+  kept mx-time-picker#0 > mx-scroll-field#1 > input#0
+  kept mx-time-picker#0 > input#0
+  kept mx-time-picker#0 > mx-icon-button#0 > button#0
+PROBE webkit | mx-time-picker lang=en-US value=07:30 mode=input | inner-first-tasks
+  kept mx-time-picker#0 > mx-scroll-field#0 > input#1
+  kept mx-time-picker#0 > mx-scroll-field#1 > input#1
+  kept mx-time-picker#0 > input#0
+  kept mx-time-picker#0 > mx-icon-button#0 > button#0
+PROBE webkit | mx-time-picker lang=en-US value=07:30 mode=input | outer-first-script
+  LOST mx-time-picker#0 > mx-scroll-field#0 > input#1  ->  body#0
+  LOST mx-time-picker#0 > mx-scroll-field#1 > input#1  ->  body#0
+  kept mx-time-picker#0 > input#0
+  kept mx-time-picker#0 > mx-icon-button#0 > button#0
+PROBE webkit | mx-time-picker lang=en-US value=07:30 mode=input | script
+  kept mx-time-picker#0 > mx-scroll-field#0 > input#1
+  kept mx-time-picker#0 > mx-scroll-field#1 > input#1
+  kept mx-time-picker#0 > input#0
+  kept mx-time-picker#0 > mx-icon-button#0 > button#0

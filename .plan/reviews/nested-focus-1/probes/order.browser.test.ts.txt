@@ -1,0 +1,41 @@
+/* Ran as packages/core/tests/controllers/zzProbe.browser.test.ts, with main's useShadowDOM.ts copied to
+   packages/core/src/controllers/zzMain.ts. It writes its readings to packages/core/, where "next" is the head. */
+import { afterEach, describe, expect, it } from 'vitest';
+import { server } from 'vitest/browser';
+import { useShadowDOM as next } from '../../src/controllers/useShadowDOM.ts';
+import { useShadowDOM as main } from '../../src/controllers/zzMain.ts';
+import { ControlledElement } from '../../src/element.ts';
+import { cleanupDOM, defineCE, nameCE, nextFrame } from '../browser.ts';
+const C = '<button id="first">a</button><button id="second">b</button>';
+const tpl = (h: string) => { const t = document.createElement('template'); t.innerHTML = h; return t; };
+function path() { const p: string[] = []; for (let e = document.activeElement; e; e = e.shadowRoot?.activeElement ?? null) p.push(e.id || e.localName); return p.join('>'); }
+function prep(use: typeof next, innerTree = C, innerHook: (r: ShadowRoot) => void = () => {}) {
+  const i = nameCE(), o = nameCE();
+  const def = (name: string, t: HTMLTemplateElement, hook: (r: ShadowRoot) => void = () => {}) => () => defineCE(name, class extends ControlledElement { constructor() { super(); hook(useS(this, [t])); } });
+  const useS = (h: ControlledElement, t: HTMLTemplateElement[]) => use(h, t, [], { delegatesFocus: true });
+  const r = (h: string) => '<template shadowrootmode="open" shadowrootdelegatesfocus>' + h + '</template>';
+  document.body.setHTMLUnsafe('<input id="page"><' + o + ' id="outer">' + r('<div><' + i + ' id="inner">' + r(C) + '</' + i + '></div>') + '</' + o + '>');
+  (document.querySelector('#outer')!.shadowRoot!.querySelector('#inner')!.shadowRoot!.querySelector('#second') as HTMLElement).focus();
+  return { inner: def(i, tpl(innerTree), innerHook), outer: def(o, tpl('<div><' + i + ' id="inner"></' + i + '></div>')), page: document.querySelector('#page') as HTMLElement };
+}
+const out: string[] = [];
+describe('probe', () => {
+  afterEach(cleanupDOM);
+  for (const [n, use] of [['main', main], ['next', next]] as const) {
+    it(n, async () => {
+      const rec = (w: string) => out.push(server.browser + ' ' + n + ' | ' + w + ' -> ' + path());
+      let x = prep(use); x.inner(); x.page.focus(); x.outer(); await nextFrame(); rec('inner; page.focus(); outer, one task');
+      x = prep(use); x.inner(); x.outer(); x.page.focus(); await nextFrame(); rec('inner; outer; page.focus(), one task');
+      x = prep(use); x.outer(); x.page.focus(); await nextFrame(); rec('outer alone; page.focus(), one task (inner undefined)');
+      x = prep(use); x.inner(); x.page.focus(); await nextFrame(); rec('inner alone; page.focus(), one task');
+      x = prep(use); { const p = x.page; document.addEventListener('focusout', () => setTimeout(() => p.focus()), { once: true }); } x.inner(); x.outer(); await new Promise((r) => setTimeout(r, 50)); rec('focusout handler, page.focus() in a timeout');
+      x = prep(use); { const p = x.page; document.addEventListener('focusout', () => p.focus(), { once: true }); } x.inner(); x.outer(); await new Promise((r) => setTimeout(r, 50)); rec('focusout handler, page.focus() at once');
+      x = prep(use, '<button id="first">a</button>'); x.inner(); x.outer(); await nextFrame(); rec('inner template without the control, one task');
+      x = prep(use, '<button id="first">a</button>'); x.inner(); await nextFrame(); rec('  the same, a task each: after inner'); x.outer(); await nextFrame(); rec('  the same, after outer');
+      const grow = (r: ShadowRoot) => { setTimeout(() => { if (!r.querySelector('#late')) { const b = document.createElement('button'); b.id = 'late'; r.append(b); } }); };
+      x = prep(use, C, grow); x.inner(); await new Promise((r) => setTimeout(r, 30)); ((document.querySelector('#outer')!.shadowRoot!.querySelector('#inner')!.shadowRoot!.querySelector('#late')) as HTMLElement).focus(); rec('inner draws a control later, focused'); x.outer(); await new Promise((r) => setTimeout(r, 30)); rec('  the same, after outer in its own task');
+      await server.commands.writeFile('./zz-' + server.browser + '-' + n + '.txt', out.splice(0).join('\n'));
+      expect(1).toBe(1);
+    });
+  }
+});

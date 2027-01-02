@@ -1,0 +1,101 @@
+/* The focus that the page moves in the task of the definitions, with four versions of useShadowDOM.
+   Ran as packages/core/tests/controllers/zzMoved.browser.test.ts, with each version copied beside useShadowDOM.ts:
+   main's (zzMain.ts), 096d4b93f's (zzHead.ts), and that one with page-wins.patch.txt (zzTrial.ts) and with the
+   patch's first hunk alone (zzCheck.ts). It writes its readings to packages/core/. */
+import { afterEach, describe, expect, it } from 'vitest';
+import { server } from 'vitest/browser';
+import { useShadowDOM as check } from '../../src/controllers/zzCheck.ts';
+import { useShadowDOM as head } from '../../src/controllers/zzHead.ts';
+import { useShadowDOM as main } from '../../src/controllers/zzMain.ts';
+import { useShadowDOM as trial } from '../../src/controllers/zzTrial.ts';
+import { ControlledElement } from '../../src/element.ts';
+import { cleanupDOM, defineCE, nameCE } from '../browser.ts';
+
+const CONTROLS = '<button id="first">a</button><button id="second">b</button>';
+const template = (html: string) => {
+  const element = document.createElement('template');
+  element.innerHTML = html;
+  return element;
+};
+const settle = async () => await new Promise((resolve) => setTimeout(resolve, 40));
+
+function path(): string {
+  const ids: string[] = [];
+  for (let element = document.activeElement; element; element = element.shadowRoot?.activeElement ?? null) {
+    ids.push(element.id || element.localName);
+  }
+  return ids.join('>');
+}
+
+/** The visitor's focus is on the inner element's second control. */
+function prepare(use: typeof head) {
+  const names = [nameCE(), nameCE()] as const;
+  const [innerName, outerName] = names;
+  const root = (html: string) => '<template shadowrootmode="open" shadowrootdelegatesfocus>' + html + '</template>';
+  const tag = (name: string, id: string, html = '') => '<' + name + ' id="' + id + '">' + html + '</' + name + '>';
+  const define = (name: string, html: string) => () => {
+    const content = template(html);
+    defineCE(name, class extends ControlledElement {
+      constructor() {
+        super();
+        use(this, [content], [], { delegatesFocus: true });
+      }
+    });
+  };
+  document.body.setHTMLUnsafe(
+    '<input id="page"><dialog id="dialog"><button id="close">c</button></dialog>' +
+      tag(outerName, 'outer', root('<div>' + tag(innerName, 'inner', root(CONTROLS)) + '</div>')),
+  );
+  const outerElement = document.querySelector<HTMLElement>('#outer')!;
+  const control = (id: string) =>
+    outerElement.shadowRoot!.querySelector('#inner')!.shadowRoot!.querySelector<HTMLElement>('#' + id)!;
+  control('second').focus();
+  return {
+    inner: define(innerName, CONTROLS),
+    outer: define(outerName, '<div>' + tag(innerName, 'inner') + '</div>'),
+    outerElement,
+    control,
+    page: document.querySelector<HTMLElement>('#page')!,
+    dialog: document.querySelector<HTMLDialogElement>('#dialog')!,
+  };
+}
+
+type Setup = ReturnType<typeof prepare>;
+const CASES: ReadonlyArray<readonly [string, (setup: Setup, note: (text: string) => void) => Promise<void> | void]> = [
+  ['inner; outer', (s) => { s.inner(); s.outer(); }],
+  ['outer; inner', (s) => { s.outer(); s.inner(); }],
+  ['inner | outer', async (s) => { s.inner(); await settle(); s.outer(); }],
+  ['outer | inner', async (s) => { s.outer(); await settle(); s.inner(); }],
+  ['inner; page.focus(); outer', (s) => { s.inner(); s.page.focus(); s.outer(); }],
+  ['inner; outer; page.focus()', (s) => { s.inner(); s.outer(); s.page.focus(); }],
+  ['outer; page.focus(); inner', (s) => { s.outer(); s.page.focus(); s.inner(); }],
+  ['inner; page.focus()', (s) => { s.inner(); s.page.focus(); }],
+  ['inner; dialog.showModal(); outer', (s) => { s.inner(); s.dialog.showModal(); s.outer(); }],
+  ['inner; outer; dialog.showModal()', (s) => { s.inner(); s.outer(); s.dialog.showModal(); }],
+  ['inner; first.focus(); outer', (s) => { s.inner(); s.control('first').focus(); s.outer(); }],
+  ['inner; outer; first.focus()', (s) => { s.inner(); s.outer(); s.control('first').focus(); }],
+  ['inner; outer; outer.focus()', (s) => { s.inner(); s.outer(); s.outerElement.focus(); }],
+  ['inner; page.focus(); page.blur(); outer', (s) => { s.inner(); s.page.focus(); s.page.blur(); s.outer(); }],
+  ['inner; what document.activeElement is at once', (s, note) => { s.inner(); note(document.activeElement === document.body ? 'body at once' : 'not body: ' + path()); }],
+];
+
+describe('probe', () => {
+  afterEach(cleanupDOM);
+  it('reads', { timeout: 60_000 }, async () => {
+    const lines: string[] = [];
+    for (const [name, run] of CASES) {
+      const cells: string[] = [];
+      for (const [version, use] of Object.entries({ main, head, check, trial })) {
+        const setup = prepare(use);
+        let extra = '';
+        await run(setup, (text) => { extra = ' (' + text + ')'; });
+        await settle();
+        cells.push(version + ': ' + path() + extra);
+        if (setup.dialog.open) setup.dialog.close();
+      }
+      lines.push(server.browser + ' | ' + name + ' | ' + cells.join(' | '));
+    }
+    await server.commands.writeFile('./zz-moved-' + server.browser + '.txt', lines.join('\n') + '\n');
+    expect(lines.length).toBe(CASES.length);
+  });
+});

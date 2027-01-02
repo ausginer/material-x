@@ -1,0 +1,46 @@
+/* Ran as packages/material-x/tests/zzPage.browser.test.ts. It writes its readings to packages/material-x/. */
+import { expect, it } from 'vitest';
+import { server } from 'vitest/browser';
+import '../src/button/split-button.ts';
+import '../src/button/button.ts';
+import { serializePrerendered } from './support/frame-page.ts';
+const mod = (p: string) => new URL('../src/' + p, import.meta.url).href;
+const blob = (s: string, type = 'text/javascript') => URL.createObjectURL(new Blob([s], { type }));
+const FOCUS = blob("document.querySelector('[name=native]').focus();");
+const S = mod('button/split-button.ts');
+const BUTTON = new URL(/["']([^"']*\/button\/button\.ts[^"']*)["']/.exec(await (await fetch(S)).text())![1]!, S).href;
+const B = 'import ' + JSON.stringify(BUTTON) + ';', F = 'import ' + JSON.stringify(FOCUS) + ';', X = 'import ' + JSON.stringify(mod('button/split-button.ts')) + ';';
+const deep = (d: Document) => { const p: string[] = []; for (let e = d.activeElement; e; e = e.shadowRoot?.activeElement ?? null) p.push(e.getAttribute('name') ?? e.getAttribute('part') ?? e.localName); return p.join('>'); };
+it('pages', { timeout: 150000 }, async () => {
+  const out: string[] = [];
+  for (const [name, tag, script] of [
+    ['split alone', 'mx-split-button', X],
+    ['button; focus; split', 'mx-split-button', B + F + X],
+    ['split; focus', 'mx-split-button', X + F],
+    ['button; split, no page focus', 'mx-split-button', B + X],
+    ['mx-button: button; focus', 'mx-button', B + F],
+  ] as const) {
+    const frame = document.createElement('iframe');
+    document.body.append(frame);
+    const loaded = new Promise((r) => { frame.onload = r; });
+    frame.src = blob('<!doctype html><input name=native>' + serializePrerendered(tag), 'text/html');
+    await loaded;
+    const d = frame.contentDocument!;
+    const el = d.querySelector(tag)!;
+    const inner = tag === 'mx-button' ? el : el.shadowRoot!.querySelector('[part=leading]')!;
+    inner.shadowRoot!.querySelector('button')!.focus();
+    const before = deep(d);
+    const s = d.createElement('script'); s.type = 'module'; s.textContent = script + 'document.body.dataset.ready = "";';
+    let error = '';
+    frame.contentWindow!.addEventListener('error', (e) => { error += 'ERR ' + e.message + ';'; }, true);
+    s.onerror = () => { error += 'script onerror;'; };
+    d.body.append(s);
+    const t0 = performance.now();
+    while (d.body.dataset['ready'] === undefined && !error && performance.now() - t0 < 30000) await new Promise((r) => setTimeout(r, 50));
+    if (d.body.dataset['ready'] === undefined) out.push('  not ready after ' + Math.round(performance.now() - t0) + ' ms: ' + error + ' ' + s.textContent);
+    await new Promise((r) => setTimeout(r, 100));
+    out.push(server.browser + ' | ' + name + ' | before ' + before + ' | after ' + deep(d) + ' | defined ' + !!(frame.contentWindow as any).customElements.get(tag));
+    frame.remove();
+  }
+  await server.commands.writeFile('./zz-page-' + server.browser + '.txt', out.join('\n') + '\n');
+});

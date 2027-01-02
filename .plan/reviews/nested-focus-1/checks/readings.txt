@@ -1,0 +1,159 @@
+Read 2027-01-02 by the reviewer, at 296c4cbb3 (head) and with useShadowDOM.ts of origin/main (main).
+
+##### 1. The affected files, the mutations of the implementer's record, and main's source: the count of each run #####
+M1 to M8 are the mutations of .plan/nested-focus-1/checks/witnesses.txt, written again from their names.
+"material" is split-button, entered-value and form-state-restore.
+
+head core | chromium | Tests  15 passed (15)
+head material | chromium | Tests  187 passed (187)
+head core | firefox | Tests  15 passed (15)
+head material | firefox | Tests  181 passed | 6 skipped (187)
+head core | webkit | Tests  15 passed (15)
+head material | webkit | Tests  181 passed | 6 skipped (187)
+M1 core | chromium | Tests  4 failed | 11 passed (15)
+M2 core | chromium | Tests  1 failed | 14 passed (15)
+M3 core | chromium | Tests  2 failed | 13 passed (15)
+M4 core | chromium | Tests  4 failed | 11 passed (15)
+M5 core | chromium | Tests  1 failed | 14 passed (15)
+M6 core | chromium | Tests  3 failed | 12 passed (15)
+M7 core | chromium | Tests  1 failed | 14 passed (15)
+M8 core | chromium | Tests  1 failed | 14 passed (15)
+MAIN core | chromium | Tests  6 failed | 9 passed (15)
+M1 core | firefox | Tests  4 failed | 11 passed (15)
+M2 core | firefox | Tests  1 failed | 14 passed (15)
+M3 core | firefox | Tests  2 failed | 13 passed (15)
+M4 core | firefox | Tests  4 failed | 11 passed (15)
+M5 core | firefox | Tests  1 failed | 14 passed (15)
+M6 core | firefox | Tests  3 failed | 12 passed (15)
+M7 core | firefox | Tests  1 failed | 14 passed (15)
+M8 core | firefox | Tests  1 failed | 14 passed (15)
+MAIN core | firefox | Tests  6 failed | 9 passed (15)
+M1 core | webkit | Tests  4 failed | 11 passed (15)
+M2 core | webkit | Tests  1 failed | 14 passed (15)
+M3 core | webkit | Tests  2 failed | 13 passed (15)
+M4 core | webkit | Tests  4 failed | 11 passed (15)
+M5 core | webkit | Tests  1 failed | 14 passed (15)
+M6 core | webkit | Tests  3 failed | 12 passed (15)
+M7 core | webkit | Tests  1 failed | 14 passed (15)
+M8 core | webkit | Tests  1 failed | 14 passed (15)
+MAIN core | webkit | Tests  6 failed | 9 passed (15)
+MAIN split | chromium | Tests  4 failed | 114 skipped (118)
+MAIN split | firefox | Tests  4 failed | 114 skipped (118)
+MAIN split | webkit | Tests  4 failed | 114 skipped (118)
+
+The rows that fail are the ones of the implementer's Chromium record, in each engine.
+
+##### 2. Two elements, one inside the other, with the focus in the inner one: ../probes/order.browser.test.ts.txt #####
+"page" is an <input> outside the outer element.
+
+chromium main | inner; page.focus(); outer, one task -> page
+chromium main | inner; outer; page.focus(), one task -> page
+chromium main | outer alone; page.focus(), one task (inner undefined) -> page
+chromium main | inner alone; page.focus(), one task -> outer>inner>second
+chromium main | focusout handler, page.focus() in a timeout -> page
+chromium main | focusout handler, page.focus() at once -> page
+chromium main | inner template without the control, one task -> body
+chromium main |   the same, a task each: after inner -> body
+chromium main |   the same, after outer -> body
+chromium main | inner draws a control later, focused -> outer>inner>late
+chromium main |   the same, after outer in its own task -> outer>inner>first
+chromium head | inner; page.focus(); outer, one task -> outer>inner>second
+chromium head | inner; outer; page.focus(), one task -> outer>inner>second
+chromium head | outer alone; page.focus(), one task (inner undefined) -> page
+chromium head | inner alone; page.focus(), one task -> outer>inner>second
+chromium head | focusout handler, page.focus() in a timeout -> page
+chromium head | focusout handler, page.focus() at once -> outer>inner>second
+chromium head | inner template without the control, one task -> body
+chromium head |   the same, a task each: after inner -> body
+chromium head |   the same, after outer -> body
+chromium head | inner draws a control later, focused -> outer>inner>late
+chromium head |   the same, after outer in its own task -> body
+firefox main | inner; page.focus(); outer, one task -> page
+firefox main | inner; outer; page.focus(), one task -> page
+firefox main | outer alone; page.focus(), one task (inner undefined) -> page
+firefox main | inner alone; page.focus(), one task -> outer>inner>second
+firefox main | focusout handler, page.focus() in a timeout -> body
+firefox main | focusout handler, page.focus() at once -> body
+firefox main | inner template without the control, one task -> body
+firefox main |   the same, a task each: after inner -> body
+firefox main |   the same, after outer -> body
+firefox main | inner draws a control later, focused -> outer>inner>late
+firefox main |   the same, after outer in its own task -> outer>inner>first
+firefox head | inner; page.focus(); outer, one task -> outer>inner>second
+firefox head | inner; outer; page.focus(), one task -> outer>inner>second
+firefox head | outer alone; page.focus(), one task (inner undefined) -> page
+firefox head | inner alone; page.focus(), one task -> outer>inner>second
+firefox head | focusout handler, page.focus() in a timeout -> outer>inner>second
+firefox head | focusout handler, page.focus() at once -> outer>inner>second
+firefox head | inner template without the control, one task -> body
+firefox head |   the same, a task each: after inner -> body
+firefox head |   the same, after outer -> body
+firefox head | inner draws a control later, focused -> outer>inner>late
+firefox head |   the same, after outer in its own task -> body
+webkit main | inner; page.focus(); outer, one task -> page
+webkit main | inner; outer; page.focus(), one task -> page
+webkit main | outer alone; page.focus(), one task (inner undefined) -> page
+webkit main | inner alone; page.focus(), one task -> outer>inner>second
+webkit main | focusout handler, page.focus() in a timeout -> body
+webkit main | focusout handler, page.focus() at once -> body
+webkit main | inner template without the control, one task -> body
+webkit main |   the same, a task each: after inner -> body
+webkit main |   the same, after outer -> body
+webkit main | inner draws a control later, focused -> outer>inner>late
+webkit main |   the same, after outer in its own task -> outer>inner>first
+webkit head | inner; page.focus(); outer, one task -> outer>inner>second
+webkit head | inner; outer; page.focus(), one task -> outer>inner>second
+webkit head | outer alone; page.focus(), one task (inner undefined) -> page
+webkit head | inner alone; page.focus(), one task -> outer>inner>second
+webkit head | focusout handler, page.focus() in a timeout -> outer>inner>second
+webkit head | focusout handler, page.focus() at once -> outer>inner>second
+webkit head | inner template without the control, one task -> body
+webkit head |   the same, a task each: after inner -> body
+webkit head |   the same, after outer -> body
+webkit head | inner draws a control later, focused -> outer>inner>late
+webkit head |   the same, after outer in its own task -> body
+
+##### 3. mx-split-button and mx-button on a page whose module graph moves the focus: ../probes/page.browser.test.ts.txt #####
+"native" is an <input> of the page. The modules of one line are static imports of one script, in that order.
+For main, packages/core/controllers/useShadowDOM.js was built from main's source.
+
+## head page probe | chromium
+chromium | split alone | before mx-split-button>leading>impl | after mx-split-button>leading>impl | defined true
+chromium | button; focus; split | before mx-split-button>leading>impl | after mx-split-button>leading>impl | defined true
+chromium | split; focus | before mx-split-button>leading>impl | after mx-split-button>leading>impl | defined true
+chromium | button; split, no page focus | before mx-split-button>leading>impl | after mx-split-button>leading>impl | defined true
+chromium | mx-button: button; focus | before mx-button>impl | after mx-button>impl | defined true
+## head page probe | firefox
+firefox | split alone | before mx-split-button>leading>impl | after mx-split-button>leading>impl | defined true
+firefox | button; focus; split | before mx-split-button>leading>impl | after mx-split-button>leading>impl | defined true
+firefox | split; focus | before mx-split-button>leading>impl | after mx-split-button>leading>impl | defined true
+firefox | button; split, no page focus | before mx-split-button>leading>impl | after mx-split-button>leading>impl | defined true
+firefox | mx-button: button; focus | before mx-button>impl | after mx-button>impl | defined true
+## head page probe | webkit
+webkit | split alone | before mx-split-button>leading>impl | after mx-split-button>leading>impl | defined true
+webkit | button; focus; split | before mx-split-button>leading>impl | after mx-split-button>leading>impl | defined true
+webkit | split; focus | before mx-split-button>leading>impl | after mx-split-button>leading>impl | defined true
+webkit | button; split, no page focus | before mx-split-button>leading>impl | after mx-split-button>leading>impl | defined true
+webkit | mx-button: button; focus | before mx-button>impl | after mx-button>impl | defined true
+## main page probe | chromium
+chromium | split alone | before mx-split-button>leading>impl | after body | defined true
+chromium | button; focus; split | before mx-split-button>leading>impl | after native | defined true
+chromium | split; focus | before mx-split-button>leading>impl | after native | defined true
+chromium | button; split, no page focus | before mx-split-button>leading>impl | after body | defined true
+chromium | mx-button: button; focus | before mx-button>impl | after mx-button>impl | defined true
+## main page probe | firefox
+firefox | split alone | before mx-split-button>leading>impl | after body | defined true
+firefox | button; focus; split | before mx-split-button>leading>impl | after native | defined true
+firefox | split; focus | before mx-split-button>leading>impl | after native | defined true
+firefox | button; split, no page focus | before mx-split-button>leading>impl | after body | defined true
+firefox | mx-button: button; focus | before mx-button>impl | after mx-button>impl | defined true
+## main page probe | webkit
+webkit | split alone | before mx-split-button>leading>impl | after body | defined true
+webkit | button; focus; split | before mx-split-button>leading>impl | after native | defined true
+webkit | split; focus | before mx-split-button>leading>impl | after native | defined true
+webkit | button; split, no page focus | before mx-split-button>leading>impl | after body | defined true
+webkit | mx-button: button; focus | before mx-button>impl | after mx-button>impl | defined true
+
+##### 4. The module alone, bundled and minified with rolldown: bytes, gzip, brotli #####
+main 514 338 284
+head 689 419 369
