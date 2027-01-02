@@ -1,0 +1,70 @@
+/*
+ * Ran as packages/material-x/tests/forced-colors/zzInherit.browser.test.ts, in Chromium and Firefox.
+ * What colored content gets when its page gives it `color: inherit` under forced colors, with no
+ * selector for the selected state.
+ */
+import { expect, it } from 'vitest';
+import { commands, server } from 'vitest/browser';
+import '../../src/icon/icon.ts';
+import '../../src/list/list.ts';
+import '../../src/list/list-button-item.ts';
+import '../../src/list/list-link-item.ts';
+import '../../src/select/select.ts';
+import '../../src/button/switch-button.ts';
+import '../../src/button/switch-icon-button.ts';
+import '../../src/chip/filter-chip.ts';
+import '../../src/navigation/navigation-bar.ts';
+import '../../src/navigation/navigation-item.ts';
+
+const icon = (s = '') => '<mx-icon class="c" ' + s + ' aria-hidden="true">M</mx-icon>';
+const span = (s = '') => '<span class="c" ' + s + '>A</span>';
+const deep = (s = '') => '<span ' + s + '><b class="c">A</b></span>';
+const avatar = (s = '') => '<span data-avatar ' + s + '><b class="c">A</b></span>';
+const KINDS = { icon, span, deep };
+const item = (tag: string, more = '') => (a: string, c: string) => '<mx-list><' + tag + ' class="x" ' + more + ' ' + a + '>' + c + '</' + tag + '></mx-list>';
+const ROWS: [string, (a: string, c: string) => string, string, string[]][] = [
+  ['mx-list-button-item', item('mx-list-button-item'), 'selected', ['', 'lead', 'overline', 'support', 'trail']],
+  ['mx-list-link-item', item('mx-list-link-item', 'href="#a"'), 'selected', ['', 'lead', 'trail']],
+  ['mx-switch-button', (a, c) => '<mx-switch-button class="x" ' + a + '>' + c + '</mx-switch-button>', 'checked', ['', 'icon']],
+  ['mx-switch-icon-button', (a, c) => '<mx-switch-icon-button class="x" aria-label="a" ' + a + '>' + c + '</mx-switch-icon-button>', 'checked', ['']],
+  ['mx-filter-chip', (a, c) => '<mx-filter-chip class="x" ' + a + '>' + c + '</mx-filter-chip>', 'selected', ['', 'icon']],
+  ['mx-navigation-item', (a, c) => '<mx-navigation-bar aria-label="m"><mx-navigation-item class="x" href="#a" ' + a + '>' + c + 'One</mx-navigation-item></mx-navigation-bar>', 'selected', ['icon']],
+  ['horizontal mx-navigation-item', (a, c) => '<mx-navigation-bar layout="horizontal" aria-label="m"><mx-navigation-item class="x" href="#a" ' + a + '>' + c + '</mx-navigation-item></mx-navigation-bar>', 'selected', ['']],
+  ['mx-option', (a, c) => '<mx-select value="' + (a.includes('selected') ? 'b' : 'a') + '"><mx-option value="a">A</mx-option><mx-option class="x" value="b" ' + a.replace('selected', '') + '>' + c + '</mx-option></mx-select>', 'selected', ['', 'lead', 'trail']],
+];
+
+it('inherit', { tags: ['playwright'], timeout: 120000 }, async () => {
+  await commands.emulateForcedColors(true);
+  const style = document.createElement('style');
+  style.textContent = '.c{color:#f90}@media (forced-colors: active){.c{color:inherit}}';
+  document.head.append(style);
+  const sys = ['Canvas', 'CanvasText', 'Highlight', 'HighlightText', 'GrayText', 'LinkText', 'ButtonText'].map((n) => {
+    const e = document.createElement('i');
+    e.style.cssText = 'forced-color-adjust:none;color:' + n;
+    document.body.append(e);
+    const c = getComputedStyle(e).color;
+    e.remove();
+    return [n, c] as const;
+  });
+  const name = (c: string) => sys.filter(([, v]) => v === c).map(([n]) => n).join('/') || c;
+  const out = ['##### ' + server.browser + ' ' + JSON.stringify(Object.fromEntries(sys))];
+  const read = async (html: string) => {
+    const box = document.createElement('div');
+    box.innerHTML = html;
+    document.body.append(box);
+    await new Promise((r) => setTimeout(r, 120));
+    const c = name(getComputedStyle(box.querySelector('.c')!).color);
+    box.remove();
+    return c;
+  };
+  for (const [tag, html, on, slots] of ROWS) for (const slot of slots) for (const [kind, make] of Object.entries(KINDS)) {
+    const s = slot && 'slot="' + slot + '"';
+    const cells: string[] = [];
+    for (const a of ['', on, on + ' disabled']) cells.push((a || 'rest') + ': ' + await read(html(a, make(s))));
+    out.push(tag + ' | ' + (slot || 'default') + ' | ' + kind + ' | ' + cells.join(' | '));
+  }
+  for (const a of ['', 'selected', 'selected disabled']) out.push('avatar in mx-list-button-item | ' + (a || 'rest') + ': ' + await read(ROWS[0]![1](a, avatar('slot="lead"') + 'One')));
+  style.remove();
+  await server.commands.writeFile('../../zz-inherit-' + server.browser + '.txt', out.join('\n') + '\n');
+  expect(out.length).toBeGreaterThan(1);
+});

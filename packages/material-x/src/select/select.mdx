@@ -174,6 +174,7 @@ A press on the field opens and closes the menu. A press on an option chooses it.
 - **Value:** the selected option's label.
 - **Disabled:** a disabled select or one in a disabled `<fieldset>` takes no focus and no press.
 - **Focus:** the select writes `tabindex="0"` when it connects without one. A `tabindex` you set stands.
+- **Forced colors:** in a high-contrast theme, the selected option is filled with `Highlight`, and the content that you color in it keeps your colors on that fill. Their contrast with the fill isn't guaranteed, so under `@media (forced-colors: active)`, give such content `color: inherit`, and `background: none` if it is text on a background of yours. It then has the option's color, selected or not. The option colors the other content itself.
 - **The menu's listbox has no accessible name,** because a name on it would be read as part of the select's value while the menu is open.
 
 ## Anatomy

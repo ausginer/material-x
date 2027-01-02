@@ -193,6 +193,13 @@
   /* The selected container is out of the forcing, so its shadow is too. */
   :host(:state(selected)) .host {
     forced-color-adjust: none;
+    /*
+     * Chromium doesn't paint the slotted content again when only its
+     * `forced-color-adjust` changes, and would keep the forced colors that it
+     * drew before the selection. A change of this inherited property makes it
+     * paint, and the value draws nothing differently (`RD-299`).
+     */
+    color-interpolation: auto;
     background-color: Highlight;
     border-color: Highlight;
     box-shadow: none;
