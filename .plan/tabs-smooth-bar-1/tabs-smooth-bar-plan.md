@@ -1,6 +1,6 @@
 # A bar that the page makes scroll smoothly stops at the tab that was selected last, in Firefox too
 
-For [#1378](https://github.com/ausginer/material-x/issues/1378), on `material-x/tabs-smooth-bar-1`, from `main` at `ec2a7c1d3`. The issue is the contract: [`repo:RD-270`](../decisions/RD-270.md) property 1 and the two cases of its witness. This plan has the approach, the readings and the work. No decision changes, and no question is open.
+For [#1378](https://github.com/ausginer/material-x/issues/1378), on `material-x/tabs-smooth-bar-1`, from `main` at `ec2a7c1d3`. The issue is the contract, with [`repo:RD-270`](../decisions/RD-270.md) property 1 and its ruling of 2027-01-02 on a bar that snaps. This plan has the approach, the readings and the work. No question is open.
 
 **A repair holds.** With a scratch change of a few lines in one file, no tab is cut off in Firefox in any pair of selections that was read, where `main` cuts it in most.
 
@@ -12,11 +12,11 @@ An instant scroll to the same place doesn't even stop the first one, as #1378 sa
 
 ## The approach
 
-**When the selected tab is in view already, or at most one pixel out of it, the bar moves away from its place and then to the place that shows the tab, instantly, in one task.** Each move changes the position, so Firefox sends it, and the last one is that place. The pixel is for a rounding error at the bar's end ([ruling 3](#rulings-on-the-report)). The bar then rests exactly there, as in Chromium and WebKit, and no frame is drawn between the moves.
+**When the selected tab is in view already, or at most one pixel out of it, the bar moves to each of its ends and then to the place that shows the tab, instantly, in one task.** At least one move away changes the position, so Firefox sends the last one too, and that is the place. The moves go as far as the ends because a bar that snaps takes a shorter one back ([ruling 5](#rulings-on-the-feature-proof)). The pixel is for a rounding error at the bar's end ([ruling 3](#rulings-on-the-report)). The bar then rests there, as in Chromium and WebKit, and no frame is drawn between the moves.
 
 1. **Only where the bar's computed `scroll-behavior` is `smooth`.** On every other page nothing changes, because no scroll of the bar's own is under way there.
 2. **In every engine alike.** Chromium and WebKit already end at that place, and go on to do so. A check of the browser would need a name or a feature to look for, and there is none.
-3. **The move away has to change the position at either end of the bar,** and in both directions of the text. At the start, and at the end, one of the two sides has no room. The scratch change moves by one pixel to each side and then back, which needs no branch. The implementer chooses the form.
+3. **The move away has to change the position at either end of the bar,** and in both directions of the text. At the start, and at the end, one of the two sides has no room. Moves to both ends and then back need no branch. The implementer chooses the form.
 4. **Only after the bar's first frame.** The first position is taken without an animation (`RD-270` property 2), and no scroll of the bar's runs before it.
 5. **The comment says that it is a workaround for Firefox,** and when it can go: once Firefox ends at the place that it was asked for.
 
@@ -45,11 +45,11 @@ All of it in Playwright's browsers on 2027-01-01, on a machine at a load of 26 t
 | Where | What |
 | --- | --- |
 | `packages/material-x/src/tabs/hooks/useBarScroll.ts` | The approach above. Nothing else of the tabs changes |
-| `packages/material-x/tests/tabs/tabs.browser.test.ts` | The row of #1378 for `mx-tabs` and `mx-link-tabs`, with its two cases |
+| `packages/material-x/tests/tabs/tabs.browser.test.ts` | The rows of #1378 for `mx-tabs` and `mx-link-tabs` |
 
 **How the row can be sure to fail without the repair.** Eight bars at once cost the time of one, and in the probe each group of eight in which the second tab was in view had at least one cut on `main`, but for one group of the fifth tab. So the row takes several groups. It counts only the bars whose second tab is in view at the second selection, and fails when there is none, because on a busy machine the scroll can be past it by then. Once the bar has moved, the second tab is therefore the first one that the bar shows whole ([ruling 1](#rulings-on-the-report)).
 
-**Checks:** the tabs' behavior and spec files in Chromium, and the new row in the three engines, with and without the repair. The mutations are the bar's present call, and the repair only where the distance is 0. A move to one side only owes no row ([ruling 2](#rulings-on-the-report)).
+**Checks:** the tabs' behavior and spec files in Chromium, and the new row in the three engines, with and without the repair. The mutations are the bar's present call, the repair only where the distance is 0, the repair on every bar, and a last move to the bar's old place. A move to one side only owes no row ([ruling 2](#rulings-on-the-report)), and neither does a move by one pixel ([ruling 5](#rulings-on-the-feature-proof)).
 
 **Documentation:** none. The JSDoc of `revealSelected` says what the bar does now, and no known limit is left.
 
@@ -62,7 +62,31 @@ By the architect on 2027-01-02, on the [report](tabs-smooth-bar-report.md) at `6
 3. **The repair where the distance is at most one pixel is right.** The plan's condition was too narrow. At the bar's end the distance can be a rounding error, and the call then asks for a place past the end and changes nothing, which is the same fault: 7 of 16 groups cut off the last tab. Where the tab really is up to a pixel out of view, the bar ends at the tab's place as before, and only the animation of that one pixel is gone. A greater distance keeps the smooth scroll. The row of the last tab is now the third case of the witness.
 4. **The cut in Chromium is #1420, and this unit can't hold it.** It also comes with this unit's repair, in 113 of 440 bars, and with the same instant moves before the smooth scroll, in 108 of 440. With `main`'s call it was 142 in the same run. Only an instant scroll in place of the smooth one held, and it takes the page's animation away from each selection. The cause isn't known, and finding it is that finding's work ([readings](checks/chromium-selection.txt)).
 
-**What the implementer owes:** ruling 1's row without its skip, read in the three engines and with the two mutations, and the report's and the pull request's text about the skip, the mutation and the Chromium reading. The source doesn't change.
+**What the implementer owes** is under the rulings on the feature proof.
+
+## Rulings on the feature proof
+
+By the architect on 2027-01-02, on the [feature proof](../reviews/tabs-smooth-bar-1/feature-proof-claude.md) of #1417 at `66ff01abb`. #1378 revision 4 has what they change in the contract. The numbers go on from the rulings on the report.
+
+5. **`proof-1` is repaired here: the bar moves to both of its ends, and not by one pixel to each side.** The approach said that each move changes the position. That isn't so in a bar that snaps. The likely reason, which wasn't traced in Firefox, is that the browser takes a move of one pixel back to the same snap position, so no move changes anything and the first scroll runs to its end. A move to an end leaves that position. In Firefox, with `proximity` and `mandatory` and the alignments `start`, `center` and `end`, the one-pixel repair sent 24 of 1232 bars to the other end, 1029px from the tab, and the moves to the ends sent none of 1193 there ([readings](checks/snap-ends.txt), [probe](probes/snap-ends.mjs.txt)).
+   - **Why here:** it is `RD-270` property 1, in the bar that this unit changes, and the unit made the cut larger than on `main`. The repair changes two places of a call and adds no case.
+   - **Nothing else changes with it.** In the three engines, a bar at rest stays where it is and gets the same one `scroll` and one `scrollend` as with the one-pixel moves. In Chromium a finger's drag and fling go on, and in WebKit a wheel's scroll ends at the selection, as with `main`'s call ([readings](checks/ends-rest-and-hand.txt)). Firefox with a visitor's scroll stays unread.
+   - **No row is owed for it.** The one-pixel repair fails in about 2 of 100 snapping bars, so a row would pass by chance with it. The comment at the call says why the moves go to the ends.
+   - **A limit stays:** the bar rests at a snap position of the page, which can cut off part of the tab, as on `main`: with the alignment `end`, by up to 3px in Firefox and 38px in WebKit. `RD-270` says so.
+6. **`proof-2` owes two rows,** because both mutations change what a page sees, and each shows at every selection. #1378 has them.
+7. **`proof-3` is right,** and the two sentences change.
+8. **The fault under a zoom is a finding of its own,** #1427, with its [readings](../tabs-zoom-1/checks/places.txt). It isn't repaired here: it needs no smooth scroll, and the indicator's motion has the same cause. Its unit starts after this one merges, because both change the same lines of `useBarScroll.ts`.
+
+**What the implementer owes now.** This list replaces the one under the rulings on the report:
+
+1. **The source:** the moves to both ends, and the comment at the call.
+2. **The row of the moved bar** by ruling 1, without its skip.
+3. **The two rows of ruling 6.**
+4. **The two JSDoc sentences of `proof-3`.**
+5. **The checks:** the rows in the three engines, and the four mutations of [the work](#the-work) in Firefox. The one on every bar also in Chromium and WebKit. Then the probe of ruling 5 in Firefox with the unit's own source: no bar rests at the far end.
+6. **The report and the pull request's text:** the moves, the rows, the mutations and the Chromium reading.
+
+The source changes, so the recheck reads it again with the rows.
 
 ## The other units of the tabs
 

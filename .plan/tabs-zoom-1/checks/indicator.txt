@@ -1,0 +1,15 @@
+probes/indicator.mjs.txt at 67f61080e, by the architect on 2027-01-02. The left edge of the active indicator in pixels of the screen, when the page selects the first of three tabs in place of the third:
+"old" is where the third tab's indicator was, "startsAt" where the first tab's indicator starts its motion, and "endsAt" where it ends. It starts where the old one was when "startsAt" is "old".
+
+firefox zoom 0.5              {"animations":1,"old":76,"startsAt":43,"endsAt":9}
+firefox zoom 1                {"animations":1,"old":152,"startsAt":152,"endsAt":18}
+firefox zoom 2                {"animations":1,"old":305,"startsAt":574,"endsAt":36}
+firefox transform: scale(.5)  {"animations":1,"old":176,"startsAt":143,"endsAt":109}
+chromium zoom 0.5              {"animations":1,"old":73,"startsAt":41,"endsAt":9}
+chromium zoom 1                {"animations":1,"old":146,"startsAt":146,"endsAt":18}
+chromium zoom 2                {"animations":1,"old":291,"startsAt":546,"endsAt":36}
+chromium transform: scale(.5)  {"animations":1,"old":173,"startsAt":141,"endsAt":109}
+webkit zoom 0.5              {"animations":1,"old":76,"startsAt":43,"endsAt":9}
+webkit zoom 1                {"animations":1,"old":152,"startsAt":152,"endsAt":18}
+webkit zoom 2                {"animations":1,"old":305,"startsAt":574,"endsAt":36}
+webkit transform: scale(.5)  {"animations":1,"old":176,"startsAt":143,"endsAt":109}
