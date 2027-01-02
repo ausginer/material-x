@@ -1,0 +1,105 @@
+
+import { it, expect } from 'vitest';
+import { userEvent, server, commands } from 'vitest/browser';
+import { createPicker, getHour, getMinute, getRadios, getSwitcher, part, readFocus, readShown, readTime, recordEvents } from './time-picker.fixtures.ts';
+import { clickCentre, nextFrame } from '../browser.ts';
+import { TAB } from '../focus-indicator.ts';
+const out: Record<string, unknown> = {};
+const box = (e: Element) => { const { left, right, top, bottom } = e.getBoundingClientRect(); return [left, right, top, bottom].map((n) => Math.round(n * 10) / 10); };
+it('mode same value', async () => {
+  for (const mode of ['input', 'scroll']) {
+    const p = await createPicker({ mode });
+    await clickCentre(getSwitcher(p));
+    const switched = getHour(p).mode;
+    p.setAttribute('mode', mode);
+    const attr = getHour(p).mode;
+    p.mode = mode as 'input';
+    out['mode ' + mode] = [switched, attr, getHour(p).mode];
+  }
+});
+it('typing 12h', async () => {
+  for (const [value, keys, field] of [['07:30','00','h'],['07:30','0','h'],['07:30','13','h'],['19:30','12','h'],['19:30','00','h'],['07:30','75','m'],['07:30','6','m']] as const) {
+    const p = await createPicker({ lang: 'en-US', value, mode: 'input' });
+    const log = recordEvents(p);
+    (field === 'h' ? getHour(p) : getMinute(p)).focus();
+    await userEvent.keyboard(keys);
+    const mid = [readShown(p), readTime(p), readFocus(p)];
+    await userEvent.keyboard(TAB);
+    out['12h ' + value + ' ' + keys] = [mid, readShown(p), readTime(p), log.join('|')];
+    p.remove();
+  }
+  for (const keys of ['24', '29', '30', '3']) {
+    const p = await createPicker({ lang: 'de', value: '07:30', mode: 'input' });
+    const log = recordEvents(p);
+    getHour(p).focus();
+    await userEvent.keyboard(keys);
+    const mid = [readShown(p), readTime(p), readFocus(p)];
+    await userEvent.keyboard(TAB);
+    out['24h ' + keys] = [mid, readShown(p), readTime(p), log.join('|')];
+    p.remove();
+  }
+});
+it('lang', async () => {
+  const a = document.createElement('div'); a.lang = 'de'; document.body.append(a);
+  const b = document.createElement('div'); b.lang = 'en-US'; document.body.append(b);
+  const p = await createPicker({ value: '19:30', lang: 'en-US' }, a);
+  const r = [readShown(p)];
+  p.removeAttribute('lang'); r.push(readShown(p));
+  b.append(p); await nextFrame(); r.push(readShown(p));
+  p.lang = ''; r.push(readShown(p));
+  p.hourcycle = null; out['lang'] = r; a.remove(); b.remove();
+});
+it('rtl', async () => {
+  const d = document.createElement('div'); d.dir = 'rtl'; d.style.width = '340px'; document.body.append(d);
+  const p = await createPicker({ lang: 'ar', hourcycle: 'h12', value: '07:30' }, d);
+  out['rtl'] = { hour: box(getHour(p)), minute: box(getMinute(p)), period: box(part(p, '.period')), sw: box(getSwitcher(p)) };
+  d.remove();
+});
+it('label and capture', async () => {
+  const l = document.createElement('label'); l.append('Alarm'); document.body.append(l);
+  const p = await createPicker({ lang: 'de', value: '07:30' }, l);
+  const seen: string[] = [];
+  const f = (e: Event) => { seen.push(e.type + ' ' + e.eventPhase + ' ' + (e.target as Element).localName + ' ' + readTime(p)); };
+  document.addEventListener('input', f, true); document.addEventListener('input', f); document.addEventListener('change', f, true); document.addEventListener('change', f);
+  p.focus(); await userEvent.keyboard('{ArrowDown}'); await new Promise((r) => { setTimeout(r, 400); });
+  out['capture'] = seen;
+  document.removeEventListener('input', f, true); document.removeEventListener('input', f); document.removeEventListener('change', f, true); document.removeEventListener('change', f);
+  l.remove();
+});
+it('change while typing', async () => {
+  const p = await createPicker({ lang: 'en-US', value: '19:30', mode: 'input' });
+  const log = recordEvents(p);
+  getHour(p).focus(); await userEvent.keyboard('8');
+  p.hourcycle = 'h23'; const r = [readShown(p), readTime(p)];
+  await userEvent.keyboard(TAB); out['clock in typing'] = [r, readShown(p), readTime(p), log.join('|')];
+  p.remove();
+});
+it('separator', async () => {
+  for (const a of [{ lang: 'en-US' }, { lang: 'de' }]) {
+    const p = await createPicker({ ...a, value: '07:30', mode: 'input' });
+    out['sep ' + a.lang] = { sep: box(part(p, '.separator')), hour: box(getHour(p)) };
+    p.remove();
+  }
+});
+it.runIf(server.browser === 'chromium')('enlarged', async () => {
+  const { enlargeText, restoreText } = await import('../enlarged-text.fixtures.ts');
+  const { page } = await import('vitest/browser');
+  await page.viewport(412, 915);
+  const res: unknown[] = [];
+  for (const mode of ['scroll', 'input']) {
+    const p = await createPicker({ lang: 'en-US', value: '07:30', mode });
+    for (const s of [100, 130, 200]) {
+      await enlargeText(s); await nextFrame();
+      const root = getHour(p).shadowRoot!;
+      const t = mode === 'scroll' ? root.querySelector('.scroller > .chosen') ?? root.querySelector('.chosen') : root.querySelector('.text');
+      const r = document.createRange(); if (t) r.selectNodeContents(t);
+      res.push([mode, s, 'field', box(getHour(p)), 'number', t ? box(mode === 'scroll' ? { getBoundingClientRect: () => r.getBoundingClientRect() } as Element : t) : null, t ? [(t as HTMLInputElement).scrollWidth, (t as HTMLInputElement).clientWidth, getComputedStyle(t).fontSize] : null]);
+      if (mode === 'scroll' && s !== 130) await page.screenshot({ path: "__review__" + '/enl-' + mode + s + '.png' });
+      if (mode === 'input' && s === 200) await page.screenshot({ path: "__review__" + '/enl-' + mode + s + '.png' });
+    }
+    p.remove();
+  }
+  await restoreText(); await page.viewport(1280, 720);
+  out['enlarged'] = res;
+});
+it('report', async () => { await commands.writeFile("__review__" + '/probe-' + server.browser + '.json', JSON.stringify(out, null, 1)); expect(1).toBe(1); });
