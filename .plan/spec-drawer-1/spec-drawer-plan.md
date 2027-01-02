@@ -6,6 +6,10 @@
 
 **Read again 2027-01-01 by the architect against the merged code,** with `RD-294`'s second amendment of that day. #1343's last repair changed when its button takes the fragment from the address, and a [probe](checks/back-with-sheet.txt) read what that means for the sheet. New are witnesses 11 and 12, the part of the approach on [Back](#back), and what the [other units](#the-other-units) mean for this one.
 
+**Changed 2027-01-02 by the architect,** on the owner's look at the built pages. He accepted them and asked for a movement at a press on a section's link. `RD-294`'s third amendment has it as property 9. New are witnesses 13 to 19, the part of the approach on [the movement](#the-movement), step 7 of the work list and [what the rows say in Firefox and WebKit](#two-faults-that-the-rows-show).
+
+**It goes to an implementer,** and not into an architect's session. The movement is a mechanism that the project doesn't have, and [one session for a whole unit](../../.agents/docs/agent-workflow.md#one-architect-session-for-a-whole-unit) needs a solution that it has. The architect began with one line of CSS, which would have been such a solution, and the readings refused it.
+
 ## What a reader sees
 
 In a window narrower than 840px:
@@ -16,7 +20,7 @@ In a window narrower than 840px:
 - **To go to the top,** the reader opens the list and presses the current page's name.
 - **The component pages have the same,** with their list of components.
 
-From 840px nothing changes.
+**A press on a section moves the page there,** in about half a second, and the same press in the column from 840px does too. Nothing else changes from 840px.
 
 **How the sheet is laid out,** from its top: the headline with the close button at its end, the filter field, and the tree as the column draws it, with the current page and its sections. At 390px it is about 320px wide, and the page is under the scrim beside it. Mx Architect Explainer drew it so for the owner, in a [picture](checks/sheet-from-the-end.png) over the built page. The picture has the real tree in a drawn box, so the sheet's measures are `mx-side-sheet`'s and the colors of the tree are the column's.
 
@@ -38,6 +42,15 @@ In `packages/site/tests/rows/`: `spec-page.node.test.ts` for the spec pages and 
 | 10 | Property 8 | At 840px and wider, `RD-288`'s rows 1 to 8 pass as they are and no round button is shown. With the sheet open, a change from 390 to 1000px closes it and puts the tree in its column. No request for the sheet's module before the first opening | The tree left in the sheet. The module in the page's entry |
 | 11 | Property 4, a spec page whose address names a section | On Buttons opened at `#specs`, at 390×844 and 800×900, after reading on from there: one press, by mouse and by Enter, on another section's link, on the link of _Specs_ itself and on the current page's link. After each, Back returns to the place of the press. One press and not two: after a second one, Chromium's Back is right without the repair | The fragment taken only when it is the start's own, and the sections' links left as the browser has them: in Chromium, Back then leads to the section's start, or leaves the page after a press on the same section's link |
 | 12 | Property 4, a component page | On Buttons at 390×844, in _Playground_ with no fragment, in _Tokens_ opened at `#tokens`, and in _Tokens_ reached by its tab: after reading on, the current page's link puts the page at its start with _Playground_ shown, and the page isn't loaded again. Back returns to the place of the press, with the section and its selected tab as they were | The fragment taken from the address, as on a spec page: Back shows _Playground_. The link's step alone: after a press on the tab, Back stays at the page's top |
+| 13 | Property 9, the movement | On Buttons, from the page's top and from its end to a section in the middle: by a link of the sheet at 390px, by a link of the column at 1280px, and by the sheet's current page's link on both kinds of page. The places of the page in each frame from the press on: some lie between the start and the end of the movement, none is farther than two windows from the end, each is nearer to it than the one before, and the heading ends under the top app bar. The end itself is never seen before the movement | The jump of today. The whole way shown. The link followed in one frame and the movement started in the next. The column's links left out |
+| 14 | Property 9, an image on the way | On Date pickers, Icon buttons and Badges, whose images before _Guidelines_ and _Accessibility_ have no height, with each image answered after 150 to 450ms: each section's link, from the top and from the end, puts its heading under the top app bar | One aim at the start of the movement |
+| 15 | Property 9, reduced motion | With `reducedMotion: 'reduce'`: the frames after a press have the start and the end alone | The setting not read |
+| 16 | Property 9, Back | On a spec page in the sheet and in the column, and on a component page: a step back 60ms and 250ms after the press. The page is at the place of the press, and is still there a second later. After a movement that has ended, the frames of Back have no place between the two | The movement not stopped by the step: in Chromium the page ends at the section |
+| 17 | Property 9, the reader's own scroll and the sheet | 100ms after a press: a turn of the wheel, and a key that scrolls, each move the page from where it is, and it doesn't go on to the heading. The sheet opened at that time: the page's place doesn't change while it is open | The movement not stopped by each |
+| 18 | Property 9, what doesn't move | A load at `#specs`, a reload, a return from another page and a link from another page to a section: the frames have no place on the way | `scroll-behavior: smooth` on the root |
+| 19 | Property 9, the rest stays | Witnesses 6, 11 and 12 pass as they are, with the movement on | — |
+
+Witnesses 13 and 16 to 18 read frames, and WebKit draws few of them on a busy machine: one place on the way is enough there. No row reads the movement's time, which a busy machine changes.
 
 **The rows that change:** `RD-288`'s witnesses 11 and 13 go, and rows 6, 8 and 11 here take over what they hold on Back and on a page without scripts. Witness 11 has had the single press from a section's address since #1343's last repair. Its case that a component page has no button goes too, and its case that there is none from 840px stays in row 10. SP13's _Back to top_ and SP16's hidden button follow the new name.
 
@@ -65,6 +78,21 @@ In `packages/site/tests/rows/`: `spec-page.node.test.ts` for the spec pages and 
 
 One way for both kinds of page would be simpler than two, if the kept place also passes row 11. The implementer may choose that.
 
+### The movement
+
+**The page moves itself: in each frame it aims at the heading again, and lies a shrinking distance from it.** The [probe](probes/movement.ts.txt) has it in some ten lines, and it passed in the three engines what the browser's own smooth scroll failed ([readings](checks/movement.txt)):
+
+- **An image without a height** can grow the page by thousands of pixels on the way. Aiming again makes that invisible, because the distance to the heading is what changes, and not a place in the page.
+- **Back:** the browser restores the place itself, once the movement has stopped. With the browser's smooth scroll, Chromium goes on with the movement after the step, and loses the place.
+- **The time** is the page's to choose. Half a second is Material's `md.sys.motion.duration.long2`. The curve is the implementer's, from Material's, as long as it doesn't go past the place.
+
+**The link is still followed first, and the page is put back before a frame is drawn.** The address, the step of the history, the kept place and the start of Tab are then as they are now, with no code for them. In the three engines no frame showed the place before the movement.
+
+- **The section bar didn't need a change for it.** It shows the first section and scrolls to it while the link is followed, so before the movement starts. That is a reading of the page's start, which is the only link of the tree on a component page.
+- **A step that the link itself adds also tells the page of a new address,** so what stops the movement at Back must not stop it at its own start.
+- **The time of a frame can be earlier than the time of the press.** The probe's second frame therefore went back, by up to 1,650px, and farther than two windows from the end. Witness 13 fails on that.
+- **The sheet closes before the link is followed,** and its lock goes a moment later. The movement ran through both in the three engines.
+
 **What to watch for:**
 
 - **The tree's styles depend on `.spec-tree` and `.spec-page` around it,** so a tree in the sheet loses them. In the probe's pictures it is a plain list. The rule that hides the sections in the _Markdown_ view is one of them.
@@ -80,8 +108,17 @@ One way for both kinds of page would be simpler than two, if the kept place also
 4. The component pages: property 7, with witness 12.
 5. The move to the column at 840px, and the loading at the first opening: property 8, with witness 10.
 6. `RD-294`'s status sentences, once the pull request has its number, and the implementation report.
+7. The movement: property 9, with witnesses 13 to 19, and the two faults below. Then the third amendment's status sentence, the report, #1396's description and a new build for the owner's second look.
 
 The pull request says `Closes #1358`. The unit has a feature proof, because the focus, the scrolling and the history are the engines' own.
+
+## Two faults that the rows show
+
+**`tree-sheet.node.test.ts` fails 7 of its rows in Firefox and WebKit,** on the branch at `bc8b7030d`, without the movement ([rows](checks/rows-firefox-webkit.txt)). The implementation report says that these engines weren't read. `verify` on the pull request doesn't read them either, and the merge queue would stop there. All 7 are rows of _the reader's last place after Back_ on a component page.
+
+- **After a reload, the page is at the section's start,** and not at the reader's place, in both engines. WebKit does the same after a return from another page. In the probe's frames, WebKit's page is at the right place first and then goes to the section's start: the browser scrolls to the address's fragment after the page's script has run. Property 4 and the approach on [Back](#back) ask for the place, so this is a repair of the unit.
+- **One row in Firefox** has 1527.5 where it expects 1528. It looks like the row's rounding, and not a wrong place: Firefox keeps half a pixel here.
+- **One row in WebKit** stops earlier, at `expected 1 to be +0`. Its cause wasn't read.
 
 ## The owner's look before the merge
 
@@ -112,6 +149,13 @@ aube exec just preview --host 0.0.0.0 --port 6006
 5. Press the current page's name, to go to the top. Is the arrow missed? On the component page, from _Tokens_, this also shows _Playground_ again, as opening the page does. Would he rather stay in _Tokens_?
 6. On Android, press the phone's Back while the list is open. It should close the list and not leave the page. No property promises it, so what he sees is a reading.
 7. Turn the phone with the list open. A phone whose long side is 840px or more then has the column.
+
+**His second look,** at the movement, on the same pages and in the same build:
+
+1. In the list, press a section that is near, and one that is far. Is the movement what he expects, and is half a second right?
+2. On the computer, press the sections in the column.
+3. Press a section and scroll at once with a finger. The page is his, and doesn't go on.
+4. Press Back. The page is at once where he was.
 
 **What the phone can't show:**
 

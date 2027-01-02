@@ -1,0 +1,83 @@
+/**
+ * Run from packages/site, as tests/movement.ts beside its support files, on a built site: node tests/movement.ts.
+ * Its question and its output are in ../checks/movement.txt. SITE_ENGINE is the engine. CSS is the style that is added to
+ * each page, and empty adds none. FAR is how many windows of the way are shown, and 0 follows the link with no movement.
+ * HOW=j is the page's own movement, and without it the browser's smooth scroll. HOW=n, p and f are three ways to repair Back
+ * for the browser's. ONLY is a list of cases, PAGES the pages of the case "images", and MS the delays of the case "mid".
+ */
+import { serveSite } from './support/serve.ts';
+import { DIST, ENGINE, launchBrowser } from './support/site.ts';
+import { openWithImages } from './support/open-with-images.ts';
+const CSS = process.env['CSS'] ?? '@media (prefers-reduced-motion: no-preference){:root{scroll-behavior:smooth}}';
+const only = process.env['ONLY']?.split(',');
+const b = await launchBrowser(); const s = await serveSite(DIST);
+console.log('##', ENGINE, b.version(), CSS ? 'smooth' : 'today');
+const SPEC='spec/components/buttons', COMP='components/buttons';
+async function open(path: string, w=390, h=844) {
+  const wrapped: any = { newContext: async (o: any) => { const c = await b.newContext(o);
+    await c.addInitScript(() => { const t: any[] = (window as any).T = []; const f = () => { const y = Math.round(scrollY); if (!t.length || t.at(-1)[1] !== y) t.push([Math.round(performance.now()), y]); requestAnimationFrame(f); }; requestAnimationFrame(f); });
+    return c; } };
+  const orig = wrapped.newContext;
+  wrapped.newContext = async (o: any) => { const c = await orig(o);
+    const np = c.newPage.bind(c); c.newPage = async () => { await c.route((u: URL) => u.hostname === '127.0.0.1' && u.pathname.endsWith('/'), async (r: any) => { const a = await r.fetch(); const t = (await a.text()).replace('</head>', () => '<style>' + CSS + '</style></head>'); await r.fulfill({ response: a, body: t }); }); return np(); }; return c; };
+  const page = await openWithImages(wrapped, s, path, w, h);
+  await page.evaluate((h: string) => { (window as any).HOW = h; }, process.env['HOW'] ?? '');
+  if (process.env['FAR']) await page.evaluate((far: number) => {
+    let frame = 0; const stopOwn = () => cancelAnimationFrame(frame);
+    const go = (hash: string) => { if ((window as any).HOW.includes('j')) { stopOwn(); const a = scrollY; location.assign(hash); const d = a - scrollY; const room = far * innerHeight; const way = Math.max(-room, Math.min(room, d));
+        if (!way || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        const target = document.getElementById(location.hash.slice(1))!; let begun = 0;
+        const step = (now: number) => { begun ||= now; const t = Math.min(1, (now - begun) / 500); target.scrollIntoView({ behavior: 'instant' }); if (t < 1) { scrollBy({ top: way * (1 - t) ** 3, behavior: 'instant' }); frame = requestAnimationFrame(step); } };
+        for (const n of ['popstate', 'wheel', 'touchstart', 'keydown']) addEventListener(n, stopOwn, { once: true, passive: true });
+        step(performance.now()); return; }
+      const from = scrollY; location.assign(hash); const to = scrollY; (window as any).sync = [from, to];
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      const room = far * innerHeight; scrollTo({ top: to + Math.max(-room, Math.min(room, from - to)), behavior: 'instant' });
+      document.getElementById(location.hash.slice(1))!.scrollIntoView({ behavior: 'smooth' }); const how = (window as any).HOW; const log = (window as any).EV = [] as any[];
+      for (const [t, n] of [[(window as any).navigation, 'navigate'], [window, 'popstate'], [window, 'scrollend']] as any) t?.addEventListener(n, () => log.push([n, Math.round(performance.now()), Math.round(scrollY)]));
+      if (how.includes('n')) (window as any).navigation?.addEventListener('navigate', stop, { once: true });
+      if (how.includes('p')) addEventListener('popstate', () => scrollTo({ top: from, behavior: 'instant' }), { once: true });
+      if (how.includes('f')) addEventListener('popstate', () => requestAnimationFrame(() => scrollTo({ top: from, behavior: 'instant' })), { once: true }); };
+    const stop = () => { (window as any).stops = ((window as any).stops ?? 0) + 1; scrollTo({ top: scrollY, behavior: 'instant' }); }; (window as any).stop = (window as any).HOW.includes('j') ? stopOwn : stop;
+    addEventListener('click', (e) => { const a = (e.composedPath()[0] as Element).closest?.('a'); if (!a || a.pathname !== location.pathname || !a.closest('.page-tree')) return;
+      e.preventDefault(); e.stopImmediatePropagation(); const sheet = a.closest('.tree-sheet') as any;
+      if (sheet) { sheet.close(); const t = document.getElementById(location.hash.slice(1));
+        if (t?.closest('.component-section')) { history.replaceState({ place: scrollY }, ''); history.scrollRestoration = 'manual'; } else if (location.hash) history.replaceState(history.state, '', location.pathname); }
+      go(a.hash || '#page-start'); }, true);
+  }, Number(process.env['FAR']));
+  return page;
+}
+const wait = (p: any, ms: number) => p.waitForTimeout(ms);
+const inst = async (p: any, y: number) => { await p.evaluate((y: number) => scrollTo({ top: y, behavior: 'instant' }), y); await wait(p, 300); };
+const reset = (p: any) => p.evaluate(() => { const T = (window as any).T; T.length = 0; T.push([Math.round(performance.now()), Math.round(scrollY)]); });
+// frames with a new place, the time from the first to the last, and from the act to the last
+const sum = (p: any, id?: string) => p.evaluate((id: string) => { const T = (window as any).T; const m = T.slice(1); return { n: m.length, move: m.length ? m.at(-1)[0] - m[0][0] : 0, last: m.length ? m.at(-1)[0] - T[0][0] : 0, from: T[0][1], y: Math.round(scrollY), hash: location.hash, top: id ? Math.round(document.getElementById(id)!.getBoundingClientRect().top) : undefined }; }, id);
+const openSheet = async (p: any) => { await p.locator('.tree-button a').click(); await p.waitForFunction(() => (document.querySelector('.tree-sheet') as any)?.open); await wait(p, 600); };
+const L = (id: string) => '.tree-sheet .tree-sections a[href="#' + id + '"]';
+const out = (n: string, o: any) => console.log(n.padEnd(38), JSON.stringify(o));
+const cases: Record<string, () => Promise<void>> = {
+  async sheet() { const p = await open(SPEC); await inst(p, 3000); await openSheet(p); await reset(p); await p.locator(L('accessibility')).click(); await wait(p, 2500); out('sheet: far section', await sum(p, 'accessibility'));
+    await p.keyboard.press('Tab'); out('  Tab goes to', await p.evaluate(() => document.activeElement!.outerHTML.slice(0, 90)));
+    await reset(p); await p.goBack(); await wait(p, 1500); out('  Back', await sum(p)); await reset(p); await p.goForward(); await wait(p, 1500); out('  Forward', await sum(p, 'accessibility')); await p.context().close(); },
+  async near() { const p = await open(SPEC + '#specs'); out('load at #specs', await sum(p, 'specs')); out('  places', await p.evaluate(() => (window as any).T)); const y = await p.evaluate(() => Math.round(scrollY)); await inst(p, y + 400); await openSheet(p); await reset(p); await p.locator(L('specs')).click(); await wait(p, 2500); out('sheet: 400px', await sum(p, 'specs')); await reset(p); await p.goBack(); await wait(p, 1500); out('  Back to ' + (y + 400), await sum(p)); await p.context().close(); },
+  async mid() { for (const ms of (process.env['MS'] ?? '60,250').split(',').map(Number)) { const p = await open(SPEC); await inst(p, 3000); await openSheet(p); await reset(p);
+    const at = await p.evaluate(([sel, ms]: any) => new Promise((ok) => { (document.querySelector(sel) as any).click(); setTimeout(() => { const y = Math.round(scrollY); history.back(); ok(y); }, ms); }), [L('accessibility'), ms]); await wait(p, 2000); out('Back after ' + ms + 'ms, at ' + at, { ...(await sum(p)), ev: JSON.stringify(await p.evaluate(() => (window as any).EV)) });
+    await inst(p, 3000); await openSheet(p); await reset(p); const r = await p.evaluate(([sel, ms]: any) => new Promise((ok) => { (document.querySelector(sel) as any).click(); setTimeout(() => { (window as any).stop(); document.documentElement.classList.add('scroll-locked'); (document.querySelector('.tree-sheet') as any).showModal(); const a = Math.round(scrollY); setTimeout(() => ok([a, Math.round(scrollY)]), 1500); }, ms); }), [L('accessibility'), ms]); out('sheet opened after ' + ms + 'ms', r); await p.context().close(); } },
+  async frames() { const show = async (p: any, name: string, sel: string, sheet: boolean) => { if (sheet) await openSheet(p); await reset(p); await p.evaluate((s: string) => (document.querySelector(s) as any).click(), sel); await wait(p, 1500); out(name, await p.evaluate(() => (window as any).T.map((t: any) => t[1]).join(' '))); await p.context().close(); };
+    for (const from of [0, 1e9]) { let p = await open(SPEC); await inst(p, from || 1000); await show(p, 'sheet to Guidelines from ' + (from ? 'end' : '1000'), L('guidelines'), true); p = await open(SPEC, 1280, 900); await inst(p, from); await show(p, 'column to Guidelines from ' + (from ? 'end' : 'top'), '.tree-sections a[href="#guidelines"]', false); }
+    let p = await open(SPEC); await inst(p, 5000); await show(p, 'sheet to the page, spec', '.tree-sheet a[aria-current="page"], .spec-tree a[aria-current="page"]', true);
+    for (const f of ['', '#tokens']) { p = await open(COMP + f); const y = f ? 9000 : 700; await inst(p, y); await show(p, 'sheet to the page, component ' + f, '.tree-sheet a[aria-current="page"]', true); } },
+  async images() { for (const path of process.env['PAGES']!.split(',')) { const c = await open(path); const ids: string[] = await c.evaluate(() => [...document.querySelectorAll('.tree-sections a')].map((a) => a.getAttribute('href')!.slice(1))); await c.context().close();
+    for (const id of ids.slice(1)) for (const from of ['top', 'end']) { const p = await open(path); let n = 0;
+      await p.context().route((u: URL) => u.hostname.includes('firebasestorage'), async (r: any) => { n++; await new Promise((ok) => setTimeout(ok, 150 + 100 * (n % 4))); await r.fallback(); });
+      if (from === 'end') await inst(p, 1e9); const h0 = await p.evaluate(() => document.documentElement.scrollHeight); const n0 = n; await reset(p);
+      await p.evaluate((id: string) => (document.querySelector('.tree-sections a[href="#' + id + '"]') as any).click(), id); await wait(p, 2500); const r = await sum(p, id); out(path + ' ' + id + ' from ' + from, { top: r.top, n: r.n, last: r.last, grown: (await p.evaluate(() => document.documentElement.scrollHeight)) - h0, loaded: n - n0 }); await p.context().close(); } } },
+  async wheel() { const p = await open(SPEC); await inst(p, 3000); await openSheet(p); await p.mouse.move(200, 400); await reset(p); await p.locator(L('accessibility')).click(); await p.mouse.move(200, 400); await wait(p, 60); await p.mouse.wheel(0, -200); await wait(p, 2500); out('wheel on the way', await sum(p, 'accessibility')); await p.context().close(); },
+  async comp() { for (const [f, tab] of [['', ''], ['#tokens', ''], ['', 'tokens']]) { const p = await open(COMP + f); out('component load ' + f, await sum(p)); if (tab) { await p.locator('.section-bar mx-link-tab[href="#tokens"]').click(); await wait(p, 300); } const y = await p.evaluate(() => Math.round(scrollY)) + 1500; await inst(p, y); await openSheet(p); await reset(p); await p.locator('.tree-sheet a[aria-current="page"]').click(); await wait(p, 2000); out('component to start from ' + y, await sum(p)); await reset(p); await p.goBack(); await wait(p, 1500); out('  Back', await sum(p)); await inst(p, y - 300); await p.reload(); await wait(p, 2500); out('  reload at ' + (y - 300), await sum(p)); out('  places', await p.evaluate(() => (window as any).T.slice(0, 12))); await p.context().close(); } },
+  async column() { const p = await open(SPEC, 1280, 900); await inst(p, 3000); await reset(p); await p.locator('.tree-sections a[href="#accessibility"]').click(); await wait(p, 2500); out('column: far section', await sum(p, 'accessibility')); await reset(p); await p.goBack(); await wait(p, 1500); out('  Back', await sum(p)); await p.reload(); await wait(p, 2500); out('  reload', await sum(p)); out('  places', await p.evaluate(() => (window as any).T.slice(0, 8)));
+    await p.goto(s.url + 'material-x/'); await wait(p, 500); await p.goBack(); await wait(p, 1500); out('  return from another page', await sum(p)); out('  places', await p.evaluate(() => (window as any).T.slice(0, 8)));
+    await p.evaluate(() => { const a = document.createElement('a'); a.href = '/material-x/spec/components/chips/#specs'; a.id = 'x'; a.textContent = 'x'; a.style.cssText = 'position:fixed;top:100px;left:0;z-index:99'; document.body.append(a); }); await p.locator('#x').click(); await p.waitForURL(/chips/); await wait(p, 2500); out('link to a section of another page', await sum(p, 'specs')); out('  places', await p.evaluate(() => (window as any).T.slice(0, 8))); await p.context().close(); },
+  async keys() { const p = await open(SPEC, 1280, 900); await inst(p, 3000); await p.evaluate(() => (document.querySelector('.neighbors mx-link-card') as any).previousElementSibling); await p.evaluate(() => { const l = [...document.querySelectorAll<HTMLElement>('.spec-article a')]; l.at(-1)!.focus({ preventScroll: true }); }); await reset(p); await p.keyboard.press('Tab'); await wait(p, 1500); out('Tab to a far link', await sum(p)); await reset(p); await p.evaluate(() => scrollTo(0, 3000)); await wait(p, 1500); out('scrollTo by script', await sum(p)); await p.context().close(); },
+};
+for (const [n, f] of Object.entries(cases)) if (!only || only.includes(n)) try { await f(); } catch (e) { console.log(n, 'FAILED', String(e).slice(0, 300)); }
+await b.close(); await s.close(); process.exit(0);

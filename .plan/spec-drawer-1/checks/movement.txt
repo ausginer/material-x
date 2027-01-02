@@ -1,0 +1,405 @@
+How can the page move to a section at a press on its link, and what does the movement do to a load, to Back and to an image that loads
+on the way? probes/movement.ts.txt, 2027-01-01 and 2027-01-02, on the build of bc8b7030d, on a busy machine.
+
+"n" is how many frames had a new place, "move" the ms from the first to the last of them, "last" the ms from the press to the last one,
+"from" and "y" the places before and after, and "top" the heading's distance from the window's top, which is right at 64 (63 in WebKit
+where the jump of today has 63 too). "places" are [ms, place].
+
+## 1. scroll-behavior: smooth on the root, Chromium alone (the default CSS). A summary of the output, which wasn't kept whole
+
+sheet, 3000 to 51584                 1481 ms. Back takes 1470 ms, and Forward 1487 ms
+a load at #specs                     moves from 0, and not at the section 615 ms after its first frame
+a load and a reload at #tokens       move too, for 455 to 764 ms
+a link from another page to #specs   moves for 747 ms
+Tab to a link out of view            moves for 334 ms
+Back 120 ms after the press          ends at 51584, and not at 3000
+a wheel during the movement          changes nothing
+
+## 2. The browser's smooth scroll, started by the press
+
+"FAR 2": the last two windows of the way are shown. "FAR 1000": the whole way. In these runs the probe also kept the section bar from
+scrolling to what was already shown. "Back on the way" and "sheet opened on the way" were read later than the movement in some runs, so
+part 3 has them again.
+
+# FAR 2
+## chromium 158.0.8127.18
+sheet: far section                     {"n":29,"move":699,"last":996,"from":3000,"y":51584,"hash":"#accessibility","top":64}
+  Tab goes to                          "<a class=\"official-tab\" href=\"https://m3.material.io/components/buttons/accessibility\">Acc"
+  Back                                 {"n":1,"move":0,"last":45,"from":51584,"y":3000,"hash":""}
+  Forward                              {"n":1,"move":0,"last":34,"from":3000,"y":51584,"hash":"#accessibility","top":64}
+load at #specs                         {"n":1,"move":0,"last":651,"from":0,"y":3987,"hash":"#specs","top":64}
+  places                               [[1120,0],[1771,3987]]
+sheet: 400px                           {"n":18,"move":305,"last":656,"from":4387,"y":3987,"hash":"#specs","top":64}
+  Back to 4387                         {"n":1,"move":0,"last":15,"from":3987,"y":4387,"hash":""}
+Back on the way, at 50829              {"n":26,"move":693,"last":927,"from":3000,"y":51584,"hash":""}
+sheet opened on the way                {"a":51584,"n":26,"move":693,"last":927,"from":3000,"y":51584,"hash":"#accessibility","top":64}
+wheel on the way                       {"n":32,"move":696,"last":927,"from":3000,"y":51584,"hash":"#accessibility","top":64}
+component load                         {"n":0,"move":0,"last":0,"from":0,"y":0,"hash":""}
+component to start from 1500           {"n":38,"move":610,"last":828,"from":1500,"y":0,"hash":"#page-start"}
+  Back                                 {"n":1,"move":0,"last":49,"from":0,"y":1500,"hash":""}
+  reload at 1200                       {"n":0,"move":0,"last":0,"from":1200,"y":1200,"hash":""}
+  places                               [[610,1200]]
+component load #tokens                 {"n":1,"move":0,"last":47,"from":0,"y":1111,"hash":"#tokens"}
+component to start from 2611           {"n":39,"move":665,"last":985,"from":2611,"y":0,"hash":"#page-start"}
+  Back                                 {"n":1,"move":0,"last":99,"from":0,"y":2611,"hash":"#tokens"}
+  reload at 2311                       {"n":1,"move":0,"last":103,"from":0,"y":2311,"hash":"#tokens"}
+  places                               [[679,0],[782,2311]]
+component load                         {"n":0,"move":0,"last":0,"from":0,"y":0,"hash":""}
+component to start from 2261           {"n":37,"move":651,"last":934,"from":2261,"y":0,"hash":"#page-start"}
+  Back                                 {"n":1,"move":0,"last":150,"from":0,"y":2261,"hash":"#tokens"}
+  reload at 1961                       {"n":1,"move":0,"last":35,"from":0,"y":1961,"hash":"#tokens"}
+  places                               [[360,0],[395,1961]]
+column: far section                    {"n":42,"move":725,"last":892,"from":3000,"y":45685,"hash":"#accessibility","top":64}
+  Back                                 {"n":1,"move":0,"last":10,"from":45685,"y":3000,"hash":""}
+  reload                               {"n":0,"move":0,"last":0,"from":3000,"y":3000,"hash":""}
+  places                               [[513,3000]]
+  return from another page             {"n":0,"move":0,"last":0,"from":3000,"y":3000,"hash":""}
+  places                               [[706,3000]]
+link to a section of another page      {"n":1,"move":0,"last":457,"from":0,"y":2226,"hash":"#specs","top":64}
+  places                               [[593,0],[1050,2226]]
+
+# FAR 1000
+## chromium 158.0.8127.18
+sheet: far section                     {"n":73,"move":1479,"last":1948,"from":3000,"y":51584,"hash":"#accessibility","top":64}
+  Tab goes to                          "<a class=\"official-tab\" href=\"https://m3.material.io/components/buttons/accessibility\">Acc"
+  Back                                 {"n":1,"move":0,"last":31,"from":51584,"y":3000,"hash":""}
+  Forward                              {"n":1,"move":0,"last":57,"from":3000,"y":51584,"hash":"#accessibility","top":64}
+Back on the way, at 3555               {"n":41,"move":1490,"last":2033,"from":3000,"y":51584,"hash":""}
+sheet opened on the way                {"a":51584,"n":41,"move":1490,"last":2033,"from":3000,"y":51584,"hash":"#accessibility","top":64}
+column: far section                    {"n":50,"move":1482,"last":1704,"from":3000,"y":45685,"hash":"#accessibility","top":64}
+  Back                                 {"n":1,"move":0,"last":25,"from":45685,"y":3000,"hash":""}
+  reload                               {"n":0,"move":0,"last":0,"from":3000,"y":3000,"hash":""}
+  places                               [[1481,3000]]
+  return from another page             {"n":0,"move":0,"last":0,"from":3000,"y":3000,"hash":""}
+  places                               [[724,3000]]
+link to a section of another page      {"n":1,"move":0,"last":771,"from":0,"y":2226,"hash":"#specs","top":64}
+  places                               [[1838,0],[2609,2226]]
+
+# FAR 2
+## firefox 159.0
+sheet: far section                     {"n":12,"move":607,"last":1073,"from":3000,"y":51502,"hash":"#accessibility","top":64}
+  Tab goes to                          "<a class=\"official-tab\" href=\"https://m3.material.io/components/buttons/accessibility\">Acc"
+  Back                                 {"n":1,"move":0,"last":21,"from":51502,"y":3000,"hash":""}
+  Forward                              {"n":1,"move":0,"last":23,"from":3000,"y":51502,"hash":"#accessibility","top":64}
+load at #specs                         {"n":1,"move":0,"last":544,"from":0,"y":3902,"hash":"#specs","top":64}
+  places                               [[630,0],[1174,3902]]
+sheet: 400px                           {"n":14,"move":629,"last":1090,"from":4302,"y":3902,"hash":"#specs","top":64}
+  Back to 4302                         {"n":1,"move":0,"last":30,"from":3902,"y":4302,"hash":""}
+Back on the way, at 51234              {"n":6,"move":239,"last":533,"from":3000,"y":3000,"hash":""}
+sheet opened on the way                {"a":51409,"n":19,"move":4126,"last":4420,"from":3000,"y":51502,"hash":"#accessibility","top":64}
+wheel on the way                       {"n":16,"move":761,"last":993,"from":3000,"y":51388,"hash":"#accessibility","top":178}
+component load                         {"n":0,"move":0,"last":0,"from":0,"y":0,"hash":""}
+component to start from 1500           {"n":17,"move":599,"last":994,"from":1500,"y":0,"hash":"#page-start"}
+  Back                                 {"n":1,"move":0,"last":92,"from":0,"y":1500,"hash":""}
+  reload at 1200                       {"n":1,"move":0,"last":237,"from":0,"y":1200,"hash":""}
+  places                               [[600,0],[837,1200]]
+component load #tokens                 {"n":2,"move":218,"last":627,"from":0,"y":1128,"hash":"#tokens"}
+component to start from 2628           {"n":23,"move":663,"last":960,"from":2628,"y":0,"hash":"#page-start"}
+  Back                                 {"n":1,"move":0,"last":139,"from":0,"y":2628,"hash":"#tokens"}
+  reload at 2328                       {"n":2,"move":211,"last":449,"from":0,"y":1128,"hash":"#tokens"}
+  places                               [[431,0],[669,1129],[880,1128]]
+component load                         {"n":0,"move":0,"last":0,"from":0,"y":0,"hash":""}
+component to start from 2278           {"n":29,"move":675,"last":986,"from":2278,"y":0,"hash":"#page-start"}
+  Back                                 {"n":1,"move":0,"last":154,"from":0,"y":2278,"hash":"#tokens"}
+  reload at 1978                       {"n":2,"move":129,"last":647,"from":0,"y":1128,"hash":"#tokens"}
+  places                               [[456,0],[974,1129],[1103,1128]]
+column: far section                    {"n":30,"move":765,"last":1027,"from":3000,"y":45697,"hash":"#accessibility","top":64}
+  Back                                 {"n":1,"move":0,"last":27,"from":45697,"y":3000,"hash":""}
+  reload                               {"n":1,"move":0,"last":275,"from":24,"y":3000,"hash":""}
+  places                               [[275,24],[550,3000]]
+  return from another page             {"n":2,"move":260,"last":282,"from":0,"y":3000,"hash":""}
+  places                               [[217,0],[239,24],[499,3000]]
+link to a section of another page      {"n":2,"move":118,"last":346,"from":0,"y":2237,"hash":"#specs","top":64}
+  places                               [[237,0],[465,2236],[583,2237]]
+
+# FAR 1000
+## firefox 159.0
+sheet: far section                     {"n":41,"move":856,"last":1149,"from":3000,"y":51502,"hash":"#accessibility","top":64}
+  Tab goes to                          "<a class=\"official-tab\" href=\"https://m3.material.io/components/buttons/accessibility\">Acc"
+  Back                                 {"n":1,"move":0,"last":21,"from":51502,"y":3000,"hash":""}
+  Forward                              {"n":1,"move":0,"last":34,"from":3000,"y":51502,"hash":"#accessibility","top":64}
+Back on the way, at 35034              {"n":6,"move":213,"last":435,"from":3000,"y":3000,"hash":""}
+sheet opened on the way                {"a":49740,"n":41,"move":4115,"last":4337,"from":3000,"y":51502,"hash":"#accessibility","top":64}
+column: far section                    {"n":36,"move":943,"last":1262,"from":3000,"y":45697,"hash":"#accessibility","top":64}
+  Back                                 {"n":1,"move":0,"last":28,"from":45697,"y":3000,"hash":""}
+  reload                               {"n":2,"move":202,"last":230,"from":0,"y":3000,"hash":""}
+  places                               [[269,0],[297,24],[499,3000]]
+  return from another page             {"n":2,"move":283,"last":311,"from":0,"y":3000,"hash":""}
+  places                               [[252,0],[280,24],[563,3000]]
+link to a section of another page      {"n":2,"move":88,"last":313,"from":0,"y":2237,"hash":"#specs","top":64}
+  places                               [[178,0],[403,2236],[491,2237]]
+
+# FAR 2
+## webkit 27.2
+sheet: far section                     {"n":3,"move":373,"last":576,"from":3000,"y":51585,"hash":"#accessibility","top":64}
+  Tab goes to                          "<a class=\"official-tab\" href=\"https://m3.material.io/components/buttons/accessibility\">Acc"
+  Back                                 {"n":1,"move":0,"last":13,"from":51585,"y":3000,"hash":""}
+  Forward                              {"n":1,"move":0,"last":15,"from":3000,"y":51585,"hash":"#accessibility","top":64}
+load at #specs                         {"n":1,"move":0,"last":1151,"from":0,"y":3987,"hash":"#specs","top":64}
+  places                               [[901,0],[2052,3987]]
+sheet: 400px                           {"n":2,"move":209,"last":425,"from":4387,"y":3987,"hash":"#specs","top":64}
+  Back to 4387                         {"n":1,"move":0,"last":20,"from":3987,"y":4387,"hash":""}
+Back on the way, at 51577              {"n":3,"move":429,"last":676,"from":3000,"y":3000,"hash":""}
+sheet opened on the way                {"a":49953,"n":5,"move":3730,"last":3977,"from":3000,"y":51585,"hash":"#accessibility","top":64}
+wheel on the way                       {"n":6,"move":728,"last":941,"from":3000,"y":51385,"hash":"#accessibility","top":264}
+component load                         {"n":0,"move":0,"last":0,"from":0,"y":0,"hash":""}
+component to start from 1500           {"n":2,"move":205,"last":447,"from":1500,"y":0,"hash":"#page-start"}
+  Back                                 {"n":1,"move":0,"last":68,"from":0,"y":1500,"hash":""}
+  reload at 1200                       {"n":1,"move":0,"last":245,"from":0,"y":1200,"hash":""}
+  places                               [[544,0],[789,1200]]
+component load #tokens                 {"n":1,"move":0,"last":124,"from":0,"y":1120,"hash":"#tokens"}
+component to start from 2620           {"n":2,"move":276,"last":477,"from":2620,"y":0,"hash":"#page-start"}
+  Back                                 {"n":1,"move":0,"last":251,"from":0,"y":2620,"hash":"#tokens"}
+  reload at 2320                       {"n":2,"move":403,"last":524,"from":0,"y":1120,"hash":"#tokens"}
+  places                               [[650,0],[771,2320],[1174,1120]]
+component load                         {"n":0,"move":0,"last":0,"from":0,"y":0,"hash":""}
+component to start from 2269           {"n":2,"move":241,"last":425,"from":2269,"y":0,"hash":"#page-start"}
+  Back                                 {"n":1,"move":0,"last":110,"from":0,"y":2269,"hash":"#tokens"}
+  reload at 1969                       {"n":2,"move":611,"last":726,"from":0,"y":1120,"hash":"#tokens"}
+  places                               [[327,0],[442,1969],[1053,1120]]
+column: far section                    {"n":4,"move":328,"last":513,"from":3000,"y":45685,"hash":"#accessibility","top":64}
+  Back                                 {"n":1,"move":0,"last":14,"from":45685,"y":3000,"hash":""}
+  reload                               {"n":1,"move":0,"last":492,"from":0,"y":3000,"hash":""}
+  places                               [[648,0],[1140,3000]]
+  return from another page             {"n":0,"move":0,"last":0,"from":3000,"y":3000,"hash":""}
+  places                               [[773,3000]]
+link to a section of another page      {"n":1,"move":0,"last":1265,"from":0,"y":1996,"hash":"#specs","top":64}
+  places                               [[889,0],[2154,1996]]
+
+# FAR 1000
+## webkit 27.2
+sheet: far section                     {"n":2,"move":302,"last":587,"from":3000,"y":51585,"hash":"#accessibility","top":64}
+  Tab goes to                          "<a class=\"official-tab\" href=\"https://m3.material.io/components/buttons/accessibility\">Acc"
+  Back                                 {"n":1,"move":0,"last":87,"from":51585,"y":3000,"hash":""}
+  Forward                              {"n":1,"move":0,"last":41,"from":3000,"y":51585,"hash":"#accessibility","top":64}
+Back on the way, at 4431               {"n":2,"move":153,"last":328,"from":3000,"y":3000,"hash":""}
+sheet opened on the way                {"a":10430,"n":4,"move":3702,"last":3877,"from":3000,"y":51585,"hash":"#accessibility","top":64}
+column: far section                    {"n":2,"move":106,"last":517,"from":3000,"y":45685,"hash":"#accessibility","top":64}
+  Back                                 {"n":1,"move":0,"last":15,"from":45685,"y":3000,"hash":""}
+  reload                               {"n":1,"move":0,"last":992,"from":0,"y":3000,"hash":""}
+  places                               [[846,0],[1838,3000]]
+  return from another page             {"n":0,"move":0,"last":0,"from":3000,"y":3000,"hash":""}
+  places                               [[1630,3000]]
+link to a section of another page      {"n":1,"move":0,"last":1427,"from":0,"y":1996,"hash":"#specs","top":64}
+  places                               [[666,0],[2093,1996]]
+
+Back 60 and 250 ms after the press, FAR 2, Chromium: the place is lost (y 49906 and 50829, and not 3000) when the movement is stopped
+on "navigate", and nearly right (3010 to 3188) when the page scrolls to the place on "popstate". It is right when the page does that one
+frame later. Firefox and WebKit are right with each. A summary.
+
+Images that answer after 150 to 450 ms, FAR 2, the heading's top where it isn't 63 to 65. 18 readings in each engine. A summary:
+Chromium  date-pickers: specs 473 and 473, guidelines 2469 and 866, accessibility 368. icon-buttons: guidelines 1776 and 568.
+          badges: guidelines 472, accessibility 2542 and 473
+Firefox   date-pickers: specs 473 and 473, guidelines 2068 and 665. icon-buttons: guidelines 1375 and 568. badges: accessibility 2542
+WebKit    date-pickers: guidelines 865. icon-buttons: guidelines 107
+With the jump of today, FAR 0, each is at 63 or 64 in the three.
+
+## 3. The page's own movement, which aims at the heading again in each frame (HOW=j), FAR 2
+
+## chromium 158.0.8127.18
+sheet: far section                     {"n":22,"move":534,"last":742,"from":3000,"y":51584,"hash":"#accessibility","top":64}
+  Tab goes to                          "<a class=\"official-tab\" href=\"https://m3.material.io/components/buttons/accessibility\">Acc"
+  Back                                 {"n":1,"move":0,"last":23,"from":51584,"y":3000,"hash":""}
+  Forward                              {"n":1,"move":0,"last":30,"from":3000,"y":51584,"hash":"#accessibility","top":64}
+load at #specs                         {"n":1,"move":0,"last":491,"from":0,"y":3987,"hash":"#specs","top":64}
+  places                               [[614,0],[1105,3987]]
+sheet: 400px                           {"n":24,"move":487,"last":758,"from":4387,"y":3987,"hash":"#specs","top":64}
+  Back to 4387                         {"n":1,"move":0,"last":24,"from":3987,"y":4387,"hash":""}
+Back after 60ms, at 50071              {"n":4,"move":80,"last":199,"from":3000,"y":3000,"hash":""}
+sheet opened after 60ms                [50151,50151]
+Back after 250ms, at 51292             {"n":8,"move":207,"last":498,"from":3000,"y":3000,"hash":""}
+sheet opened after 250ms               [51372,51372]
+wheel on the way                       {"n":12,"move":273,"last":547,"from":3000,"y":51214,"hash":"#accessibility","top":434}
+component load                         {"n":0,"move":0,"last":0,"from":0,"y":0,"hash":""}
+component to start from 1500           {"n":28,"move":453,"last":668,"from":1500,"y":0,"hash":"#page-start"}
+  Back                                 {"n":1,"move":0,"last":45,"from":0,"y":1500,"hash":""}
+  reload at 1200                       {"n":0,"move":0,"last":0,"from":1200,"y":1200,"hash":""}
+  places                               [[396,1200]]
+component load #tokens                 {"n":1,"move":0,"last":43,"from":0,"y":1111,"hash":"#tokens"}
+component to start from 2611           {"n":26,"move":534,"last":821,"from":2611,"y":0,"hash":"#page-start"}
+  Back                                 {"n":1,"move":0,"last":59,"from":0,"y":2611,"hash":"#tokens"}
+  reload at 2311                       {"n":1,"move":0,"last":24,"from":0,"y":2311,"hash":"#tokens"}
+  places                               [[692,0],[716,2311]]
+component load                         {"n":0,"move":0,"last":0,"from":0,"y":0,"hash":""}
+component to start from 2261           {"n":29,"move":490,"last":707,"from":2261,"y":0,"hash":"#page-start"}
+  Back                                 {"n":1,"move":0,"last":84,"from":0,"y":2261,"hash":"#tokens"}
+  reload at 1961                       {"n":1,"move":0,"last":40,"from":0,"y":1961,"hash":"#tokens"}
+  places                               [[520,0],[560,1961]]
+column: far section                    {"n":21,"move":497,"last":711,"from":3000,"y":45685,"hash":"#accessibility","top":64}
+  Back                                 {"n":1,"move":0,"last":39,"from":45685,"y":3000,"hash":""}
+  reload                               {"n":0,"move":0,"last":0,"from":3000,"y":3000,"hash":""}
+  places                               [[569,3000]]
+  return from another page             {"n":0,"move":0,"last":0,"from":3000,"y":3000,"hash":""}
+  places                               [[727,3000]]
+link to a section of another page      {"n":1,"move":0,"last":1076,"from":0,"y":2226,"hash":"#specs","top":64}
+  places                               [[754,0],[1830,2226]]
+
+## firefox 159.0
+sheet: far section                     {"n":22,"move":492,"last":708,"from":3000,"y":51502,"hash":"#accessibility","top":64}
+  Tab goes to                          "<a class=\"official-tab\" href=\"https://m3.material.io/components/buttons/accessibility\">Acc"
+  Back                                 {"n":1,"move":0,"last":16,"from":51502,"y":3000,"hash":""}
+  Forward                              {"n":1,"move":0,"last":28,"from":3000,"y":51502,"hash":"#accessibility","top":64}
+load at #specs                         {"n":1,"move":0,"last":1085,"from":0,"y":3902,"hash":"#specs","top":64}
+  places                               [[642,0],[1727,3902]]
+sheet: 400px                           {"n":17,"move":477,"last":757,"from":4302,"y":3902,"hash":"#specs","top":64}
+  Back to 4302                         {"n":1,"move":0,"last":12,"from":3902,"y":4302,"hash":""}
+Back after 60ms, at 50169              {"n":3,"move":62,"last":159,"from":3000,"y":3000,"hash":""}
+sheet opened after 60ms                [50181,50181]
+Back after 250ms, at 51250             {"n":7,"move":313,"last":465,"from":3000,"y":3000,"hash":""}
+sheet opened after 250ms               [51234,51234]
+wheel on the way                       {"n":9,"move":273,"last":544,"from":3000,"y":51074,"hash":"#accessibility","top":492}
+component load                         {"n":0,"move":0,"last":0,"from":0,"y":0,"hash":""}
+component to start from 1500           {"n":16,"move":422,"last":654,"from":1500,"y":0,"hash":"#page-start"}
+  Back                                 {"n":1,"move":0,"last":67,"from":0,"y":1500,"hash":""}
+  reload at 1200                       {"n":1,"move":0,"last":188,"from":0,"y":1200,"hash":""}
+  places                               [[267,0],[455,1200]]
+component load #tokens                 {"n":2,"move":38,"last":160,"from":0,"y":1128,"hash":"#tokens"}
+component to start from 2628           {"n":12,"move":509,"last":884,"from":2628,"y":0,"hash":"#page-start"}
+  Back                                 {"n":1,"move":0,"last":141,"from":0,"y":2628,"hash":"#tokens"}
+  reload at 2328                       {"n":2,"move":39,"last":181,"from":0,"y":1128,"hash":"#tokens"}
+  places                               [[287,0],[429,1129],[468,1128]]
+component load                         {"n":0,"move":0,"last":0,"from":0,"y":0,"hash":""}
+component to start from 2278           {"n":20,"move":480,"last":821,"from":2278,"y":0,"hash":"#page-start"}
+  Back                                 {"n":1,"move":0,"last":210,"from":0,"y":2278,"hash":"#tokens"}
+  reload at 1978                       {"n":2,"move":37,"last":200,"from":0,"y":1128,"hash":"#tokens"}
+  places                               [[502,0],[665,1129],[702,1128]]
+column: far section                    {"n":23,"move":496,"last":807,"from":3000,"y":45697,"hash":"#accessibility","top":64}
+  Back                                 {"n":1,"move":0,"last":20,"from":45697,"y":3000,"hash":""}
+  reload                               {"n":1,"move":0,"last":303,"from":0,"y":3000,"hash":""}
+  places                               [[199,0],[502,3000]]
+  return from another page             {"n":1,"move":0,"last":307,"from":24,"y":3000,"hash":""}
+  places                               [[285,24],[592,3000]]
+link to a section of another page      {"n":2,"move":223,"last":468,"from":0,"y":2237,"hash":"#specs","top":64}
+  places                               [[238,0],[483,2236],[706,2237]]
+
+## webkit 27.2
+sheet: far section                     {"n":4,"move":536,"last":887,"from":3000,"y":51585,"hash":"#accessibility","top":64}
+  Tab goes to                          "<a class=\"official-tab\" href=\"https://m3.material.io/components/buttons/accessibility\">Acc"
+  Back                                 {"n":1,"move":0,"last":21,"from":51585,"y":3000,"hash":""}
+  Forward                              {"n":1,"move":0,"last":22,"from":3000,"y":51585,"hash":"#accessibility","top":64}
+load at #specs                         {"n":1,"move":0,"last":846,"from":0,"y":3987,"hash":"#specs","top":64}
+  places                               [[1608,0],[2454,3987]]
+sheet: 400px                           {"n":3,"move":215,"last":970,"from":4387,"y":3987,"hash":"#specs","top":64}
+  Back to 4387                         {"n":1,"move":0,"last":16,"from":3987,"y":4387,"hash":""}
+Back after 60ms, at 50562              {"n":2,"move":358,"last":599,"from":3000,"y":3000,"hash":""}
+sheet opened after 60ms                [50063,50063]
+Back after 250ms, at 50867             {"n":2,"move":410,"last":665,"from":3000,"y":3000,"hash":""}
+sheet opened after 250ms               [50146,50146]
+wheel on the way                       {"n":7,"move":732,"last":1085,"from":3000,"y":51385,"hash":"#accessibility","top":264}
+component load                         {"n":0,"move":0,"last":0,"from":0,"y":0,"hash":""}
+component to start from 1500           {"n":3,"move":395,"last":769,"from":1500,"y":0,"hash":"#page-start"}
+  Back                                 {"n":1,"move":0,"last":115,"from":0,"y":1500,"hash":""}
+  reload at 1200                       {"n":1,"move":0,"last":145,"from":0,"y":1200,"hash":""}
+  places                               [[565,0],[710,1200]]
+component load #tokens                 {"n":1,"move":0,"last":142,"from":0,"y":1120,"hash":"#tokens"}
+component to start from 2620           {"n":3,"move":457,"last":871,"from":2620,"y":0,"hash":"#page-start"}
+  Back                                 {"n":1,"move":0,"last":177,"from":0,"y":2620,"hash":"#tokens"}
+  reload at 2320                       {"n":2,"move":818,"last":990,"from":0,"y":1120,"hash":"#tokens"}
+  places                               [[940,0],[1112,2320],[1930,1120]]
+component load                         {"n":0,"move":0,"last":0,"from":0,"y":0,"hash":""}
+component to start from 2269           {"n":4,"move":802,"last":1078,"from":2269,"y":0,"hash":"#page-start"}
+  Back                                 {"n":1,"move":0,"last":166,"from":0,"y":2269,"hash":"#tokens"}
+  reload at 1969                       {"n":2,"move":695,"last":923,"from":0,"y":1120,"hash":"#tokens"}
+  places                               [[740,0],[968,1969],[1663,1120]]
+column: far section                    {"n":5,"move":517,"last":916,"from":3000,"y":45685,"hash":"#accessibility","top":64}
+  Back                                 {"n":1,"move":0,"last":19,"from":45685,"y":3000,"hash":""}
+  reload                               {"n":1,"move":0,"last":613,"from":0,"y":3000,"hash":""}
+  places                               [[830,0],[1443,3000]]
+  return from another page             {"n":0,"move":0,"last":0,"from":3000,"y":3000,"hash":""}
+  places                               [[980,3000]]
+link to a section of another page      {"n":1,"move":0,"last":1692,"from":0,"y":1996,"hash":"#specs","top":64}
+  places                               [[776,0],[2468,1996]]
+
+"reload at" in Firefox and WebKit goes to the section's start with no movement in the code too: rows-firefox-webkit.txt.
+
+Images that answer after 150 to 450 ms:
+
+## chromium 158.0.8127.18
+spec/components/date-pickers specs from top {"top":64,"n":13,"last":532,"grown":409,"loaded":2}
+spec/components/date-pickers specs from end {"top":64,"n":30,"last":507,"grown":409,"loaded":2}
+spec/components/date-pickers guidelines from top {"top":64,"n":27,"last":589,"grown":4752,"loaded":20}
+spec/components/date-pickers guidelines from end {"top":64,"n":29,"last":613,"grown":3959,"loaded":16}
+spec/components/date-pickers accessibility from top {"top":64,"n":24,"last":505,"grown":304,"loaded":6}
+spec/components/date-pickers accessibility from end {"top":64,"n":28,"last":520,"grown":0,"loaded":7}
+spec/components/icon-buttons specs from top {"top":64,"n":26,"last":522,"grown":200,"loaded":4}
+spec/components/icon-buttons specs from end {"top":64,"n":27,"last":527,"grown":200,"loaded":4}
+spec/components/icon-buttons guidelines from top {"top":64,"n":22,"last":524,"grown":2016,"loaded":11}
+spec/components/icon-buttons guidelines from end {"top":64,"n":27,"last":532,"grown":807,"loaded":9}
+spec/components/icon-buttons accessibility from top {"top":64,"n":18,"last":524,"grown":1555,"loaded":6}
+spec/components/icon-buttons accessibility from end {"top":64,"n":27,"last":532,"grown":1555,"loaded":4}
+spec/components/badges specs from top  {"top":64,"n":30,"last":508,"grown":0,"loaded":2}
+spec/components/badges specs from end  {"top":64,"n":29,"last":502,"grown":408,"loaded":5}
+spec/components/badges guidelines from top {"top":64,"n":27,"last":518,"grown":912,"loaded":10}
+spec/components/badges guidelines from end {"top":64,"n":28,"last":510,"grown":1129,"loaded":11}
+spec/components/badges accessibility from top {"top":64,"n":28,"last":527,"grown":3728,"loaded":15}
+spec/components/badges accessibility from end {"top":64,"n":31,"last":519,"grown":1660,"loaded":6}
+
+## firefox 159.0
+spec/components/date-pickers specs from top {"top":64,"n":17,"last":707,"grown":409,"loaded":2}
+spec/components/date-pickers specs from end {"top":64,"n":24,"last":711,"grown":409,"loaded":2}
+spec/components/date-pickers guidelines from top {"top":64,"n":18,"last":861,"grown":3125,"loaded":15}
+spec/components/date-pickers guidelines from end {"top":64,"n":13,"last":1132,"grown":3758,"loaded":14}
+spec/components/date-pickers accessibility from top {"top":64,"n":19,"last":553,"grown":0,"loaded":3}
+spec/components/date-pickers accessibility from end {"top":64,"n":20,"last":561,"grown":0,"loaded":6}
+spec/components/icon-buttons specs from top {"top":64,"n":17,"last":555,"grown":200,"loaded":4}
+spec/components/icon-buttons specs from end {"top":64,"n":12,"last":594,"grown":200,"loaded":4}
+spec/components/icon-buttons guidelines from top {"top":64,"n":21,"last":567,"grown":1615,"loaded":8}
+spec/components/icon-buttons guidelines from end {"top":64,"n":14,"last":777,"grown":808,"loaded":6}
+spec/components/icon-buttons accessibility from top {"top":64,"n":13,"last":518,"grown":1555,"loaded":5}
+spec/components/icon-buttons accessibility from end {"top":64,"n":18,"last":535,"grown":1555,"loaded":5}
+spec/components/badges specs from top  {"top":64,"n":17,"last":540,"grown":0,"loaded":3}
+spec/components/badges specs from end  {"top":64,"n":17,"last":559,"grown":409,"loaded":5}
+spec/components/badges guidelines from top {"top":64,"n":14,"last":544,"grown":913,"loaded":8}
+spec/components/badges guidelines from end {"top":64,"n":24,"last":526,"grown":1129,"loaded":10}
+spec/components/badges accessibility from top {"top":64,"n":24,"last":672,"grown":3729,"loaded":12}
+spec/components/badges accessibility from end {"top":64,"n":25,"last":517,"grown":1251,"loaded":6}
+
+## webkit 27.2
+spec/components/date-pickers specs from top {"top":64,"n":7,"last":635,"grown":409,"loaded":2}
+spec/components/date-pickers specs from end {"top":63,"n":8,"last":740,"grown":409,"loaded":2}
+spec/components/date-pickers guidelines from top {"top":64,"n":3,"last":880,"grown":2331,"loaded":10}
+spec/components/date-pickers guidelines from end {"top":64,"n":11,"last":864,"grown":3758,"loaded":14}
+spec/components/date-pickers accessibility from top {"top":64,"n":6,"last":656,"grown":0,"loaded":3}
+spec/components/date-pickers accessibility from end {"top":64,"n":8,"last":633,"grown":0,"loaded":4}
+spec/components/icon-buttons specs from top {"top":64,"n":6,"last":614,"grown":201,"loaded":4}
+spec/components/icon-buttons specs from end {"top":64,"n":11,"last":562,"grown":201,"loaded":4}
+spec/components/icon-buttons guidelines from top {"top":64,"n":8,"last":705,"grown":1415,"loaded":8}
+spec/components/icon-buttons guidelines from end {"top":64,"n":9,"last":832,"grown":808,"loaded":7}
+spec/components/icon-buttons accessibility from top {"top":64,"n":11,"last":584,"grown":1555,"loaded":5}
+spec/components/icon-buttons accessibility from end {"top":64,"n":10,"last":584,"grown":1555,"loaded":4}
+spec/components/badges specs from top  {"top":64,"n":5,"last":624,"grown":0,"loaded":3}
+spec/components/badges specs from end  {"top":64,"n":14,"last":508,"grown":408,"loaded":5}
+spec/components/badges guidelines from top {"top":64,"n":10,"last":624,"grown":504,"loaded":7}
+spec/components/badges guidelines from end {"top":64,"n":11,"last":565,"grown":1129,"loaded":9}
+spec/components/badges accessibility from top {"top":64,"n":6,"last":658,"grown":2911,"loaded":10}
+spec/components/badges accessibility from end {"top":64,"n":9,"last":579,"grown":1251,"loaded":6}
+
+The place in each frame, with the section bar as it is in the source. The first number is the place before the press. The second frame
+can go back, because its time is earlier than the press's: a fault of the probe.
+
+## chromium 158.0.8127.18
+sheet to Guidelines from 1000          "1000 29178 28339 29446 29726 29851 29967 30073 30171 30260 30341 30541 30594 30641 30683 30749 30775 30797 30815 30830 30841 30850 30857 30861 30864 30865 30866"
+column to Guidelines from top          "0 30286 30251 30592 30888 31020 31143 31255 31358 31452 31615 31747 31852 31896 31933 31965 31992 32015 32034 32061 32070 32077 32081 32084 32085 32086"
+sheet to Guidelines from end           "54545 32554 34207 32190 31804 31594 31502 31418 31342 31211 31156 31063 31026 30993 30965 30942 30922 30907 30894 30885 30877 30869 30866"
+column to Guidelines from end          "47480 33886 33890 33717 33402 33011 32706 32477 32233 32175 32135 32120 32109 32101 32094 32090 32088 32087 32086"
+sheet to the page, spec                "5000 1688 2812 1456 1044 927 718 626 544 468 400 338 284 235 193 156 124 97 74 55 39 27 18 11 6 3 1 0"
+sheet to the page, component           "700 978 602 485 432 383 338 297 259 224 193 165 140 117 97 80 64 51 40 30 22 16 11 7 4 2 1 0"
+sheet to the page, component #tokens   "9000 1604 1378 981 869 765 669 582 503 431 367 309 258 213 173 139 109 84 63 46 32 22 14 8 4 2 1 0"
+
+## firefox 159.0
+sheet to Guidelines from 1000          "1000 29094 29433 29579 29938 30364 30679 30723 30752 30762 30781 30782"
+column to Guidelines from top          "0 30295 30137 30321 30804 30943 31070 31396 31490 31648 31714 31776 31828 31876 31918 31953 31984 32010 32031 32049 32063 32074 32082 32088 32092 32094 32095"
+sheet to Guidelines from end           "54403 32470 32387 32082 30972 30904 30808 30792 30782"
+column to Guidelines from end          "47488 33895 33852 33674 32985 32606 32407 32203 32178 32140 32126 32099 32095"
+sheet to the page, spec                "5000 1688 1427 1275 901 608 326 225 51 25 5 0"
+sheet to the page, component           "700 612 493 230 143 67 41 32 24 17 8 5 3 1 0"
+sheet to the page, component #tokens   "9000 1621 1345 958 652 419 133 79 59 43 7 3 1 0"
+
+## webkit 27.2
+sheet to Guidelines from 1000          "1000 29179 30182 30865 30867"
+column to Guidelines from top          "0 30287 31819 32086 32087"
+sheet to Guidelines from end           "54546 32555 31393 30867"
+column to Guidelines from end          "47480 33887 32628 32207 32090 32087"
+sheet to the page, spec                "5000 1688 184 26 1 0"
+sheet to the page, component           "700 527 12 0"
+sheet to the page, component #tokens   "9000 1613 1357 6 0"
