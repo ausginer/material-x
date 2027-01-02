@@ -1,0 +1,72 @@
+/*
+ * Runs the row of #1384 RUNS times, each in a context of its own, against the
+ * build that is in `packages/site/dist`, without the tests' own builds. Copy it
+ * to a scratch directory as `rows.config.mts`, beside `no-build.ts` of
+ * `.plan/picker-held-page-1/probes/`, and run it in `packages/site`:
+ *
+ *   MX_TEST_ENGINES=webkit RUNS=50 aube exec vitest run -c <this file> \
+ *     tests/rows/spec-page.node.test.ts -t "Shift.Tab reaches it"
+ *
+ * - RUNS: how often the row runs, 1 by default
+ * - BASE: a file with the rows as they are in another commit, in place of the
+ *   working tree's
+ * - STAY: with 1, the script's focus doesn't scroll, so the last link stays
+ *   whole under the list's lower edge
+ */
+import { readFileSync } from 'node:fs';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+
+const root = pathToFileURL(`${process.cwd()}/`);
+const { createSiteTestConfig } = await import(
+  new URL('../../.scripts/vitest/vitest-config.ts', root).href
+);
+const runs = Number(process.env['RUNS'] ?? 1);
+const base = process.env['BASE'];
+const FOCUS = 'links.at(-1)!.focus();';
+const TITLE =
+  /it\("(should show each of the tree's links whole in the list when Shift\+Tab reaches it)"/u;
+
+const plugin = {
+  name: 'runs',
+  enforce: 'pre',
+  transform(source: string, idWithQuery: string) {
+    if (!idWithQuery.split('?')[0]!.endsWith('rows/spec-page.node.test.ts')) {
+      return undefined;
+    }
+
+    const code = base ? readFileSync(base, 'utf8') : source;
+
+    if (!TITLE.test(code) || code.split(FOCUS).length !== 2) {
+      throw new Error('the row is not in the file');
+    }
+
+    console.log(`${runs} runs of the row of ${base ?? 'the working tree'}`);
+
+    return code
+      .replace(
+        TITLE,
+        (_, title: string) =>
+          `it.for(Array.from({ length: ${runs} }, (_, run) => run + 1))("${title}, run %i"`,
+      )
+      .replace(
+        FOCUS,
+        process.env['STAY'] === '1'
+          ? 'links.at(-1)!.focus({ preventScroll: true });'
+          : FOCUS,
+      );
+  },
+};
+
+const config = createSiteTestConfig(root);
+// The disk cache would give a run the files as an earlier run loaded them.
+config.test.fsModuleCache = false;
+
+for (const project of config.test.projects) {
+  project.test.globalSetup = [
+    fileURLToPath(new URL('./no-build.ts', import.meta.url)),
+  ];
+  project.test.fsModuleCache = false;
+  project.plugins = [...(project.plugins ?? []), plugin];
+}
+
+export default config;

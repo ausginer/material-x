@@ -1,0 +1,28 @@
+// The architect's probe of the header's lines with every text enlarged, 2027-01-02. Copy it to
+// packages/material-x/tests/date-picker/<name>.browser.test.ts and run it there in Chromium, which alone enlarges the text here.
+import { afterEach, it } from 'vitest';
+import { commands, page } from 'vitest/browser';
+import { nextPaint } from '../browser.ts';
+import { enlargeText, restoreText } from '../enlarged-text.fixtures.ts';
+import { part } from './modal-date-picker.fixtures.ts';
+import { openRange } from './modal-date-range-picker.fixtures.ts';
+
+/** The architect's probe of the header's lines with every text enlarged, in low windows. */
+afterEach(async () => { await restoreText(); });
+it('header lines', { timeout: 120_000, tags: ['playwright'] }, async () => {
+  const out: string[] = [];
+  for (const layout of ['basic', 'full-screen']) for (const percent of [100, 130, 200]) for (const h of [780, 590, 570, 520, 460, 400, 300, 260]) {
+    await page.viewport(412, h);
+    await enlargeText(percent);
+    const p = await openRange({ window: [412, h], attributes: { start: '2025-08-17', end: '2025-08-23', layout } });
+    await nextPaint();
+    const text = (e: Element) => { const r = document.createRange(); r.selectNodeContents(e); return r.getBoundingClientRect(); };
+    const dialog = p.dialog.getBoundingClientRect().top;
+    const label = text(p.host.querySelector('[slot=label]')!), date = text(part(p, '.date')), box = part(p, '.headline').getBoundingClientRect(), bar = part(p, '.calendar').getBoundingClientRect();
+    const ok = label.top >= dialog - 0.5 && date.top >= label.bottom - 0.5 && box.bottom >= date.bottom - 0.5 && bar.top >= date.bottom - 0.5;
+    out.push(layout + ', ' + percent + '% 412x' + h + ': ' + (ok ? 'apart and inside' : 'NOT apart or not inside') + ' | small text ' + [label.top - dialog, label.bottom - dialog].map(Math.round).join('-') + ', headline ' + [date.top - dialog, date.bottom - dialog].map(Math.round).join('-') + ', calendar from ' + Math.round(bar.top - dialog) + ', scrolls by ' + (p.dialog.scrollHeight - p.dialog.clientHeight));
+    document.body.replaceChildren();
+    await restoreText();
+  }
+  await commands.writeFile('./header-range.txt', out.join('\n') + '\n');
+});

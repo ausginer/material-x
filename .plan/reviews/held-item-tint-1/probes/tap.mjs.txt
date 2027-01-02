@@ -1,0 +1,17 @@
+import { createRequire } from 'node:module';
+const require = createRequire(process.argv[2]);
+const { chromium, firefox, webkit } = require('playwright');
+for (const [name, type] of Object.entries({ chromium, firefox, webkit })) {
+  const browser = await type.launch();
+  const page = await (await browser.newContext({ hasTouch: true })).newPage();
+  await page.setContent('<div id="h" style="display:block;padding:40px"></div>');
+  await page.evaluate(() => {
+    const host = document.querySelector('#h'); host.attachShadow({ mode: 'open' }).innerHTML = '<button style="inline-size:200px;block-size:60px">a</button>';
+    window.seen = [];
+    for (const t of ['pointerdown','gotpointercapture','pointerup','lostpointercapture','pointercancel','pointerleave','click']) host.addEventListener(t, (e) => seen.push(t + (e.pointerType ? '(' + e.pointerType + ')' : '')));
+  });
+  await page.touchscreen.tap(120, 70);
+  await page.waitForTimeout(500);
+  console.log(name, browser.version(), (await page.evaluate(() => seen)).join(' '));
+  await browser.close();
+}

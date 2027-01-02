@@ -1,0 +1,42 @@
+// Makes zz-scrolling.browser.test.ts and zz-zoom.browser.test.ts beside the field's tests, with 20 runs of each of the three rows
+// that pause the page. Run it in packages/material-x with Node, then the two files with -t ZZ. VITE_BUSY=1 blocks the page for 260ms in
+// every 600ms. With the argument "gap", each run also prints how long the two frames at the start of `pausePage` took.
+import { readFileSync, writeFileSync } from 'node:fs';
+
+const T = 'tests/scroll-field/';
+const titles = [
+  ['scrolling', 'should count the steps of a wheel before and after a pause'],
+  ['scrolling', 'should keep its number when the page pauses before'],
+  ['zoom', 'should keep the number that is reached when the page pauses before'],
+];
+const runs = 'each(Array.from({ length: 20 }, (_, i) => i))';
+const swap = (s, a, b) => {
+  if (s.split(a).length !== 2) throw new Error(a);
+  return s.replace(a, () => b);
+};
+for (const n of ['scrolling', 'zoom']) {
+  let s = readFileSync(T + 'scroll-field-' + n + '.browser.test.ts', 'utf8');
+  for (const [f, t] of titles) {
+    if (f !== n) continue;
+    const zoom = "it.runIf('currentCSSZoom' in Element.prototype)";
+    s =
+      n === 'zoom'
+        ? swap(s, zoom + "(\n    '" + t, zoom + '.' + runs + "(\n    'ZZ %d " + t)
+        : swap(s, "it('" + t, 'it.' + runs + "('ZZ %d " + t);
+  }
+  s =
+    "import { beforeEach } from 'vitest';\n" + s +
+    "\nif (import.meta.env['VITE_BUSY']) beforeEach(() => { const id = setInterval(() => { const u = performance.now() + 260; while (performance.now() < u); }, 600); return () => clearInterval(id); });\n";
+  if (process.argv[2] === 'gap') s = s.replaceAll('./scroll-field.fixtures.ts', './zz.fixtures.ts');
+  writeFileSync(T + 'zz-' + n + '.browser.test.ts', s);
+}
+if (process.argv[2] === 'gap') {
+  const frames = '  await nextFrame();\n  await nextFrame();\n';
+  const f = swap(
+    readFileSync(T + 'scroll-field.fixtures.ts', 'utf8'),
+    frames + '  // The rest starts here',
+    '  const t0 = performance.now();\n' + frames +
+      "  console.log('GAP ' + Math.round(performance.now() - t0) + ' ' + expect.getState().currentTestName);\n  // The rest starts here",
+  );
+  writeFileSync(T + 'zz.fixtures.ts', "import { expect } from 'vitest';\n" + f);
+}

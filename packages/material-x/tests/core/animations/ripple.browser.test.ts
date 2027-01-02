@@ -1,7 +1,8 @@
 import { afterEach, describe, expect, it, onTestFinished, vi } from 'vitest';
-import { commands, userEvent } from 'vitest/browser';
+import { commands, server, userEvent } from 'vitest/browser';
 import '../../../src/button/button.ts';
 import '../../../src/checkbox/checkbox.ts';
+import { TOUCH_DELAY_MS } from '../../../src/core/animations/ripple/ripple.ts';
 import '../../../src/radio/radio.ts';
 import { nextFrame } from '../../browser.ts';
 
@@ -368,6 +369,164 @@ describe('useRipple when a touch follows another within its delay', () => {
     },
   );
 });
+
+// A real touch, which only Chromium's driver has.
+describe.runIf(server.browser === 'chromium')(
+  'useRipple when the page moves or releases the capture of a touch',
+  () => {
+    afterEach(async () => {
+      vi.useRealTimers();
+      // The touch of a row that failed may still be down.
+      await commands.touch('touchCancel').catch(() => {});
+    });
+
+    /** A button that the browser doesn't pan from, and its center. */
+    async function createTouchTarget(): Promise<
+      readonly [element: HTMLElement, x: number, y: number]
+    > {
+      const element = await create();
+      element.style.touchAction = 'none';
+      const { left, top, width, height } =
+        controlOf(element).getBoundingClientRect();
+      return [element, left + width / 2, top + height / 2];
+    }
+
+    /**
+     * Touches the point and holds it for `ms` of the ripple's timers, which are
+     * fake, so that a busy machine doesn't move the press past the delay.
+     */
+    async function hold(x: number, y: number, ms: number): Promise<void> {
+      vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
+      await commands.touch('touchStart', [x, y]);
+      await nextFrame();
+      vi.advanceTimersByTime(ms);
+    }
+
+    /** Passes the delay and the wave's minimum time, so that a fade starts. */
+    async function passWaveTimers(): Promise<void> {
+      await nextFrame();
+      vi.advanceTimersByTime(1000);
+      await nextFrame();
+    }
+
+    /** The ripple's animations, and whether its wave fades. */
+    function readWave(
+      element: HTMLElement,
+    ): readonly [animations: number, fades: boolean] {
+      const animations = rippleAnimations(element);
+      return [animations.length, animations.some(isFade)];
+    }
+
+    it.each([
+      ['after the delay of its wave', TOUCH_DELAY_MS, 2],
+      ['during the delay of its wave', 0, 0],
+    ] as const)(
+      'should draw no wave for a touch that another element captures in pointerdown and that moves %s (#1372)',
+      async (_, ms, started) => {
+        const [element, x, y] = await createTouchTarget();
+        const other = document.createElement('div');
+        document.body.append(other);
+        element.addEventListener('pointerdown', ({ pointerId }) => {
+          other.setPointerCapture(pointerId);
+        });
+
+        await hold(x, y, ms);
+        const held = rippleAnimations(element).length;
+        await commands.touch('touchMove', [x + 2, y]);
+        await passWaveTimers();
+
+        expect(held).toBe(started);
+        // The finger is still down.
+        await expect.poll(() => rippleAnimations(element).length).toBe(0);
+        expect(
+          getComputedStyle(
+            element.shadowRoot!.querySelector('.ripple')!,
+            '::after',
+          ).width,
+        ).toBe('0px');
+      },
+    );
+
+    it.each([
+      [
+        'the page gives the button the capture',
+        (element: HTMLElement, { pointerId }: PointerEvent) => {
+          element.setPointerCapture(pointerId);
+        },
+      ],
+      [
+        'the page releases the capture',
+        (_: HTMLElement, event: PointerEvent) => {
+          // The browser gave the capture to the element under the finger.
+          (event.composedPath()[0] as Element).releasePointerCapture(
+            event.pointerId,
+          );
+        },
+      ],
+    ] as const)(
+      'should show one wave until the release of a touch at whose move %s (#1372)',
+      async (_, act) => {
+        const [element, x, y] = await createTouchTarget();
+        const animate = vi.spyOn(
+          element.shadowRoot!.querySelector('.ripple')!,
+          'animate',
+        );
+        const lost = vi.fn<() => void>();
+        const clicked = vi.fn<() => void>();
+        element.addEventListener('lostpointercapture', lost);
+        element.addEventListener('click', clicked);
+        element.addEventListener(
+          'pointermove',
+          (event) => {
+            act(element, event);
+          },
+          { once: true },
+        );
+
+        await hold(x, y, TOUCH_DELAY_MS);
+        await commands.touch('touchMove', [x + 2, y]);
+        await nextFrame();
+        // The capture changes at the event after the one that asks for it.
+        await commands.touch('touchMove', [x + 3, y]);
+        await passWaveTimers();
+        expect([lost.mock.calls.length, ...readWave(element)]).toEqual([
+          1,
+          2,
+          false,
+        ]);
+
+        await commands.touch('touchEnd');
+        await expect.poll(() => clicked.mock.calls.length).toBe(1);
+
+        // Each wave has one animation of its scale.
+        expect(
+          animate.mock.calls.filter(
+            ([keyframes]) =>
+              Array.isArray(keyframes) &&
+              keyframes.some((keyframe) => 'scale' in keyframe),
+          ),
+        ).toHaveLength(1);
+      },
+    );
+
+    it('should keep the wave of a finger that holds while a second finger taps (#1372)', async () => {
+      const [element, x, y] = await createTouchTarget();
+      const left: boolean[] = [];
+      element.addEventListener('pointerleave', ({ isPrimary }) => {
+        left.push(isPrimary);
+      });
+
+      await hold(x, y, TOUCH_DELAY_MS);
+      await commands.touch('touchStart', [x, y, 0], [x + 8, y, 1]);
+      await nextFrame();
+      await commands.touch('touchEnd', [x + 8, y, 1]);
+      await passWaveTimers();
+
+      // The second finger alone left the button.
+      expect([left, ...readWave(element)]).toEqual([[false], 2, false]);
+    });
+  },
+);
 
 describe('useRipple when a press starts during the fade', () => {
   it('should report no unhandled rejection', async () => {

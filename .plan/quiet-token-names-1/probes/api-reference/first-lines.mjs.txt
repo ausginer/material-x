@@ -1,0 +1,16 @@
+// TypeDoc's own highlighter with the real clock, in a new process, on the two examples of spring.ts:
+// the parts of each line, and the time. Run in packages/core: node first-lines.mjs
+import { readFileSync } from 'node:fs';
+import { pathToFileURL } from 'node:url';
+const at = (path) => pathToFileURL(process.cwd() + '/../../node_modules/' + path).href;
+const { loadHighlighter, highlight } = await import(at('typedoc/dist/node-utils.js'));
+await loadHighlighter('light-plus', 'dark-plus', ['typescript', 'javascript'], []);
+const source = readFileSync('src/utils/spring.ts', 'utf8');
+for (const [, block] of source.matchAll(/^ \* ```ts.*\n([\s\S]*?)^ \* ```$/gm)) {
+  const start = performance.now();
+  const html = highlight(block.replace(/^ \* ?/gm, ''), 'typescript');
+  console.log(
+    JSON.stringify(html.split(/<br\/?>/).map((l) => (l.match(/<span/g) ?? []).length)),
+    Math.round(performance.now() - start) + ' ms',
+  );
+}

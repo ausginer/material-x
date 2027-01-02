@@ -1,0 +1,32 @@
+/* How long the smooth row's scroll takes, 15 times, and a plain box in place of the tabs. */
+import { it } from 'vitest';
+import { nextFrame, nextPaint } from '../browser.ts';
+import { barOf, createTab, createTabs, cutOf, select } from './tabs.fixtures.ts';
+const wait = async (ms: number) => { await new Promise((r) => { setTimeout(r, ms); }); };
+it('arrive', async ({ task }) => {
+  const style = document.createElement('style'); style.textContent = '::part(bar) { scroll-behavior: smooth; }'; document.body.append(style);
+  const times: number[] = [];
+  for (let run = 0; run < 15; run++) {
+    const { tabs, items } = await createTabs({ labels: Array.from({ length: 20 }, (_, i) => 'Tab ' + i), layout: 'scrollable', width: 400, selected: 0 });
+    await nextFrame(); const bar = barOf(tabs); bar.scrollTo({ left: 200, behavior: 'instant' }); await nextPaint();
+    const added = createTab('tabs', 'Added'); items[0]!.before(added); const start = performance.now(); select([added, ...items], added);
+    while (cutOf(tabs, added)[0] > 0 && performance.now() - start < 10000) await wait(10);
+    times.push(Math.round(performance.now() - start)); tabs.remove();
+  }
+  (task.meta as { read?: string }).read = 'ms until the tab is in view: ' + times.sort((a, b) => a - b).join(' ');
+}, 200_000);
+it('plain box', async ({ task }) => {
+  const out: string[] = [];
+  for (const how of ['scrollTo', 'scrollBy'] as const) for (const ms of [20, 40, 80]) {
+    const ends: number[] = [];
+    for (let run = 0; run < 8; run++) {
+      const box = document.createElement('div'); box.style.cssText = 'width:400px;overflow-x:auto;scroll-behavior:smooth'; const wide = document.createElement('div'); wide.style.cssText = 'width:2000px;height:20px'; box.append(wide); document.body.append(box); await nextPaint();
+      box.scrollTo({ left: 700 }); await wait(ms);
+      if (how === 'scrollTo') box.scrollTo({ left: 0 }); else box.scrollBy({ left: -box.scrollLeft });
+      let same = 0; for (let last = NaN, f = 0; same < 20 && f < 400; f++) { await nextFrame(); same = box.scrollLeft === last ? same + 1 : 0; last = box.scrollLeft; }
+      ends.push(Math.round(box.scrollLeft)); box.remove();
+    }
+    out.push(how + ' 0 after ' + ms + 'ms ends at ' + ends.join(','));
+  }
+  (task.meta as { read?: string }).read = 'a plain box: ' + out.join(' | ');
+}, 200_000);

@@ -1,0 +1,91 @@
+# The trial of six ways by which the field hears of what waits, on 62a2fba95. Diagnostic, and no code to copy.
+# globalThis.__s picks the way: none, again, frame, frameLate, frame2, short, split<ms>. "t" and "u" after it are
+# a further rule for a rest beyond a key's number, which turned out not to be needed.
+diff --git a/packages/material-x/src/scroll-field/hooks/useScrolling.ts b/packages/material-x/src/scroll-field/hooks/useScrolling.ts
+index d984610fc..802a861cb 100644
+--- a/packages/material-x/src/scroll-field/hooks/useScrolling.ts
++++ b/packages/material-x/src/scroll-field/hooks/useScrolling.ts
+@@ -167,6 +167,8 @@ export function useScrolling(
+   // is lost when the element moves in the document.
+   let isPlaced = false;
+   let isTouched = false;
++  let isPaused = false;
++  let wasPaused = false;
+   // Whether an `input` waits for its `change`.
+   let isMoved = false;
+   // The scroll position, the time and the way of the last scroll event.
+@@ -347,6 +349,7 @@ export function useScrolling(
+     destination = next;
+     nearest = distanceTo(next);
+     olderSign = isReplacing ? undefined : 0;
++    wasPaused = false;
+     turn = undefined;
+     step = undefined;
+ 
+@@ -433,6 +436,8 @@ export function useScrolling(
+     if (
+       destination !== null &&
+       olderSign &&
++      !(/t$/.test((globalThis as any).__s) && isPaused) &&
++      !(/u$/.test((globalThis as any).__s) && (isPaused || wasPaused)) &&
+       (scroller.scrollTop - destination * rowHeight()) * olderSign >= 1
+     ) {
+       destination = null;
+@@ -465,9 +470,31 @@ export function useScrolling(
+     rested = middle;
+     report();
+   };
++  // token, isPaused, wasPaused: trial only.
++  let token = 0;
+   const wait = () => {
+     clearTimeout(rest);
+-    rest = setTimeout(end, REST_MS);
++    token += 1;
++    const mine = token;
++    isPaused = false;
++    const last = Number(/^split(\d+)/.exec((globalThis as any).__s ?? 'none')?.[1] ?? 0);
++    const due = performance.now() + REST_MS;
++    const finish = () => {
++      if (mine === token) {
++        end();
++      }
++    };
++    rest = setTimeout(() => {
++      const late = performance.now() - due;
++      isPaused = late > 30;
++      const way = (globalThis as any).__s ?? 'none';
++      if (way === 'again' && late > 20) rest = setTimeout(finish, REST_MS);
++      else if (way === 'frame' || (way === 'frameLate' && late > 4)) requestAnimationFrame(finish);
++      else if (way === 'frame2') requestAnimationFrame(() => requestAnimationFrame(finish));
++      else if (way === 'short') rest = setTimeout(finish, 20);
++      else if (last) rest = setTimeout(finish, last);
++      else finish();
++    }, REST_MS - last);
+   };
+ 
+   /** The place that the next step starts from. */
+@@ -558,6 +585,7 @@ export function useScrolling(
+     dropPrevented();
+ 
+     const now = performance.now();
++    if (now - time > 150 && destination !== null) wasPaused = true;
+     const previous = way;
+     const sign = Math.sign(scroller.scrollTop - top);
+     way = Math.abs(scroller.scrollTop - top);
+diff --git a/packages/material-x/tests/support/input-commands.node.ts b/packages/material-x/tests/support/input-commands.node.ts
+index d0c08c090..cec54a465 100644
+--- a/packages/material-x/tests/support/input-commands.node.ts
++++ b/packages/material-x/tests/support/input-commands.node.ts
+@@ -250,9 +250,10 @@ export const inputBrowserCommands: Readonly<
+ 
+       for (let step = 0; step < count; step += 1) {
+         // oxlint-disable-next-line no-await-in-loop -- each step follows the last
+-        await page.mouse.wheel(0, deltaY);
++        const sent = page.mouse.wheel(0, deltaY);
++        if (gap >= 0) await sent;
+         // oxlint-disable-next-line no-await-in-loop -- each step follows the last
+-        await sleep(gap);
++        await sleep(Math.abs(gap));
+       }
+     },
+   ),

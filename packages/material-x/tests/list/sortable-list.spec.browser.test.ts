@@ -1,10 +1,16 @@
 import { afterEach, describe, expect, it } from 'vitest';
-import { commands } from 'vitest/browser';
+import { commands, userEvent } from 'vitest/browser';
 import '../../src/list/list-button-item.ts';
 import '../../src/list/list-item.ts';
 import '../../src/list/list-link-item.ts';
 import '../../src/list/sortable-list.ts';
-import { nextFrame, pixels, resolveComputed, srgb } from '../browser.ts';
+import {
+  capture,
+  nextFrame,
+  pixels,
+  resolveComputed,
+  srgb,
+} from '../browser.ts';
 import { cornersOf } from './list-item-press.fixtures.ts';
 
 type ItemTag = 'mx-list-item' | 'mx-list-button-item' | 'mx-list-link-item';
@@ -30,6 +36,13 @@ const LIFTED_ITEMS: ReadonlyArray<readonly [string, ItemOptions]> = [
     { tag: 'mx-list-link-item', handle: true, selected: true },
   ],
 ];
+
+const INTERACTIVE_ITEMS = LIFTED_ITEMS.filter(
+  ([, { tag }]) => tag !== 'mx-list-item',
+);
+
+/** A landing and a fade on a busy machine take longer than a poll's 1 s. */
+const SETTLING = { timeout: 5000 };
 
 /** The tokens that color the item's content, with the slot each one colors. */
 const CONTENT_COLORS = [
@@ -74,7 +87,15 @@ async function createList({
   list.style.setProperty('--_drag-duration', '0s');
   const item = document.createElement(tag);
   const lead = createPart('lead', 'lead', true);
-  lead.toggleAttribute('data-handle', handle);
+  // An interactive item takes a handle in `actions` alone.
+  const grip =
+    tag === 'mx-list-item' ? lead : createPart('actions', 'grip', true);
+  grip.toggleAttribute('data-handle', handle);
+
+  if (handle && grip !== lead) {
+    item.append(grip);
+  }
+
   item.append(
     lead,
     createPart('overline', 'overline', false),
@@ -93,9 +114,14 @@ async function createList({
   return [list, item];
 }
 
-/** The item's container: an interactive item's control, or a static item's host. */
+/**
+ * The item's container: an interactive item's control, or the host of a static
+ * item or of one with `actions`.
+ */
 function containerOf(item: HTMLElement): HTMLElement {
-  return item.shadowRoot!.querySelector<HTMLElement>('.host') ?? item;
+  return item.querySelector('[slot=actions]')
+    ? item
+    : (item.shadowRoot!.querySelector<HTMLElement>('.host') ?? item);
 }
 
 function partOf(item: HTMLElement, selector: string): Element {
@@ -119,8 +145,53 @@ function paintedColors(item: HTMLElement): Record<string, readonly number[]> {
   };
 }
 
-/** Hovers the item's handle, or its label, and lifts it from there. */
-async function lift(item: HTMLElement): Promise<void> {
+/** The color drawn on a place of the item's native element without content. */
+async function drawnOn(item: HTMLElement): Promise<readonly number[]> {
+  const { data, width, height } = await capture(item);
+  const index = (Math.floor(height / 2) * width + Math.floor(width / 2)) * 4;
+  return [...data.subarray(index, index + 3)];
+}
+
+/**
+ * Whether the hover layer and the press wave have an opacity, at the end of the
+ * hover layer's transition, which starts with the lift.
+ */
+function layersOf(item: HTMLElement): readonly boolean[] {
+  const ripple = partOf(item, '.ripple');
+
+  for (const animation of ripple.getAnimations({ subtree: true })) {
+    if (animation instanceof CSSTransition) {
+      animation.finish();
+    }
+  }
+
+  return ['::before', '::after'].map(
+    (layer) => Number(getComputedStyle(ripple, layer).opacity) > 0,
+  );
+}
+
+/** Resolves once no transition and no fade of the item's ripple runs. */
+async function whenLayersRest(item: HTMLElement): Promise<void> {
+  await expect
+    .poll(
+      () => partOf(item, '.ripple').getAnimations({ subtree: true }).length,
+      SETTLING,
+    )
+    .toBe(0);
+}
+
+async function sleep(duration: number): Promise<void> {
+  await new Promise((resolve) => {
+    setTimeout(resolve, duration);
+  });
+}
+
+/**
+ * Hovers the item's handle, or its label, and lifts it from there.
+ *
+ * @returns The point of the press.
+ */
+async function lift(item: HTMLElement): Promise<readonly [number, number]> {
   const target = item.querySelector('[data-handle]') ?? partOf(item, '.label');
   const { left, top, width, height } = target.getBoundingClientRect();
   const [x, y] = [left + width / 2, top + height / 2];
@@ -128,11 +199,13 @@ async function lift(item: HTMLElement): Promise<void> {
   await commands.pointerPress(x, y);
   await commands.pointerMove(x, y + 12, 3);
   expect(item.matches(':state(drag):popover-open')).toBe(true);
+  return [x, y];
 }
 
 afterEach(async () => {
   // A row that fails mid-gesture leaves the button down.
   await commands.pointerRelease().catch(() => {});
+  await commands.emulateForcedColors(false).catch(() => {});
 });
 
 describe('mx-sortable-list reorder contract', () => {
@@ -181,25 +254,106 @@ describe('mx-sortable-list reorder contract', () => {
     });
   });
 
-  it.each(LIFTED_ITEMS.filter(([, { tag }]) => tag !== 'mx-list-item'))(
-    'should render the state layer on %s in a pointer drag',
-    async (_, options) => {
-      const values = await resolveReorder('lifted', [
-        'state-layer.color',
-        'state-layer.opacity',
-      ]);
+  describe.each(INTERACTIVE_ITEMS)('of the state layer on %s', (_, options) => {
+    // A press wave ends 375 ms after the press. The first hold reaches its
+    // fade, and the others are past it.
+    it.each([
+      [300, 'at rest', 0],
+      [1000, 'at rest', 0],
+      [1000, 'after a further move', 8],
+    ] as const)(
+      'should draw it on the item held for %i ms, %s (#1366)',
+      async (hold, __, way) => {
+        const values = await resolveReorder('lifted', [
+          'container.color',
+          'state-layer.color',
+          'state-layer.opacity',
+        ]);
+        const color = (token: string) =>
+          srgb(resolveComputed('color', String(values[token]))).slice(0, 3);
+        const layer = color('state-layer.color');
+        const opacity = Number(values['state-layer.opacity']);
+        const expected = color('container.color').map(
+          (channel, index): unknown =>
+            // Each engine rounds the blend in its own way.
+            expect.closeTo(
+              layer[index]! * opacity + channel * (1 - opacity),
+              -0.5,
+            ),
+        );
+        const [, item] = await createList(options);
+
+        const [x, y] = await lift(item);
+        await sleep(hold);
+        if (way) {
+          await commands.pointerMove(x, y + 12 + way, 3);
+        }
+
+        expect(await drawnOn(item)).toEqual(expected);
+      },
+    );
+
+    it('should draw it without the press wave, whose opacity would add to it', async () => {
       const [, item] = await createList(options);
 
       await lift(item);
 
-      // The press wave.
-      const wave = getComputedStyle(partOf(item, '.ripple'), '::after');
-      expect([srgb(wave.backgroundColor), Number(wave.opacity)]).toEqual([
-        srgb(resolveComputed('color', String(values['state-layer.color']))),
-        Number(values['state-layer.opacity']),
-      ]);
+      expect(layersOf(item)).toEqual([true, false]);
+    });
+
+    it('should draw none after the drop, with the pointer away', async () => {
+      const [, item] = await createList(options);
+
+      await lift(item);
+      await commands.pointerRelease();
+      await commands.pointerMove(innerWidth - 1, innerHeight - 1, 1);
+      await expect
+        .poll(() => item.matches(':state(drag), :popover-open'), SETTLING)
+        .toBe(false);
+      await whenLayersRest(item);
+
+      // The container's own color, with nothing over it.
+      expect(await drawnOn(item)).toEqual(
+        paintedColors(item)['container.color']!.slice(0, 3),
+      );
+    });
+  });
+
+  it.each(['mx-list-button-item', 'mx-list-link-item'] as const)(
+    'should draw no state layer on %s in a key move',
+    async (tag) => {
+      const [list, item] = await createList({ tag });
+      const seen: unknown[] = [];
+      list.addEventListener('reorder', () => {
+        // A wave at rest has an opacity and no width.
+        seen.push([
+          item.matches(':state(drag)'),
+          layersOf(item)[0],
+          getComputedStyle(partOf(item, '.ripple'), '::after').width,
+        ]);
+      });
+
+      await commands.pointerMove(innerWidth - 1, innerHeight - 1, 1);
+      item.focus();
+      await userEvent.keyboard('{ArrowDown}');
+
+      expect(seen).toEqual([[true, false, '0px']]);
     },
   );
+
+  describe('in forced colors', { tags: ['playwright'] }, () => {
+    it.each(INTERACTIVE_ITEMS)(
+      'should draw no state layer on %s in a pointer drag',
+      async (_, options) => {
+        await commands.emulateForcedColors(true);
+        const [, item] = await createList(options);
+
+        await lift(item);
+
+        expect(getComputedStyle(partOf(item, '.ripple')).display).toBe('none');
+      },
+    );
+  });
 
   it('should render the drop zone in its color, opaque', async () => {
     const values = await resolveReorder('default', ['drop-zone.color']);

@@ -1,0 +1,30 @@
+node .plan/site-own-elements-1/probes/look.ts chromium <before> <after>, the builds of swatch-html.txt
+equal  401ccf72dcdf  401ccf72dcdf  home, light, bar at 360px
+equal  b183c6c27b06  b183c6c27b06  home, light, bar at 700px
+equal  31463a4fbaa7  31463a4fbaa7  home, light, bar
+equal  d6ed80e7fb6d  d6ed80e7fb6d  home, light, bar after an arrow key
+equal  c4c36a337de1  c4c36a337de1  home, light, popover
+equal  d7114afc9e50  d7114afc9e50  home, light, popover after an arrow key
+equal  c94fa95b17b0  c94fa95b17b0  home, dark, bar at 360px
+equal  a4c957dcd0c3  a4c957dcd0c3  home, dark, bar at 700px
+equal  aad78624ef69  aad78624ef69  home, dark, bar
+equal  304faca041c1  304faca041c1  home, dark, bar after an arrow key
+equal  bcd902cb2317  bcd902cb2317  home, dark, popover
+equal  8dd1222a93d5  8dd1222a93d5  home, dark, popover after an arrow key
+equal  5fa2fa6d1b0a  5fa2fa6d1b0a  material-x, light, popover
+equal  cfdedff9ae72  cfdedff9ae72  material-x, light, popover after an arrow key
+equal  d69d1987da31  d69d1987da31  material-x, dark, popover
+equal  948c668513c0  948c668513c0  material-x, dark, popover after an arrow key
+equal  f37a16abf4b0  f37a16abf4b0  box-quad, light, popover
+equal  8b487452822a  8b487452822a  box-quad, light, popover after an arrow key
+equal  19f9374a149f  19f9374a149f  box-quad, dark, popover
+equal  5a300e4a2441  5a300e4a2441  box-quad, dark, popover after an arrow key
+equal  dfb9e4dfca56  dfb9e4dfca56  drag, light, popover
+equal  a31e72d42a8d  a31e72d42a8d  drag, light, popover after an arrow key
+equal  9579bfe65a28  9579bfe65a28  drag, dark, popover
+equal  d393051c25f3  d393051c25f3  drag, dark, popover after an arrow key
+equal  18e374ce1003  18e374ce1003  core, light, popover
+equal  d3ed6ee44492  d3ed6ee44492  core, light, popover after an arrow key
+equal  b61396337b4d  b61396337b4d  core, dark, popover
+equal  00d9e2473bb4  00d9e2473bb4  core, dark, popover after an arrow key
+chromium: 28 pictures, 0 different

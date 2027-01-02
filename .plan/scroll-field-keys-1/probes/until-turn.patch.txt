@@ -1,0 +1,19 @@
+--- a/useScrolling.ts
++++ b/useScrolling.ts
+@@ -138,0 +139,3 @@
++  // The way of the scroll that the field's own one replaced, which goes on for a
++  // while: -1, 1 or 0, and undefined until the next scroll event tells.
++  let carried: number | undefined = 0;
+@@ -299,0 +303 @@
++    carried = destination === null ? 0 : undefined;
+@@ -474,0 +479 @@
++    const sign = Math.sign(scroller.scrollTop - top);
+@@ -485 +490,7 @@
+-      nearest = Math.min(nearest, left);
++      carried ??= sign;
++
++      if (sign !== carried) {
++        carried = 0;
++      }
++
++      nearest = carried ? left : Math.min(nearest, left);

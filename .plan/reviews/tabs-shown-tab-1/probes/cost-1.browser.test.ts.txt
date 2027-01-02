@@ -1,0 +1,28 @@
+/* What the repair adds for a page with many tabs, in ms: the least and the median of the runs. */
+import { it } from 'vitest';
+import { nextFrame } from '../browser.ts';
+import { createTabs } from './tabs.fixtures.ts';
+const sum = (t: number[]) => { t.sort((a, b) => a - b); return t[0]!.toFixed(2) + ' / ' + t[t.length >> 1]!.toFixed(2); };
+it('cost', async ({ task }) => {
+  const out: string[] = [];
+  for (const count of [100, 1000]) {
+    const markup = '<mx-tabs>' + Array.from({ length: count }, (_, i) => '<mx-tab' + (i ? '' : ' selected') + '>Tab</mx-tab>').join('') + '</mx-tabs>';
+    const add: number[] = [];
+    for (let run = 0; run < 40; run++) { const box = document.createElement('div'); document.body.append(box); const s = performance.now(); box.innerHTML = markup; add.push(performance.now() - s); await nextFrame(); box.remove(); await nextFrame(); }
+    out.push('add a bar with ' + count + ' tabs: ' + sum(add));
+    const { tabs, items } = await createTabs({ labels: Array.from({ length: count }, () => 'Tab'), selected: 0, panels: 0, layout: 'scrollable', width: 400 });
+    await nextFrame();
+    const pick: number[] = []; let at = 0;
+    for (let run = 0; run < 60; run++) { const next = (at + 37) % count; const s = performance.now(); items[at]!.toggleAttribute('selected', false); items[next]!.toggleAttribute('selected', true); pick.push(performance.now() - s); at = next; await nextFrame(); }
+    out.push('one selection among ' + count + ': ' + sum(pick));
+    const event: number[] = [], state: number[] = [], prop: number[] = []; const item = items[at]! as HTMLElement & { selected: boolean };
+    for (let run = 0; run < 20; run++) {
+      let s = performance.now(); for (let i = 0; i < 1000; i++) item.dispatchEvent(new Event('mx-child-connected')); event.push(performance.now() - s);
+      s = performance.now(); let n = 0; for (let k = 0; k < 1000; k++) if (items[k % count]!.matches(':state(selected)')) n++; state.push(performance.now() - s);
+      s = performance.now(); for (let k = 0; k < 1000; k++) if ((items[k % count] as unknown as { selected: boolean }).selected) n++; prop.push(performance.now() - s);
+    }
+    out.push('1000 announcements of a held tab: ' + sum(event) + '; 1000 reads of the state: ' + sum(state) + ', of the property: ' + sum(prop));
+    tabs.remove();
+  }
+  (task.meta as { read?: string }).read = out.join('\n  ');
+}, 200_000);

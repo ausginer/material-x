@@ -1,0 +1,169 @@
+The readings of probes/smooth.browser.test.ts.txt, for the source with scrollBy and with scrollTo. The rows with "8 times" list the runs in which the tab ended out of view.
+
+== scrollBy, chromium
+ltr a new first tab in a scrolled bar | {"atOnce":200,"end":0,"cut":[0,0]}
+ltr tab 15, and tab 0 during its scroll | {"during":213,"end":0,"cut":[0,0]}
+ltr tab 15, and tab 4 during its scroll | {"during":213,"end":213,"cut":[0,0]}
+ltr tab 15, and tab 12 during its scroll | {"during":213,"end":495,"cut":[0,0]}
+ltr tab 15, and tab 19 during its scroll | {"during":213,"end":1020,"cut":[0,0]}
+rtl a new first tab in a scrolled bar | {"atOnce":-200,"end":0,"cut":[0,0]}
+rtl tab 15, and tab 0 during its scroll | {"during":-213,"end":0,"cut":[0,0]}
+rtl tab 15, and tab 4 during its scroll | {"during":-213,"end":-213,"cut":[0,0]}
+rtl tab 15, and tab 12 during its scroll | {"during":-213,"end":-495,"cut":[0,0]}
+rtl tab 15, and tab 19 during its scroll | {"during":-213,"end":-1020,"cut":[0,0]}
+ltr tab 15, and tab 0 after 20ms, 8 times | []
+ltr tab 15, and tab 4 after 20ms, 8 times | []
+ltr tab 15, and tab 0 after 40ms, 8 times | []
+ltr tab 15, and tab 4 after 40ms, 8 times | []
+ltr tab 15, and tab 0 after 60ms, 8 times | []
+ltr tab 15, and tab 4 after 60ms, 8 times | []
+ltr tab 15, and tab 0 after 80ms, 8 times | []
+ltr tab 15, and tab 4 after 80ms, 8 times | []
+rtl tab 15, and tab 0 after 20ms, 8 times | []
+rtl tab 15, and tab 4 after 20ms, 8 times | []
+rtl tab 15, and tab 0 after 40ms, 8 times | []
+rtl tab 15, and tab 4 after 40ms, 8 times | []
+rtl tab 15, and tab 0 after 60ms, 8 times | []
+rtl tab 15, and tab 4 after 60ms, 8 times | []
+rtl tab 15, and tab 0 after 80ms, 8 times | []
+rtl tab 15, and tab 4 after 80ms, 8 times | []
+
+== scrollBy, firefox
+ltr a new first tab in a scrolled bar | {"atOnce":200,"end":0,"cut":[0,0]}
+ltr tab 15, and tab 0 during its scroll | {"during":298,"end":0,"cut":[0,0]}
+ltr tab 15, and tab 4 during its scroll | {"during":386,"end":268,"cut":[0,0]}
+ltr tab 15, and tab 12 during its scroll | {"during":278,"end":495,"cut":[0,0]}
+ltr tab 15, and tab 19 during its scroll | {"during":305,"end":1020,"cut":[0,0]}
+rtl a new first tab in a scrolled bar | {"atOnce":-200,"end":0,"cut":[0,0]}
+rtl tab 15, and tab 0 during its scroll | {"during":-272,"end":0,"cut":[0,0]}
+rtl tab 15, and tab 4 during its scroll | {"during":-368,"end":-267,"cut":[0,0]}
+rtl tab 15, and tab 12 during its scroll | {"during":-241,"end":-495,"cut":[0,0]}
+rtl tab 15, and tab 19 during its scroll | {"during":-267,"end":-1020,"cut":[0,0]}
+ltr tab 15, and tab 0 after 20ms, 8 times | [{"during":0,"end":28.75,"cut":[28,0]},{"during":0,"end":62.650001525878906,"cut":[62,0]},{"during":0,"end":27.183332443237305,"cut":[27,0]},{"during":0,"end":10.899999618530273,"cut":[10,0]},{"during":0,"end":30.116666793823242,"cut":[30,0]},{"during":0,"end":75.25,"cut":[75,0]},{"during":0,"end":15.5,"cut":[15,0]}]
+ltr tab 15, and tab 4 after 20ms, 8 times | []
+ltr tab 15, and tab 0 after 40ms, 8 times | []
+ltr tab 15, and tab 4 after 40ms, 8 times | []
+ltr tab 15, and tab 0 after 60ms, 8 times | [{"during":0,"end":108.23332977294922,"cut":[108,0]}]
+ltr tab 15, and tab 4 after 60ms, 8 times | []
+ltr tab 15, and tab 0 after 80ms, 8 times | []
+ltr tab 15, and tab 4 after 80ms, 8 times | [{"during":148.61666870117188,"end":290.79998779296875,"cut":[22,0]},{"during":134.0833282470703,"end":288.9333190917969,"cut":[21,0]},{"during":186.5833282470703,"end":321.5,"cut":[53,0]},{"during":152.53334045410156,"end":279.1333312988281,"cut":[11,0]}]
+rtl tab 15, and tab 0 after 20ms, 8 times | [{"during":0,"end":-15.949999809265137,"cut":[0,15]},{"during":0,"end":-80.80000305175781,"cut":[0,80]},{"during":0,"end":-103.93333435058594,"cut":[0,103]},{"during":0,"end":-20.96666717529297,"cut":[0,20]},{"during":0,"end":-46.266666412353516,"cut":[0,46]}]
+rtl tab 15, and tab 4 after 20ms, 8 times | []
+rtl tab 15, and tab 0 after 40ms, 8 times | []
+rtl tab 15, and tab 4 after 40ms, 8 times | []
+rtl tab 15, and tab 0 after 60ms, 8 times | []
+rtl tab 15, and tab 4 after 60ms, 8 times | [{"during":-99.48332977294922,"end":-298.6666564941406,"cut":[0,30]}]
+rtl tab 15, and tab 0 after 80ms, 8 times | []
+rtl tab 15, and tab 4 after 80ms, 8 times | [{"during":-218.3333282470703,"end":-303.6000061035156,"cut":[0,35]},{"during":-235.98333740234375,"end":-309.3333435058594,"cut":[0,41]},{"during":-95.16666412353516,"end":-297.95001220703125,"cut":[0,30]}]
+
+== scrollBy, webkit
+ltr a new first tab in a scrolled bar | {"atOnce":200,"end":200,"cut":[200,0]}
+ltr tab 15, and tab 0 during its scroll | {"during":475,"end":0,"cut":[0,0]}
+ltr tab 15, and tab 4 during its scroll | {"during":635,"end":267,"cut":[0,0]}
+ltr tab 15, and tab 12 during its scroll | {"during":621,"end":621,"cut":[0,0]}
+ltr tab 15, and tab 19 during its scroll | {"during":602,"end":1020,"cut":[0,0]}
+rtl a new first tab in a scrolled bar | {"atOnce":-200,"end":-200,"cut":[0,200]}
+rtl tab 15, and tab 0 during its scroll | {"during":-615,"end":0,"cut":[0,0]}
+rtl tab 15, and tab 4 during its scroll | {"during":-607,"end":-267,"cut":[0,0]}
+rtl tab 15, and tab 12 during its scroll | {"during":-602,"end":-602,"cut":[0,0]}
+rtl tab 15, and tab 19 during its scroll | {"during":-618,"end":-1020,"cut":[0,0]}
+ltr tab 15, and tab 0 after 20ms, 8 times | []
+ltr tab 15, and tab 4 after 20ms, 8 times | []
+ltr tab 15, and tab 0 after 40ms, 8 times | []
+ltr tab 15, and tab 4 after 40ms, 8 times | []
+ltr tab 15, and tab 0 after 60ms, 8 times | []
+ltr tab 15, and tab 4 after 60ms, 8 times | []
+ltr tab 15, and tab 0 after 80ms, 8 times | []
+ltr tab 15, and tab 4 after 80ms, 8 times | []
+rtl tab 15, and tab 0 after 20ms, 8 times | []
+rtl tab 15, and tab 4 after 20ms, 8 times | []
+rtl tab 15, and tab 0 after 40ms, 8 times | []
+rtl tab 15, and tab 4 after 40ms, 8 times | []
+rtl tab 15, and tab 0 after 60ms, 8 times | []
+rtl tab 15, and tab 4 after 60ms, 8 times | []
+rtl tab 15, and tab 0 after 80ms, 8 times | []
+rtl tab 15, and tab 4 after 80ms, 8 times | []
+
+== scrollTo, chromium
+ltr a new first tab in a scrolled bar | {"atOnce":200,"end":0,"cut":[0,0]}
+ltr tab 15, and tab 0 during its scroll | {"during":213,"end":0,"cut":[0,0]}
+ltr tab 15, and tab 4 during its scroll | {"during":213,"end":213,"cut":[0,0]}
+ltr tab 15, and tab 12 during its scroll | {"during":213,"end":495,"cut":[0,0]}
+ltr tab 15, and tab 19 during its scroll | {"during":213,"end":1020,"cut":[0,0]}
+rtl a new first tab in a scrolled bar | {"atOnce":-200,"end":0,"cut":[0,0]}
+rtl tab 15, and tab 0 during its scroll | {"during":-213,"end":0,"cut":[0,0]}
+rtl tab 15, and tab 4 during its scroll | {"during":-213,"end":-213,"cut":[0,0]}
+rtl tab 15, and tab 12 during its scroll | {"during":-213,"end":-495,"cut":[0,0]}
+rtl tab 15, and tab 19 during its scroll | {"during":-213,"end":-1020,"cut":[0,0]}
+ltr tab 15, and tab 0 after 20ms, 8 times | []
+ltr tab 15, and tab 4 after 20ms, 8 times | []
+ltr tab 15, and tab 0 after 40ms, 8 times | []
+ltr tab 15, and tab 4 after 40ms, 8 times | []
+ltr tab 15, and tab 0 after 60ms, 8 times | []
+ltr tab 15, and tab 4 after 60ms, 8 times | []
+ltr tab 15, and tab 0 after 80ms, 8 times | []
+ltr tab 15, and tab 4 after 80ms, 8 times | []
+rtl tab 15, and tab 0 after 20ms, 8 times | []
+rtl tab 15, and tab 4 after 20ms, 8 times | []
+rtl tab 15, and tab 0 after 40ms, 8 times | []
+rtl tab 15, and tab 4 after 40ms, 8 times | []
+rtl tab 15, and tab 0 after 60ms, 8 times | []
+rtl tab 15, and tab 4 after 60ms, 8 times | []
+rtl tab 15, and tab 0 after 80ms, 8 times | []
+rtl tab 15, and tab 4 after 80ms, 8 times | []
+
+== scrollTo, firefox
+ltr a new first tab in a scrolled bar | {"atOnce":200,"end":0,"cut":[0,0]}
+ltr tab 15, and tab 0 during its scroll | {"during":367,"end":0,"cut":[0,0]}
+ltr tab 15, and tab 4 during its scroll | {"during":371,"end":267,"cut":[0,0]}
+ltr tab 15, and tab 12 during its scroll | {"during":313,"end":495,"cut":[0,0]}
+ltr tab 15, and tab 19 during its scroll | {"during":241,"end":1020,"cut":[0,0]}
+rtl a new first tab in a scrolled bar | {"atOnce":-200,"end":0,"cut":[0,0]}
+rtl tab 15, and tab 0 during its scroll | {"during":-280,"end":0,"cut":[0,0]}
+rtl tab 15, and tab 4 during its scroll | {"during":-20,"end":-383,"cut":[0,115]}
+rtl tab 15, and tab 12 during its scroll | {"during":-377,"end":-496,"cut":[0,0]}
+rtl tab 15, and tab 19 during its scroll | {"during":-284,"end":-1020,"cut":[0,0]}
+ltr tab 15, and tab 0 after 20ms, 8 times | [{"during":0,"end":8.633333206176758,"cut":[8,0]},{"during":0,"end":39.18333435058594,"cut":[39,0]},{"during":0,"end":12.883333206176758,"cut":[12,0]},{"during":0,"end":12.583333015441895,"cut":[12,0]},{"during":0,"end":13.216666221618652,"cut":[13,0]},{"during":0,"end":79.83333587646484,"cut":[79,0]}]
+ltr tab 15, and tab 4 after 20ms, 8 times | []
+ltr tab 15, and tab 0 after 40ms, 8 times | [{"during":0,"end":160.51666259765625,"cut":[160,0]},{"during":0,"end":56.56666564941406,"cut":[56,0]},{"during":0,"end":77.63333129882812,"cut":[77,0]}]
+ltr tab 15, and tab 4 after 40ms, 8 times | []
+ltr tab 15, and tab 0 after 60ms, 8 times | []
+ltr tab 15, and tab 4 after 60ms, 8 times | []
+ltr tab 15, and tab 0 after 80ms, 8 times | []
+ltr tab 15, and tab 4 after 80ms, 8 times | [{"during":171.0500030517578,"end":282.3833312988281,"cut":[14,0]},{"during":146.78334045410156,"end":276.79998779296875,"cut":[8,0]},{"during":128.96665954589844,"end":281.75,"cut":[13,0]}]
+rtl tab 15, and tab 0 after 20ms, 8 times | [{"during":0,"end":-25.71666717529297,"cut":[0,25]},{"during":0,"end":-59.71666717529297,"cut":[0,59]},{"during":0,"end":-84.91666412353516,"cut":[0,84]},{"during":0,"end":-52.21666717529297,"cut":[0,52]}]
+rtl tab 15, and tab 4 after 20ms, 8 times | []
+rtl tab 15, and tab 0 after 40ms, 8 times | [{"during":0,"end":-59.43333435058594,"cut":[0,59]}]
+rtl tab 15, and tab 4 after 40ms, 8 times | []
+rtl tab 15, and tab 0 after 60ms, 8 times | [{"during":0,"end":-87.96666717529297,"cut":[0,87]}]
+rtl tab 15, and tab 4 after 60ms, 8 times | []
+rtl tab 15, and tab 0 after 80ms, 8 times | []
+rtl tab 15, and tab 4 after 80ms, 8 times | [{"during":-73.93333435058594,"end":-282.8833312988281,"cut":[0,15]},{"during":-151.06666564941406,"end":-363.3999938964844,"cut":[0,95]},{"during":-114.43333435058594,"end":-325.8500061035156,"cut":[0,57]}]
+
+== scrollTo, webkit
+ltr a new first tab in a scrolled bar | {"atOnce":200,"end":0,"cut":[0,0]}
+ltr tab 15, and tab 0 during its scroll | {"during":649,"end":0,"cut":[0,0]}
+ltr tab 15, and tab 4 during its scroll | {"during":626,"end":267,"cut":[0,0]}
+ltr tab 15, and tab 12 during its scroll | {"during":636,"end":636,"cut":[0,0]}
+ltr tab 15, and tab 19 during its scroll | {"during":607,"end":1020,"cut":[0,0]}
+rtl a new first tab in a scrolled bar | {"atOnce":-200,"end":0,"cut":[0,0]}
+rtl tab 15, and tab 0 during its scroll | {"during":-467,"end":0,"cut":[0,0]}
+rtl tab 15, and tab 4 during its scroll | {"during":-622,"end":-267,"cut":[0,0]}
+rtl tab 15, and tab 12 during its scroll | {"during":-633,"end":-633,"cut":[0,0]}
+rtl tab 15, and tab 19 during its scroll | {"during":-596,"end":-1020,"cut":[0,0]}
+ltr tab 15, and tab 0 after 20ms, 8 times | []
+ltr tab 15, and tab 4 after 20ms, 8 times | []
+ltr tab 15, and tab 0 after 40ms, 8 times | []
+ltr tab 15, and tab 4 after 40ms, 8 times | []
+ltr tab 15, and tab 0 after 60ms, 8 times | []
+ltr tab 15, and tab 4 after 60ms, 8 times | []
+ltr tab 15, and tab 0 after 80ms, 8 times | []
+ltr tab 15, and tab 4 after 80ms, 8 times | []
+rtl tab 15, and tab 0 after 20ms, 8 times | []
+rtl tab 15, and tab 4 after 20ms, 8 times | []
+rtl tab 15, and tab 0 after 40ms, 8 times | []
+rtl tab 15, and tab 4 after 40ms, 8 times | []
+rtl tab 15, and tab 0 after 60ms, 8 times | []
+rtl tab 15, and tab 4 after 60ms, 8 times | []
+rtl tab 15, and tab 0 after 80ms, 8 times | []
+rtl tab 15, and tab 4 after 80ms, 8 times | []

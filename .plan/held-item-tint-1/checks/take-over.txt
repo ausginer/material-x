@@ -1,0 +1,218 @@
+What ends the press wave of a touch whose capture the page moves or releases (#1372). Run at 1407736ba by
+probes/take-over.mjs, once with the source as it is and once with its listener on pointerleave in place of
+lostpointercapture. START: a wave starts. FADE: a wave's fade starts. [name: n]: the ripple's animations at that
+moment. "Left" counts them after the press. |: a pause. A listener of the ripple can run before the probe's.
+The TypeError is the probe's own: mx-input-chip has no .host. The review's matrix, below, reads it.
+In the matrix's tap of an element that is disabled at pointerdown, a START is a tap that took longer than the delay.
+
+=== The wave ends at lostpointercapture: Chromium, take-over.browser.test.ts.txt ===
+TypeError: Cannot read properties of null (reading 'getBoundingClientRect')
+a child takes it at a move
+  2 waves, 0 animations left: pointerdown START gotpointercapture FADE lostpointercapture gotpointercapture [moved: 0] pointerup lostpointercapture pointerleave START click FADE
+  mx-button mx-icon-button mx-fab mx-list-button-item
+a second finger taps
+  1 waves, 2 animations left: pointerdown START [second up: 2] gotpointercapture pointerup lostpointercapture pointerleave
+  mx-button mx-icon-button mx-fab mx-list-button-item
+another takes it in pointerdown, a hold with a move
+  1 waves, 2 animations left: pointerdown START [held: 2] pointerleave [moved: 2] click
+  mx-button mx-icon-button mx-fab mx-list-button-item
+another takes it in pointerdown, a hold without a move
+  1 waves, 2 animations left: pointerdown START [held: 2] pointerleave click
+  mx-button mx-icon-button mx-fab mx-list-button-item
+another takes it in pointerdown, a move during the delay
+  1 waves, 2 animations left: pointerdown pointerleave START [moved: 2] click
+  mx-button mx-icon-button mx-fab mx-list-button-item
+nothing takes it, and the finger slides off
+  1 waves, 2 animations left: pointerdown START gotpointercapture [off: 2] pointerup lostpointercapture pointerleave
+  mx-button mx-icon-button mx-fab mx-list-button-item
+the element is disabled in the hold, and enabled after it
+  1 waves, 0 animations left: pointerdown START gotpointercapture pointerup FADE lostpointercapture pointerleave
+  mx-button mx-icon-button mx-fab mx-list-button-item
+the element takes it at a move
+  2 waves, 0 animations left: pointerdown START gotpointercapture FADE lostpointercapture gotpointercapture [moved: 0] pointerup lostpointercapture pointerleave START click FADE
+  mx-button mx-icon-button mx-fab mx-list-button-item
+the page releases it at a move, and the finger slides off
+  1 waves, 0 animations left: pointerdown START gotpointercapture FADE lostpointercapture [moved: 0] pointerleave [off: 0]
+  mx-button mx-icon-button mx-fab mx-list-button-item
+the page releases it at a move, and the finger stays
+  2 waves, 0 animations left: pointerdown START gotpointercapture FADE lostpointercapture [moved: 0] pointerup pointerleave START click FADE
+  mx-button mx-icon-button mx-fab mx-list-button-item
+
+=== The wave ends at pointerleave: Chromium, take-over.browser.test.ts.txt ===
+TypeError: Cannot read properties of null (reading 'getBoundingClientRect')
+a child takes it at a move
+  1 waves, 0 animations left: pointerdown START gotpointercapture lostpointercapture gotpointercapture [moved: 2] pointerup lostpointercapture pointerleave FADE click
+  mx-button mx-icon-button mx-fab mx-list-button-item
+a second finger taps
+  1 waves, 2 animations left: pointerdown START [second up: 2] gotpointercapture pointerup lostpointercapture pointerleave
+  mx-button mx-icon-button mx-fab mx-list-button-item
+another takes it in pointerdown, a hold with a move
+  2 waves, 0 animations left: pointerdown START [held: 2] FADE pointerleave [moved: 0] START click FADE
+  mx-button mx-icon-button mx-fab mx-list-button-item
+another takes it in pointerdown, a hold without a move
+  2 waves, 0 animations left: pointerdown START [held: 2] FADE pointerleave START click FADE
+  mx-button mx-icon-button mx-fab mx-list-button-item
+another takes it in pointerdown, a move during the delay
+  1 waves, 0 animations left: pointerdown FADE pointerleave [moved: 0] START click FADE
+  mx-button mx-icon-button mx-fab mx-list-button-item
+nothing takes it, and the finger slides off
+  1 waves, 2 animations left: pointerdown START gotpointercapture [off: 2] pointerup lostpointercapture pointerleave
+  mx-button mx-icon-button mx-fab mx-list-button-item
+the element is disabled in the hold, and enabled after it
+  1 waves, 0 animations left: pointerdown START gotpointercapture pointerup lostpointercapture FADE pointerleave
+  mx-button mx-icon-button mx-fab mx-list-button-item
+the element takes it at a move
+  1 waves, 0 animations left: pointerdown START gotpointercapture lostpointercapture gotpointercapture [moved: 2] pointerup lostpointercapture pointerleave FADE click
+  mx-button mx-icon-button mx-fab
+the element takes it at a move
+  2 waves, 0 animations left: pointerdown START gotpointercapture lostpointercapture gotpointercapture [moved: 2] FADE pointerup lostpointercapture pointerleave START click FADE
+  mx-list-button-item
+the page releases it at a move, and the finger slides off
+  1 waves, 0 animations left: pointerdown START gotpointercapture lostpointercapture [moved: 2] FADE pointerleave [off: 0]
+  mx-button mx-icon-button mx-fab mx-list-button-item
+the page releases it at a move, and the finger stays
+  1 waves, 0 animations left: pointerdown START gotpointercapture lostpointercapture [moved: 2] pointerup pointerleave FADE click
+  mx-button mx-icon-button mx-fab mx-list-button-item
+
+=== The wave ends at pointerleave: chromium, the review's press-matrix.browser.test.ts.txt ===
+dispatched touch: hold
+  1 waves, 0 animations left: pointerdown START pointerup lostpointercapture pointerleave click FADE
+  mx-button mx-icon-button mx-link-button mx-switch-button mx-button-card mx-carousel-button-item mx-checkbox mx-filter-chip mx-fab mx-fab-menu-item mx-list-button-item mx-list-link-item mx-navigation-item mx-radio mx-search-bar mx-switch mx-tab
+dispatched touch: hold
+  1 waves, 0 animations left: pointerdown pointerup lostpointercapture pointerleave START click FADE
+  mx-input-chip
+dispatched touch: taken in the delay
+  0 waves, 0 animations left: pointerdown lostpointercapture FADE pointerleave
+  mx-button mx-icon-button mx-link-button mx-switch-button mx-button-card mx-carousel-button-item mx-checkbox mx-filter-chip mx-fab mx-fab-menu-item mx-list-button-item mx-list-link-item mx-navigation-item mx-radio mx-search-bar mx-switch mx-tab
+dispatched touch: taken in the delay
+  0 waves, 0 animations left: pointerdown lostpointercapture pointerleave
+  mx-input-chip
+dispatched touch: taken in the hold
+  0 waves, 0 animations left: pointerdown lostpointercapture pointerleave
+  mx-input-chip
+dispatched touch: taken in the hold
+  1 waves, 0 animations left: pointerdown START lostpointercapture pointerleave FADE
+  mx-button mx-icon-button mx-link-button mx-switch-button mx-button-card mx-carousel-button-item mx-checkbox mx-filter-chip mx-fab mx-fab-menu-item mx-list-button-item mx-list-link-item mx-navigation-item mx-radio mx-search-bar mx-switch mx-tab
+dispatched touch: tap
+  1 waves, 0 animations left: pointerdown START pointerup lostpointercapture pointerleave click FADE
+  mx-button mx-icon-button mx-link-button mx-switch-button mx-button-card mx-carousel-button-item mx-checkbox mx-filter-chip mx-fab mx-fab-menu-item mx-list-button-item mx-list-link-item mx-navigation-item mx-radio mx-search-bar mx-switch mx-tab
+dispatched touch: tap
+  1 waves, 0 animations left: pointerdown pointerup lostpointercapture pointerleave START click FADE
+  mx-input-chip
+touch hold
+  1 waves, 0 animations left: pointerdown START | gotpointercapture | pointerup lostpointercapture pointerleave FADE click
+  mx-button mx-icon-button mx-link-button mx-switch-button mx-button-card mx-carousel-button-item mx-checkbox mx-filter-chip mx-input-chip mx-fab mx-fab-menu-item mx-list-button-item mx-list-link-item mx-navigation-item mx-radio mx-search-bar mx-switch mx-tab
+touch hold, captured by another at pointerdown
+  2 waves, 0 animations left: pointerdown START | FADE pointerleave | START click FADE
+  mx-button mx-icon-button mx-link-button mx-switch-button mx-button-card mx-carousel-button-item mx-checkbox mx-filter-chip mx-input-chip mx-fab mx-fab-menu-item mx-list-button-item mx-list-link-item mx-navigation-item mx-radio mx-search-bar mx-switch mx-tab
+touch hold, captured by another at the first move
+  2 waves, 0 animations left: pointerdown START | gotpointercapture | lostpointercapture FADE pointerleave | START click FADE
+  mx-button mx-icon-button mx-link-button mx-switch-button mx-button-card mx-carousel-button-item mx-checkbox mx-filter-chip mx-input-chip mx-fab mx-fab-menu-item mx-list-button-item mx-list-link-item mx-navigation-item mx-radio mx-search-bar mx-switch mx-tab
+touch hold, captured by the host itself
+  1 waves, 0 animations left: pointerdown START | gotpointercapture | pointerup lostpointercapture pointerleave FADE click
+  mx-button mx-icon-button mx-link-button mx-switch-button mx-button-card mx-carousel-button-item mx-checkbox mx-filter-chip mx-fab mx-fab-menu-item mx-navigation-item mx-radio mx-search-bar mx-switch mx-tab
+touch hold, captured by the host itself
+  2 waves, 0 animations left: pointerdown START | gotpointercapture | FADE pointerup lostpointercapture pointerleave START click FADE
+  mx-input-chip mx-list-button-item mx-list-link-item
+touch hold, captured by the host itself at the first move
+  1 waves, 0 animations left: pointerdown START | gotpointercapture | lostpointercapture gotpointercapture | pointerup lostpointercapture pointerleave FADE click
+  mx-button mx-icon-button mx-link-button mx-switch-button mx-button-card mx-carousel-button-item mx-checkbox mx-filter-chip mx-fab mx-fab-menu-item mx-navigation-item mx-radio mx-search-bar mx-switch mx-tab
+touch hold, captured by the host itself at the first move
+  2 waves, 0 animations left: pointerdown START | gotpointercapture | lostpointercapture gotpointercapture | FADE pointerup lostpointercapture pointerleave START click FADE
+  mx-input-chip mx-list-button-item mx-list-link-item
+touch hold, its capture released by the page
+  1 waves, 0 animations left: pointerdown START | | pointerup pointerleave FADE click
+  mx-button mx-icon-button mx-link-button mx-switch-button mx-button-card mx-carousel-button-item mx-checkbox mx-filter-chip mx-input-chip mx-fab mx-fab-menu-item mx-list-button-item mx-list-link-item mx-navigation-item mx-radio mx-search-bar mx-switch mx-tab
+touch hold, its capture released by the page at the first move
+  1 waves, 0 animations left: pointerdown START | gotpointercapture | lostpointercapture | pointerup pointerleave FADE click
+  mx-button mx-icon-button mx-link-button mx-switch-button mx-button-card mx-carousel-button-item mx-checkbox mx-filter-chip mx-fab mx-fab-menu-item mx-list-button-item mx-list-link-item mx-navigation-item mx-radio mx-search-bar mx-switch mx-tab
+touch hold, its capture released by the page at the first move
+  2 waves, 0 animations left: pointerdown START | gotpointercapture | lostpointercapture | FADE pointerup pointerleave START click FADE
+  mx-input-chip
+touch swipe that scrolls the page
+  1 waves, 0 animations left: pointerdown START gotpointercapture FADE pointercancel lostpointercapture pointerleave
+  mx-button mx-icon-button mx-link-button mx-switch-button mx-button-card mx-carousel-button-item mx-checkbox mx-filter-chip mx-input-chip mx-fab mx-fab-menu-item mx-list-button-item mx-list-link-item mx-navigation-item mx-radio mx-search-bar mx-switch mx-tab
+touch tap
+  1 waves, 0 animations left: pointerdown START gotpointercapture pointerup lostpointercapture pointerleave click FADE
+  mx-button-card
+touch tap
+  1 waves, 0 animations left: pointerdown gotpointercapture START pointerup lostpointercapture pointerleave click FADE
+  mx-button mx-icon-button mx-link-button mx-switch-button mx-carousel-button-item mx-checkbox mx-filter-chip mx-input-chip mx-fab mx-fab-menu-item mx-list-button-item mx-list-link-item mx-navigation-item mx-radio mx-search-bar mx-switch mx-tab
+touch tap, captured by another at pointerdown
+  1 waves, 0 animations left: pointerdown FADE pointerleave START click FADE
+  mx-button mx-icon-button mx-link-button mx-switch-button mx-button-card mx-carousel-button-item mx-checkbox mx-filter-chip mx-input-chip mx-fab mx-fab-menu-item mx-list-button-item mx-list-link-item mx-navigation-item mx-radio mx-search-bar mx-switch mx-tab
+touch tap, captured by the host itself
+  1 waves, 0 animations left: pointerdown gotpointercapture FADE pointerup lostpointercapture pointerleave START click FADE
+  mx-input-chip mx-list-button-item mx-list-link-item
+touch tap, captured by the host itself
+  1 waves, 0 animations left: pointerdown gotpointercapture START pointerup lostpointercapture pointerleave click FADE
+  mx-button mx-icon-button mx-link-button mx-switch-button mx-button-card mx-carousel-button-item mx-checkbox mx-filter-chip mx-fab mx-fab-menu-item mx-navigation-item mx-radio mx-search-bar mx-switch mx-tab
+touch tap, disabled at pointerdown
+  0 waves, 0 animations left: pointerdown gotpointercapture pointerup lostpointercapture FADE pointerleave
+  mx-button mx-icon-button mx-link-button mx-carousel-button-item mx-filter-chip mx-input-chip mx-fab mx-list-button-item mx-list-link-item mx-radio mx-switch
+touch tap, disabled at pointerdown
+  0 waves, 0 animations left: pointerdown gotpointercapture pointerup lostpointercapture FADE pointerleave click
+  mx-button-card mx-fab-menu-item mx-navigation-item mx-search-bar mx-tab
+touch tap, disabled at pointerdown
+  1 waves, 0 animations left: pointerdown START gotpointercapture pointerup lostpointercapture pointerleave FADE
+  mx-switch-button mx-checkbox
+touch tap, its capture released by the page
+  1 waves, 0 animations left: pointerdown START pointerup pointerleave click FADE
+  mx-button mx-icon-button mx-link-button mx-switch-button mx-button-card mx-carousel-button-item mx-checkbox mx-filter-chip mx-input-chip mx-fab mx-fab-menu-item mx-list-button-item mx-list-link-item mx-navigation-item mx-radio mx-search-bar mx-switch mx-tab
+
+=== The wave ends at pointerleave: firefox, the review's press-matrix.browser.test.ts.txt ===
+dispatched touch: hold
+  1 waves, 0 animations left: pointerdown START pointerup lostpointercapture pointerleave click FADE
+  mx-button mx-icon-button mx-link-button mx-switch-button mx-button-card mx-carousel-button-item mx-checkbox mx-filter-chip mx-fab mx-fab-menu-item mx-list-button-item mx-list-link-item mx-navigation-item mx-radio mx-search-bar mx-switch mx-tab
+dispatched touch: hold
+  1 waves, 0 animations left: pointerdown pointerup lostpointercapture pointerleave START click FADE
+  mx-input-chip
+dispatched touch: taken in the delay
+  0 waves, 0 animations left: pointerdown lostpointercapture FADE pointerleave
+  mx-button mx-icon-button mx-link-button mx-switch-button mx-button-card mx-carousel-button-item mx-checkbox mx-filter-chip mx-fab mx-fab-menu-item mx-list-button-item mx-list-link-item mx-navigation-item mx-radio mx-search-bar mx-switch mx-tab
+dispatched touch: taken in the delay
+  0 waves, 0 animations left: pointerdown lostpointercapture pointerleave
+  mx-input-chip
+dispatched touch: taken in the hold
+  0 waves, 0 animations left: pointerdown lostpointercapture pointerleave
+  mx-input-chip
+dispatched touch: taken in the hold
+  1 waves, 0 animations left: pointerdown START lostpointercapture pointerleave FADE
+  mx-button mx-icon-button mx-link-button mx-switch-button mx-button-card mx-carousel-button-item mx-checkbox mx-filter-chip mx-fab mx-fab-menu-item mx-list-button-item mx-list-link-item mx-navigation-item mx-radio mx-search-bar mx-switch mx-tab
+dispatched touch: tap
+  1 waves, 0 animations left: pointerdown START pointerup lostpointercapture pointerleave click FADE
+  mx-button mx-icon-button mx-link-button mx-switch-button mx-button-card mx-carousel-button-item mx-checkbox mx-filter-chip mx-fab mx-fab-menu-item mx-list-button-item mx-list-link-item mx-navigation-item mx-radio mx-search-bar mx-switch mx-tab
+dispatched touch: tap
+  1 waves, 0 animations left: pointerdown pointerup lostpointercapture pointerleave START click FADE
+  mx-input-chip
+
+=== The wave ends at pointerleave: webkit, the review's press-matrix.browser.test.ts.txt ===
+dispatched touch: hold
+  1 waves, 0 animations left: pointerdown START pointerup lostpointercapture pointerleave click FADE
+  mx-button mx-icon-button mx-link-button mx-switch-button mx-button-card mx-carousel-button-item mx-checkbox mx-filter-chip mx-fab mx-fab-menu-item mx-list-button-item mx-list-link-item mx-navigation-item mx-radio mx-search-bar mx-switch mx-tab
+dispatched touch: hold
+  1 waves, 0 animations left: pointerdown pointerup lostpointercapture pointerleave START click FADE
+  mx-input-chip
+dispatched touch: taken in the delay
+  0 waves, 0 animations left: pointerdown lostpointercapture FADE pointerleave
+  mx-button mx-icon-button mx-link-button mx-switch-button mx-button-card mx-carousel-button-item mx-checkbox mx-filter-chip mx-fab mx-fab-menu-item mx-list-button-item mx-list-link-item mx-navigation-item mx-radio mx-search-bar mx-switch mx-tab
+dispatched touch: taken in the delay
+  0 waves, 0 animations left: pointerdown lostpointercapture pointerleave
+  mx-input-chip
+dispatched touch: taken in the hold
+  0 waves, 0 animations left: pointerdown lostpointercapture pointerleave
+  mx-input-chip
+dispatched touch: taken in the hold
+  1 waves, 0 animations left: pointerdown START lostpointercapture pointerleave FADE
+  mx-button mx-icon-button mx-link-button mx-switch-button mx-button-card mx-carousel-button-item mx-checkbox mx-filter-chip mx-fab mx-fab-menu-item mx-list-button-item mx-list-link-item mx-navigation-item mx-radio mx-search-bar mx-switch mx-tab
+dispatched touch: tap
+  1 waves, 0 animations left: pointerdown START pointerup lostpointercapture pointerleave click FADE
+  mx-button mx-icon-button mx-link-button mx-switch-button mx-button-card mx-carousel-button-item mx-checkbox mx-filter-chip mx-fab mx-fab-menu-item mx-list-button-item mx-list-link-item mx-navigation-item mx-radio mx-search-bar mx-switch mx-tab
+dispatched touch: tap
+  1 waves, 0 animations left: pointerdown pointerup lostpointercapture pointerleave START click FADE
+  mx-input-chip
+
+=== The wave ends at pointerleave: the tests ===
+chromium, tests/list tests/core/animations tests/button tests/switch tests/press-target tests/reduced-motion: 3555 passed | 11 skipped (3566)
+firefox, tests/core/animations tests/list/list-item-press: 192 passed (192)
+webkit, tests/core/animations tests/list/list-item-press: 192 passed (192)

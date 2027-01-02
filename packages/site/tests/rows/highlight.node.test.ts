@@ -9,7 +9,7 @@ import { resolve } from 'node:path';
 import { parse } from 'parse5';
 import type { Browser, BrowserContextOptions, Page } from 'playwright';
 import type { BundledLanguage } from 'shiki';
-import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 import '../support/require-build.ts';
 import { highlight, highlightPlayground } from '../../src/code/highlight.ts';
 import {
@@ -35,6 +35,7 @@ import {
   STARTING_VARIANT,
 } from '../../src/theme/seeds.ts';
 import { byClass, byTag, readPage } from '../support/home.ts';
+import { SEARCH_TIMEOUT } from '../support/search.ts';
 import { serveSite, type SiteServer } from '../support/serve.ts';
 import {
   DIST,
@@ -215,6 +216,24 @@ describe('SH1: every code block is highlighted by the build', () => {
   });
 });
 
+describe('#1367: a slow build', () => {
+  it("should give a playground's markup the same HTML when each reading of the clock is 600 ms after the last one", async () => {
+    const { markup } = content.get('button-groups')!.entry.playground;
+    const expected = await highlightPlayground(markup);
+    let now = Date.now();
+    const clock = vi.spyOn(Date, 'now').mockImplementation(() => {
+      now += 600;
+      return now;
+    });
+
+    try {
+      await expect(highlightPlayground(markup)).resolves.toBe(expected);
+    } finally {
+      clock.mockRestore();
+    }
+  });
+});
+
 describe('SH2: no highlighter in the browser', () => {
   it('should write no script that holds Shiki or a grammar', async () => {
     const files = (await readdir(DIST, { recursive: true })).filter(
@@ -386,30 +405,34 @@ describe('SH4: the text stays as it is', () => {
       await page.keyboard.press('Control+K');
       await page.keyboard.type('isCustomElement');
       await expect
-        .poll(() =>
-          page
-            .locator(
-              'mx-search-view mx-list-link-item[href="/material-x/get-started/"] [slot="support"]',
-            )
-            .allTextContents(),
+        .poll(
+          () =>
+            page
+              .locator(
+                'mx-search-view mx-list-link-item[href="/material-x/get-started/"] [slot="support"]',
+              )
+              .allTextContents(),
+          { timeout: SEARCH_TIMEOUT },
         )
         .toEqual([expect.stringContaining("(tag) => tag.startsWith('mx-');")]);
 
       await page.keyboard.press('Control+A');
       await page.keyboard.type('Save');
       await expect
-        .poll(() =>
-          page
-            .locator(
-              'mx-search-view mx-list-link-item[href="/material-x/"] [slot="support"]',
-            )
-            .allTextContents(),
+        .poll(
+          () =>
+            page
+              .locator(
+                'mx-search-view mx-list-link-item[href="/material-x/"] [slot="support"]',
+              )
+              .allTextContents(),
+          { timeout: SEARCH_TIMEOUT },
         )
         .toEqual([expect.stringContaining('<mx-button>Save</mx-button>')]);
     } finally {
       await page.context().close();
     }
-  });
+  }, 90_000);
 });
 
 describe('SH5: the Markdown view', () => {

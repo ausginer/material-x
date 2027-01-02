@@ -1,0 +1,12 @@
+# A trial for a pause that begins in the last 50ms, on f1aa96092. Diagnostic, and no code to copy.
+# In `wait` of useScrolling.ts, in place of the two timers:
+    rest = setTimeout(function last() {
+      const due = performance.now() + REST_END_MS;
+      rest = setTimeout(() => {
+        if (performance.now() > due + 10) {
+          last();
+        } else {
+          end();
+        }
+      }, REST_END_MS);
+    }, REST_MS - REST_END_MS);

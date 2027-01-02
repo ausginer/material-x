@@ -1,0 +1,84 @@
+Core's build (aube exec just build in packages/core) at ee9d98899, which has main's sources, and with the two functions removed.
+
+Files before: 102. Files after: 102.
+
+Files that differ:
+Files base/traits/checkable.d.ts and after/traits/checkable.d.ts differ
+Files base/traits/checkable.js and after/traits/checkable.js differ
+Files base/traits/checkable.js.map and after/traits/checkable.js.map differ
+Files base/traits/valuable.d.ts and after/traits/valuable.d.ts differ
+Files base/traits/valuable.js and after/traits/valuable.js differ
+Files base/traits/valuable.js.map and after/traits/valuable.js.map differ
+
+The declarations and the scripts that differ, without the source maps:
+diff -r -U0 -x '*.map' base/traits/checkable.d.ts after/traits/checkable.d.ts
+--- base/traits/checkable.d.ts
++++ after/traits/checkable.d.ts
+@@ -1 +0,0 @@
+-import { ControlledElement } from "../element.js";
+@@ -12,9 +11 @@
+-export type CheckableProps = Props<typeof Checkable>;
+-/**
+- * Wires the `checked` attribute of `host` to the corresponding attribute on
+- * `target` via a transfer callback.
+- *
+- * @remarks Does not wire form internals or custom states — use a dedicated
+- * setup for those.
+- */
+-export declare function useCheckable(host: Checkable & ControlledElement, target: HTMLElement): void;
+\ No newline at end of file
++export type CheckableProps = Props<typeof Checkable>;
+\ No newline at end of file
+diff -r -U0 -x '*.map' base/traits/checkable.js after/traits/checkable.js
+--- base/traits/checkable.js
++++ after/traits/checkable.js
+@@ -2 +1,0 @@
+-import { useAttributes, via } from "../controllers/useAttributes.js";
+@@ -23,16 +22 @@
+-/**
+-* Wires the `checked` attribute of `host` to the corresponding attribute on
+-* `target` via a transfer callback.
+-*
+-* @remarks Does not wire form internals or custom states — use a dedicated
+-* setup for those.
+-*/
+-function useCheckable(host, target) {
+-	if (target instanceof HTMLInputElement) useAttributes(host, { checked: via(Bool, (_, value) => {
+-		target.checked = value;
+-	}) });
+-	else useAttributes(host, { "aria-checked": via(Bool, (_, value) => {
+-		target.ariaChecked = String(value);
+-	}) });
+-}
+-export { $checkable, Checkable, __mxflat_Checkable_observedAttributes_cad06aa5, __mxflat_converters_Checkable__6a106753, useCheckable };
++export { $checkable, Checkable, __mxflat_Checkable_observedAttributes_cad06aa5, __mxflat_converters_Checkable__6a106753 };
+diff -r -U0 -x '*.map' base/traits/valuable.d.ts after/traits/valuable.d.ts
+--- base/traits/valuable.d.ts
++++ after/traits/valuable.d.ts
+@@ -1 +0,0 @@
+-import { ControlledElement } from "../element.js";
+@@ -12,6 +11 @@
+-export type ValuableProps = Props<typeof Valuable>;
+-/**
+- * Wires the `value` attribute of `host` to the corresponding attribute on
+- * `target` via a transfer callback.
+- */
+-export declare function useValuable(host: Valuable & ControlledElement, target: HTMLElement): void;
+\ No newline at end of file
++export type ValuableProps = Props<typeof Valuable>;
+\ No newline at end of file
+diff -r -U0 -x '*.map' base/traits/valuable.js after/traits/valuable.js
+--- base/traits/valuable.js
++++ after/traits/valuable.js
+@@ -2 +1,0 @@
+-import { transfer, useAttributes } from "../controllers/useAttributes.js";
+@@ -23,8 +22 @@
+-/**
+-* Wires the `value` attribute of `host` to the corresponding attribute on
+-* `target` via a transfer callback.
+-*/
+-function useValuable(host, target) {
+-	useAttributes(host, { value: transfer(target, "value") });
+-}
+-export { $valuable, Valuable, __mxflat_Valuable_observedAttributes_624f2c17, __mxflat_converters_Valuable__58ca06bd, useValuable };
++export { $valuable, Valuable, __mxflat_Valuable_observedAttributes_624f2c17, __mxflat_converters_Valuable__58ca06bd };

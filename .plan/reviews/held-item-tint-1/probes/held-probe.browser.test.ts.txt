@@ -1,0 +1,85 @@
+// Reads a sortable list's press wave and state layer in touch drags that its
+// rows don't have. Each row fails on purpose, because its failure prints the
+// reading.
+import { expect, it } from 'vitest';
+import { commands, userEvent } from 'vitest/browser';
+import '../../src/button/icon-button.ts';
+import '../../src/icon/icon.ts';
+import '../../src/list/list-button-item.ts';
+import '../../src/list/list-item.ts';
+import '../../src/list/sortable-list.ts';
+import { capture, nextFrame } from '../browser.ts';
+const sleep = (ms: number) => new Promise((resolve) => { setTimeout(resolve, ms); });
+const BUTTON = '<mx-icon-button slot="actions" data-handle aria-label="Move"><mx-icon>menu</mx-icon></mx-icon-button>';
+const make = async (tag: string, handle: string) => {
+  const root = document.createElement('div');
+  root.style.cssText = 'min-block-size: 3000px; padding: 100px';
+  root.innerHTML = '<mx-sortable-list style="inline-size: 320px; --_drag-duration: 0s">' + ['A', 'B', 'C'].map((l) => '<' + tag + '>' + handle + l + '</' + tag + '>').join('') + '</mx-sortable-list>';
+  document.body.append(root);
+  await nextFrame(); await nextFrame();
+  return root;
+};
+const center = (e: Element) => { const { left, top, width, height } = e.getBoundingClientRect(); return [left + width / 2, top + height / 2] as const; };
+const wave = (e: Element) => { const r = e.shadowRoot!.querySelector('.ripple')!; return getComputedStyle(r, '::after').width + ' ' + r.getAnimations({ subtree: true }).length; };
+const color = async (e: HTMLElement) => { const { data, width, height } = await capture(e); const i = (Math.floor(height / 2) * width + Math.floor(width / 2)) * 4; return [...data.subarray(i, i + 3)].join(','); };
+const say = (name: string, r: unknown) => { expect.soft('READING ' + JSON.stringify({ tag: name, name: '', r }) + ' END').toBe(''); };
+
+it.each([['past the delay', 300], ['during the delay', 30]] as const)('one move %s', async (when, ms) => {
+  for (const end of ['release', 'Escape, then release', 'Escape, then a move, then release'] as const) {
+    const root = await make('mx-list-item', BUTTON);
+    const button = root.querySelector('mx-icon-button')!;
+    const item = root.querySelector('mx-list-item')!;
+    const [x, y] = center(button);
+    await commands.touch('touchStart', [x, y]);
+    await sleep(ms);
+    await commands.touch('touchMove', [x, y + 12]);
+    await nextFrame();
+    const dragged = item.matches(':state(drag)');
+    if (end !== 'release') await userEvent.keyboard('{Escape}');
+    if (end.includes('a move')) await commands.touch('touchMove', [x, y + 14]);
+    await sleep(400);
+    const held = wave(button);
+    await commands.touch('touchEnd');
+    await sleep(700);
+    say('one move ' + when + ', ' + end, { dragged, held, after: wave(button), drag: item.matches(':state(drag)') });
+    root.remove();
+  }
+});
+
+it.each([['mx-list-button-item', ''], ['mx-list-button-item', BUTTON]])('the layer of %s in a touch drag %s', async (tag, handle) => {
+  for (const ms of [300, 30]) {
+    const root = await make(tag, handle);
+    const item = root.querySelector<HTMLElement>(tag)!;
+    if (!handle) item.style.touchAction = 'none';
+    const rest = await color(item);
+    const [x, y] = center(handle ? root.querySelector('mx-icon-button')! : item);
+    await commands.touch('touchStart', [x, y]);
+    await sleep(ms);
+    for (const way of [12, 16]) { await commands.touch('touchMove', [x, y + way]); await nextFrame(); }
+    await sleep(60);
+    const lifted = await color(item);
+    await sleep(1000);
+    const held = await color(item);
+    await commands.touch('touchEnd');
+    await sleep(900);
+    say(tag + (handle && ' by a button') + ', touch of ' + ms, { rest, lifted, held, after: await color(item), wave: wave(item) });
+    root.remove();
+  }
+});
+
+it('a mouse drag that Escape cancels', async () => {
+  const root = await make('mx-list-button-item', '');
+  const item = root.querySelector<HTMLElement>('mx-list-button-item')!;
+  const [x, y] = center(item);
+  await commands.pointerPress(x, y);
+  await commands.pointerMove(x, y + 12, 3);
+  await sleep(600);
+  const held = await color(item);
+  await userEvent.keyboard('{Escape}');
+  await commands.pointerMove(1, 1, 1);
+  await sleep(900);
+  const after = await color(item);
+  await commands.pointerRelease();
+  say('mouse, Escape', { held, after, wave: wave(item) });
+  root.remove();
+});
