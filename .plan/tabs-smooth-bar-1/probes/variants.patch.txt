@@ -1,0 +1,25 @@
+diff --git a/packages/material-x/src/tabs/hooks/useBarScroll.ts b/packages/material-x/src/tabs/hooks/useBarScroll.ts
+index 7e08344fa..ad16e1a57 100644
+--- a/packages/material-x/src/tabs/hooks/useBarScroll.ts
++++ b/packages/material-x/src/tabs/hooks/useBarScroll.ts
+@@ -80,8 +80,19 @@ export function useBarScroll(
+     // one of them has no room at an end of the bar. A shift of one pixel can be
+     // a rounding error there, which changes nothing either. Once Firefox stops
+     // at the place that it is asked for, the call below is enough.
++    const V = (globalThis as any).V ?? 'repair';
++    if (V === 'stop' && Math.abs(shift) > 1 && !behavior && getComputedStyle(bar).scrollBehavior === 'smooth') {
++      const here = bar.scrollLeft;
++      for (const place of [here - 1, here + 1, here]) bar.scrollTo({ left: place, behavior: 'instant' });
++      bar.scrollTo({ left: here + shift });
++      return;
++    }
++    if (V === 'jump' && Math.abs(shift) > 1 && !behavior) {
++      bar.scrollTo({ left: bar.scrollLeft + shift, behavior: 'instant' });
++      return;
++    }
+     if (
+-      Math.abs(shift) <= 1 &&
++      V !== 'main' && Math.abs(shift) <= 1 &&
+       !behavior &&
+       getComputedStyle(bar).scrollBehavior === 'smooth'
+     ) {

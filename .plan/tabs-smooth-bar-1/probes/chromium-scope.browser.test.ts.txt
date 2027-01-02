@@ -1,0 +1,31 @@
+/* It ran as packages/material-x/tests/tabs/zz-scope.browser.test.ts, with variants.patch.txt and with a reporter that prints the task's `meta.read`. */
+import { it } from 'vitest';
+import { nextFrame, nextPaint, scrollRested } from '../browser.ts';
+import { barOf, createTabs, indicatorDrawn, select } from './tabs.fixtures.ts';
+const wait = async (ms: number) => { await new Promise((r) => { setTimeout(r, ms); }); };
+const VARIANTS = ['main', 'repair', 'stop', 'jump'] as const;
+it('scope', async ({ task }) => {
+  const style = document.createElement('style'); style.textContent = '::part(bar) { scroll-behavior: smooth; }'; document.body.append(style);
+  const out: string[] = []; const stat: Record<string, { bars: number; moved: number; bad: number; worst: number; at: number[] }> = {};
+  const row = async (key: string, run: () => Promise<{ at: number; end: number }>) => {
+    const s = (stat[key] ??= { bars: 0, moved: 0, bad: 0, worst: 0, at: [] });
+    const reads = await Promise.all(Array.from({ length: 8 }, run));
+    for (const r of reads) { s.bars++; if (r.at !== 0) s.moved++; if (Math.abs(r.end) > 1) { s.bad++; s.worst = Math.max(s.worst, Math.abs(r.end)); s.at.push(Math.round(r.at)); } }
+  };
+  const until = async (bar: HTMLElement) => { const t = performance.now(); await wait(20); while (bar.scrollLeft === 0 && performance.now() - t < 1000) await wait(1); };
+
+  const cases = [['tabs','ltr','select'],['tabs','rtl','select'],['link-tabs','rtl','select'],['tabs','rtl','scrollTo alone'],['tabs','rtl','moved by 100px']] as const;
+  for (let g = 0; g < 30; g++) for (const [kind, dir, how] of cases) await row(dir + ' ' + kind + ' ' + how, async () => {
+    (globalThis as any).V = 'main';
+    const { tabs, items } = await createTabs({ kind, labels: Array.from({ length: 20 }, (_, i) => 'Tab ' + i), layout: 'scrollable', width: 400, selected: 0, dir });
+    const bar = barOf(tabs); await indicatorDrawn(items[0]!); await nextPaint();
+    const far = (bar.scrollWidth - bar.clientWidth) * (dir === 'rtl' ? -1 : 1);
+    if (how === 'scrollTo alone') bar.scrollTo({ left: far }); else select(items, items[19]!);
+    await until(bar); if (how === 'moved by 100px') { const t = performance.now(); while (Math.abs(bar.scrollLeft) < 100 && performance.now() - t < 1000) await wait(1); }
+    const at = bar.scrollLeft;
+    if (how === 'scrollTo alone') bar.scrollTo({ left: 0 }); else select(items, items[0]!);
+    await scrollRested(bar); await nextPaint(); await scrollRested(bar); const end = bar.scrollLeft; tabs.remove(); return { at, end };
+  });
+  for (const [k, s] of Object.entries(stat)) out.push('  ' + k + ': ' + s.bars + ' bars, ' + s.moved + ' had moved, ' + s.bad + ' not at the start at rest, worst ' + s.worst + 'px, places at the second call of those ' + s.at.join(','));
+  (task.meta as { read?: string }).read = '\n' + out.join('\n');
+}, 580_000);

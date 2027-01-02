@@ -1,0 +1,53 @@
+Playwright's browsers, 2027-01-02, by the architect, at 66ff01abb with probes/variants.patch.txt. For #1420.
+The page selects the last tab, and then the first one when the bar has moved. "main" is the bar's call of main, "repair" that of this unit,
+"stop" the instant move away and back before the smooth scroll, and "jump" an instant scroll in place of the smooth one.
+"select" and "scrollTo alone" say how the bar was scrolled: by a selection, or by a script that scrolls the same bar and selects nothing.
+
+=== 1. Chromium, probes/chromium-selection.browser.test.ts.txt, with the second selection in an animation frame
+ 02:29:12 up 1 day,  3:57,  0 users,  load average: 51.84, 43.68, 38.68
+READ rtl passed 
+  rtl tabs main: 180 bars, 180 had moved, 0 not at the start at rest, worst 0px, places at the second call of those 
+  rtl tabs repair: 180 bars, 180 had moved, 0 not at the start at rest, worst 0px, places at the second call of those 
+  rtl tabs stop: 180 bars, 180 had moved, 0 not at the start at rest, worst 0px, places at the second call of those 
+  rtl tabs jump: 180 bars, 180 had moved, 0 not at the start at rest, worst 0px, places at the second call of those 
+  ltr tabs main: 180 bars, 180 had moved, 0 not at the start at rest, worst 0px, places at the second call of those 
+  rtl box: 180 bars, 180 had moved, 0 not at the start at rest, worst 0px, places at the second call of those 
+  ltr box: 180 bars, 180 had moved, 0 not at the start at rest, worst 0px, places at the second call of those  
+ 02:34:04 up 1 day,  4:02,  0 users,  load average: 42.19, 44.37, 40.56
+=== 2. Chromium, the same probe, with the second selection from a timer
+ 02:34:12 up 1 day,  4:02,  0 users,  load average: 44.73, 44.85, 40.75
+READ rtl passed 
+  rtl tabs main: 440 bars, 440 had moved, 142 not at the start at rest, worst 108px, places at the second call of those -10,-2,-2,-2,-2,-2,-2,-2,-10,-10,-10,-10,-2,-2,-2,-2,-2,-2,-2,-2,-10,-10,-10,-10,-10,-10,-10,-10,-10,-10,-10,-10,-10,-10,-10,-10,-10,-10,-10,-10,-10,-10,-10,-10,-10,-10,-10,-10,-10,-10,-10,-10,-10,-10,-26,-26,-26,-26,-10,-10,-10,-10,-10,-10,-26,-26,-2,-2,-2,-2,-2,-2,-2,-2,-2,-2,-2,-2,-2,-2,-2,-2,-10,-10,-10,-10,-10,-10,-10,-10,-10,-10,-10,-10,-10,-10,-10,-2,-2,-2,-2,-2,-2,-2,-2,-10,-10,-10,-10,-2,-2,-2,-2,-2,-2,-2,-2,-10,-10,-10,-10,-26,-26,-26,-26,-26,-2,-2,-2,-2,-2,-2,-2,-2,-2,-2,-2,-2,-2,-2,-2,-10
+  rtl tabs repair: 440 bars, 440 had moved, 113 not at the start at rest, worst 108px, places at the second call of those -10,-10,-10,-10,-10,-10,-10,-10,-10,-10,-10,-10,-10,-10,-10,-10,-10,-2,-2,-2,-2,-2,-2,-2,-10,-10,-10,-10,-10,-10,-10,-10,-10,-10,-10,-10,-10,-10,-26,-10,-10,-2,-2,-2,-10,-10,-10,-10,-10,-10,-10,-2,-2,-2,-2,-2,-2,-2,-2,-10,-10,-10,-10,-10,-10,-10,-2,-2,-2,-2,-2,-2,-2,-2,-2,-2,-2,-10,-10,-10,-10,-2,-2,-2,-2,-2,-2,-10,-10,-10,-10,-10,-2,-2,-2,-2,-10,-2,-2,-10,-10,-10,-10,-2,-2,-10,-10,-10,-10,-10,-2,-2,-2
+  rtl tabs stop: 440 bars, 440 had moved, 108 not at the start at rest, worst 108px, places at the second call of those -10,-10,-10,-10,-10,-10,-10,-10,-10,-10,-10,-10,-10,-10,-10,-10,-2,-2,-2,-2,-2,-2,-2,-2,-2,-2,-2,-10,-10,-10,-10,-10,-2,-10,-10,-10,-10,-10,-10,-10,-10,-10,-2,-2,-2,-10,-10,-10,-10,-10,-10,-10,-10,-10,-10,-10,-10,-10,-10,-10,-10,-10,-10,-10,-10,-10,-10,-10,-10,-10,-10,-26,-26,-10,-2,-2,-2,-2,-2,-2,-2,-2,-10,-10,-10,-10,-10,-10,-10,-10,-10,-10,-10,-10,-10,-10,-10,-10,-10,-10,-10,-10,-10,-10,-10,-10,-10,-10
+  rtl tabs jump: 440 bars, 440 had moved, 0 not at the start at rest, worst 0px, places at the second call of those 
+  rtl box: 440 bars, 440 had moved, 0 not at the start at rest, worst 0px, places at the second call of those  
+ 02:39:32 up 1 day,  4:08,  0 users,  load average: 58.05, 51.05, 44.22
+=== 3. The cases, probes/chromium-scope.browser.test.ts.txt, with the call of main
+--- chromium
+ 02:39:52 up 1 day,  4:08,  0 users,  load average: 58.82, 51.64, 44.56
+READ scope passed 
+  ltr tabs select: 240 bars, 240 had moved, 0 not at the start at rest, worst 0px, places at the second call of those 
+  rtl tabs select: 240 bars, 240 had moved, 87 not at the start at rest, worst 108px, places at the second call of those -10,-10,-2,-2,-2,-2,-2,-2,-2,-2,-10,-10,-10,-10,-10,-10,-10,-10,-26,-26,-26,-26,-26,-26,-26,-26,-10,-10,-10,-10,-10,-10,-26,-26,-26,-10,-10,-10,-10,-26,-2,-2,-2,-2,-2,-2,-2,-2,-26,-26,-26,-26,-10,-10,-10,-10,-10,-10,-10,-10,-10,-10,-10,-10,-10,-10,-10,-10,-10,-10,-10,-10,-10,-10,-10,-2,-2,-2,-2,-2,-2,-2,-2,-2,-2,-2,-2
+  rtl link-tabs select: 240 bars, 240 had moved, 112 not at the start at rest, worst 108px, places at the second call of those -10,-10,-10,-10,-26,-26,-26,-26,-10,-10,-10,-10,-10,-10,-10,-26,-2,-2,-2,-2,-10,-2,-2,-2,-2,-2,-2,-2,-2,-2,-2,-2,-10,-10,-10,-10,-10,-10,-10,-10,-10,-10,-10,-10,-10,-10,-2,-2,-2,-2,-2,-2,-2,-2,-10,-10,-10,-26,-26,-26,-26,-26,-10,-10,-10,-26,-26,-26,-26,-26,-10,-10,-10,-10,-10,-10,-10,-10,-10,-10,-10,-10,-10,-10,-10,-10,-10,-26,-10,-10,-10,-10,-10,-10,-10,-10,-10,-10,-10,-10,-10,-10,-10,-10,-10,-10,-10,-10,-10,-10,-10,-10
+  rtl tabs scrollTo alone: 240 bars, 240 had moved, 0 not at the start at rest, worst 0px, places at the second call of those 
+  rtl tabs moved by 100px: 240 bars, 240 had moved, 0 not at the start at rest, worst 0px, places at the second call of those  
+ 02:43:05 up 1 day,  4:11,  0 users,  load average: 46.97, 51.20, 45.82
+--- firefox
+ 02:43:05 up 1 day,  4:11,  0 users,  load average: 48.17, 51.38, 45.91
+READ scope passed 
+  ltr tabs select: 240 bars, 240 had moved, 0 not at the start at rest, worst 0px, places at the second call of those 
+  rtl tabs select: 240 bars, 240 had moved, 0 not at the start at rest, worst 0px, places at the second call of those 
+  rtl link-tabs select: 240 bars, 240 had moved, 0 not at the start at rest, worst 0px, places at the second call of those 
+  rtl tabs scrollTo alone: 240 bars, 240 had moved, 0 not at the start at rest, worst 0px, places at the second call of those 
+  rtl tabs moved by 100px: 240 bars, 240 had moved, 0 not at the start at rest, worst 0px, places at the second call of those  
+ 02:48:25 up 1 day,  4:17,  0 users,  load average: 34.24, 44.12, 44.76
+--- webkit
+ 02:48:25 up 1 day,  4:17,  0 users,  load average: 33.34, 43.77, 44.65
+READ scope passed 
+  ltr tabs select: 240 bars, 240 had moved, 0 not at the start at rest, worst 0px, places at the second call of those 
+  rtl tabs select: 240 bars, 240 had moved, 0 not at the start at rest, worst 0px, places at the second call of those 
+  rtl link-tabs select: 240 bars, 240 had moved, 0 not at the start at rest, worst 0px, places at the second call of those 
+  rtl tabs scrollTo alone: 240 bars, 240 had moved, 0 not at the start at rest, worst 0px, places at the second call of those 
+  rtl tabs moved by 100px: 240 bars, 240 had moved, 0 not at the start at rest, worst 0px, places at the second call of those  
+ 02:53:48 up 1 day,  4:22,  0 users,  load average: 46.44, 46.95, 45.95

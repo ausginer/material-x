@@ -1,0 +1,37 @@
+/* It ran as packages/material-x/tests/tabs/zz-rtl.browser.test.ts, with variants.patch.txt and with a reporter that prints the task's `meta.read`. */
+/* In the first run of the readings, `until` waited with nextFrame() alone, a group had 4 bars, and there were 45 groups, with rows for left-to-right text. */
+import { it } from 'vitest';
+import { nextFrame, nextPaint, scrollRested } from '../browser.ts';
+import { barOf, createTabs, indicatorDrawn, select } from './tabs.fixtures.ts';
+const wait = async (ms: number) => { await new Promise((r) => { setTimeout(r, ms); }); };
+const VARIANTS = ['main', 'repair', 'stop', 'jump'] as const;
+it('rtl', async ({ task }) => {
+  const style = document.createElement('style'); style.textContent = '::part(bar) { scroll-behavior: smooth; }'; document.body.append(style);
+  const out: string[] = []; const stat: Record<string, { bars: number; moved: number; bad: number; worst: number; at: number[] }> = {};
+  const row = async (key: string, run: () => Promise<{ at: number; end: number }>) => {
+    const s = (stat[key] ??= { bars: 0, moved: 0, bad: 0, worst: 0, at: [] });
+    const reads = await Promise.all(Array.from({ length: 8 }, run));
+    for (const r of reads) { s.bars++; if (r.at !== 0) s.moved++; if (Math.abs(r.end) > 1) { s.bad++; s.worst = Math.max(s.worst, Math.abs(r.end)); s.at.push(Math.round(r.at)); } }
+  };
+  const until = async (bar: HTMLElement) => { const t = performance.now(); await wait(20); while (bar.scrollLeft === 0 && performance.now() - t < 1000) await wait(1); };
+  for (let g = 0; g < 55; g++) {
+    for (const dir of ['rtl', 'ltr'] as const) for (const v of VARIANTS) {
+      if (dir === 'ltr') continue;
+      await row(dir + ' tabs ' + v, async () => {
+        (globalThis as any).V = v;
+        const { tabs, items } = await createTabs({ kind: 'tabs', labels: Array.from({ length: 20 }, (_, i) => 'Tab ' + i), layout: 'scrollable', width: 400, selected: 0, dir });
+        const bar = barOf(tabs); await indicatorDrawn(items[0]!); await nextPaint();
+        select(items, items[19]!); await until(bar); const at = bar.scrollLeft; (globalThis as any).V = v; select(items, items[0]!);
+        await scrollRested(bar); await nextPaint(); await scrollRested(bar); const end = bar.scrollLeft; tabs.remove(); return { at, end };
+      });
+    }
+    for (const dir of ['rtl'] as const) await row(dir + ' box', async () => {
+      const bar = document.createElement('div'); bar.style.cssText = 'width:400px;overflow-x:auto;scroll-behavior:smooth;scrollbar-width:none;direction:' + dir;
+      bar.innerHTML = '<div style="width:1420px;height:48px;background:linear-gradient(90deg,red,blue)"></div>'; document.body.append(bar); await nextPaint(); await nextPaint();
+      bar.scrollTo({ left: dir === 'rtl' ? -1020 : 1020 }); await until(bar); const at = bar.scrollLeft; bar.scrollTo({ left: 0 });
+      await scrollRested(bar); await nextPaint(); await scrollRested(bar); const end = bar.scrollLeft; bar.remove(); return { at, end };
+    });
+  }
+  for (const [k, s] of Object.entries(stat)) out.push('  ' + k + ': ' + s.bars + ' bars, ' + s.moved + ' had moved, ' + s.bad + ' not at the start at rest, worst ' + s.worst + 'px, places at the second call of those ' + s.at.join(','));
+  (task.meta as { read?: string }).read = '\n' + out.join('\n');
+}, 580_000);
