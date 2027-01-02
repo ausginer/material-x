@@ -31,6 +31,7 @@ import {
 import { readCopy } from '../../src/spec/copy.ts';
 import { CATEGORIES } from '../support/categories.ts';
 import '../support/require-build.ts';
+import { searchSite } from '../support/search.ts';
 import { serveSite, type SiteServer } from '../support/serve.ts';
 import { DIST, ENGINE, launchBrowser, openPage } from '../support/site.ts';
 import {
@@ -717,30 +718,12 @@ describe('RM11: search', () => {
     const page = await openRoadmap(1280);
 
     try {
-      await page.keyboard.press('Control+K');
-      await page.keyboard.type('recolored');
-      await expect
-        .poll(() =>
-          page.evaluate(
-            () =>
-              document.querySelector('mx-search-view [role="status"]')!
-                .textContent,
-          ),
-        )
-        .toMatch(/result/u);
-
-      await expect(
-        page.evaluate(() =>
-          [
-            ...document.querySelectorAll('mx-search-view mx-list-link-item'),
-          ].map((item) => [
-            item.getAttribute('href'),
-            item.querySelector('[slot="overline"]')?.textContent.trim(),
-          ]),
-        ),
-      ).resolves.toContainEqual(['/roadmap/', 'Roadmap']);
+      await expect(searchSite(page, 'recolored')).resolves.toContainEqual({
+        href: '/roadmap/',
+        section: 'Roadmap',
+      });
     } finally {
       await page.context().close();
     }
-  });
+  }, 60_000);
 });

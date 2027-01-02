@@ -1,0 +1,10 @@
+--- a/useScrolling.ts
++++ b/useScrolling.ts
+@@ -138,0 +139 @@
++  let isTurning = false;
+@@ -299,0 +301 @@
++    isTurning = destination !== null;
+@@ -485 +487,2 @@
+-      nearest = Math.min(nearest, left);
++      isTurning &&= left >= nearest;
++      nearest = isTurning ? left : Math.min(nearest, left);
