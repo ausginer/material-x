@@ -1,0 +1,10 @@
+// The number of parts that have a color of their own in each code block of a page: node read.mjs <out directory>
+import { readFileSync, readdirSync } from 'node:fs';
+const out = process.argv[2];
+for (const file of readdirSync(out, { recursive: true }).filter((f) => f.endsWith('.html')).sort()) {
+  const html = readFileSync(out + '/' + file, 'utf8');
+  for (const [, block] of html.matchAll(/<pre[^>]*><code[^>]*>([\s\S]*?)<\/code>/g)) {
+    const lines = block.split(/<br\/?>|\n/).filter((l) => l.replace(/<[^>]*>/g, '').trim());
+    console.log(file, JSON.stringify(lines.map((l) => (l.match(/<span (class="hl|style="color)/g) ?? []).length)));
+  }
+}

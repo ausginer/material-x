@@ -1,0 +1,87 @@
+/*
+ * Runs rows of #1384's file against the build in packages/site/dist, without
+ * the tests' own builds. Run it in packages/site. CASE picks the change:
+ *   plain  the file as it is
+ *   runs   the row, RUNS times, each slow poll printed
+ *   old    the row of BASE, RUNS times
+ *   once   the row reads once in place of the poll
+ *   stay   the script's focus doesn't scroll
+ *   late   the page scrolls 150 ms after each focus, the script's and the key's
+ *   latelog  late, and each slow poll is printed
+ *   lateonce  late and once
+ *   cut    at the stop CUT the list is scrolled until the focused element is
+ *          cut by 10px at the top, 300 ms after the focus
+ */
+import { readFileSync } from 'node:fs';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+
+const root = pathToFileURL(process.cwd() + '/');
+const { createSiteTestConfig } = await import(
+  new URL('../../.scripts/vitest/vitest-config.ts', root).href
+);
+const CASE = process.env['CASE'] ?? 'plain';
+const runs = Number(process.env['RUNS'] ?? 1);
+const FOCUS = 'links.at(-1)!.focus();';
+const POLL = 'await expect.poll(readCut).toBeNull();';
+const TITLE =
+  /it\("(should show each of the tree's links whole in the list when Shift\+Tab reaches it)"/u;
+
+function swap(code: string, from: string, to: string): string {
+  if (code.split(from).length !== 2) throw new Error('not once: ' + from);
+  return code.replace(from, () => to);
+}
+
+const LATE = [
+  'links.at(-1)!.focus({ preventScroll: true });',
+  'const late = () => { setTimeout(() => { document.activeElement!.scrollIntoView({ block: "nearest" }); }, 150); };',
+  'late();',
+  'document.addEventListener("keydown", (event) => {',
+  '  if (event.key !== "Tab") return;',
+  '  const stops = [...document.querySelectorAll<HTMLElement>(".tree-list a, .tree-list summary")].filter((it) => it.checkVisibility());',
+  '  const at = stops.indexOf(document.activeElement as HTMLElement);',
+  '  if (at < 1) return;',
+  '  event.preventDefault();',
+  '  stops[at - 1]!.focus({ preventScroll: true });',
+  '  late();',
+  '});',
+].join('\n');
+
+const plugin = {
+  name: 'case',
+  enforce: 'pre',
+  transform(source: string, idWithQuery: string) {
+    if (!idWithQuery.split('?')[0]!.endsWith('rows/spec-page.node.test.ts'))
+      return undefined;
+    if (CASE === 'plain') return undefined;
+    let code = CASE === 'old' ? readFileSync(process.env['BASE']!, 'utf8') : source;
+    if (!TITLE.test(code)) throw new Error('no row');
+    console.log('case ' + CASE + ', ' + runs + ' runs');
+    code = code.replace(
+      TITLE,
+      (_: string, title: string) =>
+        'it.for(Array.from({ length: ' + runs + ' }, (_, run) => run + 1))("' + title + ', run %i"',
+    );
+    if (CASE === 'runs')
+      code = swap(code, POLL,
+        'const began = performance.now(); let reads = 0; await expect.poll(() => { reads++; return readCut(); }).toBeNull(); if (reads > 1) console.log("SLOW stop " + stop + " reads " + reads + " ms " + Math.round(performance.now() - began));');
+    if (CASE === 'once' || CASE === 'lateonce')
+      code = swap(code, POLL, 'expect(await readCut()).toBeNull();');
+    if (CASE === 'stay')
+      code = swap(code, FOCUS, 'links.at(-1)!.focus({ preventScroll: true });');
+    if (CASE === 'latelog') code = swap(swap(code, FOCUS, LATE), POLL, 'let reads = 0; await expect.poll(() => { reads++; return readCut(); }).toBeNull(); if (reads > 1) console.log("SLOW stop " + stop + " reads " + reads);');
+    if (CASE === 'late' || CASE === 'lateonce') code = swap(code, FOCUS, LATE);
+    if (CASE === 'cut')
+      code = swap(code, POLL,
+        'if (stop === ' + Number(process.env['CUT'] ?? 12) + ') { await page.waitForTimeout(300); console.log("CUT " + await page.evaluate(() => { const list = document.querySelector(".tree-list")!; const active = document.activeElement!; list.scrollTop += active.getBoundingClientRect().top - list.getBoundingClientRect().top + 10; return active.textContent.trim() + " " + (active.getBoundingClientRect().top - list.getBoundingClientRect().top); })); } ' + POLL);
+    return code;
+  },
+};
+
+const config = createSiteTestConfig(root);
+config.test.fsModuleCache = false;
+for (const project of config.test.projects) {
+  project.test.globalSetup = [fileURLToPath(new URL('./no-build.ts', import.meta.url))];
+  project.test.fsModuleCache = false;
+  project.plugins = [...(project.plugins ?? []), plugin];
+}
+export default config;

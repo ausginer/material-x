@@ -1,0 +1,11 @@
+/* The time to add a bar with 100 tabs, 400 times, in ms: the least, the lower quartile and the median. */
+import { it } from 'vitest';
+import { nextFrame } from '../browser.ts';
+import './tabs.fixtures.ts';
+it('cost', async ({ task }) => {
+  const markup = '<mx-tabs>' + Array.from({ length: 100 }, (_, i) => '<mx-tab' + (i ? '' : ' selected') + '>Tab</mx-tab>').join('') + '</mx-tabs>';
+  const t: number[] = [];
+  for (let run = 0; run < 400; run++) { const box = document.createElement('div'); document.body.append(box); const s = performance.now(); box.innerHTML = markup; t.push(performance.now() - s); if (run % 4 === 3) await nextFrame(); box.remove(); if (run % 4 === 3) await nextFrame(); }
+  t.sort((a, b) => a - b);
+  (task.meta as { read?: string }).read = [0, 40, 100, 200].map((i) => t[i]!.toFixed(2)).join(' / ');
+}, 200_000);

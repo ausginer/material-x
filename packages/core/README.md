@@ -101,7 +101,7 @@ Pre-built traits:
 ```ts
 import { Disableable } from '@ydinjs/core/traits/disableable.js'; // disabled: boolean
 import { Valuable } from '@ydinjs/core/traits/valuable.js'; // value: string | null
-import { Checkable } from '@ydinjs/core/traits/checkable.js'; // checked: boolean, indeterminate: boolean
+import { Checkable } from '@ydinjs/core/traits/checkable.js'; // checked: boolean
 ```
 
 ### Controllers

@@ -1,0 +1,38 @@
+== chromium, the changed files
+Tests  298 passed (298) | 42s, load 10.41
+
+== chromium, the related files
+Tests  503 passed (503) | 92s, load 9.82
+
+== firefox, the changed files
+Tests  291 passed | 7 skipped (298) | 65s, load 8.89
+
+== firefox, the related files
+Tests  497 passed | 6 skipped (503) | 225s, load 12.21
+
+== webkit, the changed files
+Tests  252 passed | 46 skipped (298) | 29s, load 12.10
+
+== webkit, the related files
+Tests  497 passed | 6 skipped (503) | 108s, load 11.51
+
+The changed files again, while other sessions used the machine:
+
+== chromium, the changed files
+Tests  298 passed (298) | 52s, load 39.69
+
+== firefox, the changed files
+Tests  291 passed | 7 skipped (298) | 105s, load 30.91
+
+== webkit, the changed files
+Tests  252 passed | 46 skipped (298) | 50s, load 34.45
+
+== chromium, the changed files
+Tests  298 passed (298) | 64s, load 34.18
+
+== firefox, the changed files
+Tests  291 passed | 7 skipped (298) | 113s, load 36.13
+
+== webkit, the changed files
+Tests  252 passed | 46 skipped (298) | 55s, load 41.20
+

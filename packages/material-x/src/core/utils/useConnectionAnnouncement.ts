@@ -6,10 +6,11 @@ import type { ControlledElement } from '@ydinjs/core/element.js';
  * hold it now. It isn't one of the package's public events.
  *
  * `useChildContext` dispatches it at each connection. Only a tab also dispatches
- * it on its host when its `slot` attribute puts it in another slot. Do the same
- * in a child that can report a change, such as its selection, before the
- * `slotchange`, when its new parent must act on the report. Otherwise the
- * former parent gets the report, and the new one never does.
+ * it on its host, before it reports that it is selected, because the tab or a slot
+ * that passes it on can have moved to another parent in the same task. Do the
+ * same in a child whose new parent must act on a report that comes before the
+ * `slotchange`. Otherwise the former parent gets the report, and the new one
+ * never does.
  *
  * @internal
  */

@@ -40,25 +40,43 @@ export function useLinkable(
 }
 
 /**
- * Gives a shadow-DOM anchor a disabled treatment, and returns the function that
- * turns it on and off. The caller calls it with the host's disabled state, read
- * from each of its sources.
+ * Makes a shadow-DOM anchor behave as a disabled link, and returns the function
+ * that turns this on and off. HTML has no disabled link: an anchor ignores a
+ * `disabled` attribute, and still takes focus and navigates.
  *
- * @remarks
- * Call after {@link useLinkable}. While disabled: clears `href`, removes
- * `tabindex`, sets `role="link"` and the component's own `aria-disabled`, and
- * stops each `click` on the anchor, preventing its default. An anchor without
- * `href` and `tabindex` can't take focus, from a press, <kbd>Tab</kbd> or
- * `focus()`, as a disabled native button can't. The role keeps the anchor a
- * link without `href`, so a host's `aria-label` names it and `aria-disabled`
- * applies. On re-enable: removes the role and that `aria-disabled`, stops
- * listening, gives the anchor the host's `href`, and gives back the anchor's
- * own `tabindex` from before the disable, or none. A host's
- * `aria-disabled` is `useARIA`'s. An enabled anchor without `href` has no link
- * role, as a plain `<a>` has none.
+ * In this example, `anchor` is in the shadow tree of `host`, which observes
+ * `disabled`, `href` and `target`, and `useAttributes` is from
+ * `@ydinjs/core/controllers/useAttributes.js`:
+ *
+ * ```ts given host: import('../element.ts').ControlledElement, anchor: HTMLAnchorElement, useAttributes: typeof import('../controllers/useAttributes.ts').useAttributes
+ * useLinkable(host, anchor);
+ * const setDisabled = useDisableableLinkable(host, anchor);
+ *
+ * useAttributes(host, {
+ *   disabled: (_, value) => setDisabled(value !== null),
+ * });
+ * ```
+ *
+ * While disabled, the anchor can't take focus, from a press, <kbd>Tab</kbd> or
+ * `focus()`, and each `click` on it is stopped and its default prevented. It is
+ * still a link to assistive technology, so a host's `aria-label` names it, and
+ * it is announced as disabled.
+ *
+ * The caller makes sure that:
+ *
+ * - It calls {@link useLinkable} first. In the other order, an `href` that the
+ *   host gets while the anchor is disabled reaches the anchor, which can then
+ *   take focus again.
+ * - It calls the returned function with the host's disabled state from all of
+ *   its sources, such as its own attribute and a group around it.
  *
  * @param host - Host element that owns the navigation attributes.
- * @param target - Shadow-DOM anchor that performs native navigation.
+ * @param target - Shadow-DOM anchor that performs native navigation. Write no
+ *   `href`, `tabindex` or `role` on it while it is disabled: it has no `href`
+ *   and no `tabindex` then, and its `role` is `link`. When it is enabled again,
+ *   it gets the host's `href` and the `tabindex` that it had before, and loses
+ *   the `role`. Leave its own `aria-disabled` to the returned function. A
+ *   host's `aria-disabled` reaches it through `useARIA`.
  * @returns The function that disables or re-enables the anchor.
  */
 export function useDisableableLinkable(

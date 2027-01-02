@@ -1,0 +1,321 @@
+# probes/real-keys.ts and the contract's two probes, 2027-01-01 to 21:10 UTC. Right runs of each series, and each wrong
+# one as: due number, number at the end and in the middle, events in all, events after the last key's own.
+# Modes: none = no pause added. aimed = one pause of 260ms of the page's main thread, right after the first scroll event
+# that goes the old way after the key that turns back; "paused in" says in how many runs there was such an event.
+# random = pauses of 260ms, 60 to 460ms apart. "Right" asks for the number and for no further event.
+# head = 62a2fba95, base = 4c6250083 (only useScrolling.ts put back).
+
+## The contract's probes in Firefox
+base load 27.67: exit 0 keys-arrows 11/20 [49, 65; 48, 71; 51, 65; 48, 69; 51, 65; 51, 65; 49, 65; 48, 68; 50, 66]; keys-page 8/20 [50, 48; 50, 50; 50, 51; 50, 47; 50, 50; 50, 46; 50, 50; 50, 47; 50, 51; 50, 45; 50, 51; 50, 46]; keys-unreported 10/10
+base load 29.13: exit 0 glide-glide-ArrowUp 20/20; glide-glide-PageUp 18/20 [i42 i45 i35 c35 i47 i44 i42 i40 i39 i38 i37 i36 i35 c35; i42 i45 i35 c35 i47 i46 i43 i42 i41 i40 i39 i38 i37 i36 i35 c35]; glide-long-glide-ArrowUp 15/20 [i42 i45 i47 i49 i52 i54 i56 i55 c55 i58 i57 i56 i55 c55; i42 i45 i47 i49 i52 i54 i56 i55 c55 i58 i57 i56 i55 c55; i42 i45 i47 i49 i52 i54 i56 i55 c55 i58 i57 i56 i55 c55; i42 i45 i49 i52 i54 i56 i55 c55 i58 i57 i56 i55 c55; i42 i45 i47 i49 i52 i54 i53 c53 i56 i58 i57 i56 i55 i54 i53 c53]; glide-glide-ArrowDown 19/20 [i42 i43 c43 i47 i46 i45 i44 i43 c43]
+head 1 load 45.66: exit 0 keys-arrows 20/20; keys-page 20/20; keys-unreported 10/10
+head 1 load 49.33: exit 0 glide-glide-ArrowUp 20/20; glide-glide-PageUp 20/20; glide-long-glide-ArrowUp 20/20; glide-glide-ArrowDown 20/20
+head 2 load 41.10: exit 0 keys-arrows 20/20; keys-page 20/20; keys-unreported 10/10
+head 2 load 43.93: exit 0 glide-glide-ArrowUp 20/20; glide-glide-PageUp 20/20; glide-long-glide-ArrowUp 20/20; glide-glide-ArrowDown 20/20
+
+## probes/real-keys.ts on the head
+first (firefox, load 33.63-33.58):
+  aimed-arrows-firefox: 5/5, paused in 5
+  aimed-page-firefox: 5/5, paused in 5
+  aimed-glidePage-firefox: 5/5
+  aimed-press-firefox: 5/5
+second (firefox, load 33.45-14.21):
+  aimed-arrows-firefox: 17/20, paused in 20 wrong: due 48 got 52/52 n71 after7; due 48 got 53/53 n72 after8; due 48 got 51/51 n70 after6
+  aimed-page-firefox: 20/20, paused in 20
+  aimed-glideUp-firefox: 20/20
+  aimed-glidePage-firefox: 20/20
+  aimed-press-firefox: 20/20
+  random-arrows-firefox: 20/20
+  random-page-firefox: 20/20
+  random-glideUp-firefox: 20/20
+  random-glidePage-firefox: 20/20
+  random-press-firefox: 20/20
+third (firefox, load 23.99-17.02):
+  aimed-arrows-firefox: 36/40, paused in 40 wrong: due 48 got 50/50 n69 after5; due 48 got 50/50 n69 after5; due 48 got 49/49 n68 after4; due 48 got 49/49 n68 after4
+  aimed-page-firefox: 40/40, paused in 40
+fourth (firefox, load 17.02-15.75):
+  none-arrows-firefox: 20/20
+  none-page-firefox: 20/20
+  none-home-firefox: 20/20
+  none-end-firefox: 20/20
+  none-loopPage-firefox: 20/20
+  none-changed-firefox: 20/20
+  none-press-firefox: 20/20
+fifth (firefox, load 41.81-43.30):
+  random-arrows-firefox: 60/60
+webkit (webkit, load 13.17-29.13):
+  none-arrows-webkit: 10/10
+  none-page-webkit: 10/10
+  none-glideUp-webkit: 10/10
+  none-glidePage-webkit: 10/10
+  none-press-webkit: 10/10
+  aimed-arrows-webkit: 10/10, paused in 10
+  aimed-page-webkit: 10/10, paused in 9
+  aimed-glideUp-webkit: 10/10
+  aimed-glidePage-webkit: 10/10
+  aimed-press-webkit: 10/10
+  random-arrows-webkit: 10/10
+  random-page-webkit: 10/10
+  random-glideUp-webkit: 10/10
+  random-glidePage-webkit: 10/10
+  random-press-webkit: 10/10
+chromium (chromium, load 34.81-41.10):
+  none-arrows-chromium: 8/8
+  none-page-chromium: 8/8
+  none-glidePage-chromium: 8/8
+  none-press-chromium: 8/8
+  none-flingUp-chromium: 8/8
+  none-flingPage-chromium: 8/8
+  none-home-chromium: 8/8
+  none-loopPage-chromium: 8/8
+  aimed-arrows-chromium: 8/8, paused in 8
+  aimed-page-chromium: 8/8, paused in 8
+  aimed-glidePage-chromium: 8/8
+  aimed-press-chromium: 8/8
+  aimed-flingUp-chromium: 1/8, paused in 7 wrong: due 46 got 48/48 n10 after2; due 46 got 49/49 n10 after2; due 50 got 53/53 n12 after2; due 51 got 53/53 n12 after2; due 45 got 47/47 n9 after2; due 47 got 50/50 n11 after2; due 46 got 49/49 n10 after2
+  aimed-flingPage-chromium: 1/8, paused in 7 wrong: due 43 got 55/55 n11 after2; due 37 got 49/49 n10 after2; due 40 got 52/52 n11 after2; due 39 got 50/50 n11 after2; due 37 got 49/49 n10 after2; due 37 got 49/49 n10 after2; due 36 got 48/48 n9 after2
+  aimed-home-chromium: 8/8
+  aimed-loopPage-chromium: 8/8, paused in 8
+chromium, flings (chromium, load 36.90-31.49):
+  none-flingUp-chromium: 20/20
+  none-flingPage-chromium: 20/20
+  aimed-flingUp-chromium: 4/20, paused in 18 wrong: due 50 got 52/52 n12 after2; due 46 got 48/48 n10 after2; due 46 got 49/49 n10 after2; due 45 got 47/47 n9 after2; due 46 got 49/49 n10 after2; due 46 got 49/49 n10 after2; due 48 got 50/50 n11 after2; due 43 got 46/46 n8 after2; due 49 got 52/52 n12 after2; due 46 got 49/49 n10 after2; due 48 got 50/50 n11 after2; due 46 got 49/49 n10 after2; due 45 got 47/47 n9 after2; due 45 got 47/47 n9 after2; due 46 got 48/48 n10 after2; due 45 got 47/47 n9 after2
+  aimed-flingPage-chromium: 5/20, paused in 15 wrong: due 36 got 47/47 n9 after2; due 42 got 53/53 n13 after2; due 43 got 54/54 n13 after2; due 36 got 47/47 n9 after2; due 36 got 36/36 n19 after12; due 36 got 48/48 n9 after2; due 34 got 46/46 n8 after2; due 37 got 48/48 n10 after2; due 34 got 46/46 n8 after2; due 37 got 49/49 n10 after2; due 36 got 47/47 n9 after2; due 36 got 47/47 n9 after2; due 36 got 47/47 n9 after2; due 36 got 47/47 n9 after2; due 36 got 47/47 n9 after2
+
+## probes/real-keys.ts on the base
+first (firefox, load 29.13-23.98):
+  none-arrows-firefox: 13/20 wrong: due 48 got 50/50 n65 after0; due 48 got 49/49 n65 after0; due 48 got 50/50 n65 after0; due 48 got 49/49 n65 after0; due 48 got 49/49 n65 after0; due 48 got 50/50 n65 after0; due 48 got 49/49 n65 after0
+  none-page-firefox: 19/20 wrong: due 50 got 50/50 n50 after8
+  aimed-arrows-firefox: 20/20, paused in 20
+  aimed-page-firefox: 18/20, paused in 20 wrong: due 50 got 51/51 n54 after12; due 50 got 50/50 n52 after10
+second (firefox, load 34.46-20.22):
+  aimed-arrows-firefox: 40/40, paused in 40
+third (firefox, load 43.30-35.08):
+  random-arrows-firefox: 27/30 wrong: due 48 got 50/50 n65 after0; due 48 got 50/50 n65 after0; due 48 got 48/48 n69 after5
+chromium, flings (chromium, load 70.71-55.62):
+  none-flingUp-chromium: 3/10 wrong: due 56 got 52/52 n14 after4; due 49 got 46/46 n13 after4; due 57 got 50/50 n15 after5; due 49 got 46/46 n13 after4; due 49 got 46/46 n13 after4; due 62 got 60/60 n15 after3; due 50 got 48/48 n12 after3
+  none-flingPage-chromium: 1/10 wrong: due 52 got 40/40 n21 after10; due 57 got 45/45 n21 after10; due 50 got 39/39 n18 after9; due 53 got 42/42 n22 after10; due 52 got 38/38 n19 after11; due 49 got 37/37 n20 after11; due 49 got 37/37 n20 after11; due 47 got 36/36 n19 after11; due 55 got 43/43 n21 after10
+  aimed-flingUp-chromium: 3/10, paused in 7 wrong: due 50 got 50/50 n11 after1; due 50 got 50/50 n11 after1; due 48 got 48/48 n9 after1; due 49 got 49/49 n10 after1; due 47 got 47/47 n9 after1; due 49 got 49/49 n10 after1; due 56 got 56/56 n14 after1
+  aimed-flingPage-chromium: 5/10, paused in 6 wrong: due 50 got 50/50 n11 after1; due 47 got 47/47 n9 after1; due 53 got 53/53 n12 after1; due 50 got 50/50 n11 after1; due 48 got 48/48 n9 after1
+
+# In the base's aimed flings the number that is due was read after the pause, when the key's number was already lost. So
+# "due" there is the number of the fling, and the log has the key's own: i39 c39 i50 c50; i36 c36 i47 c47; i40 c40 i53 c53; i46 i47 i39 c39; i39 c39 i50 c50; i36 c36 i48 c48
+
+## A wrong run of Firefox on the head, aimed arrows. Time in ms, event, scroll position in rows, value
+  330 chosen 40.00 v50
+  341 input 40.00 v49
+  341 change 40.00 v49
+  342 keydown ArrowUp 40.00 v49
+  343 chosen 40.00 v49
+  351 input 40.00 v48
+  351 change 40.00 v48
+  351 keydown ArrowUp 40.00 v48
+  352 chosen 40.00 v48
+  393 scroll 51.63 v48
+  393 block 51.63 v48
+  653 unblocked 51.63 v48
+  656 input 51.63 v52
+  658 input 48.21 v48
+  658 scroll 48.21 v48
+  675 scroll 48.18 v48
+  704 scroll 48.28 v48
+  721 input 48.54 v49
+  722 scroll 48.54 v49
+  738 scroll 49.25 v49
+  770 input 49.69 v50
+  776 scroll 49.69 v50
+  788 scroll 49.96 v50
+  804 scroll 50.29 v50
+  820 input 50.56 v51
+  824 scroll 50.56 v51
+  837 scroll 50.78 v51
+  855 scroll 51.18 v51
+  896 input 51.50 v52
+  912 scroll 51.50 v52
+  924 scroll 51.60 v52
+  953 scroll 51.76 v52
+  984 scroll 51.81 v52
+  996 scroll 51.85 v52
+  1009 scroll 51.88 v52
+  1036 scroll 51.90 v52
+  1055 scroll 51.92 v52
+  1071 scroll 51.95 v52
+  1104 scroll 51.97 v52
+  1137 scroll 51.97 v52
+  1154 scroll 51.98 v52
+  1173 scroll 51.99 v52
+  1187 scroll 51.99 v52
+  1220 scroll 51.99 v52
+  1238 scroll 52.00 v52
+  1271 scroll 52.00 v52
+  1287 scroll 52.00 v52
+  1303 scroll 52.00 v52
+  1303 scrollend 52.00 v52
+  1507 change 52.00 v52
+
+## A wrong run of Chromium on the head, aimed PageUp in a fling
+  67 input 40.67 v41
+  68 scroll 40.67 v41
+  85 input 42.12 v42
+  87 scroll 42.12 v42
+  101 input 43.08 v43
+  102 scroll 43.08 v43
+  118 input 44.04 v44
+  119 scroll 44.04 v44
+  134 input 45.98 v46
+  136 scroll 45.98 v46
+  141 input 45.98 v36
+  142 change 45.98 v36
+  142 keydown PageUp 45.98 v36
+  157 scroll 47.13 v36
+  157 block 47.13 v36
+  417 unblocked 47.13 v36
+  417 scrollend 47.13 v36
+  421 chosen 47.13 v36
+  425 input 47.13 v47
+  486 scroll 47.04 v47
+  503 scroll 47.00 v47
+  517 scrollend 47.00 v47
+  703 change 47.00 v47
+
+## A run of Chromium on the head in which the scroll to the key's number goes on after the pause
+  103 scroll 41.63 v42
+  134 input 43.08 v43
+  135 scroll 43.08 v43
+  167 input 44.04 v44
+  168 scroll 44.04 v44
+  201 input 45.98 v46
+  205 scroll 45.98 v46
+  214 input 45.98 v36
+  214 change 45.98 v36
+  214 keydown PageUp 45.98 v36
+  219 scroll 47.00 v36
+  219 block 47.00 v36
+  479 unblocked 47.00 v36
+  479 scrollend 47.00 v36
+  485 chosen 47.00 v36
+  488 input 47.00 v47
+  488 change 47.00 v47
+  526 scroll 46.79 v47
+  536 input 46.42 v46
+  538 scroll 46.42 v46
+  550 scroll 45.73 v46
+  574 input 44.40 v44
+  578 scroll 44.40 v44
+  589 input 42.48 v42
+  590 scroll 42.48 v42
+  601 input 40.90 v41
+  603 scroll 40.90 v41
+  618 input 39.81 v40
+  619 scroll 39.81 v40
+  633 input 39.00 v39
+  635 scroll 39.00 v39
+  655 input 38.38 v38
+  656 scroll 38.38 v38
+  666 scroll 37.90 v38
+  683 scroll 37.50 v38
+  702 input 37.19 v37
+  704 scroll 37.19 v37
+  720 scroll 36.92 v37
+  736 scroll 36.71 v37
+  753 scroll 36.54 v37
+  770 input 36.38 v36
+  771 scroll 36.38 v36
+  783 scroll 36.27 v36
+  799 scroll 36.17 v36
+  817 scroll 36.12 v36
+  833 scroll 36.06 v36
+  850 scroll 36.02 v36
+  870 scroll 36.00 v36
+  884 scrollend 36.00 v36
+  1071 change 36.00 v36
+
+## The rows of "Many quick keys" and "A key while the field still scrolls" with pauses of 260ms in each row
+firefox, 340ms apart, 8 times: Tests  88 passed | 138 skipped (226)
+firefox, 40 to 440ms apart, 8 times: Tests  88 passed | 138 skipped (226)
+webkit, 40 to 440ms apart, 4 times: Tests  44 passed | 136 skipped (180)
+chromium, 40 to 440ms apart, 4 times: Tests  44 passed | 140 skipped (184)
+
+## The field's files on the head, without a mutation and without the visual file
+chromium, load 25.28: Tests  1 failed | 378 passed (379)
+  failed: |browser (chromium)| tests/scroll-field/scroll-field-scrolling.browser.test.ts:465 > The way of a scroll > should go as far with a fling as a scroll container without snapping
+  expected 1046 to be 1045
+firefox, load 26.56: Tests  354 passed | 23 skipped (377)
+webkit, load 30.79: Tests  338 passed | 37 skipped (375)
+That row alone, 15 times in Chromium: head Tests  1 failed | 14 passed | 220 skipped (235); base Tests  1 failed | 14 passed | 220 skipped (235); each failure "expected 1046 to be 1045"
+
+## probes/pause-row.ts in Firefox: the row that failed in verify, with one pause of 260ms after step k of its 16 (0 is none)
+head
+  0: 45 i41 i42 i43 i44 i45 c45
+  1: 44 i41 i42 i43 i44 c44
+  2: 43 i41 i42 i43 c43
+  3: 44 i41 c41 i42 i43 i44 c44
+  4: 44 i41 i42 i43 i44 c44
+  5: 44 i41 c41 i42 i43 i44 c44
+  6: 43 i41 c41 i42 i43 c43
+  7: 44 i41 i42 i43 i44 c44
+  8: 44 i41 i42 c42 i43 i44 c44
+  9: 43 i41 i42 c42 i43 c43
+  10: 44 i41 i42 i43 i44 c44
+  11: 44 i41 i42 i43 c43 i44 c44
+  12: 44 i41 i42 i43 c43 i44 c44
+  13: 43 i41 i42 i43 c43
+  14: 43 i41 i42 i43 c43
+  15: 44 i41 i42 i43 i44 c44
+  16: 44 i41 i42 i43 i44 c44
+  0: 44 i41 i42 i43 i44 c44
+  1: 44 i41 i42 i43 i44 c44
+  2: 43 i41 i42 i43 c43
+  3: 44 i41 c41 i42 i43 i44 c44
+  4: 44 i41 i42 i43 i44 c44
+  5: 43 i41 c41 i42 i43 c43
+  6: 44 i41 c41 i42 i43 i44 c44
+  7: 44 i41 i42 i43 i44 c44
+  8: 44 i41 i42 c42 i43 i44 c44
+  9: 45 i41 i42 i43 i44 i45 c45
+  10: 45 i41 i42 i43 i44 i45 c45
+  11: 44 i41 i42 i43 c43 i44 c44
+  12: 44 i41 i42 i43 i44 c44
+  13: 44 i41 i42 i43 i44 c44
+  14: 44 i41 i42 i43 i44 c44
+  15: 44 i41 i42 i43 i44 c44
+  16: 44 i41 i42 i43 i44 c44
+base
+  0: 44 i41 i42 i43 i44 c44
+  1: 44 i41 i42 i43 i44 c44
+  2: 43 i41 i42 i43 c43
+  3: 44 i41 c41 i42 i43 i44 c44
+  4: 44 i41 i42 i43 i44 c44
+  5: 43 i41 c41 i42 i43 c43
+  6: 43 i41 c41 i42 i43 c43
+  7: 45 i41 i42 c42 i43 i44 i45 c45
+  8: 44 i41 i42 c42 i43 i44 c44
+  9: 43 i41 i42 c42 i43 c43
+  10: 44 i41 i42 i43 i44 c44
+  11: 43 i41 i42 c42 i43 c43
+  12: 43 i41 i42 i43 c43
+  13: 43 i41 i42 i43 c43
+  14: 44 i41 i42 i43 i44 c44
+  15: 44 i41 i42 i43 i44 c44
+  16: 44 i41 i42 i43 i44 c44
+  0: 44 i41 i42 i43 i44 c44
+  1: 44 i41 i42 i43 i44 c44
+  2: 43 i41 i42 i43 c43
+  3: 43 i41 i42 i43 c43
+  4: 44 i41 c41 i42 i43 i44 c44
+  5: 44 i41 c41 i42 i43 i44 c44
+  6: 44 i41 i42 i43 i44 c44
+  7: 44 i41 i42 i43 i44 c44
+  8: 43 i41 i42 c42 i43 c43
+  9: 44 i41 i42 c42 i43 i44 c44
+  10: 44 i41 i42 c42 i43 i44 c44
+  11: 44 i41 i42 i43 c43 i44 c44
+  12: 43 i41 i42 i43 c43
+  13: 43 i41 i42 i43 c43
+  14: 44 i41 i42 i43 i44 c44
+  15: 44 i41 i42 i43 i44 c44
+  16: 44 i41 i42 i43 i44 c44
+
+# Discarded: one run of the random arrows on each source, one of the scrolling file in Firefox, one of the field's files
+# in Chromium and one of the mutations in WebKit. Two scripts of mine ran at the same time and changed the source under
+# each other. Each was run again alone, and only the second runs are above and in mutations.txt.

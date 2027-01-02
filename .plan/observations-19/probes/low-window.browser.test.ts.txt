@@ -1,0 +1,253 @@
+/**
+ * The architect's probe of the date dialogs in low windows, 2027-01-02. Copy it
+ * to `packages/material-x/tests/date-picker/<name>.browser.test.ts` and run it
+ * there, for one engine at a time:
+ *
+ *   MX_TEST_ENGINES=<engine> aube exec just test tests/date-picker/<name>.browser.test.ts
+ *
+ * It writes its lines to `low-<engine>.txt` in `packages/material-x`. The range dialog is
+ * read where the checkout has it.
+ */
+import { it } from 'vitest';
+import { cdp, commands, page, server, userEvent } from 'vitest/browser';
+import { clickCentre, nextFrame } from '../browser.ts';
+import {
+  dayOf,
+  finish,
+  openPicker,
+  part,
+  shownDays,
+  valueOf,
+} from './modal-date-picker.fixtures.ts';
+
+const E = server.browser;
+const lines: string[] = [];
+const say = (...a: unknown[]) => {
+  lines.push(a.join(' '));
+};
+const rangeModule = import.meta.glob('./modal-date-range-picker.fixtures.ts');
+const openRange: any = Object.keys(rangeModule).length
+  ? ((await Object.values(rangeModule)[0]!()) as any).openRange
+  : null;
+
+const ACROSS = [0.05, 0.15, 0.25, 0.35, 0.45, 0.55, 0.65, 0.75, 0.85, 0.95];
+const MONTHS = {
+  'four weeks (2026-02)': '2026-02-17',
+  'five weeks (2024-08)': '2024-08-17',
+  'six weeks (2025-08)': '2025-08-17',
+};
+const TEXTS = {
+  en: {},
+  de: { cancel: 'Abbrechen', confirm: 'Übernehmen' },
+  ru: { cancel: 'Отмена', confirm: 'Подтвердить' },
+};
+
+/** The emulation of a phone ends when the window changes, so it is set again. */
+async function enlarge(percent: number) {
+  if (percent === 100) return;
+  const { innerWidth: width, innerHeight: height } = window.top!;
+  await cdp().send('Emulation.setDeviceMetricsOverride', {
+    width, height, deviceScaleFactor: 1, mobile: true,
+  });
+  document.documentElement.style.setProperty('text-size-adjust', percent + '%');
+}
+async function restore() {
+  if (E !== 'chromium') return;
+  document.documentElement.style.removeProperty('text-size-adjust');
+  await cdp().send('Emulation.setDeviceMetricsOverride', {
+    width: window.top!.innerWidth, height: window.top!.innerHeight, deviceScaleFactor: 1, mobile: false,
+  });
+}
+async function size(width: number, height: number, percent = 100) {
+  await page.viewport(width, height);
+  await enlarge(percent);
+  await nextFrame();
+  await nextFrame();
+}
+
+/**
+ * What takes a press on each target at half its height, with the dialog scrolled
+ * to it. `at` are the places across its width.
+ */
+function hits(picker: any, targets: HTMLElement[], at: readonly number[] = [0.5]) {
+  const root = picker.host.shadowRoot as ShadowRoot;
+  const dialog = picker.dialog as HTMLElement;
+  const lost: string[] = [];
+  let unreachable = 0;
+  for (const target of targets) {
+    dialog.scrollTop = 0;
+    const first = target.getBoundingClientRect();
+    dialog.scrollTop = first.top + first.height / 2 - innerHeight / 2;
+    const r = target.getBoundingClientRect();
+    const y = r.top + r.height / 2;
+    if (y < 0 || y >= innerHeight) { unreachable += 1; continue; }
+    const own = (e: Element | null) => e && (e === target || target.contains(e) || (e.localName === 'mx-text-field' && e.shadowRoot!.contains(target)));
+    const hit = at.map((x) => root.elementFromPoint(r.left + r.width * x, y)).find((e) => !own(e));
+    if (hit === undefined) continue;
+    const name = hit?.closest('.cancel') ? 'cancel' : hit?.closest('.confirm') ? 'confirm' : hit?.closest('.close') ? 'close' : hit?.closest('.actions') ? 'the row of the actions' : (hit?.className || hit?.localName || 'nothing');
+    lost.push((target.textContent?.trim().slice(0, 4) || 'the field') + '>' + name);
+  }
+  dialog.scrollTop = 0;
+  return { lost, unreachable };
+}
+/** How far the actions reach over the lowest target, in px. */
+function over(picker: any, targets: HTMLElement[]) {
+  picker.dialog.scrollTop = 0;
+  const top = part(picker, '.actions').getBoundingClientRect().top;
+  return Math.round(Math.max(...targets.map((t) => t.getBoundingClientRect().bottom)) - top);
+}
+const scrolls = (picker: any) =>
+  picker.dialog.scrollHeight - picker.dialog.clientHeight;
+function grouped(lost: string[]) {
+  const by = new Map<string, string[]>();
+  for (const l of lost) { const [d, h] = l.split('>'); by.set(h!, [...(by.get(h!) ?? []), d!]); }
+  return [...by].map(([h, d]) => d.join(',') + ' > ' + h).join('; ') || '-';
+}
+/** One line for each run of heights with the same answer. */
+function runs(title: string, rows: Array<[number, string]>) {
+  say(title);
+  let from = rows[0]![0], last = rows[0]!;
+  for (const row of [...rows.slice(1), [NaN, ''] as [number, string]]) {
+    if (row[1] !== last[1] || Number.isNaN(row[0])) {
+      say('  ' + (from === last[0] ? String(from) : from + ' to ' + last[0]) + 'px: ' + last[1]);
+      from = row[0];
+    }
+    last = row;
+  }
+}
+const range = (from: number, to: number, step: number) => {
+  const all: number[] = [];
+  for (let h = from; h >= to; h -= step) all.push(h);
+  return all;
+};
+const clear = () => { document.body.replaceChildren(); };
+
+async function sweepDays(title: string, width: number, heights: number[], options: any, percent = 100) {
+  await page.viewport(width, heights[0]!);
+  await enlarge(percent);
+  const picker = await openPicker({ window: [width, heights[0]!], ...options });
+  const rows: Array<[number, string]> = [];
+  for (const h of heights) {
+    await size(width, h, percent);
+    const days = shownDays(picker);
+    const { lost, unreachable } = hits(picker, days);
+    const beside = part(picker, '.host').classList.contains('low');
+    const o = beside ? 0 : over(picker, days);
+    rows.push([h, (lost.length ? 'lost: ' + grouped(lost) : o > 1 ? 'the row of the actions is over the last days, no middle is lost' : 'clear') + (unreachable ? ', out of reach: ' + unreachable : '') + (scrolls(picker) > 1 ? ', the dialog scrolls' : '')]);
+  }
+  runs(title, rows);
+  clear();
+}
+const row = (name: string, fn: () => Promise<void>, only = true) => {
+  if (!only) return;
+  it(name, { timeout: 500_000, tags: ['playwright'] }, async () => {
+    say('## ' + name);
+    try { await fn(); } catch (error) { say('ERROR', String(error).slice(0, 400)); throw error; } finally {
+      await restore();
+      clear();
+      await commands.writeFile('./low-' + E + '.txt', lines.join('\n') + '\n');
+    }
+  });
+};
+
+row('header above', async () => {
+  for (const [name, value] of Object.entries(MONTHS)) await sweepDays('360px wide, ' + name, 360, [470, 460, ...range(454, 384, 2), ...range(380, 170, 10)], { attributes: { value } });
+});
+row('header above, other widths', async () => {
+  for (const width of [280, 320, 412, 540]) await sweepDays(width + 'px wide, six weeks', width, range(470, 170, 10), { attributes: { value: '2025-08-17' } });
+});
+row('header above, longer texts of the actions', async () => {
+  for (const [lang, texts] of Object.entries(TEXTS).slice(1)) for (const width of [280, 320, 360]) await sweepDays(width + 'px wide, six weeks, texts ' + lang, width, range(570, 370, 10), { attributes: { value: '2025-08-17' }, texts });
+});
+row('header beside', async () => {
+  for (const lang of ['en', 'de'] as const) for (const width of [560, 568, 871]) await sweepDays(width + 'px wide, six weeks, texts ' + lang, width, range(330, 150, 10), { attributes: { value: '2025-08-17' }, texts: TEXTS[lang] });
+});
+row('the years and the text field', async () => {
+  for (const [width, list] of [[360, range(470, 170, 10)], [568, range(330, 150, 10)]] as const) {
+    const years = await openPicker({ window: [width, list[0]!], attributes: { value: '2025-08-17' } });
+    part(years, '.year-button').click();
+    await finish(years);
+    const rows: Array<[number, string]> = [];
+    for (const h of list) {
+      await size(width, h);
+      const box = part(years, '.years').getBoundingClientRect();
+      const seen = [...years.host.shadowRoot!.querySelectorAll<HTMLElement>('.year:not([hidden])')].filter((y) => { const r = y.getBoundingClientRect(); const m = r.top + r.height / 2; return m > box.top && m < box.bottom; });
+      const { lost } = hits(years, seen, ACROSS);
+      rows.push([h, seen.length ? (lost.length ? 'lost: ' + grouped(lost) : 'clear') : 'no year in view']);
+    }
+    runs('years, ' + width + 'px wide', rows);
+    clear();
+    const input = await openPicker({ window: [width, list[0]!], attributes: { value: '2025-08-17', mode: 'input' } });
+    const fields: Array<[number, string]> = [];
+    for (const h of list) {
+      await size(width, h);
+      const field = part(input, 'mx-text-field').shadowRoot!.querySelector('input')!;
+      const { lost } = hits(input, [field], ACROSS);
+      fields.push([h, lost.length ? 'lost in part: ' + grouped(lost) : 'clear']);
+    }
+    runs('text field, ' + width + 'px wide', fields);
+    clear();
+  }
+});
+row('a real press', async () => {
+  for (const [value, width, height, day] of [['2024-08-17', 360, 400, 29], ['2024-08-17', 360, 400, 31], ['2024-08-17', 360, 400, 23], ['2025-08-17', 360, 430, 31], ['2024-08-17', 568, 232, 31]] as const) {
+    const picker = await openPicker({ window: [width, height], attributes: { value } });
+    await clickCentre(dayOf(picker, 13));
+    const chosen = part(picker, '.date').textContent;
+    await clickCentre(dayOf(picker, day));
+    await new Promise((r) => { setTimeout(r, 400); });
+    say(width + 'x' + height, 'value', value + ', the 13th chosen (' + chosen + '), then a press on the ' + day + ': events', picker.events.join(' ') || 'none', '| value', valueOf(picker), '| open', picker.dialog.open, '| headline', part(picker, '.date').textContent);
+    clear();
+  }
+});
+row('enlarged text', async () => {
+  for (const percent of [100, 130, 200]) for (const width of [360, 412]) await sweepDays(width + 'px wide, six weeks, every text at ' + percent + '%', width, range(600, 170, 10), { attributes: { value: '2025-08-17' } }, percent);
+  for (const percent of [130, 200]) await sweepDays('568px wide, six weeks, every text at ' + percent + '%', 568, range(330, 170, 10), { attributes: { value: '2025-08-17' } }, percent);
+}, E === 'chromium');
+
+row('the range dialog', async () => {
+  for (const percent of E === 'chromium' ? [100, 200] : [100]) for (const layout of ['basic', 'full-screen']) for (const width of [320, 360, 568, 871]) {
+    for (const mode of ['calendar', 'years', 'input']) {
+      const heights = range(600, 160, 20);
+      await page.viewport(width, heights[0]!);
+      await enlarge(percent);
+      const picker = await openRange({ window: [width, heights[0]!], attributes: { start: '2025-08-17', end: '2025-08-23', layout, ...(mode === 'input' ? { mode } : {}) } });
+      const rows: Array<[number, string]> = [];
+      if (mode === 'years') {
+        await userEvent.keyboard('{Shift>}Y{/Shift}');
+        await finish(picker);
+      }
+      for (const h of heights) {
+        await size(width, h, percent);
+        if (mode === 'years') {
+          const list = part(picker, '.years').getBoundingClientRect();
+          const seen = [...picker.host.shadowRoot.querySelectorAll('.year:not([hidden])')].filter((y: any) => { const r = y.getBoundingClientRect(); const m = r.top + r.height / 2; return m > list.top && m < list.bottom; }) as HTMLElement[];
+          const { lost } = hits(picker, seen, ACROSS);
+          rows.push([h, seen.length ? (lost.length ? 'lost: ' + grouped(lost) : 'clear') : 'no year in view']);
+          continue;
+        }
+        if (mode === 'input') {
+          const fields = [...picker.host.shadowRoot.querySelectorAll('mx-text-field')].map((f: any) => f.shadowRoot.querySelector('input'));
+          const { lost } = hits(picker, fields, ACROSS);
+          rows.push([h, lost.length ? 'lost in part: ' + grouped(lost) : 'clear']);
+          continue;
+        }
+        const list = part(picker, '.months');
+        let lost: string[] = [], count = 0;
+        for (const at of [0, 168]) {
+          list.scrollTop += at;
+          await nextFrame();
+          picker.dialog.scrollTop = 0;
+          const box = list.getBoundingClientRect();
+          const seen = [...picker.host.shadowRoot.querySelectorAll('.section:not([hidden]) .day[aria-label]')].filter((d: any) => { const r = d.getBoundingClientRect(); const m = r.top + r.height / 2; return m > box.top && m < box.bottom; }) as HTMLElement[];
+          count += seen.length;
+          lost = [...lost, ...hits(picker, seen).lost];
+        }
+        rows.push([h, (lost.length ? 'lost: ' + grouped(lost) : 'clear') + (count ? '' : ', no day in view') + (scrolls(picker) > 1 ? ', the dialog scrolls' : '')]);
+      }
+      runs(layout + ', ' + width + 'px wide, ' + mode + (percent === 100 ? '' : ', every text at ' + percent + '%'), rows);
+      clear();
+      await restore();
+    }
+  }
+}, Boolean(openRange));

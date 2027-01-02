@@ -1,0 +1,45 @@
+Testing types with tsc and vue-tsc is an experimental feature.
+Breaking changes might not follow SemVer, please pin Vitest's version when using it.
+
+ RUN  v5.1.0 /workspaces/worktrees/f/packages/drag
+
+ ✓ |browser (chromium)| tests/jsdoc-examples.browser.test.ts:16 > draggable: the handle sets the width from the first sample, and Escape gives it back 232ms
+ ✓ |browser (chromium)| tests/jsdoc-examples.browser.test.ts:58 > Drag.requestStep: a scroll runs the step, until the drag ends 166ms
+ ✓ |browser (chromium)| tests/jsdoc-examples.browser.test.ts:86 > SortableConfig.items: a row is added during a drag 283ms
+ ✓ |browser (chromium)| tests/jsdoc-examples.browser.test.ts:123 > sortable: a drag and an arrow key reorder, and focus stays on the row 233ms
+ ✓ |browser (chromium)| tests/jsdoc-examples.browser.test.ts:146 > freeDrag: each drop is committed 333ms
+ ✓ |browser (chromium)| tests/jsdoc-examples.browser.test.ts:173 > dropTargets: the card moves into the zone, which has the attribute until then 332ms
+ ✓ |browser (chromium)| tests/jsdoc-examples.browser.test.ts:203 > Lifter: the card is lifted, and flies home 335ms
+ ✓ |browser (chromium)| tests/jsdoc-examples.browser.test.ts:270 > items: a row prepended while the placeholder is first cancels the drag 183ms
+ ✓ |browser (chromium)| tests/jsdoc-examples.browser.test.ts:281 > items: the same row prepended in onEnd keeps the drag 168ms
+ ✓ |browser (chromium)| tests/jsdoc-examples.browser.test.ts:291 > invalidate: a neighbor removed 183ms
+ ✓ |browser (chromium)| tests/jsdoc-examples.browser.test.ts:291 > invalidate: a neighbor moved 181ms
+ ✓ |browser (chromium)| tests/jsdoc-examples.browser.test.ts:291 > invalidate: the item removed 184ms
+ ✓ |browser (chromium)| tests/jsdoc-examples.browser.test.ts:291 > invalidate: a far row removed 201ms
+ ✓ |browser (chromium)| tests/jsdoc-examples.browser.test.ts:309 > dropTargets: an accepted drop that nothing commits is back at its old place 165ms
+ ✓ |browser (chromium)| tests/jsdoc-examples.browser.test.ts:324 > FreeDragController.invalidate: the bounds need it during a drag, and not between drags 434ms
+ ✓ |browser (chromium)| tests/jsdoc-examples.browser.test.ts:349 > y: a row that grows during a drag, with invalidate: false 341ms
+ ✓ |browser (chromium)| tests/jsdoc-examples.browser.test.ts:349 > y: a row that grows during a drag, with invalidate: true 342ms
+ ✓ |consumer (chromium)| tests/jsdoc-examples.browser.test.ts:16 > draggable: the handle sets the width from the first sample, and Escape gives it back 234ms
+ ✓ |consumer (chromium)| tests/jsdoc-examples.browser.test.ts:58 > Drag.requestStep: a scroll runs the step, until the drag ends 164ms
+ ✓ |consumer (chromium)| tests/jsdoc-examples.browser.test.ts:86 > SortableConfig.items: a row is added during a drag 288ms
+ ✓ |consumer (chromium)| tests/jsdoc-examples.browser.test.ts:123 > sortable: a drag and an arrow key reorder, and focus stays on the row 239ms
+ ✓ |consumer (chromium)| tests/jsdoc-examples.browser.test.ts:146 > freeDrag: each drop is committed 374ms
+ ✓ |consumer (chromium)| tests/jsdoc-examples.browser.test.ts:173 > dropTargets: the card moves into the zone, which has the attribute until then 333ms
+ ✓ |consumer (chromium)| tests/jsdoc-examples.browser.test.ts:203 > Lifter: the card is lifted, and flies home 333ms
+ ✓ |consumer (chromium)| tests/jsdoc-examples.browser.test.ts:270 > items: a row prepended while the placeholder is first cancels the drag 196ms
+ ✓ |consumer (chromium)| tests/jsdoc-examples.browser.test.ts:281 > items: the same row prepended in onEnd keeps the drag 189ms
+ ✓ |consumer (chromium)| tests/jsdoc-examples.browser.test.ts:291 > invalidate: a neighbor removed 182ms
+ ✓ |consumer (chromium)| tests/jsdoc-examples.browser.test.ts:291 > invalidate: a neighbor moved 183ms
+ ✓ |consumer (chromium)| tests/jsdoc-examples.browser.test.ts:291 > invalidate: the item removed 183ms
+ ✓ |consumer (chromium)| tests/jsdoc-examples.browser.test.ts:291 > invalidate: a far row removed 200ms
+ ✓ |consumer (chromium)| tests/jsdoc-examples.browser.test.ts:309 > dropTargets: an accepted drop that nothing commits is back at its old place 172ms
+ ✓ |consumer (chromium)| tests/jsdoc-examples.browser.test.ts:324 > FreeDragController.invalidate: the bounds need it during a drag, and not between drags 429ms
+ ✓ |consumer (chromium)| tests/jsdoc-examples.browser.test.ts:349 > y: a row that grows during a drag, with invalidate: false 332ms
+ ✓ |consumer (chromium)| tests/jsdoc-examples.browser.test.ts:349 > y: a row that grows during a drag, with invalidate: true 334ms
+
+ Test Files  2 passed (2)
+      Tests  34 passed (34)
+Type Errors  no errors
+   Start at  18:27:37
+   Duration  12.34s (tests 84%, worker 13%, setup 2%, import 1%)

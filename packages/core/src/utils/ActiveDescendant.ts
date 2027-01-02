@@ -12,23 +12,42 @@ export type ActiveDescendantChangeCallback<T extends Element> = (
 /**
  * The active item of a composite widget whose focus stays on one element, as
  * the ARIA Authoring Practices' `aria-activedescendant` pattern for a listbox,
- * a combobox's popup, a menu or a tree.
+ * a combobox's popup, a menu or a tree. Use it when focus can't move to the
+ * items, such as when the user types in a field while the arrow keys move
+ * through a list.
  *
- * - **The owner**, the focused element or its `ElementInternals`, has the
- *   active item as its `ariaActiveDescendantElement`, or none.
- * - **Navigation** moves by a number of items, clamped at both ends: there is
- *   no wrap.
- * - **The active item is scrolled into the container's view** on each change,
- *   by the container's scroll position alone, so no ancestor of the container
- *   and no page scrolls.
+ * In this example, `input` keeps the focus, `listbox` scrolls, and `getEnabled`
+ * returns the options that can be active:
  *
- * The caller owns the items: which ones exist, their order, and which can be
- * active, such as the enabled ones.
+ * ```ts given input: HTMLInputElement, listbox: HTMLElement, getEnabled: () => readonly HTMLElement[]
+ * const active = new ActiveDescendant<HTMLElement>(
+ *   input,
+ *   listbox,
+ *   (previous, next) => {
+ *     previous?.classList.remove('active');
+ *     next?.classList.add('active');
+ *   },
+ * );
  *
- * @remarks The container's scroll is in its block axis, from top to bottom. A
- * scale of the container, such as an opening transition's, is read from its
- * rendered size, so the item is revealed at the scroll position the end of the
- * transition shows it.
+ * input.addEventListener('keydown', (event) => {
+ *   if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+ *     event.preventDefault();
+ *     active.move(getEnabled(), event.key === 'ArrowDown' ? 1 : -1);
+ *   }
+ * });
+ * ```
+ *
+ * Each change gives the active item to the focused element as its
+ * `ariaActiveDescendantElement`, and scrolls the item into the container's
+ * view. It scrolls the container alone, and no ancestor of it or the page.
+ *
+ * The caller makes sure that:
+ *
+ * - It gives the items at each move: which ones exist, their order, and which
+ *   can be active, such as the enabled ones.
+ * - It shows which item is active, as `onChange` does in the example. The item
+ *   doesn't have focus, so the browser draws no focus ring on it.
+ * - The container scrolls in its block axis, from top to bottom.
  *
  * @typeParam T - The item type.
  */
@@ -64,7 +83,8 @@ export class ActiveDescendant<T extends HTMLElement> {
 
   /**
    * Makes `item` the active item, or makes none active, and scrolls the item
-   * into the container's view.
+   * into the container's view. It can be called while an opening transition
+   * scales the container: the item is in view when the transition ends.
    *
    * @param item - The item to make active, or `null` for none.
    */

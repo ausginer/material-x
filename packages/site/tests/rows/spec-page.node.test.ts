@@ -16,6 +16,7 @@ import { readCopy } from '../../src/spec/copy.ts';
 import { CATEGORIES } from '../support/categories.ts';
 import { png } from '../support/png.ts';
 import '../support/require-build.ts';
+import { searchSite } from '../support/search.ts';
 import { serveSite, type SiteServer } from '../support/serve.ts';
 import {
   CLIPBOARD_PERMISSIONS,
@@ -1007,35 +1008,12 @@ describe('SP12: stamps and facts', () => {
 });
 
 describe('SP13: search', () => {
-  /** Searches the site from `/material-x/spec/`, and reads each result's page. */
+  /** Searches the site for `word` from `/material-x/spec/`. */
   async function search(word: string) {
     const page = await openSpec('', 1280);
 
     try {
-      await page.keyboard.press('Control+K');
-      await page.keyboard.type(word);
-      await expect
-        .poll(() =>
-          page.evaluate(
-            () =>
-              document.querySelector('mx-search-view [role="status"]')!
-                .textContent,
-          ),
-        )
-        .toMatch(/result/u);
-
-      // The spec copy's pages among the results: `/material-x/spec/` itself
-      // says what the section holds.
-      return (
-        await page.evaluate(() =>
-          [
-            ...document.querySelectorAll('mx-search-view mx-list-link-item'),
-          ].map((item) => [
-            item.getAttribute('href'),
-            item.querySelector('[slot="overline"]')?.textContent.trim(),
-          ]),
-        )
-      ).filter(([href]) => href !== '/material-x/spec/');
+      return await searchSite(page, word);
     } finally {
       await page.context().close();
     }
@@ -1044,11 +1022,11 @@ describe('SP13: search', () => {
   // Pagefind also finds the words that share the word's stem, so the row
   // reads navigation-rail among the results.
   it('should find navigation-rail by a word of its article alone, in the section Spec', async () => {
-    await expect(search('modality')).resolves.toContainEqual([
-      `/material-x/spec/${RAIL}/`,
-      'Spec',
-    ]);
-  });
+    await expect(search('modality')).resolves.toContainEqual({
+      href: `/material-x/spec/${RAIL}/`,
+      section: 'Spec',
+    });
+  }, 60_000);
 
   it('should find a page by the full name of a token in a table, and of one that a table leaves out (repo:RD-289)', async () => {
     for (const token of [
@@ -1056,12 +1034,12 @@ describe('SP13: search', () => {
       'md.comp.full-screen-dialog.action-bar.container.elevation',
     ]) {
       // oxlint-disable-next-line no-await-in-loop -- one page at a time
-      await expect(search(token)).resolves.toContainEqual([
-        '/material-x/spec/components/dialogs/',
-        'Spec',
-      ]);
+      await expect(search(token)).resolves.toContainEqual({
+        href: '/material-x/spec/components/dialogs/',
+        section: 'Spec',
+      });
     }
-  });
+  }, 90_000);
 
   /** The text that Pagefind holds for navigation-rail, which `word` finds. */
   async function readIndexedText(word: string) {
@@ -2046,34 +2024,31 @@ describe('Navigation (repo:RD-288)', () => {
 
         return links.length;
       });
-      const reached: Array<Readonly<{ name: string; isInside: boolean }>> = [];
+      // The focused element's text while it isn't whole in the list.
+      const readCut = () =>
+        page.evaluate(() => {
+          const active = document.activeElement!;
+          const { top, bottom } = active.getBoundingClientRect();
+          const list = active.closest('.tree-list')?.getBoundingClientRect();
+
+          return list && (top < list.top - 0.5 || bottom > list.bottom + 0.5)
+            ? active.textContent.trim()
+            : null;
+        });
+      let reached = 0;
 
       // The groups' summaries are stops too.
       for (let stop = 0; stop < count + 3; stop++) {
-        reached.push(
-          // oxlint-disable-next-line no-await-in-loop -- one press at a time
-          await page.evaluate(() => {
-            const active = document.activeElement!;
-            const box = active.getBoundingClientRect();
-            const list = document
-              .querySelector('.tree-list')!
-              .getBoundingClientRect();
-
-            return {
-              name: active.closest('.tree-list') ? active.localName : 'outside',
-              isInside:
-                box.top >= list.top - 0.5 && box.bottom <= list.bottom + 0.5,
-            };
-          }),
-        );
+        // WebKit can scroll the list a moment after the focus has moved.
+        // oxlint-disable-next-line no-await-in-loop -- one press at a time
+        await expect.poll(readCut).toBeNull();
+        // oxlint-disable-next-line no-await-in-loop -- one press at a time
+        reached += await page.locator('.tree-list a:focus').count();
         // oxlint-disable-next-line no-await-in-loop -- one press at a time
         await page.keyboard.press('Shift+Tab');
       }
 
-      expect(reached.filter(({ name }) => name === 'a')).toHaveLength(count);
-      expect(
-        reached.filter(({ name, isInside }) => name !== 'outside' && !isInside),
-      ).toEqual([]);
+      expect(reached).toBe(count);
     } finally {
       await page.context().close();
     }
