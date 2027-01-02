@@ -1,0 +1,315 @@
+# The headline, the switch and the actions of mx-modal-date-picker with its header beside the calendar, on main at 981d45702.
+# probes/header-beside.browser.test.ts.txt. Playwright's Chromium 158, Firefox 159 and WebKit 27.2. Linux, 2027-01-02.
+# Each line: as built or with the trial, the view, the language, the text's size in %, the window, the headline, its lines and
+# where the last one ends, where the switch and the actions stand, how many lines are under each of them, how far the dialog
+# scrolls, and the rows of its grid. Distances are in px from the dialog's top edge.
+# The trial: .low { grid-template-rows: 48px min-content auto minmax(0, 1fr) auto; }
+# At 9b96e26a1 on material-x/date-pickers-2 (#1393), each of Chromium's 180 lines is the same.
+# A line has the headline under the switch in 40 of 90 readings as built, and in none with the trial. Where it wasn't, the trial
+# changes nothing.
+
+##### chromium, each size #####
+built | calendar | en | 100 | 871x361 | Sun, Aug 17 | 1 lines to 87 | switch 92-132 | actions 293 | lines under the switch 0 | lines under the actions 0 | scrolls 0 | rows 48px 44px 40px 161px 60px
+built | calendar | en | 100 | 600x400 | Sun, Aug 17 | 1 lines to 87 | switch 92-132 | actions 324 | lines under the switch 0 | lines under the actions 0 | scrolls 0 | rows 48px 44px 40px 192px 60px
+built | calendar | en | 100 | 560x280 | Sun, Aug 17 | 1 lines to 87 | switch 92-132 | actions 212 | lines under the switch 0 | lines under the actions 0 | scrolls 0 | rows 48px 44px 40px 80px 60px
+built | calendar | en | 100 | 568x232 | Sun, Aug 17 | 1 lines to 87 | switch 92-132 | actions 172 | lines under the switch 0 | lines under the actions 0 | scrolls 40 | rows 48px 44px 40px 40px 60px
+built | calendar | en | 100 | 568x160 | Sun, Aug 17 | 1 lines to 87 | switch 60-100 | actions 100 | lines under the switch 1 | lines under the actions 0 | scrolls 112 | rows 48px 12px 40px 0px 60px
+built | calendar | en | 130 | 871x361 | Sun, Aug 17 | 2 lines to 150 | switch 156-196 | actions 293 | lines under the switch 0 | lines under the actions 0 | scrolls 0 | rows 48px 108px 40px 97px 60px
+built | calendar | en | 130 | 600x400 | Sun, Aug 17 | 2 lines to 150 | switch 156-196 | actions 324 | lines under the switch 0 | lines under the actions 0 | scrolls 0 | rows 48px 108px 40px 128px 60px
+built | calendar | en | 130 | 560x280 | Sun, Aug 17 | 2 lines to 150 | switch 156-196 | actions 212 | lines under the switch 0 | lines under the actions 0 | scrolls 0 | rows 48px 108px 40px 16px 60px
+built | calendar | en | 130 | 568x232 | Sun, Aug 17 | 2 lines to 150 | switch 132-172 | actions 172 | lines under the switch 1 | lines under the actions 0 | scrolls 40 | rows 48px 84px 40px 0px 60px
+built | calendar | en | 130 | 568x160 | Sun, Aug 17 | 2 lines to 150 | switch 60-100 | actions 100 | lines under the switch 1 | lines under the actions 1 | scrolls 112 | rows 48px 12px 40px 0px 60px
+built | calendar | en | 200 | 871x361 | Sun, Aug 17 | 3 lines to 285 | switch 261-301 | actions 301 | lines under the switch 1 | lines under the actions 0 | scrolls 0 | rows 48px 213px 40px 0px 60px
+built | calendar | en | 200 | 600x400 | Sun, Aug 17 | 3 lines to 285 | switch 292-332 | actions 332 | lines under the switch 0 | lines under the actions 0 | scrolls 0 | rows 48px 244px 40px 0px 60px
+built | calendar | en | 200 | 560x280 | Sun, Aug 17 | 3 lines to 285 | switch 180-220 | actions 220 | lines under the switch 2 | lines under the actions 1 | scrolls 12 | rows 48px 132px 40px 0px 60px
+built | calendar | en | 200 | 568x232 | Sun, Aug 17 | 3 lines to 285 | switch 132-172 | actions 172 | lines under the switch 1 | lines under the actions 2 | scrolls 60 | rows 48px 84px 40px 0px 60px
+built | calendar | en | 200 | 568x160 | Sun, Aug 17 | 3 lines to 285 | switch 60-100 | actions 100 | lines under the switch 1 | lines under the actions 3 | scrolls 132 | rows 48px 12px 40px 0px 60px
+built | calendar | pt | 100 | 871x361 | dom., 17 de ago. | 2 lines to 127 | switch 132-172 | actions 293 | lines under the switch 0 | lines under the actions 0 | scrolls 0 | rows 48px 84px 40px 121px 60px
+built | calendar | pt | 100 | 600x400 | dom., 17 de ago. | 2 lines to 127 | switch 132-172 | actions 324 | lines under the switch 0 | lines under the actions 0 | scrolls 0 | rows 48px 84px 40px 152px 60px
+built | calendar | pt | 100 | 560x280 | dom., 17 de ago. | 2 lines to 127 | switch 132-172 | actions 212 | lines under the switch 0 | lines under the actions 0 | scrolls 0 | rows 48px 84px 40px 40px 60px
+built | calendar | pt | 100 | 568x232 | dom., 17 de ago. | 2 lines to 127 | switch 132-172 | actions 172 | lines under the switch 0 | lines under the actions 0 | scrolls 40 | rows 48px 84px 40px 0px 60px
+built | calendar | pt | 100 | 568x160 | dom., 17 de ago. | 2 lines to 127 | switch 60-100 | actions 100 | lines under the switch 2 | lines under the actions 1 | scrolls 112 | rows 48px 12px 40px 0px 60px
+built | calendar | pt | 130 | 871x361 | dom., 17 de ago. | 2 lines to 150 | switch 156-196 | actions 293 | lines under the switch 0 | lines under the actions 0 | scrolls 0 | rows 48px 108px 40px 97px 60px
+built | calendar | pt | 130 | 600x400 | dom., 17 de ago. | 2 lines to 150 | switch 156-196 | actions 324 | lines under the switch 0 | lines under the actions 0 | scrolls 0 | rows 48px 108px 40px 128px 60px
+built | calendar | pt | 130 | 560x280 | dom., 17 de ago. | 2 lines to 150 | switch 156-196 | actions 212 | lines under the switch 0 | lines under the actions 0 | scrolls 0 | rows 48px 108px 40px 16px 60px
+built | calendar | pt | 130 | 568x232 | dom., 17 de ago. | 2 lines to 150 | switch 132-172 | actions 172 | lines under the switch 1 | lines under the actions 0 | scrolls 40 | rows 48px 84px 40px 0px 60px
+built | calendar | pt | 130 | 568x160 | dom., 17 de ago. | 2 lines to 150 | switch 60-100 | actions 100 | lines under the switch 1 | lines under the actions 1 | scrolls 112 | rows 48px 12px 40px 0px 60px
+built | calendar | pt | 200 | 871x361 | dom., 17 de ago. | 3 lines to 285 | switch 261-301 | actions 301 | lines under the switch 1 | lines under the actions 0 | scrolls 0 | rows 48px 213px 40px 0px 60px
+built | calendar | pt | 200 | 600x400 | dom., 17 de ago. | 3 lines to 285 | switch 292-332 | actions 332 | lines under the switch 0 | lines under the actions 0 | scrolls 0 | rows 48px 244px 40px 0px 60px
+built | calendar | pt | 200 | 560x280 | dom., 17 de ago. | 3 lines to 285 | switch 180-220 | actions 220 | lines under the switch 2 | lines under the actions 1 | scrolls 12 | rows 48px 132px 40px 0px 60px
+built | calendar | pt | 200 | 568x232 | dom., 17 de ago. | 3 lines to 285 | switch 132-172 | actions 172 | lines under the switch 1 | lines under the actions 2 | scrolls 60 | rows 48px 84px 40px 0px 60px
+built | calendar | pt | 200 | 568x160 | dom., 17 de ago. | 3 lines to 285 | switch 60-100 | actions 100 | lines under the switch 1 | lines under the actions 3 | scrolls 132 | rows 48px 12px 40px 0px 60px
+built | calendar | vi | 100 | 871x361 | CN, 17 thg 8 | 1 lines to 87 | switch 92-132 | actions 293 | lines under the switch 0 | lines under the actions 0 | scrolls 0 | rows 48px 44px 40px 161px 60px
+built | calendar | vi | 100 | 600x400 | CN, 17 thg 8 | 1 lines to 87 | switch 92-132 | actions 324 | lines under the switch 0 | lines under the actions 0 | scrolls 0 | rows 48px 44px 40px 192px 60px
+built | calendar | vi | 100 | 560x280 | CN, 17 thg 8 | 1 lines to 87 | switch 92-132 | actions 212 | lines under the switch 0 | lines under the actions 0 | scrolls 0 | rows 48px 44px 40px 80px 60px
+built | calendar | vi | 100 | 568x232 | CN, 17 thg 8 | 1 lines to 87 | switch 92-132 | actions 172 | lines under the switch 0 | lines under the actions 0 | scrolls 40 | rows 48px 44px 40px 40px 60px
+built | calendar | vi | 100 | 568x160 | CN, 17 thg 8 | 1 lines to 87 | switch 60-100 | actions 100 | lines under the switch 1 | lines under the actions 0 | scrolls 112 | rows 48px 12px 40px 0px 60px
+built | calendar | vi | 130 | 871x361 | CN, 17 thg 8 | 2 lines to 150 | switch 156-196 | actions 293 | lines under the switch 0 | lines under the actions 0 | scrolls 0 | rows 48px 108px 40px 97px 60px
+built | calendar | vi | 130 | 600x400 | CN, 17 thg 8 | 2 lines to 150 | switch 156-196 | actions 324 | lines under the switch 0 | lines under the actions 0 | scrolls 0 | rows 48px 108px 40px 128px 60px
+built | calendar | vi | 130 | 560x280 | CN, 17 thg 8 | 2 lines to 150 | switch 156-196 | actions 212 | lines under the switch 0 | lines under the actions 0 | scrolls 0 | rows 48px 108px 40px 16px 60px
+built | calendar | vi | 130 | 568x232 | CN, 17 thg 8 | 2 lines to 150 | switch 132-172 | actions 172 | lines under the switch 1 | lines under the actions 0 | scrolls 40 | rows 48px 84px 40px 0px 60px
+built | calendar | vi | 130 | 568x160 | CN, 17 thg 8 | 2 lines to 150 | switch 60-100 | actions 100 | lines under the switch 1 | lines under the actions 1 | scrolls 112 | rows 48px 12px 40px 0px 60px
+built | calendar | vi | 200 | 871x361 | CN, 17 thg 8 | 2 lines to 205 | switch 212-252 | actions 293 | lines under the switch 0 | lines under the actions 0 | scrolls 0 | rows 48px 164px 40px 41px 60px
+built | calendar | vi | 200 | 600x400 | CN, 17 thg 8 | 2 lines to 205 | switch 212-252 | actions 324 | lines under the switch 0 | lines under the actions 0 | scrolls 0 | rows 48px 164px 40px 72px 60px
+built | calendar | vi | 200 | 560x280 | CN, 17 thg 8 | 2 lines to 205 | switch 180-220 | actions 220 | lines under the switch 1 | lines under the actions 0 | scrolls 0 | rows 48px 132px 40px 0px 60px
+built | calendar | vi | 200 | 568x232 | CN, 17 thg 8 | 2 lines to 205 | switch 132-172 | actions 172 | lines under the switch 1 | lines under the actions 1 | scrolls 40 | rows 48px 84px 40px 0px 60px
+built | calendar | vi | 200 | 568x160 | CN, 17 thg 8 | 2 lines to 205 | switch 60-100 | actions 100 | lines under the switch 1 | lines under the actions 2 | scrolls 112 | rows 48px 12px 40px 0px 60px
+built | input | en | 100 | 871x361 | Sun, Aug 17 | 1 lines to 87 | switch 92-132 | actions 132 | lines under the switch 0 | lines under the actions 0 | scrolls 0 | rows 48px 44px 40px 0px 60px
+built | input | en | 100 | 600x400 | Sun, Aug 17 | 1 lines to 87 | switch 92-132 | actions 132 | lines under the switch 0 | lines under the actions 0 | scrolls 0 | rows 48px 44px 40px 0px 60px
+built | input | en | 100 | 560x280 | Sun, Aug 17 | 1 lines to 87 | switch 92-132 | actions 132 | lines under the switch 0 | lines under the actions 0 | scrolls 0 | rows 48px 44px 40px 0px 60px
+built | input | en | 100 | 568x232 | Sun, Aug 17 | 1 lines to 87 | switch 92-132 | actions 132 | lines under the switch 0 | lines under the actions 0 | scrolls 0 | rows 48px 44px 40px 0px 60px
+built | input | en | 100 | 568x160 | Sun, Aug 17 | 1 lines to 87 | switch 60-100 | actions 100 | lines under the switch 1 | lines under the actions 0 | scrolls 0 | rows 48px 12px 40px 0px 60px
+built | input | en | 130 | 871x361 | Sun, Aug 17 | 2 lines to 150 | switch 156-196 | actions 196 | lines under the switch 0 | lines under the actions 0 | scrolls 0 | rows 48px 108px 40px 0px 60px
+built | input | en | 130 | 600x400 | Sun, Aug 17 | 2 lines to 150 | switch 156-196 | actions 196 | lines under the switch 0 | lines under the actions 0 | scrolls 0 | rows 48px 108px 40px 0px 60px
+built | input | en | 130 | 560x280 | Sun, Aug 17 | 2 lines to 150 | switch 156-196 | actions 196 | lines under the switch 0 | lines under the actions 0 | scrolls 0 | rows 48px 108px 40px 0px 60px
+built | input | en | 130 | 568x232 | Sun, Aug 17 | 2 lines to 150 | switch 132-172 | actions 172 | lines under the switch 1 | lines under the actions 0 | scrolls 0 | rows 48px 84px 40px 0px 60px
+built | input | en | 130 | 568x160 | Sun, Aug 17 | 2 lines to 150 | switch 60-100 | actions 100 | lines under the switch 1 | lines under the actions 1 | scrolls 0 | rows 48px 12px 40px 0px 60px
+built | input | en | 200 | 871x361 | Sun, Aug 17 | 3 lines to 285 | switch 261-301 | actions 301 | lines under the switch 1 | lines under the actions 0 | scrolls 0 | rows 48px 213px 40px 0px 60px
+built | input | en | 200 | 600x400 | Sun, Aug 17 | 3 lines to 285 | switch 292-332 | actions 332 | lines under the switch 0 | lines under the actions 0 | scrolls 0 | rows 48px 244px 40px 0px 60px
+built | input | en | 200 | 560x280 | Sun, Aug 17 | 3 lines to 285 | switch 180-220 | actions 220 | lines under the switch 2 | lines under the actions 1 | scrolls 12 | rows 48px 132px 40px 0px 60px
+built | input | en | 200 | 568x232 | Sun, Aug 17 | 3 lines to 285 | switch 132-172 | actions 172 | lines under the switch 1 | lines under the actions 2 | scrolls 60 | rows 48px 84px 40px 0px 60px
+built | input | en | 200 | 568x160 | Sun, Aug 17 | 3 lines to 285 | switch 60-100 | actions 100 | lines under the switch 1 | lines under the actions 3 | scrolls 132 | rows 48px 12px 40px 0px 60px
+built | input | pt | 100 | 871x361 | dom., 17 de ago. | 2 lines to 127 | switch 132-172 | actions 172 | lines under the switch 0 | lines under the actions 0 | scrolls 0 | rows 48px 84px 40px 0px 60px
+built | input | pt | 100 | 600x400 | dom., 17 de ago. | 2 lines to 127 | switch 132-172 | actions 172 | lines under the switch 0 | lines under the actions 0 | scrolls 0 | rows 48px 84px 40px 0px 60px
+built | input | pt | 100 | 560x280 | dom., 17 de ago. | 2 lines to 127 | switch 132-172 | actions 172 | lines under the switch 0 | lines under the actions 0 | scrolls 0 | rows 48px 84px 40px 0px 60px
+built | input | pt | 100 | 568x232 | dom., 17 de ago. | 2 lines to 127 | switch 132-172 | actions 172 | lines under the switch 0 | lines under the actions 0 | scrolls 0 | rows 48px 84px 40px 0px 60px
+built | input | pt | 100 | 568x160 | dom., 17 de ago. | 2 lines to 127 | switch 60-100 | actions 100 | lines under the switch 2 | lines under the actions 1 | scrolls 0 | rows 48px 12px 40px 0px 60px
+built | input | pt | 130 | 871x361 | dom., 17 de ago. | 2 lines to 150 | switch 156-196 | actions 196 | lines under the switch 0 | lines under the actions 0 | scrolls 0 | rows 48px 108px 40px 0px 60px
+built | input | pt | 130 | 600x400 | dom., 17 de ago. | 2 lines to 150 | switch 156-196 | actions 196 | lines under the switch 0 | lines under the actions 0 | scrolls 0 | rows 48px 108px 40px 0px 60px
+built | input | pt | 130 | 560x280 | dom., 17 de ago. | 2 lines to 150 | switch 156-196 | actions 196 | lines under the switch 0 | lines under the actions 0 | scrolls 0 | rows 48px 108px 40px 0px 60px
+built | input | pt | 130 | 568x232 | dom., 17 de ago. | 2 lines to 150 | switch 132-172 | actions 172 | lines under the switch 1 | lines under the actions 0 | scrolls 0 | rows 48px 84px 40px 0px 60px
+built | input | pt | 130 | 568x160 | dom., 17 de ago. | 2 lines to 150 | switch 60-100 | actions 100 | lines under the switch 1 | lines under the actions 1 | scrolls 0 | rows 48px 12px 40px 0px 60px
+built | input | pt | 200 | 871x361 | dom., 17 de ago. | 3 lines to 285 | switch 261-301 | actions 301 | lines under the switch 1 | lines under the actions 0 | scrolls 0 | rows 48px 213px 40px 0px 60px
+built | input | pt | 200 | 600x400 | dom., 17 de ago. | 3 lines to 285 | switch 292-332 | actions 332 | lines under the switch 0 | lines under the actions 0 | scrolls 0 | rows 48px 244px 40px 0px 60px
+built | input | pt | 200 | 560x280 | dom., 17 de ago. | 3 lines to 285 | switch 180-220 | actions 220 | lines under the switch 2 | lines under the actions 1 | scrolls 12 | rows 48px 132px 40px 0px 60px
+built | input | pt | 200 | 568x232 | dom., 17 de ago. | 3 lines to 285 | switch 132-172 | actions 172 | lines under the switch 1 | lines under the actions 2 | scrolls 60 | rows 48px 84px 40px 0px 60px
+built | input | pt | 200 | 568x160 | dom., 17 de ago. | 3 lines to 285 | switch 60-100 | actions 100 | lines under the switch 1 | lines under the actions 3 | scrolls 132 | rows 48px 12px 40px 0px 60px
+built | input | vi | 100 | 871x361 | CN, 17 thg 8 | 1 lines to 87 | switch 92-132 | actions 132 | lines under the switch 0 | lines under the actions 0 | scrolls 0 | rows 48px 44px 40px 0px 60px
+built | input | vi | 100 | 600x400 | CN, 17 thg 8 | 1 lines to 87 | switch 92-132 | actions 132 | lines under the switch 0 | lines under the actions 0 | scrolls 0 | rows 48px 44px 40px 0px 60px
+built | input | vi | 100 | 560x280 | CN, 17 thg 8 | 1 lines to 87 | switch 92-132 | actions 132 | lines under the switch 0 | lines under the actions 0 | scrolls 0 | rows 48px 44px 40px 0px 60px
+built | input | vi | 100 | 568x232 | CN, 17 thg 8 | 1 lines to 87 | switch 92-132 | actions 132 | lines under the switch 0 | lines under the actions 0 | scrolls 0 | rows 48px 44px 40px 0px 60px
+built | input | vi | 100 | 568x160 | CN, 17 thg 8 | 1 lines to 87 | switch 60-100 | actions 100 | lines under the switch 1 | lines under the actions 0 | scrolls 0 | rows 48px 12px 40px 0px 60px
+built | input | vi | 130 | 871x361 | CN, 17 thg 8 | 2 lines to 150 | switch 156-196 | actions 196 | lines under the switch 0 | lines under the actions 0 | scrolls 0 | rows 48px 108px 40px 0px 60px
+built | input | vi | 130 | 600x400 | CN, 17 thg 8 | 2 lines to 150 | switch 156-196 | actions 196 | lines under the switch 0 | lines under the actions 0 | scrolls 0 | rows 48px 108px 40px 0px 60px
+built | input | vi | 130 | 560x280 | CN, 17 thg 8 | 2 lines to 150 | switch 156-196 | actions 196 | lines under the switch 0 | lines under the actions 0 | scrolls 0 | rows 48px 108px 40px 0px 60px
+built | input | vi | 130 | 568x232 | CN, 17 thg 8 | 2 lines to 150 | switch 132-172 | actions 172 | lines under the switch 1 | lines under the actions 0 | scrolls 0 | rows 48px 84px 40px 0px 60px
+built | input | vi | 130 | 568x160 | CN, 17 thg 8 | 2 lines to 150 | switch 60-100 | actions 100 | lines under the switch 1 | lines under the actions 1 | scrolls 0 | rows 48px 12px 40px 0px 60px
+built | input | vi | 200 | 871x361 | CN, 17 thg 8 | 2 lines to 205 | switch 212-252 | actions 252 | lines under the switch 0 | lines under the actions 0 | scrolls 0 | rows 48px 164px 40px 0px 60px
+built | input | vi | 200 | 600x400 | CN, 17 thg 8 | 2 lines to 205 | switch 212-252 | actions 252 | lines under the switch 0 | lines under the actions 0 | scrolls 0 | rows 48px 164px 40px 0px 60px
+built | input | vi | 200 | 560x280 | CN, 17 thg 8 | 2 lines to 205 | switch 180-220 | actions 220 | lines under the switch 1 | lines under the actions 0 | scrolls 0 | rows 48px 132px 40px 0px 60px
+built | input | vi | 200 | 568x232 | CN, 17 thg 8 | 2 lines to 205 | switch 132-172 | actions 172 | lines under the switch 1 | lines under the actions 1 | scrolls 0 | rows 48px 84px 40px 0px 60px
+built | input | vi | 200 | 568x160 | CN, 17 thg 8 | 2 lines to 205 | switch 60-100 | actions 100 | lines under the switch 1 | lines under the actions 2 | scrolls 52 | rows 48px 12px 40px 0px 60px
+trial | calendar | en | 100 | 871x361 | Sun, Aug 17 | 1 lines to 87 | switch 92-132 | actions 293 | lines under the switch 0 | lines under the actions 0 | scrolls 0 | rows 48px 44px 40px 161px 60px
+trial | calendar | en | 100 | 600x400 | Sun, Aug 17 | 1 lines to 87 | switch 92-132 | actions 324 | lines under the switch 0 | lines under the actions 0 | scrolls 0 | rows 48px 44px 40px 192px 60px
+trial | calendar | en | 100 | 560x280 | Sun, Aug 17 | 1 lines to 87 | switch 92-132 | actions 212 | lines under the switch 0 | lines under the actions 0 | scrolls 0 | rows 48px 44px 40px 80px 60px
+trial | calendar | en | 100 | 568x232 | Sun, Aug 17 | 1 lines to 87 | switch 92-132 | actions 172 | lines under the switch 0 | lines under the actions 0 | scrolls 40 | rows 48px 44px 40px 40px 60px
+trial | calendar | en | 100 | 568x160 | Sun, Aug 17 | 1 lines to 87 | switch 92-132 | actions 132 | lines under the switch 0 | lines under the actions 0 | scrolls 112 | rows 48px 44px 40px 0px 60px
+trial | calendar | en | 130 | 871x361 | Sun, Aug 17 | 2 lines to 150 | switch 156-196 | actions 293 | lines under the switch 0 | lines under the actions 0 | scrolls 0 | rows 48px 108px 40px 97px 60px
+trial | calendar | en | 130 | 600x400 | Sun, Aug 17 | 2 lines to 150 | switch 156-196 | actions 324 | lines under the switch 0 | lines under the actions 0 | scrolls 0 | rows 48px 108px 40px 128px 60px
+trial | calendar | en | 130 | 560x280 | Sun, Aug 17 | 2 lines to 150 | switch 156-196 | actions 212 | lines under the switch 0 | lines under the actions 0 | scrolls 0 | rows 48px 108px 40px 16px 60px
+trial | calendar | en | 130 | 568x232 | Sun, Aug 17 | 2 lines to 150 | switch 156-196 | actions 196 | lines under the switch 0 | lines under the actions 0 | scrolls 40 | rows 48px 108px 40px 0px 60px
+trial | calendar | en | 130 | 568x160 | Sun, Aug 17 | 2 lines to 150 | switch 156-196 | actions 196 | lines under the switch 0 | lines under the actions 0 | scrolls 112 | rows 48px 108px 40px 0px 60px
+trial | calendar | en | 200 | 871x361 | Sun, Aug 17 | 3 lines to 285 | switch 292-332 | actions 332 | lines under the switch 0 | lines under the actions 0 | scrolls 31 | rows 48px 244px 40px 0px 60px
+trial | calendar | en | 200 | 600x400 | Sun, Aug 17 | 3 lines to 285 | switch 292-332 | actions 332 | lines under the switch 0 | lines under the actions 0 | scrolls 0 | rows 48px 244px 40px 0px 60px
+trial | calendar | en | 200 | 560x280 | Sun, Aug 17 | 3 lines to 285 | switch 292-332 | actions 332 | lines under the switch 0 | lines under the actions 0 | scrolls 112 | rows 48px 244px 40px 0px 60px
+trial | calendar | en | 200 | 568x232 | Sun, Aug 17 | 3 lines to 285 | switch 292-332 | actions 332 | lines under the switch 0 | lines under the actions 0 | scrolls 160 | rows 48px 244px 40px 0px 60px
+trial | calendar | en | 200 | 568x160 | Sun, Aug 17 | 3 lines to 285 | switch 292-332 | actions 332 | lines under the switch 0 | lines under the actions 0 | scrolls 232 | rows 48px 244px 40px 0px 60px
+trial | calendar | pt | 100 | 871x361 | dom., 17 de ago. | 2 lines to 127 | switch 132-172 | actions 293 | lines under the switch 0 | lines under the actions 0 | scrolls 0 | rows 48px 84px 40px 121px 60px
+trial | calendar | pt | 100 | 600x400 | dom., 17 de ago. | 2 lines to 127 | switch 132-172 | actions 324 | lines under the switch 0 | lines under the actions 0 | scrolls 0 | rows 48px 84px 40px 152px 60px
+trial | calendar | pt | 100 | 560x280 | dom., 17 de ago. | 2 lines to 127 | switch 132-172 | actions 212 | lines under the switch 0 | lines under the actions 0 | scrolls 0 | rows 48px 84px 40px 40px 60px
+trial | calendar | pt | 100 | 568x232 | dom., 17 de ago. | 2 lines to 127 | switch 132-172 | actions 172 | lines under the switch 0 | lines under the actions 0 | scrolls 40 | rows 48px 84px 40px 0px 60px
+trial | calendar | pt | 100 | 568x160 | dom., 17 de ago. | 2 lines to 127 | switch 132-172 | actions 172 | lines under the switch 0 | lines under the actions 0 | scrolls 112 | rows 48px 84px 40px 0px 60px
+trial | calendar | pt | 130 | 871x361 | dom., 17 de ago. | 2 lines to 150 | switch 156-196 | actions 293 | lines under the switch 0 | lines under the actions 0 | scrolls 0 | rows 48px 108px 40px 97px 60px
+trial | calendar | pt | 130 | 600x400 | dom., 17 de ago. | 2 lines to 150 | switch 156-196 | actions 324 | lines under the switch 0 | lines under the actions 0 | scrolls 0 | rows 48px 108px 40px 128px 60px
+trial | calendar | pt | 130 | 560x280 | dom., 17 de ago. | 2 lines to 150 | switch 156-196 | actions 212 | lines under the switch 0 | lines under the actions 0 | scrolls 0 | rows 48px 108px 40px 16px 60px
+trial | calendar | pt | 130 | 568x232 | dom., 17 de ago. | 2 lines to 150 | switch 156-196 | actions 196 | lines under the switch 0 | lines under the actions 0 | scrolls 40 | rows 48px 108px 40px 0px 60px
+trial | calendar | pt | 130 | 568x160 | dom., 17 de ago. | 2 lines to 150 | switch 156-196 | actions 196 | lines under the switch 0 | lines under the actions 0 | scrolls 112 | rows 48px 108px 40px 0px 60px
+trial | calendar | pt | 200 | 871x361 | dom., 17 de ago. | 3 lines to 285 | switch 292-332 | actions 332 | lines under the switch 0 | lines under the actions 0 | scrolls 31 | rows 48px 244px 40px 0px 60px
+trial | calendar | pt | 200 | 600x400 | dom., 17 de ago. | 3 lines to 285 | switch 292-332 | actions 332 | lines under the switch 0 | lines under the actions 0 | scrolls 0 | rows 48px 244px 40px 0px 60px
+trial | calendar | pt | 200 | 560x280 | dom., 17 de ago. | 3 lines to 285 | switch 292-332 | actions 332 | lines under the switch 0 | lines under the actions 0 | scrolls 112 | rows 48px 244px 40px 0px 60px
+trial | calendar | pt | 200 | 568x232 | dom., 17 de ago. | 3 lines to 285 | switch 292-332 | actions 332 | lines under the switch 0 | lines under the actions 0 | scrolls 160 | rows 48px 244px 40px 0px 60px
+trial | calendar | pt | 200 | 568x160 | dom., 17 de ago. | 3 lines to 285 | switch 292-332 | actions 332 | lines under the switch 0 | lines under the actions 0 | scrolls 232 | rows 48px 244px 40px 0px 60px
+trial | calendar | vi | 100 | 871x361 | CN, 17 thg 8 | 1 lines to 87 | switch 92-132 | actions 293 | lines under the switch 0 | lines under the actions 0 | scrolls 0 | rows 48px 44px 40px 161px 60px
+trial | calendar | vi | 100 | 600x400 | CN, 17 thg 8 | 1 lines to 87 | switch 92-132 | actions 324 | lines under the switch 0 | lines under the actions 0 | scrolls 0 | rows 48px 44px 40px 192px 60px
+trial | calendar | vi | 100 | 560x280 | CN, 17 thg 8 | 1 lines to 87 | switch 92-132 | actions 212 | lines under the switch 0 | lines under the actions 0 | scrolls 0 | rows 48px 44px 40px 80px 60px
+trial | calendar | vi | 100 | 568x232 | CN, 17 thg 8 | 1 lines to 87 | switch 92-132 | actions 172 | lines under the switch 0 | lines under the actions 0 | scrolls 40 | rows 48px 44px 40px 40px 60px
+trial | calendar | vi | 100 | 568x160 | CN, 17 thg 8 | 1 lines to 87 | switch 92-132 | actions 132 | lines under the switch 0 | lines under the actions 0 | scrolls 112 | rows 48px 44px 40px 0px 60px
+trial | calendar | vi | 130 | 871x361 | CN, 17 thg 8 | 2 lines to 150 | switch 156-196 | actions 293 | lines under the switch 0 | lines under the actions 0 | scrolls 0 | rows 48px 108px 40px 97px 60px
+trial | calendar | vi | 130 | 600x400 | CN, 17 thg 8 | 2 lines to 150 | switch 156-196 | actions 324 | lines under the switch 0 | lines under the actions 0 | scrolls 0 | rows 48px 108px 40px 128px 60px
+trial | calendar | vi | 130 | 560x280 | CN, 17 thg 8 | 2 lines to 150 | switch 156-196 | actions 212 | lines under the switch 0 | lines under the actions 0 | scrolls 0 | rows 48px 108px 40px 16px 60px
+trial | calendar | vi | 130 | 568x232 | CN, 17 thg 8 | 2 lines to 150 | switch 156-196 | actions 196 | lines under the switch 0 | lines under the actions 0 | scrolls 40 | rows 48px 108px 40px 0px 60px
+trial | calendar | vi | 130 | 568x160 | CN, 17 thg 8 | 2 lines to 150 | switch 156-196 | actions 196 | lines under the switch 0 | lines under the actions 0 | scrolls 112 | rows 48px 108px 40px 0px 60px
+trial | calendar | vi | 200 | 871x361 | CN, 17 thg 8 | 2 lines to 205 | switch 212-252 | actions 293 | lines under the switch 0 | lines under the actions 0 | scrolls 0 | rows 48px 164px 40px 41px 60px
+trial | calendar | vi | 200 | 600x400 | CN, 17 thg 8 | 2 lines to 205 | switch 212-252 | actions 324 | lines under the switch 0 | lines under the actions 0 | scrolls 0 | rows 48px 164px 40px 72px 60px
+trial | calendar | vi | 200 | 560x280 | CN, 17 thg 8 | 2 lines to 205 | switch 212-252 | actions 252 | lines under the switch 0 | lines under the actions 0 | scrolls 32 | rows 48px 164px 40px 0px 60px
+trial | calendar | vi | 200 | 568x232 | CN, 17 thg 8 | 2 lines to 205 | switch 212-252 | actions 252 | lines under the switch 0 | lines under the actions 0 | scrolls 80 | rows 48px 164px 40px 0px 60px
+trial | calendar | vi | 200 | 568x160 | CN, 17 thg 8 | 2 lines to 205 | switch 212-252 | actions 252 | lines under the switch 0 | lines under the actions 0 | scrolls 152 | rows 48px 164px 40px 0px 60px
+trial | input | en | 100 | 871x361 | Sun, Aug 17 | 1 lines to 87 | switch 92-132 | actions 132 | lines under the switch 0 | lines under the actions 0 | scrolls 0 | rows 48px 44px 40px 0px 60px
+trial | input | en | 100 | 600x400 | Sun, Aug 17 | 1 lines to 87 | switch 92-132 | actions 132 | lines under the switch 0 | lines under the actions 0 | scrolls 0 | rows 48px 44px 40px 0px 60px
+trial | input | en | 100 | 560x280 | Sun, Aug 17 | 1 lines to 87 | switch 92-132 | actions 132 | lines under the switch 0 | lines under the actions 0 | scrolls 0 | rows 48px 44px 40px 0px 60px
+trial | input | en | 100 | 568x232 | Sun, Aug 17 | 1 lines to 87 | switch 92-132 | actions 132 | lines under the switch 0 | lines under the actions 0 | scrolls 0 | rows 48px 44px 40px 0px 60px
+trial | input | en | 100 | 568x160 | Sun, Aug 17 | 1 lines to 87 | switch 92-132 | actions 132 | lines under the switch 0 | lines under the actions 0 | scrolls 32 | rows 48px 44px 40px 0px 60px
+trial | input | en | 130 | 871x361 | Sun, Aug 17 | 2 lines to 150 | switch 156-196 | actions 196 | lines under the switch 0 | lines under the actions 0 | scrolls 0 | rows 48px 108px 40px 0px 60px
+trial | input | en | 130 | 600x400 | Sun, Aug 17 | 2 lines to 150 | switch 156-196 | actions 196 | lines under the switch 0 | lines under the actions 0 | scrolls 0 | rows 48px 108px 40px 0px 60px
+trial | input | en | 130 | 560x280 | Sun, Aug 17 | 2 lines to 150 | switch 156-196 | actions 196 | lines under the switch 0 | lines under the actions 0 | scrolls 0 | rows 48px 108px 40px 0px 60px
+trial | input | en | 130 | 568x232 | Sun, Aug 17 | 2 lines to 150 | switch 156-196 | actions 196 | lines under the switch 0 | lines under the actions 0 | scrolls 24 | rows 48px 108px 40px 0px 60px
+trial | input | en | 130 | 568x160 | Sun, Aug 17 | 2 lines to 150 | switch 156-196 | actions 196 | lines under the switch 0 | lines under the actions 0 | scrolls 96 | rows 48px 108px 40px 0px 60px
+trial | input | en | 200 | 871x361 | Sun, Aug 17 | 3 lines to 285 | switch 292-332 | actions 332 | lines under the switch 0 | lines under the actions 0 | scrolls 31 | rows 48px 244px 40px 0px 60px
+trial | input | en | 200 | 600x400 | Sun, Aug 17 | 3 lines to 285 | switch 292-332 | actions 332 | lines under the switch 0 | lines under the actions 0 | scrolls 0 | rows 48px 244px 40px 0px 60px
+trial | input | en | 200 | 560x280 | Sun, Aug 17 | 3 lines to 285 | switch 292-332 | actions 332 | lines under the switch 0 | lines under the actions 0 | scrolls 112 | rows 48px 244px 40px 0px 60px
+trial | input | en | 200 | 568x232 | Sun, Aug 17 | 3 lines to 285 | switch 292-332 | actions 332 | lines under the switch 0 | lines under the actions 0 | scrolls 160 | rows 48px 244px 40px 0px 60px
+trial | input | en | 200 | 568x160 | Sun, Aug 17 | 3 lines to 285 | switch 292-332 | actions 332 | lines under the switch 0 | lines under the actions 0 | scrolls 232 | rows 48px 244px 40px 0px 60px
+trial | input | pt | 100 | 871x361 | dom., 17 de ago. | 2 lines to 127 | switch 132-172 | actions 172 | lines under the switch 0 | lines under the actions 0 | scrolls 0 | rows 48px 84px 40px 0px 60px
+trial | input | pt | 100 | 600x400 | dom., 17 de ago. | 2 lines to 127 | switch 132-172 | actions 172 | lines under the switch 0 | lines under the actions 0 | scrolls 0 | rows 48px 84px 40px 0px 60px
+trial | input | pt | 100 | 560x280 | dom., 17 de ago. | 2 lines to 127 | switch 132-172 | actions 172 | lines under the switch 0 | lines under the actions 0 | scrolls 0 | rows 48px 84px 40px 0px 60px
+trial | input | pt | 100 | 568x232 | dom., 17 de ago. | 2 lines to 127 | switch 132-172 | actions 172 | lines under the switch 0 | lines under the actions 0 | scrolls 0 | rows 48px 84px 40px 0px 60px
+trial | input | pt | 100 | 568x160 | dom., 17 de ago. | 2 lines to 127 | switch 132-172 | actions 172 | lines under the switch 0 | lines under the actions 0 | scrolls 72 | rows 48px 84px 40px 0px 60px
+trial | input | pt | 130 | 871x361 | dom., 17 de ago. | 2 lines to 150 | switch 156-196 | actions 196 | lines under the switch 0 | lines under the actions 0 | scrolls 0 | rows 48px 108px 40px 0px 60px
+trial | input | pt | 130 | 600x400 | dom., 17 de ago. | 2 lines to 150 | switch 156-196 | actions 196 | lines under the switch 0 | lines under the actions 0 | scrolls 0 | rows 48px 108px 40px 0px 60px
+trial | input | pt | 130 | 560x280 | dom., 17 de ago. | 2 lines to 150 | switch 156-196 | actions 196 | lines under the switch 0 | lines under the actions 0 | scrolls 0 | rows 48px 108px 40px 0px 60px
+trial | input | pt | 130 | 568x232 | dom., 17 de ago. | 2 lines to 150 | switch 156-196 | actions 196 | lines under the switch 0 | lines under the actions 0 | scrolls 24 | rows 48px 108px 40px 0px 60px
+trial | input | pt | 130 | 568x160 | dom., 17 de ago. | 2 lines to 150 | switch 156-196 | actions 196 | lines under the switch 0 | lines under the actions 0 | scrolls 96 | rows 48px 108px 40px 0px 60px
+trial | input | pt | 200 | 871x361 | dom., 17 de ago. | 3 lines to 285 | switch 292-332 | actions 332 | lines under the switch 0 | lines under the actions 0 | scrolls 31 | rows 48px 244px 40px 0px 60px
+trial | input | pt | 200 | 600x400 | dom., 17 de ago. | 3 lines to 285 | switch 292-332 | actions 332 | lines under the switch 0 | lines under the actions 0 | scrolls 0 | rows 48px 244px 40px 0px 60px
+trial | input | pt | 200 | 560x280 | dom., 17 de ago. | 3 lines to 285 | switch 292-332 | actions 332 | lines under the switch 0 | lines under the actions 0 | scrolls 112 | rows 48px 244px 40px 0px 60px
+trial | input | pt | 200 | 568x232 | dom., 17 de ago. | 3 lines to 285 | switch 292-332 | actions 332 | lines under the switch 0 | lines under the actions 0 | scrolls 160 | rows 48px 244px 40px 0px 60px
+trial | input | pt | 200 | 568x160 | dom., 17 de ago. | 3 lines to 285 | switch 292-332 | actions 332 | lines under the switch 0 | lines under the actions 0 | scrolls 232 | rows 48px 244px 40px 0px 60px
+trial | input | vi | 100 | 871x361 | CN, 17 thg 8 | 1 lines to 87 | switch 92-132 | actions 132 | lines under the switch 0 | lines under the actions 0 | scrolls 0 | rows 48px 44px 40px 0px 60px
+trial | input | vi | 100 | 600x400 | CN, 17 thg 8 | 1 lines to 87 | switch 92-132 | actions 132 | lines under the switch 0 | lines under the actions 0 | scrolls 0 | rows 48px 44px 40px 0px 60px
+trial | input | vi | 100 | 560x280 | CN, 17 thg 8 | 1 lines to 87 | switch 92-132 | actions 132 | lines under the switch 0 | lines under the actions 0 | scrolls 0 | rows 48px 44px 40px 0px 60px
+trial | input | vi | 100 | 568x232 | CN, 17 thg 8 | 1 lines to 87 | switch 92-132 | actions 132 | lines under the switch 0 | lines under the actions 0 | scrolls 0 | rows 48px 44px 40px 0px 60px
+trial | input | vi | 100 | 568x160 | CN, 17 thg 8 | 1 lines to 87 | switch 92-132 | actions 132 | lines under the switch 0 | lines under the actions 0 | scrolls 32 | rows 48px 44px 40px 0px 60px
+trial | input | vi | 130 | 871x361 | CN, 17 thg 8 | 2 lines to 150 | switch 156-196 | actions 196 | lines under the switch 0 | lines under the actions 0 | scrolls 0 | rows 48px 108px 40px 0px 60px
+trial | input | vi | 130 | 600x400 | CN, 17 thg 8 | 2 lines to 150 | switch 156-196 | actions 196 | lines under the switch 0 | lines under the actions 0 | scrolls 0 | rows 48px 108px 40px 0px 60px
+trial | input | vi | 130 | 560x280 | CN, 17 thg 8 | 2 lines to 150 | switch 156-196 | actions 196 | lines under the switch 0 | lines under the actions 0 | scrolls 0 | rows 48px 108px 40px 0px 60px
+trial | input | vi | 130 | 568x232 | CN, 17 thg 8 | 2 lines to 150 | switch 156-196 | actions 196 | lines under the switch 0 | lines under the actions 0 | scrolls 24 | rows 48px 108px 40px 0px 60px
+trial | input | vi | 130 | 568x160 | CN, 17 thg 8 | 2 lines to 150 | switch 156-196 | actions 196 | lines under the switch 0 | lines under the actions 0 | scrolls 96 | rows 48px 108px 40px 0px 60px
+trial | input | vi | 200 | 871x361 | CN, 17 thg 8 | 2 lines to 205 | switch 212-252 | actions 252 | lines under the switch 0 | lines under the actions 0 | scrolls 0 | rows 48px 164px 40px 0px 60px
+trial | input | vi | 200 | 600x400 | CN, 17 thg 8 | 2 lines to 205 | switch 212-252 | actions 252 | lines under the switch 0 | lines under the actions 0 | scrolls 0 | rows 48px 164px 40px 0px 60px
+trial | input | vi | 200 | 560x280 | CN, 17 thg 8 | 2 lines to 205 | switch 212-252 | actions 252 | lines under the switch 0 | lines under the actions 0 | scrolls 32 | rows 48px 164px 40px 0px 60px
+trial | input | vi | 200 | 568x232 | CN, 17 thg 8 | 2 lines to 205 | switch 212-252 | actions 252 | lines under the switch 0 | lines under the actions 0 | scrolls 80 | rows 48px 164px 40px 0px 60px
+trial | input | vi | 200 | 568x160 | CN, 17 thg 8 | 2 lines to 205 | switch 212-252 | actions 252 | lines under the switch 0 | lines under the actions 0 | scrolls 152 | rows 48px 164px 40px 0px 60px
+
+##### firefox, 100% #####
+built | calendar | en | 100 | 871x361 | Sun, Aug 17 | 1 lines to 87 | switch 92-132 | actions 293 | lines under the switch 0 | lines under the actions 0 | scrolls 0 | rows 48px 44px 40px 160.967px 60px
+built | calendar | en | 100 | 600x400 | Sun, Aug 17 | 1 lines to 87 | switch 92-132 | actions 324 | lines under the switch 0 | lines under the actions 0 | scrolls 0 | rows 48px 44px 40px 192px 60px
+built | calendar | en | 100 | 560x280 | Sun, Aug 17 | 1 lines to 87 | switch 92-132 | actions 212 | lines under the switch 0 | lines under the actions 0 | scrolls 0 | rows 48px 44px 40px 80px 60px
+built | calendar | en | 100 | 568x232 | Sun, Aug 17 | 1 lines to 87 | switch 92-132 | actions 172 | lines under the switch 0 | lines under the actions 0 | scrolls 40 | rows 48px 44px 40px 40px 60px
+built | calendar | en | 100 | 568x160 | Sun, Aug 17 | 1 lines to 87 | switch 92-132 | actions 132 | lines under the switch 0 | lines under the actions 0 | scrolls 112 | rows 48px 44px 40px 0px 60px
+built | calendar | pt | 100 | 871x361 | dom., 17 de ago. | 2 lines to 127 | switch 132-172 | actions 293 | lines under the switch 0 | lines under the actions 0 | scrolls 0 | rows 48px 84px 40px 120.967px 60px
+built | calendar | pt | 100 | 600x400 | dom., 17 de ago. | 2 lines to 127 | switch 132-172 | actions 324 | lines under the switch 0 | lines under the actions 0 | scrolls 0 | rows 48px 84px 40px 152px 60px
+built | calendar | pt | 100 | 560x280 | dom., 17 de ago. | 2 lines to 127 | switch 132-172 | actions 212 | lines under the switch 0 | lines under the actions 0 | scrolls 0 | rows 48px 84px 40px 40px 60px
+built | calendar | pt | 100 | 568x232 | dom., 17 de ago. | 2 lines to 127 | switch 132-172 | actions 172 | lines under the switch 0 | lines under the actions 0 | scrolls 40 | rows 48px 84px 40px 0px 60px
+built | calendar | pt | 100 | 568x160 | dom., 17 de ago. | 2 lines to 127 | switch 132-172 | actions 172 | lines under the switch 0 | lines under the actions 0 | scrolls 112 | rows 48px 84px 40px 0px 60px
+built | calendar | vi | 100 | 871x361 | CN, 17 thg 8 | 1 lines to 87 | switch 92-132 | actions 293 | lines under the switch 0 | lines under the actions 0 | scrolls 0 | rows 48px 44px 40px 160.967px 60px
+built | calendar | vi | 100 | 600x400 | CN, 17 thg 8 | 1 lines to 87 | switch 92-132 | actions 324 | lines under the switch 0 | lines under the actions 0 | scrolls 0 | rows 48px 44px 40px 192px 60px
+built | calendar | vi | 100 | 560x280 | CN, 17 thg 8 | 1 lines to 87 | switch 92-132 | actions 212 | lines under the switch 0 | lines under the actions 0 | scrolls 0 | rows 48px 44px 40px 80px 60px
+built | calendar | vi | 100 | 568x232 | CN, 17 thg 8 | 1 lines to 87 | switch 92-132 | actions 172 | lines under the switch 0 | lines under the actions 0 | scrolls 40 | rows 48px 44px 40px 40px 60px
+built | calendar | vi | 100 | 568x160 | CN, 17 thg 8 | 1 lines to 87 | switch 92-132 | actions 132 | lines under the switch 0 | lines under the actions 0 | scrolls 112 | rows 48px 44px 40px 0px 60px
+built | input | en | 100 | 871x361 | Sun, Aug 17 | 1 lines to 87 | switch 92-132 | actions 132 | lines under the switch 0 | lines under the actions 0 | scrolls 0 | rows 48px 44px 40px 0px 60px
+built | input | en | 100 | 600x400 | Sun, Aug 17 | 1 lines to 87 | switch 92-132 | actions 132 | lines under the switch 0 | lines under the actions 0 | scrolls 0 | rows 48px 44px 40px 0px 60px
+built | input | en | 100 | 560x280 | Sun, Aug 17 | 1 lines to 87 | switch 92-132 | actions 132 | lines under the switch 0 | lines under the actions 0 | scrolls 0 | rows 48px 44px 40px 0px 60px
+built | input | en | 100 | 568x232 | Sun, Aug 17 | 1 lines to 87 | switch 92-132 | actions 132 | lines under the switch 0 | lines under the actions 0 | scrolls 0 | rows 48px 44px 40px 0px 60px
+built | input | en | 100 | 568x160 | Sun, Aug 17 | 1 lines to 87 | switch 92-132 | actions 132 | lines under the switch 0 | lines under the actions 0 | scrolls 32 | rows 48px 44px 40px 0px 60px
+built | input | pt | 100 | 871x361 | dom., 17 de ago. | 2 lines to 127 | switch 132-172 | actions 172 | lines under the switch 0 | lines under the actions 0 | scrolls 0 | rows 48px 84px 40px 0px 60px
+built | input | pt | 100 | 600x400 | dom., 17 de ago. | 2 lines to 127 | switch 132-172 | actions 172 | lines under the switch 0 | lines under the actions 0 | scrolls 0 | rows 48px 84px 40px 0px 60px
+built | input | pt | 100 | 560x280 | dom., 17 de ago. | 2 lines to 127 | switch 132-172 | actions 172 | lines under the switch 0 | lines under the actions 0 | scrolls 0 | rows 48px 84px 40px 0px 60px
+built | input | pt | 100 | 568x232 | dom., 17 de ago. | 2 lines to 127 | switch 132-172 | actions 172 | lines under the switch 0 | lines under the actions 0 | scrolls 0 | rows 48px 84px 40px 0px 60px
+built | input | pt | 100 | 568x160 | dom., 17 de ago. | 2 lines to 127 | switch 132-172 | actions 172 | lines under the switch 0 | lines under the actions 0 | scrolls 72 | rows 48px 84px 40px 0px 60px
+built | input | vi | 100 | 871x361 | CN, 17 thg 8 | 1 lines to 87 | switch 92-132 | actions 132 | lines under the switch 0 | lines under the actions 0 | scrolls 0 | rows 48px 44px 40px 0px 60px
+built | input | vi | 100 | 600x400 | CN, 17 thg 8 | 1 lines to 87 | switch 92-132 | actions 132 | lines under the switch 0 | lines under the actions 0 | scrolls 0 | rows 48px 44px 40px 0px 60px
+built | input | vi | 100 | 560x280 | CN, 17 thg 8 | 1 lines to 87 | switch 92-132 | actions 132 | lines under the switch 0 | lines under the actions 0 | scrolls 0 | rows 48px 44px 40px 0px 60px
+built | input | vi | 100 | 568x232 | CN, 17 thg 8 | 1 lines to 87 | switch 92-132 | actions 132 | lines under the switch 0 | lines under the actions 0 | scrolls 0 | rows 48px 44px 40px 0px 60px
+built | input | vi | 100 | 568x160 | CN, 17 thg 8 | 1 lines to 87 | switch 92-132 | actions 132 | lines under the switch 0 | lines under the actions 0 | scrolls 32 | rows 48px 44px 40px 0px 60px
+trial | calendar | en | 100 | 871x361 | Sun, Aug 17 | 1 lines to 87 | switch 92-132 | actions 293 | lines under the switch 0 | lines under the actions 0 | scrolls 0 | rows 48px 44px 40px 160.967px 60px
+trial | calendar | en | 100 | 600x400 | Sun, Aug 17 | 1 lines to 87 | switch 92-132 | actions 324 | lines under the switch 0 | lines under the actions 0 | scrolls 0 | rows 48px 44px 40px 192px 60px
+trial | calendar | en | 100 | 560x280 | Sun, Aug 17 | 1 lines to 87 | switch 92-132 | actions 212 | lines under the switch 0 | lines under the actions 0 | scrolls 0 | rows 48px 44px 40px 80px 60px
+trial | calendar | en | 100 | 568x232 | Sun, Aug 17 | 1 lines to 87 | switch 92-132 | actions 172 | lines under the switch 0 | lines under the actions 0 | scrolls 40 | rows 48px 44px 40px 40px 60px
+trial | calendar | en | 100 | 568x160 | Sun, Aug 17 | 1 lines to 87 | switch 92-132 | actions 132 | lines under the switch 0 | lines under the actions 0 | scrolls 112 | rows 48px 44px 40px 0px 60px
+trial | calendar | pt | 100 | 871x361 | dom., 17 de ago. | 2 lines to 127 | switch 132-172 | actions 293 | lines under the switch 0 | lines under the actions 0 | scrolls 0 | rows 48px 84px 40px 120.967px 60px
+trial | calendar | pt | 100 | 600x400 | dom., 17 de ago. | 2 lines to 127 | switch 132-172 | actions 324 | lines under the switch 0 | lines under the actions 0 | scrolls 0 | rows 48px 84px 40px 152px 60px
+trial | calendar | pt | 100 | 560x280 | dom., 17 de ago. | 2 lines to 127 | switch 132-172 | actions 212 | lines under the switch 0 | lines under the actions 0 | scrolls 0 | rows 48px 84px 40px 40px 60px
+trial | calendar | pt | 100 | 568x232 | dom., 17 de ago. | 2 lines to 127 | switch 132-172 | actions 172 | lines under the switch 0 | lines under the actions 0 | scrolls 40 | rows 48px 84px 40px 0px 60px
+trial | calendar | pt | 100 | 568x160 | dom., 17 de ago. | 2 lines to 127 | switch 132-172 | actions 172 | lines under the switch 0 | lines under the actions 0 | scrolls 112 | rows 48px 84px 40px 0px 60px
+trial | calendar | vi | 100 | 871x361 | CN, 17 thg 8 | 1 lines to 87 | switch 92-132 | actions 293 | lines under the switch 0 | lines under the actions 0 | scrolls 0 | rows 48px 44px 40px 160.967px 60px
+trial | calendar | vi | 100 | 600x400 | CN, 17 thg 8 | 1 lines to 87 | switch 92-132 | actions 324 | lines under the switch 0 | lines under the actions 0 | scrolls 0 | rows 48px 44px 40px 192px 60px
+trial | calendar | vi | 100 | 560x280 | CN, 17 thg 8 | 1 lines to 87 | switch 92-132 | actions 212 | lines under the switch 0 | lines under the actions 0 | scrolls 0 | rows 48px 44px 40px 80px 60px
+trial | calendar | vi | 100 | 568x232 | CN, 17 thg 8 | 1 lines to 87 | switch 92-132 | actions 172 | lines under the switch 0 | lines under the actions 0 | scrolls 40 | rows 48px 44px 40px 40px 60px
+trial | calendar | vi | 100 | 568x160 | CN, 17 thg 8 | 1 lines to 87 | switch 92-132 | actions 132 | lines under the switch 0 | lines under the actions 0 | scrolls 112 | rows 48px 44px 40px 0px 60px
+trial | input | en | 100 | 871x361 | Sun, Aug 17 | 1 lines to 87 | switch 92-132 | actions 132 | lines under the switch 0 | lines under the actions 0 | scrolls 0 | rows 48px 44px 40px 0px 60px
+trial | input | en | 100 | 600x400 | Sun, Aug 17 | 1 lines to 87 | switch 92-132 | actions 132 | lines under the switch 0 | lines under the actions 0 | scrolls 0 | rows 48px 44px 40px 0px 60px
+trial | input | en | 100 | 560x280 | Sun, Aug 17 | 1 lines to 87 | switch 92-132 | actions 132 | lines under the switch 0 | lines under the actions 0 | scrolls 0 | rows 48px 44px 40px 0px 60px
+trial | input | en | 100 | 568x232 | Sun, Aug 17 | 1 lines to 87 | switch 92-132 | actions 132 | lines under the switch 0 | lines under the actions 0 | scrolls 0 | rows 48px 44px 40px 0px 60px
+trial | input | en | 100 | 568x160 | Sun, Aug 17 | 1 lines to 87 | switch 92-132 | actions 132 | lines under the switch 0 | lines under the actions 0 | scrolls 32 | rows 48px 44px 40px 0px 60px
+trial | input | pt | 100 | 871x361 | dom., 17 de ago. | 2 lines to 127 | switch 132-172 | actions 172 | lines under the switch 0 | lines under the actions 0 | scrolls 0 | rows 48px 84px 40px 0px 60px
+trial | input | pt | 100 | 600x400 | dom., 17 de ago. | 2 lines to 127 | switch 132-172 | actions 172 | lines under the switch 0 | lines under the actions 0 | scrolls 0 | rows 48px 84px 40px 0px 60px
+trial | input | pt | 100 | 560x280 | dom., 17 de ago. | 2 lines to 127 | switch 132-172 | actions 172 | lines under the switch 0 | lines under the actions 0 | scrolls 0 | rows 48px 84px 40px 0px 60px
+trial | input | pt | 100 | 568x232 | dom., 17 de ago. | 2 lines to 127 | switch 132-172 | actions 172 | lines under the switch 0 | lines under the actions 0 | scrolls 0 | rows 48px 84px 40px 0px 60px
+trial | input | pt | 100 | 568x160 | dom., 17 de ago. | 2 lines to 127 | switch 132-172 | actions 172 | lines under the switch 0 | lines under the actions 0 | scrolls 72 | rows 48px 84px 40px 0px 60px
+trial | input | vi | 100 | 871x361 | CN, 17 thg 8 | 1 lines to 87 | switch 92-132 | actions 132 | lines under the switch 0 | lines under the actions 0 | scrolls 0 | rows 48px 44px 40px 0px 60px
+trial | input | vi | 100 | 600x400 | CN, 17 thg 8 | 1 lines to 87 | switch 92-132 | actions 132 | lines under the switch 0 | lines under the actions 0 | scrolls 0 | rows 48px 44px 40px 0px 60px
+trial | input | vi | 100 | 560x280 | CN, 17 thg 8 | 1 lines to 87 | switch 92-132 | actions 132 | lines under the switch 0 | lines under the actions 0 | scrolls 0 | rows 48px 44px 40px 0px 60px
+trial | input | vi | 100 | 568x232 | CN, 17 thg 8 | 1 lines to 87 | switch 92-132 | actions 132 | lines under the switch 0 | lines under the actions 0 | scrolls 0 | rows 48px 44px 40px 0px 60px
+trial | input | vi | 100 | 568x160 | CN, 17 thg 8 | 1 lines to 87 | switch 92-132 | actions 132 | lines under the switch 0 | lines under the actions 0 | scrolls 32 | rows 48px 44px 40px 0px 60px
+
+##### webkit, 100% #####
+built | calendar | en | 100 | 871x361 | Sun, Aug 17 | 1 lines to 87 | switch 92-132 | actions 293 | lines under the switch 0 | lines under the actions 0 | scrolls 0 | rows 48px 44px 40px 161px 60px
+built | calendar | en | 100 | 600x400 | Sun, Aug 17 | 1 lines to 87 | switch 92-132 | actions 324 | lines under the switch 0 | lines under the actions 0 | scrolls 0 | rows 48px 44px 40px 192px 60px
+built | calendar | en | 100 | 560x280 | Sun, Aug 17 | 1 lines to 87 | switch 92-132 | actions 212 | lines under the switch 0 | lines under the actions 0 | scrolls 0 | rows 48px 44px 40px 80px 60px
+built | calendar | en | 100 | 568x232 | Sun, Aug 17 | 1 lines to 87 | switch 92-132 | actions 172 | lines under the switch 0 | lines under the actions 0 | scrolls 40 | rows 48px 44px 40px 40px 60px
+built | calendar | en | 100 | 568x160 | Sun, Aug 17 | 1 lines to 87 | switch 60-100 | actions 100 | lines under the switch 1 | lines under the actions 0 | scrolls 112 | rows 48px 12px 40px 0px 60px
+built | calendar | pt | 100 | 871x361 | dom., 17 de ago. | 2 lines to 127 | switch 132-172 | actions 293 | lines under the switch 0 | lines under the actions 0 | scrolls 0 | rows 48px 84px 40px 121px 60px
+built | calendar | pt | 100 | 600x400 | dom., 17 de ago. | 2 lines to 127 | switch 132-172 | actions 324 | lines under the switch 0 | lines under the actions 0 | scrolls 0 | rows 48px 84px 40px 152px 60px
+built | calendar | pt | 100 | 560x280 | dom., 17 de ago. | 2 lines to 127 | switch 132-172 | actions 212 | lines under the switch 0 | lines under the actions 0 | scrolls 0 | rows 48px 84px 40px 40px 60px
+built | calendar | pt | 100 | 568x232 | dom., 17 de ago. | 2 lines to 127 | switch 132-172 | actions 172 | lines under the switch 0 | lines under the actions 0 | scrolls 40 | rows 48px 84px 40px 0px 60px
+built | calendar | pt | 100 | 568x160 | dom., 17 de ago. | 2 lines to 127 | switch 60-100 | actions 100 | lines under the switch 2 | lines under the actions 1 | scrolls 112 | rows 48px 12px 40px 0px 60px
+built | calendar | vi | 100 | 871x361 | CN, 17 thg 8 | 1 lines to 87 | switch 92-132 | actions 293 | lines under the switch 0 | lines under the actions 0 | scrolls 0 | rows 48px 44px 40px 161px 60px
+built | calendar | vi | 100 | 600x400 | CN, 17 thg 8 | 1 lines to 87 | switch 92-132 | actions 324 | lines under the switch 0 | lines under the actions 0 | scrolls 0 | rows 48px 44px 40px 192px 60px
+built | calendar | vi | 100 | 560x280 | CN, 17 thg 8 | 1 lines to 87 | switch 92-132 | actions 212 | lines under the switch 0 | lines under the actions 0 | scrolls 0 | rows 48px 44px 40px 80px 60px
+built | calendar | vi | 100 | 568x232 | CN, 17 thg 8 | 1 lines to 87 | switch 92-132 | actions 172 | lines under the switch 0 | lines under the actions 0 | scrolls 40 | rows 48px 44px 40px 40px 60px
+built | calendar | vi | 100 | 568x160 | CN, 17 thg 8 | 1 lines to 87 | switch 60-100 | actions 100 | lines under the switch 1 | lines under the actions 0 | scrolls 112 | rows 48px 12px 40px 0px 60px
+built | input | en | 100 | 871x361 | Sun, Aug 17 | 1 lines to 87 | switch 92-132 | actions 132 | lines under the switch 0 | lines under the actions 0 | scrolls 0 | rows 48px 44px 40px 0px 60px
+built | input | en | 100 | 600x400 | Sun, Aug 17 | 1 lines to 87 | switch 92-132 | actions 132 | lines under the switch 0 | lines under the actions 0 | scrolls 0 | rows 48px 44px 40px 0px 60px
+built | input | en | 100 | 560x280 | Sun, Aug 17 | 1 lines to 87 | switch 92-132 | actions 132 | lines under the switch 0 | lines under the actions 0 | scrolls 0 | rows 48px 44px 40px 0px 60px
+built | input | en | 100 | 568x232 | Sun, Aug 17 | 1 lines to 87 | switch 92-132 | actions 132 | lines under the switch 0 | lines under the actions 0 | scrolls 0 | rows 48px 44px 40px 0px 60px
+built | input | en | 100 | 568x160 | Sun, Aug 17 | 1 lines to 87 | switch 60-100 | actions 100 | lines under the switch 1 | lines under the actions 0 | scrolls 0 | rows 48px 12px 40px 0px 60px
+built | input | pt | 100 | 871x361 | dom., 17 de ago. | 2 lines to 127 | switch 132-172 | actions 172 | lines under the switch 0 | lines under the actions 0 | scrolls 0 | rows 48px 84px 40px 0px 60px
+built | input | pt | 100 | 600x400 | dom., 17 de ago. | 2 lines to 127 | switch 132-172 | actions 172 | lines under the switch 0 | lines under the actions 0 | scrolls 0 | rows 48px 84px 40px 0px 60px
+built | input | pt | 100 | 560x280 | dom., 17 de ago. | 2 lines to 127 | switch 132-172 | actions 172 | lines under the switch 0 | lines under the actions 0 | scrolls 0 | rows 48px 84px 40px 0px 60px
+built | input | pt | 100 | 568x232 | dom., 17 de ago. | 2 lines to 127 | switch 132-172 | actions 172 | lines under the switch 0 | lines under the actions 0 | scrolls 0 | rows 48px 84px 40px 0px 60px
+built | input | pt | 100 | 568x160 | dom., 17 de ago. | 2 lines to 127 | switch 60-100 | actions 100 | lines under the switch 2 | lines under the actions 1 | scrolls 0 | rows 48px 12px 40px 0px 60px
+built | input | vi | 100 | 871x361 | CN, 17 thg 8 | 1 lines to 87 | switch 92-132 | actions 132 | lines under the switch 0 | lines under the actions 0 | scrolls 0 | rows 48px 44px 40px 0px 60px
+built | input | vi | 100 | 600x400 | CN, 17 thg 8 | 1 lines to 87 | switch 92-132 | actions 132 | lines under the switch 0 | lines under the actions 0 | scrolls 0 | rows 48px 44px 40px 0px 60px
+built | input | vi | 100 | 560x280 | CN, 17 thg 8 | 1 lines to 87 | switch 92-132 | actions 132 | lines under the switch 0 | lines under the actions 0 | scrolls 0 | rows 48px 44px 40px 0px 60px
+built | input | vi | 100 | 568x232 | CN, 17 thg 8 | 1 lines to 87 | switch 92-132 | actions 132 | lines under the switch 0 | lines under the actions 0 | scrolls 0 | rows 48px 44px 40px 0px 60px
+built | input | vi | 100 | 568x160 | CN, 17 thg 8 | 1 lines to 87 | switch 60-100 | actions 100 | lines under the switch 1 | lines under the actions 0 | scrolls 0 | rows 48px 12px 40px 0px 60px
+trial | calendar | en | 100 | 871x361 | Sun, Aug 17 | 1 lines to 87 | switch 92-132 | actions 293 | lines under the switch 0 | lines under the actions 0 | scrolls 0 | rows 48px 44px 40px 161px 60px
+trial | calendar | en | 100 | 600x400 | Sun, Aug 17 | 1 lines to 87 | switch 92-132 | actions 324 | lines under the switch 0 | lines under the actions 0 | scrolls 0 | rows 48px 44px 40px 192px 60px
+trial | calendar | en | 100 | 560x280 | Sun, Aug 17 | 1 lines to 87 | switch 92-132 | actions 212 | lines under the switch 0 | lines under the actions 0 | scrolls 0 | rows 48px 44px 40px 80px 60px
+trial | calendar | en | 100 | 568x232 | Sun, Aug 17 | 1 lines to 87 | switch 92-132 | actions 172 | lines under the switch 0 | lines under the actions 0 | scrolls 40 | rows 48px 44px 40px 40px 60px
+trial | calendar | en | 100 | 568x160 | Sun, Aug 17 | 1 lines to 87 | switch 92-132 | actions 132 | lines under the switch 0 | lines under the actions 0 | scrolls 112 | rows 48px 44px 40px 0px 60px
+trial | calendar | pt | 100 | 871x361 | dom., 17 de ago. | 2 lines to 127 | switch 132-172 | actions 293 | lines under the switch 0 | lines under the actions 0 | scrolls 0 | rows 48px 84px 40px 121px 60px
+trial | calendar | pt | 100 | 600x400 | dom., 17 de ago. | 2 lines to 127 | switch 132-172 | actions 324 | lines under the switch 0 | lines under the actions 0 | scrolls 0 | rows 48px 84px 40px 152px 60px
+trial | calendar | pt | 100 | 560x280 | dom., 17 de ago. | 2 lines to 127 | switch 132-172 | actions 212 | lines under the switch 0 | lines under the actions 0 | scrolls 0 | rows 48px 84px 40px 40px 60px
+trial | calendar | pt | 100 | 568x232 | dom., 17 de ago. | 2 lines to 127 | switch 132-172 | actions 172 | lines under the switch 0 | lines under the actions 0 | scrolls 40 | rows 48px 84px 40px 0px 60px
+trial | calendar | pt | 100 | 568x160 | dom., 17 de ago. | 2 lines to 127 | switch 132-172 | actions 172 | lines under the switch 0 | lines under the actions 0 | scrolls 112 | rows 48px 84px 40px 0px 60px
+trial | calendar | vi | 100 | 871x361 | CN, 17 thg 8 | 1 lines to 87 | switch 92-132 | actions 293 | lines under the switch 0 | lines under the actions 0 | scrolls 0 | rows 48px 44px 40px 161px 60px
+trial | calendar | vi | 100 | 600x400 | CN, 17 thg 8 | 1 lines to 87 | switch 92-132 | actions 324 | lines under the switch 0 | lines under the actions 0 | scrolls 0 | rows 48px 44px 40px 192px 60px
+trial | calendar | vi | 100 | 560x280 | CN, 17 thg 8 | 1 lines to 87 | switch 92-132 | actions 212 | lines under the switch 0 | lines under the actions 0 | scrolls 0 | rows 48px 44px 40px 80px 60px
+trial | calendar | vi | 100 | 568x232 | CN, 17 thg 8 | 1 lines to 87 | switch 92-132 | actions 172 | lines under the switch 0 | lines under the actions 0 | scrolls 40 | rows 48px 44px 40px 40px 60px
+trial | calendar | vi | 100 | 568x160 | CN, 17 thg 8 | 1 lines to 87 | switch 92-132 | actions 132 | lines under the switch 0 | lines under the actions 0 | scrolls 112 | rows 48px 44px 40px 0px 60px
+trial | input | en | 100 | 871x361 | Sun, Aug 17 | 1 lines to 87 | switch 92-132 | actions 132 | lines under the switch 0 | lines under the actions 0 | scrolls 0 | rows 48px 44px 40px 0px 60px
+trial | input | en | 100 | 600x400 | Sun, Aug 17 | 1 lines to 87 | switch 92-132 | actions 132 | lines under the switch 0 | lines under the actions 0 | scrolls 0 | rows 48px 44px 40px 0px 60px
+trial | input | en | 100 | 560x280 | Sun, Aug 17 | 1 lines to 87 | switch 92-132 | actions 132 | lines under the switch 0 | lines under the actions 0 | scrolls 0 | rows 48px 44px 40px 0px 60px
+trial | input | en | 100 | 568x232 | Sun, Aug 17 | 1 lines to 87 | switch 92-132 | actions 132 | lines under the switch 0 | lines under the actions 0 | scrolls 0 | rows 48px 44px 40px 0px 60px
+trial | input | en | 100 | 568x160 | Sun, Aug 17 | 1 lines to 87 | switch 92-132 | actions 132 | lines under the switch 0 | lines under the actions 0 | scrolls 32 | rows 48px 44px 40px 0px 60px
+trial | input | pt | 100 | 871x361 | dom., 17 de ago. | 2 lines to 127 | switch 132-172 | actions 172 | lines under the switch 0 | lines under the actions 0 | scrolls 0 | rows 48px 84px 40px 0px 60px
+trial | input | pt | 100 | 600x400 | dom., 17 de ago. | 2 lines to 127 | switch 132-172 | actions 172 | lines under the switch 0 | lines under the actions 0 | scrolls 0 | rows 48px 84px 40px 0px 60px
+trial | input | pt | 100 | 560x280 | dom., 17 de ago. | 2 lines to 127 | switch 132-172 | actions 172 | lines under the switch 0 | lines under the actions 0 | scrolls 0 | rows 48px 84px 40px 0px 60px
+trial | input | pt | 100 | 568x232 | dom., 17 de ago. | 2 lines to 127 | switch 132-172 | actions 172 | lines under the switch 0 | lines under the actions 0 | scrolls 0 | rows 48px 84px 40px 0px 60px
+trial | input | pt | 100 | 568x160 | dom., 17 de ago. | 2 lines to 127 | switch 132-172 | actions 172 | lines under the switch 0 | lines under the actions 0 | scrolls 72 | rows 48px 84px 40px 0px 60px
+trial | input | vi | 100 | 871x361 | CN, 17 thg 8 | 1 lines to 87 | switch 92-132 | actions 132 | lines under the switch 0 | lines under the actions 0 | scrolls 0 | rows 48px 44px 40px 0px 60px
+trial | input | vi | 100 | 600x400 | CN, 17 thg 8 | 1 lines to 87 | switch 92-132 | actions 132 | lines under the switch 0 | lines under the actions 0 | scrolls 0 | rows 48px 44px 40px 0px 60px
+trial | input | vi | 100 | 560x280 | CN, 17 thg 8 | 1 lines to 87 | switch 92-132 | actions 132 | lines under the switch 0 | lines under the actions 0 | scrolls 0 | rows 48px 44px 40px 0px 60px
+trial | input | vi | 100 | 568x232 | CN, 17 thg 8 | 1 lines to 87 | switch 92-132 | actions 132 | lines under the switch 0 | lines under the actions 0 | scrolls 0 | rows 48px 44px 40px 0px 60px
+trial | input | vi | 100 | 568x160 | CN, 17 thg 8 | 1 lines to 87 | switch 92-132 | actions 132 | lines under the switch 0 | lines under the actions 0 | scrolls 32 | rows 48px 44px 40px 0px 60px
