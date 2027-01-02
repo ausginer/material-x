@@ -1,0 +1,124 @@
+Read by the architect on 2027-01-02, on a build of 56a1ad94c with injected styles (probes/proof-chart-and-table.ts.txt).
+"gap" is the space between the two nearest names of the size chart in one line. "past chart" is how far a name ends past the chart's own edge, where the padding starts.
+"chart" and "table" are the largest difference of an edge from main's layout, in px. In the table, each row has c = px of the name under the badge, n = lines of the name, s = lines of "Source".
+The trial: the names of the chart have no margin and no padding, and under 840px a row of the table wraps, so a badge that doesn't fit beside the name is under it.
+
+chromium own 240 | base gap -4.2 | branch chart 232.00 (chart li.), table 168.00 (table tr.) gap 9.8 | trial chart 232.00 (chart li.), table 228.00 (table span.label) gap 11.0 checkbox|slider, past chart -4.2, 3 cols, wide 0, table c0 n1 s1 below / c0 n1 s1 below / c0 n1 s1 below / c0 n1 s1
+chromium own 280 | base gap 5.8 | branch chart 0.81 (chart li.), table 0.00 gap 6.1 | trial chart 232.00 (chart li.), table 228.00 (table span.label) gap 23.1 checkbox|slider, past chart -10.9, 3 cols, wide 0, table c0 n1 s1 below / c0 n1 s1 / c0 n1 s1 below / c0 n1 s1
+chromium own 300 | base gap 10.8 | branch chart 0.00, table 0.00 gap 10.8 | trial chart 3.81 (chart li.), table 0.00 gap 12.1 switch|checkbox, past chart 0.0, 4 cols, wide 0, table c0 n1 s1 / c0 n1 s1 / c0 n1 s1 / c0 n1 s1
+chromium own 320 | base gap 15.8 | branch chart 0.00, table 0.00 gap 15.8 | trial chart 0.00, table 0.00 gap 15.8 switch|checkbox, past chart -0.6, 4 cols, wide 0, table c0 n1 s1 / c0 n1 s1 / c0 n1 s1 / c0 n1 s1
+chromium own 360 | base gap 25.8 | branch chart 0.00, table 0.00 gap 25.8 | trial chart 0.00, table 0.00 gap 25.8 switch|checkbox, past chart -5.6, 4 cols, wide 0, table c0 n1 s1 / c0 n1 s1 / c0 n1 s1 / c0 n1 s1
+chromium own 599 | base gap 75.6 | branch chart 0.00, table 0.00 gap 75.6 | trial chart 0.00, table 0.00 gap 75.6 icon-button|switch, past chart -35.5, 4 cols, wide 0, table c0 n1 s1 / c0 n1 s1 / c0 n1 s1 / c0 n1 s1
+chromium own 840 | base gap 21.8 | branch chart 0.00, table 0.00 gap 21.8 | trial chart 0.00, table 0.00 gap 21.8 switch|checkbox, past chart -3.6, 4 cols, wide 0, table c0 n2 s1 / c0 n1 s1 / c0 n1 s1 / c0 n1 s1
+chromium own 1199 | base gap 58.9 | branch chart 0.00, table 0.00 gap 58.9 | trial chart 0.00, table 0.00 gap 58.9 button|icon-button, past chart -27.1, 4 cols, wide 0, table c0 n1 s1 / c0 n1 s1 / c0 n1 s1 / c0 n1 s1
+chromium own 1200 | base gap 11.3 | branch chart 0.00, table 0.00 gap 11.3 | trial chart 1.84 (chart li.), table 0.00 gap 12.8 switch|checkbox, past chart -11.4, 8 cols, wide 0, table c0 n1 s1 / c0 n1 s1 / c0 n1 s1 / c0 n1 s1
+chromium own 1224 | base gap 12.9 | branch chart 0.02, table 0.00 gap 12.9 | trial chart 0.95 (chart li.), table 0.00 gap 13.6 checkbox|slider, past chart -12.3, 8 cols, wide 0, table c0 n1 s1 / c0 n1 s1 / c0 n1 s1 / c0 n1 s1
+chromium own 1240 | base gap 14.0 | branch chart 0.02, table 0.00 gap 14.0 | trial chart 0.36 (chart li.), table 0.00 gap 14.3 switch|checkbox, past chart -12.8, 8 cols, wide 0, table c0 n1 s1 / c0 n1 s1 / c0 n1 s1 / c0 n1 s1
+chromium own 1248 | base gap 14.5 | branch chart 0.02, table 0.00 gap 14.5 | trial chart 0.05, table 0.00 gap 14.5 switch|checkbox, past chart -13.2, 8 cols, wide 0, table c0 n1 s1 / c0 n1 s1 / c0 n1 s1 / c0 n1 s1
+chromium own 1440 | base gap 15.5 | branch chart 0.02, table 0.00 gap 15.5 | trial chart 0.02, table 0.00 gap 15.5 switch|checkbox, past chart -13.7, 8 cols, wide 0, table c0 n1 s1 / c0 n1 s1 / c0 n1 s1 / c0 n1 s1
+text 130 320 branch gap 22.7 checkbox|slider, past chart -11.6, 3 cols, wide 0, table c2 n2 s1 / c0 n1 s1 / c0 n2 s1 / c0 n1 s1
+text 130 320 trial gap 22.7 checkbox|slider, past chart -11.6, 3 cols, wide 0, table c0 n1 s1 below / c0 n1 s1 / c0 n1 s1 below / c0 n1 s1
+text 130 340 branch gap 7.5 switch|checkbox, past chart 4.0, 4 cols, wide 0, table c0 n2 s1 / c0 n1 s1 / c0 n2 s1 / c0 n1 s1
+text 130 340 trial gap 29.3 checkbox|slider, past chart -15.0, 3 cols, wide 0, table c0 n1 s1 below / c0 n1 s1 / c0 n1 s1 below / c0 n1 s1
+text 130 360 branch gap 12.0 switch|checkbox, past chart 2.3, 4 cols, wide 0, table c0 n1 s1 / c0 n1 s1 / c0 n1 s1 / c0 n1 s1
+text 130 360 trial gap 13.5 switch|checkbox, past chart 0.0, 4 cols, wide 0, table c0 n1 s1 / c0 n1 s1 / c0 n1 s1 / c0 n1 s1
+text 130 390 branch gap 19.5 switch|checkbox, past chart -1.5, 4 cols, wide 0, table c0 n1 s1 / c0 n1 s1 / c0 n1 s1 / c0 n1 s1
+text 130 390 trial gap 19.5 switch|checkbox, past chart -1.5, 4 cols, wide 0, table c0 n1 s1 / c0 n1 s1 / c0 n1 s1 / c0 n1 s1
+text 130 412 branch gap 25.0 switch|checkbox, past chart -4.2, 4 cols, wide 0, table c0 n1 s1 / c0 n1 s1 / c0 n1 s1 / c0 n1 s1
+text 130 412 trial gap 25.0 switch|checkbox, past chart -4.2, 4 cols, wide 0, table c0 n1 s1 / c0 n1 s1 / c0 n1 s1 / c0 n1 s1
+text 130 600 branch gap 31.1 icon-button|switch, past chart -13.7, 4 cols, wide 0, table c0 n1 s1 / c0 n1 s1 / c0 n1 s1 / c0 n1 s1
+text 130 600 trial gap 31.1 icon-button|switch, past chart -13.7, 4 cols, wide 0, table c0 n1 s1 / c0 n1 s1 / c0 n1 s1 / c0 n1 s1
+text 130 700 branch gap 56.1 icon-button|switch, past chart -26.2, 4 cols, wide 0, table c0 n1 s1 / c0 n1 s1 / c0 n1 s1 / c0 n1 s1
+text 130 700 trial gap 56.1 icon-button|switch, past chart -26.2, 4 cols, wide 0, table c0 n1 s1 / c0 n1 s1 / c0 n1 s1 / c0 n1 s1
+text 130 839 branch gap 90.9 icon-button|switch, past chart -43.6, 4 cols, wide 0, table c0 n1 s1 / c0 n1 s1 / c0 n1 s1 / c0 n1 s1
+text 130 839 trial gap 90.9 icon-button|switch, past chart -43.6, 4 cols, wide 0, table c0 n1 s1 / c0 n1 s1 / c0 n1 s1 / c0 n1 s1
+text 130 840 branch gap 8.2 switch|checkbox, past chart 4.0, 4 cols, wide 0, table c0 n2 s1 / c0 n1 s1 / c0 n2 s1 / c0 n1 s1
+text 130 840 trial gap 30.7 checkbox|slider, past chart -15.6, 3 cols, wide 0, table c0 n2 s1 / c0 n1 s1 / c0 n2 s1 / c0 n1 s1
+text 130 1000 branch gap 29.0 switch|checkbox, past chart -6.2, 4 cols, wide 0, table c0 n2 s1 / c0 n1 s1 / c0 n1 s1 / c0 n1 s1
+text 130 1000 trial gap 29.0 switch|checkbox, past chart -6.2, 4 cols, wide 0, table c0 n2 s1 / c0 n1 s1 / c0 n1 s1 / c0 n1 s1
+text 130 1200 branch gap 7.0 switch|checkbox, past chart -7.2, 7 cols, wide 0, table c0 n1 s1 / c0 n1 s1 / c0 n1 s1 / c0 n1 s1
+text 130 1200 trial gap 10.3 checkbox|slider, past chart -6.6, 7 cols, wide 0, table c0 n1 s1 / c0 n1 s1 / c0 n1 s1 / c0 n1 s1
+text 130 1280 branch gap 4.7 switch|checkbox, past chart -9.3, 8 cols, wide 0, table c0 n1 s1 / c0 n1 s1 / c0 n1 s1 / c0 n1 s1
+text 130 1280 trial gap 13.1 switch|checkbox, past chart -9.4, 7 cols, wide 0, table c0 n1 s1 / c0 n1 s1 / c0 n1 s1 / c0 n1 s1
+text 150 320 branch gap 13.3 checkbox|slider, past chart -7.6, 3 cols, wide 0, table c43 n2 s1 / c0 n1 s1 / c6 n2 s1 / c0 n1 s1
+text 150 320 trial gap 14.5 checkbox|slider, past chart -7.6, 3 cols, wide 0, table c0 n1 s1 below / c0 n1 s1 below / c0 n1 s1 below / c0 n1 s1
+text 150 340 branch gap 20.0 checkbox|slider, past chart -11.0, 3 cols, wide 0, table c23 n2 s1 / c0 n1 s1 / c0 n2 s1 / c0 n1 s1
+text 150 340 trial gap 20.0 checkbox|slider, past chart -11.0, 3 cols, wide 0, table c0 n1 s1 below / c0 n1 s1 / c0 n1 s1 below / c0 n1 s1
+text 150 360 branch gap 26.7 checkbox|slider, past chart -14.3, 3 cols, wide 0, table c3 n2 s1 / c0 n1 s1 / c0 n2 s1 / c0 n1 s1
+text 150 360 trial gap 26.7 checkbox|slider, past chart -14.3, 3 cols, wide 0, table c0 n1 s1 below / c0 n1 s1 / c0 n1 s1 below / c0 n1 s1
+text 150 390 branch gap 10.2 switch|checkbox, past chart 3.9, 4 cols, wide 0, table c0 n2 s1 / c0 n1 s1 / c0 n2 s1 / c0 n1 s1
+text 150 390 trial gap 36.7 checkbox|slider, past chart -19.3, 3 cols, wide 0, table c0 n1 s1 below / c0 n1 s1 / c0 n1 s1 below / c0 n1 s1
+text 150 412 branch gap 15.7 switch|checkbox, past chart 1.1, 4 cols, wide 0, table c0 n1 s1 / c0 n1 s1 / c0 n1 s1 / c0 n1 s1
+text 150 412 trial gap 16.4 switch|checkbox, past chart 0.0, 4 cols, wide 0, table c0 n1 s1 / c0 n1 s1 / c0 n1 s1 / c0 n1 s1
+text 150 600 branch gap 34.7 switch|checkbox, past chart -8.4, 4 cols, wide 0, table c0 n1 s1 / c0 n1 s1 / c0 n1 s1 / c0 n1 s1
+text 150 600 trial gap 34.7 switch|checkbox, past chart -8.4, 4 cols, wide 0, table c0 n1 s1 / c0 n1 s1 / c0 n1 s1 / c0 n1 s1
+text 150 700 branch gap 44.8 button|icon-button, past chart -20.9, 4 cols, wide 0, table c0 n1 s1 / c0 n1 s1 / c0 n1 s1 / c0 n1 s1
+text 150 700 trial gap 44.8 button|icon-button, past chart -20.9, 4 cols, wide 0, table c0 n1 s1 / c0 n1 s1 / c0 n1 s1 / c0 n1 s1
+text 150 839 branch gap 79.6 button|icon-button, past chart -38.3, 4 cols, wide 0, table c0 n1 s1 / c0 n1 s1 / c0 n1 s1 / c0 n1 s1
+text 150 839 trial gap 79.6 button|icon-button, past chart -38.3, 4 cols, wide 0, table c0 n1 s1 / c0 n1 s1 / c0 n1 s1 / c0 n1 s1
+text 150 840 branch gap 21.3 checkbox|slider, past chart -11.6, 3 cols, wide 0, table c0 n2 s1 / c0 n1 s1 / c0 n2 s1 / c0 n1 s1
+text 150 840 trial gap 21.3 checkbox|slider, past chart -11.6, 3 cols, wide 0, table c0 n2 s1 / c0 n1 s1 / c0 n2 s1 / c0 n1 s1
+text 150 1000 branch gap 19.6 switch|checkbox, past chart -0.9, 4 cols, wide 0, table c0 n2 s1 / c0 n1 s1 / c0 n2 s1 / c0 n1 s1
+text 150 1000 trial gap 19.6 switch|checkbox, past chart -0.9, 4 cols, wide 0, table c0 n2 s1 / c0 n1 s1 / c0 n2 s1 / c0 n1 s1
+text 150 1200 branch gap 2.1 switch|checkbox, past chart -3.0, 7 cols, wide 0, table c0 n1 s1 / c0 n1 s1 / c0 n1 s1 / c0 n1 s1
+text 150 1200 trial gap 11.6 switch|checkbox, past chart -13.5, 6 cols, wide 0, table c0 n1 s1 / c0 n1 s1 / c0 n1 s1 / c0 n1 s1
+text 150 1280 branch gap 4.9 switch|checkbox, past chart -5.8, 7 cols, wide 0, table c0 n1 s1 / c0 n1 s1 / c0 n1 s1 / c0 n1 s1
+text 150 1280 trial gap 8.2 checkbox|slider, past chart -5.2, 7 cols, wide 0, table c0 n1 s1 / c0 n1 s1 / c0 n1 s1 / c0 n1 s1
+text 200 320 branch gap 0.0 checkbox|slider, past chart 2.3, 3 cols, wide 0, table c144 n2 s1 / c60 n1 s1 / c94 n2 s2 / c11 n1 s1
+text 200 320 trial gap 17.8 slider|menu, past chart -3.2, 2 cols, wide 0, table c0 n2 s1 below / c0 n1 s1 below / c0 n1 s1 below / c0 n1 s1 below
+text 200 340 branch gap 1.0 checkbox|slider, past chart -1.1, 3 cols, wide 0, table c124 n2 s1 / c40 n1 s1 / c74 n2 s2 / c0 n1 s1
+text 200 340 trial gap 8.0 checkbox|slider, past chart -1.1, 3 cols, wide 0, table c0 n1 s1 below / c0 n1 s1 below / c0 n1 s1 below / c0 n1 s1 below
+text 200 360 branch gap 6.0 checkbox|slider, past chart -4.4, 3 cols, wide 0, table c104 n2 s1 / c20 n1 s1 / c54 n2 s1 / c0 n1 s1
+text 200 360 trial gap 8.0 checkbox|slider, past chart -4.4, 3 cols, wide 0, table c0 n1 s1 below / c0 n1 s1 below / c0 n1 s1 below / c0 n1 s1
+text 200 390 branch gap 13.6 checkbox|slider, past chart -9.4, 3 cols, wide 0, table c74 n2 s1 / c0 n1 s1 / c24 n2 s1 / c0 n1 s1
+text 200 390 trial gap 15.5 checkbox|slider, past chart -9.4, 3 cols, wide 0, table c0 n1 s1 below / c0 n1 s1 below / c0 n1 s1 below / c0 n1 s1
+text 200 412 branch gap 20.9 checkbox|slider, past chart -13.1, 3 cols, wide 0, table c52 n2 s1 / c0 n1 s1 / c2 n2 s1 / c0 n1 s1
+text 200 412 trial gap 21.0 checkbox|slider, past chart -13.1, 3 cols, wide 0, table c0 n1 s1 below / c0 n1 s1 / c0 n1 s1 below / c0 n1 s1
+text 200 600 branch gap 12.1 switch|checkbox, past chart 4.0, 4 cols, wide 0, table c0 n2 s1 / c0 n1 s1 / c0 n2 s1 / c0 n1 s1
+text 200 600 trial gap 46.2 checkbox|slider, past chart -25.7, 3 cols, wide 0, table c0 n1 s1 below / c0 n1 s1 / c0 n1 s1 below / c0 n1 s1
+text 200 700 branch gap 36.6 switch|checkbox, past chart -7.7, 4 cols, wide 0, table c0 n1 s1 / c0 n1 s1 / c0 n1 s1 / c0 n1 s1
+text 200 700 trial gap 36.6 switch|checkbox, past chart -7.7, 4 cols, wide 0, table c0 n1 s1 / c0 n1 s1 / c0 n1 s1 / c0 n1 s1
+text 200 839 branch gap 51.5 button|icon-button, past chart -25.1, 4 cols, wide 0, table c0 n1 s1 / c0 n1 s1 / c0 n1 s1 / c0 n1 s1
+text 200 839 trial gap 51.5 button|icon-button, past chart -25.1, 4 cols, wide 0, table c0 n1 s1 / c0 n1 s1 / c0 n1 s1 / c0 n1 s1
+text 200 840 branch gap 2.0 checkbox|slider, past chart -1.7, 3 cols, wide 0, table c0 n2 s1 / c0 n1 s1 / c0 n2 s1 / c0 n1 s1
+text 200 840 trial gap 8.0 checkbox|slider, past chart -1.7, 3 cols, wide 0, table c0 n2 s1 / c0 n1 s1 / c0 n2 s1 / c0 n1 s1
+text 200 1000 branch gap 26.2 checkbox|slider, past chart -15.7, 3 cols, wide 0, table c0 n2 s1 / c0 n1 s1 / c0 n2 s1 / c0 n1 s1
+text 200 1000 trial gap 26.2 checkbox|slider, past chart -15.7, 3 cols, wide 0, table c0 n2 s1 / c0 n1 s1 / c0 n2 s1 / c0 n1 s1
+text 200 1200 branch gap 4.8 checkbox|slider, past chart -0.8, 5 cols, wide 0, table c0 n2 s1 / c0 n1 s1 / c0 n2 s1 / c0 n1 s1
+text 200 1200 trial gap 22.7 switch|checkbox, past chart -0.8, 4 cols, wide 0, table c0 n2 s1 / c0 n1 s1 / c0 n2 s1 / c0 n1 s1
+text 200 1280 branch gap 0.0 switch|checkbox, past chart -5.4, 6 cols, wide 0, table c0 n2 s1 / c0 n1 s1 / c0 n2 s1 / c0 n1 s1
+text 200 1280 trial gap 12.0 switch|checkbox, past chart -4.0, 5 cols, wide 0, table c0 n2 s1 / c0 n1 s1 / c0 n2 s1 / c0 n1 s1
+chromium root200 320 gap 15.8 switch|checkbox, past chart -0.6, 4 cols, wide 0, table c0 n1 s1 / c0 n1 s1 / c0 n1 s1 / c0 n1 s1
+chromium root200 412 gap 28.9 icon-button|switch, past chart -12.1, 4 cols, wide 0, table c0 n1 s1 / c0 n1 s1 / c0 n1 s1 / c0 n1 s1
+
+webkit own 240 | base gap -4.2 | branch chart 232.00 (chart li.), table 168.00 (table tr.) gap 11.0 | trial chart 232.00 (chart li.), table 228.00 (table span.label) gap 11.0 checkbox|slider, past chart -4.2, 3 cols, wide 0, table c0 n1 s1 below / c0 n1 s1 below / c0 n1 s1 below / c0 n1 s1
+webkit own 280 | base gap 5.8 | branch chart 232.00 (chart li.), table 200.00 (table tr.) gap 23.1 | trial chart 232.00 (chart li.), table 228.00 (table span.label) gap 23.1 checkbox|slider, past chart -10.9, 3 cols, wide 0, table c0 n1 s1 below / c0 n1 s1 / c0 n1 s1 below / c0 n1 s1
+webkit own 300 | base gap 10.8 | branch chart 3.81 (chart li.), table 0.00 gap 12.1 | trial chart 3.81 (chart li.), table 0.00 gap 12.1 switch|checkbox, past chart -0.0, 4 cols, wide 0, table c0 n1 s1 / c0 n1 s1 / c0 n1 s1 / c0 n1 s1
+webkit own 320 | base gap 15.8 | branch chart 0.00, table 0.00 gap 15.8 | trial chart 0.00, table 0.00 gap 15.8 switch|checkbox, past chart -0.6, 4 cols, wide 0, table c0 n1 s1 / c0 n1 s1 / c0 n1 s1 / c0 n1 s1
+webkit own 360 | base gap 25.8 | branch chart 0.00, table 0.00 gap 25.8 | trial chart 0.00, table 0.00 gap 25.8 switch|checkbox, past chart -5.6, 4 cols, wide 0, table c0 n1 s1 / c0 n1 s1 / c0 n1 s1 / c0 n1 s1
+webkit own 599 | base gap 75.6 | branch chart 0.00, table 0.00 gap 75.6 | trial chart 0.00, table 0.00 gap 75.6 icon-button|switch, past chart -35.5, 4 cols, wide 0, table c0 n1 s1 / c0 n1 s1 / c0 n1 s1 / c0 n1 s1
+webkit own 840 | base gap 21.8 | branch chart 0.00, table 0.00 gap 21.8 | trial chart 0.00, table 0.00 gap 21.8 switch|checkbox, past chart -3.6, 4 cols, wide 0, table c0 n2 s1 / c0 n1 s1 / c0 n1 s1 / c0 n1 s1
+webkit own 1199 | base gap 58.9 | branch chart 0.02, table 0.00 gap 58.9 | trial chart 0.02, table 0.00 gap 58.9 button|icon-button, past chart -27.1, 4 cols, wide 0, table c0 n1 s1 / c0 n1 s1 / c0 n1 s1 / c0 n1 s1
+webkit own 1200 | base gap 11.3 | branch chart 1.86 (chart li.), table 0.00 gap 12.7 | trial chart 1.86 (chart li.), table 0.00 gap 12.7 checkbox|slider, past chart -11.4, 8 cols, wide 0, table c0 n1 s1 / c0 n1 s1 / c0 n1 s1 / c0 n1 s1
+webkit own 1224 | base gap 12.9 | branch chart 0.97 (chart li.), table 0.00 gap 13.6 | trial chart 0.97 (chart li.), table 0.00 gap 13.6 checkbox|slider, past chart -12.3, 8 cols, wide 0, table c0 n1 s1 / c0 n1 s1 / c0 n1 s1 / c0 n1 s1
+webkit own 1240 | base gap 14.0 | branch chart 0.36 (chart li.), table 0.00 gap 14.3 | trial chart 0.36 (chart li.), table 0.00 gap 14.3 switch|checkbox, past chart -12.8, 8 cols, wide 0, table c0 n1 s1 / c0 n1 s1 / c0 n1 s1 / c0 n1 s1
+webkit own 1248 | base gap 14.5 | branch chart 0.06, table 0.00 gap 14.6 | trial chart 0.06, table 0.00 gap 14.6 switch|checkbox, past chart -13.2, 8 cols, wide 0, table c0 n1 s1 / c0 n1 s1 / c0 n1 s1 / c0 n1 s1
+webkit own 1440 | base gap 15.6 | branch chart 0.02, table 0.00 gap 15.6 | trial chart 0.02, table 0.00 gap 15.6 switch|checkbox, past chart -13.7, 8 cols, wide 0, table c0 n1 s1 / c0 n1 s1 / c0 n1 s1 / c0 n1 s1
+webkit root200 320 gap 15.8 switch|checkbox, past chart -0.6, 4 cols, wide 0, table c0 n1 s1 / c0 n1 s1 / c0 n1 s1 / c0 n1 s1
+webkit root200 412 gap 28.9 icon-button|switch, past chart -12.1, 4 cols, wide 0, table c0 n1 s1 / c0 n1 s1 / c0 n1 s1 / c0 n1 s1
+
+firefox own 240 | base gap -4.2 | branch chart 232.00 (chart li.), table 168.00 (table tr.) gap 9.8 | trial chart 232.00 (chart li.), table 204.00 (table span.label) gap 11.0 checkbox|slider, past chart -4.2, 3 cols, wide 0, table c0 n1 s1 below / c0 n1 s1 below / c0 n1 s1 below / c0 n1 s1
+firefox own 280 | base gap 5.8 | branch chart 0.80 (chart li.), table 0.00 gap 6.1 | trial chart 232.00 (chart li.), table 228.00 (table span.label) gap 23.1 checkbox|slider, past chart -10.9, 3 cols, wide 0, table c0 n1 s1 below / c0 n1 s1 / c0 n1 s1 below / c0 n1 s1
+firefox own 300 | base gap 10.8 | branch chart 0.00, table 0.00 gap 10.8 | trial chart 3.80 (chart li.), table 0.00 gap 12.1 switch|checkbox, past chart 0.0, 4 cols, wide 0, table c0 n1 s1 / c0 n1 s1 / c0 n1 s1 / c0 n1 s1
+firefox own 320 | base gap 15.8 | branch chart 0.00, table 0.00 gap 15.8 | trial chart 0.00, table 0.00 gap 15.8 switch|checkbox, past chart -0.6, 4 cols, wide 0, table c0 n1 s1 / c0 n1 s1 / c0 n1 s1 / c0 n1 s1
+firefox own 360 | base gap 25.8 | branch chart 0.00, table 0.00 gap 25.8 | trial chart 0.00, table 0.00 gap 25.8 switch|checkbox, past chart -5.6, 4 cols, wide 0, table c0 n1 s1 / c0 n1 s1 / c0 n1 s1 / c0 n1 s1
+firefox own 599 | base gap 75.6 | branch chart 0.00, table 0.00 gap 75.6 | trial chart 0.00, table 0.00 gap 75.6 icon-button|switch, past chart -35.5, 4 cols, wide 0, table c0 n1 s1 / c0 n1 s1 / c0 n1 s1 / c0 n1 s1
+firefox own 840 | base gap 21.8 | branch chart 0.00, table 0.00 gap 21.8 | trial chart 0.00, table 0.00 gap 21.8 switch|checkbox, past chart -3.6, 4 cols, wide 0, table c0 n2 s1 / c0 n1 s1 / c0 n1 s1 / c0 n1 s1
+firefox own 1199 | base gap 58.9 | branch chart 0.02, table 0.00 gap 58.9 | trial chart 0.02, table 0.00 gap 58.9 button|icon-button, past chart -27.1, 4 cols, wide 0, table c0 n1 s1 / c0 n1 s1 / c0 n1 s1 / c0 n1 s1
+firefox own 1200 | base gap 11.4 | branch chart 0.03, table 0.00 gap 11.4 | trial chart 1.85 (chart li.), table 0.00 gap 12.7 switch|checkbox, past chart -11.4, 8 cols, wide 0, table c0 n1 s1 / c0 n1 s1 / c0 n1 s1 / c0 n1 s1
+firefox own 1224 | base gap 12.9 | branch chart 0.05, table 0.00 gap 12.9 | trial chart 0.92 (chart li.), table 0.00 gap 13.6 switch|checkbox, past chart -12.3, 8 cols, wide 0, table c0 n1 s1 / c0 n1 s1 / c0 n1 s1 / c0 n1 s1
+firefox own 1240 | base gap 14.0 | branch chart 0.05, table 0.00 gap 14.0 | trial chart 0.38 (chart li.), table 0.00 gap 14.2 switch|checkbox, past chart -12.8, 8 cols, wide 0, table c0 n1 s1 / c0 n1 s1 / c0 n1 s1 / c0 n1 s1
+firefox own 1248 | base gap 14.5 | branch chart 0.02, table 0.00 gap 14.5 | trial chart 0.05, table 0.00 gap 14.5 switch|checkbox, past chart -13.1, 8 cols, wide 0, table c0 n1 s1 / c0 n1 s1 / c0 n1 s1 / c0 n1 s1
+firefox own 1440 | base gap 15.6 | branch chart 0.03, table 0.00 gap 15.6 | trial chart 0.03, table 0.00 gap 15.6 switch|checkbox, past chart -13.7, 8 cols, wide 0, table c0 n1 s1 / c0 n1 s1 / c0 n1 s1 / c0 n1 s1
+firefox root200 320 gap 15.8 switch|checkbox, past chart -0.6, 4 cols, wide 0, table c0 n1 s1 / c0 n1 s1 / c0 n1 s1 / c0 n1 s1
+firefox root200 412 gap 28.9 button|icon-button, past chart -12.1, 4 cols, wide 0, table c0 n1 s1 / c0 n1 s1 / c0 n1 s1 / c0 n1 s1

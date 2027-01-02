@@ -106,6 +106,35 @@ The [report](enlarged-text-report.md) departs from #1339 r1 in three places. All
 - **The least width of a tile on Components needs no row.** Without it, a tile goes 8px into the page's padding at 240px, and nothing is cut off or too wide.
 - **ET4 leaves out the icons at 200%** because of #1344. The exception goes once #1344's repair is on `main`.
 
+## Rulings on the feature proof
+
+Of 2027-01-02, on the [proof](../reviews/enlarged-text-1/feature-proof-claude.md) at `56a1ad94c`. `RD-292` and #1339 r4 say what must hold.
+
+| Finding | Ruling |
+| --- | --- |
+| proof-1 | Accepted. Format the file |
+| proof-2 | Accepted for the names of the size chart, and the row must read text. The number _80.5_ and the words of the reasons stay, and property 2 names them |
+| proof-3 | Allowed, in every engine, in windows from 1200 to 1250px |
+| proof-4 | This unit repairs it |
+| proof-5 | No change of a rule or a row. #1339 says why the two pass in Firefox |
+| proof-6 | Accepted. The first comment goes away with the rule that it explains |
+| PC2, the cross-fade | **The unit causes the failure, and a visitor misses the fade.** It blocks, and this unit repairs it |
+
+**proof-2 and proof-3 have one cause and one repair.** The chart's names have a margin of -4px and a padding that gives it back. Chromium and Firefox take the margin off a column's least width, so two names can touch. WebKit doesn't, so there the names stay apart and the chart moves. Without the margin and the padding, the three engines do what WebKit does now: in every case read, two names are at least 8px apart and none goes into the padding, and the chart moves only from 1200px ([readings](checks/proof-chart-and-table.txt)). It is less code, and the wrong comment goes with it.
+
+**proof-4 is this unit's,** although `main` has it. A visitor can't read three of the four packages' names in the cases that the unit is for, and a unit of its own would prove the same page again. In the trial, a row under 840px wraps, so a badge that doesn't fit beside the name is under it. Each name can then be read and _Source_ is whole in every case read, and nothing in the table moves in windows from 300px with the text at its own size, in the three engines.
+
+**PC2: the shared sheet has become a file.** Chromium gives the new page no transition when it reaches that page's first frame before it knows the rule `@view-transition`. That the styles aren't resolved yet at that moment is inferred: a script that reads a layout before the footer also brings the fade back.
+
+- **Astro puts a sheet under 4,096 bytes into each page,** and a larger one into a file. The shared sheet, `chrome.styles.css`, has the fade's rule. It has about 4,010 bytes on `main` and 4,336 on this branch.
+- **The fade is lost where the sheet is a file** ([readings](checks/proof-cross-fade.txt)): after 11 of 30 presses on this branch, and after 0 of 30 with the sheet in the page. On `main`, 0 of 30, and 10 of 30 with the sheet as a file.
+- **The proof's base lost it too, because it isn't `main`.** It has the rule for the titles' size, for witness 9, and its 147 bytes alone take the sheet over the limit.
+- **It isn't the test's doing.** Without Playwright's emulation of the motion preference, 6 of 24 presses lost it.
+- **The required property:** each built page has the fade's rule in its own HTML, whatever the size of a sheet. In the trial, with the rule in a `<style>` in the `<head>`, 0 of 48 presses lost it. A comment there says why it isn't in the sheet.
+- **Rejected: a smaller sheet, or a higher limit for the whole site.** The next unit that adds a rule would lose the fade again, and nobody would know why.
+
+**#1396 and PC2 don't meet.** It changes how a page moves to a place within itself. Its build has the sheet in the page and lost no fade in 64 presses.
+
 ## Work list
 
 **The first part is done:** Home with the picker's controls and the count, Roadmap, the component pages without the previous and next cards, Components and Get started, with the rows ET1 to ET8.
@@ -123,6 +152,20 @@ The [report](enlarged-text-report.md) departs from #1339 r1 in three places. All
 9. The status sentences of `RD-292`, of the decision and of its amendment.
 
 The unit has a feature proof, because scrolling and line breaking are the engines' own. **The owner looks at the built pages before the merge,** the smaller titles, the 404 page and the cards of the four spec pages among them.
+
+**The third part,** after the feature proof, by an implementer in the same pull request:
+
+1. The fade's rule in each page's HTML, with the row of witness 12.
+2. The size chart without the margin and the padding of its names. ET5 reads each line of text of the bands and of the facts card, and the space between two names.
+3. The table of packages, with the row of witness 11.
+4. The comment on the buttons' height in `home.styles.css` names the rule in `chrome.styles.css` that takes the greatest height away.
+5. `just fmt` on `CoverageGlyphs.astro`.
+6. The mutations of witnesses 5, 11 and 12. The reading of witness 9 for Home alone, in the three engines, with 1200, 1224 and 1250px beside its widths.
+7. PC2's rows 20 times in a row in Chromium, and once in WebKit.
+8. The pull request's description, which says that Home's size chart moves by up to 3.5px in windows from 1200 to 1250px, and that a package's badge goes under its name where it doesn't fit beside it.
+9. The status sentence of `RD-292`'s last amendment.
+
+Then the reviewer rechecks the findings and the rulings, and corrects what the proof says of PC2.
 
 ## Not read
 

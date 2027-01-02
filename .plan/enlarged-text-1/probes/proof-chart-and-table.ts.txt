@@ -1,0 +1,45 @@
+// Home's size chart and table of packages: as on main (BASE, by its old rules), as on the branch, and with a trial of the two repairs (TRIAL).
+// Run in packages/site after a build, from a copy of this file there: SITE_ENGINE=<engine> node chart-and-table.ts
+import { serveSite } from './tests/support/serve.ts';
+import { DIST, ENGINE, launchBrowser, openPage, waitForChrome } from './tests/support/site.ts';
+const BASE = `.size-chart{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important} .size-chart li{grid-template-columns:minmax(0,1fr)!important} .size-chart code{margin-inline:0!important;padding-inline:0!important} @media (width>=1200px){.size-chart{grid-template-columns:repeat(8,minmax(0,1fr))!important}}`;
+const TRIAL = `.size-chart code{margin-inline:0!important;padding-inline:0!important} @media (width<840px){.home-packages tbody tr{display:flex!important;flex-wrap:wrap} .home-packages tbody tr th{flex:1 1 auto} .home-packages tbody tr td:nth-of-type(1){order:1;flex:1 0 100%} .home-packages tbody tr td:nth-of-type(3){order:2}}`;
+const server = await serveSite(DIST), browser = await launchBrowser();
+const read = () => {
+  const range = document.createRange();
+  const rects = (n: Node) => { range.selectNodeContents(n); return [...range.getClientRects()]; };
+  const names = [...document.querySelectorAll('.size-chart code')].flatMap((c) => rects(c).map((box) => ({ name: c.textContent!, box })));
+  let gap = Infinity, pair = '';
+  for (const a of names) for (const b of names) if (a.name !== b.name && a.box.left < b.box.left && Math.min(a.box.bottom, b.box.bottom) - Math.max(a.box.top, b.box.top) > 2) { const d = b.box.left - a.box.right; if (d < gap) { gap = d; pair = a.name + '|' + b.name; } }
+  const band = document.querySelector('.home-why')!, end = band.getBoundingClientRect().right - parseFloat(getComputedStyle(band).paddingRight);
+  const over = Math.max(...names.map((n) => n.box.right)) ;
+  const chart = document.querySelector('.size-chart')!.getBoundingClientRect();
+  const lis = [...document.querySelectorAll('.size-chart li')].map((l) => l.getBoundingClientRect());
+  const cols = lis.filter((l) => Math.abs(l.top - lis[0]!.top) < 2).length;
+  const table = [...document.querySelectorAll('.home-packages tbody tr')].map((row) => {
+    const name = rects(row.querySelector('code')!), badge = row.querySelector('.label')!.getBoundingClientRect();
+    const covered = Math.max(0, ...name.map((b) => Math.min(b.bottom, badge.bottom) - Math.max(b.top, badge.top) > 1 ? Math.min(b.right, badge.right) - Math.max(b.left, badge.left) : 0));
+    const link = row.querySelector('.site-link')!;
+    return { covered: Math.round(covered), name: name.length, source: new Set(rects(link).map((b) => b.top)).size, below: badge.top > name.at(-1)!.bottom - 1 };
+  });
+  const places = [...document.querySelectorAll('.size-chart li, .size-bar, .size-chart code, .size-value, .home-packages tr, .home-packages tbody th, .home-packages code, .home-packages .label, .home-packages td:nth-of-type(1), .home-packages .site-link')].filter((e)=>!e.closest('thead')).flatMap((e) => { const isCell = e.matches('th, code, td'); const b = isCell ? rects(e)[0]! : e.getBoundingClientRect(); return [[(e.closest('.size-chart') ? 'chart ' : 'table ') + e.localName + '.' + e.className, b.left, b.top, b.right, b.bottom]]; });
+  return { gap, pair, past: over - chart.right, toPadding: over - end, cols, table, places, wide: document.documentElement.scrollWidth - innerWidth };
+};
+type R = ReturnType<typeof read>;
+const open = async (css: string, phone: boolean, percent: number) => { const page = await openPage(browser, { viewport: { width: 320, height: 800 }, reducedMotion: 'reduce', ...(phone && { isMobile: true, hasTouch: true }) }); await page.goto(server.url + 'material-x/'); await waitForChrome(page); await page.addStyleTag({ content: '/**/' + css + (phone ? 'html{text-size-adjust:' + percent + '% !important}' : '') }); return page; };
+const sum = (r: R) => 'gap ' + r.gap.toFixed(1) + ' ' + r.pair + ', past chart ' + r.past.toFixed(1) + ', ' + r.cols + ' cols, wide ' + r.wide + ', table ' + r.table.map((t) => 'c' + t.covered + ' n' + t.name + ' s' + t.source + (t.below ? ' below' : '')).join(' / ');
+// own size
+{
+  const pages = [await open(BASE, false, 100), await open('', false, 100), await open(TRIAL, false, 100)];
+  for (const width of [240, 264, 280, 300, 320, 340, 360, 412, 599, 600, 700, 839, 840, 1000, 1199, 1200, 1208, 1216, 1224, 1232, 1240, 1248, 1264, 1440]) {
+    const rs: R[] = []; for (const p of pages) { await p.setViewportSize({ width, height: 800 }); await p.waitForTimeout(150); rs.push(await p.evaluate(read)); }
+    const diff = (r: R) => { const most: Record<string, [number, string]> = { chart: [0, ''], table: [0, ''] }; rs[0]!.places.forEach((p, i) => { const q = r.places[i]!; const d = Math.max(...[1, 2, 3, 4].map((k) => Math.abs((p[k] as number) - (q[k] as number)))); const key = (p[0] as string).split(' ')[0]!; if (d > most[key]![0]) most[key] = [d, p[0] as string]; }); return Object.entries(most).map(([k, [d, w]]) => k + ' ' + d.toFixed(2) + (d > 0.2 ? ' (' + w + ')' : '')).join(', '); };
+    console.log(ENGINE, 'own', width, '| base gap', rs[0]!.gap.toFixed(1), '| branch', diff(rs[1]!), 'gap', rs[1]!.gap.toFixed(1), '| trial', diff(rs[2]!), sum(rs[2]!));
+  }
+  for (const p of pages) await p.context().close();
+}
+if (ENGINE === 'chromium') for (const percent of [130, 150, 200]) { const a = await open('', true, percent), b = await open(TRIAL, true, percent);
+  for (const width of [320, 340, 360, 390, 412, 600, 700, 839, 840, 1000, 1200, 1280]) for (const [n, p] of [['branch', a], ['trial', b]] as const) { await p.setViewportSize({ width, height: 800 }); await p.waitForTimeout(150); console.log('text', percent, width, n, sum(await p.evaluate(read))); if (n === 'trial' && percent === 200 && [320, 412].includes(width) && process.env['OUT']) { await p.locator('.why-sizes').screenshot({ path: process.env['OUT'] + '/chart-' + width + '.png' }); await p.locator('.home-packages').screenshot({ path: process.env['OUT'] + '/table-' + width + '.png' }); } }
+  await a.context().close(); await b.context().close(); }
+{ const p = await open(TRIAL + 'html{font-size:200%!important}', false, 100); for (const width of [320, 412]) { await p.setViewportSize({ width, height: 800 }); await p.waitForTimeout(150); console.log(ENGINE, 'root200', width, sum(await p.evaluate(read))); } }
+await browser.close(); await server.close(); process.exit(0);
