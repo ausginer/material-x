@@ -4,6 +4,7 @@ import {
   nextFrame,
   nextPaint,
   resizeObserved,
+  scrollRested,
   slotChanged,
 } from '../browser.ts';
 import { focusFirst, TAB } from '../focus-indicator.ts';
@@ -466,6 +467,107 @@ describe.each(['tabs', 'link-tabs'] as const)(
       await nextPaint();
 
       expect(bar.scrollLeft).toBe(60);
+    });
+
+    describe("where the page's part bar scrolls smoothly (#1378)", () => {
+      const wait20ms = async () => {
+        await new Promise((resolve) => {
+          setTimeout(resolve, 20);
+        });
+      };
+
+      /**
+       * Selects the tab `far` of a drawn bar whose tab `from` is selected, then
+       * the tab `next` once `waitFor` resolves. It returns how much the bar at
+       * rest cuts off of `next`, for eight bars in which that tab was in view
+       * when the page selected it. In Firefox without the repair, a bar can rest
+       * in the right place by chance.
+       */
+      const readCuts = async ({
+        from,
+        far,
+        next,
+        waitFor,
+      }: Readonly<{
+        from: number;
+        far: number;
+        next: number;
+        waitFor: (bar: HTMLElement) => Promise<void>;
+      }>): Promise<readonly number[]> => {
+        const style = document.createElement('style');
+        style.textContent = '::part(bar) { scroll-behavior: smooth; }';
+        document.body.append(style);
+        const cuts: number[] = [];
+
+        /* oxlint-disable no-await-in-loop -- one bar after another */
+        for (let count = 0; cuts.length < 8 && count < 32; count++) {
+          const { tabs, items } = await createTabs({
+            kind,
+            // With these labels, in Firefox and in left-to-right text, the last
+            // tab is a tiny fraction of a pixel out of view at the bar's end.
+            labels: Array.from(
+              { length: 20 },
+              (_, index) => `Tab no. ${index}`,
+            ),
+            layout: 'scrollable',
+            width: 400,
+            selected: from,
+            dir: count % 2 === 0 ? 'ltr' : 'rtl',
+          });
+          const bar = barOf(tabs);
+          await indicatorDrawn(items[from]!);
+          await nextPaint();
+
+          select(items, items[far]!);
+          await waitFor(bar);
+
+          // On a busy machine, the bar can be past the tab already.
+          if (Math.max(...cutOf(tabs, items[next]!)) === 0) {
+            select(items, items[next]!);
+            await scrollRested(bar);
+            cuts.push(Math.max(...cutOf(tabs, items[next]!)));
+          }
+
+          tabs.remove();
+        }
+        /* oxlint-enable no-await-in-loop */
+
+        return cuts;
+      };
+
+      it.each([
+        ['first', 'at its start', { from: 0, far: 19, next: 0 }],
+        ['last', 'at its end', { from: 19, far: 0, next: 19 }],
+      ] as const)(
+        'should show the whole %s tab when the page selects it 20ms after one far along the bar, while the bar is still %s',
+        async (_name, _place, tabs) => {
+          const cuts = await readCuts({ ...tabs, waitFor: wait20ms });
+
+          expect(cuts).not.toHaveLength(0);
+          expect(Math.max(...cuts)).toBe(0);
+        },
+      );
+
+      // On a busy machine, WebKit's first step goes past the fifth tab.
+      it.skipIf(server.browser === 'webkit')(
+        'should show the whole fifth tab when the page selects it after one far along the bar, once the bar has moved by 100px',
+        async () => {
+          const cuts = await readCuts({
+            from: 0,
+            far: 19,
+            next: 4,
+            waitFor: async (bar) => {
+              while (Math.abs(bar.scrollLeft) < 100) {
+                // oxlint-disable-next-line no-await-in-loop -- one frame after another
+                await nextFrame();
+              }
+            },
+          });
+
+          expect(cuts).not.toHaveLength(0);
+          expect(Math.max(...cuts)).toBe(0);
+        },
+      );
     });
   },
 );

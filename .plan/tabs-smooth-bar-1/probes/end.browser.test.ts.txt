@@ -1,0 +1,21 @@
+/* It ran as packages/material-x/tests/tabs/zz-end.browser.test.ts, with a reporter that prints the task's `meta.read`. */
+import { it } from 'vitest';
+import { nextFrame, nextPaint } from '../browser.ts';
+import { barOf, createTabs, cutOf, indicatorDrawn, select } from './tabs.fixtures.ts';
+const wait = async (ms: number) => { await new Promise((r) => { setTimeout(r, ms); }); };
+const settled = async (b: HTMLElement) => { let same = 0; for (let last = NaN, f = 0; same < 30 && f < 400; f++) { await nextFrame(); same = b.scrollLeft === last ? same + 1 : 0; last = b.scrollLeft; } };
+for (const dir of ['ltr','rtl'] as const) for (const width of [400, 400.3, 400.5, 400.7]) for (const pad of ['', 'i','il','ill'])
+  it([dir,width,pad].join(' '), async ({ task }) => {
+    const style = document.createElement('style'); style.textContent = '::part(bar) { scroll-behavior: smooth; }'; document.body.append(style);
+    const labels = Array.from({ length: 20 }, (_, i) => 'Tab number ' + i + pad);
+    const bars = []; for (let i = 0; i < 8; i++) { const r = await createTabs({ kind:'tabs', labels, layout: 'scrollable', width, selected: 19, dir }); await indicatorDrawn(r.items[19]!); await nextPaint(); bars.push(r); }
+    const reads = await Promise.all(bars.map(async ({ tabs, items }) => {
+      const bar = barOf(tabs); const v = bar.getBoundingClientRect(), b = items[19]!.getBoundingClientRect();
+      const before = bar.scrollLeft; const edges = [b.left - v.left, b.right - v.right].map((n) => +n.toFixed(3));
+      select(items, items[0]!); await wait(20);
+      const at = cutOf(tabs, items[19]!); select(items, items[19]!); await settled(bar); await wait(600);
+      return { before, edges, at, after: bar.scrollLeft, cut: cutOf(tabs, items[19]!) };
+    }));
+    for (const { tabs } of bars) tabs.remove();
+    (task.meta as { read?: string }).read = JSON.stringify({ edges: reads[0]!.edges, before: reads[0]!.before, at: reads.map((r)=>r.at.join('/')), cut: reads.map((r) => r.cut.join('/')) });
+  }, 100_000);

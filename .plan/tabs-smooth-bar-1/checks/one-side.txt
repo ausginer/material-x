@@ -1,0 +1,308 @@
+probes/delay.browser.test.ts.txt, in Playwright's browsers, 2027-01-02, at a364dbbd1 with the repair of this unit or the named variant of it.
+Firefox. The bar moves away to one side only, or to both, and the page waits in different ways between the two selections.
+"from" is the tab that is selected at first and again at last: 0 at the bar's start, 19 at its end. Each line is 8 bars.
+"frame" is one animation frame, "frame2" two, and "paint0" a frame and a task.
+
+<log>== away to the left only  00:44:07 up 1 day,  2:12,  0 users,  load average: 33.27, 32.13, 37.69
+READ same
+  from 0 in view 11111111 cut 0,0,0,0,0,0,0,0
+  from 0 in view 11111111 cut 0,0,0,0,0,0,0,0
+  from 0 in view 11111111 cut 0,0,0,0,0,0,0,0
+  from 0 in view 11111111 cut 0,0,0,0,0,0,0,0
+  from 19 in view 11111111 cut 0,0,0,0,0,0,0,0
+  from 19 in view 11111111 cut 0,0,0,0,0,0,0,0
+  from 19 in view 11111111 cut 0,0,0,0,0,0,0,0
+  from 19 in view 11111111 cut 0,0,0,0,0,0,0,0
+READ 0ms
+  from 0 in view 11100000 cut 0,0,0,0,0,0,0,0
+  from 0 in view 11111100 cut 0,0,0,0,0,0,0,0
+  from 0 in view 10000000 cut 0,0,0,0,0,0,0,0
+  from 0 in view 11100000 cut 0,0,0,0,0,0,0,0
+  from 19 in view 11111000 cut 0,0,0,0,0,0,0,0
+  from 19 in view 11100000 cut 0,0,0,0,0,0,0,0
+  from 19 in view 11100000 cut 0,0,0,0,0,0,0,0
+  from 19 in view 11100000 cut 0,0,0,0,0,0,0,0
+READ frame
+  from 0 in view 11111111 cut 0,0,0,0,0,0,0,0
+  from 0 in view 11111111 cut 0,0,0,0,0,0,0,0
+  from 0 in view 11111111 cut 0,0,0,0,0,0,0,0
+  from 0 in view 11111111 cut 0,0,0,0,0,0,0,0
+  from 19 in view 11111111 cut 0,0,0,0,0,0,0,0
+  from 19 in view 11111111 cut 0,0,0,0,0,0,0,0
+  from 19 in view 11111111 cut 0,0,0,0,0,0,0,0
+  from 19 in view 11111111 cut 0,0,0,0,0,0,0,0
+READ frame2
+  from 0 in view 00000000 cut 0,0,0,0,0,0,0,0
+  from 0 in view 11111111 cut 2065,2065,2065,2065,2065,2065,2065,2065
+  from 0 in view 00000000 cut 0,0,0,0,0,0,0,0
+  from 0 in view 00000000 cut 0,0,0,0,0,0,0,0
+  from 19 in view 00000000 cut 0,0,0,0,0,0,0,0
+  from 19 in view 00000000 cut 0,0,0,0,0,0,0,0
+  from 19 in view 00000000 cut 0,0,0,0,0,0,0,0
+  from 19 in view 00000000 cut 0,0,0,0,0,0,0,0
+READ paint0
+  from 0 in view 10000000 cut 0,0,0,0,0,0,0,0
+  from 0 in view 11111100 cut 0,0,0,0,0,0,0,0
+  from 0 in view 10000000 cut 0,0,0,0,0,0,0,0
+  from 0 in view 10000000 cut 0,0,0,0,0,0,0,0
+  from 19 in view 11111100 cut 0,0,0,0,0,0,0,0
+  from 19 in view 10000000 cut 0,0,0,0,0,0,0,0
+  from 19 in view 11111111 cut 0,0,0,0,0,0,0,0
+  from 19 in view 10000000 cut 0,0,0,0,0,0,0,0
+READ paint5
+  from 0 in view 11111000 cut 0,0,0,0,0,0,0,0
+  from 0 in view 11000000 cut 0,0,0,0,0,0,0,0
+  from 0 in view 11100000 cut 0,0,0,0,0,0,0,0
+  from 0 in view 10000000 cut 0,0,0,0,0,0,0,0
+  from 19 in view 11111000 cut 0,0,0,0,0,0,0,0
+  from 19 in view 11110000 cut 0,0,0,0,0,0,0,0
+  from 19 in view 11110000 cut 0,0,0,0,0,0,0,0
+  from 19 in view 11111000 cut 0,0,0,0,0,0,0,0
+READ 5ms
+  from 0 in view 11100000 cut 0,0,0,0,0,0,0,0
+  from 0 in view 11110000 cut 0,0,0,0,0,0,0,0
+  from 0 in view 11100000 cut 0,0,0,0,0,0,0,0
+  from 0 in view 11111000 cut 0,0,0,0,0,0,0,0
+  from 19 in view 10000000 cut 0,0,0,0,0,0,0,0
+  from 19 in view 11111110 cut 0,0,0,0,0,0,0,0
+  from 19 in view 11111100 cut 0,0,0,0,0,0,0,0
+  from 19 in view 11100000 cut 0,0,0,0,0,0,0,0
+READ 10ms
+  from 0 in view 11111000 cut 0,0,0,0,0,0,0,0
+  from 0 in view 11111000 cut 0,0,0,0,0,0,0,0
+  from 0 in view 11000000 cut 0,0,0,0,0,0,0,0
+  from 0 in view 11100000 cut 0,0,0,0,0,0,0,0
+  from 19 in view 11100000 cut 0,0,0,0,0,0,0,0
+  from 19 in view 11000000 cut 0,0,0,0,0,0,0,0
+  from 19 in view 11000000 cut 0,0,0,0,0,0,0,0
+  from 19 in view 11110000 cut 0,0,0,0,0,0,0,0
+READ 20ms
+  from 0 in view 11111110 cut 0,0,0,0,0,0,0,0
+  from 0 in view 11110000 cut 0,0,0,0,0,0,0,0
+  from 0 in view 11100000 cut 0,0,0,0,0,0,0,0
+  from 0 in view 11110000 cut 0,2065,2065,2065,0,0,0,0
+  from 19 in view 11111110 cut 0,0,0,0,0,0,0,0
+  from 19 in view 11000000 cut 0,0,0,0,0,0,0,0
+  from 19 in view 11111100 cut 0,0,0,0,0,0,0,0
+  from 19 in view 11111111 cut 0,0,0,0,0,0,0,0
+READ 40ms
+  from 0 in view 11111110 cut 0,0,0,0,0,0,0,0
+  from 0 in view 11000000 cut 0,0,0,0,0,0,0,0
+  from 0 in view 11111000 cut 0,0,0,0,0,0,0,0
+  from 0 in view 11100000 cut 0,0,0,0,0,0,0,0
+  from 19 in view 11111000 cut 0,0,0,0,0,0,0,0
+  from 19 in view 11000000 cut 0,0,0,0,0,0,0,0
+  from 19 in view 11111000 cut 0,0,0,0,0,0,0,0
+  from 19 in view 11111100 cut 0,0,0,0,0,0,0,0
+READ 60ms
+  from 0 in view 11000000 cut 0,0,0,0,0,0,0,0
+  from 0 in view 10000000 cut 0,0,0,0,0,0,0,0
+  from 0 in view 00000000 cut 0,0,0,0,0,0,0,0
+  from 0 in view 11100000 cut 0,0,0,0,0,0,0,0
+  from 19 in view 11000000 cut 0,0,0,0,0,0,0,0
+  from 19 in view 00000000 cut 0,0,0,0,0,0,0,0
+  from 19 in view 11000000 cut 0,0,0,0,0,0,0,0
+  from 19 in view 11100000 cut 0,0,0,0,0,0,0,0
+      Tests  11 passed (11)
+== away to the right only  00:47:16 up 1 day,  2:16,  0 users,  load average: 43.45, 36.92, 38.48
+READ same
+  from 0 in view 11111111 cut 0,0,0,0,0,0,0,0
+  from 0 in view 11111111 cut 0,0,0,0,0,0,0,0
+  from 0 in view 11111111 cut 0,0,0,0,0,0,0,0
+  from 0 in view 11111111 cut 0,0,0,0,0,0,0,0
+  from 19 in view 11111111 cut 0,0,0,0,0,0,0,0
+  from 19 in view 11111111 cut 0,0,0,0,0,0,0,0
+  from 19 in view 11111111 cut 0,0,0,0,0,0,0,0
+  from 19 in view 11111111 cut 0,0,0,0,0,0,0,0
+READ 0ms
+  from 0 in view 11111100 cut 0,0,0,0,0,0,0,0
+  from 0 in view 10000000 cut 0,0,0,0,0,0,0,0
+  from 0 in view 11111100 cut 0,0,0,0,0,0,0,0
+  from 0 in view 10000000 cut 0,0,0,0,0,0,0,0
+  from 19 in view 11100000 cut 0,0,0,0,0,0,0,0
+  from 19 in view 11111110 cut 0,0,0,2065,2065,2065,2065,0
+  from 19 in view 11100000 cut 0,0,0,0,0,0,0,0
+  from 19 in view 11110000 cut 0,0,0,0,0,0,0,0
+READ frame
+  from 0 in view 11111111 cut 0,0,0,0,0,0,0,0
+  from 0 in view 11111111 cut 0,0,0,0,0,0,0,0
+  from 0 in view 11111111 cut 0,0,0,0,0,0,0,0
+  from 0 in view 11111111 cut 0,0,0,0,0,0,0,0
+  from 19 in view 11111111 cut 0,0,0,0,0,0,0,0
+  from 19 in view 11111111 cut 0,0,0,0,0,0,0,0
+  from 19 in view 11111111 cut 0,0,0,0,0,0,0,0
+  from 19 in view 11111111 cut 0,0,0,0,0,0,0,0
+READ frame2
+  from 0 in view 00000000 cut 0,0,0,0,0,0,0,0
+  from 0 in view 10000000 cut 0,0,0,0,0,0,0,0
+  from 0 in view 11111111 cut 0,0,0,0,0,0,0,0
+  from 0 in view 00000000 cut 0,0,0,0,0,0,0,0
+  from 19 in view 00000000 cut 0,0,0,0,0,0,0,0
+  from 19 in view 11111111 cut 2065,2065,2065,2065,2065,2065,2065,2065
+  from 19 in view 00000000 cut 0,0,0,0,0,0,0,0
+  from 19 in view 00000000 cut 0,0,0,0,0,0,0,0
+READ paint0
+  from 0 in view 11111000 cut 0,0,0,0,0,0,0,0
+  from 0 in view 11111100 cut 0,0,0,0,0,0,0,0
+  from 0 in view 11100000 cut 0,0,0,0,0,0,0,0
+  from 0 in view 10000000 cut 0,0,0,0,0,0,0,0
+  from 19 in view 11111111 cut 0,0,0,0,0,0,0,0
+  from 19 in view 11100000 cut 0,0,0,0,0,0,0,0
+  from 19 in view 11111100 cut 0,0,0,0,0,0,0,0
+  from 19 in view 11111111 cut 0,0,0,0,0,0,0,0
+READ paint5
+  from 0 in view 11000000 cut 0,0,0,0,0,0,0,0
+  from 0 in view 10000000 cut 0,0,0,0,0,0,0,0
+  from 0 in view 11110000 cut 0,0,0,0,0,0,0,0
+  from 0 in view 10000000 cut 0,0,0,0,0,0,0,0
+  from 19 in view 11000000 cut 0,0,0,0,0,0,0,0
+  from 19 in view 11000000 cut 0,0,0,0,0,0,0,0
+  from 19 in view 11000000 cut 0,0,0,0,0,0,0,0
+  from 19 in view 10000000 cut 0,0,0,0,0,0,0,0
+READ 5ms
+  from 0 in view 11000000 cut 0,0,0,0,0,0,0,0
+  from 0 in view 11100000 cut 0,0,0,0,0,0,0,0
+  from 0 in view 11111110 cut 0,0,0,0,0,0,0,0
+  from 0 in view 11000000 cut 0,0,0,0,0,0,0,0
+  from 19 in view 11100000 cut 0,0,0,0,0,0,0,0
+  from 19 in view 11110000 cut 0,0,0,0,0,0,0,0
+  from 19 in view 11111111 cut 0,0,0,0,0,0,0,0
+  from 19 in view 11111111 cut 0,0,0,0,0,0,0,0
+READ 10ms
+  from 0 in view 11100000 cut 0,0,0,0,0,0,0,0
+  from 0 in view 11111100 cut 0,0,0,0,0,0,0,0
+  from 0 in view 11111100 cut 0,0,0,0,0,0,0,0
+  from 0 in view 11100000 cut 0,0,0,0,0,0,0,0
+  from 19 in view 10000000 cut 0,0,0,0,0,0,0,0
+  from 19 in view 11100000 cut 0,0,0,0,0,0,0,0
+  from 19 in view 11100000 cut 0,0,0,0,0,0,0,0
+  from 19 in view 11110000 cut 0,0,0,0,0,0,0,0
+READ 20ms
+  from 0 in view 11100000 cut 0,0,0,0,0,0,0,0
+  from 0 in view 11000000 cut 0,0,0,0,0,0,0,0
+  from 0 in view 11000000 cut 0,0,0,0,0,0,0,0
+  from 0 in view 11100000 cut 0,0,0,0,0,0,0,0
+  from 19 in view 11100000 cut 0,0,0,0,0,0,0,0
+  from 19 in view 11111110 cut 0,0,0,0,0,0,0,0
+  from 19 in view 11110000 cut 0,0,0,0,0,0,0,0
+  from 19 in view 11000000 cut 0,0,0,0,0,0,0,0
+READ 40ms
+  from 0 in view 10000000 cut 0,0,0,0,0,0,0,0
+  from 0 in view 10000000 cut 0,0,0,0,0,0,0,0
+  from 0 in view 11100000 cut 0,0,0,0,0,0,0,0
+  from 0 in view 11111000 cut 0,0,0,0,0,0,0,0
+  from 19 in view 11100000 cut 0,0,0,0,0,0,0,0
+  from 19 in view 11000000 cut 0,0,0,0,0,0,0,0
+  from 19 in view 11100000 cut 0,0,0,0,0,0,0,0
+  from 19 in view 11111100 cut 0,0,2065,2065,2065,2065,0,0
+READ 60ms
+  from 0 in view 10000000 cut 0,0,0,0,0,0,0,0
+  from 0 in view 11110000 cut 0,0,0,0,0,0,0,0
+  from 0 in view 00000000 cut 0,0,0,0,0,0,0,0
+  from 0 in view 00000000 cut 0,0,0,0,0,0,0,0
+  from 19 in view 11000000 cut 0,0,0,0,0,0,0,0
+  from 19 in view 00000000 cut 0,0,0,0,0,0,0,0
+  from 19 in view 00000000 cut 0,0,0,0,0,0,0,0
+  from 19 in view 10000000 cut 2065,0,0,0,0,0,0,0
+      Tests  11 passed (11)
+== repair  00:50:02 up 1 day,  2:18,  0 users,  load average: 40.18, 39.11, 39.12
+READ same
+  from 0 in view 11111111 cut 0,0,0,0,0,0,0,0
+  from 0 in view 11111111 cut 0,0,0,0,0,0,0,0
+  from 0 in view 11111111 cut 0,0,0,0,0,0,0,0
+  from 0 in view 11111111 cut 0,0,0,0,0,0,0,0
+  from 19 in view 11111111 cut 0,0,0,0,0,0,0,0
+  from 19 in view 11111111 cut 0,0,0,0,0,0,0,0
+  from 19 in view 11111111 cut 0,0,0,0,0,0,0,0
+  from 19 in view 11111111 cut 0,0,0,0,0,0,0,0
+READ 0ms
+  from 0 in view 11000000 cut 0,0,0,0,0,0,0,0
+  from 0 in view 10100000 cut 0,0,0,0,0,0,0,0
+  from 0 in view 11100000 cut 0,0,0,0,0,0,0,0
+  from 0 in view 10000000 cut 0,0,0,0,0,0,0,0
+  from 19 in view 11100000 cut 0,0,0,0,0,0,0,0
+  from 19 in view 11100000 cut 0,0,0,0,0,0,0,0
+  from 19 in view 11110000 cut 0,0,0,0,0,0,0,0
+  from 19 in view 11000000 cut 0,0,0,0,0,0,0,0
+READ frame
+  from 0 in view 11111111 cut 0,0,0,0,0,0,0,0
+  from 0 in view 11111111 cut 0,0,0,0,0,0,0,0
+  from 0 in view 11111111 cut 0,0,0,0,0,0,0,0
+  from 0 in view 11111111 cut 0,0,0,0,0,0,0,0
+  from 19 in view 11111111 cut 0,0,0,0,0,0,0,0
+  from 19 in view 11111111 cut 0,0,0,0,0,0,0,0
+  from 19 in view 11111111 cut 0,0,0,0,0,0,0,0
+  from 19 in view 11111111 cut 0,0,0,0,0,0,0,0
+READ frame2
+  from 0 in view 00000000 cut 0,0,0,0,0,0,0,0
+  from 0 in view 00000000 cut 0,0,0,0,0,0,0,0
+  from 0 in view 11111111 cut 0,0,0,0,0,0,0,0
+  from 0 in view 00000000 cut 0,0,0,0,0,0,0,0
+  from 19 in view 00000000 cut 0,0,0,0,0,0,0,0
+  from 19 in view 00000000 cut 0,0,0,0,0,0,0,0
+  from 19 in view 11111111 cut 0,0,0,0,0,0,0,0
+  from 19 in view 11111111 cut 0,0,0,0,0,0,0,0
+READ paint0
+  from 0 in view 11110000 cut 0,0,0,0,0,0,0,0
+  from 0 in view 11000000 cut 0,0,0,0,0,0,0,0
+  from 0 in view 11111110 cut 0,0,0,0,0,0,0,0
+  from 0 in view 11111111 cut 0,0,0,0,0,0,0,0
+  from 19 in view 11000000 cut 0,0,0,0,0,0,0,0
+  from 19 in view 10000000 cut 0,0,0,0,0,0,0,0
+  from 19 in view 11000000 cut 0,0,0,0,0,0,0,0
+  from 19 in view 11111000 cut 0,0,0,0,0,0,0,0
+READ paint5
+  from 0 in view 11000000 cut 0,0,0,0,0,0,0,0
+  from 0 in view 11100000 cut 0,0,0,0,0,0,0,0
+  from 0 in view 11000000 cut 0,0,0,0,0,0,0,0
+  from 0 in view 11000000 cut 0,0,0,0,0,0,0,0
+  from 19 in view 10000000 cut 0,0,0,0,0,0,0,0
+  from 19 in view 11111100 cut 0,0,0,0,0,0,0,0
+  from 19 in view 11100000 cut 0,0,0,0,0,0,0,0
+  from 19 in view 11000000 cut 0,0,0,0,0,0,0,0
+READ 5ms
+  from 0 in view 11110000 cut 0,0,0,0,0,0,0,0
+  from 0 in view 11111000 cut 0,0,0,0,0,0,0,0
+  from 0 in view 11000000 cut 0,0,0,0,0,0,0,0
+  from 0 in view 11110000 cut 0,0,0,0,0,0,0,0
+  from 19 in view 11110000 cut 0,0,0,0,0,0,0,0
+  from 19 in view 11110000 cut 0,0,0,0,0,0,0,0
+  from 19 in view 11100000 cut 0,0,0,0,0,0,0,0
+  from 19 in view 11111000 cut 0,0,0,0,0,0,0,0
+READ 10ms
+  from 0 in view 11111100 cut 0,0,0,0,0,0,0,0
+  from 0 in view 11100000 cut 0,0,0,0,0,0,0,0
+  from 0 in view 11110000 cut 0,0,0,0,0,0,0,0
+  from 0 in view 11111100 cut 0,0,0,0,0,0,0,0
+  from 19 in view 11111111 cut 0,0,0,0,0,0,0,0
+  from 19 in view 11111100 cut 0,0,0,0,0,0,0,0
+  from 19 in view 11111100 cut 0,0,0,0,0,0,0,0
+  from 19 in view 11100000 cut 0,0,0,0,0,0,0,0
+READ 20ms
+  from 0 in view 10000000 cut 0,0,0,0,0,0,0,0
+  from 0 in view 11000000 cut 0,0,0,0,0,0,0,0
+  from 0 in view 11100000 cut 0,0,0,0,0,0,0,0
+  from 0 in view 11111111 cut 0,0,0,0,0,0,0,0
+  from 19 in view 11110000 cut 0,0,0,0,0,0,0,0
+  from 19 in view 11100000 cut 0,0,0,0,0,0,0,0
+  from 19 in view 11100000 cut 0,0,0,0,0,0,0,0
+  from 19 in view 11111110 cut 0,0,0,0,0,0,0,0
+READ 40ms
+  from 0 in view 11110000 cut 0,0,0,0,0,0,0,0
+  from 0 in view 11100000 cut 0,0,0,0,0,0,0,0
+  from 0 in view 11110000 cut 0,0,0,0,0,0,0,0
+  from 0 in view 10000000 cut 0,0,0,0,0,0,0,0
+  from 19 in view 11000000 cut 0,0,0,0,0,0,0,0
+  from 19 in view 11100000 cut 0,0,0,0,0,0,0,0
+  from 19 in view 11111000 cut 0,0,0,0,0,0,0,0
+  from 19 in view 11000000 cut 0,0,0,0,0,0,0,0
+READ 60ms
+  from 0 in view 00000000 cut 0,0,0,0,0,0,0,0
+  from 0 in view 11000000 cut 0,0,0,0,0,0,0,0
+  from 0 in view 10000000 cut 0,0,0,0,0,0,0,0
+  from 0 in view 00000000 cut 0,0,0,0,0,0,0,0
+  from 19 in view 00000000 cut 0,0,0,0,0,0,0,0
+  from 19 in view 11000000 cut 0,0,0,0,0,0,0,0
+  from 19 in view 11110000 cut 0,0,0,0,0,0,0,0
+  from 19 in view 10000000 cut 0,0,0,0,0,0,0,0
+      Tests  11 passed (11)</log>

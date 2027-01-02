@@ -1,0 +1,18 @@
+/* It ran as packages/material-x/tests/tabs/zz-label.browser.test.ts, with a reporter that prints the task's `meta.read`. */
+import { it } from 'vitest';
+import { nextPaint } from '../browser.ts';
+import { barOf, createTabs, implOf, indicatorDrawn } from './tabs.fixtures.ts';
+it('labels', async ({ task }) => {
+  const out: string[] = [];
+  for (const dir of ['ltr','rtl'] as const) for (const width of [400, 420]) for (const p of ['Tab ', 'Tab no. ', 'Tab number ', 'Item ', 'Page ', 'Part ', 'Step ', 'Day ', 'Week ', 'T', 'No ', 'Row ']) {
+    const r = await createTabs({ kind:'tabs', labels: Array.from({length:20},(_, i)=>p+i), layout: 'scrollable', width, selected: 0, dir });
+    await indicatorDrawn(r.items[0]!); await nextPaint();
+    const bar = barOf(r.tabs); const v = bar.getBoundingClientRect(); const f = implOf(r.items[4]!).getBoundingClientRect();
+    const fifth = dir === 'ltr' ? [f.left - v.left, f.right - v.right] : [v.right - f.right, v.left - f.left];
+    bar.scrollTo({ left: dir==='ltr'?1e5:-1e5, behavior:'instant' }); await nextPaint();
+    const b = implOf(r.items[19]!).getBoundingClientRect();
+    const end = dir === 'ltr' ? b.right - v.right : v.left - b.left;
+    out.push('  from 0 ' + [dir, width, JSON.stringify(p), 'max', bar.scrollLeft, 'end', end, 'fifth in view from', Math.max(0, Math.ceil(fifth[1]!)), 'to', Math.floor(fifth[0]!)].join(' ')); r.tabs.remove();
+  }
+  (task.meta as { read?: string }).read = '\n' + out.join('\n');
+}, 100_000);

@@ -5,7 +5,7 @@
  */
 import { afterEach, describe, expect, it, onTestFinished } from 'vitest';
 import { commands, server, userEvent } from 'vitest/browser';
-import { nextFrame, setReducedMotion } from '../browser.ts';
+import { nextFrame, scrollRested, setReducedMotion } from '../browser.ts';
 import { focusFirst, SHIFT_TAB, TAB } from '../focus-indicator.ts';
 import {
   arranged,
@@ -16,7 +16,6 @@ import {
   drawnPlaceOf,
   type ItemTag,
   scrollInline,
-  scrollRested,
 } from './carousel.fixtures.ts';
 
 afterEach(async () => {

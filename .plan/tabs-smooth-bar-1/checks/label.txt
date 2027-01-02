@@ -1,0 +1,84 @@
+probes/label.browser.test.ts.txt, in Playwright's browsers, 2027-01-02, at a364dbbd1 with the repair of this unit or the named variant of it.
+"end" is how far the last tab is out of view when the bar is at its end, in pixels.
+
+== firefox  01:08:31 up 1 day,  2:37,  0 users,  load average: 65.72, 51.99, 44.42
+READ labels
+  from 0 ltr 400 "Tab " max 1019.8333129882812 end 0 fifth in view from 0 to 267
+  from 0 ltr 400 "Tab no. " max 1490.1666259765625 end 0.0000152587890625 fifth in view from 53 to 361
+  from 0 ltr 400 "Tab number " max 2065.5 end 0.0000152587890625 fifth in view from 197 to 477
+  from 0 ltr 400 "Item " max 1127.8333740234375 end -0.0000152587890625 fifth in view from 0 to 289
+  from 0 ltr 400 "Page " max 1198.1666259765625 end -0.0000152587890625 fifth in view from 0 to 303
+  from 0 ltr 400 "Part " max 1088.5 end -0.0000152587890625 fifth in view from 0 to 281
+  from 0 ltr 400 "Step " max 1131.5 end 0 fifth in view from 0 to 290
+  from 0 ltr 400 "Day " max 1027.8333740234375 end -0.0000152587890625 fifth in view from 0 to 269
+  from 0 ltr 400 "Week " max 1249.5 end 0 fifth in view from 0 to 313
+  from 0 ltr 400 "T" max 654.1666870117188 end 0 fifth in view from 0 to 194
+  from 0 ltr 400 "No " max 914.8333129882812 end 0 fifth in view from 0 to 246
+  from 0 ltr 400 "Row " max 1102.1666259765625 end 0 fifth in view from 0 to 284
+  from 0 rtl 400 "Tab " max -1019.8333129882812 end 0 fifth in view from 0 to 267
+  from 0 rtl 400 "Tab no. " max -1490.1666259765625 end 0 fifth in view from 53 to 361
+  from 0 rtl 400 "Tab number " max -2065.5 end 0 fifth in view from 197 to 477
+  from 0 rtl 400 "Item " max -1127.8333740234375 end 0 fifth in view from 0 to 289
+  from 0 rtl 400 "Page " max -1198.1666259765625 end 0 fifth in view from 0 to 303
+  from 0 rtl 400 "Part " max -1088.5 end 0 fifth in view from 0 to 281
+  from 0 rtl 400 "Step " max -1131.5 end 0 fifth in view from 0 to 290
+  from 0 rtl 400 "Day " max -1027.8333740234375 end 0 fifth in view from 0 to 269
+  from 0 rtl 400 "Week " max -1249.5 end 0 fifth in view from 0 to 313
+  from 0 rtl 400 "T" max -654.1666870117188 end 0 fifth in view from 0 to 194
+  from 0 rtl 400 "No " max -914.8333129882812 end 0 fifth in view from 0 to 246
+  from 0 rtl 400 "Row " max -1102.1666259765625 end 0 fifth in view from 0 to 284
+      Tests  1 passed (1)
+== chromium  01:09:11 up 1 day,  2:37,  0 users,  load average: 70.17, 54.81, 45.69
+READ labels
+  from 0 ltr 400 "Tab " max 1020 end 0.15625 fifth in view from 0 to 267
+  from 0 ltr 400 "Tab no. " max 1490 end 0.3125 fifth in view from 53 to 361
+  from 0 ltr 400 "Tab number " max 2066 end -0.375 fifth in view from 197 to 477
+  from 0 ltr 400 "Item " max 1128 end -0.1875 fifth in view from 0 to 289
+  from 0 ltr 400 "Page " max 1198 end 0.28125 fifth in view from 0 to 303
+  from 0 ltr 400 "Part " max 1089 end -0.40625 fifth in view from 0 to 281
+  from 0 ltr 400 "Step " max 1132 end -0.4375 fifth in view from 0 to 290
+  from 0 ltr 400 "Day " max 1028 end 0.28125 fifth in view from 0 to 269
+  from 0 ltr 400 "Week " max 1250 end -0.3125 fifth in view from 0 to 313
+  from 0 ltr 400 "T" max 655 end -0.46875 fifth in view from 0 to 194
+  from 0 ltr 400 "No " max 915 end 0 fifth in view from 0 to 246
+  from 0 ltr 400 "Row " max 1102 end 0.34375 fifth in view from 0 to 284
+  from 0 rtl 400 "Tab " max -1020 end 0.15625 fifth in view from 0 to 267
+  from 0 rtl 400 "Tab no. " max -1490 end 0.3125 fifth in view from 53 to 361
+  from 0 rtl 400 "Tab number " max -2065 end 0.625 fifth in view from 197 to 477
+  from 0 rtl 400 "Item " max -1127 end 0.8125 fifth in view from 0 to 289
+  from 0 rtl 400 "Page " max -1198 end 0.28125 fifth in view from 0 to 303
+  from 0 rtl 400 "Part " max -1088 end 0.59375 fifth in view from 0 to 281
+  from 0 rtl 400 "Step " max -1131 end 0.5625 fifth in view from 0 to 290
+  from 0 rtl 400 "Day " max -1028 end 0.28125 fifth in view from 0 to 269
+  from 0 rtl 400 "Week " max -1249 end 0.6875 fifth in view from 0 to 313
+  from 0 rtl 400 "T" max -654 end 0.53125 fifth in view from 0 to 194
+  from 0 rtl 400 "No " max -915 end 0 fifth in view from 0 to 246
+  from 0 rtl 400 "Row " max -1102 end 0.34375 fifth in view from 0 to 284
+      Tests  1 passed (1)
+== webkit  01:09:42 up 1 day,  2:38,  0 users,  load average: 72.49, 56.86, 46.66
+READ labels
+  from 0 ltr 400 "Tab " max 1020 end 0.15625 fifth in view from 0 to 267
+  from 0 ltr 400 "Tab no. " max 1490 end 0.3125 fifth in view from 53 to 361
+  from 0 ltr 400 "Tab number " max 2066 end -0.375 fifth in view from 197 to 477
+  from 0 ltr 400 "Item " max 1128 end -0.1875 fifth in view from 0 to 289
+  from 0 ltr 400 "Page " max 1198 end 0.28125 fifth in view from 0 to 303
+  from 0 ltr 400 "Part " max 1089 end -0.40625 fifth in view from 0 to 281
+  from 0 ltr 400 "Step " max 1132 end -0.4375 fifth in view from 0 to 290
+  from 0 ltr 400 "Day " max 1028 end 0.28125 fifth in view from 0 to 269
+  from 0 ltr 400 "Week " max 1250 end -0.3125 fifth in view from 0 to 313
+  from 0 ltr 400 "T" max 655 end -0.46875 fifth in view from 0 to 194
+  from 0 ltr 400 "No " max 915 end 0 fifth in view from 0 to 246
+  from 0 ltr 400 "Row " max 1102 end 0.34375 fifth in view from 0 to 284
+  from 0 rtl 400 "Tab " max -1020 end 0.15625 fifth in view from 0 to 267
+  from 0 rtl 400 "Tab no. " max -1490 end 0.3125 fifth in view from 53 to 361
+  from 0 rtl 400 "Tab number " max -2066 end -0.375 fifth in view from 197 to 477
+  from 0 rtl 400 "Item " max -1128 end -0.1875 fifth in view from 0 to 289
+  from 0 rtl 400 "Page " max -1198 end 0.28125 fifth in view from 0 to 303
+  from 0 rtl 400 "Part " max -1089 end -0.40625 fifth in view from 0 to 281
+  from 0 rtl 400 "Step " max -1132 end -0.4375 fifth in view from 0 to 290
+  from 0 rtl 400 "Day " max -1028 end 0.28125 fifth in view from 0 to 269
+  from 0 rtl 400 "Week " max -1250 end -0.3125 fifth in view from 0 to 313
+  from 0 rtl 400 "T" max -655 end -0.46875 fifth in view from 0 to 194
+  from 0 rtl 400 "No " max -915 end 0 fifth in view from 0 to 246
+  from 0 rtl 400 "Row " max -1102 end 0.34375 fifth in view from 0 to 284
+      Tests  1 passed (1)</log>

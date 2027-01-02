@@ -1,0 +1,34 @@
+/* It ran as packages/material-x/tests/tabs/zz-chromium.browser.test.ts, with a reporter that prints the task's `meta.read`.
+   The left-to-right run had 70 groups, no `dir`, no events and a box of the other direction. */
+/* A second selection, 20ms after the first, whose tab is out of view by a few pixels already: the bar then asks for a smooth
+   scroll back to its start, with the repair and without it alike. 8 at once, as mx-tabs and as a plain box. */
+import { it } from 'vitest';
+import { nextPaint, scrollRested } from '../browser.ts';
+import { barOf, createTabs, indicatorDrawn, select } from './tabs.fixtures.ts';
+const wait = async (ms: number): Promise<void> => { await new Promise((r) => { setTimeout(r, ms); }); };
+for (const kind of ['tabs', 'box'] as const) it(kind, async ({ task }) => {
+  const style = document.createElement('style'); style.textContent = '::part(bar) { scroll-behavior: smooth; }'; document.body.append(style);
+  const out: string[] = []; let moved = 0; let inView = 0;
+  for (let g = 0; g < 90; g++) {
+    const reads = await Promise.all(Array.from({ length: 8 }, async () => {
+      let bar: HTMLElement; let host: HTMLElement; let first: () => void; let second: () => void;
+      if (kind === 'tabs') {
+        const { tabs, items } = await createTabs({ kind: 'tabs', labels: Array.from({ length: 20 }, (_, i) => 'Tab ' + i), layout: 'scrollable', width: 400, selected: 0, dir: 'rtl' });
+        bar = barOf(tabs); host = tabs; await indicatorDrawn(items[0]!);
+        first = () => { select(items, items[19]!); }; second = () => { select(items, items[0]!); };
+      } else {
+        bar = host = document.createElement('div'); bar.style.cssText = 'width:400px;overflow-x:auto;scroll-behavior:smooth;scrollbar-width:none;direction:rtl';
+        bar.innerHTML = '<div style="width:1420px;height:48px"></div>'; document.body.append(bar);
+        first = () => { bar.scrollTo({ left: -1020 }); }; second = () => { bar.scrollTo({ left: 0 }); };
+      }
+      await nextPaint();
+      const calls: string[] = []; const ends: string[] = []; for (const type of ['scroll', 'scrollend']) bar.addEventListener(type, () => { ends.push(type === 'scroll' ? String(Math.round(bar.scrollLeft)) : 'end'); }); const to = bar.scrollTo.bind(bar);
+      bar.scrollTo = ((o: ScrollToOptions) => { calls.push(Math.round(bar.scrollLeft * 10) / 10 + '>' + o.left + (o.behavior ?? '')); to(o); }) as typeof bar.scrollTo;
+      first(); await wait(20); const at = bar.scrollLeft; second();
+      await scrollRested(bar); await wait(300); await scrollRested(bar); const end = bar.scrollLeft; host.remove();
+      return { at, end, calls: [...calls, '| events', ...ends] };
+    }));
+    for (const r of reads) { if (r.at !== 0) moved++; else inView++; if (r.end !== 0) out.push('  group ' + g + ': at the call ' + r.at + ', at rest ' + r.end + ', calls ' + r.calls.join(' ')); }
+  }
+  (task.meta as { read?: string }).read = '\n  ' + moved + ' had moved at the call, ' + inView + ' had not; not at 0 at rest: ' + out.length + '\n' + out.join('\n');
+}, 500_000);

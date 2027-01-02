@@ -12,6 +12,7 @@ import {
   paintedColor,
   pixels,
   resolveComputed,
+  scrollRested,
   settleAnimations,
   srgb,
   whenFontsReady,
@@ -23,7 +24,6 @@ import {
   boxOf,
   createCarousel,
   type ItemTag,
-  scrollRested,
 } from './carousel.fixtures.ts';
 
 const SET = 'md.comp.carousel-item';
