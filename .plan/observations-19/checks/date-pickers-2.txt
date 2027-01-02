@@ -1,0 +1,483 @@
+Both dialogs in low windows, on material-x/date-pickers-2 at 34fe9658f (#1393).
+probes/low-window.browser.test.ts.txt. Playwright 1.65: Chromium 158.0.8127.18, Firefox 159.0, WebKit 27.2. Linux, 2027-01-02.
+In Firefox and WebKit only the range dialog was read here.
+
+##### chromium #####
+## header above
+360px wide, four weeks (2026-02)
+  470 to 392px: clear
+  390 to 388px: clear, the dialog scrolls
+  386 to 370px: the row of the actions is over the last days, no middle is lost, the dialog scrolls
+  360 to 340px: lost: 26,27 > cancel; 28 > confirm, the dialog scrolls
+  330px: lost: 19,20,26,27 > cancel; 21,28 > confirm, the dialog scrolls
+  320 to 310px: lost: 19,20 > cancel; 21 > confirm, the dialog scrolls
+  300 to 290px: lost: 12,13,19,20 > cancel; 14,21 > confirm, the dialog scrolls
+  280px: lost: 12,13 > cancel; 14 > confirm, the dialog scrolls
+  270 to 260px: lost: 5,6,12,13 > cancel; 7,14 > confirm, the dialog scrolls
+  250 to 170px: lost: 5,6 > cancel; 7 > confirm, the dialog scrolls
+360px wide, five weeks (2024-08)
+  470 to 420px: clear
+  418 to 402px: the row of the actions is over the last days, no middle is lost
+  400 to 392px: lost: 29,30 > cancel; 31 > confirm
+  390 to 370px: lost: 29,30 > cancel; 31 > confirm, the dialog scrolls
+  360px: lost: 22,23,29,30 > cancel; 24,31 > confirm, the dialog scrolls
+  350 to 340px: lost: 22,23 > cancel; 24 > confirm, the dialog scrolls
+  330px: lost: 15,16,22,23 > cancel; 17,24 > confirm, the dialog scrolls
+  320 to 310px: lost: 15,16 > cancel; 17 > confirm, the dialog scrolls
+  300 to 290px: lost: 8,9,15,16 > cancel; 10,17 > confirm, the dialog scrolls
+  280px: lost: 8,9 > cancel; 10 > confirm, the dialog scrolls
+  270 to 260px: lost: 1,2,8,9 > cancel; 3,10 > confirm, the dialog scrolls
+  250 to 170px: lost: 1,2 > cancel; 3 > confirm, the dialog scrolls
+360px wide, six weeks (2025-08)
+  470 to 452px: clear
+  450 to 402px: the row of the actions is over the last days, no middle is lost
+  400 to 392px: lost: 28,29 > cancel; 30 > confirm
+  390 to 370px: lost: 28,29 > cancel; 30 > confirm, the dialog scrolls
+  360px: lost: 21,22,28,29 > cancel; 23,30 > confirm, the dialog scrolls
+  350 to 340px: lost: 21,22 > cancel; 23 > confirm, the dialog scrolls
+  330px: lost: 14,15,21,22 > cancel; 16,23 > confirm, the dialog scrolls
+  320 to 310px: lost: 14,15 > cancel; 16 > confirm, the dialog scrolls
+  300 to 290px: lost: 7,8,14,15 > cancel; 9,16 > confirm, the dialog scrolls
+  280px: lost: 7,8 > cancel; 9 > confirm, the dialog scrolls
+  270 to 260px: lost: 1,7,8 > cancel; 2,9 > confirm, the dialog scrolls
+  250 to 170px: lost: 1 > cancel; 2 > confirm, the dialog scrolls
+## header above, other widths
+280px wide, six weeks
+  470 to 460px: clear
+  450 to 410px: the row of the actions is over the last days, no middle is lost
+  400px: lost: 27,28 > cancel; 30 > confirm
+  390 to 370px: lost: 27,28 > cancel; 30 > confirm, the dialog scrolls
+  360px: lost: 20,21,27,28 > cancel; 23,30 > confirm, the dialog scrolls
+  350 to 340px: lost: 20,21 > cancel; 23 > confirm, the dialog scrolls
+  330px: lost: 13,14,20,21 > cancel; 16,23 > confirm, the dialog scrolls
+  320 to 310px: lost: 13,14 > cancel; 16 > confirm, the dialog scrolls
+  300 to 290px: lost: 6,7,13,14 > cancel; 9,16 > confirm, the dialog scrolls
+  280px: lost: 6,7 > cancel; 9 > confirm, the dialog scrolls
+  270 to 260px: lost: 2,9 > confirm; 6,7 > cancel, the dialog scrolls
+  250 to 170px: lost: 2 > confirm, the dialog scrolls
+320px wide, six weeks
+  470 to 460px: clear
+  450 to 410px: the row of the actions is over the last days, no middle is lost
+  400px: lost: 28,29 > cancel; 30 > confirm
+  390 to 370px: lost: 28,29 > cancel; 30 > confirm, the dialog scrolls
+  360px: lost: 21,22,28,29 > cancel; 23,30 > confirm, the dialog scrolls
+  350 to 340px: lost: 21,22 > cancel; 23 > confirm, the dialog scrolls
+  330px: lost: 14,15,21,22 > cancel; 16,23 > confirm, the dialog scrolls
+  320 to 310px: lost: 14,15 > cancel; 16 > confirm, the dialog scrolls
+  300 to 290px: lost: 7,8,14,15 > cancel; 9,16 > confirm, the dialog scrolls
+  280px: lost: 7,8 > cancel; 9 > confirm, the dialog scrolls
+  270 to 260px: lost: 1,7,8 > cancel; 2,9 > confirm, the dialog scrolls
+  250 to 170px: lost: 1 > cancel; 2 > confirm, the dialog scrolls
+412px wide, six weeks
+  470 to 460px: clear
+  450 to 410px: the row of the actions is over the last days, no middle is lost
+  400px: lost: 28,29 > cancel; 30 > confirm
+  390 to 370px: lost: 28,29 > cancel; 30 > confirm, the dialog scrolls
+  360px: lost: 21,22,28,29 > cancel; 23,30 > confirm, the dialog scrolls
+  350 to 340px: lost: 21,22 > cancel; 23 > confirm, the dialog scrolls
+  330px: lost: 14,15,21,22 > cancel; 16,23 > confirm, the dialog scrolls
+  320 to 310px: lost: 14,15 > cancel; 16 > confirm, the dialog scrolls
+  300 to 290px: lost: 7,8,14,15 > cancel; 9,16 > confirm, the dialog scrolls
+  280px: lost: 7,8 > cancel; 9 > confirm, the dialog scrolls
+  270 to 260px: lost: 1,7,8 > cancel; 2,9 > confirm, the dialog scrolls
+  250 to 170px: lost: 1 > cancel; 2 > confirm, the dialog scrolls
+540px wide, six weeks
+  470 to 460px: clear
+  450 to 410px: the row of the actions is over the last days, no middle is lost
+  400px: lost: 28,29 > cancel; 30 > confirm
+  390 to 370px: lost: 28,29 > cancel; 30 > confirm, the dialog scrolls
+  360px: lost: 21,22,28,29 > cancel; 23,30 > confirm, the dialog scrolls
+  350 to 340px: lost: 21,22 > cancel; 23 > confirm, the dialog scrolls
+  330px: lost: 14,15,21,22 > cancel; 16,23 > confirm, the dialog scrolls
+  320 to 310px: lost: 14,15 > cancel; 16 > confirm, the dialog scrolls
+  300 to 290px: lost: 7,8,14,15 > cancel; 9,16 > confirm, the dialog scrolls
+  280px: lost: 7,8 > cancel; 9 > confirm, the dialog scrolls
+  270 to 260px: lost: 1,7,8 > cancel; 2,9 > confirm, the dialog scrolls
+  250 to 170px: lost: 1 > cancel; 2 > confirm, the dialog scrolls
+## header above, longer texts of the actions
+280px wide, six weeks, texts de
+  570 to 460px: clear
+  450 to 410px: the row of the actions is over the last days, no middle is lost
+  400px: lost: 25,26,27 > cancel; 28,29,30 > confirm
+  390 to 370px: lost: 25,26,27 > cancel; 28,29,30 > confirm, the dialog scrolls
+320px wide, six weeks, texts de
+  570 to 460px: clear
+  450 to 410px: the row of the actions is over the last days, no middle is lost
+  400px: lost: 26,27 > cancel; 28,29,30 > confirm
+  390 to 370px: lost: 26,27 > cancel; 28,29,30 > confirm, the dialog scrolls
+360px wide, six weeks, texts de
+  570 to 460px: clear
+  450 to 410px: the row of the actions is over the last days, no middle is lost
+  400px: lost: 26,27 > cancel; 29,30 > confirm
+  390 to 370px: lost: 26,27 > cancel; 29,30 > confirm, the dialog scrolls
+280px wide, six weeks, texts ru
+  570 to 460px: clear
+  450 to 410px: the row of the actions is over the last days, no middle is lost
+  400px: lost: 26,27 > cancel; 28,29,30 > confirm
+  390 to 370px: lost: 26,27 > cancel; 28,29,30 > confirm, the dialog scrolls
+320px wide, six weeks, texts ru
+  570 to 460px: clear
+  450 to 410px: the row of the actions is over the last days, no middle is lost
+  400px: lost: 26,27 > cancel; 28,29,30 > confirm
+  390 to 370px: lost: 26,27 > cancel; 28,29,30 > confirm, the dialog scrolls
+360px wide, six weeks, texts ru
+  570 to 460px: clear
+  450 to 410px: the row of the actions is over the last days, no middle is lost
+  400px: lost: 27,28 > cancel; 29,30 > confirm
+  390 to 370px: lost: 27,28 > cancel; 29,30 > confirm, the dialog scrolls
+## header beside
+560px wide, six weeks, texts en
+  330 to 280px: clear
+  270 to 150px: clear, the dialog scrolls
+568px wide, six weeks, texts en
+  330 to 280px: clear
+  270 to 150px: clear, the dialog scrolls
+871px wide, six weeks, texts en
+  330 to 280px: clear
+  270 to 150px: clear, the dialog scrolls
+560px wide, six weeks, texts de
+  330 to 280px: clear
+  270 to 150px: clear, the dialog scrolls
+568px wide, six weeks, texts de
+  330 to 280px: clear
+  270 to 150px: clear, the dialog scrolls
+871px wide, six weeks, texts de
+  330 to 280px: clear
+  270 to 150px: clear, the dialog scrolls
+## the years and the text field
+years, 360px wide
+  470 to 410px: clear
+  400 to 360px: lost: 2028 > cancel
+  350 to 310px: lost: 2025 > cancel
+  300 to 260px: lost: 2022 > cancel
+  250 to 170px: lost: 2019 > cancel
+text field, 360px wide
+  470 to 230px: clear
+  220 to 190px: lost in part: the field > cancel
+  180 to 170px: clear
+years, 568px wide
+  330 to 150px: clear
+text field, 568px wide
+  330 to 150px: clear
+## a real press
+360x400 value 2024-08-17, the 13th chosen (Tue, Aug 13), then a press on the 29: events cancel close | value 2024-08-17 | open false | headline Tue, Aug 13
+360x400 value 2024-08-17, the 13th chosen (Tue, Aug 13), then a press on the 31: events change close | value 2024-08-13 | open false | headline Tue, Aug 13
+360x400 value 2024-08-17, the 13th chosen (Tue, Aug 13), then a press on the 23: events none | value 2024-08-17 | open true | headline Fri, Aug 23
+360x430 value 2025-08-17, the 13th chosen (Wed, Aug 13), then a press on the 31: events none | value 2025-08-17 | open true | headline Sun, Aug 31
+568x232 value 2024-08-17, the 13th chosen (Tue, Aug 13), then a press on the 31: events none | value 2024-08-17 | open true | headline Sat, Aug 31
+## enlarged text
+360px wide, six weeks, every text at 100%
+  600 to 460px: clear
+  450 to 410px: the row of the actions is over the last days, no middle is lost
+  400px: lost: 28,29 > cancel; 30 > confirm
+  390 to 370px: lost: 28,29 > cancel; 30 > confirm, the dialog scrolls
+  360px: lost: 21,22,28,29 > cancel; 23,30 > confirm, the dialog scrolls
+  350 to 340px: lost: 21,22 > cancel; 23 > confirm, the dialog scrolls
+  330px: lost: 14,15,21,22 > cancel; 16,23 > confirm, the dialog scrolls
+  320 to 310px: lost: 14,15 > cancel; 16 > confirm, the dialog scrolls
+  300 to 290px: lost: 7,8,14,15 > cancel; 9,16 > confirm, the dialog scrolls
+  280px: lost: 7,8 > cancel; 9 > confirm, the dialog scrolls
+  270 to 260px: lost: 1,7,8 > cancel; 2,9 > confirm, the dialog scrolls
+  250 to 170px: lost: 1 > cancel; 2 > confirm, the dialog scrolls
+412px wide, six weeks, every text at 100%
+  600 to 460px: clear
+  450 to 410px: the row of the actions is over the last days, no middle is lost
+  400px: lost: 28,29 > cancel; 30 > confirm
+  390 to 370px: lost: 28,29 > cancel; 30 > confirm, the dialog scrolls
+  360px: lost: 21,22,28,29 > cancel; 23,30 > confirm, the dialog scrolls
+  350 to 340px: lost: 21,22 > cancel; 23 > confirm, the dialog scrolls
+  330px: lost: 14,15,21,22 > cancel; 16,23 > confirm, the dialog scrolls
+  320 to 310px: lost: 14,15 > cancel; 16 > confirm, the dialog scrolls
+  300 to 290px: lost: 7,8,14,15 > cancel; 9,16 > confirm, the dialog scrolls
+  280px: lost: 7,8 > cancel; 9 > confirm, the dialog scrolls
+  270 to 260px: lost: 1,7,8 > cancel; 2,9 > confirm, the dialog scrolls
+  250 to 170px: lost: 1 > cancel; 2 > confirm, the dialog scrolls
+360px wide, six weeks, every text at 130%
+  600 to 460px: clear
+  450 to 410px: the row of the actions is over the last days, no middle is lost
+  400px: lost: 28,29 > cancel; 30 > confirm
+  390 to 370px: lost: 28,29 > cancel; 30 > confirm, the dialog scrolls
+  360px: lost: 21,22,28,29 > cancel; 23,30 > confirm, the dialog scrolls
+  350 to 340px: lost: 21,22 > cancel; 23 > confirm, the dialog scrolls
+  330px: lost: 14,15,21,22 > cancel; 16,23 > confirm, the dialog scrolls
+  320 to 310px: lost: 14,15 > cancel; 16 > confirm, the dialog scrolls
+  300 to 290px: lost: 7,8,14,15 > cancel; 9,16 > confirm, the dialog scrolls
+  280px: lost: 7,8 > cancel; 9 > confirm, the dialog scrolls
+  270 to 260px: lost: 1,7,8 > cancel; 2,9 > confirm, the dialog scrolls
+  250 to 170px: lost: 1 > cancel; 2 > confirm, the dialog scrolls
+412px wide, six weeks, every text at 130%
+  600 to 460px: clear
+  450 to 410px: the row of the actions is over the last days, no middle is lost
+  400px: lost: 28,29 > cancel; 30 > confirm
+  390 to 370px: lost: 28,29 > cancel; 30 > confirm, the dialog scrolls
+  360px: lost: 21,22,28,29 > cancel; 23,30 > confirm, the dialog scrolls
+  350 to 340px: lost: 21,22 > cancel; 23 > confirm, the dialog scrolls
+  330px: lost: 14,15,21,22 > cancel; 16,23 > confirm, the dialog scrolls
+  320 to 310px: lost: 14,15 > cancel; 16 > confirm, the dialog scrolls
+  300 to 290px: lost: 7,8,14,15 > cancel; 9,16 > confirm, the dialog scrolls
+  280px: lost: 7,8 > cancel; 9 > confirm, the dialog scrolls
+  270 to 260px: lost: 1,7,8 > cancel; 2,9 > confirm, the dialog scrolls
+  250 to 170px: lost: 1 > cancel; 2 > confirm, the dialog scrolls
+360px wide, six weeks, every text at 200%
+  600 to 580px: clear
+  570 to 420px: the row of the actions is over the last days, no middle is lost
+  410px: lost: 27,28 > cancel; 30 > confirm
+  400 to 390px: lost: 27,28 > cancel; 30 > confirm, the dialog scrolls
+  380 to 370px: lost: 20,21,27,28 > cancel; 23,30 > confirm, the dialog scrolls
+  360 to 350px: lost: 20,21 > cancel; 23 > confirm, the dialog scrolls
+  340px: lost: 13,14,20,21 > cancel; 16,23 > confirm, the dialog scrolls
+  330 to 320px: lost: 13,14 > cancel; 16 > confirm, the dialog scrolls
+  310px: lost: 6,7,13,14 > cancel; 9,16 > confirm, the dialog scrolls
+  300 to 290px: lost: 6,7 > cancel; 9 > confirm, the dialog scrolls
+  280 to 270px: lost: 2,9 > confirm; 6,7 > cancel, the dialog scrolls
+  260 to 170px: lost: 2 > confirm, the dialog scrolls
+412px wide, six weeks, every text at 200%
+  600 to 580px: clear
+  570 to 420px: the row of the actions is over the last days, no middle is lost
+  410px: lost: 27,28 > cancel; 30 > confirm
+  400 to 390px: lost: 27,28 > cancel; 30 > confirm, the dialog scrolls
+  380 to 370px: lost: 20,21,27,28 > cancel; 23,30 > confirm, the dialog scrolls
+  360 to 350px: lost: 20,21 > cancel; 23 > confirm, the dialog scrolls
+  340px: lost: 13,14,20,21 > cancel; 16,23 > confirm, the dialog scrolls
+  330 to 320px: lost: 13,14 > cancel; 16 > confirm, the dialog scrolls
+  310px: lost: 6,7,13,14 > cancel; 9,16 > confirm, the dialog scrolls
+  300 to 290px: lost: 6,7 > cancel; 9 > confirm, the dialog scrolls
+  280 to 270px: lost: 2,9 > confirm; 6,7 > cancel, the dialog scrolls
+  260 to 170px: lost: 2 > confirm, the dialog scrolls
+568px wide, six weeks, every text at 130%
+  330 to 280px: clear
+  270 to 170px: clear, the dialog scrolls
+568px wide, six weeks, every text at 200%
+  330 to 300px: clear
+  290 to 170px: clear, the dialog scrolls
+## the range dialog
+basic, 320px wide, calendar
+  600 to 340px: clear
+  320 to 160px: clear, the dialog scrolls
+basic, 320px wide, years
+  600 to 160px: clear
+basic, 320px wide, input
+  600 to 160px: clear
+basic, 360px wide, calendar
+  600 to 340px: clear
+  320 to 160px: clear, the dialog scrolls
+basic, 360px wide, years
+  600 to 160px: clear
+basic, 360px wide, input
+  600 to 160px: clear
+basic, 568px wide, calendar
+  600 to 340px: clear
+  320 to 160px: clear, the dialog scrolls
+basic, 568px wide, years
+  600 to 160px: clear
+basic, 568px wide, input
+  600 to 160px: clear
+basic, 871px wide, calendar
+  600 to 340px: clear
+  320 to 160px: clear, the dialog scrolls
+basic, 871px wide, years
+  600 to 160px: clear
+basic, 871px wide, input
+  600 to 160px: clear
+full-screen, 320px wide, calendar
+  600 to 280px: clear
+  260 to 160px: clear, the dialog scrolls
+full-screen, 320px wide, years
+  600 to 160px: clear
+full-screen, 320px wide, input
+  600 to 160px: clear
+full-screen, 360px wide, calendar
+  600 to 280px: clear
+  260 to 160px: clear, the dialog scrolls
+full-screen, 360px wide, years
+  600 to 160px: clear
+full-screen, 360px wide, input
+  600 to 160px: clear
+full-screen, 568px wide, calendar
+  600 to 280px: clear
+  260 to 160px: clear, the dialog scrolls
+full-screen, 568px wide, years
+  600 to 160px: clear
+full-screen, 568px wide, input
+  600 to 160px: clear
+full-screen, 871px wide, calendar
+  600 to 280px: clear
+  260 to 160px: clear, the dialog scrolls
+full-screen, 871px wide, years
+  600 to 160px: clear
+full-screen, 871px wide, input
+  600 to 160px: clear
+basic, 320px wide, calendar, every text at 200%
+  600 to 340px: clear
+  320 to 160px: clear, the dialog scrolls
+basic, 320px wide, years, every text at 200%
+  600 to 160px: clear
+basic, 320px wide, input, every text at 200%
+  600 to 160px: clear
+basic, 360px wide, calendar, every text at 200%
+  600 to 340px: clear
+  320 to 160px: clear, the dialog scrolls
+basic, 360px wide, years, every text at 200%
+  600 to 160px: clear
+basic, 360px wide, input, every text at 200%
+  600 to 160px: clear
+basic, 568px wide, calendar, every text at 200%
+  600 to 340px: clear
+  320 to 160px: clear, the dialog scrolls
+basic, 568px wide, years, every text at 200%
+  600 to 160px: clear
+basic, 568px wide, input, every text at 200%
+  600 to 160px: clear
+basic, 871px wide, calendar, every text at 200%
+  600 to 340px: clear
+  320 to 160px: clear, the dialog scrolls
+basic, 871px wide, years, every text at 200%
+  600 to 160px: clear
+basic, 871px wide, input, every text at 200%
+  600 to 160px: clear
+full-screen, 320px wide, calendar, every text at 200%
+  600 to 280px: clear
+  260 to 160px: clear, the dialog scrolls
+full-screen, 320px wide, years, every text at 200%
+  600 to 160px: clear
+full-screen, 320px wide, input, every text at 200%
+  600 to 160px: clear
+full-screen, 360px wide, calendar, every text at 200%
+  600 to 280px: clear
+  260 to 160px: clear, the dialog scrolls
+full-screen, 360px wide, years, every text at 200%
+  600 to 160px: clear
+full-screen, 360px wide, input, every text at 200%
+  600 to 160px: clear
+full-screen, 568px wide, calendar, every text at 200%
+  600 to 280px: clear
+  260 to 160px: clear, the dialog scrolls
+full-screen, 568px wide, years, every text at 200%
+  600 to 160px: clear
+full-screen, 568px wide, input, every text at 200%
+  600 to 160px: clear
+full-screen, 871px wide, calendar, every text at 200%
+  600 to 280px: clear
+  260 to 160px: clear, the dialog scrolls
+full-screen, 871px wide, years, every text at 200%
+  600 to 160px: clear
+full-screen, 871px wide, input, every text at 200%
+  600 to 160px: clear
+
+##### firefox, the range dialog #####
+## the range dialog
+basic, 320px wide, calendar
+  600 to 340px: clear
+  320 to 160px: clear, the dialog scrolls
+basic, 320px wide, years
+  600 to 160px: clear
+basic, 320px wide, input
+  600 to 160px: clear
+basic, 360px wide, calendar
+  600 to 340px: clear
+  320 to 160px: clear, the dialog scrolls
+basic, 360px wide, years
+  600 to 160px: clear
+basic, 360px wide, input
+  600 to 160px: clear
+basic, 568px wide, calendar
+  600 to 340px: clear
+  320 to 160px: clear, the dialog scrolls
+basic, 568px wide, years
+  600 to 160px: clear
+basic, 568px wide, input
+  600 to 160px: clear
+basic, 871px wide, calendar
+  600 to 340px: clear
+  320 to 160px: clear, the dialog scrolls
+basic, 871px wide, years
+  600 to 160px: clear
+basic, 871px wide, input
+  600 to 160px: clear
+full-screen, 320px wide, calendar
+  600 to 280px: clear
+  260 to 160px: clear, the dialog scrolls
+full-screen, 320px wide, years
+  600 to 160px: clear
+full-screen, 320px wide, input
+  600 to 160px: clear
+full-screen, 360px wide, calendar
+  600 to 280px: clear
+  260 to 160px: clear, the dialog scrolls
+full-screen, 360px wide, years
+  600 to 160px: clear
+full-screen, 360px wide, input
+  600 to 160px: clear
+full-screen, 568px wide, calendar
+  600 to 280px: clear
+  260 to 160px: clear, the dialog scrolls
+full-screen, 568px wide, years
+  600 to 160px: clear
+full-screen, 568px wide, input
+  600 to 160px: clear
+full-screen, 871px wide, calendar
+  600 to 280px: clear
+  260 to 160px: clear, the dialog scrolls
+full-screen, 871px wide, years
+  600 to 160px: clear
+full-screen, 871px wide, input
+  600 to 160px: clear
+
+##### webkit, the range dialog #####
+## the range dialog
+basic, 320px wide, calendar
+  600 to 340px: clear
+  320 to 160px: clear, the dialog scrolls
+basic, 320px wide, years
+  600 to 160px: clear
+basic, 320px wide, input
+  600 to 160px: clear
+basic, 360px wide, calendar
+  600 to 340px: clear
+  320 to 160px: clear, the dialog scrolls
+basic, 360px wide, years
+  600 to 160px: clear
+basic, 360px wide, input
+  600 to 160px: clear
+basic, 568px wide, calendar
+  600 to 340px: clear
+  320 to 160px: clear, the dialog scrolls
+basic, 568px wide, years
+  600 to 160px: clear
+basic, 568px wide, input
+  600 to 160px: clear
+basic, 871px wide, calendar
+  600 to 340px: clear
+  320 to 160px: clear, the dialog scrolls
+basic, 871px wide, years
+  600 to 160px: clear
+basic, 871px wide, input
+  600 to 160px: clear
+full-screen, 320px wide, calendar
+  600 to 280px: clear
+  260 to 160px: clear, the dialog scrolls
+full-screen, 320px wide, years
+  600 to 160px: clear
+full-screen, 320px wide, input
+  600 to 160px: clear
+full-screen, 360px wide, calendar
+  600 to 280px: clear
+  260 to 160px: clear, the dialog scrolls
+full-screen, 360px wide, years
+  600 to 160px: clear
+full-screen, 360px wide, input
+  600 to 160px: clear
+full-screen, 568px wide, calendar
+  600 to 280px: clear
+  260 to 160px: clear, the dialog scrolls
+full-screen, 568px wide, years
+  600 to 160px: clear
+full-screen, 568px wide, input
+  600 to 160px: clear
+full-screen, 871px wide, calendar
+  600 to 280px: clear
+  260 to 160px: clear, the dialog scrolls
+full-screen, 871px wide, years
+  600 to 160px: clear
+full-screen, 871px wide, input
+  600 to 160px: clear
