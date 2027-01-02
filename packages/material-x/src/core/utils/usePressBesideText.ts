@@ -140,8 +140,8 @@ function findCaret(
  * inside the text stays, and so does a selection that isn't the whole value.
  *
  * @param control - The text control in the shadow tree.
- * @param beside - The elements of the shadow tree that are beside the line, such
- *   as an icon's slot. A press on one is beside the line at each of its heights.
+ * @param beside - The slots that are beside the line, such as an icon's. A press
+ *   on the content of one is beside the line at each of its heights.
  * @param area - The host, or an element of the shadow tree around `control`.
  */
 export function usePressBesideText(
@@ -177,7 +177,9 @@ export function usePressBesideText(
         control,
         event.clientX,
         event.clientY,
-        inner.some((node) => besides.has(node)),
+        // A slot can be higher than its content, and is itself the innermost
+        // node of a press on its empty room.
+        inner.slice(1).some((node) => besides.has(node)),
       );
       // Before the focus, which scrolls the text to the caret.
       control.setSelectionRange(caret, caret);

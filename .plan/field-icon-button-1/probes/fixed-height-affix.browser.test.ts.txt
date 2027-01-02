@@ -1,0 +1,46 @@
+import { afterAll, it } from 'vitest';
+import { server } from 'vitest/browser';
+import '../../src/text-field/multiline-text-field.ts';
+import '../../src/text-field/text-field.ts';
+import { nextPaint } from '../browser.ts';
+
+// A prefix or a suffix higher than the container, in a field whose height the
+// page fixes. "affix" is a trial in which both end at the row h, as the slots do.
+const TRIALS: Record<string, string> = {
+  built: '',
+  affix: '.prefix, .suffix { grid-row-end: h; }',
+};
+const STATES = ['auto', '40px', '56px', '80px', '100px', '200px'];
+const rows: string[] = [];
+afterAll(() => {
+  throw new Error('\n## probe\n' + rows.join('\n') + '\n## end');
+});
+
+it('reads', async () => {
+  for (const [trial, css] of Object.entries(TRIALS))
+    for (const tag of ['mx-text-field', 'mx-multiline-text-field'])
+      for (const outlined of [false, true])
+        for (const slot of ['none', 'prefix', 'suffix'])
+          for (const size of STATES) {
+            const field: any = document.createElement(tag);
+            field.toggleAttribute('outlined', outlined);
+            field.style.cssText = 'inline-size:300px;block-size:' + size;
+            field.innerHTML = '<span slot="label">Name</span><span slot="support">Support</span>' + (slot === 'none' ? '' : '<div slot="' + slot + '" style="inline-size:24px;block-size:72px"></div>');
+            document.body.replaceChildren(field);
+            const sheet = new CSSStyleSheet();
+            sheet.replaceSync(css);
+            field.shadowRoot.adoptedStyleSheets = [...field.shadowRoot.adoptedStyleSheets, sheet];
+            field.value = 'Ann';
+            await nextPaint();
+            await new Promise((done) => setTimeout(done, 300));
+            const origin = field.shadowRoot.querySelector('.notched-outline').getBoundingClientRect();
+            const at = (e: Element | null) => {
+              if (!e) return '-';
+              const r = e.getBoundingClientRect();
+              return Math.round(r.top - origin.top) + '..' + Math.round(r.bottom - origin.top);
+            };
+            const content = field.querySelector('[slot=' + slot + ']');
+            const outside = content && content.getBoundingClientRect().bottom > origin.bottom + 0.5 ? 'OUTSIDE' : 'inside';
+            rows.push([server.browser, trial, tag, outlined ? 'outlined' : 'filled', slot, size, 'container ' + Math.round(origin.height), 'content ' + at(content), 'value ' + at(field.shadowRoot.querySelector('.input')), 'support ' + at(field.querySelector('[slot=support]')), content ? outside : '-'].join(' | '));
+          }
+}, 300000);

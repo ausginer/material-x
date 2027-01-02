@@ -1,0 +1,451 @@
+The rows that fail with each mutation, at ae0695ecf, in tests/text-field/field-icon-button, field-enlarged, field-press and field-higher. "rows2" ran in the first two alone.
+- noline: the slot without its hidden line
+- rows2: the slot in the rows b and a, centered there, as the select's was
+- rows: the slot in the rows b and a, at their start
+- center: no align-items: center
+- selfstart: no align-self: start
+- hook: the hook without its condition
+
+## noline, chromium: Tests  78 failed | 360 passed | 6 skipped (444)
+
+tests/text-field/field-enlarged.browser.test.ts:186 > fields with every text enlarged (#1347) > filled mx-text-field > should have its icons and its label at rest in its middle at 200%, with a value
+tests/text-field/field-enlarged.browser.test.ts:186 > fields with every text enlarged (#1347) > filled mx-text-field > should have its icons and its label at rest in its middle at 200%, without a value
+tests/text-field/field-enlarged.browser.test.ts:186 > fields with every text enlarged (#1347) > filled mx-multiline-text-field > should have its icons and its label at rest in its middle at 200%, with a value
+tests/text-field/field-enlarged.browser.test.ts:186 > fields with every text enlarged (#1347) > filled mx-multiline-text-field > should have its icons and its label at rest in its middle at 200%, without a value
+tests/text-field/field-enlarged.browser.test.ts:186 > fields with every text enlarged (#1347) > filled mx-select > should have its icons and its label at rest in its middle at 200%, with a value
+tests/text-field/field-enlarged.browser.test.ts:186 > fields with every text enlarged (#1347) > filled mx-select > should have its icons and its label at rest in its middle at 200%, without a value
+tests/text-field/field-enlarged.browser.test.ts:204 > fields with every text enlarged (#1347) > filled mx-text-field > should have its parts in their middles at 200% with an input line height of 30px
+tests/text-field/field-enlarged.browser.test.ts:204 > fields with every text enlarged (#1347) > filled mx-multiline-text-field > should have its parts in their middles at 200% with an input line height of 30px
+tests/text-field/field-enlarged.browser.test.ts:204 > fields with every text enlarged (#1347) > filled mx-select > should have its parts in their middles at 200% with an input line height of 30px
+tests/text-field/field-enlarged.browser.test.ts:186 > fields with every text enlarged (#1347) > outlined mx-text-field > should have its icons and its label at rest in its middle at 200%, with a value
+tests/text-field/field-enlarged.browser.test.ts:186 > fields with every text enlarged (#1347) > outlined mx-text-field > should have its icons and its label at rest in its middle at 200%, without a value
+tests/text-field/field-enlarged.browser.test.ts:186 > fields with every text enlarged (#1347) > outlined mx-multiline-text-field > should have its icons and its label at rest in its middle at 200%, with a value
+tests/text-field/field-enlarged.browser.test.ts:186 > fields with every text enlarged (#1347) > outlined mx-multiline-text-field > should have its icons and its label at rest in its middle at 200%, without a value
+tests/text-field/field-enlarged.browser.test.ts:186 > fields with every text enlarged (#1347) > outlined mx-select > should have its icons and its label at rest in its middle at 200%, with a value
+tests/text-field/field-enlarged.browser.test.ts:186 > fields with every text enlarged (#1347) > outlined mx-select > should have its icons and its label at rest in its middle at 200%, without a value
+tests/text-field/field-enlarged.browser.test.ts:204 > fields with every text enlarged (#1347) > outlined mx-text-field > should have its parts in their middles at 200% with an input line height of 30px
+tests/text-field/field-enlarged.browser.test.ts:204 > fields with every text enlarged (#1347) > outlined mx-multiline-text-field > should have its parts in their middles at 200% with an input line height of 30px
+tests/text-field/field-enlarged.browser.test.ts:204 > fields with every text enlarged (#1347) > outlined mx-select > should have its parts in their middles at 200% with an input line height of 30px
+tests/text-field/field-enlarged.browser.test.ts:361 > filled mx-text-field with content that is no icon (#1347) > should have the middle of a leading box of 20px where an icon has it (#1400)
+tests/text-field/field-enlarged.browser.test.ts:361 > outlined mx-text-field with content that is no icon (#1347) > should have the middle of a leading box of 20px where an icon has it (#1400)
+tests/text-field/field-enlarged.browser.test.ts:361 > filled mx-multiline-text-field with content that is no icon (#1347) > should have the middle of a leading box of 20px where an icon has it (#1400)
+tests/text-field/field-enlarged.browser.test.ts:361 > outlined mx-multiline-text-field with content that is no icon (#1347) > should have the middle of a leading box of 20px where an icon has it (#1400)
+tests/text-field/field-enlarged.browser.test.ts:361 > filled mx-select with content that is no icon (#1347) > should have the middle of a leading box of 20px where an icon has it (#1400)
+tests/text-field/field-enlarged.browser.test.ts:361 > outlined mx-select with content that is no icon (#1347) > should have the middle of a leading box of 20px where an icon has it (#1400)
+tests/text-field/field-icon-button.browser.test.ts:115 > filled mx-text-field with content in lead (#1400) > should have an icon in the middle of its container
+tests/text-field/field-icon-button.browser.test.ts:115 > outlined mx-text-field with content in lead (#1400) > should have an icon in the middle of its container
+tests/text-field/field-icon-button.browser.test.ts:115 > filled mx-text-field with content in trail (#1400) > should have an icon in the middle of its container
+tests/text-field/field-icon-button.browser.test.ts:115 > outlined mx-text-field with content in trail (#1400) > should have an icon in the middle of its container
+tests/text-field/field-icon-button.browser.test.ts:115 > filled mx-multiline-text-field with content in lead (#1400) > should have an icon in the middle of its container
+tests/text-field/field-icon-button.browser.test.ts:115 > outlined mx-multiline-text-field with content in lead (#1400) > should have an icon in the middle of its container
+tests/text-field/field-icon-button.browser.test.ts:115 > filled mx-multiline-text-field with content in trail (#1400) > should have an icon in the middle of its container
+tests/text-field/field-icon-button.browser.test.ts:115 > outlined mx-multiline-text-field with content in trail (#1400) > should have an icon in the middle of its container
+tests/text-field/field-icon-button.browser.test.ts:115 > filled mx-select with content in lead (#1400) > should have an icon in the middle of its container
+tests/text-field/field-icon-button.browser.test.ts:115 > outlined mx-select with content in lead (#1400) > should have an icon in the middle of its container
+tests/text-field/field-icon-button.browser.test.ts:126 > filled mx-text-field with content in lead (#1400) > should have an icon button where an icon is, and be as high as with it, at its own height
+tests/text-field/field-icon-button.browser.test.ts:126 > outlined mx-text-field with content in lead (#1400) > should have an icon button where an icon is, and be as high as with it, at its own height
+tests/text-field/field-icon-button.browser.test.ts:126 > filled mx-text-field with content in trail (#1400) > should have an icon button where an icon is, and be as high as with it, at its own height
+tests/text-field/field-icon-button.browser.test.ts:126 > outlined mx-text-field with content in trail (#1400) > should have an icon button where an icon is, and be as high as with it, at its own height
+tests/text-field/field-icon-button.browser.test.ts:126 > filled mx-multiline-text-field with content in lead (#1400) > should have an icon button where an icon is, and be as high as with it, at its own height
+tests/text-field/field-icon-button.browser.test.ts:126 > outlined mx-multiline-text-field with content in lead (#1400) > should have an icon button where an icon is, and be as high as with it, at its own height
+tests/text-field/field-icon-button.browser.test.ts:126 > filled mx-multiline-text-field with content in trail (#1400) > should have an icon button where an icon is, and be as high as with it, at its own height
+tests/text-field/field-icon-button.browser.test.ts:126 > outlined mx-multiline-text-field with content in trail (#1400) > should have an icon button where an icon is, and be as high as with it, at its own height
+tests/text-field/field-icon-button.browser.test.ts:126 > filled mx-select with content in lead (#1400) > should have an icon button where an icon is, and be as high as with it, at its own height
+tests/text-field/field-icon-button.browser.test.ts:126 > outlined mx-select with content in lead (#1400) > should have an icon button where an icon is, and be as high as with it, at its own height
+tests/text-field/field-icon-button.browser.test.ts:126 > filled mx-text-field with content in lead (#1400) > should have an icon button where an icon is, and be as high as with it, at a container height of 40px
+tests/text-field/field-icon-button.browser.test.ts:126 > outlined mx-text-field with content in lead (#1400) > should have an icon button where an icon is, and be as high as with it, at a container height of 40px
+tests/text-field/field-icon-button.browser.test.ts:126 > filled mx-text-field with content in trail (#1400) > should have an icon button where an icon is, and be as high as with it, at a container height of 40px
+tests/text-field/field-icon-button.browser.test.ts:126 > outlined mx-text-field with content in trail (#1400) > should have an icon button where an icon is, and be as high as with it, at a container height of 40px
+tests/text-field/field-icon-button.browser.test.ts:126 > filled mx-multiline-text-field with content in lead (#1400) > should have an icon button where an icon is, and be as high as with it, at a container height of 40px
+tests/text-field/field-icon-button.browser.test.ts:126 > outlined mx-multiline-text-field with content in lead (#1400) > should have an icon button where an icon is, and be as high as with it, at a container height of 40px
+tests/text-field/field-icon-button.browser.test.ts:126 > filled mx-multiline-text-field with content in trail (#1400) > should have an icon button where an icon is, and be as high as with it, at a container height of 40px
+tests/text-field/field-icon-button.browser.test.ts:126 > outlined mx-multiline-text-field with content in trail (#1400) > should have an icon button where an icon is, and be as high as with it, at a container height of 40px
+tests/text-field/field-icon-button.browser.test.ts:126 > filled mx-select with content in lead (#1400) > should have an icon button where an icon is, and be as high as with it, at a container height of 40px
+tests/text-field/field-icon-button.browser.test.ts:126 > outlined mx-select with content in lead (#1400) > should have an icon button where an icon is, and be as high as with it, at a container height of 40px
+tests/text-field/field-icon-button.browser.test.ts:126 > filled mx-text-field with content in lead (#1400) > should have an icon button where an icon is, and be as high as with it, at a container height of 72px
+tests/text-field/field-icon-button.browser.test.ts:126 > outlined mx-text-field with content in lead (#1400) > should have an icon button where an icon is, and be as high as with it, at a container height of 72px
+tests/text-field/field-icon-button.browser.test.ts:126 > filled mx-text-field with content in trail (#1400) > should have an icon button where an icon is, and be as high as with it, at a container height of 72px
+tests/text-field/field-icon-button.browser.test.ts:126 > outlined mx-text-field with content in trail (#1400) > should have an icon button where an icon is, and be as high as with it, at a container height of 72px
+tests/text-field/field-icon-button.browser.test.ts:126 > filled mx-multiline-text-field with content in lead (#1400) > should have an icon button where an icon is, and be as high as with it, at a container height of 72px
+tests/text-field/field-icon-button.browser.test.ts:126 > outlined mx-multiline-text-field with content in lead (#1400) > should have an icon button where an icon is, and be as high as with it, at a container height of 72px
+tests/text-field/field-icon-button.browser.test.ts:126 > filled mx-multiline-text-field with content in trail (#1400) > should have an icon button where an icon is, and be as high as with it, at a container height of 72px
+tests/text-field/field-icon-button.browser.test.ts:126 > outlined mx-multiline-text-field with content in trail (#1400) > should have an icon button where an icon is, and be as high as with it, at a container height of 72px
+tests/text-field/field-icon-button.browser.test.ts:126 > filled mx-select with content in lead (#1400) > should have an icon button where an icon is, and be as high as with it, at a container height of 72px
+tests/text-field/field-icon-button.browser.test.ts:126 > outlined mx-select with content in lead (#1400) > should have an icon button where an icon is, and be as high as with it, at a container height of 72px
+tests/text-field/field-icon-button.browser.test.ts:136 > filled mx-text-field with content in lead (#1400) > with enlarged text > should have an icon button where an icon is, and be as high as with it, at 200%
+tests/text-field/field-icon-button.browser.test.ts:136 > filled mx-text-field with content in trail (#1400) > with enlarged text > should have an icon button where an icon is, and be as high as with it, at 200%
+tests/text-field/field-icon-button.browser.test.ts:136 > filled mx-multiline-text-field with content in lead (#1400) > with enlarged text > should have an icon button where an icon is, and be as high as with it, at 200%
+tests/text-field/field-icon-button.browser.test.ts:136 > filled mx-multiline-text-field with content in trail (#1400) > with enlarged text > should have an icon button where an icon is, and be as high as with it, at 200%
+tests/text-field/field-icon-button.browser.test.ts:136 > filled mx-select with content in lead (#1400) > with enlarged text > should have an icon button where an icon is, and be as high as with it, at 200%
+tests/text-field/field-icon-button.browser.test.ts:136 > outlined mx-text-field with content in lead (#1400) > with enlarged text > should have an icon button where an icon is, and be as high as with it, at 200%
+tests/text-field/field-icon-button.browser.test.ts:136 > outlined mx-text-field with content in trail (#1400) > with enlarged text > should have an icon button where an icon is, and be as high as with it, at 200%
+tests/text-field/field-icon-button.browser.test.ts:136 > outlined mx-multiline-text-field with content in lead (#1400) > with enlarged text > should have an icon button where an icon is, and be as high as with it, at 200%
+tests/text-field/field-icon-button.browser.test.ts:136 > outlined mx-multiline-text-field with content in trail (#1400) > with enlarged text > should have an icon button where an icon is, and be as high as with it, at 200%
+tests/text-field/field-icon-button.browser.test.ts:136 > outlined mx-select with content in lead (#1400) > with enlarged text > should have an icon button where an icon is, and be as high as with it, at 200%
+tests/text-field/field-icon-button.browser.test.ts:176 > filled mx-text-field pressed in the column of an icon in trail (#1370) > should put the caret by a press above the icon at the start
+tests/text-field/field-icon-button.browser.test.ts:176 > outlined mx-text-field pressed in the column of an icon in trail (#1370) > should put the caret by a press above the icon at the start
+tests/text-field/field-icon-button.browser.test.ts:176 > filled mx-multiline-text-field pressed in the column of an icon in trail (#1370) > should put the caret by a press above the icon at the start
+tests/text-field/field-icon-button.browser.test.ts:176 > outlined mx-multiline-text-field pressed in the column of an icon in trail (#1370) > should put the caret by a press above the icon at the start
+
+## noline, firefox: Tests  50 failed | 258 passed | 136 skipped (444)
+
+tests/text-field/field-enlarged.browser.test.ts:361 > filled mx-text-field with content that is no icon (#1347) > should have the middle of a leading box of 20px where an icon has it (#1400)
+tests/text-field/field-enlarged.browser.test.ts:361 > outlined mx-text-field with content that is no icon (#1347) > should have the middle of a leading box of 20px where an icon has it (#1400)
+tests/text-field/field-enlarged.browser.test.ts:361 > filled mx-multiline-text-field with content that is no icon (#1347) > should have the middle of a leading box of 20px where an icon has it (#1400)
+tests/text-field/field-enlarged.browser.test.ts:361 > outlined mx-multiline-text-field with content that is no icon (#1347) > should have the middle of a leading box of 20px where an icon has it (#1400)
+tests/text-field/field-enlarged.browser.test.ts:361 > filled mx-select with content that is no icon (#1347) > should have the middle of a leading box of 20px where an icon has it (#1400)
+tests/text-field/field-enlarged.browser.test.ts:361 > outlined mx-select with content that is no icon (#1347) > should have the middle of a leading box of 20px where an icon has it (#1400)
+tests/text-field/field-icon-button.browser.test.ts:115 > filled mx-text-field with content in lead (#1400) > should have an icon in the middle of its container
+tests/text-field/field-icon-button.browser.test.ts:115 > outlined mx-text-field with content in lead (#1400) > should have an icon in the middle of its container
+tests/text-field/field-icon-button.browser.test.ts:115 > filled mx-text-field with content in trail (#1400) > should have an icon in the middle of its container
+tests/text-field/field-icon-button.browser.test.ts:115 > outlined mx-text-field with content in trail (#1400) > should have an icon in the middle of its container
+tests/text-field/field-icon-button.browser.test.ts:115 > filled mx-multiline-text-field with content in lead (#1400) > should have an icon in the middle of its container
+tests/text-field/field-icon-button.browser.test.ts:115 > outlined mx-multiline-text-field with content in lead (#1400) > should have an icon in the middle of its container
+tests/text-field/field-icon-button.browser.test.ts:115 > filled mx-multiline-text-field with content in trail (#1400) > should have an icon in the middle of its container
+tests/text-field/field-icon-button.browser.test.ts:115 > outlined mx-multiline-text-field with content in trail (#1400) > should have an icon in the middle of its container
+tests/text-field/field-icon-button.browser.test.ts:115 > filled mx-select with content in lead (#1400) > should have an icon in the middle of its container
+tests/text-field/field-icon-button.browser.test.ts:115 > outlined mx-select with content in lead (#1400) > should have an icon in the middle of its container
+tests/text-field/field-icon-button.browser.test.ts:126 > filled mx-text-field with content in lead (#1400) > should have an icon button where an icon is, and be as high as with it, at its own height
+tests/text-field/field-icon-button.browser.test.ts:126 > outlined mx-text-field with content in lead (#1400) > should have an icon button where an icon is, and be as high as with it, at its own height
+tests/text-field/field-icon-button.browser.test.ts:126 > filled mx-text-field with content in trail (#1400) > should have an icon button where an icon is, and be as high as with it, at its own height
+tests/text-field/field-icon-button.browser.test.ts:126 > outlined mx-text-field with content in trail (#1400) > should have an icon button where an icon is, and be as high as with it, at its own height
+tests/text-field/field-icon-button.browser.test.ts:126 > filled mx-multiline-text-field with content in lead (#1400) > should have an icon button where an icon is, and be as high as with it, at its own height
+tests/text-field/field-icon-button.browser.test.ts:126 > outlined mx-multiline-text-field with content in lead (#1400) > should have an icon button where an icon is, and be as high as with it, at its own height
+tests/text-field/field-icon-button.browser.test.ts:126 > filled mx-multiline-text-field with content in trail (#1400) > should have an icon button where an icon is, and be as high as with it, at its own height
+tests/text-field/field-icon-button.browser.test.ts:126 > outlined mx-multiline-text-field with content in trail (#1400) > should have an icon button where an icon is, and be as high as with it, at its own height
+tests/text-field/field-icon-button.browser.test.ts:126 > filled mx-select with content in lead (#1400) > should have an icon button where an icon is, and be as high as with it, at its own height
+tests/text-field/field-icon-button.browser.test.ts:126 > outlined mx-select with content in lead (#1400) > should have an icon button where an icon is, and be as high as with it, at its own height
+tests/text-field/field-icon-button.browser.test.ts:126 > filled mx-text-field with content in lead (#1400) > should have an icon button where an icon is, and be as high as with it, at a container height of 40px
+tests/text-field/field-icon-button.browser.test.ts:126 > outlined mx-text-field with content in lead (#1400) > should have an icon button where an icon is, and be as high as with it, at a container height of 40px
+tests/text-field/field-icon-button.browser.test.ts:126 > filled mx-text-field with content in trail (#1400) > should have an icon button where an icon is, and be as high as with it, at a container height of 40px
+tests/text-field/field-icon-button.browser.test.ts:126 > outlined mx-text-field with content in trail (#1400) > should have an icon button where an icon is, and be as high as with it, at a container height of 40px
+tests/text-field/field-icon-button.browser.test.ts:126 > filled mx-multiline-text-field with content in lead (#1400) > should have an icon button where an icon is, and be as high as with it, at a container height of 40px
+tests/text-field/field-icon-button.browser.test.ts:126 > outlined mx-multiline-text-field with content in lead (#1400) > should have an icon button where an icon is, and be as high as with it, at a container height of 40px
+tests/text-field/field-icon-button.browser.test.ts:126 > filled mx-multiline-text-field with content in trail (#1400) > should have an icon button where an icon is, and be as high as with it, at a container height of 40px
+tests/text-field/field-icon-button.browser.test.ts:126 > outlined mx-multiline-text-field with content in trail (#1400) > should have an icon button where an icon is, and be as high as with it, at a container height of 40px
+tests/text-field/field-icon-button.browser.test.ts:126 > filled mx-select with content in lead (#1400) > should have an icon button where an icon is, and be as high as with it, at a container height of 40px
+tests/text-field/field-icon-button.browser.test.ts:126 > outlined mx-select with content in lead (#1400) > should have an icon button where an icon is, and be as high as with it, at a container height of 40px
+tests/text-field/field-icon-button.browser.test.ts:126 > filled mx-text-field with content in lead (#1400) > should have an icon button where an icon is, and be as high as with it, at a container height of 72px
+tests/text-field/field-icon-button.browser.test.ts:126 > outlined mx-text-field with content in lead (#1400) > should have an icon button where an icon is, and be as high as with it, at a container height of 72px
+tests/text-field/field-icon-button.browser.test.ts:126 > filled mx-text-field with content in trail (#1400) > should have an icon button where an icon is, and be as high as with it, at a container height of 72px
+tests/text-field/field-icon-button.browser.test.ts:126 > outlined mx-text-field with content in trail (#1400) > should have an icon button where an icon is, and be as high as with it, at a container height of 72px
+tests/text-field/field-icon-button.browser.test.ts:126 > filled mx-multiline-text-field with content in lead (#1400) > should have an icon button where an icon is, and be as high as with it, at a container height of 72px
+tests/text-field/field-icon-button.browser.test.ts:126 > outlined mx-multiline-text-field with content in lead (#1400) > should have an icon button where an icon is, and be as high as with it, at a container height of 72px
+tests/text-field/field-icon-button.browser.test.ts:126 > filled mx-multiline-text-field with content in trail (#1400) > should have an icon button where an icon is, and be as high as with it, at a container height of 72px
+tests/text-field/field-icon-button.browser.test.ts:126 > outlined mx-multiline-text-field with content in trail (#1400) > should have an icon button where an icon is, and be as high as with it, at a container height of 72px
+tests/text-field/field-icon-button.browser.test.ts:126 > filled mx-select with content in lead (#1400) > should have an icon button where an icon is, and be as high as with it, at a container height of 72px
+tests/text-field/field-icon-button.browser.test.ts:126 > outlined mx-select with content in lead (#1400) > should have an icon button where an icon is, and be as high as with it, at a container height of 72px
+tests/text-field/field-icon-button.browser.test.ts:176 > filled mx-text-field pressed in the column of an icon in trail (#1370) > should put the caret by a press above the icon at the start
+tests/text-field/field-icon-button.browser.test.ts:176 > outlined mx-text-field pressed in the column of an icon in trail (#1370) > should put the caret by a press above the icon at the start
+tests/text-field/field-icon-button.browser.test.ts:176 > filled mx-multiline-text-field pressed in the column of an icon in trail (#1370) > should put the caret by a press above the icon at the start
+tests/text-field/field-icon-button.browser.test.ts:176 > outlined mx-multiline-text-field pressed in the column of an icon in trail (#1370) > should put the caret by a press above the icon at the start
+
+## noline, webkit: Tests  50 failed | 260 passed | 134 skipped (444)
+
+tests/text-field/field-enlarged.browser.test.ts:361 > filled mx-text-field with content that is no icon (#1347) > should have the middle of a leading box of 20px where an icon has it (#1400)
+tests/text-field/field-enlarged.browser.test.ts:361 > outlined mx-text-field with content that is no icon (#1347) > should have the middle of a leading box of 20px where an icon has it (#1400)
+tests/text-field/field-enlarged.browser.test.ts:361 > filled mx-multiline-text-field with content that is no icon (#1347) > should have the middle of a leading box of 20px where an icon has it (#1400)
+tests/text-field/field-enlarged.browser.test.ts:361 > outlined mx-multiline-text-field with content that is no icon (#1347) > should have the middle of a leading box of 20px where an icon has it (#1400)
+tests/text-field/field-enlarged.browser.test.ts:361 > filled mx-select with content that is no icon (#1347) > should have the middle of a leading box of 20px where an icon has it (#1400)
+tests/text-field/field-enlarged.browser.test.ts:361 > outlined mx-select with content that is no icon (#1347) > should have the middle of a leading box of 20px where an icon has it (#1400)
+tests/text-field/field-icon-button.browser.test.ts:115 > filled mx-text-field with content in lead (#1400) > should have an icon in the middle of its container
+tests/text-field/field-icon-button.browser.test.ts:126 > filled mx-text-field with content in lead (#1400) > should have an icon button where an icon is, and be as high as with it, at its own height
+tests/text-field/field-icon-button.browser.test.ts:126 > filled mx-text-field with content in lead (#1400) > should have an icon button where an icon is, and be as high as with it, at a container height of 40px
+tests/text-field/field-icon-button.browser.test.ts:126 > outlined mx-text-field with content in lead (#1400) > should have an icon button where an icon is, and be as high as with it, at a container height of 40px
+tests/text-field/field-icon-button.browser.test.ts:126 > filled mx-text-field with content in trail (#1400) > should have an icon button where an icon is, and be as high as with it, at a container height of 40px
+tests/text-field/field-icon-button.browser.test.ts:126 > outlined mx-text-field with content in trail (#1400) > should have an icon button where an icon is, and be as high as with it, at a container height of 40px
+tests/text-field/field-icon-button.browser.test.ts:126 > filled mx-multiline-text-field with content in lead (#1400) > should have an icon button where an icon is, and be as high as with it, at a container height of 40px
+tests/text-field/field-icon-button.browser.test.ts:126 > outlined mx-multiline-text-field with content in lead (#1400) > should have an icon button where an icon is, and be as high as with it, at a container height of 40px
+tests/text-field/field-icon-button.browser.test.ts:126 > filled mx-multiline-text-field with content in trail (#1400) > should have an icon button where an icon is, and be as high as with it, at a container height of 40px
+tests/text-field/field-icon-button.browser.test.ts:126 > outlined mx-multiline-text-field with content in trail (#1400) > should have an icon button where an icon is, and be as high as with it, at a container height of 40px
+tests/text-field/field-icon-button.browser.test.ts:126 > filled mx-select with content in lead (#1400) > should have an icon button where an icon is, and be as high as with it, at a container height of 40px
+tests/text-field/field-icon-button.browser.test.ts:126 > outlined mx-select with content in lead (#1400) > should have an icon button where an icon is, and be as high as with it, at a container height of 40px
+tests/text-field/field-icon-button.browser.test.ts:126 > filled mx-text-field with content in lead (#1400) > should have an icon button where an icon is, and be as high as with it, at a container height of 72px
+tests/text-field/field-icon-button.browser.test.ts:126 > outlined mx-text-field with content in lead (#1400) > should have an icon button where an icon is, and be as high as with it, at a container height of 72px
+tests/text-field/field-icon-button.browser.test.ts:126 > filled mx-text-field with content in trail (#1400) > should have an icon button where an icon is, and be as high as with it, at a container height of 72px
+tests/text-field/field-icon-button.browser.test.ts:126 > outlined mx-text-field with content in trail (#1400) > should have an icon button where an icon is, and be as high as with it, at a container height of 72px
+tests/text-field/field-icon-button.browser.test.ts:126 > filled mx-multiline-text-field with content in lead (#1400) > should have an icon button where an icon is, and be as high as with it, at a container height of 72px
+tests/text-field/field-icon-button.browser.test.ts:126 > outlined mx-multiline-text-field with content in lead (#1400) > should have an icon button where an icon is, and be as high as with it, at a container height of 72px
+tests/text-field/field-icon-button.browser.test.ts:126 > filled mx-multiline-text-field with content in trail (#1400) > should have an icon button where an icon is, and be as high as with it, at a container height of 72px
+tests/text-field/field-icon-button.browser.test.ts:126 > outlined mx-multiline-text-field with content in trail (#1400) > should have an icon button where an icon is, and be as high as with it, at a container height of 72px
+tests/text-field/field-icon-button.browser.test.ts:126 > filled mx-select with content in lead (#1400) > should have an icon button where an icon is, and be as high as with it, at a container height of 72px
+tests/text-field/field-icon-button.browser.test.ts:126 > outlined mx-select with content in lead (#1400) > should have an icon button where an icon is, and be as high as with it, at a container height of 72px
+tests/text-field/field-icon-button.browser.test.ts:115 > outlined mx-text-field with content in lead (#1400) > should have an icon in the middle of its container
+tests/text-field/field-icon-button.browser.test.ts:115 > filled mx-text-field with content in trail (#1400) > should have an icon in the middle of its container
+tests/text-field/field-icon-button.browser.test.ts:115 > outlined mx-text-field with content in trail (#1400) > should have an icon in the middle of its container
+tests/text-field/field-icon-button.browser.test.ts:115 > filled mx-multiline-text-field with content in lead (#1400) > should have an icon in the middle of its container
+tests/text-field/field-icon-button.browser.test.ts:115 > outlined mx-multiline-text-field with content in lead (#1400) > should have an icon in the middle of its container
+tests/text-field/field-icon-button.browser.test.ts:115 > filled mx-multiline-text-field with content in trail (#1400) > should have an icon in the middle of its container
+tests/text-field/field-icon-button.browser.test.ts:115 > outlined mx-multiline-text-field with content in trail (#1400) > should have an icon in the middle of its container
+tests/text-field/field-icon-button.browser.test.ts:115 > filled mx-select with content in lead (#1400) > should have an icon in the middle of its container
+tests/text-field/field-icon-button.browser.test.ts:115 > outlined mx-select with content in lead (#1400) > should have an icon in the middle of its container
+tests/text-field/field-icon-button.browser.test.ts:126 > outlined mx-text-field with content in lead (#1400) > should have an icon button where an icon is, and be as high as with it, at its own height
+tests/text-field/field-icon-button.browser.test.ts:126 > filled mx-text-field with content in trail (#1400) > should have an icon button where an icon is, and be as high as with it, at its own height
+tests/text-field/field-icon-button.browser.test.ts:126 > outlined mx-text-field with content in trail (#1400) > should have an icon button where an icon is, and be as high as with it, at its own height
+tests/text-field/field-icon-button.browser.test.ts:126 > filled mx-multiline-text-field with content in lead (#1400) > should have an icon button where an icon is, and be as high as with it, at its own height
+tests/text-field/field-icon-button.browser.test.ts:126 > outlined mx-multiline-text-field with content in lead (#1400) > should have an icon button where an icon is, and be as high as with it, at its own height
+tests/text-field/field-icon-button.browser.test.ts:126 > filled mx-multiline-text-field with content in trail (#1400) > should have an icon button where an icon is, and be as high as with it, at its own height
+tests/text-field/field-icon-button.browser.test.ts:126 > outlined mx-multiline-text-field with content in trail (#1400) > should have an icon button where an icon is, and be as high as with it, at its own height
+tests/text-field/field-icon-button.browser.test.ts:126 > filled mx-select with content in lead (#1400) > should have an icon button where an icon is, and be as high as with it, at its own height
+tests/text-field/field-icon-button.browser.test.ts:126 > outlined mx-select with content in lead (#1400) > should have an icon button where an icon is, and be as high as with it, at its own height
+tests/text-field/field-icon-button.browser.test.ts:176 > filled mx-text-field pressed in the column of an icon in trail (#1370) > should put the caret by a press above the icon at the start
+tests/text-field/field-icon-button.browser.test.ts:176 > outlined mx-text-field pressed in the column of an icon in trail (#1370) > should put the caret by a press above the icon at the start
+tests/text-field/field-icon-button.browser.test.ts:176 > filled mx-multiline-text-field pressed in the column of an icon in trail (#1370) > should put the caret by a press above the icon at the start
+tests/text-field/field-icon-button.browser.test.ts:176 > outlined mx-multiline-text-field pressed in the column of an icon in trail (#1370) > should put the caret by a press above the icon at the start
+
+## rows2, chromium: Tests  6 failed | 212 passed | 6 skipped (224)
+
+tests/text-field/field-enlarged.browser.test.ts:382 > filled mx-text-field with content that is no icon (#1347) > should keep its leading icon in place beside a trailing box of 72px
+tests/text-field/field-enlarged.browser.test.ts:382 > outlined mx-text-field with content that is no icon (#1347) > should keep its leading icon in place beside a trailing box of 72px
+tests/text-field/field-enlarged.browser.test.ts:382 > filled mx-multiline-text-field with content that is no icon (#1347) > should keep its leading icon in place beside a trailing box of 72px
+tests/text-field/field-enlarged.browser.test.ts:382 > outlined mx-multiline-text-field with content that is no icon (#1347) > should keep its leading icon in place beside a trailing box of 72px
+tests/text-field/field-enlarged.browser.test.ts:391 > filled mx-select with content that is no icon (#1347) > should keep its arrow in place beside a leading box of 72px (#1400)
+tests/text-field/field-enlarged.browser.test.ts:391 > outlined mx-select with content that is no icon (#1347) > should keep its arrow in place beside a leading box of 72px (#1400)
+
+## rows2, firefox: Tests  6 failed | 110 passed | 108 skipped (224)
+
+tests/text-field/field-enlarged.browser.test.ts:382 > filled mx-text-field with content that is no icon (#1347) > should keep its leading icon in place beside a trailing box of 72px
+tests/text-field/field-enlarged.browser.test.ts:382 > outlined mx-text-field with content that is no icon (#1347) > should keep its leading icon in place beside a trailing box of 72px
+tests/text-field/field-enlarged.browser.test.ts:382 > filled mx-multiline-text-field with content that is no icon (#1347) > should keep its leading icon in place beside a trailing box of 72px
+tests/text-field/field-enlarged.browser.test.ts:382 > outlined mx-multiline-text-field with content that is no icon (#1347) > should keep its leading icon in place beside a trailing box of 72px
+tests/text-field/field-enlarged.browser.test.ts:391 > filled mx-select with content that is no icon (#1347) > should keep its arrow in place beside a leading box of 72px (#1400)
+tests/text-field/field-enlarged.browser.test.ts:391 > outlined mx-select with content that is no icon (#1347) > should keep its arrow in place beside a leading box of 72px (#1400)
+
+## rows2, webkit: Tests  6 failed | 110 passed | 108 skipped (224)
+
+tests/text-field/field-enlarged.browser.test.ts:382 > filled mx-text-field with content that is no icon (#1347) > should keep its leading icon in place beside a trailing box of 72px
+tests/text-field/field-enlarged.browser.test.ts:382 > outlined mx-text-field with content that is no icon (#1347) > should keep its leading icon in place beside a trailing box of 72px
+tests/text-field/field-enlarged.browser.test.ts:382 > filled mx-multiline-text-field with content that is no icon (#1347) > should keep its leading icon in place beside a trailing box of 72px
+tests/text-field/field-enlarged.browser.test.ts:382 > outlined mx-multiline-text-field with content that is no icon (#1347) > should keep its leading icon in place beside a trailing box of 72px
+tests/text-field/field-enlarged.browser.test.ts:391 > filled mx-select with content that is no icon (#1347) > should keep its arrow in place beside a leading box of 72px (#1400)
+tests/text-field/field-enlarged.browser.test.ts:391 > outlined mx-select with content that is no icon (#1347) > should keep its arrow in place beside a leading box of 72px (#1400)
+
+## rows, chromium: Tests  2 failed | 436 passed | 6 skipped (444)
+
+tests/text-field/field-enlarged.browser.test.ts:391 > filled mx-select with content that is no icon (#1347) > should keep its arrow in place beside a leading box of 72px (#1400)
+tests/text-field/field-enlarged.browser.test.ts:391 > outlined mx-select with content that is no icon (#1347) > should keep its arrow in place beside a leading box of 72px (#1400)
+
+## rows, firefox: Tests  2 failed | 306 passed | 136 skipped (444)
+
+tests/text-field/field-enlarged.browser.test.ts:391 > filled mx-select with content that is no icon (#1347) > should keep its arrow in place beside a leading box of 72px (#1400)
+tests/text-field/field-enlarged.browser.test.ts:391 > outlined mx-select with content that is no icon (#1347) > should keep its arrow in place beside a leading box of 72px (#1400)
+
+## rows, webkit: Tests  2 failed | 308 passed | 134 skipped (444)
+
+tests/text-field/field-enlarged.browser.test.ts:391 > filled mx-select with content that is no icon (#1347) > should keep its arrow in place beside a leading box of 72px (#1400)
+tests/text-field/field-enlarged.browser.test.ts:391 > outlined mx-select with content that is no icon (#1347) > should keep its arrow in place beside a leading box of 72px (#1400)
+
+## center, chromium: Tests  44 failed | 394 passed | 6 skipped (444)
+
+tests/text-field/field-enlarged.browser.test.ts:361 > filled mx-text-field with content that is no icon (#1347) > should have the middle of a leading box of 20px where an icon has it (#1400)
+tests/text-field/field-enlarged.browser.test.ts:361 > outlined mx-text-field with content that is no icon (#1347) > should have the middle of a leading box of 20px where an icon has it (#1400)
+tests/text-field/field-enlarged.browser.test.ts:361 > filled mx-multiline-text-field with content that is no icon (#1347) > should have the middle of a leading box of 20px where an icon has it (#1400)
+tests/text-field/field-enlarged.browser.test.ts:361 > outlined mx-multiline-text-field with content that is no icon (#1347) > should have the middle of a leading box of 20px where an icon has it (#1400)
+tests/text-field/field-enlarged.browser.test.ts:361 > filled mx-select with content that is no icon (#1347) > should have the middle of a leading box of 20px where an icon has it (#1400)
+tests/text-field/field-enlarged.browser.test.ts:361 > outlined mx-select with content that is no icon (#1347) > should have the middle of a leading box of 20px where an icon has it (#1400)
+tests/text-field/field-icon-button.browser.test.ts:126 > filled mx-text-field with content in lead (#1400) > should have an icon button where an icon is, and be as high as with it, at its own height
+tests/text-field/field-icon-button.browser.test.ts:126 > outlined mx-text-field with content in lead (#1400) > should have an icon button where an icon is, and be as high as with it, at its own height
+tests/text-field/field-icon-button.browser.test.ts:126 > filled mx-text-field with content in trail (#1400) > should have an icon button where an icon is, and be as high as with it, at its own height
+tests/text-field/field-icon-button.browser.test.ts:126 > outlined mx-text-field with content in trail (#1400) > should have an icon button where an icon is, and be as high as with it, at its own height
+tests/text-field/field-icon-button.browser.test.ts:126 > filled mx-multiline-text-field with content in lead (#1400) > should have an icon button where an icon is, and be as high as with it, at its own height
+tests/text-field/field-icon-button.browser.test.ts:126 > outlined mx-multiline-text-field with content in lead (#1400) > should have an icon button where an icon is, and be as high as with it, at its own height
+tests/text-field/field-icon-button.browser.test.ts:126 > filled mx-multiline-text-field with content in trail (#1400) > should have an icon button where an icon is, and be as high as with it, at its own height
+tests/text-field/field-icon-button.browser.test.ts:126 > outlined mx-multiline-text-field with content in trail (#1400) > should have an icon button where an icon is, and be as high as with it, at its own height
+tests/text-field/field-icon-button.browser.test.ts:126 > filled mx-select with content in lead (#1400) > should have an icon button where an icon is, and be as high as with it, at its own height
+tests/text-field/field-icon-button.browser.test.ts:126 > outlined mx-select with content in lead (#1400) > should have an icon button where an icon is, and be as high as with it, at its own height
+tests/text-field/field-icon-button.browser.test.ts:126 > filled mx-text-field with content in lead (#1400) > should have an icon button where an icon is, and be as high as with it, at a container height of 72px
+tests/text-field/field-icon-button.browser.test.ts:126 > outlined mx-text-field with content in lead (#1400) > should have an icon button where an icon is, and be as high as with it, at a container height of 72px
+tests/text-field/field-icon-button.browser.test.ts:126 > filled mx-text-field with content in trail (#1400) > should have an icon button where an icon is, and be as high as with it, at a container height of 72px
+tests/text-field/field-icon-button.browser.test.ts:126 > outlined mx-text-field with content in trail (#1400) > should have an icon button where an icon is, and be as high as with it, at a container height of 72px
+tests/text-field/field-icon-button.browser.test.ts:126 > filled mx-select with content in lead (#1400) > should have an icon button where an icon is, and be as high as with it, at a container height of 72px
+tests/text-field/field-icon-button.browser.test.ts:126 > outlined mx-select with content in lead (#1400) > should have an icon button where an icon is, and be as high as with it, at a container height of 72px
+tests/text-field/field-icon-button.browser.test.ts:136 > filled mx-text-field with content in lead (#1400) > with enlarged text > should have an icon button where an icon is, and be as high as with it, at 200%
+tests/text-field/field-icon-button.browser.test.ts:136 > filled mx-text-field with content in trail (#1400) > with enlarged text > should have an icon button where an icon is, and be as high as with it, at 200%
+tests/text-field/field-icon-button.browser.test.ts:136 > filled mx-multiline-text-field with content in lead (#1400) > with enlarged text > should have an icon button where an icon is, and be as high as with it, at 200%
+tests/text-field/field-icon-button.browser.test.ts:136 > filled mx-multiline-text-field with content in trail (#1400) > with enlarged text > should have an icon button where an icon is, and be as high as with it, at 200%
+tests/text-field/field-icon-button.browser.test.ts:136 > filled mx-select with content in lead (#1400) > with enlarged text > should have an icon button where an icon is, and be as high as with it, at 200%
+tests/text-field/field-icon-button.browser.test.ts:136 > outlined mx-text-field with content in lead (#1400) > with enlarged text > should have an icon button where an icon is, and be as high as with it, at 200%
+tests/text-field/field-icon-button.browser.test.ts:136 > outlined mx-text-field with content in trail (#1400) > with enlarged text > should have an icon button where an icon is, and be as high as with it, at 200%
+tests/text-field/field-icon-button.browser.test.ts:136 > outlined mx-multiline-text-field with content in lead (#1400) > with enlarged text > should have an icon button where an icon is, and be as high as with it, at 200%
+tests/text-field/field-icon-button.browser.test.ts:136 > outlined mx-multiline-text-field with content in trail (#1400) > with enlarged text > should have an icon button where an icon is, and be as high as with it, at 200%
+tests/text-field/field-icon-button.browser.test.ts:136 > outlined mx-select with content in lead (#1400) > with enlarged text > should have an icon button where an icon is, and be as high as with it, at 200%
+tests/text-field/field-icon-button.browser.test.ts:126 > filled mx-multiline-text-field with content in lead (#1400) > should have an icon button where an icon is, and be as high as with it, at a container height of 72px
+tests/text-field/field-icon-button.browser.test.ts:126 > outlined mx-multiline-text-field with content in lead (#1400) > should have an icon button where an icon is, and be as high as with it, at a container height of 72px
+tests/text-field/field-icon-button.browser.test.ts:126 > filled mx-multiline-text-field with content in trail (#1400) > should have an icon button where an icon is, and be as high as with it, at a container height of 72px
+tests/text-field/field-icon-button.browser.test.ts:126 > outlined mx-multiline-text-field with content in trail (#1400) > should have an icon button where an icon is, and be as high as with it, at a container height of 72px
+tests/text-field/field-icon-button.browser.test.ts:176 > filled mx-text-field pressed in the column of an icon in lead (#1370) > should put the caret by a press below the icon at the end
+tests/text-field/field-icon-button.browser.test.ts:176 > outlined mx-text-field pressed in the column of an icon in lead (#1370) > should put the caret by a press below the icon at the end
+tests/text-field/field-icon-button.browser.test.ts:176 > filled mx-multiline-text-field pressed in the column of an icon in lead (#1370) > should put the caret by a press below the icon at the end
+tests/text-field/field-icon-button.browser.test.ts:176 > outlined mx-multiline-text-field pressed in the column of an icon in lead (#1370) > should put the caret by a press below the icon at the end
+tests/text-field/field-icon-button.browser.test.ts:176 > filled mx-text-field pressed in the column of an icon in trail (#1370) > should put the caret by a press above the icon at the start
+tests/text-field/field-icon-button.browser.test.ts:176 > outlined mx-text-field pressed in the column of an icon in trail (#1370) > should put the caret by a press above the icon at the start
+tests/text-field/field-icon-button.browser.test.ts:176 > filled mx-multiline-text-field pressed in the column of an icon in trail (#1370) > should put the caret by a press above the icon at the start
+tests/text-field/field-icon-button.browser.test.ts:176 > outlined mx-multiline-text-field pressed in the column of an icon in trail (#1370) > should put the caret by a press above the icon at the start
+
+## center, firefox: Tests  34 failed | 274 passed | 136 skipped (444)
+
+tests/text-field/field-enlarged.browser.test.ts:361 > filled mx-text-field with content that is no icon (#1347) > should have the middle of a leading box of 20px where an icon has it (#1400)
+tests/text-field/field-enlarged.browser.test.ts:361 > outlined mx-text-field with content that is no icon (#1347) > should have the middle of a leading box of 20px where an icon has it (#1400)
+tests/text-field/field-enlarged.browser.test.ts:361 > filled mx-multiline-text-field with content that is no icon (#1347) > should have the middle of a leading box of 20px where an icon has it (#1400)
+tests/text-field/field-enlarged.browser.test.ts:361 > outlined mx-multiline-text-field with content that is no icon (#1347) > should have the middle of a leading box of 20px where an icon has it (#1400)
+tests/text-field/field-enlarged.browser.test.ts:361 > filled mx-select with content that is no icon (#1347) > should have the middle of a leading box of 20px where an icon has it (#1400)
+tests/text-field/field-enlarged.browser.test.ts:361 > outlined mx-select with content that is no icon (#1347) > should have the middle of a leading box of 20px where an icon has it (#1400)
+tests/text-field/field-icon-button.browser.test.ts:126 > filled mx-text-field with content in lead (#1400) > should have an icon button where an icon is, and be as high as with it, at its own height
+tests/text-field/field-icon-button.browser.test.ts:126 > outlined mx-text-field with content in lead (#1400) > should have an icon button where an icon is, and be as high as with it, at its own height
+tests/text-field/field-icon-button.browser.test.ts:126 > filled mx-text-field with content in trail (#1400) > should have an icon button where an icon is, and be as high as with it, at its own height
+tests/text-field/field-icon-button.browser.test.ts:126 > outlined mx-text-field with content in trail (#1400) > should have an icon button where an icon is, and be as high as with it, at its own height
+tests/text-field/field-icon-button.browser.test.ts:126 > filled mx-multiline-text-field with content in lead (#1400) > should have an icon button where an icon is, and be as high as with it, at its own height
+tests/text-field/field-icon-button.browser.test.ts:126 > outlined mx-multiline-text-field with content in lead (#1400) > should have an icon button where an icon is, and be as high as with it, at its own height
+tests/text-field/field-icon-button.browser.test.ts:126 > filled mx-multiline-text-field with content in trail (#1400) > should have an icon button where an icon is, and be as high as with it, at its own height
+tests/text-field/field-icon-button.browser.test.ts:126 > outlined mx-multiline-text-field with content in trail (#1400) > should have an icon button where an icon is, and be as high as with it, at its own height
+tests/text-field/field-icon-button.browser.test.ts:126 > filled mx-select with content in lead (#1400) > should have an icon button where an icon is, and be as high as with it, at its own height
+tests/text-field/field-icon-button.browser.test.ts:126 > outlined mx-select with content in lead (#1400) > should have an icon button where an icon is, and be as high as with it, at its own height
+tests/text-field/field-icon-button.browser.test.ts:126 > filled mx-text-field with content in lead (#1400) > should have an icon button where an icon is, and be as high as with it, at a container height of 72px
+tests/text-field/field-icon-button.browser.test.ts:126 > outlined mx-text-field with content in lead (#1400) > should have an icon button where an icon is, and be as high as with it, at a container height of 72px
+tests/text-field/field-icon-button.browser.test.ts:126 > filled mx-text-field with content in trail (#1400) > should have an icon button where an icon is, and be as high as with it, at a container height of 72px
+tests/text-field/field-icon-button.browser.test.ts:126 > outlined mx-text-field with content in trail (#1400) > should have an icon button where an icon is, and be as high as with it, at a container height of 72px
+tests/text-field/field-icon-button.browser.test.ts:126 > filled mx-select with content in lead (#1400) > should have an icon button where an icon is, and be as high as with it, at a container height of 72px
+tests/text-field/field-icon-button.browser.test.ts:126 > outlined mx-select with content in lead (#1400) > should have an icon button where an icon is, and be as high as with it, at a container height of 72px
+tests/text-field/field-icon-button.browser.test.ts:126 > filled mx-multiline-text-field with content in lead (#1400) > should have an icon button where an icon is, and be as high as with it, at a container height of 72px
+tests/text-field/field-icon-button.browser.test.ts:126 > outlined mx-multiline-text-field with content in lead (#1400) > should have an icon button where an icon is, and be as high as with it, at a container height of 72px
+tests/text-field/field-icon-button.browser.test.ts:126 > filled mx-multiline-text-field with content in trail (#1400) > should have an icon button where an icon is, and be as high as with it, at a container height of 72px
+tests/text-field/field-icon-button.browser.test.ts:126 > outlined mx-multiline-text-field with content in trail (#1400) > should have an icon button where an icon is, and be as high as with it, at a container height of 72px
+tests/text-field/field-icon-button.browser.test.ts:176 > filled mx-text-field pressed in the column of an icon in lead (#1370) > should put the caret by a press below the icon at the end
+tests/text-field/field-icon-button.browser.test.ts:176 > outlined mx-text-field pressed in the column of an icon in lead (#1370) > should put the caret by a press below the icon at the end
+tests/text-field/field-icon-button.browser.test.ts:176 > filled mx-multiline-text-field pressed in the column of an icon in lead (#1370) > should put the caret by a press below the icon at the end
+tests/text-field/field-icon-button.browser.test.ts:176 > outlined mx-multiline-text-field pressed in the column of an icon in lead (#1370) > should put the caret by a press below the icon at the end
+tests/text-field/field-icon-button.browser.test.ts:176 > filled mx-text-field pressed in the column of an icon in trail (#1370) > should put the caret by a press above the icon at the start
+tests/text-field/field-icon-button.browser.test.ts:176 > outlined mx-text-field pressed in the column of an icon in trail (#1370) > should put the caret by a press above the icon at the start
+tests/text-field/field-icon-button.browser.test.ts:176 > filled mx-multiline-text-field pressed in the column of an icon in trail (#1370) > should put the caret by a press above the icon at the start
+tests/text-field/field-icon-button.browser.test.ts:176 > outlined mx-multiline-text-field pressed in the column of an icon in trail (#1370) > should put the caret by a press above the icon at the start
+
+## center, webkit: Tests  34 failed | 276 passed | 134 skipped (444)
+
+tests/text-field/field-enlarged.browser.test.ts:361 > filled mx-text-field with content that is no icon (#1347) > should have the middle of a leading box of 20px where an icon has it (#1400)
+tests/text-field/field-enlarged.browser.test.ts:361 > outlined mx-text-field with content that is no icon (#1347) > should have the middle of a leading box of 20px where an icon has it (#1400)
+tests/text-field/field-enlarged.browser.test.ts:361 > filled mx-multiline-text-field with content that is no icon (#1347) > should have the middle of a leading box of 20px where an icon has it (#1400)
+tests/text-field/field-enlarged.browser.test.ts:361 > outlined mx-multiline-text-field with content that is no icon (#1347) > should have the middle of a leading box of 20px where an icon has it (#1400)
+tests/text-field/field-enlarged.browser.test.ts:361 > filled mx-select with content that is no icon (#1347) > should have the middle of a leading box of 20px where an icon has it (#1400)
+tests/text-field/field-enlarged.browser.test.ts:361 > outlined mx-select with content that is no icon (#1347) > should have the middle of a leading box of 20px where an icon has it (#1400)
+tests/text-field/field-icon-button.browser.test.ts:126 > filled mx-text-field with content in lead (#1400) > should have an icon button where an icon is, and be as high as with it, at its own height
+tests/text-field/field-icon-button.browser.test.ts:126 > filled mx-text-field with content in lead (#1400) > should have an icon button where an icon is, and be as high as with it, at a container height of 72px
+tests/text-field/field-icon-button.browser.test.ts:126 > outlined mx-text-field with content in lead (#1400) > should have an icon button where an icon is, and be as high as with it, at a container height of 72px
+tests/text-field/field-icon-button.browser.test.ts:126 > filled mx-text-field with content in trail (#1400) > should have an icon button where an icon is, and be as high as with it, at a container height of 72px
+tests/text-field/field-icon-button.browser.test.ts:126 > outlined mx-text-field with content in trail (#1400) > should have an icon button where an icon is, and be as high as with it, at a container height of 72px
+tests/text-field/field-icon-button.browser.test.ts:126 > filled mx-select with content in lead (#1400) > should have an icon button where an icon is, and be as high as with it, at a container height of 72px
+tests/text-field/field-icon-button.browser.test.ts:126 > outlined mx-select with content in lead (#1400) > should have an icon button where an icon is, and be as high as with it, at a container height of 72px
+tests/text-field/field-icon-button.browser.test.ts:126 > outlined mx-text-field with content in lead (#1400) > should have an icon button where an icon is, and be as high as with it, at its own height
+tests/text-field/field-icon-button.browser.test.ts:126 > filled mx-text-field with content in trail (#1400) > should have an icon button where an icon is, and be as high as with it, at its own height
+tests/text-field/field-icon-button.browser.test.ts:126 > outlined mx-text-field with content in trail (#1400) > should have an icon button where an icon is, and be as high as with it, at its own height
+tests/text-field/field-icon-button.browser.test.ts:126 > filled mx-multiline-text-field with content in lead (#1400) > should have an icon button where an icon is, and be as high as with it, at its own height
+tests/text-field/field-icon-button.browser.test.ts:126 > outlined mx-multiline-text-field with content in lead (#1400) > should have an icon button where an icon is, and be as high as with it, at its own height
+tests/text-field/field-icon-button.browser.test.ts:126 > filled mx-multiline-text-field with content in trail (#1400) > should have an icon button where an icon is, and be as high as with it, at its own height
+tests/text-field/field-icon-button.browser.test.ts:126 > outlined mx-multiline-text-field with content in trail (#1400) > should have an icon button where an icon is, and be as high as with it, at its own height
+tests/text-field/field-icon-button.browser.test.ts:126 > filled mx-select with content in lead (#1400) > should have an icon button where an icon is, and be as high as with it, at its own height
+tests/text-field/field-icon-button.browser.test.ts:126 > outlined mx-select with content in lead (#1400) > should have an icon button where an icon is, and be as high as with it, at its own height
+tests/text-field/field-icon-button.browser.test.ts:126 > filled mx-multiline-text-field with content in lead (#1400) > should have an icon button where an icon is, and be as high as with it, at a container height of 72px
+tests/text-field/field-icon-button.browser.test.ts:126 > outlined mx-multiline-text-field with content in lead (#1400) > should have an icon button where an icon is, and be as high as with it, at a container height of 72px
+tests/text-field/field-icon-button.browser.test.ts:126 > filled mx-multiline-text-field with content in trail (#1400) > should have an icon button where an icon is, and be as high as with it, at a container height of 72px
+tests/text-field/field-icon-button.browser.test.ts:126 > outlined mx-multiline-text-field with content in trail (#1400) > should have an icon button where an icon is, and be as high as with it, at a container height of 72px
+tests/text-field/field-icon-button.browser.test.ts:176 > filled mx-text-field pressed in the column of an icon in lead (#1370) > should put the caret by a press below the icon at the end
+tests/text-field/field-icon-button.browser.test.ts:176 > outlined mx-text-field pressed in the column of an icon in lead (#1370) > should put the caret by a press below the icon at the end
+tests/text-field/field-icon-button.browser.test.ts:176 > filled mx-multiline-text-field pressed in the column of an icon in lead (#1370) > should put the caret by a press below the icon at the end
+tests/text-field/field-icon-button.browser.test.ts:176 > outlined mx-multiline-text-field pressed in the column of an icon in lead (#1370) > should put the caret by a press below the icon at the end
+tests/text-field/field-icon-button.browser.test.ts:176 > filled mx-text-field pressed in the column of an icon in trail (#1370) > should put the caret by a press above the icon at the start
+tests/text-field/field-icon-button.browser.test.ts:176 > outlined mx-text-field pressed in the column of an icon in trail (#1370) > should put the caret by a press above the icon at the start
+tests/text-field/field-icon-button.browser.test.ts:176 > filled mx-multiline-text-field pressed in the column of an icon in trail (#1370) > should put the caret by a press above the icon at the start
+tests/text-field/field-icon-button.browser.test.ts:176 > outlined mx-multiline-text-field pressed in the column of an icon in trail (#1370) > should put the caret by a press above the icon at the start
+
+## selfstart, chromium: Tests  20 failed | 418 passed | 6 skipped (444)
+
+tests/text-field/field-enlarged.browser.test.ts:317 > fields with every text enlarged (#1347) > should keep the icon of a filled mx-multiline-text-field beside its first line at 200%
+tests/text-field/field-enlarged.browser.test.ts:317 > fields with every text enlarged (#1347) > should keep the icon of a outlined mx-multiline-text-field beside its first line at 200%
+tests/text-field/field-enlarged.browser.test.ts:382 > filled mx-text-field with content that is no icon (#1347) > should keep its leading icon in place beside a trailing box of 72px
+tests/text-field/field-enlarged.browser.test.ts:382 > outlined mx-text-field with content that is no icon (#1347) > should keep its leading icon in place beside a trailing box of 72px
+tests/text-field/field-enlarged.browser.test.ts:382 > filled mx-multiline-text-field with content that is no icon (#1347) > should keep its leading icon in place beside a trailing box of 72px
+tests/text-field/field-enlarged.browser.test.ts:382 > outlined mx-multiline-text-field with content that is no icon (#1347) > should keep its leading icon in place beside a trailing box of 72px
+tests/text-field/field-higher.browser.test.ts:87 > filled mx-text-field higher than it is by itself (#1357) > should have its parts in their places at a height of 100px
+tests/text-field/field-higher.browser.test.ts:87 > outlined mx-text-field higher than it is by itself (#1357) > should have its parts in their places at a height of 100px
+tests/text-field/field-higher.browser.test.ts:93 > filled mx-text-field higher than it is by itself (#1357) > should have its parts in their places where its row stretches it
+tests/text-field/field-higher.browser.test.ts:93 > outlined mx-text-field higher than it is by itself (#1357) > should have its parts in their places where its row stretches it
+tests/text-field/field-higher.browser.test.ts:99 > filled mx-text-field higher than it is by itself (#1357) > should have its parts in their places beside a box 72px high in trail
+tests/text-field/field-higher.browser.test.ts:99 > outlined mx-text-field higher than it is by itself (#1357) > should have its parts in their places beside a box 72px high in trail
+tests/text-field/field-higher.browser.test.ts:131 > filled mx-text-field higher than it is by itself (#1357) > with enlarged text > should have its parts in their places at 200% where its row stretches it
+tests/text-field/field-higher.browser.test.ts:131 > outlined mx-text-field higher than it is by itself (#1357) > with enlarged text > should have its parts in their places at 200% where its row stretches it
+tests/text-field/field-icon-button.browser.test.ts:159 > filled mx-multiline-text-field 120px high with a box of 72px in lead (#1400) > should keep its height and start the box at its top edge
+tests/text-field/field-icon-button.browser.test.ts:159 > outlined mx-multiline-text-field 120px high with a box of 72px in lead (#1400) > should keep its height and start the box at its top edge
+tests/text-field/field-icon-button.browser.test.ts:159 > filled mx-multiline-text-field 120px high with a box of 72px in trail (#1400) > should keep its height and start the box at its top edge
+tests/text-field/field-icon-button.browser.test.ts:159 > outlined mx-multiline-text-field 120px high with a box of 72px in trail (#1400) > should keep its height and start the box at its top edge
+tests/text-field/field-press.browser.test.ts:468 > mx-multiline-text-field pressed beside an empty, free or scrolled line (#1370) > scrolled, with a zoom of 1 > should put the caret at the start of a line that the control's top cuts by a press on the leading icon's top
+tests/text-field/field-press.browser.test.ts:468 > mx-multiline-text-field pressed beside an empty, free or scrolled line (#1370) > scrolled, with a zoom of 2 > should put the caret at the start of a line that the control's top cuts by a press on the leading icon's top
+
+## selfstart, firefox: Tests  16 failed | 292 passed | 136 skipped (444)
+
+tests/text-field/field-enlarged.browser.test.ts:382 > filled mx-text-field with content that is no icon (#1347) > should keep its leading icon in place beside a trailing box of 72px
+tests/text-field/field-enlarged.browser.test.ts:382 > outlined mx-text-field with content that is no icon (#1347) > should keep its leading icon in place beside a trailing box of 72px
+tests/text-field/field-enlarged.browser.test.ts:382 > filled mx-multiline-text-field with content that is no icon (#1347) > should keep its leading icon in place beside a trailing box of 72px
+tests/text-field/field-enlarged.browser.test.ts:382 > outlined mx-multiline-text-field with content that is no icon (#1347) > should keep its leading icon in place beside a trailing box of 72px
+tests/text-field/field-higher.browser.test.ts:87 > filled mx-text-field higher than it is by itself (#1357) > should have its parts in their places at a height of 100px
+tests/text-field/field-higher.browser.test.ts:87 > outlined mx-text-field higher than it is by itself (#1357) > should have its parts in their places at a height of 100px
+tests/text-field/field-higher.browser.test.ts:93 > filled mx-text-field higher than it is by itself (#1357) > should have its parts in their places where its row stretches it
+tests/text-field/field-higher.browser.test.ts:93 > outlined mx-text-field higher than it is by itself (#1357) > should have its parts in their places where its row stretches it
+tests/text-field/field-higher.browser.test.ts:99 > filled mx-text-field higher than it is by itself (#1357) > should have its parts in their places beside a box 72px high in trail
+tests/text-field/field-higher.browser.test.ts:99 > outlined mx-text-field higher than it is by itself (#1357) > should have its parts in their places beside a box 72px high in trail
+tests/text-field/field-icon-button.browser.test.ts:159 > filled mx-multiline-text-field 120px high with a box of 72px in lead (#1400) > should keep its height and start the box at its top edge
+tests/text-field/field-icon-button.browser.test.ts:159 > outlined mx-multiline-text-field 120px high with a box of 72px in lead (#1400) > should keep its height and start the box at its top edge
+tests/text-field/field-icon-button.browser.test.ts:159 > filled mx-multiline-text-field 120px high with a box of 72px in trail (#1400) > should keep its height and start the box at its top edge
+tests/text-field/field-icon-button.browser.test.ts:159 > outlined mx-multiline-text-field 120px high with a box of 72px in trail (#1400) > should keep its height and start the box at its top edge
+tests/text-field/field-press.browser.test.ts:468 > mx-multiline-text-field pressed beside an empty, free or scrolled line (#1370) > scrolled, with a zoom of 1 > should put the caret at the start of a line that the control's top cuts by a press on the leading icon's top
+tests/text-field/field-press.browser.test.ts:468 > mx-multiline-text-field pressed beside an empty, free or scrolled line (#1370) > scrolled, with a zoom of 2 > should put the caret at the start of a line that the control's top cuts by a press on the leading icon's top
+
+## selfstart, webkit: Tests  16 failed | 294 passed | 134 skipped (444)
+
+tests/text-field/field-enlarged.browser.test.ts:382 > filled mx-text-field with content that is no icon (#1347) > should keep its leading icon in place beside a trailing box of 72px
+tests/text-field/field-enlarged.browser.test.ts:382 > outlined mx-text-field with content that is no icon (#1347) > should keep its leading icon in place beside a trailing box of 72px
+tests/text-field/field-enlarged.browser.test.ts:382 > filled mx-multiline-text-field with content that is no icon (#1347) > should keep its leading icon in place beside a trailing box of 72px
+tests/text-field/field-enlarged.browser.test.ts:382 > outlined mx-multiline-text-field with content that is no icon (#1347) > should keep its leading icon in place beside a trailing box of 72px
+tests/text-field/field-higher.browser.test.ts:87 > filled mx-text-field higher than it is by itself (#1357) > should have its parts in their places at a height of 100px
+tests/text-field/field-higher.browser.test.ts:87 > outlined mx-text-field higher than it is by itself (#1357) > should have its parts in their places at a height of 100px
+tests/text-field/field-higher.browser.test.ts:93 > filled mx-text-field higher than it is by itself (#1357) > should have its parts in their places where its row stretches it
+tests/text-field/field-higher.browser.test.ts:93 > outlined mx-text-field higher than it is by itself (#1357) > should have its parts in their places where its row stretches it
+tests/text-field/field-higher.browser.test.ts:99 > filled mx-text-field higher than it is by itself (#1357) > should have its parts in their places beside a box 72px high in trail
+tests/text-field/field-higher.browser.test.ts:99 > outlined mx-text-field higher than it is by itself (#1357) > should have its parts in their places beside a box 72px high in trail
+tests/text-field/field-icon-button.browser.test.ts:159 > filled mx-multiline-text-field 120px high with a box of 72px in lead (#1400) > should keep its height and start the box at its top edge
+tests/text-field/field-icon-button.browser.test.ts:159 > outlined mx-multiline-text-field 120px high with a box of 72px in lead (#1400) > should keep its height and start the box at its top edge
+tests/text-field/field-icon-button.browser.test.ts:159 > filled mx-multiline-text-field 120px high with a box of 72px in trail (#1400) > should keep its height and start the box at its top edge
+tests/text-field/field-icon-button.browser.test.ts:159 > outlined mx-multiline-text-field 120px high with a box of 72px in trail (#1400) > should keep its height and start the box at its top edge
+tests/text-field/field-press.browser.test.ts:468 > mx-multiline-text-field pressed beside an empty, free or scrolled line (#1370) > scrolled, with a zoom of 1 > should put the caret at the start of a line that the control's top cuts by a press on the leading icon's top
+tests/text-field/field-press.browser.test.ts:468 > mx-multiline-text-field pressed beside an empty, free or scrolled line (#1370) > scrolled, with a zoom of 2 > should put the caret at the start of a line that the control's top cuts by a press on the leading icon's top
+
+## hook, chromium: Tests  8 failed | 430 passed | 6 skipped (444)
+
+tests/text-field/field-icon-button.browser.test.ts:176 > filled mx-text-field pressed in the column of an icon in lead (#1370) > should put the caret by a press below the icon at the end
+tests/text-field/field-icon-button.browser.test.ts:176 > outlined mx-text-field pressed in the column of an icon in lead (#1370) > should put the caret by a press below the icon at the end
+tests/text-field/field-icon-button.browser.test.ts:176 > filled mx-multiline-text-field pressed in the column of an icon in lead (#1370) > should put the caret by a press below the icon at the end
+tests/text-field/field-icon-button.browser.test.ts:176 > outlined mx-multiline-text-field pressed in the column of an icon in lead (#1370) > should put the caret by a press below the icon at the end
+tests/text-field/field-icon-button.browser.test.ts:176 > filled mx-text-field pressed in the column of an icon in trail (#1370) > should put the caret by a press above the icon at the start
+tests/text-field/field-icon-button.browser.test.ts:176 > outlined mx-text-field pressed in the column of an icon in trail (#1370) > should put the caret by a press above the icon at the start
+tests/text-field/field-icon-button.browser.test.ts:176 > filled mx-multiline-text-field pressed in the column of an icon in trail (#1370) > should put the caret by a press above the icon at the start
+tests/text-field/field-icon-button.browser.test.ts:176 > outlined mx-multiline-text-field pressed in the column of an icon in trail (#1370) > should put the caret by a press above the icon at the start
+
+## hook, firefox: Tests  8 failed | 300 passed | 136 skipped (444)
+
+tests/text-field/field-icon-button.browser.test.ts:176 > filled mx-text-field pressed in the column of an icon in lead (#1370) > should put the caret by a press below the icon at the end
+tests/text-field/field-icon-button.browser.test.ts:176 > outlined mx-text-field pressed in the column of an icon in lead (#1370) > should put the caret by a press below the icon at the end
+tests/text-field/field-icon-button.browser.test.ts:176 > filled mx-multiline-text-field pressed in the column of an icon in lead (#1370) > should put the caret by a press below the icon at the end
+tests/text-field/field-icon-button.browser.test.ts:176 > outlined mx-multiline-text-field pressed in the column of an icon in lead (#1370) > should put the caret by a press below the icon at the end
+tests/text-field/field-icon-button.browser.test.ts:176 > filled mx-text-field pressed in the column of an icon in trail (#1370) > should put the caret by a press above the icon at the start
+tests/text-field/field-icon-button.browser.test.ts:176 > outlined mx-text-field pressed in the column of an icon in trail (#1370) > should put the caret by a press above the icon at the start
+tests/text-field/field-icon-button.browser.test.ts:176 > filled mx-multiline-text-field pressed in the column of an icon in trail (#1370) > should put the caret by a press above the icon at the start
+tests/text-field/field-icon-button.browser.test.ts:176 > outlined mx-multiline-text-field pressed in the column of an icon in trail (#1370) > should put the caret by a press above the icon at the start
+
+## hook, webkit: Tests  8 failed | 302 passed | 134 skipped (444)
+
+tests/text-field/field-icon-button.browser.test.ts:176 > filled mx-text-field pressed in the column of an icon in lead (#1370) > should put the caret by a press below the icon at the end
+tests/text-field/field-icon-button.browser.test.ts:176 > outlined mx-text-field pressed in the column of an icon in lead (#1370) > should put the caret by a press below the icon at the end
+tests/text-field/field-icon-button.browser.test.ts:176 > filled mx-multiline-text-field pressed in the column of an icon in lead (#1370) > should put the caret by a press below the icon at the end
+tests/text-field/field-icon-button.browser.test.ts:176 > outlined mx-multiline-text-field pressed in the column of an icon in lead (#1370) > should put the caret by a press below the icon at the end
+tests/text-field/field-icon-button.browser.test.ts:176 > filled mx-text-field pressed in the column of an icon in trail (#1370) > should put the caret by a press above the icon at the start
+tests/text-field/field-icon-button.browser.test.ts:176 > outlined mx-text-field pressed in the column of an icon in trail (#1370) > should put the caret by a press above the icon at the start
+tests/text-field/field-icon-button.browser.test.ts:176 > filled mx-multiline-text-field pressed in the column of an icon in trail (#1370) > should put the caret by a press above the icon at the start
+tests/text-field/field-icon-button.browser.test.ts:176 > outlined mx-multiline-text-field pressed in the column of an icon in trail (#1370) > should put the caret by a press above the icon at the start

@@ -1,0 +1,32 @@
+The geometry of mx-text-field, mx-multiline-text-field and mx-select at ae0695ecf ("head") beside the src of dfb7b9486 ("base").
+By probes/geometry.browser.test.ts.txt, which runs as a file in packages/material-x/tests/text-field/. Cases: 3 elements, 13 states, filled and outlined, with and without a label, with and without a supporting text and a prefix, and 13 contents of the slots. Chromium reads each at 100% and at 200%.
+A case has the boxes of the container, the field, the control and the content of the slots, and the field's baseline. Each is compared with a rounding of 0.1px.
+"changed" counts the cases that differ from the base.
+"fitting content" is no higher than the container height, and in the multiline field no higher than 56px. It is right when its middle is an icon's and the container is as high as with an icon. Those that aren't are all in an mx-multiline-text-field 120px wide, where the text wraps into another number of lines beside another width, so the two fields can't be compared.
+"outside" counts the cases with content outside the container: a button 96px high, in a field whose height the page or its row fixes at 100 or 110px, with a supporting text.
+
+chromium total/changed by content: none 624/0, icons 624/0, button 624/480, xsmall 624/528, medium 624/586, large 624/624, two icons 624/624, two buttons 624/624, two boxes 624/624, hidden 624/0, text 624/624, img 624/624, wide 624/528
+chromium: fitting content centred ok 9472, not 36; value moved 0; outside head 42 base 0
+OUT head 100,mx-text-field,h100,large | 100,mx-text-field,stretch,large | 100,mx-multiline-text-field,h100,large | 100,mx-multiline-text-field,stretch,large | 100,mx-select,h100,large | 100,mx-select,stretch,large | 200,mx-text-field,h100,large | 200,mx-text-field,stretch,large | 200,mx-multiline-text-field,h100,large | 200,mx-multiline-text-field,stretch,large | 200,mx-select,h100,large | 200,mx-select,stretch,large
+firefox total/changed by content: none 312/0, icons 312/0, button 312/288, xsmall 312/312, medium 312/312, large 312/312, two icons 312/312, two buttons 312/312, two boxes 312/312, hidden 312/0, text 312/312, img 312/312, wide 312/312
+firefox: fitting content centred ok 4680, not 32; value moved 0; outside head 24 base 0
+OUT head 100,mx-text-field,h100,large | 100,mx-text-field,stretch,large | 100,mx-multiline-text-field,h100,large | 100,mx-multiline-text-field,stretch,large | 100,mx-select,h100,large | 100,mx-select,stretch,large
+webkit total/changed by content: none 312/0, icons 312/0, button 312/288, xsmall 312/312, medium 312/312, large 312/312, two icons 312/312, two buttons 312/312, two boxes 312/312, hidden 312/0, text 312/312, img 312/312, wide 312/312
+webkit: fitting content centred ok 4680, not 32; value moved 0; outside head 24 base 0
+OUT head 100,mx-text-field,h100,large | 100,mx-text-field,stretch,large | 100,mx-multiline-text-field,h100,large | 100,mx-multiline-text-field,stretch,large | 100,mx-select,h100,large | 100,mx-select,stretch,large
+
+chromium,100,mx-text-field,own,fill,label,-,two icons
+  base c 300 80; f 300 80; base 64; in 16 24 232 24; label 16 8.5 33.5 14.3; trail 264 16 24 24; trail 264 40 24 24
+  head c 300 56; f 300 56; base 40; in 16 24 208 24; label 16 8.5 33.5 14.3; trail 240 16 24 24; trail 264 16 24 24
+
+chromium,100,mx-select,own,fill,label,-,two icons
+  base c 300 80; f 300 80; base 64; in 52 24 196 48; label 52 8.5 33.5 14.3; lead 12 16 24 24; lead 12 40 24 24
+  head c 300 56; f 300 56; base 40; in 76 24 172 24; label 76 8.5 33.5 14.3; lead 12 16 24 24; lead 36 16 24 24
+
+chromium,100,mx-text-field,own,fill,label,-,two buttons
+  base c 300 112; f 300 112; base 96; in 16 24 216 24; label 16 8.5 33.5 14.3; trail 248 16 40 40; trail 248 56 40 40
+  head c 300 56; f 300 56; base 40; in 16 24 176 24; label 16 8.5 33.5 14.3; trail 208 8 40 40; trail 248 8 40 40
+
+chromium,100,mx-select,own,fill,label,-,two buttons
+  base c 300 112; f 300 112; base 96; in 68 24 180 80; label 68 8.5 33.5 14.3; lead 12 16 40 40; lead 12 56 40 40
+  head c 300 56; f 300 56; base 40; in 108 24 140 24; label 108 8.5 33.5 14.3; lead 12 8 40 40; lead 52 8 40 40

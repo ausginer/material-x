@@ -30,15 +30,6 @@
   white-space: nowrap;
 }
 
-/* The leading icon and the arrow stand in the middle of the band and the
- * value's line. */
-.lead {
-  grid-row: b / a;
-  align-self: center;
-  min-block-size: 1em;
-  margin-block: calc((var(--_field-height) - 1em) / 2);
-}
-
 /* The supporting text is alone in its row, so its part is the row's box and has
  * the padding of both edges. */
 .support {
@@ -61,9 +52,9 @@
 }
 
 /* The dropdown arrow: Material's `arrow_drop_down`, drawn in the trailing
- * column with the trailing icon's color, and turned over while the menu is
- * open. It is the host's own box, so it leaves a press to the container under
- * it. */
+ * column with the trailing icon's color, in the middle of the band and the
+ * value's line, and turned over while the menu is open. It is the host's own
+ * box, so it leaves a press to the container under it. */
 :host::after {
   content: '';
   pointer-events: none;

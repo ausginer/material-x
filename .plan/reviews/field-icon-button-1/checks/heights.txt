@@ -1,0 +1,290 @@
+The places of a field's parts at ae0695ecf ("head") and with the src of dfb7b9486 ("base"), with a label and a supporting text, at five heights that the page sets on the element. Each place is from the container's top edge, in px.
+By probes/heights.browser.test.ts.txt, which runs as a file in packages/material-x/tests/text-field/.
+
+## chromium, head
+
+L | chromium | mx-text-field | block-size auto | none | container 0 to 56 | content - | value 24 to 48 | support 61 to 75
+L | chromium | mx-text-field | block-size auto | icon button | container 0 to 56 | content 8 to 48 | value 24 to 48 | support 61 to 75
+L | chromium | mx-text-field | block-size auto | box 72 | container 0 to 72 | content 0 to 72 | value 24 to 48 | support 77 to 91
+L | chromium | mx-text-field | block-size 56px | none | container 0 to 56 | content - | value 24 to 48 | support 61 to 75
+L | chromium | mx-text-field | block-size 56px | icon button | container 0 to 56 | content 8 to 48 | value 24 to 48 | support 61 to 75
+L | chromium | mx-text-field | block-size 56px | box 72 | container 0 to 56 | content 0 to 72 | value 24 to 48 | support 61 to 75
+L | chromium | mx-text-field | block-size 64px | none | container 0 to 56 | content - | value 24 to 48 | support 61 to 75
+L | chromium | mx-text-field | block-size 64px | icon button | container 0 to 56 | content 8 to 48 | value 24 to 48 | support 61 to 75
+L | chromium | mx-text-field | block-size 64px | box 72 | container 0 to 56 | content 0 to 72 | value 24 to 48 | support 61 to 75
+L | chromium | mx-text-field | block-size 80px | none | container 0 to 60 | content - | value 24 to 48 | support 65 to 79
+L | chromium | mx-text-field | block-size 80px | icon button | container 0 to 60 | content 8 to 48 | value 24 to 48 | support 65 to 79
+L | chromium | mx-text-field | block-size 80px | box 72 | container 0 to 60 | content 0 to 72 | value 24 to 48 | support 65 to 79
+L | chromium | mx-text-field | block-size 100px | none | container 0 to 80 | content - | value 24 to 48 | support 85 to 99
+L | chromium | mx-text-field | block-size 100px | icon button | container 0 to 80 | content 8 to 48 | value 24 to 48 | support 85 to 99
+L | chromium | mx-text-field | block-size 100px | box 72 | container 0 to 80 | content 0 to 72 | value 24 to 48 | support 85 to 99
+L | chromium | mx-multiline-text-field | block-size auto | none | container 0 to 56 | content - | value 24 to 48 | support 61 to 75
+L | chromium | mx-multiline-text-field | block-size auto | icon button | container 0 to 56 | content 8 to 48 | value 24 to 48 | support 61 to 75
+L | chromium | mx-multiline-text-field | block-size auto | box 72 | container 0 to 72 | content 0 to 72 | value 24 to 64 | support 77 to 91
+L | chromium | mx-multiline-text-field | block-size 56px | none | container 0 to 56 | content - | value 24 to 48 | support 61 to 75
+L | chromium | mx-multiline-text-field | block-size 56px | icon button | container 0 to 56 | content 8 to 48 | value 24 to 48 | support 61 to 75
+L | chromium | mx-multiline-text-field | block-size 56px | box 72 | container 0 to 56 | content 0 to 72 | value 24 to 48 | support 61 to 75
+L | chromium | mx-multiline-text-field | block-size 64px | none | container 0 to 56 | content - | value 24 to 48 | support 61 to 75
+L | chromium | mx-multiline-text-field | block-size 64px | icon button | container 0 to 56 | content 8 to 48 | value 24 to 48 | support 61 to 75
+L | chromium | mx-multiline-text-field | block-size 64px | box 72 | container 0 to 56 | content 0 to 72 | value 24 to 48 | support 61 to 75
+L | chromium | mx-multiline-text-field | block-size 80px | none | container 0 to 60 | content - | value 24 to 52 | support 65 to 79
+L | chromium | mx-multiline-text-field | block-size 80px | icon button | container 0 to 60 | content 8 to 48 | value 24 to 52 | support 65 to 79
+L | chromium | mx-multiline-text-field | block-size 80px | box 72 | container 0 to 60 | content 0 to 72 | value 24 to 52 | support 65 to 79
+L | chromium | mx-multiline-text-field | block-size 100px | none | container 0 to 80 | content - | value 24 to 72 | support 85 to 99
+L | chromium | mx-multiline-text-field | block-size 100px | icon button | container 0 to 80 | content 8 to 48 | value 24 to 72 | support 85 to 99
+L | chromium | mx-multiline-text-field | block-size 100px | box 72 | container 0 to 80 | content 0 to 72 | value 24 to 72 | support 85 to 99
+L | chromium | mx-select | block-size auto | none | container 0 to 56 | content - | value 24 to 48 | support 61 to 75
+L | chromium | mx-select | block-size auto | icon button | container 0 to 56 | content 8 to 48 | value 24 to 48 | support 61 to 75
+L | chromium | mx-select | block-size auto | box 72 | container 0 to 72 | content 0 to 72 | value 24 to 48 | support 77 to 91
+L | chromium | mx-select | block-size 56px | none | container 0 to 56 | content - | value 24 to 48 | support 61 to 75
+L | chromium | mx-select | block-size 56px | icon button | container 0 to 56 | content 8 to 48 | value 24 to 48 | support 61 to 75
+L | chromium | mx-select | block-size 56px | box 72 | container 0 to 56 | content 0 to 72 | value 24 to 48 | support 61 to 75
+L | chromium | mx-select | block-size 64px | none | container 0 to 56 | content - | value 24 to 48 | support 61 to 75
+L | chromium | mx-select | block-size 64px | icon button | container 0 to 56 | content 8 to 48 | value 24 to 48 | support 61 to 75
+L | chromium | mx-select | block-size 64px | box 72 | container 0 to 56 | content 0 to 72 | value 24 to 48 | support 61 to 75
+L | chromium | mx-select | block-size 80px | none | container 0 to 60 | content - | value 24 to 48 | support 65 to 79
+L | chromium | mx-select | block-size 80px | icon button | container 0 to 60 | content 8 to 48 | value 24 to 48 | support 65 to 79
+L | chromium | mx-select | block-size 80px | box 72 | container 0 to 60 | content 0 to 72 | value 24 to 48 | support 65 to 79
+L | chromium | mx-select | block-size 100px | none | container 0 to 80 | content - | value 24 to 48 | support 85 to 99
+L | chromium | mx-select | block-size 100px | icon button | container 0 to 80 | content 8 to 48 | value 24 to 48 | support 85 to 99
+L | chromium | mx-select | block-size 100px | box 72 | container 0 to 80 | content 0 to 72 | value 24 to 48 | support 85 to 99
+
+## chromium, base
+
+L | chromium | mx-text-field | block-size auto | none | container 0 to 56 | content - | value 24 to 48 | support 61 to 75
+L | chromium | mx-text-field | block-size auto | icon button | container 0 to 72 | content 16 to 56 | value 24 to 48 | support 77 to 91
+L | chromium | mx-text-field | block-size auto | box 72 | container 0 to 104 | content 16 to 88 | value 24 to 48 | support 109 to 123
+L | chromium | mx-text-field | block-size 56px | none | container 0 to 56 | content - | value 24 to 48 | support 61 to 75
+L | chromium | mx-text-field | block-size 56px | icon button | container 0 to 72 | content 16 to 56 | value 24 to 48 | support 77 to 91
+L | chromium | mx-text-field | block-size 56px | box 72 | container 0 to 104 | content 16 to 88 | value 24 to 48 | support 109 to 123
+L | chromium | mx-text-field | block-size 64px | none | container 0 to 56 | content - | value 24 to 48 | support 61 to 75
+L | chromium | mx-text-field | block-size 64px | icon button | container 0 to 72 | content 16 to 56 | value 24 to 48 | support 77 to 91
+L | chromium | mx-text-field | block-size 64px | box 72 | container 0 to 104 | content 16 to 88 | value 24 to 48 | support 109 to 123
+L | chromium | mx-text-field | block-size 80px | none | container 0 to 60 | content - | value 24 to 48 | support 65 to 79
+L | chromium | mx-text-field | block-size 80px | icon button | container 0 to 72 | content 16 to 56 | value 24 to 48 | support 77 to 91
+L | chromium | mx-text-field | block-size 80px | box 72 | container 0 to 104 | content 16 to 88 | value 24 to 48 | support 109 to 123
+L | chromium | mx-text-field | block-size 100px | none | container 0 to 80 | content - | value 24 to 48 | support 85 to 99
+L | chromium | mx-text-field | block-size 100px | icon button | container 0 to 80 | content 16 to 56 | value 24 to 48 | support 85 to 99
+L | chromium | mx-text-field | block-size 100px | box 72 | container 0 to 104 | content 16 to 88 | value 24 to 48 | support 109 to 123
+L | chromium | mx-multiline-text-field | block-size auto | none | container 0 to 56 | content - | value 24 to 48 | support 61 to 75
+L | chromium | mx-multiline-text-field | block-size auto | icon button | container 0 to 72 | content 16 to 56 | value 24 to 64 | support 77 to 91
+L | chromium | mx-multiline-text-field | block-size auto | box 72 | container 0 to 104 | content 16 to 88 | value 24 to 96 | support 109 to 123
+L | chromium | mx-multiline-text-field | block-size 56px | none | container 0 to 56 | content - | value 24 to 48 | support 61 to 75
+L | chromium | mx-multiline-text-field | block-size 56px | icon button | container 0 to 72 | content 16 to 56 | value 24 to 64 | support 77 to 91
+L | chromium | mx-multiline-text-field | block-size 56px | box 72 | container 0 to 104 | content 16 to 88 | value 24 to 96 | support 109 to 123
+L | chromium | mx-multiline-text-field | block-size 64px | none | container 0 to 56 | content - | value 24 to 48 | support 61 to 75
+L | chromium | mx-multiline-text-field | block-size 64px | icon button | container 0 to 72 | content 16 to 56 | value 24 to 64 | support 77 to 91
+L | chromium | mx-multiline-text-field | block-size 64px | box 72 | container 0 to 104 | content 16 to 88 | value 24 to 96 | support 109 to 123
+L | chromium | mx-multiline-text-field | block-size 80px | none | container 0 to 60 | content - | value 24 to 52 | support 65 to 79
+L | chromium | mx-multiline-text-field | block-size 80px | icon button | container 0 to 72 | content 16 to 56 | value 24 to 64 | support 77 to 91
+L | chromium | mx-multiline-text-field | block-size 80px | box 72 | container 0 to 104 | content 16 to 88 | value 24 to 96 | support 109 to 123
+L | chromium | mx-multiline-text-field | block-size 100px | none | container 0 to 80 | content - | value 24 to 72 | support 85 to 99
+L | chromium | mx-multiline-text-field | block-size 100px | icon button | container 0 to 80 | content 16 to 56 | value 24 to 72 | support 85 to 99
+L | chromium | mx-multiline-text-field | block-size 100px | box 72 | container 0 to 104 | content 16 to 88 | value 24 to 96 | support 109 to 123
+L | chromium | mx-select | block-size auto | none | container 0 to 56 | content - | value 24 to 48 | support 61 to 75
+L | chromium | mx-select | block-size auto | icon button | container 0 to 72 | content 16 to 56 | value 24 to 64 | support 77 to 91
+L | chromium | mx-select | block-size auto | box 72 | container 0 to 104 | content 16 to 88 | value 24 to 96 | support 109 to 123
+L | chromium | mx-select | block-size 56px | none | container 0 to 56 | content - | value 24 to 48 | support 61 to 75
+L | chromium | mx-select | block-size 56px | icon button | container 0 to 72 | content 16 to 56 | value 24 to 64 | support 77 to 91
+L | chromium | mx-select | block-size 56px | box 72 | container 0 to 104 | content 16 to 88 | value 24 to 96 | support 109 to 123
+L | chromium | mx-select | block-size 64px | none | container 0 to 56 | content - | value 24 to 48 | support 61 to 75
+L | chromium | mx-select | block-size 64px | icon button | container 0 to 72 | content 16 to 56 | value 24 to 64 | support 77 to 91
+L | chromium | mx-select | block-size 64px | box 72 | container 0 to 104 | content 16 to 88 | value 24 to 96 | support 109 to 123
+L | chromium | mx-select | block-size 80px | none | container 0 to 60 | content - | value 24 to 48 | support 65 to 79
+L | chromium | mx-select | block-size 80px | icon button | container 0 to 72 | content 16 to 56 | value 24 to 64 | support 77 to 91
+L | chromium | mx-select | block-size 80px | box 72 | container 0 to 104 | content 16 to 88 | value 24 to 96 | support 109 to 123
+L | chromium | mx-select | block-size 100px | none | container 0 to 80 | content - | value 24 to 48 | support 85 to 99
+L | chromium | mx-select | block-size 100px | icon button | container 0 to 80 | content 16 to 56 | value 24 to 64 | support 85 to 99
+L | chromium | mx-select | block-size 100px | box 72 | container 0 to 104 | content 16 to 88 | value 24 to 96 | support 109 to 123
+
+## firefox, head
+
+L | firefox | mx-text-field | block-size auto | none | container 0 to 56 | content - | value 24 to 48 | support 61 to 76
+L | firefox | mx-text-field | block-size auto | icon button | container 0 to 56 | content 8 to 48 | value 24 to 48 | support 61 to 76
+L | firefox | mx-text-field | block-size auto | box 72 | container 0 to 72 | content 0 to 72 | value 24 to 48 | support 77 to 92
+L | firefox | mx-text-field | block-size 56px | none | container 0 to 56 | content - | value 24 to 48 | support 61 to 76
+L | firefox | mx-text-field | block-size 56px | icon button | container 0 to 56 | content 8 to 48 | value 24 to 48 | support 61 to 76
+L | firefox | mx-text-field | block-size 56px | box 72 | container 0 to 56 | content 0 to 72 | value 24 to 48 | support 61 to 76
+L | firefox | mx-text-field | block-size 64px | none | container 0 to 56 | content - | value 24 to 48 | support 61 to 76
+L | firefox | mx-text-field | block-size 64px | icon button | container 0 to 56 | content 8 to 48 | value 24 to 48 | support 61 to 76
+L | firefox | mx-text-field | block-size 64px | box 72 | container 0 to 56 | content 0 to 72 | value 24 to 48 | support 61 to 76
+L | firefox | mx-text-field | block-size 80px | none | container 0 to 60 | content - | value 24 to 48 | support 65 to 80
+L | firefox | mx-text-field | block-size 80px | icon button | container 0 to 60 | content 8 to 48 | value 24 to 48 | support 65 to 80
+L | firefox | mx-text-field | block-size 80px | box 72 | container 0 to 60 | content 0 to 72 | value 24 to 48 | support 65 to 80
+L | firefox | mx-text-field | block-size 100px | none | container 0 to 80 | content - | value 24 to 48 | support 85 to 100
+L | firefox | mx-text-field | block-size 100px | icon button | container 0 to 80 | content 8 to 48 | value 24 to 48 | support 85 to 100
+L | firefox | mx-text-field | block-size 100px | box 72 | container 0 to 80 | content 0 to 72 | value 24 to 48 | support 85 to 100
+L | firefox | mx-multiline-text-field | block-size auto | none | container 0 to 56 | content - | value 24 to 48 | support 61 to 76
+L | firefox | mx-multiline-text-field | block-size auto | icon button | container 0 to 56 | content 8 to 48 | value 24 to 48 | support 61 to 76
+L | firefox | mx-multiline-text-field | block-size auto | box 72 | container 0 to 72 | content 0 to 72 | value 24 to 64 | support 77 to 92
+L | firefox | mx-multiline-text-field | block-size 56px | none | container 0 to 56 | content - | value 24 to 48 | support 61 to 76
+L | firefox | mx-multiline-text-field | block-size 56px | icon button | container 0 to 56 | content 8 to 48 | value 24 to 48 | support 61 to 76
+L | firefox | mx-multiline-text-field | block-size 56px | box 72 | container 0 to 56 | content 0 to 72 | value 24 to 48 | support 61 to 76
+L | firefox | mx-multiline-text-field | block-size 64px | none | container 0 to 56 | content - | value 24 to 48 | support 61 to 76
+L | firefox | mx-multiline-text-field | block-size 64px | icon button | container 0 to 56 | content 8 to 48 | value 24 to 48 | support 61 to 76
+L | firefox | mx-multiline-text-field | block-size 64px | box 72 | container 0 to 56 | content 0 to 72 | value 24 to 48 | support 61 to 76
+L | firefox | mx-multiline-text-field | block-size 80px | none | container 0 to 60 | content - | value 24 to 52 | support 65 to 80
+L | firefox | mx-multiline-text-field | block-size 80px | icon button | container 0 to 60 | content 8 to 48 | value 24 to 52 | support 65 to 80
+L | firefox | mx-multiline-text-field | block-size 80px | box 72 | container 0 to 60 | content 0 to 72 | value 24 to 52 | support 65 to 80
+L | firefox | mx-multiline-text-field | block-size 100px | none | container 0 to 80 | content - | value 24 to 72 | support 85 to 100
+L | firefox | mx-multiline-text-field | block-size 100px | icon button | container 0 to 80 | content 8 to 48 | value 24 to 72 | support 85 to 100
+L | firefox | mx-multiline-text-field | block-size 100px | box 72 | container 0 to 80 | content 0 to 72 | value 24 to 72 | support 85 to 100
+L | firefox | mx-select | block-size auto | none | container 0 to 56 | content - | value 24 to 48 | support 61 to 76
+L | firefox | mx-select | block-size auto | icon button | container 0 to 56 | content 8 to 48 | value 24 to 48 | support 61 to 76
+L | firefox | mx-select | block-size auto | box 72 | container 0 to 72 | content 0 to 72 | value 24 to 48 | support 77 to 92
+L | firefox | mx-select | block-size 56px | none | container 0 to 56 | content - | value 24 to 48 | support 61 to 76
+L | firefox | mx-select | block-size 56px | icon button | container 0 to 56 | content 8 to 48 | value 24 to 48 | support 61 to 76
+L | firefox | mx-select | block-size 56px | box 72 | container 0 to 56 | content 0 to 72 | value 24 to 48 | support 61 to 76
+L | firefox | mx-select | block-size 64px | none | container 0 to 56 | content - | value 24 to 48 | support 61 to 76
+L | firefox | mx-select | block-size 64px | icon button | container 0 to 56 | content 8 to 48 | value 24 to 48 | support 61 to 76
+L | firefox | mx-select | block-size 64px | box 72 | container 0 to 56 | content 0 to 72 | value 24 to 48 | support 61 to 76
+L | firefox | mx-select | block-size 80px | none | container 0 to 60 | content - | value 24 to 48 | support 65 to 80
+L | firefox | mx-select | block-size 80px | icon button | container 0 to 60 | content 8 to 48 | value 24 to 48 | support 65 to 80
+L | firefox | mx-select | block-size 80px | box 72 | container 0 to 60 | content 0 to 72 | value 24 to 48 | support 65 to 80
+L | firefox | mx-select | block-size 100px | none | container 0 to 80 | content - | value 24 to 48 | support 85 to 100
+L | firefox | mx-select | block-size 100px | icon button | container 0 to 80 | content 8 to 48 | value 24 to 48 | support 85 to 100
+L | firefox | mx-select | block-size 100px | box 72 | container 0 to 80 | content 0 to 72 | value 24 to 48 | support 85 to 100
+
+## firefox, base
+
+L | firefox | mx-text-field | block-size auto | none | container 0 to 56 | content - | value 24 to 48 | support 61 to 76
+L | firefox | mx-text-field | block-size auto | icon button | container 0 to 72 | content 16 to 56 | value 24 to 48 | support 77 to 92
+L | firefox | mx-text-field | block-size auto | box 72 | container 0 to 104 | content 16 to 88 | value 24 to 48 | support 109 to 124
+L | firefox | mx-text-field | block-size 56px | none | container 0 to 56 | content - | value 24 to 48 | support 61 to 76
+L | firefox | mx-text-field | block-size 56px | icon button | container 0 to 72 | content 16 to 56 | value 24 to 48 | support 77 to 92
+L | firefox | mx-text-field | block-size 56px | box 72 | container 0 to 104 | content 16 to 88 | value 24 to 48 | support 109 to 124
+L | firefox | mx-text-field | block-size 64px | none | container 0 to 56 | content - | value 24 to 48 | support 61 to 76
+L | firefox | mx-text-field | block-size 64px | icon button | container 0 to 72 | content 16 to 56 | value 24 to 48 | support 77 to 92
+L | firefox | mx-text-field | block-size 64px | box 72 | container 0 to 104 | content 16 to 88 | value 24 to 48 | support 109 to 124
+L | firefox | mx-text-field | block-size 80px | none | container 0 to 60 | content - | value 24 to 48 | support 65 to 80
+L | firefox | mx-text-field | block-size 80px | icon button | container 0 to 72 | content 16 to 56 | value 24 to 48 | support 77 to 92
+L | firefox | mx-text-field | block-size 80px | box 72 | container 0 to 104 | content 16 to 88 | value 24 to 48 | support 109 to 124
+L | firefox | mx-text-field | block-size 100px | none | container 0 to 80 | content - | value 24 to 48 | support 85 to 100
+L | firefox | mx-text-field | block-size 100px | icon button | container 0 to 80 | content 16 to 56 | value 24 to 48 | support 85 to 100
+L | firefox | mx-text-field | block-size 100px | box 72 | container 0 to 104 | content 16 to 88 | value 24 to 48 | support 109 to 124
+L | firefox | mx-multiline-text-field | block-size auto | none | container 0 to 56 | content - | value 24 to 48 | support 61 to 76
+L | firefox | mx-multiline-text-field | block-size auto | icon button | container 0 to 72 | content 16 to 56 | value 24 to 64 | support 77 to 92
+L | firefox | mx-multiline-text-field | block-size auto | box 72 | container 0 to 104 | content 16 to 88 | value 24 to 96 | support 109 to 124
+L | firefox | mx-multiline-text-field | block-size 56px | none | container 0 to 56 | content - | value 24 to 48 | support 61 to 76
+L | firefox | mx-multiline-text-field | block-size 56px | icon button | container 0 to 72 | content 16 to 56 | value 24 to 64 | support 77 to 92
+L | firefox | mx-multiline-text-field | block-size 56px | box 72 | container 0 to 104 | content 16 to 88 | value 24 to 96 | support 109 to 124
+L | firefox | mx-multiline-text-field | block-size 64px | none | container 0 to 56 | content - | value 24 to 48 | support 61 to 76
+L | firefox | mx-multiline-text-field | block-size 64px | icon button | container 0 to 72 | content 16 to 56 | value 24 to 64 | support 77 to 92
+L | firefox | mx-multiline-text-field | block-size 64px | box 72 | container 0 to 104 | content 16 to 88 | value 24 to 96 | support 109 to 124
+L | firefox | mx-multiline-text-field | block-size 80px | none | container 0 to 60 | content - | value 24 to 52 | support 65 to 80
+L | firefox | mx-multiline-text-field | block-size 80px | icon button | container 0 to 72 | content 16 to 56 | value 24 to 64 | support 77 to 92
+L | firefox | mx-multiline-text-field | block-size 80px | box 72 | container 0 to 104 | content 16 to 88 | value 24 to 96 | support 109 to 124
+L | firefox | mx-multiline-text-field | block-size 100px | none | container 0 to 80 | content - | value 24 to 72 | support 85 to 100
+L | firefox | mx-multiline-text-field | block-size 100px | icon button | container 0 to 80 | content 16 to 56 | value 24 to 72 | support 85 to 100
+L | firefox | mx-multiline-text-field | block-size 100px | box 72 | container 0 to 104 | content 16 to 88 | value 24 to 96 | support 109 to 124
+L | firefox | mx-select | block-size auto | none | container 0 to 56 | content - | value 24 to 48 | support 61 to 76
+L | firefox | mx-select | block-size auto | icon button | container 0 to 72 | content 16 to 56 | value 24 to 64 | support 77 to 92
+L | firefox | mx-select | block-size auto | box 72 | container 0 to 104 | content 16 to 88 | value 24 to 96 | support 109 to 124
+L | firefox | mx-select | block-size 56px | none | container 0 to 56 | content - | value 24 to 48 | support 61 to 76
+L | firefox | mx-select | block-size 56px | icon button | container 0 to 72 | content 16 to 56 | value 24 to 64 | support 77 to 92
+L | firefox | mx-select | block-size 56px | box 72 | container 0 to 104 | content 16 to 88 | value 24 to 96 | support 109 to 124
+L | firefox | mx-select | block-size 64px | none | container 0 to 56 | content - | value 24 to 48 | support 61 to 76
+L | firefox | mx-select | block-size 64px | icon button | container 0 to 72 | content 16 to 56 | value 24 to 64 | support 77 to 92
+L | firefox | mx-select | block-size 64px | box 72 | container 0 to 104 | content 16 to 88 | value 24 to 96 | support 109 to 124
+L | firefox | mx-select | block-size 80px | none | container 0 to 60 | content - | value 24 to 48 | support 65 to 80
+L | firefox | mx-select | block-size 80px | icon button | container 0 to 72 | content 16 to 56 | value 24 to 64 | support 77 to 92
+L | firefox | mx-select | block-size 80px | box 72 | container 0 to 104 | content 16 to 88 | value 24 to 96 | support 109 to 124
+L | firefox | mx-select | block-size 100px | none | container 0 to 80 | content - | value 24 to 48 | support 85 to 100
+L | firefox | mx-select | block-size 100px | icon button | container 0 to 80 | content 16 to 56 | value 24 to 64 | support 85 to 100
+L | firefox | mx-select | block-size 100px | box 72 | container 0 to 104 | content 16 to 88 | value 24 to 96 | support 109 to 124
+
+## webkit, head
+
+L | webkit | mx-text-field | block-size auto | none | container 0 to 56 | content - | value 24 to 48 | support 61 to 75
+L | webkit | mx-text-field | block-size auto | icon button | container 0 to 56 | content 8 to 48 | value 24 to 48 | support 61 to 75
+L | webkit | mx-text-field | block-size auto | box 72 | container 0 to 72 | content 0 to 72 | value 24 to 48 | support 77 to 91
+L | webkit | mx-text-field | block-size 56px | none | container 0 to 56 | content - | value 24 to 48 | support 61 to 75
+L | webkit | mx-text-field | block-size 56px | icon button | container 0 to 56 | content 8 to 48 | value 24 to 48 | support 61 to 75
+L | webkit | mx-text-field | block-size 56px | box 72 | container 0 to 56 | content 0 to 72 | value 24 to 48 | support 61 to 75
+L | webkit | mx-text-field | block-size 64px | none | container 0 to 56 | content - | value 24 to 48 | support 61 to 75
+L | webkit | mx-text-field | block-size 64px | icon button | container 0 to 56 | content 8 to 48 | value 24 to 48 | support 61 to 75
+L | webkit | mx-text-field | block-size 64px | box 72 | container 0 to 56 | content 0 to 72 | value 24 to 48 | support 61 to 75
+L | webkit | mx-text-field | block-size 80px | none | container 0 to 60 | content - | value 24 to 48 | support 65 to 79
+L | webkit | mx-text-field | block-size 80px | icon button | container 0 to 60 | content 8 to 48 | value 24 to 48 | support 65 to 79
+L | webkit | mx-text-field | block-size 80px | box 72 | container 0 to 60 | content 0 to 72 | value 24 to 48 | support 65 to 79
+L | webkit | mx-text-field | block-size 100px | none | container 0 to 80 | content - | value 24 to 48 | support 85 to 99
+L | webkit | mx-text-field | block-size 100px | icon button | container 0 to 80 | content 8 to 48 | value 24 to 48 | support 85 to 99
+L | webkit | mx-text-field | block-size 100px | box 72 | container 0 to 80 | content 0 to 72 | value 24 to 48 | support 85 to 99
+L | webkit | mx-multiline-text-field | block-size auto | none | container 0 to 56 | content - | value 24 to 48 | support 61 to 75
+L | webkit | mx-multiline-text-field | block-size auto | icon button | container 0 to 56 | content 8 to 48 | value 24 to 48 | support 61 to 75
+L | webkit | mx-multiline-text-field | block-size auto | box 72 | container 0 to 72 | content 0 to 72 | value 24 to 64 | support 77 to 91
+L | webkit | mx-multiline-text-field | block-size 56px | none | container 0 to 56 | content - | value 24 to 48 | support 61 to 75
+L | webkit | mx-multiline-text-field | block-size 56px | icon button | container 0 to 56 | content 8 to 48 | value 24 to 48 | support 61 to 75
+L | webkit | mx-multiline-text-field | block-size 56px | box 72 | container 0 to 56 | content 0 to 72 | value 24 to 48 | support 61 to 75
+L | webkit | mx-multiline-text-field | block-size 64px | none | container 0 to 56 | content - | value 24 to 48 | support 61 to 75
+L | webkit | mx-multiline-text-field | block-size 64px | icon button | container 0 to 56 | content 8 to 48 | value 24 to 48 | support 61 to 75
+L | webkit | mx-multiline-text-field | block-size 64px | box 72 | container 0 to 56 | content 0 to 72 | value 24 to 48 | support 61 to 75
+L | webkit | mx-multiline-text-field | block-size 80px | none | container 0 to 60 | content - | value 24 to 52 | support 65 to 79
+L | webkit | mx-multiline-text-field | block-size 80px | icon button | container 0 to 60 | content 8 to 48 | value 24 to 52 | support 65 to 79
+L | webkit | mx-multiline-text-field | block-size 80px | box 72 | container 0 to 60 | content 0 to 72 | value 24 to 52 | support 65 to 79
+L | webkit | mx-multiline-text-field | block-size 100px | none | container 0 to 80 | content - | value 24 to 72 | support 85 to 99
+L | webkit | mx-multiline-text-field | block-size 100px | icon button | container 0 to 80 | content 8 to 48 | value 24 to 72 | support 85 to 99
+L | webkit | mx-multiline-text-field | block-size 100px | box 72 | container 0 to 80 | content 0 to 72 | value 24 to 72 | support 85 to 99
+L | webkit | mx-select | block-size auto | none | container 0 to 56 | content - | value 24 to 48 | support 61 to 75
+L | webkit | mx-select | block-size auto | icon button | container 0 to 56 | content 8 to 48 | value 24 to 48 | support 61 to 75
+L | webkit | mx-select | block-size auto | box 72 | container 0 to 72 | content 0 to 72 | value 24 to 48 | support 77 to 91
+L | webkit | mx-select | block-size 56px | none | container 0 to 56 | content - | value 24 to 48 | support 61 to 75
+L | webkit | mx-select | block-size 56px | icon button | container 0 to 56 | content 8 to 48 | value 24 to 48 | support 61 to 75
+L | webkit | mx-select | block-size 56px | box 72 | container 0 to 56 | content 0 to 72 | value 24 to 48 | support 61 to 75
+L | webkit | mx-select | block-size 64px | none | container 0 to 56 | content - | value 24 to 48 | support 61 to 75
+L | webkit | mx-select | block-size 64px | icon button | container 0 to 56 | content 8 to 48 | value 24 to 48 | support 61 to 75
+L | webkit | mx-select | block-size 64px | box 72 | container 0 to 56 | content 0 to 72 | value 24 to 48 | support 61 to 75
+L | webkit | mx-select | block-size 80px | none | container 0 to 60 | content - | value 24 to 48 | support 65 to 79
+L | webkit | mx-select | block-size 80px | icon button | container 0 to 60 | content 8 to 48 | value 24 to 48 | support 65 to 79
+L | webkit | mx-select | block-size 80px | box 72 | container 0 to 60 | content 0 to 72 | value 24 to 48 | support 65 to 79
+L | webkit | mx-select | block-size 100px | none | container 0 to 80 | content - | value 24 to 48 | support 85 to 99
+L | webkit | mx-select | block-size 100px | icon button | container 0 to 80 | content 8 to 48 | value 24 to 48 | support 85 to 99
+L | webkit | mx-select | block-size 100px | box 72 | container 0 to 80 | content 0 to 72 | value 24 to 48 | support 85 to 99
+
+## webkit, base
+
+L | webkit | mx-text-field | block-size auto | none | container 0 to 56 | content - | value 24 to 48 | support 61 to 75
+L | webkit | mx-text-field | block-size auto | icon button | container 0 to 72 | content 16 to 56 | value 24 to 48 | support 77 to 91
+L | webkit | mx-text-field | block-size auto | box 72 | container 0 to 104 | content 16 to 88 | value 24 to 48 | support 109 to 123
+L | webkit | mx-text-field | block-size 56px | none | container 0 to 56 | content - | value 24 to 48 | support 61 to 75
+L | webkit | mx-text-field | block-size 56px | icon button | container 0 to 72 | content 16 to 56 | value 24 to 48 | support 77 to 91
+L | webkit | mx-text-field | block-size 56px | box 72 | container 0 to 104 | content 16 to 88 | value 24 to 48 | support 109 to 123
+L | webkit | mx-text-field | block-size 64px | none | container 0 to 56 | content - | value 24 to 48 | support 61 to 75
+L | webkit | mx-text-field | block-size 64px | icon button | container 0 to 72 | content 16 to 56 | value 24 to 48 | support 77 to 91
+L | webkit | mx-text-field | block-size 64px | box 72 | container 0 to 104 | content 16 to 88 | value 24 to 48 | support 109 to 123
+L | webkit | mx-text-field | block-size 80px | none | container 0 to 60 | content - | value 24 to 48 | support 65 to 79
+L | webkit | mx-text-field | block-size 80px | icon button | container 0 to 72 | content 16 to 56 | value 24 to 48 | support 77 to 91
+L | webkit | mx-text-field | block-size 80px | box 72 | container 0 to 104 | content 16 to 88 | value 24 to 48 | support 109 to 123
+L | webkit | mx-text-field | block-size 100px | none | container 0 to 80 | content - | value 24 to 48 | support 85 to 99
+L | webkit | mx-text-field | block-size 100px | icon button | container 0 to 80 | content 16 to 56 | value 24 to 48 | support 85 to 99
+L | webkit | mx-text-field | block-size 100px | box 72 | container 0 to 104 | content 16 to 88 | value 24 to 48 | support 109 to 123
+L | webkit | mx-multiline-text-field | block-size auto | none | container 0 to 56 | content - | value 24 to 48 | support 61 to 75
+L | webkit | mx-multiline-text-field | block-size auto | icon button | container 0 to 72 | content 16 to 56 | value 24 to 64 | support 77 to 91
+L | webkit | mx-multiline-text-field | block-size auto | box 72 | container 0 to 104 | content 16 to 88 | value 24 to 96 | support 109 to 123
+L | webkit | mx-multiline-text-field | block-size 56px | none | container 0 to 56 | content - | value 24 to 48 | support 61 to 75
+L | webkit | mx-multiline-text-field | block-size 56px | icon button | container 0 to 72 | content 16 to 56 | value 24 to 64 | support 77 to 91
+L | webkit | mx-multiline-text-field | block-size 56px | box 72 | container 0 to 104 | content 16 to 88 | value 24 to 96 | support 109 to 123
+L | webkit | mx-multiline-text-field | block-size 64px | none | container 0 to 56 | content - | value 24 to 48 | support 61 to 75
+L | webkit | mx-multiline-text-field | block-size 64px | icon button | container 0 to 72 | content 16 to 56 | value 24 to 64 | support 77 to 91
+L | webkit | mx-multiline-text-field | block-size 64px | box 72 | container 0 to 104 | content 16 to 88 | value 24 to 96 | support 109 to 123
+L | webkit | mx-multiline-text-field | block-size 80px | none | container 0 to 60 | content - | value 24 to 52 | support 65 to 79
+L | webkit | mx-multiline-text-field | block-size 80px | icon button | container 0 to 72 | content 16 to 56 | value 24 to 64 | support 77 to 91
+L | webkit | mx-multiline-text-field | block-size 80px | box 72 | container 0 to 104 | content 16 to 88 | value 24 to 96 | support 109 to 123
+L | webkit | mx-multiline-text-field | block-size 100px | none | container 0 to 80 | content - | value 24 to 72 | support 85 to 99
+L | webkit | mx-multiline-text-field | block-size 100px | icon button | container 0 to 80 | content 16 to 56 | value 24 to 72 | support 85 to 99
+L | webkit | mx-multiline-text-field | block-size 100px | box 72 | container 0 to 104 | content 16 to 88 | value 24 to 96 | support 109 to 123
+L | webkit | mx-select | block-size auto | none | container 0 to 56 | content - | value 24 to 48 | support 61 to 75
+L | webkit | mx-select | block-size auto | icon button | container 0 to 72 | content 16 to 56 | value 24 to 64 | support 77 to 91
+L | webkit | mx-select | block-size auto | box 72 | container 0 to 104 | content 16 to 88 | value 24 to 96 | support 109 to 123
+L | webkit | mx-select | block-size 56px | none | container 0 to 56 | content - | value 24 to 48 | support 61 to 75
+L | webkit | mx-select | block-size 56px | icon button | container 0 to 72 | content 16 to 56 | value 24 to 64 | support 77 to 91
+L | webkit | mx-select | block-size 56px | box 72 | container 0 to 104 | content 16 to 88 | value 24 to 96 | support 109 to 123
+L | webkit | mx-select | block-size 64px | none | container 0 to 56 | content - | value 24 to 48 | support 61 to 75
+L | webkit | mx-select | block-size 64px | icon button | container 0 to 72 | content 16 to 56 | value 24 to 64 | support 77 to 91
+L | webkit | mx-select | block-size 64px | box 72 | container 0 to 104 | content 16 to 88 | value 24 to 96 | support 109 to 123
+L | webkit | mx-select | block-size 80px | none | container 0 to 60 | content - | value 24 to 48 | support 65 to 79
+L | webkit | mx-select | block-size 80px | icon button | container 0 to 72 | content 16 to 56 | value 24 to 64 | support 77 to 91
+L | webkit | mx-select | block-size 80px | box 72 | container 0 to 104 | content 16 to 88 | value 24 to 96 | support 109 to 123
+L | webkit | mx-select | block-size 100px | none | container 0 to 80 | content - | value 24 to 48 | support 85 to 99
+L | webkit | mx-select | block-size 100px | icon button | container 0 to 80 | content 16 to 56 | value 24 to 64 | support 85 to 99
+L | webkit | mx-select | block-size 100px | box 72 | container 0 to 104 | content 16 to 88 | value 24 to 96 | support 109 to 123

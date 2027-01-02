@@ -358,17 +358,20 @@ describe.each(FIELDS)(
       return field;
     }
 
-    it('should start a leading box of 20px where an icon starts', async () => {
+    it('should have the middle of a leading box of 20px where an icon has it (#1400)', async () => {
+      const plain = await renderField({ ...init, value: 'Ann' });
       const field = await renderWithBox('lead', 20);
 
-      expect(spanOf(field, field.querySelector('[slot=lead]')!).top).toBe(16);
+      expect(spanOf(field, field.querySelector('[slot=lead]')!).middle).toBe(
+        iconOf(plain).middle,
+      );
     });
 
-    it('should keep its label and its value in place beside a box of 40px', async () => {
+    it('should keep its label and its value in place beside a box of 72px', async () => {
       const plain = await renderField({ ...init, value: 'Ann' });
       const field = await renderWithBox(
         init.tag === 'mx-select' ? 'lead' : 'trail',
-        40,
+        72,
       );
 
       expect(labelOf(field)).toEqual(labelOf(plain));
@@ -376,11 +379,22 @@ describe.each(FIELDS)(
     });
 
     it.runIf(init.tag !== 'mx-select')(
-      'should keep its leading icon in place beside a trailing box of 40px',
+      'should keep its leading icon in place beside a trailing box of 72px',
       async () => {
         const plain = await renderField({ ...init, value: 'Ann' });
 
-        expect(iconOf(await renderWithBox('trail', 40))).toEqual(iconOf(plain));
+        expect(iconOf(await renderWithBox('trail', 72))).toEqual(iconOf(plain));
+      },
+    );
+
+    it.runIf(init.tag === 'mx-select')(
+      'should keep its arrow in place beside a leading box of 72px (#1400)',
+      async () => {
+        const plain = await renderField({ ...init, value: 'Ann' });
+
+        expect(arrowOf(await renderWithBox('lead', 72))).toEqual(
+          arrowOf(plain),
+        );
       },
     );
   },

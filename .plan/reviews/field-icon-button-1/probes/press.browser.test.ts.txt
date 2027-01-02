@@ -1,0 +1,39 @@
+import { afterAll, describe, it } from 'vitest';
+import { commands, server, userEvent } from 'vitest/browser';
+import '../../src/button/icon-button.ts';
+import '../../src/icon/icon.ts';
+import '../../src/select/select.ts';
+import '../../src/search/search-view.ts';
+import '../../src/text-field/multiline-text-field.ts';
+import '../../src/text-field/text-field.ts';
+import { nextPaint, settleAnimations } from '../browser.ts';
+const rows: string[] = [];
+afterAll(() => { throw new Error('\n## press\n' + rows.join('\n')); });
+const press = async (x: number, y: number) => { await commands.pointerPress(x, y); await commands.pointerRelease(); await nextPaint(); };
+const I = (s: string) => '<mx-icon slot="' + s + '">close</mx-icon>';
+const B = (s: string) => '<mx-icon-button slot="' + s + '" aria-label="c"><mx-icon>close</mx-icon></mx-icon-button>';
+describe('press', () => {
+  for (const tag of ['mx-text-field', 'mx-multiline-text-field']) for (const outlined of [false, true]) for (const style of ['', 'block-size:100px', '--md-text-field-container-height:96px']) for (const [cn, c] of [['icons', I('lead') + I('trail')], ['buttons', B('lead') + B('trail')], ['affix', '<span slot="prefix">$</span><span slot="suffix">kg</span>']]) it([tag, outlined, style, cn].join(), async () => {
+    const out: string[] = [];
+    for (const which of [0, 1]) for (const at of ['top', 'content', 'foot']) {
+      const f: any = document.createElement(tag); f.toggleAttribute('outlined', outlined); f.style.cssText = 'inline-size:300px;margin:10px;' + style; f.innerHTML = '<span slot="label">Name</span>' + c;
+      document.body.replaceChildren(f); f.value = '12345'; let clicks = 0; await nextPaint(); await settleAnimations(f);
+      const e = f.children[1 + which]; e.addEventListener('click', () => clicks++); const q = (e.shadowRoot?.querySelector('button') ?? e).getBoundingClientRect(); const b = f.shadowRoot.querySelector('.notched-outline').getBoundingClientRect();
+      await press((q.left + q.right) / 2, at === 'top' ? b.top + 3 : at === 'foot' ? b.bottom - 4 : (q.top + q.bottom) / 2);
+      const focus = document.activeElement === f ? 'field' : document.activeElement?.localName; await userEvent.keyboard('9');
+      out.push((which ? 'end ' : 'start ') + at + ': ' + f.value + ' focus ' + focus + ' clicks ' + clicks);
+    }
+    rows.push('P|' + [server.browser, tag, outlined, style, cn].join(',') + '|' + out.join('; '));
+  });
+  for (const style of ['', 'block-size:100px']) for (const [cn, c] of [['icon', I('lead')], ['button', B('lead')]]) it('select' + style + cn, async () => {
+    const out: string[] = [];
+    for (const at of ['top', 'content', 'foot']) {
+      const f: any = document.createElement('mx-select'); f.style.cssText = 'inline-size:300px;margin:10px;' + style; f.innerHTML = '<span slot="label">Name</span>' + c + '<mx-option>Ann</mx-option><mx-option>Bob</mx-option>';
+      document.body.replaceChildren(f); let clicks = 0; await nextPaint(); await settleAnimations(f);
+      const e = f.children[1]; e.addEventListener('click', () => clicks++); const q = (e.shadowRoot?.querySelector('button') ?? e).getBoundingClientRect(); const b = f.shadowRoot.querySelector('.notched-outline').getBoundingClientRect();
+      await press((q.left + q.right) / 2, at === 'top' ? b.top + 3 : at === 'foot' ? b.bottom - 4 : (q.top + q.bottom) / 2);
+      out.push(at + ': open ' + f.shadowRoot.querySelector('.menu').matches(':popover-open') + ' clicks ' + clicks);
+    }
+    rows.push('P|' + [server.browser, 'mx-select', style, cn].join(',') + '|' + out.join('; '));
+  });
+});
